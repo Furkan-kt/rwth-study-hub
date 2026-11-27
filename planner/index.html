@@ -1,0 +1,4053 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sınav &amp; LSK Çalışma Programı v3</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEMES (Slate Navy + Teal + Rose/Amber) — 100% Offline
+       ========================================================================== */
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-header: #0F172A;
+      --bg-header-2: #1E293B;
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+      --text-on-dark: #F8FAFC;
+      --border-color: #E2E8F0;
+      --border-strong: #CBD5E1;
+
+      --accent-primary: #0F766E;
+      --accent-primary-hover: #115E59;
+      --accent-soft: #CCFBF1;
+      --accent-soft-text: #0F766E;
+      --input-bg: #F8FAFC;
+      --input-border: #CBD5E1;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.16);
+
+      /* Category & Status Semantic Badges (Light) */
+      --badge-alttan-bg: #FFE4E6;
+      --badge-alttan-fg: #BE123C;
+      --badge-donem-bg: #E0F2FE;
+      --badge-donem-fg: #0369A1;
+      --badge-lsk-bg: #FEF3C7;
+      --badge-lsk-fg: #B45309;
+      --badge-prak-bg: #F3E8FF;
+      --badge-prak-fg: #7E22CE;
+      --badge-lab-bg: #CCFBF1;
+      --badge-lab-fg: #0F766E;
+      --badge-bos-bg: #E2E8F0;
+      --badge-bos-fg: #475569;
+      --badge-done-bg: #DCFCE7;
+      --badge-done-fg: #15803D;
+      --badge-warn-bg: #FFEDD5;
+      --badge-warn-fg: #C2410C;
+
+      /* Chart Colors */
+      --chart-alttan: #E11D48;
+      --chart-donem: #0284C7;
+      --chart-lsk: #D97706;
+      --chart-prak: #7C3AED;
+      --chart-ok: #0F766E;
+      --chart-mid: #F59E0B;
+      --chart-rest: #94A3B8;
+      --chart-grid: #E2E8F0;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+      --transition: 0.16s ease;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0B1120;
+      --bg-card: #1E293B;
+      --bg-subtle: #162032;
+      --bg-header: #070C17;
+      --bg-header-2: #111827;
+      --text-primary: #F1F5F9;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --text-on-dark: #F8FAFC;
+      --border-color: #334155;
+      --border-strong: #475569;
+
+      --accent-primary: #14B8A6;
+      --accent-primary-hover: #2DD4BF;
+      --accent-soft: rgba(20, 184, 166, 0.18);
+      --accent-soft-text: #5EEAD4;
+      --input-bg: #0F172A;
+      --input-border: #334155;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.6);
+
+      /* Semantic Badges (Dark) */
+      --badge-alttan-bg: rgba(244, 63, 94, 0.2);
+      --badge-alttan-fg: #FDA4AF;
+      --badge-donem-bg: rgba(14, 165, 233, 0.2);
+      --badge-donem-fg: #7DD3FC;
+      --badge-lsk-bg: rgba(245, 158, 11, 0.22);
+      --badge-lsk-fg: #FCD34D;
+      --badge-prak-bg: rgba(168, 85, 247, 0.24);
+      --badge-prak-fg: #D8B4FE;
+      --badge-lab-bg: rgba(20, 184, 166, 0.22);
+      --badge-lab-fg: #5EEAD4;
+      --badge-bos-bg: rgba(148, 163, 184, 0.2);
+      --badge-bos-fg: #CBD5E1;
+      --badge-done-bg: rgba(34, 197, 94, 0.2);
+      --badge-done-fg: #86EFAC;
+      --badge-warn-bg: rgba(249, 115, 22, 0.24);
+      --badge-warn-fg: #FDBA74;
+
+      --chart-grid: #334155;
+    }
+
+    /* ==========================================================================
+       BASE RESET & TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    h1, h2, h3, h4, p { margin: 0; }
+
+    /* ==========================================================================
+       HEADER & RULE PILLS
+       ========================================================================== */
+    .app-header {
+      background: linear-gradient(135deg, var(--bg-header) 0%, var(--bg-header-2) 100%);
+      color: var(--text-on-dark);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-inner {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 13px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 260px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #14B8A6, #0F766E);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(20, 184, 166, 0.35);
+    }
+
+    .brand-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: #FFFFFF;
+    }
+
+    .rule-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 5px;
+    }
+
+    .rule-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 0.71rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.1);
+      color: #E2E8F0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      white-space: nowrap;
+    }
+
+    .rule-pill-teal  { background: rgba(20, 184, 166, 0.22); color: #5EEAD4; border-color: rgba(45, 212, 191, 0.3); }
+    .rule-pill-rose  { background: rgba(244, 63, 94, 0.22);  color: #FDA4AF; border-color: rgba(251, 113, 133, 0.3); }
+    .rule-pill-amber { background: rgba(245, 158, 11, 0.22); color: #FCD34D; border-color: rgba(251, 191, 36, 0.3); }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    /* ==========================================================================
+       BUTTONS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+      user-select: none;
+    }
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.3);
+    }
+    .btn-primary:hover { background: var(--accent-primary-hover); }
+
+    .btn-download {
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.36);
+    }
+    .btn-download:hover { filter: brightness(1.07); }
+
+    .btn-header-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: #E2E8F0;
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+    .btn-header-ghost:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+    }
+
+    .btn-outline {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+      border-color: var(--accent-primary);
+    }
+
+    .btn-soft {
+      background: var(--accent-soft);
+      color: var(--accent-soft-text);
+    }
+    .btn-soft:hover { filter: brightness(0.95); }
+
+    .btn-amber-soft {
+      background: var(--badge-lsk-bg);
+      color: var(--badge-lsk-fg);
+    }
+    .btn-amber-soft:hover { filter: brightness(0.95); }
+
+    .btn-done-soft {
+      background: var(--badge-done-bg);
+      color: var(--badge-done-fg);
+    }
+    .btn-done-soft:hover { filter: brightness(0.95); }
+
+    .btn-danger-ghost {
+      background: transparent;
+      color: #E11D48;
+      padding: 6px 8px;
+    }
+    .btn-danger-ghost:hover { background: var(--badge-alttan-bg); }
+
+    .btn-sm { padding: 5px 10px; font-size: 0.77rem; border-radius: 7px; }
+    .btn-icon-only { padding: 8px; width: 35px; height: 35px; }
+
+    /* ==========================================================================
+       NAVIGATION TABS (6 Tabs)
+       ========================================================================== */
+    .nav-bar {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 79px;
+      z-index: 30;
+    }
+
+    .nav-inner {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-inner::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 13px 15px;
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--text-secondary);
+      font-size: 0.87rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--transition);
+    }
+    .tab-btn:hover { color: var(--text-primary); background: var(--bg-subtle); }
+    .tab-btn.active { color: var(--accent-primary); border-bottom-color: var(--accent-primary); }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: #10B981;
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      animation: pulse-soft 1.8s infinite;
+    }
+    @keyframes pulse-soft { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+
+    /* ==========================================================================
+       MAIN LAYOUT & CARDS
+       ========================================================================== */
+    .app-main {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 22px 20px 56px;
+    }
+
+    .grid-kpi {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 18px 20px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-subtitle {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* KPI Cards */
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--kpi-accent, var(--accent-primary));
+    }
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .kpi-value-row { display: flex; align-items: baseline; gap: 8px; }
+    .kpi-value {
+      font-size: 1.82rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-unit { font-size: 0.88rem; font-weight: 600; color: var(--text-muted); }
+    .kpi-foot { font-size: 0.79rem; color: var(--text-secondary); }
+
+    /* ==========================================================================
+       SEMANTIC BADGES
+       ========================================================================== */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      line-height: 1.25;
+    }
+    .badge-alttan { background: var(--badge-alttan-bg); color: var(--badge-alttan-fg); }
+    .badge-donem  { background: var(--badge-donem-bg);  color: var(--badge-donem-fg); }
+    .badge-lsk    { background: var(--badge-lsk-bg);    color: var(--badge-lsk-fg); }
+    .badge-prak   { background: var(--badge-prak-bg);   color: var(--badge-prak-fg); }
+    .badge-lab    { background: var(--badge-lab-bg);    color: var(--badge-lab-fg); }
+    .badge-bos    { background: var(--badge-bos-bg);    color: var(--badge-bos-fg); }
+    .badge-done   { background: var(--badge-done-bg);   color: var(--badge-done-fg); }
+    .badge-warn   { background: var(--badge-warn-bg);   color: var(--badge-warn-fg); }
+
+    .badge-clickable { cursor: pointer; border: 1px solid transparent; transition: transform 0.12s ease, filter 0.12s ease; }
+    .badge-clickable:hover { filter: brightness(0.93); transform: translateY(-1px); }
+
+    /* ==========================================================================
+       TAB 1: GÜNLÜK ÇALIŞMA PLANI (DAILY TIMELINE)
+       ========================================================================== */
+    .day-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(115px, 1fr));
+      gap: 9px;
+      margin-bottom: 18px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .day-pill-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-card);
+      cursor: pointer;
+      text-align: left;
+      transition: all var(--transition);
+    }
+    .day-pill-card:hover {
+      border-color: var(--accent-primary);
+      transform: translateY(-1px);
+    }
+    .day-pill-card.active {
+      border-color: var(--accent-primary);
+      background: var(--accent-soft);
+      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.14);
+    }
+    .day-pill-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .day-pill-name {
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+    }
+    .day-pill-meta {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .timeline-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-left: 5px solid var(--accent-primary);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 145px minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+      transition: all var(--transition);
+    }
+    .timeline-card:hover { box-shadow: var(--shadow-md); }
+    .timeline-card.cat-alttan { border-left-color: #E11D48; }
+    .timeline-card.cat-donem  { border-left-color: #0284C7; }
+    .timeline-card.cat-lsk    { border-left-color: #D97706; }
+    .timeline-card.cat-prak   { border-left-color: #7C3AED; }
+    .timeline-card.cat-lab    { border-left-color: #0F766E; background: rgba(20, 184, 166, 0.05); }
+    .timeline-card.cat-bos    { border-left-color: #94A3B8; background: var(--bg-subtle); }
+    .timeline-card.is-done    { opacity: 0.82; background: rgba(34, 197, 94, 0.04); }
+
+    .tl-time-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: flex-start;
+    }
+    .tl-time {
+      font-size: 0.96rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .tl-main {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .tl-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .tl-course {
+      font-size: 1.03rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .tl-course.done-strike {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+    .tl-desc {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+    .tl-note-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .tl-note-input {
+      flex: 1;
+      max-width: 460px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+    }
+    .tl-note-input:focus {
+      outline: none;
+      border-style: solid;
+      border-color: var(--accent-primary);
+      background: var(--bg-card);
+    }
+
+    .tl-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      align-items: stretch;
+      min-width: 178px;
+    }
+
+    .tl-check-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-card);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .tl-check-label.checked {
+      background: var(--badge-done-bg);
+      color: var(--badge-done-fg);
+      border-color: transparent;
+    }
+    .tl-check-label input { width: 15px; height: 15px; accent-color: #16A34A; cursor: pointer; }
+
+    /* ==========================================================================
+       TABLES & INLINE INPUTS
+       ========================================================================== */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    thead th {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--bg-subtle); }
+    tfoot td {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      padding: 11px 12px;
+      border-top: 2px solid var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .row-rest  { background: rgba(148, 163, 184, 0.08); }
+    .row-lab   { background: rgba(20, 184, 166, 0.07); }
+    .row-today { background: rgba(15, 118, 110, 0.1) !important; box-shadow: inset 4px 0 0 var(--accent-primary); }
+
+    .cell-input, .cell-select {
+      width: 100%;
+      min-width: 90px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text-primary);
+      font-size: 0.83rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .cell-input:focus, .cell-select:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .cell-num { width: 76px; min-width: 70px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .num-right { text-align: right; font-variant-numeric: tabular-nums; }
+    .num-center { text-align: center; font-variant-numeric: tabular-nums; }
+
+    /* ==========================================================================
+       BANNERS, CARDS GRID & TOOLBARS
+       ========================================================================== */
+    .alert-banner {
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.08), rgba(217, 119, 6, 0.09));
+      border: 1px solid rgba(225, 29, 72, 0.28);
+      border-left: 5px solid #E11D48;
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+    .alert-banner-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--badge-alttan-fg);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .alert-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 10px;
+    }
+    .alert-pill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 10px 13px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+    .alert-pill-card strong { color: var(--text-primary); }
+
+    .rule-banner-ok {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--badge-done-bg);
+      color: var(--badge-done-fg);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .rule-banner-warn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--badge-alttan-bg);
+      color: var(--badge-alttan-fg);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .warn-box {
+      background: var(--badge-lsk-bg);
+      color: var(--badge-lsk-fg);
+      border: 1px solid rgba(217, 119, 6, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .danger-box {
+      background: var(--badge-alttan-bg);
+      color: var(--badge-alttan-fg);
+      border: 1px solid rgba(225, 29, 72, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .week-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(305px, 1fr));
+      gap: 15px;
+    }
+    .day-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .day-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-color);
+      gap: 6px;
+    }
+    .block-mini-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-primary);
+      border-radius: var(--radius-sm);
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .block-mini-card.cat-alttan { border-left-color: #E11D48; }
+    .block-mini-card.cat-donem  { border-left-color: #0284C7; }
+    .block-mini-card.cat-lsk    { border-left-color: #D97706; }
+    .block-mini-card.cat-prak   { border-left-color: #7C3AED; }
+    .block-mini-card.cat-lab    { border-left-color: #0F766E; }
+    .block-mini-card.cat-bos    { border-left-color: #94A3B8; opacity: 0.88; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+
+    .pill-btn {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .pill-btn:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
+    .pill-btn.active { background: var(--accent-primary); border-color: var(--accent-primary); color: #FFFFFF; }
+
+    .search-input {
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      min-width: 200px;
+    }
+    .search-input:focus { outline: none; border-color: var(--accent-primary); }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0F766E, #10B981);
+      border-radius: var(--radius-pill);
+      transition: width 0.3s ease;
+    }
+
+    .upcoming-list { display: flex; flex-direction: column; gap: 10px; }
+    .upcoming-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+    }
+    .prak-card-item {
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    /* ==========================================================================
+       TAB 6: FOCUS TIMER
+       ========================================================================== */
+    .timer-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 1.15fr) minmax(300px, 0.85fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .timer-display-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px 20px;
+    }
+    .timer-ring-wrap {
+      position: relative;
+      width: 248px;
+      height: 248px;
+      margin: 14px 0 18px;
+    }
+    .timer-center-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .timer-clock {
+      font-size: 2.45rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+    .timer-mode-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-pill);
+      padding: 4px;
+      gap: 4px;
+    }
+    .segmented button {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .segmented button.active {
+      background: var(--bg-card);
+      color: var(--accent-primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .session-log-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 0.83rem;
+      border: 1px solid var(--border-color);
+    }
+
+    /* ==========================================================================
+       MODAL & TOASTS
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-dialog {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 530px;
+      overflow: hidden;
+      animation: modal-in 0.16s ease-out;
+    }
+    @keyframes modal-in { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .modal-header {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 74vh;
+      overflow-y: auto;
+    }
+    .modal-footer {
+      padding: 13px 20px;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .form-field { display: flex; flex-direction: column; gap: 5px; }
+    .form-field label { font-size: 0.79rem; font-weight: 700; color: var(--text-secondary); }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      z-index: 200;
+      max-width: 390px;
+    }
+    .toast {
+      background: #0F172A;
+      color: #F8FAFC;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.84rem;
+      font-weight: 600;
+      border-left: 4px solid #14B8A6;
+      animation: toast-in 0.2s ease;
+    }
+    .toast-success { border-left-color: #10B981; }
+    .toast-error   { border-left-color: #EF4444; }
+    .toast-warn    { border-left-color: #F59E0B; }
+    @keyframes toast-in { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: translateX(0); } }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1020px) {
+      .grid-2, .timer-grid { grid-template-columns: 1fr; }
+      .nav-bar, .app-header { position: relative; top: 0; }
+      .timeline-card { grid-template-columns: 1fr; gap: 12px; }
+      .tl-actions { flex-direction: row; flex-wrap: wrap; min-width: 0; }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner { padding: 12px 14px; }
+      .app-main { padding: 14px 12px 44px; }
+      .form-row-2 { grid-template-columns: 1fr; }
+      .btn-label-hide-sm { display: none; }
+      .day-selector-grid { grid-template-columns: repeat(7, minmax(125px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================================
+       TOP ACTION BAR
+       ====================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Sınav &amp; LSK Çalışma Programı</div>
+          <div class="rule-pills">
+            <span class="rule-pill rule-pill-teal">2s Bloklar</span>
+            <span class="rule-pill">42s/Hafta • Ort. 7s/Gün</span>
+            <span class="rule-pill rule-pill-amber">HÖMA 3: Pzt–Çar</span>
+            <span class="rule-pill rule-pill-teal">ET 3 ≠ MMET Gün</span>
+            <span class="rule-pill rule-pill-rose">Alttan: ET1, İNFO1, MMET, Pr.İnfo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a class="btn btn-header-ghost" href="../index.html" style="text-decoration:none" title="RWTH Study Hub Ana Sayfasına Dön">← RWTH Study Hub</a>
+        <button class="btn btn-download" id="btn-download-html" title="Tüm güncel verilerinle birlikte çevrimdışı HTML uygulaması olarak indir">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Bilgisayara İndir (.html)</span>
+        </button>
+
+        <button class="btn btn-header-ghost" id="btn-export-csv" title="Aktif sekmeyi Excel uyumlu CSV olarak indir">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="16" y2="17"></line>
+          </svg>
+          <span class="btn-label-hide-sm">CSV (Excel)</span>
+        </button>
+
+        <button class="btn btn-header-ghost" id="btn-export-json" title="JSON yedeği indir">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+            <polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline>
+          </svg>
+          <span class="btn-label-hide-sm">JSON Yedek</span>
+        </button>
+
+        <button class="btn btn-header-ghost" id="btn-import-json" title="JSON yedeği yükle">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span class="btn-label-hide-sm">JSON Yükle</span>
+        </button>
+        <input type="file" id="json-file-input" accept=".json,application/json" style="display:none">
+
+        <button class="btn btn-header-ghost" id="btn-reset-default" title="v3 varsayılan 2 saatlik programa sıfırla">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          <span class="btn-label-hide-sm">Varsayılana Sıfırla</span>
+        </button>
+
+        <button class="btn btn-header-ghost btn-icon-only" id="btn-theme-toggle" title="Karanlık / Aydınlık Mod" aria-label="Tema Değiştir">
+          <svg id="theme-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       NAVIGATION TABS (6 Views — Tab 1: Günlük Çalışma Planı Primary!)
+       ====================================================================== -->
+  <nav class="nav-bar" aria-label="Ana Menü">
+    <div class="nav-inner" id="main-tabs">
+      <button class="tab-btn active" data-tab="dailyPlan">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+        </svg>
+        <span>Günlük Çalışma Planı</span>
+      </button>
+
+      <button class="tab-btn" data-tab="weekly">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="9" y1="4" x2="9" y2="20"></line><line x1="15" y1="4" x2="15" y2="20"></line>
+        </svg>
+        <span>Haftalık Plan</span>
+      </button>
+
+      <button class="tab-btn" data-tab="dashboard">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect>
+          <rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect>
+        </svg>
+        <span>Özet &amp; Dashboard</span>
+      </button>
+
+      <button class="tab-btn" data-tab="exams">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span>Sınav &amp; LSK Takvimi</span>
+      </button>
+
+      <button class="tab-btn" data-tab="dailyLog">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+        </svg>
+        <span>Günlük Takip</span>
+      </button>
+
+      <button class="tab-btn" data-tab="timer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2.5"></path>
+          <path d="M9 2h6"></path><path d="M12 2v3"></path>
+        </svg>
+        <span>Odak Zamanlayıcı</span>
+        <span class="timer-pill" id="nav-timer-pill" style="display:none">00:00</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ======================================================================
+       MAIN VIEWPORT
+       ====================================================================== -->
+  <main class="app-main" id="tab-content"></main>
+
+  <!-- ======================================================================
+       CUSTOM MODAL DIALOG (Zero alert() / confirm())
+       ====================================================================== -->
+  <div class="modal-backdrop" id="app-modal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 id="modal-title" style="font-size:1.02rem;font-weight:700;">Başlık</h3>
+        <button class="btn btn-outline btn-sm" id="modal-close-btn" aria-label="Kapat">×</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       TOAST NOTIFICATIONS
+       ====================================================================== -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- ======================================================================
+       EMBEDDED LIVE STATE (Auto-serialized on "Bilgisayara İndir (.html)")
+       ====================================================================== -->
+  <script id="embedded-state" type="application/json">{"meta":{"version":3,"savedAt":"2026-11-26T22:00:00.000Z"},"theme":"light","exams":[{"id":"ex_1","ders":"ET 1 — LSK 1","kategori":"Alttan Ders","tur":"LSK (Bonus Quiz)","tarih":"2026-11-25","not":"Bugün! Bonus puan quiz","durum":"Hazır"},{"id":"ex_2","ders":"ET 1 — LSK 2","kategori":"Alttan Ders","tur":"LSK (Bonus Quiz)","tarih":"2027-01-13","not":"ET 3 LSK'dan 1 gün önce — önceden hazır ol","durum":"Devam Ediyor"},{"id":"ex_3","ders":"ET 3 — LSK 1","kategori":"Dönem Dersi","tur":"LSK (Bonus Quiz)","tarih":"2027-01-14","not":"ET 1 LSK 2 ile art arda günler","durum":"Başlanmadı"},{"id":"ex_4","ders":"ET 1 — LSK 3","kategori":"Alttan Ders","tur":"LSK (Bonus Quiz)","tarih":"2027-02-03","not":"Final öncesi son bonus puan fırsatı","durum":"Başlanmadı"},{"id":"ex_5","ders":"MMET — İlk Sınav (Klausur)","kategori":"Alttan Ders","tur":"Klausur (Ana Sınav)","tarih":"2027-02-10","not":"En erken ana sınav (İNFO 1'den 1 gün önce)","durum":"Devam Ediyor"},{"id":"ex_6","ders":"İNFO 1 — İlk Sınav (Klausur)","kategori":"Alttan Ders","tur":"Klausur (Ana Sınav)","tarih":"2027-02-11","not":"MMET'in ertesi günü — alttan ders öncelikli","durum":"Devam Ediyor"},{"id":"ex_7","ders":"ET 1 — İlk Sınav (Klausur)","kategori":"Alttan Ders","tur":"Klausur (Ana Sınav)","tarih":"2027-02-17","not":"3 LSK bonusu + çıkmış Klausur çözümü","durum":"Devam Ediyor"},{"id":"ex_8","ders":"HÖMA 3 — İlk Sınav (Klausur)","kategori":"Dönem Dersi","tur":"Klausur (Ana Sınav)","tarih":"2027-02-22","not":"Pzt–Çar 2'şer saatlik 3 blokla (6s/hafta) düzenli bitir","durum":"Devam Ediyor"},{"id":"ex_9","ders":"ET 3 — İlk Sınav (Klausur)","kategori":"Dönem Dersi","tur":"Klausur (Ana Sınav)","tarih":"2027-03-17","not":"En geç sınav; 14 Ocak LSK sonrası kademeli artış","durum":"Başlanmadı"}],"weeklyBlocks":[{"id":"wb_1","gun":"Pazartesi","saatAraligi":"09:00 - 11:00","ders":"ET 1","kategori":"Alttan Ders","icerik":"Konu anlatımı & devre analizi temelleri (Hafta başı alttan önceliği)","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_2","gun":"Pazartesi","saatAraligi":"11:30 - 13:30","ders":"MMET","kategori":"Alttan Ders","icerik":"En erken Klausur (10 Şubat) — konu özeti & temel soru (ET 3 yok)","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_3","gun":"Pazartesi","saatAraligi":"14:30 - 16:30","ders":"İNFO 1","kategori":"Alttan Ders","icerik":"Algoritma, veri yapıları & kod pratiği","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_4","gun":"Pazartesi","saatAraligi":"17:00 - 19:00","ders":"HÖMA 3","kategori":"Dönem Dersi","icerik":"Perşembe öncesi HÖMA 3 Blok 1/3 — konu & örnekler","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_5","gun":"Salı","saatAraligi":"09:00 - 11:00","ders":"ET 3","kategori":"Dönem Dersi","icerik":"Haftalık konu anlatımı & slayt özeti (MMET'ten ayrı gün)","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_6","gun":"Salı","saatAraligi":"11:15 - 13:15","ders":"HÖMA 3","kategori":"Dönem Dersi","icerik":"Perşembe öncesi HÖMA 3 Blok 2/3 — Übung soru çözümü","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_7","gun":"Salı","saatAraligi":"13:45 - 15:45","ders":"ELEKTRO PRAKTİKUM 2","kategori":"Sabit Lab","icerik":"Her hafta Salı zorunlu laboratuvar (sınavsız)","sure":0.0,"durum":"Bekliyor","not":"Sabit 2,0s Lab (bireysel çalışma dışı)"},{"id":"wb_8","gun":"Salı","saatAraligi":"16:30 - 18:30","ders":"PRAKTİKUM İNFO","kategori":"Alttan Ders","icerik":"Alttan praktikum görevleri, kodlama & teslim hazırlığı","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_9","gun":"Çarşamba","saatAraligi":"09:00 - 11:00","ders":"HÖMA 3","kategori":"Dönem Dersi","icerik":"Perşembe öncesi HÖMA 3 Blok 3/3 — haftalık HÖMA 3 kapanışı!","sure":2.0,"durum":"Bekliyor","not":"Haftalık HÖMA 3 burada biter"},{"id":"wb_10","gun":"Çarşamba","saatAraligi":"11:30 - 13:30","ders":"MMET","kategori":"Alttan Ders","icerik":"Übung problem setleri & formül uygulaması (ET 3 yok)","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_11","gun":"Çarşamba","saatAraligi":"14:30 - 16:30","ders":"İNFO 1","kategori":"Alttan Ders","icerik":"Çıkmış Klausur soruları & hata analizi","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_12","gun":"Çarşamba","saatAraligi":"17:00 - 19:00","ders":"ET 1 (LSK Hazırlık)","kategori":"LSK (Bonus Quiz)","icerik":"ET 1 LSK (25.11 / 13.01 / 03.02) hızlı soru & bonus tekrar","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_13","gun":"Perşembe","saatAraligi":"09:00 - 11:00","ders":"ET 1","kategori":"Alttan Ders","icerik":"Übung föyleri & adım adım problem çözümü","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_14","gun":"Perşembe","saatAraligi":"11:30 - 13:30","ders":"ET 3 (LSK Hazırlık)","kategori":"LSK (Bonus Quiz)","icerik":"14 Ocak ET 3 LSK hazırlığı & quiz soru pratiği (MMET yok)","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_15","gun":"Perşembe","saatAraligi":"14:30 - 16:30","ders":"PRAKTİKUM 3","kategori":"Praktikum","icerik":"Haftalık 2 saatlik Praktikum 3 proje/çalışma bloğu","sure":2.0,"durum":"Bekliyor","not":"Sınavsız — haftada 2s yeterli"},{"id":"wb_16","gun":"Cuma","saatAraligi":"09:00 - 11:00","ders":"MMET","kategori":"Alttan Ders","icerik":"Çıkmış Klausur soruları — 10 Şubat hedefi (Cuma Blok 1/2)","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_17","gun":"Cuma","saatAraligi":"11:30 - 13:30","ders":"İNFO 1","kategori":"Alttan Ders","icerik":"Übung & kodlama alıştırmaları (11 Şubat hedefi)","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_18","gun":"Cuma","saatAraligi":"14:30 - 16:30","ders":"ET 1","kategori":"Alttan Ders","icerik":"Çıkmış Klausur soruları & zor devreler","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_19","gun":"Cuma","saatAraligi":"17:00 - 19:00","ders":"MMET","kategori":"Alttan Ders","icerik":"Zayıf konu kapatma & zaman tutarak soru çözümü (Cuma Blok 2/2)","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_20","gun":"Cumartesi","saatAraligi":"09:00 - 11:00","ders":"ET 1","kategori":"Alttan Ders","icerik":"Haftalık karma tekrar & yanlış soru defteri","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_21","gun":"Cumartesi","saatAraligi":"11:30 - 13:30","ders":"İNFO 1","kategori":"Alttan Ders","icerik":"Haftalık genel tekrar & deneme çözümü","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_22","gun":"Cumartesi","saatAraligi":"14:30 - 16:30","ders":"ET 3","kategori":"Dönem Dersi","icerik":"Übung & KGÜ soruları, haftalık pekiştirme (MMET yok)","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_23","gun":"Pazar","saatAraligi":"Tam Gün","ders":"BOŞ GÜN / TAMPON GÜN","kategori":"Boş / Tampon Gün","icerik":"Hafta içi 1 gün aksarsa telafi; aksamadıysa tam dinlenme","sure":0.0,"durum":"Bekliyor","not":"Haftada 1 boş gün kuralı"}],"dailyLogs":[{"id":"day_2026-11-25","tarih":"2026-11-25","gun":"Çarşamba","gunTuru":"LSK Günü","odak":"ET 1 — LSK 1 (25.11) + HÖMA 3 Kapanış + MMET + İNFO 1 (ET 3 YOK)","gerceklesen":0,"not":"Bugün ET 1 LSK 1 bonus quiz günü!"},{"id":"day_2026-11-26","tarih":"2026-11-26","gun":"Perşembe","gunTuru":"Çalışma Günü","odak":"ET 1 + ET 3 LSK + Praktikum 3 (3 × 2s • HÖMA 3 & MMET YOK)","gerceklesen":0,"not":""},{"id":"day_2026-11-27","tarih":"2026-11-27","gun":"Cuma","gunTuru":"Çalışma Günü","odak":"MMET (2×2s) + İNFO 1 + ET 1 (4 × 2s • HÖMA 3 & ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-11-28","tarih":"2026-11-28","gun":"Cumartesi","gunTuru":"Çalışma Günü","odak":"ET 1 + İNFO 1 + ET 3 Tekrar (3 × 2s • HÖMA 3 & MMET YOK)","gerceklesen":0,"not":""},{"id":"day_2026-11-29","tarih":"2026-11-29","gun":"Pazar","gunTuru":"Boş / Tampon Gün","odak":"Boş / Tampon Gün (Dinlenme veya Telafi)","gerceklesen":0,"not":""},{"id":"day_2026-11-30","tarih":"2026-11-30","gun":"Pazartesi","gunTuru":"Çalışma Günü","odak":"ET 1 + MMET + İNFO 1 + HÖMA 3 (4 × 2s • ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-01","tarih":"2026-12-01","gun":"Salı","gunTuru":"Çalışma Günü","odak":"ET 3 + HÖMA 3 + Praktikum İnfo (3 × 2s • MMET YOK) + 13:45 Sabit Lab","gerceklesen":0,"not":""},{"id":"day_2026-12-02","tarih":"2026-12-02","gun":"Çarşamba","gunTuru":"Çalışma Günü","odak":"HÖMA 3 Kapanış + MMET + İNFO 1 + ET 1 LSK (4 × 2s • ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-03","tarih":"2026-12-03","gun":"Perşembe","gunTuru":"Çalışma Günü","odak":"ET 1 + ET 3 LSK + Praktikum 3 (3 × 2s • HÖMA 3 & MMET YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-04","tarih":"2026-12-04","gun":"Cuma","gunTuru":"Çalışma Günü","odak":"MMET (2×2s) + İNFO 1 + ET 1 (4 × 2s • HÖMA 3 & ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-05","tarih":"2026-12-05","gun":"Cumartesi","gunTuru":"Çalışma Günü","odak":"ET 1 + İNFO 1 + ET 3 Tekrar (3 × 2s • HÖMA 3 & MMET YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-06","tarih":"2026-12-06","gun":"Pazar","gunTuru":"Boş / Tampon Gün","odak":"Boş / Tampon Gün (Dinlenme veya Telafi)","gerceklesen":0,"not":""},{"id":"day_2026-12-07","tarih":"2026-12-07","gun":"Pazartesi","gunTuru":"Çalışma Günü","odak":"ET 1 + MMET + İNFO 1 + HÖMA 3 (4 × 2s • ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-08","tarih":"2026-12-08","gun":"Salı","gunTuru":"Çalışma Günü","odak":"ET 3 + HÖMA 3 + Praktikum İnfo (3 × 2s • MMET YOK) + 13:45 Sabit Lab","gerceklesen":0,"not":""},{"id":"day_2026-12-09","tarih":"2026-12-09","gun":"Çarşamba","gunTuru":"Çalışma Günü","odak":"HÖMA 3 Kapanış + MMET + İNFO 1 + ET 1 LSK (4 × 2s • ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-10","tarih":"2026-12-10","gun":"Perşembe","gunTuru":"Çalışma Günü","odak":"ET 1 + ET 3 LSK + Praktikum 3 (3 × 2s • HÖMA 3 & MMET YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-11","tarih":"2026-12-11","gun":"Cuma","gunTuru":"Çalışma Günü","odak":"MMET (2×2s) + İNFO 1 + ET 1 (4 × 2s • HÖMA 3 & ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-12","tarih":"2026-12-12","gun":"Cumartesi","gunTuru":"Çalışma Günü","odak":"ET 1 + İNFO 1 + ET 3 Tekrar (3 × 2s • HÖMA 3 & MMET YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-13","tarih":"2026-12-13","gun":"Pazar","gunTuru":"Boş / Tampon Gün","odak":"Boş / Tampon Gün (Dinlenme veya Telafi)","gerceklesen":0,"not":""},{"id":"day_2026-12-14","tarih":"2026-12-14","gun":"Pazartesi","gunTuru":"Çalışma Günü","odak":"ET 1 + MMET + İNFO 1 + HÖMA 3 (4 × 2s • ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-15","tarih":"2026-12-15","gun":"Salı","gunTuru":"Çalışma Günü","odak":"ET 3 + HÖMA 3 + Praktikum İnfo (3 × 2s • MMET YOK) + 13:45 Sabit Lab","gerceklesen":0,"not":""},{"id":"day_2026-12-16","tarih":"2026-12-16","gun":"Çarşamba","gunTuru":"Çalışma Günü","odak":"HÖMA 3 Kapanış + MMET + İNFO 1 + ET 1 LSK (4 × 2s • ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-17","tarih":"2026-12-17","gun":"Perşembe","gunTuru":"Çalışma Günü","odak":"ET 1 + ET 3 LSK + Praktikum 3 (3 × 2s • HÖMA 3 & MMET YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-18","tarih":"2026-12-18","gun":"Cuma","gunTuru":"Çalışma Günü","odak":"MMET (2×2s) + İNFO 1 + ET 1 (4 × 2s • HÖMA 3 & ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-19","tarih":"2026-12-19","gun":"Cumartesi","gunTuru":"Çalışma Günü","odak":"ET 1 + İNFO 1 + ET 3 Tekrar (3 × 2s • HÖMA 3 & MMET YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-20","tarih":"2026-12-20","gun":"Pazar","gunTuru":"Boş / Tampon Gün","odak":"Boş / Tampon Gün (Dinlenme veya Telafi)","gerceklesen":0,"not":""},{"id":"day_2026-12-21","tarih":"2026-12-21","gun":"Pazartesi","gunTuru":"Çalışma Günü","odak":"ET 1 + MMET + İNFO 1 + HÖMA 3 (4 × 2s • ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-22","tarih":"2026-12-22","gun":"Salı","gunTuru":"Çalışma Günü","odak":"ET 3 + HÖMA 3 + Praktikum İnfo (3 × 2s • MMET YOK) + 13:45 Sabit Lab","gerceklesen":0,"not":""}],"timerSessions":[]}</script>
+
+  <!-- ======================================================================
+       SELF-CONTAINED APPLICATION LOGIC
+       ====================================================================== -->
+  <script id="app-script">
+  (function () {
+    'use strict';
+
+    const STORAGE_KEY = 'sinav_lsk_plan_v3';
+    const DOWNLOAD_FILENAME = 'Sinav_ve_LSK_Calisma_Uygulamasi_v3.html';
+
+    const DAYS_ORDER = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
+    const JS_DAY_TO_TR = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+    const HOMA_FORBIDDEN_DAYS = ['Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
+
+    const EXAM_CATEGORIES = ['Alttan Ders', 'Dönem Dersi'];
+    const EXAM_TYPES = ['Klausur (Ana Sınav)', 'LSK (Bonus Quiz)'];
+    const EXAM_STATUSES = ['Başlanmadı', 'Devam Ediyor', 'Tekrar Aşamasında', 'Hazır', 'Tamamlandı'];
+
+    const BLOCK_CATEGORIES = ['Alttan Ders', 'Dönem Dersi', 'LSK (Bonus Quiz)', 'Praktikum', 'Sabit Lab', 'Boş / Tampon Gün'];
+    const BLOCK_STATUSES = ['Bekliyor', 'Tamamlandı', 'Telafiye Alındı'];
+    const DAILY_TYPES = ['Çalışma Günü', 'Boş / Tampon Gün', 'LSK Günü', 'Klausur Günü'];
+
+    /* ========================================================================
+       DEFAULT STATE (v3 — Strictly 2-Hour Study Blocks, 4 Alttan, HÖMA 3 Pzt–Çar)
+       ======================================================================== */
+    function buildInitialDailyLogs() {
+      const logs = [];
+      const start = new Date(2026, 10, 25); // 2026-11-25 Çarşamba
+      const dayFocusMap = {
+        'Pazartesi': 'ET 1 + MMET + İNFO 1 + HÖMA 3 (4 × 2s • ET 3 YOK)',
+        'Salı': 'ET 3 + HÖMA 3 + Praktikum İnfo (3 × 2s • MMET YOK) + 13:45 Sabit Lab',
+        'Çarşamba': 'HÖMA 3 Kapanış + MMET + İNFO 1 + ET 1 LSK (4 × 2s • ET 3 YOK)',
+        'Perşembe': 'ET 1 + ET 3 LSK + Praktikum 3 (3 × 2s • HÖMA 3 & MMET YOK)',
+        'Cuma': 'MMET (2×2s) + İNFO 1 + ET 1 (4 × 2s • HÖMA 3 & ET 3 YOK)',
+        'Cumartesi': 'ET 1 + İNFO 1 + ET 3 Tekrar (3 × 2s • HÖMA 3 & MMET YOK)',
+        'Pazar': 'Boş / Tampon Gün (Dinlenme veya Telafi)'
+      };
+
+      for (let i = 0; i < 28; i++) {
+        const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+        const iso = toISODate(d);
+        const dayName = JS_DAY_TO_TR[d.getDay()];
+        const isSunday = dayName === 'Pazar';
+        const isFirstLsk = iso === '2026-11-25';
+
+        logs.push({
+          id: 'day_' + iso,
+          tarih: iso,
+          gun: dayName,
+          gunTuru: isFirstLsk ? 'LSK Günü' : (isSunday ? 'Boş / Tampon Gün' : 'Çalışma Günü'),
+          odak: isFirstLsk ? 'ET 1 — LSK 1 (25.11) + HÖMA 3 Kapanış + MMET + İNFO 1' : (dayFocusMap[dayName] || ''),
+          gerceklesen: 0,
+          not: isFirstLsk ? 'Bugün ET 1 LSK 1 bonus quiz günü!' : ''
+        });
+      }
+      return logs;
+    }
+
+    function createDefaultState() {
+      return {
+        meta: {
+          version: 3,
+          savedAt: '2026-11-25T00:00:00.000Z'
+        },
+        theme: 'light',
+        exams: [
+          {
+            id: 'ex_1',
+            ders: 'ET 1 — LSK 1',
+            kategori: 'Alttan Ders',
+            tur: 'LSK (Bonus Quiz)',
+            tarih: '2026-11-25',
+            not: 'Bugün! Bonus puan quiz',
+            durum: 'Hazır'
+          },
+          {
+            id: 'ex_2',
+            ders: 'ET 1 — LSK 2',
+            kategori: 'Alttan Ders',
+            tur: 'LSK (Bonus Quiz)',
+            tarih: '2027-01-13',
+            not: "ET 3 LSK'dan 1 gün önce — önceden hazır ol",
+            durum: 'Devam Ediyor'
+          },
+          {
+            id: 'ex_3',
+            ders: 'ET 3 — LSK 1',
+            kategori: 'Dönem Dersi',
+            tur: 'LSK (Bonus Quiz)',
+            tarih: '2027-01-14',
+            not: 'ET 1 LSK 2 ile art arda günler',
+            durum: 'Başlanmadı'
+          },
+          {
+            id: 'ex_4',
+            ders: 'ET 1 — LSK 3',
+            kategori: 'Alttan Ders',
+            tur: 'LSK (Bonus Quiz)',
+            tarih: '2027-02-03',
+            not: 'Final öncesi son bonus puan fırsatı',
+            durum: 'Başlanmadı'
+          },
+          {
+            id: 'ex_5',
+            ders: 'MMET — İlk Sınav (Klausur)',
+            kategori: 'Alttan Ders',
+            tur: 'Klausur (Ana Sınav)',
+            tarih: '2027-02-10',
+            not: "En erken ana sınav (İNFO 1'den 1 gün önce)",
+            durum: 'Devam Ediyor'
+          },
+          {
+            id: 'ex_6',
+            ders: 'İNFO 1 — İlk Sınav (Klausur)',
+            kategori: 'Alttan Ders',
+            tur: 'Klausur (Ana Sınav)',
+            tarih: '2027-02-11',
+            not: 'MMET\'in ertesi günü — alttan ders öncelikli',
+            durum: 'Devam Ediyor'
+          },
+          {
+            id: 'ex_7',
+            ders: 'ET 1 — İlk Sınav (Klausur)',
+            kategori: 'Alttan Ders',
+            tur: 'Klausur (Ana Sınav)',
+            tarih: '2027-02-17',
+            not: '3 LSK bonusu + çıkmış Klausur çözümü',
+            durum: 'Devam Ediyor'
+          },
+          {
+            id: 'ex_8',
+            ders: 'HÖMA 3 — İlk Sınav (Klausur)',
+            kategori: 'Dönem Dersi',
+            tur: 'Klausur (Ana Sınav)',
+            tarih: '2027-02-22',
+            not: "Pzt–Çar 2'şer saatlik 3 blokla (6s/hafta) düzenli bitir",
+            durum: 'Devam Ediyor'
+          },
+          {
+            id: 'ex_9',
+            ders: 'ET 3 — İlk Sınav (Klausur)',
+            kategori: 'Dönem Dersi',
+            tur: 'Klausur (Ana Sınav)',
+            tarih: '2027-03-17',
+            not: 'En geç sınav; 14 Ocak LSK sonrası kademeli artış',
+            durum: 'Başlanmadı'
+          }
+        ],
+        weeklyBlocks: [
+          {"id": "wb_1", "gun": "Pazartesi", "saatAraligi": "09:00 - 11:00", "ders": "ET 1", "kategori": "Alttan Ders", "icerik": "Konu anlatımı & devre analizi temelleri (Hafta başı alttan önceliği)", "sure": 2.0, "durum": "Bekliyor", "not": ""},
+          {"id": "wb_2", "gun": "Pazartesi", "saatAraligi": "11:30 - 13:30", "ders": "MMET", "kategori": "Alttan Ders", "icerik": "En erken Klausur (10 Şubat) — konu özeti & temel soru (ET 3 yok)", "sure": 2.0, "durum": "Bekliyor", "not": ""},
+          {"id": "wb_3", "gun": "Pazartesi", "saatAraligi": "14:30 - 16:30", "ders": "İNFO 1", "kategori": "Alttan Ders", "icerik": "Algoritma, veri yapıları & kod pratiği", "sure": 2.0, "durum": "Bekliyor", "not": ""},
+          {"id": "wb_4", "gun": "Pazartesi", "saatAraligi": "17:00 - 19:00", "ders": "HÖMA 3", "kategori": "Dönem Dersi", "icerik": "Perşembe öncesi HÖMA 3 Blok 1/3 — konu & örnekler", "sure": 2.0, "durum": "Bekliyor", "not": ""},
+          {"id": "wb_5", "gun": "Salı", "saatAraligi": "09:00 - 11:00", "ders": "ET 3", "kategori": "Dönem Dersi", "icerik": "Haftalık konu anlatımı & slayt özeti (MMET'ten ayrı gün)", "sure": 2.0, "durum": "Bekliyor", "not": ""},
+          {"id": "wb_6", "gun": "Salı", "saatAraligi": "11:15 - 13:15", "ders": "HÖMA 3", "kategori": "Dönem Dersi", "icerik": "Perşembe öncesi HÖMA 3 Blok 2/3 — Übung soru çözümü", "sure": 2.0, "durum": "Bekliyor", "not": ""},
+          {"id": "wb_7", "gun": "Salı", "saatAraligi": "13:45 - 15:45", "ders": "ELEKTRO PRAKTİKUM 2", "kategori": "Sabit Lab", "icerik": "Her hafta Salı zorunlu laboratuvar (sınavsız)", "sure": 0.0, "durum": "Bekliyor", "not": "Sabit 2,0s Lab (bireysel çalışma dışı)"},
+          {"id": "wb_8", "gun": "Salı", "saatAraligi": "16:30 - 18:30", "ders": "PRAKTİKUM İNFO", "kategori": "Alttan Ders", "icerik": "Alttan praktikum görevleri, kodlama & teslim hazırlığı", "sure": 2.0, "durum": "Bekliyor", "not": ""},
+          {"id": "wb_9", "gun": "Çarşamba", "saatAraligi": "09:00 - 11:00", "ders": "HÖMA 3", "kategori": "Dönem Dersi", "icerik": "Perşembe öncesi HÖMA 3 Blok 3/3 — haftalık HÖMA 3 kapanışı!", "sure": 2.0, "durum": "Bekliyor", "not": "Haftalık HÖMA 3 burada biter"},
+          {"id": "wb_10", "gun": "Çarşamba", "saatAraligi": "11:30 - 13:30", "ders": "MMET", "kategori": "Alttan Ders", "icerik": "Übung problem setleri & formül uygulaması (ET 3 yok)", "sure": 2.0, "durum": "Bekliyor", "not": ""},
+          {"id": "wb_11", "gun": "Çarşamba", "saatAraligi": "14:30 - 16:30", "ders": "İNFO 1", "kategori": "Alttan Ders", "icerik": "Çıkmış Klausur soruları & hata analizi", "sure": 2.0, "durum": "Bekliyor", "not": ""},
+          {"id": "wb_12", "gun": "Çarşamba", "saatAraligi": "17:00 - 19:00", "ders": "ET 1 (LSK Hazırlık)", "kategori": "LSK (Bonus Quiz)", "icerik": "ET 1 LSK (25.11 / 13.01 / 03.02) hızlı soru & bonus tekrar", "sure": 2.0, "durum": "Bekliyor", "not": ""},
+          {"id": "wb_13", "gun": "Perşembe", "saatAraligi": "09:00 - 11:00", "ders": "ET 1", "kategori": "Alttan Ders", "icerik": "Übung föyleri & adım adım problem çözümü", "sure": 2.0, "durum": "Bekliyor", "not": ""},
+          {"id": "wb_14", "gun": "Perşembe", "saatAraligi": "11:30 - 13:30", "ders": "ET 3 (LSK Hazırlık)", "kategori": "LSK (Bonus Quiz)", "icerik": "14 Ocak ET 3 LSK hazırlığı & quiz soru pratiği (MMET yok)", "sure": 2.0, "durum": "Bekliyor", "not": ""},
+          {"id": "wb_15", "gun": "Perşembe", "saatAraligi": "14:30 - 16:30", "ders": "PRAKTİKUM 3", "kategori": "Praktikum", "icerik": "Haftalık 2 saatlik Praktikum 3 proje/çalışma bloğu", "sure": 2.0, "durum": "Bekliyor", "not": "Sınavsız — haftada 2s yeterli"},
+          {"id": "wb_16", "gun": "Cuma", "saatAraligi": "09:00 - 11:00", "ders": "MMET", "kategori": "Alttan Ders", "icerik": "Çıkmış Klausur soruları — 10 Şubat hedefi (Cuma Blok 1/2)", "sure": 2.0, "durum": "Bekliyor", "not": ""},
+          {"id": "wb_17", "gun": "Cuma", "saatAraligi": "11:30 - 13:30", "ders": "İNFO 1", "kategori": "Alttan Ders", "icerik": "Übung & kodlama alıştırmaları (11 Şubat hedefi)", "sure": 2.0, "durum": "Bekliyor", "not": ""},
+          {"id": "wb_18", "gun": "Cuma", "saatAraligi": "14:30 - 16:30", "ders": "ET 1", "kategori": "Alttan Ders", "icerik": "Çıkmış Klausur soruları & zor devreler", "sure": 2.0, "durum": "Bekliyor", "not": ""},
+          {"id": "wb_19", "gun": "Cuma", "saatAraligi": "17:00 - 19:00", "ders": "MMET", "kategori": "Alttan Ders", "icerik": "Zayıf konu kapatma & zaman tutarak soru çözümü (Cuma Blok 2/2)", "sure": 2.0, "durum": "Bekliyor", "not": ""},
+          {"id": "wb_20", "gun": "Cumartesi", "saatAraligi": "09:00 - 11:00", "ders": "ET 1", "kategori": "Alttan Ders", "icerik": "Haftalık karma tekrar & yanlış soru defteri", "sure": 2.0, "durum": "Bekliyor", "not": ""},
+          {"id": "wb_21", "gun": "Cumartesi", "saatAraligi": "11:30 - 13:30", "ders": "İNFO 1", "kategori": "Alttan Ders", "icerik": "Haftalık genel tekrar & deneme çözümü", "sure": 2.0, "durum": "Bekliyor", "not": ""},
+          {"id": "wb_22", "gun": "Cumartesi", "saatAraligi": "14:30 - 16:30", "ders": "ET 3", "kategori": "Dönem Dersi", "icerik": "Übung & KGÜ soruları, haftalık pekiştirme (MMET yok)", "sure": 2.0, "durum": "Bekliyor", "not": ""},
+          {"id": "wb_23", "gun": "Pazar", "saatAraligi": "Tam Gün", "ders": "BOŞ GÜN / TAMPON GÜN", "kategori": "Boş / Tampon Gün", "icerik": "Hafta içi 1 gün aksarsa telafi; aksamadıysa tam dinlenme", "sure": 0.0, "durum": "Bekliyor", "not": "Haftada 1 boş gün kuralı"}
+        ],
+        dailyLogs: buildInitialDailyLogs(),
+        timerSessions: []
+      };
+    }
+
+    /* ========================================================================
+       RUNTIME STATE & FILTERS
+       ======================================================================== */
+    let state = null;
+    let activeTab = 'dailyPlan';
+
+    const uiFilters = {
+      selectedDay: JS_DAY_TO_TR[new Date().getDay()] || 'Çarşamba',
+      weeklyView: 'cards', // 'cards' | 'table'
+      weeklyCategory: 'Tümü',
+      weeklyCourse: 'Tümü',
+      examSearch: '',
+      examCategory: 'Tümü',
+      examType: 'Tümü',
+      examSort: 'dateAsc',
+      dailyWeek: 'Tümü'
+    };
+
+    const timer = {
+      presetMode: 'single120', // 'single120' | 'split2x50' | 'pomo25' | 'stopwatch'
+      selectedBlockId: 'wb_1',
+      phaseIndex: 0, // For multi-phase presets like 2x50 (+10 break)
+      phases: [{ label: '2 Saat Tek Blok', seconds: 120 * 60, isBreak: false }],
+      remainingSeconds: 120 * 60,
+      elapsedStudySeconds: 0,
+      running: false,
+      soundEnabled: true,
+      markCompletedOnSave: true,
+      targetDate: '',
+      intervalId: null,
+      lastTickAt: null
+    };
+
+    /* ========================================================================
+       UTILITY FUNCTIONS & RULE VALIDATORS
+       ======================================================================== */
+    function uid(prefix) {
+      return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function toISODate(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseISODate(isoStr) {
+      if (!isoStr || typeof isoStr !== 'string') return null;
+      const parts = isoStr.split('-').map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return null;
+      return new Date(parts[0], parts[1] - 1, parts[2]);
+    }
+
+    function formatTRDate(isoStr) {
+      const d = parseISODate(isoStr);
+      if (!d) return '-';
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      return `${dd}.${mm}.${d.getFullYear()}`;
+    }
+
+    function getTodayISO() {
+      return toISODate(new Date());
+    }
+
+    function getTodayWeekdayTR() {
+      return JS_DAY_TO_TR[new Date().getDay()];
+    }
+
+    function getDaysRemaining(isoStr) {
+      const target = parseISODate(isoStr);
+      if (!target) return 0;
+      const now = new Date();
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return Math.round((target.getTime() - todayMidnight.getTime()) / 86400000);
+    }
+
+    function computeExamPriority(exam) {
+      const days = getDaysRemaining(exam.tarih);
+      if (days < 0) return { label: 'GEÇTİ', cls: 'badge-bos', days, rank: 5 };
+      if (days === 0) return { label: 'BUGÜN', cls: 'badge-alttan', days, rank: 0 };
+      if ((exam.tur === 'LSK (Bonus Quiz)' && days <= 7) || days <= 14) {
+        return { label: 'KRİTİK', cls: 'badge-alttan', days, rank: 1 };
+      }
+      if (exam.kategori === 'Alttan Ders') {
+        return { label: 'YÜKSEK', cls: 'badge-warn', days, rank: 2 };
+      }
+      return { label: 'NORMAL', cls: 'badge-donem', days, rank: 3 };
+    }
+
+    function extractCourseName(title) {
+      if (!title) return 'Diğer';
+      const cleaned = title.split('—')[0].split('-')[0].split('(')[0].trim();
+      return cleaned || 'Diğer';
+    }
+
+    function isHoma3Text(text) {
+      const norm = String(text || '').toLocaleLowerCase('tr');
+      return norm.includes('höma') || norm.includes('homa');
+    }
+
+    function isHoma3ForbiddenDay(day) {
+      return HOMA_FORBIDDEN_DAYS.includes(day);
+    }
+
+    function checkHoma3Rule() {
+      const violations = state.weeklyBlocks.filter(b => isHoma3Text(b.ders) && isHoma3ForbiddenDay(b.gun));
+      return { ok: violations.length === 0, violations };
+    }
+
+    function checkEt3MmetRule() {
+      const conflictDays = DAYS_ORDER.filter(day => {
+        const dayBlocks = state.weeklyBlocks.filter(b => b.gun === day && Number(b.sure) > 0);
+        const hasEt3 = dayBlocks.some(b => String(b.ders || '').toLocaleUpperCase('tr').includes('ET 3'));
+        const hasMmet = dayBlocks.some(b => String(b.ders || '').toLocaleUpperCase('tr').includes('MMET'));
+        return hasEt3 && hasMmet;
+      });
+      return { ok: conflictDays.length === 0, conflictDays };
+    }
+
+    function isAlttanCourseBlock(block) {
+      if (block.kategori === 'Alttan Ders') return true;
+      if (block.kategori === 'LSK (Bonus Quiz)') {
+        const c = extractCourseName(block.ders).toLocaleUpperCase('tr');
+        if (c.startsWith('ET 1') || c.startsWith('İNFO 1') || c.startsWith('INFO 1') || c.startsWith('MMET') || c.includes('PRAKTİKUM İNFO')) {
+          return true;
+        }
+        const alttanSet = new Set(
+          state.exams.filter(e => e.kategori === 'Alttan Ders').map(e => extractCourseName(e.ders).toLocaleUpperCase('tr'))
+        );
+        return alttanSet.has(c);
+      }
+      return false;
+    }
+
+    function getCategoryBadgeClass(cat) {
+      if (cat === 'Alttan Ders') return 'badge-alttan';
+      if (cat === 'Dönem Dersi') return 'badge-donem';
+      if (cat === 'LSK (Bonus Quiz)') return 'badge-lsk';
+      if (cat === 'Praktikum') return 'badge-prak';
+      if (cat === 'Sabit Lab') return 'badge-lab';
+      return 'badge-bos';
+    }
+
+    function getCategoryCardClass(cat) {
+      if (cat === 'Alttan Ders') return 'cat-alttan';
+      if (cat === 'Dönem Dersi') return 'cat-donem';
+      if (cat === 'LSK (Bonus Quiz)') return 'cat-lsk';
+      if (cat === 'Praktikum') return 'cat-prak';
+      if (cat === 'Sabit Lab') return 'cat-lab';
+      return 'cat-bos';
+    }
+
+    function getStatusBadgeClass(status) {
+      if (status === 'Tamamlandı' || status === 'Hazır' || status === 'Hedef Tuttu') return 'badge-done';
+      if (status === 'Telafiye Alındı' || status === 'Kısmi' || status === 'Tekrar Aşamasında') return 'badge-lsk';
+      if (status === 'Devam Ediyor') return 'badge-donem';
+      if (status === 'Eksik') return 'badge-alttan';
+      return 'badge-bos';
+    }
+
+    function fmtNum(n, decimals) {
+      const d = decimals === undefined ? 1 : decimals;
+      return (Number(n) || 0).toFixed(d).replace('.', ',');
+    }
+
+    function formatClock(totalSeconds) {
+      const sec = Math.max(0, Math.floor(totalSeconds));
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      if (h > 0) {
+        return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function findConsecutiveExamAlerts() {
+      const alerts = [];
+      const upcoming = state.exams
+        .map(ex => ({ ex, pr: computeExamPriority(ex) }))
+        .filter(item => item.pr.days >= 0)
+        .sort((a, b) => a.pr.days - b.pr.days);
+
+      upcoming.forEach(({ ex, pr }) => {
+        if (pr.days === 0) {
+          alerts.push({
+            tag: 'BUGÜN SINAV / LSK',
+            title: `${ex.ders} (${formatTRDate(ex.tarih)})`,
+            desc: ex.not || 'Bugün sınav günü — son hızlı tekrar ve bonus puan odağı!'
+          });
+        }
+      });
+
+      for (let i = 0; i < upcoming.length - 1; i++) {
+        const a = upcoming[i];
+        const b = upcoming[i + 1];
+        const gap = b.pr.days - a.pr.days;
+        if (gap >= 0 && gap <= 2) {
+          const bothAlttan = a.ex.kategori === 'Alttan Ders' && b.ex.kategori === 'Alttan Ders';
+          const bothLsk = a.ex.tur === 'LSK (Bonus Quiz)' && b.ex.tur === 'LSK (Bonus Quiz)';
+          alerts.push({
+            tag: bothLsk ? 'ART ARDA LSK YOĞUNLUĞU' : (bothAlttan ? 'ART ARDA ALTTAN SINAVLAR' : 'ART ARDA SINAV YOĞUNLUĞU'),
+            title: `${a.ex.ders} (${formatTRDate(a.ex.tarih)}) → ${b.ex.ders} (${formatTRDate(b.ex.tarih)})`,
+            desc: bothAlttan
+              ? 'Her iki sınav da alttan ders ve arka arkaya günlerde! Konu ve çıkmış soruları en az 1 hafta önceden kilitle.'
+              : 'İki sınav/quiz arasında yalnızca 1 gün var; hazırlıkları son haftaya bırakma.'
+          });
+        }
+      }
+      return alerts;
+    }
+
+    /* ========================================================================
+       PERSISTENCE (localStorage + Embedded State Synchronization)
+       ======================================================================== */
+    function loadState() {
+      let embedded = null;
+      try {
+        const el = document.getElementById('embedded-state');
+        if (el && el.textContent && el.textContent.trim().length > 2) {
+          const parsed = JSON.parse(el.textContent.trim());
+          if (parsed && Array.isArray(parsed.exams) && Array.isArray(parsed.weeklyBlocks) && parsed.meta && parsed.meta.version >= 3) {
+            embedded = parsed;
+          }
+        }
+      } catch (e) {
+        console.warn('Embedded state skipped:', e);
+      }
+
+      let stored = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.exams) && Array.isArray(parsed.weeklyBlocks)) {
+            stored = parsed;
+          }
+        }
+      } catch (e) {
+        console.warn('localStorage unavailable:', e);
+      }
+
+      if (embedded && stored) {
+        const embTime = Date.parse(embedded.meta && embedded.meta.savedAt ? embedded.meta.savedAt : 0) || 0;
+        const strTime = Date.parse(stored.meta && stored.meta.savedAt ? stored.meta.savedAt : 0) || 0;
+        state = embTime > strTime ? embedded : stored;
+      } else if (stored) {
+        state = stored;
+      } else if (embedded) {
+        state = embedded;
+      } else {
+        state = createDefaultState();
+      }
+
+      if (!Array.isArray(state.timerSessions)) state.timerSessions = [];
+      if (!state.meta) state.meta = { version: 3, savedAt: new Date().toISOString() };
+      if (!state.theme) state.theme = 'light';
+
+      const todayISO = getTodayISO();
+      const hasToday = state.dailyLogs.some(d => d.tarih === todayISO);
+      timer.targetDate = hasToday ? todayISO : (state.dailyLogs[0] ? state.dailyLogs[0].tarih : todayISO);
+    }
+
+    function saveState() {
+      try {
+        state.meta.version = 3;
+        state.meta.savedAt = new Date().toISOString();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('localStorage write failed:', e);
+      }
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme === 'dark' ? 'dark' : 'light');
+      const icon = document.getElementById('theme-icon');
+      if (icon) {
+        if (state.theme === 'dark') {
+          icon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+        } else {
+          icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+        }
+      }
+    }
+
+    /* ========================================================================
+       TOAST & MODAL SYSTEM
+       ======================================================================== */
+    function showToast(message, type) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      el.className = 'toast toast-' + (type || 'info');
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateX(14px)';
+        el.style.transition = 'all 0.2s ease';
+        setTimeout(() => el.remove(), 220);
+      }, 3400);
+    }
+
+    function openModal(title, bodyHtml, footerButtons) {
+      const backdrop = document.getElementById('app-modal');
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = bodyHtml;
+
+      const footer = document.getElementById('modal-footer');
+      footer.innerHTML = '';
+      (footerButtons || []).forEach(cfg => {
+        const b = document.createElement('button');
+        b.className = cfg.className || 'btn btn-outline';
+        b.textContent = cfg.label;
+        b.type = 'button';
+        b.addEventListener('click', () => { if (cfg.onClick) cfg.onClick(); });
+        footer.appendChild(b);
+      });
+
+      backdrop.classList.add('open');
+      backdrop.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeModal() {
+      const backdrop = document.getElementById('app-modal');
+      backdrop.classList.remove('open');
+      backdrop.setAttribute('aria-hidden', 'true');
+    }
+
+    /* ========================================================================
+       DOWNLOADS & EXPORTS (Standalone HTML v3, JSON, UTF-8 BOM CSV)
+       ======================================================================== */
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 150);
+    }
+
+    function downloadStandaloneHtml() {
+      try {
+        saveState();
+        const clone = document.documentElement.cloneNode(true);
+
+        const toastEl = clone.querySelector('#toast-container');
+        if (toastEl) toastEl.innerHTML = '';
+
+        const modalEl = clone.querySelector('#app-modal');
+        if (modalEl) {
+          modalEl.classList.remove('open');
+          modalEl.setAttribute('aria-hidden', 'true');
+        }
+
+        const viewEl = clone.querySelector('#tab-content');
+        if (viewEl) viewEl.innerHTML = '';
+
+        const navPill = clone.querySelector('#nav-timer-pill');
+        if (navPill) navPill.style.display = 'none';
+
+        const stateEl = clone.querySelector('#embedded-state');
+        const safeJson = JSON.stringify(state).replace(/<\/script/gi, '<\\/script');
+        if (stateEl) stateEl.textContent = safeJson;
+
+        const fullHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+        triggerDownload(blob, DOWNLOAD_FILENAME);
+        showToast(`${DOWNLOAD_FILENAME} güncel verilerinle birlikte indirildi!`, 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Çevrimdışı HTML dosyası oluşturulurken hata oluştu.', 'error');
+      }
+    }
+
+    function exportJsonBackup() {
+      try {
+        saveState();
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
+        triggerDownload(blob, `Sinav_LSK_v3_Yedek_${getTodayISO()}.json`);
+        showToast('JSON yedeği indirildi.', 'success');
+      } catch (err) {
+        showToast('JSON dışa aktarılamadı.', 'error');
+      }
+    }
+
+    function handleJsonImport(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed || !Array.isArray(parsed.exams) || !Array.isArray(parsed.weeklyBlocks) || !Array.isArray(parsed.dailyLogs)) {
+            showToast('Geçersiz JSON yedek formatı.', 'error');
+            return;
+          }
+          state = parsed;
+          if (!Array.isArray(state.timerSessions)) state.timerSessions = [];
+          if (!state.meta) state.meta = { version: 3, savedAt: new Date().toISOString() };
+          saveState();
+          applyTheme();
+          renderActiveTab();
+          showToast('JSON yedeği başarıyla yüklendi!', 'success');
+        } catch (err) {
+          showToast('JSON dosyası okunamadı.', 'error');
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    function csvCell(val) {
+      return '"' + String(val === null || val === undefined ? '' : val).replace(/"/g, '""') + '"';
+    }
+
+    function exportActiveCsv() {
+      try {
+        const lines = [];
+        let filename = `Sinav_LSK_v3_${getTodayISO()}.csv`;
+
+        if (activeTab === 'exams') {
+          filename = `Sinav_ve_LSK_Takvimi_${getTodayISO()}.csv`;
+          lines.push(['Ders / Sınav', 'Kategori', 'Tür', 'Tarih', 'Kalan Gün', 'Öncelik', 'Durum', 'Not'].map(csvCell).join(';'));
+          state.exams.forEach(ex => {
+            const pr = computeExamPriority(ex);
+            lines.push([ex.ders, ex.kategori, ex.tur, formatTRDate(ex.tarih), pr.days, pr.label, ex.durum, ex.not].map(csvCell).join(';'));
+          });
+        } else if (activeTab === 'dailyLog') {
+          filename = `Gunluk_Takip_${getTodayISO()}.csv`;
+          lines.push(['Tarih', 'Gün', 'Gün Türü', 'Odak', 'Hedef (Saat)', 'Gerçekleşen (Saat)', 'Fark', 'Durum', 'Not'].map(csvCell).join(';'));
+          state.dailyLogs.forEach(d => {
+            const m = computeDailyRowMetrics(d);
+            lines.push([formatTRDate(d.tarih), d.gun, d.gunTuru, d.odak, fmtNum(m.hedef, 1), fmtNum(d.gerceklesen, 2), fmtNum(m.fark, 2), m.durum, d.not].map(csvCell).join(';'));
+          });
+        } else {
+          filename = `Gunluk_ve_Haftalik_2s_Plan_${getTodayISO()}.csv`;
+          lines.push(['Gün', 'Saat Aralığı', 'Ders', 'Kategori', 'Çalışma İçeriği', 'Süre (Saat)', 'Durum', 'Not'].map(csvCell).join(';'));
+          getSortedWeeklyBlocks().forEach(b => {
+            lines.push([b.gun, b.saatAraligi, b.ders, b.kategori, b.icerik, fmtNum(b.sure, 1), b.durum, b.not].map(csvCell).join(';'));
+          });
+        }
+
+        const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+        triggerDownload(blob, filename);
+        showToast(`Excel uyumlu CSV indirildi: ${filename}`, 'success');
+      } catch (err) {
+        showToast('CSV dışa aktarılırken hata oluştu.', 'error');
+      }
+    }
+
+    /* ========================================================================
+       AGGREGATIONS & COMPUTATIONS
+       ======================================================================== */
+    function getSortedWeeklyBlocks() {
+      return [...state.weeklyBlocks].sort((a, b) => {
+        const dDiff = DAYS_ORDER.indexOf(a.gun) - DAYS_ORDER.indexOf(b.gun);
+        if (dDiff !== 0) return dDiff;
+        return (a.saatAraligi || '').localeCompare(b.saatAraligi || '');
+      });
+    }
+
+    function computeWeeklyStats() {
+      const categories = {
+        'Alttan Ders': { count: 0, hours: 0 },
+        'Dönem Dersi': { count: 0, hours: 0 },
+        'LSK (Bonus Quiz)': { count: 0, hours: 0 },
+        'Praktikum': { count: 0, hours: 0 }
+      };
+
+      const courses = {};
+      const days = {};
+      const dayBlocksCount = {};
+      const dayCompletedCount = {};
+      const dayCompletedHours = {};
+      const dayLab = {};
+
+      DAYS_ORDER.forEach(d => {
+        days[d] = 0;
+        dayBlocksCount[d] = 0;
+        dayCompletedCount[d] = 0;
+        dayCompletedHours[d] = 0;
+        dayLab[d] = false;
+      });
+
+      let totalHours = 0;
+      let completedHours = 0;
+      let totalBlocks = 0;
+      let completedBlocks = 0;
+      let alttanCombinedHours = 0;
+      let alttanCombinedBlocks = 0;
+
+      state.weeklyBlocks.forEach(b => {
+        const hrs = Math.max(0, Number(b.sure) || 0);
+        if (b.kategori === 'Sabit Lab') {
+          if (dayLab[b.gun] !== undefined) dayLab[b.gun] = true;
+          return;
+        }
+        if (b.kategori === 'Boş / Tampon Gün' && hrs === 0) return;
+
+        if (hrs > 0) {
+          totalBlocks += 1;
+          totalHours += hrs;
+          if (days[b.gun] !== undefined) {
+            days[b.gun] += hrs;
+            dayBlocksCount[b.gun] += 1;
+          }
+          if (b.durum === 'Tamamlandı') {
+            completedBlocks += 1;
+            completedHours += hrs;
+            if (dayCompletedCount[b.gun] !== undefined) {
+              dayCompletedCount[b.gun] += 1;
+              dayCompletedHours[b.gun] += hrs;
+            }
+          }
+          if (categories[b.kategori]) {
+            categories[b.kategori].count += 1;
+            categories[b.kategori].hours += hrs;
+          }
+          if (isAlttanCourseBlock(b)) {
+            alttanCombinedHours += hrs;
+            alttanCombinedBlocks += 1;
+          }
+
+          const cName = extractCourseName(b.ders);
+          if (!courses[cName]) {
+            courses[cName] = {
+              name: cName,
+              hours: 0,
+              blocks: 0,
+              isAlttan: isAlttanCourseBlock(b),
+              isPrak: b.kategori === 'Praktikum'
+            };
+          }
+          courses[cName].hours += hrs;
+          courses[cName].blocks += 1;
+          if (isAlttanCourseBlock(b)) courses[cName].isAlttan = true;
+        }
+      });
+
+      const activeDaysCount = DAYS_ORDER.filter(d => days[d] > 0).length || 6;
+      const dailyAvg = totalHours / activeDaysCount;
+      const alttanPct = totalHours > 0 ? (alttanCombinedHours / totalHours) * 100 : 0;
+      const courseList = Object.values(courses).sort((a, b) => b.hours - a.hours);
+
+      return {
+        categories,
+        courseList,
+        days,
+        dayBlocksCount,
+        dayCompletedCount,
+        dayCompletedHours,
+        dayLab,
+        totalHours,
+        completedHours,
+        totalBlocks,
+        completedBlocks,
+        activeDaysCount,
+        dailyAvg,
+        alttanCombinedHours,
+        alttanCombinedBlocks,
+        alttanPct
+      };
+    }
+
+    function getTargetHoursForWeekday(dayName) {
+      const stats = computeWeeklyStats();
+      return stats.days[dayName] || 0;
+    }
+
+    function computeDailyRowMetrics(row) {
+      const isRest = row.gunTuru === 'Boş / Tampon Gün';
+      const planTarget = getTargetHoursForWeekday(row.gun);
+      const hedef = isRest ? 0 : (planTarget > 0 ? planTarget : 6.0);
+      const gercek = Math.max(0, Number(row.gerceklesen) || 0);
+      const fark = gercek - hedef;
+      let durum = 'Eksik';
+      if (isRest) {
+        durum = gercek > 0 ? 'Telafi Yapıldı' : 'Dinlenme';
+      } else if (gercek >= hedef) {
+        durum = 'Hedef Tuttu';
+      } else if (gercek > 0) {
+        durum = 'Kısmi';
+      }
+      return { hedef, gercek, fark, durum };
+    }
+
+    /* ========================================================================
+       INLINE SVG CHARTS (Zero External Libraries)
+       ======================================================================== */
+    function renderCourseBarChartSvg(stats) {
+      const items = stats.courseList.length
+        ? stats.courseList.map(c => ({
+            label: c.name,
+            hours: c.hours,
+            blocks: c.blocks,
+            color: c.isAlttan ? 'var(--chart-alttan)' : (c.isPrak ? 'var(--chart-prak)' : 'var(--chart-donem)')
+          }))
+        : [{ label: 'Veri Yok', hours: 0, blocks: 0, color: 'var(--chart-rest)' }];
+
+      const maxVal = Math.max(10, ...items.map(i => i.hours)) * 1.28;
+      const w = 530;
+      const top = 14, rowH = 38, barH = 22;
+      const h = top + items.length * rowH + 26;
+      const left = 128, right = 110;
+      const plotW = w - left - right;
+
+      let gridHtml = '';
+      for (let g = 0; g <= 4; g++) {
+        const val = (maxVal / 4) * g;
+        const x = left + (plotW / 4) * g;
+        gridHtml += `<line x1="${x.toFixed(1)}" y1="${top - 4}" x2="${x.toFixed(1)}" y2="${top + rowH * items.length - 6}" stroke="var(--chart-grid)" stroke-dasharray="3,3" stroke-width="1"/>`;
+        gridHtml += `<text x="${x.toFixed(1)}" y="${top + rowH * items.length + 12}" text-anchor="middle" fill="var(--text-muted)" font-size="11">${val.toFixed(0)}s</text>`;
+      }
+
+      let barsHtml = '';
+      items.forEach((it, idx) => {
+        const y = top + idx * rowH;
+        const bw = Math.max(3, (it.hours / maxVal) * plotW);
+        const pct = stats.totalHours > 0 ? ((it.hours / stats.totalHours) * 100).toFixed(1) : '0.0';
+        barsHtml += `
+          <text x="${left - 10}" y="${y + barH / 2 + 4}" text-anchor="end" fill="var(--text-primary)" font-size="11.5" font-weight="700">${escapeHtml(it.label)}</text>
+          <rect x="${left}" y="${y}" width="${plotW}" height="${barH}" rx="6" fill="var(--bg-subtle)"/>
+          <rect x="${left}" y="${y}" width="${bw.toFixed(1)}" height="${barH}" rx="6" fill="${it.color}"/>
+          <text x="${(left + bw + 7).toFixed(1)}" y="${y + barH / 2 + 4}" fill="var(--text-primary)" font-size="11" font-weight="700">${fmtNum(it.hours, 1)}s (${it.blocks}×2s • %${pct.replace('.', ',')})</text>
+        `;
+      });
+
+      return `
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block;" role="img" aria-label="Ders Bazlı Haftalık Saat Dağılımı">
+          ${gridHtml}
+          ${barsHtml}
+        </svg>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:0.75rem;color:var(--text-muted);">
+          <span><strong style="color:var(--chart-alttan);">&#9632;</strong> Alttan Ders (ET 1, MMET, İNFO 1, Praktikum İnfo)</span>
+          <span><strong style="color:var(--chart-donem);">&#9632;</strong> Dönem Dersi (HÖMA 3, ET 3)</span>
+          <span><strong style="color:var(--chart-prak);">&#9632;</strong> Praktikum 3</span>
+        </div>
+      `;
+    }
+
+    function renderDailyBarChartSvg(stats) {
+      const shortDays = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+      const vals = DAYS_ORDER.map(d => stats.days[d] || 0);
+      const maxVal = Math.max(10, ...vals);
+      const w = 530, h = 246;
+      const left = 38, right = 16, top = 28, bottom = 46;
+      const plotW = w - left - right;
+      const plotH = h - top - bottom;
+
+      let gridHtml = '';
+      for (let i = 0; i <= 5; i++) {
+        const val = (maxVal / 5) * i;
+        const y = top + plotH - (val / maxVal) * plotH;
+        gridHtml += `<line x1="${left}" y1="${y.toFixed(1)}" x2="${w - right}" y2="${y.toFixed(1)}" stroke="var(--chart-grid)" stroke-width="1"/>`;
+        gridHtml += `<text x="${left - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--text-muted)" font-size="11">${val.toFixed(0)}s</text>`;
+      }
+
+      const slotW = plotW / 7;
+      const barW = Math.min(40, slotW * 0.56);
+      let barsHtml = '';
+
+      vals.forEach((v, idx) => {
+        const dayName = DAYS_ORDER[idx];
+        const hasLab = !!stats.dayLab[dayName];
+        const bCount = stats.dayBlocksCount[dayName] || 0;
+        const cx = left + slotW * idx + slotW / 2;
+        const bh = (v / maxVal) * plotH;
+        const y = top + plotH - bh;
+        const color = v === 0 ? 'var(--chart-rest)' : (v >= 8 ? 'var(--chart-ok)' : '#0284C7');
+
+        barsHtml += `
+          <rect x="${(cx - barW / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(2, bh).toFixed(1)}" rx="6" fill="${color}"/>
+          <text x="${cx.toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="700">${v > 0 ? `${fmtNum(v, 0)}s (${bCount}×2s)` : '0s'}</text>
+          <text x="${cx.toFixed(1)}" y="${h - 24}" text-anchor="middle" fill="var(--text-secondary)" font-size="12" font-weight="700">${shortDays[idx]}</text>
+          ${hasLab ? `<text x="${cx.toFixed(1)}" y="${h - 8}" text-anchor="middle" fill="#0F766E" font-size="9.5" font-weight="700">+2s Lab</text>` : ''}
+        `;
+      });
+
+      const avgY = top + plotH - (stats.dailyAvg / maxVal) * plotH;
+      const avgLine = `
+        <line x1="${left}" y1="${avgY.toFixed(1)}" x2="${w - right}" y2="${avgY.toFixed(1)}" stroke="#E11D48" stroke-width="1.8" stroke-dasharray="6,4"/>
+        <rect x="${w - right - 104}" y="${(avgY - 19).toFixed(1)}" width="102" height="17" rx="5" fill="#E11D48"/>
+        <text x="${w - right - 53}" y="${(avgY - 7).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-size="10.2" font-weight="700">Ort: ${fmtNum(stats.dailyAvg, 1)}s/gün</text>
+      `;
+
+      return `
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block;" role="img" aria-label="Günlere Göre 2 Saatlik Blok Dağılımı">
+          ${gridHtml}
+          ${barsHtml}
+          ${avgLine}
+        </svg>
+      `;
+    }
+
+    /* ========================================================================
+       TAB 1: GÜNLÜK ÇALIŞMA PLANI (NEW PRIMARY VIEW!)
+       ======================================================================== */
+    function renderDailyPlan() {
+      const stats = computeWeeklyStats();
+      const todayTR = getTodayWeekdayTR();
+      const selDay = DAYS_ORDER.includes(uiFilters.selectedDay) ? uiFilters.selectedDay : todayTR;
+
+      const dayBlocks = getSortedWeeklyBlocks().filter(b => b.gun === selDay);
+      const dayTotalHours = stats.days[selDay] || 0;
+      const dayDoneHours = stats.dayCompletedHours[selDay] || 0;
+      const dayPct = dayTotalHours > 0 ? Math.min(100, (dayDoneHours / dayTotalHours) * 100) : 0;
+      const hasLab = !!stats.dayLab[selDay];
+
+      // HÖMA 3 rule indicator for selected day
+      const homaOnDay = dayBlocks.filter(b => isHoma3Text(b.ders));
+      const isForbiddenDay = isHoma3ForbiddenDay(selDay);
+      let homaStatusHtml = '';
+      if (isForbiddenDay) {
+        if (homaOnDay.length === 0) {
+          homaStatusHtml = `<span class="rule-banner-ok">&#10003; HÖMA 3 Kuralı Aktif: Bugün (${selDay}) HÖMA 3 yok</span>`;
+        } else {
+          homaStatusHtml = `<span class="rule-banner-warn">&#9888; HÖMA 3 Kural İhlali: ${selDay} gününde HÖMA 3 bloğu var!</span>`;
+        }
+      } else {
+        homaStatusHtml = `<span class="badge badge-donem">HÖMA 3 Penceresi (Pzt–Çar) &bull; Bugün ${homaOnDay.length} blok (${fmtNum(homaOnDay.reduce((s, x) => s + (Number(x.sure) || 0), 0), 1)}s)</span>`;
+      }
+
+      const dayPillsHtml = DAYS_ORDER.map(d => {
+        const hrs = stats.days[d] || 0;
+        const cnt = stats.dayBlocksCount[d] || 0;
+        const done = stats.dayCompletedCount[d] || 0;
+        const lab = stats.dayLab[d];
+        const isToday = d === todayTR;
+        const isActive = d === selDay;
+        return `
+          <button type="button" class="day-pill-card ${isActive ? 'active' : ''}" data-select-day="${d}">
+            <div class="day-pill-top">
+              <span class="day-pill-name">${d}</span>
+              ${isToday ? '<span class="badge badge-lab" style="padding:1px 6px;font-size:0.66rem;">Bugün</span>' : ''}
+            </div>
+            <div class="day-pill-meta">
+              ${hrs > 0 ? `${fmtNum(hrs, 0)}s (${done}/${cnt} blok)` : 'Boş / Tampon'}
+              ${lab ? ' +Lab' : ''}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const cardsHtml = dayBlocks.length
+        ? dayBlocks.map(b => {
+            const isLab = b.kategori === 'Sabit Lab';
+            const isRest = b.kategori === 'Boş / Tampon Gün' || (!isLab && Number(b.sure) === 0);
+            const isDone = b.durum === 'Tamamlandı';
+            const isDeferred = b.durum === 'Telafiye Alındı';
+            const catCls = getCategoryCardClass(b.kategori);
+            const homaViolation = isHoma3Text(b.ders) && isHoma3ForbiddenDay(b.gun);
+
+            return `
+              <article class="timeline-card ${catCls} ${isDone ? 'is-done' : ''}" data-block-id="${b.id}">
+                <div class="tl-time-box">
+                  <div class="tl-time">${escapeHtml(b.saatAraligi)}</div>
+                  ${isLab
+                    ? `<span class="badge badge-lab">Sabit 2,0s Lab</span>`
+                    : (isRest
+                        ? `<span class="badge badge-bos">Dinlenme / Telafi</span>`
+                        : `<span class="badge badge-bos">${fmtNum(b.sure, 1)} Saatlik Blok</span>`
+                      )
+                  }
+                  <span class="badge ${getStatusBadgeClass(b.durum)}">${escapeHtml(b.durum)}</span>
+                </div>
+
+                <div class="tl-main">
+                  <div class="tl-header-row">
+                    <span class="tl-course ${isDone ? 'done-strike' : ''}">${escapeHtml(b.ders)}</span>
+                    <span class="badge ${getCategoryBadgeClass(b.kategori)}">${escapeHtml(b.kategori)}</span>
+                    ${homaViolation ? '<span class="badge badge-alttan">&#9888; Perşembe Sonrası HÖMA 3!</span>' : ''}
+                  </div>
+                  <p class="tl-desc">${escapeHtml(b.icerik)}</p>
+                  <div class="tl-note-row">
+                    <input type="text" class="tl-note-input dp-inline-note" value="${escapeHtml(b.not)}" placeholder="Günlük not / çözülen sorular / eksik konular ekle..." aria-label="Blok notu" />
+                  </div>
+                </div>
+
+                <div class="tl-actions">
+                  ${!isRest ? `
+                    <label class="tl-check-label ${isDone ? 'checked' : ''}">
+                      <input type="checkbox" class="dp-toggle-done" ${isDone ? 'checked' : ''} />
+                      <span>${isDone ? 'Tamamlandı' : 'Tamamlandı İşaretle'}</span>
+                    </label>
+                  ` : ''}
+                  ${!isRest && !isLab ? `
+                    <button type="button" class="btn btn-primary btn-sm dp-start-2h">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                      <span>2s Zamanlayıcıyı Başlat</span>
+                    </button>
+                    <div style="display:flex;gap:6px;">
+                      <button type="button" class="btn ${isDeferred ? 'btn-amber-soft' : 'btn-outline'} btn-sm dp-defer" style="flex:1;">
+                        ${isDeferred ? 'Telafide' : 'Telafiye Al'}
+                      </button>
+                      <button type="button" class="btn btn-outline btn-sm wb-edit">Düzenle</button>
+                    </div>
+                  ` : `
+                    <button type="button" class="btn btn-outline btn-sm wb-edit">Detayı Düzenle</button>
+                  `}
+                </div>
+              </article>
+            `;
+          }).join('')
+        : `<div class="card" style="text-align:center;padding:34px;color:var(--text-muted);">Bu gün için kayıtlı çalışma bloğu yok.</div>`;
+
+      return `
+        <!-- 7-DAY SELECTOR PILLS -->
+        <section class="day-selector-grid" aria-label="Gün Seçici">
+          ${dayPillsHtml}
+        </section>
+
+        <!-- SELECTED DAY SUMMARY & PROGRESS -->
+        <section class="card" style="margin-bottom:18px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;">
+            <div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+                <h2 class="card-title" style="font-size:1.18rem;">${selDay} Çalışma Planı</h2>
+                ${selDay === todayTR ? '<span class="badge badge-lab">Bugün</span>' : ''}
+                ${hasLab ? '<span class="badge badge-lab">+ 13:45-15:45 Elektro Praktikum 2 (Sabit Lab)</span>' : ''}
+              </div>
+              <p class="card-subtitle" style="margin-top:4px;">
+                ${dayTotalHours > 0
+                  ? `<strong>${fmtNum(dayDoneHours, 1)} / ${fmtNum(dayTotalHours, 1)} Saat Tamamlandı</strong> (%${fmtNum(dayPct, 0)}) &bull; ${stats.dayBlocksCount[selDay]} adet 2 saatlik çalışma bloğu`
+                  : 'Bugün Boş / Tampon Gün — hafta içi aksayan bir 2 saatlik bloğun varsa telafi et, yoksa dinlen!'}
+              </p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              ${homaStatusHtml}
+              <button type="button" class="btn btn-primary btn-sm" id="btn-dp-add-block">+ 2s Blok Ekle</button>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${dayPct.toFixed(1)}%;"></div>
+          </div>
+        </section>
+
+        <!-- 2-HOUR TIMELINE CARDS -->
+        <section class="timeline-list">
+          ${cardsHtml}
+        </section>
+      `;
+    }
+
+    function bindDailyPlanEvents() {
+      document.querySelectorAll('[data-select-day]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          uiFilters.selectedDay = btn.getAttribute('data-select-day');
+          renderActiveTab();
+        });
+      });
+
+      document.querySelectorAll('.dp-toggle-done').forEach(chk => {
+        chk.addEventListener('change', (e) => {
+          const id = e.target.closest('[data-block-id]').getAttribute('data-block-id');
+          const b = state.weeklyBlocks.find(x => x.id === id);
+          if (!b) return;
+          b.durum = e.target.checked ? 'Tamamlandı' : 'Bekliyor';
+          saveState();
+          renderActiveTab();
+          if (e.target.checked) showToast(`"${b.ders}" bloğu tamamlandı!`, 'success');
+        });
+      });
+
+      document.querySelectorAll('.dp-defer').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = e.target.closest('[data-block-id]').getAttribute('data-block-id');
+          const b = state.weeklyBlocks.find(x => x.id === id);
+          if (!b) return;
+          b.durum = b.durum === 'Telafiye Alındı' ? 'Bekliyor' : 'Telafiye Alındı';
+          saveState();
+          renderActiveTab();
+          showToast(b.durum === 'Telafiye Alındı' ? `"${b.ders}" Pazar telafi listesine alındı.` : `"${b.ders}" tekrar Bekliyor yapıldı.`, 'info');
+        });
+      });
+
+      document.querySelectorAll('.dp-inline-note').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          const id = e.target.closest('[data-block-id]').getAttribute('data-block-id');
+          const b = state.weeklyBlocks.find(x => x.id === id);
+          if (!b) return;
+          b.not = e.target.value;
+          saveState();
+          showToast('Günlük not kaydedildi.', 'success');
+        });
+      });
+
+      document.querySelectorAll('.dp-start-2h').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = e.target.closest('[data-block-id]').getAttribute('data-block-id');
+          launchTimerForBlock(id);
+        });
+      });
+
+      document.querySelectorAll('.wb-edit').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = e.target.closest('[data-block-id]').getAttribute('data-block-id');
+          const b = state.weeklyBlocks.find(x => x.id === id);
+          if (b) openBlockModal(b);
+        });
+      });
+
+      const addBtn = document.getElementById('btn-dp-add-block');
+      if (addBtn) addBtn.addEventListener('click', () => openBlockModal(null, uiFilters.selectedDay));
+    }
+
+    function launchTimerForBlock(blockId) {
+      const b = state.weeklyBlocks.find(x => x.id === blockId);
+      if (!b) return;
+      timer.selectedBlockId = b.id;
+      if (!timer.running) {
+        applyTimerPreset('single120');
+      }
+      switchTab('timer');
+      showToast(`"${b.ders}" (${fmtNum(b.sure, 1)}s) Odak Zamanlayıcıya yüklendi!`, 'success');
+    }
+
+    /* ========================================================================
+       TAB 2: HAFTALIK PLAN (7-Day Kanban Cards & Detailed Table)
+       ======================================================================== */
+    function renderWeekly() {
+      const stats = computeWeeklyStats();
+      const pct = stats.totalHours > 0 ? Math.min(100, (stats.completedHours / stats.totalHours) * 100) : 0;
+      const homaCheck = checkHoma3Rule();
+      const et3MmetCheck = checkEt3MmetRule();
+
+      const allBlocks = getSortedWeeklyBlocks();
+      const uniqueCourses = Array.from(new Set(
+        allBlocks.filter(b => b.kategori !== 'Boş / Tampon Gün').map(b => extractCourseName(b.ders))
+      ));
+
+      const filtered = allBlocks.filter(b => {
+        if (uiFilters.weeklyCategory !== 'Tümü' && b.kategori !== uiFilters.weeklyCategory) return false;
+        if (uiFilters.weeklyCourse !== 'Tümü' && extractCourseName(b.ders) !== uiFilters.weeklyCourse) return false;
+        return true;
+      });
+
+      const cardsHtml = `
+        <div class="week-cards-grid">
+          ${DAYS_ORDER.map(day => {
+            const dayBlocks = filtered.filter(b => b.gun === day);
+            if (!dayBlocks.length && (uiFilters.weeklyCategory !== 'Tümü' || uiFilters.weeklyCourse !== 'Tümü')) return '';
+            const hrs = stats.days[day] || 0;
+            const hasLab = !!stats.dayLab[day];
+            const isForbidden = isHoma3ForbiddenDay(day);
+            const hasHomaViolation = dayBlocks.some(b => isHoma3Text(b.ders) && isForbidden);
+
+            return `
+              <div class="day-card">
+                <div class="day-card-head">
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <strong style="font-size:0.95rem;">${day}</strong>
+                    ${hasLab ? '<span class="badge badge-lab">+2s Lab</span>' : ''}
+                    ${hasHomaViolation ? '<span class="badge badge-alttan">HÖMA 3 UYARI</span>' : (isForbidden ? '<span class="badge badge-bos" style="font-size:0.67rem;">HÖMA 3 Yok</span>' : '')}
+                  </div>
+                  <span class="badge ${hrs > 0 ? 'badge-done' : 'badge-bos'}">
+                    ${hrs > 0 ? `${fmtNum(hrs, 0)}s (${stats.dayBlocksCount[day]}×2s)` : 'Boş Gün'}
+                  </span>
+                </div>
+                ${dayBlocks.length ? dayBlocks.map(b => {
+                  const isLab = b.kategori === 'Sabit Lab';
+                  const isRest = b.kategori === 'Boş / Tampon Gün' || (!isLab && Number(b.sure) === 0);
+                  return `
+                    <div class="block-mini-card ${getCategoryCardClass(b.kategori)}" data-block-id="${b.id}">
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                        <span style="font-size:0.74rem;font-weight:700;color:var(--text-muted);font-variant-numeric:tabular-nums;">${escapeHtml(b.saatAraligi)}</span>
+                        <span class="badge ${getCategoryBadgeClass(b.kategori)}">${isLab ? 'Sabit 2s Lab' : `${escapeHtml(b.kategori)} • ${fmtNum(b.sure, 0)}s`}</span>
+                      </div>
+                      <div style="font-weight:800;font-size:0.88rem;color:var(--text-primary);">${escapeHtml(b.ders)}</div>
+                      <div style="font-size:0.78rem;color:var(--text-secondary);">${escapeHtml(b.icerik)}</div>
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:4px;">
+                        <button type="button" class="badge badge-clickable ${getStatusBadgeClass(b.durum)} wb-cycle-status" title="Durumu değiştirmek için tıkla">${escapeHtml(b.durum)}</button>
+                        <div style="display:flex;gap:4px;">
+                          ${!isRest && !isLab ? `<button type="button" class="btn btn-soft btn-sm wb-start-timer">Başlat</button>` : ''}
+                          <button type="button" class="btn btn-outline btn-sm wb-edit">Düzenle</button>
+                          <button type="button" class="btn btn-danger-ghost btn-sm wb-delete" aria-label="Sil">&times;</button>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join('') : `<p style="font-size:0.8rem;color:var(--text-muted);">Blok yok.</p>`}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      const tableRowsHtml = filtered.length
+        ? filtered.map(b => {
+            const isLab = b.kategori === 'Sabit Lab';
+            const isRest = b.kategori === 'Boş / Tampon Gün' || (!isLab && Number(b.sure) === 0);
+            return `
+              <tr data-block-id="${b.id}" class="${isLab ? 'row-lab' : (isRest ? 'row-rest' : '')}">
+                <td><strong>${escapeHtml(b.gun)}</strong></td>
+                <td style="white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--text-secondary);">${escapeHtml(b.saatAraligi)}</td>
+                <td>
+                  <div style="font-weight:800;">${escapeHtml(b.ders)}</div>
+                  <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">${escapeHtml(b.icerik)}</div>
+                </td>
+                <td><span class="badge ${getCategoryBadgeClass(b.kategori)}">${escapeHtml(b.kategori)}</span></td>
+                <td class="num-right">${isLab ? '<span class="badge badge-lab">Sabit 2,0s Lab</span>' : `<strong>${fmtNum(b.sure, 1)} s</strong>`}</td>
+                <td class="num-center">
+                  <button type="button" class="badge badge-clickable ${getStatusBadgeClass(b.durum)} wb-cycle-status">${escapeHtml(b.durum)}</button>
+                </td>
+                <td style="font-size:0.8rem;color:var(--text-secondary);max-width:190px;">${escapeHtml(b.not)}</td>
+                <td style="white-space:nowrap;">
+                  <div style="display:flex;gap:5px;justify-content:flex-end;">
+                    ${!isRest && !isLab ? `<button type="button" class="btn btn-soft btn-sm wb-start-timer">Başlat</button>` : ''}
+                    <button type="button" class="btn btn-outline btn-sm wb-edit">Düzenle</button>
+                    <button type="button" class="btn btn-danger-ghost btn-sm wb-delete" aria-label="Sil">&times;</button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join('')
+        : `<tr><td colspan="8" style="text-align:center;padding:28px;color:var(--text-muted);">Filtreye uygun çalışma bloğu bulunamadı.</td></tr>`;
+
+      return `
+        <div class="card" style="margin-bottom:16px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
+            <div>
+              <h2 class="card-title">Haftalık Plan — 2 Saatlik Bloklar (${fmtNum(stats.totalHours, 1)}s / Hafta)</h2>
+              <p class="card-subtitle">
+                Tamamlanan: <strong>${fmtNum(stats.completedHours, 1)} / ${fmtNum(stats.totalHours, 1)} s</strong> (${stats.completedBlocks}/${stats.totalBlocks} blok &bull; %${fmtNum(pct, 1)})
+                &bull; ${homaCheck.ok ? '<strong style="color:var(--badge-done-fg);">HÖMA 3 Kuralı: Pzt–Çar &#10003;</strong>' : `<strong style="color:var(--badge-alttan-fg);">HÖMA 3 Uyarısı: ${homaCheck.violations.length} ihlal!</strong>`}
+              </p>
+            </div>
+            <div class="toolbar-group">
+              <div class="segmented" style="padding:3px;">
+                <button type="button" class="${uiFilters.weeklyView === 'cards' ? 'active' : ''}" data-wview="cards" style="padding:5px 11px;font-size:0.78rem;">7 Günlük Kart</button>
+                <button type="button" class="${uiFilters.weeklyView === 'table' ? 'active' : ''}" data-wview="table" style="padding:5px 11px;font-size:0.78rem;">Detaylı Tablo</button>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-swap-rest-day">Boş Günü Değiştir</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-reset-week">Yeni Hafta Başlat</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-add-block">+ 2s Blok Ekle</button>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${pct.toFixed(1)}%;"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <label for="wb-cat-filter" style="font-size:0.8rem;font-weight:700;color:var(--text-muted);">Kategori:</label>
+              <select id="wb-cat-filter" class="cell-select" style="width:auto;">
+                <option value="Tümü" ${uiFilters.weeklyCategory === 'Tümü' ? 'selected' : ''}>Tüm Kategoriler</option>
+                ${BLOCK_CATEGORIES.map(c => `<option value="${c}" ${uiFilters.weeklyCategory === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+
+              <label for="wb-course-filter" style="font-size:0.8rem;font-weight:700;color:var(--text-muted);">Ders:</label>
+              <select id="wb-course-filter" class="cell-select" style="width:auto;">
+                <option value="Tümü" ${uiFilters.weeklyCourse === 'Tümü' ? 'selected' : ''}>Tüm Dersler</option>
+                ${uniqueCourses.map(c => `<option value="${escapeHtml(c)}" ${uiFilters.weeklyCourse === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}
+              </select>
+            </div>
+            <span style="font-size:0.8rem;color:var(--text-muted);">Pzt 8s &bull; Sal 6s (+2s Lab) &bull; Çar 8s &bull; Per 6s &bull; Cum 8s &bull; Cmt 6s &bull; Paz 0s</span>
+          </div>
+
+          ${uiFilters.weeklyView === 'cards' ? cardsHtml : `
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Gün</th>
+                    <th>Saat</th>
+                    <th>Ders &amp; Çalışma İçeriği</th>
+                    <th>Kategori</th>
+                    <th class="num-right">Süre</th>
+                    <th class="num-center">Durum</th>
+                    <th>Not</th>
+                    <th class="num-right">İşlemler</th>
+                  </tr>
+                </thead>
+                <tbody>${tableRowsHtml}</tbody>
+              </table>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function openBlockModal(existingBlock, defaultDay) {
+      const isEdit = !!existingBlock;
+      const b = existingBlock || {
+        gun: defaultDay || 'Pazartesi',
+        saatAraligi: '19:30 - 21:30',
+        ders: '',
+        kategori: 'Alttan Ders',
+        icerik: '',
+        sure: 2.0,
+        durum: 'Bekliyor',
+        not: ''
+      };
+
+      const checkWarningDisplay = (dersVal, gunVal) => (isHoma3Text(dersVal) && isHoma3ForbiddenDay(gunVal));
+
+      openModal(
+        isEdit ? '2 Saatlik Bloğu Düzenle' : 'Yeni 2 Saatlik Blok Ekle',
+        `
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="m-wb-gun">Gün</label>
+              <select id="m-wb-gun" class="cell-select">
+                ${DAYS_ORDER.map(d => `<option value="${d}" ${b.gun === d ? 'selected' : ''}>${d}${isHoma3ForbiddenDay(d) ? ' (HÖMA 3 Yok)' : ''}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="m-wb-saat">Saat Aralığı (2s önerilir)</label>
+              <input id="m-wb-saat" class="cell-input" value="${escapeHtml(b.saatAraligi)}" placeholder="09:00 - 11:00" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="m-wb-ders">Ders Adı</label>
+            <input id="m-wb-ders" class="cell-input" value="${escapeHtml(b.ders)}" placeholder="Örn: ET 1, MMET, İNFO 1, HÖMA 3, ET 3, PRAKTİKUM İNFO" />
+          </div>
+          <div id="homa-rule-modal-warn" class="danger-box" style="display:${checkWarningDisplay(b.ders, b.gun) ? 'block' : 'none'};">
+            &#9888; <strong>HÖMA 3 Kuralı Uyarısı:</strong> HÖMA 3 yalnızca <strong>Perşembe öncesi (Pazartesi, Salı, Çarşamba)</strong> çalışılmalıdır! Perşembe–Pazar günlerine HÖMA 3 eklemen önerilmez.
+          </div>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="m-wb-kat">Kategori</label>
+              <select id="m-wb-kat" class="cell-select">
+                ${BLOCK_CATEGORIES.map(c => `<option value="${c}" ${b.kategori === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="m-wb-sure">Süre (Saat)</label>
+              <input id="m-wb-sure" type="number" step="0.5" min="0" max="6" class="cell-input" value="${b.sure}" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="m-wb-icerik">Çalışma İçeriği / Odak</label>
+            <input id="m-wb-icerik" class="cell-input" value="${escapeHtml(b.icerik)}" placeholder="Örn: Übung soruları ve formül özeti" />
+          </div>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="m-wb-durum">Durum</label>
+              <select id="m-wb-durum" class="cell-select">
+                ${BLOCK_STATUSES.map(s => `<option value="${s}" ${b.durum === s ? 'selected' : ''}>${s}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="m-wb-not">Kişisel Not</label>
+              <input id="m-wb-not" class="cell-input" value="${escapeHtml(b.not)}" placeholder="İsteğe bağlı not" />
+            </div>
+          </div>
+        `,
+        [
+          { label: 'İptal', className: 'btn btn-outline', onClick: closeModal },
+          {
+            label: isEdit ? 'Kaydet' : 'Blok Ekle',
+            className: 'btn btn-primary',
+            onClick: () => {
+              const ders = document.getElementById('m-wb-ders').value.trim();
+              const gun = document.getElementById('m-wb-gun').value;
+              if (!ders) {
+                showToast('Lütfen ders adını gir.', 'warn');
+                return;
+              }
+              const payload = {
+                gun,
+                saatAraligi: document.getElementById('m-wb-saat').value.trim() || 'Tam Gün',
+                ders,
+                kategori: document.getElementById('m-wb-kat').value,
+                icerik: document.getElementById('m-wb-icerik').value.trim(),
+                sure: Math.max(0, parseFloat(document.getElementById('m-wb-sure').value) || 0),
+                durum: document.getElementById('m-wb-durum').value,
+                not: document.getElementById('m-wb-not').value.trim()
+              };
+              if (isEdit) {
+                Object.assign(existingBlock, payload);
+              } else {
+                state.weeklyBlocks.push({ id: uid('wb'), ...payload });
+              }
+              saveState();
+              closeModal();
+              renderActiveTab();
+              if (checkWarningDisplay(ders, gun)) {
+                showToast(`Uyarı: HÖMA 3 bloğu ${gun} gününe eklendi (Pzt–Çar kuralı dışı)!`, 'warn');
+              } else {
+                showToast(isEdit ? 'Çalışma bloğu güncellendi.' : 'Yeni çalışma bloğu eklendi!', 'success');
+              }
+            }
+          }
+        ]
+      );
+
+      const dersInp = document.getElementById('m-wb-ders');
+      const gunSel = document.getElementById('m-wb-gun');
+      const warnBox = document.getElementById('homa-rule-modal-warn');
+      const syncWarn = () => {
+        if (warnBox) warnBox.style.display = checkWarningDisplay(dersInp.value, gunSel.value) ? 'block' : 'none';
+      };
+      if (dersInp) dersInp.addEventListener('input', syncWarn);
+      if (gunSel) gunSel.addEventListener('change', syncWarn);
+    }
+
+    function bindWeeklyEvents() {
+      document.querySelectorAll('[data-wview]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          uiFilters.weeklyView = btn.getAttribute('data-wview');
+          renderActiveTab();
+        });
+      });
+
+      const catEl = document.getElementById('wb-cat-filter');
+      if (catEl) catEl.addEventListener('change', (e) => { uiFilters.weeklyCategory = e.target.value; renderActiveTab(); });
+
+      const crsEl = document.getElementById('wb-course-filter');
+      if (crsEl) crsEl.addEventListener('change', (e) => { uiFilters.weeklyCourse = e.target.value; renderActiveTab(); });
+
+      document.querySelectorAll('.wb-cycle-status').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = e.target.closest('[data-block-id]').getAttribute('data-block-id');
+          const b = state.weeklyBlocks.find(x => x.id === id);
+          if (!b) return;
+          b.durum = BLOCK_STATUSES[(BLOCK_STATUSES.indexOf(b.durum) + 1) % BLOCK_STATUSES.length];
+          saveState();
+          renderActiveTab();
+        });
+      });
+
+      document.querySelectorAll('.wb-start-timer').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = e.target.closest('[data-block-id]').getAttribute('data-block-id');
+          launchTimerForBlock(id);
+        });
+      });
+
+      document.querySelectorAll('.wb-edit').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = e.target.closest('[data-block-id]').getAttribute('data-block-id');
+          const b = state.weeklyBlocks.find(x => x.id === id);
+          if (b) openBlockModal(b);
+        });
+      });
+
+      document.querySelectorAll('.wb-delete').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = e.target.closest('[data-block-id]').getAttribute('data-block-id');
+          const b = state.weeklyBlocks.find(x => x.id === id);
+          if (!b) return;
+          openModal(
+            'Çalışma Bloğunu Sil',
+            `<p style="color:var(--text-secondary);"><strong>${escapeHtml(b.gun)} (${escapeHtml(b.saatAraligi)}) — ${escapeHtml(b.ders)}</strong> bloğunu silmek istediğine emin misin?</p>`,
+            [
+              { label: 'Vazgeç', className: 'btn btn-outline', onClick: closeModal },
+              {
+                label: 'Evet, Sil',
+                className: 'btn btn-primary',
+                onClick: () => {
+                  state.weeklyBlocks = state.weeklyBlocks.filter(x => x.id !== id);
+                  saveState();
+                  closeModal();
+                  renderActiveTab();
+                  showToast('Blok silindi.', 'info');
+                }
+              }
+            ]
+          );
+        });
+      });
+
+      const addBtn = document.getElementById('btn-add-block');
+      if (addBtn) addBtn.addEventListener('click', () => openBlockModal(null));
+
+      const resetWeekBtn = document.getElementById('btn-reset-week');
+      if (resetWeekBtn) {
+        resetWeekBtn.addEventListener('click', () => {
+          openModal(
+            'Yeni Hafta Başlat',
+            `<p style="color:var(--text-secondary);">Haftalık plandaki tüm 2 saatlik blokların durumu <strong>"Bekliyor"</strong> olarak sıfırlanacak. Onaylıyor musun?</p>`,
+            [
+              { label: 'İptal', className: 'btn btn-outline', onClick: closeModal },
+              {
+                label: 'Sıfırla',
+                className: 'btn btn-primary',
+                onClick: () => {
+                  state.weeklyBlocks.forEach(b => { b.durum = 'Bekliyor'; });
+                  saveState();
+                  closeModal();
+                  renderActiveTab();
+                  showToast('Yeni hafta başlatıldı!', 'success');
+                }
+              }
+            ]
+          );
+        });
+      }
+
+      const swapBtn = document.getElementById('btn-swap-rest-day');
+      if (swapBtn) {
+        swapBtn.addEventListener('click', () => {
+          const stats = computeWeeklyStats();
+          const currentRestDay = DAYS_ORDER.find(d => stats.days[d] === 0) || 'Pazar';
+          const options = DAYS_ORDER.filter(d => d !== currentRestDay);
+
+          const wouldViolateHoma = (targetDay) => {
+            const targetHasHoma = state.weeklyBlocks.some(b => b.gun === targetDay && isHoma3Text(b.ders));
+            const restHasHoma = state.weeklyBlocks.some(b => b.gun === currentRestDay && isHoma3Text(b.ders));
+            return (targetHasHoma && isHoma3ForbiddenDay(currentRestDay)) || (restHasHoma && isHoma3ForbiddenDay(targetDay));
+          };
+
+          openModal(
+            'Boş / Tampon Günü Değiştir',
+            `
+              <p style="font-size:0.86rem;color:var(--text-secondary);">
+                Mevcut boş günün: <strong>${currentRestDay}</strong>. Seçeceğin gün ile <strong>${currentRestDay}</strong> gününün bireysel 2 saatlik blokları takas edilir.
+              </p>
+              <div class="form-field">
+                <label for="m-swap-day">Yeni Boş / Tampon Gün</label>
+                <select id="m-swap-day" class="cell-select">
+                  ${options.map(d => `<option value="${d}">${d}${d === 'Salı' ? ' (Sabit Lab Günü!)' : ''}</option>`).join('')}
+                </select>
+              </div>
+              <div id="swap-tuesday-warn" class="warn-box" style="display:${options[0] === 'Salı' ? 'block' : 'none'};">
+                &#9888; Salı günü <strong>13:45–15:45 ELEKTRO PRAKTİKUM 2</strong> sabit laboratuvarı vardır. Sabit lab Salı gününde korunur, yalnızca bireysel bloklar taşınır.
+              </div>
+              <div id="swap-homa-warn" class="danger-box" style="display:${wouldViolateHoma(options[0]) ? 'block' : 'none'};">
+                &#9888; <strong>HÖMA 3 Kuralı Uyarısı:</strong> Bu takas <strong>HÖMA 3</strong> bloğunu <strong>Perşembe–Pazar</strong> aralığına taşıyacak! HÖMA 3'ü Perşembe öncesi tutmak için Perşembe, Cuma veya Cumartesi günlerinden birini seçmen önerilir.
+              </div>
+            `,
+            [
+              { label: 'Vazgeç', className: 'btn btn-outline', onClick: closeModal },
+              {
+                label: 'Günleri Takas Et',
+                className: 'btn btn-primary',
+                onClick: () => {
+                  const targetDay = document.getElementById('m-swap-day').value;
+                  const homaWarned = wouldViolateHoma(targetDay);
+                  state.weeklyBlocks.forEach(b => {
+                    if (b.kategori === 'Sabit Lab') return;
+                    if (b.gun === currentRestDay) b.gun = '__TEMP__';
+                    else if (b.gun === targetDay) b.gun = currentRestDay;
+                  });
+                  state.weeklyBlocks.forEach(b => {
+                    if (b.gun === '__TEMP__') b.gun = targetDay;
+                  });
+                  saveState();
+                  closeModal();
+                  renderActiveTab();
+                  if (homaWarned) {
+                    showToast(`Boş gün ${targetDay} yapıldı — dikkat: HÖMA 3 bloğu Perşembe sonrasına taşındı!`, 'warn');
+                  } else if (targetDay === 'Salı') {
+                    showToast('Boş gün Salı yapıldı. Elektro Praktikum 2 sabit lab Salı gününde korundu.', 'warn');
+                  } else {
+                    showToast(`Yeni boş günün ${targetDay} olarak güncellendi!`, 'success');
+                  }
+                }
+              }
+            ]
+          );
+
+          const sel = document.getElementById('m-swap-day');
+          const tueW = document.getElementById('swap-tuesday-warn');
+          const homaW = document.getElementById('swap-homa-warn');
+          if (sel) {
+            sel.addEventListener('change', () => {
+              if (tueW) tueW.style.display = sel.value === 'Salı' ? 'block' : 'none';
+              if (homaW) homaW.style.display = wouldViolateHoma(sel.value) ? 'block' : 'none';
+            });
+          }
+        });
+      }
+    }
+
+    /* ========================================================================
+       TAB 3: ÖZET & DASHBOARD
+       ======================================================================== */
+    function renderDashboard() {
+      const stats = computeWeeklyStats();
+      const homaCheck = checkHoma3Rule();
+      const alerts = findConsecutiveExamAlerts();
+
+      const upcomingExams = state.exams
+        .map(ex => ({ ex, pr: computeExamPriority(ex) }))
+        .filter(item => item.pr.days >= 0)
+        .sort((a, b) => a.pr.days - b.pr.days);
+
+      const top5 = upcomingExams.slice(0, 5);
+      const catKeys = ['Alttan Ders', 'Dönem Dersi', 'LSK (Bonus Quiz)', 'Praktikum'];
+
+      const catRows = catKeys.map(cat => {
+        const c = stats.categories[cat] || { count: 0, hours: 0 };
+        const share = stats.totalHours > 0 ? (c.hours / stats.totalHours) * 100 : 0;
+        return `
+          <tr>
+            <td><span class="badge ${getCategoryBadgeClass(cat)}">${escapeHtml(cat)}</span></td>
+            <td class="num-center">${c.count} blok</td>
+            <td class="num-right"><strong>${fmtNum(c.hours, 1)} s</strong></td>
+            <td class="num-right">%${fmtNum(share, 1)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const dayRows = DAYS_ORDER.map(day => {
+        const hrs = stats.days[day] || 0;
+        const cnt = stats.dayBlocksCount[day] || 0;
+        const hasLab = !!stats.dayLab[day];
+        const isForbidden = isHoma3ForbiddenDay(day);
+        const homaHere = state.weeklyBlocks.some(b => b.gun === day && isHoma3Text(b.ders));
+
+        return `
+          <tr class="${hrs === 0 ? 'row-rest' : ''}">
+            <td>
+              <strong>${day}</strong>
+              ${hasLab ? '<span class="badge badge-lab" style="margin-left:5px;">+2s Sabit Lab</span>' : ''}
+            </td>
+            <td class="num-center">${cnt > 0 ? `${cnt} × 2s` : '-'}</td>
+            <td class="num-right"><strong>${fmtNum(hrs, 1)} s</strong></td>
+            <td>
+              ${hrs === 0
+                ? '<span class="badge badge-bos">Boş / Tampon</span>'
+                : (homaHere && isForbidden
+                    ? '<span class="badge badge-alttan">HÖMA 3 İhlali!</span>'
+                    : (homaHere ? '<span class="badge badge-donem">HÖMA 3 Aktif</span>' : '<span class="badge badge-done">HÖMA 3 Yok &#10003;</span>')
+                  )
+              }
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const upcomingHtml = top5.length
+        ? top5.map(({ ex, pr }) => {
+            const dayBadgeCls = pr.days <= 14 ? 'badge-alttan' : (pr.days <= 35 ? 'badge-lsk' : 'badge-done');
+            const dayText = pr.days === 0 ? 'BUGÜN!' : `${pr.days} gün kaldı`;
+            return `
+              <div class="upcoming-item">
+                <div style="min-width:0;">
+                  <div style="font-weight:800;font-size:0.9rem;">${escapeHtml(ex.ders)}</div>
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:5px;align-items:center;">
+                    <span class="badge ${getCategoryBadgeClass(ex.kategori)}">${escapeHtml(ex.kategori)}</span>
+                    <span class="badge ${ex.tur === 'LSK (Bonus Quiz)' ? 'badge-lsk' : 'badge-bos'}">${escapeHtml(ex.tur)}</span>
+                    <span style="font-size:0.78rem;color:var(--text-muted);">${formatTRDate(ex.tarih)}</span>
+                  </div>
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;">
+                  <span class="badge ${dayBadgeCls}">${dayText}</span>
+                  <span class="badge ${pr.cls}">${pr.label}</span>
+                </div>
+              </div>
+            `;
+          }).join('')
+        : `<p style="color:var(--text-muted);font-size:0.86rem;">Yaklaşan sınav bulunmuyor.</p>`;
+
+      const alertBannerHtml = alerts.length
+        ? `
+          <section class="alert-banner" aria-label="Kritik Sınav Yoğunluk Uyarıları">
+            <div class="alert-banner-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+              <span>Kritik Sınav &amp; LSK Yoğunluk Uyarıları</span>
+            </div>
+            <div class="alert-items">
+              ${alerts.map(a => `
+                <div class="alert-pill-card">
+                  <span class="badge badge-alttan" style="margin-bottom:6px;">${escapeHtml(a.tag)}</span>
+                  <div><strong>${escapeHtml(a.title)}</strong></div>
+                  <div style="margin-top:3px;">${escapeHtml(a.desc)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        `
+        : '';
+
+      return `
+        ${alertBannerHtml}
+
+        <!-- 4 LIVE KPI CARDS -->
+        <section class="grid-kpi">
+          <div class="kpi-card" style="--kpi-accent:#0F766E;">
+            <div class="kpi-label">
+              <span>Haftalık Net Çalışma</span>
+              <span class="badge badge-lab">${stats.totalBlocks} × 2s Blok</span>
+            </div>
+            <div class="kpi-value-row">
+              <span class="kpi-value">${fmtNum(stats.totalHours, 1)}</span>
+              <span class="kpi-unit">Saat</span>
+            </div>
+            <div class="kpi-foot">Günlük Ortalama: <strong>${fmtNum(stats.dailyAvg, 1)} s/gün</strong> (${stats.activeDaysCount} gün + 1 Boş)</div>
+          </div>
+
+          <div class="kpi-card" style="--kpi-accent:#E11D48;">
+            <div class="kpi-label">
+              <span>Alttan Ders Payı (4 Ders)</span>
+              <span class="badge badge-alttan">Öncelikli</span>
+            </div>
+            <div class="kpi-value-row">
+              <span class="kpi-value">${fmtNum(stats.alttanCombinedHours, 1)} s</span>
+              <span class="kpi-unit">/ %${fmtNum(stats.alttanPct, 1)}</span>
+            </div>
+            <div class="kpi-foot">ET 1 (10s), MMET (8s), İNFO 1 (8s), Praktikum İnfo (2s)</div>
+          </div>
+
+          <div class="kpi-card" style="--kpi-accent:#D97706;">
+            <div class="kpi-label">
+              <span>Yaklaşan Sınav / LSK</span>
+              <span class="badge badge-lsk">${state.exams.length} Kayıtlı</span>
+            </div>
+            <div class="kpi-value-row">
+              <span class="kpi-value">${upcomingExams.length}</span>
+              <span class="kpi-unit">Adet</span>
+            </div>
+            <div class="kpi-foot">${top5.length ? `En yakın: <strong>${top5[0].pr.days === 0 ? 'BUGÜN!' : top5[0].pr.days + ' gün'}</strong> (${escapeHtml(top5[0].ex.ders)})` : 'Yaklaşan sınav yok'}</div>
+          </div>
+
+          <div class="kpi-card" style="--kpi-accent:${homaCheck.ok ? '#16A34A' : '#E11D48'};">
+            <div class="kpi-label">
+              <span>HÖMA 3 Kural Durumu</span>
+              <span class="badge ${homaCheck.ok ? 'badge-done' : 'badge-alttan'}">${homaCheck.ok ? 'Uygun' : 'İhlal'}</span>
+            </div>
+            <div class="kpi-value-row">
+              <span class="kpi-value">${homaCheck.ok ? 'Pzt–Çar ✓' : `${homaCheck.violations.length} İhlal`}</span>
+            </div>
+            <div class="kpi-foot">${homaCheck.ok ? 'Perşembe–Pazar sıfır HÖMA 3 bloğu (3 × 2s = 6s)' : 'Perşembe sonrası HÖMA 3 bloğunu Pzt–Çar içine taşı!'}</div>
+          </div>
+        </section>
+
+        <!-- CHARTS ROW -->
+        <section class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Ders Bazlı Haftalık Saat Dağılımı</h2>
+                <p class="card-subtitle">Tüm çalışma blokları 2,0 saatlik net periyotlar halindedir</p>
+              </div>
+            </div>
+            ${renderCourseBarChartSvg(stats)}
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Günlere Göre 2 Saatlik Blok Dağılımı</h2>
+                <p class="card-subtitle">Haftalık 42,0s net (Ort. 7,0s/gün) &bull; Salı Sabit 2s Lab ayrıca gösterilir</p>
+              </div>
+            </div>
+            ${renderDailyBarChartSvg(stats)}
+          </div>
+        </section>
+
+        <!-- BREAKDOWN TABLES ROW -->
+        <section class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Kategori Dağılım Tablosu</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Kategori</th>
+                    <th class="num-center">2s Blok</th>
+                    <th class="num-right">Toplam Saat</th>
+                    <th class="num-right">Pay %</th>
+                  </tr>
+                </thead>
+                <tbody>${catRows}</tbody>
+                <tfoot>
+                  <tr>
+                    <td>TOPLAM NET ÇALIŞMA</td>
+                    <td class="num-center">${stats.totalBlocks} blok</td>
+                    <td class="num-right">${fmtNum(stats.totalHours, 1)} s</td>
+                    <td class="num-right">%100,0</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Günlük Blok &amp; HÖMA 3 Kural Kontrolü</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Gün</th>
+                    <th class="num-center">Bloklar</th>
+                    <th class="num-right">Net Saat</th>
+                    <th>HÖMA 3 Kontrol</th>
+                  </tr>
+                </thead>
+                <tbody>${dayRows}</tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- UPCOMING EXAMS & SPECIAL COURSES -->
+        <section class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">En Yakın 5 Sınav &amp; LSK</h2>
+                <p class="card-subtitle">Tarihe göre en acil hedefler</p>
+              </div>
+              <button type="button" class="btn btn-soft btn-sm" data-goto-tab="exams">Tüm Takvim (9)</button>
+            </div>
+            <div class="upcoming-list">${upcomingHtml}</div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Praktikum &amp; Sabit Laboratuvar Kuralları</h2>
+                <p class="card-subtitle">Sınav takviminde olmayan uygulama dersleri</p>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="prak-card-item">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+                  <strong>ELEKTRO PRAKTİKUM 2</strong>
+                  <span class="badge badge-lab">Her Salı 13:45–15:45 (Sınavsız)</span>
+                </div>
+                <p style="font-size:0.81rem;color:var(--text-secondary);">Salı günü sabit 2s laboratuvar olarak ayrıldı. Boş gün takasında Salı'da korunur.</p>
+              </div>
+              <div class="prak-card-item">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+                  <strong>PRAKTİKUM İNFO</strong>
+                  <span class="badge badge-alttan">Alttan Ders &bull; Salı 16:30–18:30 (2s)</span>
+                </div>
+                <p style="font-size:0.81rem;color:var(--text-secondary);">Alttan verilen uygulama dersi — hafta başında 2 saatlik kodlama/teslim bloğu ayrıldı.</p>
+              </div>
+              <div class="prak-card-item">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+                  <strong>PRAKTİKUM 3</strong>
+                  <span class="badge badge-prak">Perşembe 14:30–16:30 (2s • Sınavsız)</span>
+                </div>
+                <p style="font-size:0.81rem;color:var(--text-secondary);">Haftada tek parça 2 saatlik çalışma bloğu olarak planlandı.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function bindDashboardEvents() {
+      document.querySelectorAll('[data-goto-tab]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-goto-tab')));
+      });
+    }
+
+    /* ========================================================================
+       TAB 4: SINAV & LSK TAKVİMİ (Full CRUD)
+       ======================================================================== */
+    function renderExams() {
+      const enriched = state.exams.map(ex => ({ ex, pr: computeExamPriority(ex) }));
+
+      let filtered = enriched.filter(({ ex }) => {
+        if (uiFilters.examCategory !== 'Tümü' && ex.kategori !== uiFilters.examCategory) return false;
+        if (uiFilters.examType !== 'Tümü' && ex.tur !== uiFilters.examType) return false;
+        if (uiFilters.examSearch.trim()) {
+          const q = uiFilters.examSearch.toLocaleLowerCase('tr');
+          if (!`${ex.ders} ${ex.not} ${ex.kategori} ${ex.tur}`.toLocaleLowerCase('tr').includes(q)) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (uiFilters.examSort === 'dateAsc') return a.pr.days - b.pr.days;
+        if (uiFilters.examSort === 'dateDesc') return b.pr.days - a.pr.days;
+        if (uiFilters.examSort === 'priority') return a.pr.rank - b.pr.rank || (a.pr.days - b.pr.days);
+        return 0;
+      });
+
+      const alttanCount = state.exams.filter(e => e.kategori === 'Alttan Ders').length;
+      const lskCount = state.exams.filter(e => e.tur === 'LSK (Bonus Quiz)').length;
+      const kritikCount = enriched.filter(i => i.pr.label === 'KRİTİK' || i.pr.label === 'BUGÜN').length;
+      const positiveDays = enriched.filter(i => i.pr.days >= 0).map(i => i.pr.days);
+      const nearestDays = positiveDays.length ? Math.min(...positiveDays) : null;
+
+      const rowsHtml = filtered.length
+        ? filtered.map(({ ex, pr }) => {
+            const daysCls = pr.days < 0 ? 'badge-bos' : (pr.days <= 14 ? 'badge-alttan' : (pr.days <= 35 ? 'badge-lsk' : 'badge-done'));
+            const daysText = pr.days < 0 ? `${Math.abs(pr.days)}g önce` : (pr.days === 0 ? 'BUGÜN!' : `${pr.days} gün`);
+            return `
+              <tr data-exam-id="${ex.id}">
+                <td style="min-width:215px;">
+                  <input type="text" class="cell-input ex-field" data-field="ders" value="${escapeHtml(ex.ders)}" aria-label="Ders Adı" />
+                </td>
+                <td>
+                  <select class="cell-select ex-field" data-field="kategori" aria-label="Kategori">
+                    ${EXAM_CATEGORIES.map(c => `<option value="${c}" ${ex.kategori === c ? 'selected' : ''}>${c}</option>`).join('')}
+                  </select>
+                </td>
+                <td>
+                  <select class="cell-select ex-field" data-field="tur" aria-label="Sınav Türü">
+                    ${EXAM_TYPES.map(t => `<option value="${t}" ${ex.tur === t ? 'selected' : ''}>${t}</option>`).join('')}
+                  </select>
+                </td>
+                <td>
+                  <input type="date" class="cell-input ex-field" data-field="tarih" value="${escapeHtml(ex.tarih)}" aria-label="Tarih" />
+                </td>
+                <td class="num-center"><span class="badge ${daysCls}">${daysText}</span></td>
+                <td class="num-center"><span class="badge ${pr.cls}">${pr.label}</span></td>
+                <td>
+                  <select class="cell-select ex-field" data-field="durum" aria-label="Durum">
+                    ${EXAM_STATUSES.map(s => `<option value="${s}" ${ex.durum === s ? 'selected' : ''}>${s}</option>`).join('')}
+                  </select>
+                </td>
+                <td style="min-width:205px;">
+                  <input type="text" class="cell-input ex-field" data-field="not" value="${escapeHtml(ex.not)}" placeholder="Strateji / not..." aria-label="Not" />
+                </td>
+                <td class="num-center">
+                  <button type="button" class="btn btn-danger-ghost btn-sm ex-delete" title="Sil" aria-label="Sil">&times;</button>
+                </td>
+              </tr>
+            `;
+          }).join('')
+        : `<tr><td colspan="9" style="text-align:center;padding:28px;color:var(--text-muted);">Filtreye uygun sınav bulunamadı.</td></tr>`;
+
+      return `
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Sınav &amp; LSK Takvimi (${state.exams.length} Tarih)</h2>
+              <p class="card-subtitle">Kalan gün ve öncelik (BUGÜN / KRİTİK / YÜKSEK / NORMAL / GEÇTİ) otomatik hesaplanır</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-add-exam">+ Yeni Sınav / LSK Ekle</button>
+          </div>
+
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <input type="search" id="ex-search" class="search-input" placeholder="Ders veya not ara..." value="${escapeHtml(uiFilters.examSearch)}" />
+              <select id="ex-cat-filter" class="cell-select" style="width:auto;">
+                <option value="Tümü" ${uiFilters.examCategory === 'Tümü' ? 'selected' : ''}>Tüm Kategoriler</option>
+                ${EXAM_CATEGORIES.map(c => `<option value="${c}" ${uiFilters.examCategory === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+              <select id="ex-type-filter" class="cell-select" style="width:auto;">
+                <option value="Tümü" ${uiFilters.examType === 'Tümü' ? 'selected' : ''}>Tüm Türler</option>
+                ${EXAM_TYPES.map(t => `<option value="${t}" ${uiFilters.examType === t ? 'selected' : ''}>${t}</option>`).join('')}
+              </select>
+            </div>
+            <div class="toolbar-group">
+              <label for="ex-sort" style="font-size:0.8rem;color:var(--text-muted);font-weight:700;">Sırala:</label>
+              <select id="ex-sort" class="cell-select" style="width:auto;">
+                <option value="dateAsc" ${uiFilters.examSort === 'dateAsc' ? 'selected' : ''}>En Yakın Tarih Önce</option>
+                <option value="dateDesc" ${uiFilters.examSort === 'dateDesc' ? 'selected' : ''}>En Uzak Tarih Önce</option>
+                <option value="priority" ${uiFilters.examSort === 'priority' ? 'selected' : ''}>Önceliğe Göre</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ders / Sınav Adı</th>
+                  <th>Kategori</th>
+                  <th>Sınav Türü</th>
+                  <th>Tarih</th>
+                  <th class="num-center">Kalan Gün</th>
+                  <th class="num-center">Öncelik</th>
+                  <th>Durum</th>
+                  <th>Çalışma Notu</th>
+                  <th class="num-center">Sil</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="9">
+                    <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;">
+                      <span>Toplam: <strong>${state.exams.length}</strong></span>
+                      <span>Alttan Ders Kaydı: <span class="badge badge-alttan">${alttanCount}</span></span>
+                      <span>LSK (Bonus Quiz): <span class="badge badge-lsk">${lskCount}</span></span>
+                      <span>En Yakın: <strong>${nearestDays !== null ? (nearestDays === 0 ? 'BUGÜN!' : nearestDays + ' gün') : '-'}</strong></span>
+                      <span>Acil (Bugün / Kritik): <span class="badge badge-alttan">${kritikCount}</span></span>
+                    </div>
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindExamsEvents() {
+      const searchEl = document.getElementById('ex-search');
+      if (searchEl) {
+        searchEl.addEventListener('input', (e) => {
+          uiFilters.examSearch = e.target.value;
+          renderActiveTab();
+          const ref = document.getElementById('ex-search');
+          if (ref) { ref.focus(); ref.setSelectionRange(ref.value.length, ref.value.length); }
+        });
+      }
+      const catEl = document.getElementById('ex-cat-filter');
+      if (catEl) catEl.addEventListener('change', (e) => { uiFilters.examCategory = e.target.value; renderActiveTab(); });
+      const typeEl = document.getElementById('ex-type-filter');
+      if (typeEl) typeEl.addEventListener('change', (e) => { uiFilters.examType = e.target.value; renderActiveTab(); });
+      const sortEl = document.getElementById('ex-sort');
+      if (sortEl) sortEl.addEventListener('change', (e) => { uiFilters.examSort = e.target.value; renderActiveTab(); });
+
+      document.querySelectorAll('.ex-field').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          const id = e.target.closest('tr[data-exam-id]').getAttribute('data-exam-id');
+          const ex = state.exams.find(x => x.id === id);
+          if (!ex) return;
+          ex[e.target.getAttribute('data-field')] = e.target.value;
+          saveState();
+          renderActiveTab();
+        });
+      });
+
+      document.querySelectorAll('.ex-delete').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = e.target.closest('tr[data-exam-id]').getAttribute('data-exam-id');
+          const ex = state.exams.find(x => x.id === id);
+          if (!ex) return;
+          openModal(
+            'Sınav Kaydını Sil',
+            `<p style="color:var(--text-secondary);"><strong>${escapeHtml(ex.ders)}</strong> kaydını silmek istediğine emin misin?</p>`,
+            [
+              { label: 'Vazgeç', className: 'btn btn-outline', onClick: closeModal },
+              {
+                label: 'Sil',
+                className: 'btn btn-primary',
+                onClick: () => {
+                  state.exams = state.exams.filter(x => x.id !== id);
+                  saveState();
+                  closeModal();
+                  renderActiveTab();
+                  showToast('Sınav kaydı silindi.', 'info');
+                }
+              }
+            ]
+          );
+        });
+      });
+
+      const addBtn = document.getElementById('btn-add-exam');
+      if (addBtn) {
+        addBtn.addEventListener('click', () => {
+          const defDate = toISODate(new Date(Date.now() + 14 * 86400000));
+          openModal(
+            'Yeni Sınav / LSK Ekle',
+            `
+              <div class="form-field">
+                <label for="m-ex-ders">Ders / Sınav Adı</label>
+                <input id="m-ex-ders" class="cell-input" placeholder="Örn: ET 3 — LSK 2" />
+              </div>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="m-ex-kat">Kategori</label>
+                  <select id="m-ex-kat" class="cell-select">
+                    ${EXAM_CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="m-ex-tur">Sınav Türü</label>
+                  <select id="m-ex-tur" class="cell-select">
+                    ${EXAM_TYPES.map(t => `<option value="${t}">${t}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="m-ex-tarih">Tarih</label>
+                  <input id="m-ex-tarih" type="date" class="cell-input" value="${defDate}" />
+                </div>
+                <div class="form-field">
+                  <label for="m-ex-durum">Durum</label>
+                  <select id="m-ex-durum" class="cell-select">
+                    ${EXAM_STATUSES.map(s => `<option value="${s}">${s}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="m-ex-not">Not</label>
+                <input id="m-ex-not" class="cell-input" placeholder="Örn: Çıkmış sorular + formül kağıdı" />
+              </div>
+            `,
+            [
+              { label: 'İptal', className: 'btn btn-outline', onClick: closeModal },
+              {
+                label: 'Takvime Ekle',
+                className: 'btn btn-primary',
+                onClick: () => {
+                  const ders = document.getElementById('m-ex-ders').value.trim();
+                  const tarih = document.getElementById('m-ex-tarih').value;
+                  if (!ders || !tarih) { showToast('Ders adı ve tarih zorunludur.', 'warn'); return; }
+                  state.exams.push({
+                    id: uid('ex'),
+                    ders,
+                    kategori: document.getElementById('m-ex-kat').value,
+                    tur: document.getElementById('m-ex-tur').value,
+                    tarih,
+                    durum: document.getElementById('m-ex-durum').value,
+                    not: document.getElementById('m-ex-not').value.trim()
+                  });
+                  saveState();
+                  closeModal();
+                  renderActiveTab();
+                  showToast('Yeni sınav takvime eklendi!', 'success');
+                }
+              }
+            ]
+          );
+        });
+      }
+    }
+
+    /* ========================================================================
+       TAB 5: GÜNLÜK TAKİP (4-Week Daily Log)
+       ======================================================================== */
+    function renderDailyLog() {
+      const todayISO = getTodayISO();
+      const totalWeeks = Math.ceil(state.dailyLogs.length / 7);
+
+      const examsByDate = {};
+      state.exams.forEach(ex => {
+        if (!examsByDate[ex.tarih]) examsByDate[ex.tarih] = [];
+        examsByDate[ex.tarih].push(ex);
+      });
+
+      let totalTarget = 0, totalActual = 0;
+      state.dailyLogs.forEach(row => {
+        const m = computeDailyRowMetrics(row);
+        totalTarget += m.hedef;
+        totalActual += m.gercek;
+      });
+      const netDiff = totalActual - totalTarget;
+      const compliance = totalTarget > 0 ? Math.min(100, (totalActual / totalTarget) * 100) : 0;
+
+      const weekPills = ['Tümü'];
+      for (let w = 1; w <= totalWeeks; w++) weekPills.push(String(w));
+
+      const filtered = state.dailyLogs.filter((_, idx) => {
+        if (uiFilters.dailyWeek === 'Tümü') return true;
+        return String(Math.floor(idx / 7) + 1) === uiFilters.dailyWeek;
+      });
+
+      const rowsHtml = filtered.map(row => {
+        const m = computeDailyRowMetrics(row);
+        const isToday = row.tarih === todayISO;
+        const isRest = row.gunTuru === 'Boş / Tampon Gün';
+        const diffColor = m.fark > 0 ? '#16A34A' : (m.fark < 0 ? '#E11D48' : 'var(--text-muted)');
+        const dayExams = examsByDate[row.tarih] || [];
+
+        return `
+          <tr data-day-id="${row.id}" class="${isToday ? 'row-today' : (isRest ? 'row-rest' : '')}">
+            <td style="white-space:nowrap;">
+              <strong>${formatTRDate(row.tarih)}</strong>
+              ${isToday ? '<span class="badge badge-lab" style="margin-left:5px;">Bugün</span>' : ''}
+              ${dayExams.map(ex => `<div style="margin-top:4px;"><span class="badge ${ex.tur === 'LSK (Bonus Quiz)' ? 'badge-lsk' : 'badge-alttan'}">${escapeHtml(ex.ders)}</span></div>`).join('')}
+            </td>
+            <td>
+              <strong>${escapeHtml(row.gun)}</strong>
+              ${row.gun === 'Salı' ? '<div style="margin-top:3px;"><span class="badge badge-lab">13:45 Lab</span></div>' : ''}
+            </td>
+            <td>
+              <select class="cell-select dl-field" data-field="gunTuru" aria-label="Gün Türü">
+                ${DAILY_TYPES.map(t => `<option value="${t}" ${row.gunTuru === t ? 'selected' : ''}>${t}</option>`).join('')}
+              </select>
+            </td>
+            <td style="min-width:190px;">
+              <input type="text" class="cell-input dl-field" data-field="odak" value="${escapeHtml(row.odak)}" aria-label="Odak" />
+            </td>
+            <td class="num-right"><strong>${fmtNum(m.hedef, 1)} s</strong></td>
+            <td>
+              <div style="display:flex;align-items:center;gap:5px;">
+                <input type="number" step="0.25" min="0" max="18" class="cell-input cell-num dl-field" data-field="gerceklesen" value="${row.gerceklesen}" aria-label="Gerçekleşen Saat" />
+                <button type="button" class="btn btn-outline btn-sm dl-quick-add" data-add="2" title="1 adet 2 saatlik blok ekle">+2s</button>
+                ${!isRest ? `<button type="button" class="btn btn-soft btn-sm dl-quick-hit" data-target="${m.hedef}" title="Günün hedefini tamamla">${fmtNum(m.hedef, 0)}s Tamam</button>` : ''}
+              </div>
+            </td>
+            <td class="num-right" style="font-weight:700;color:${diffColor};">${m.fark > 0 ? '+' : ''}${fmtNum(m.fark, 2)} s</td>
+            <td class="num-center"><span class="badge ${getStatusBadgeClass(m.durum)}">${m.durum}</span></td>
+            <td style="min-width:165px;">
+              <input type="text" class="cell-input dl-field" data-field="not" value="${escapeHtml(row.not)}" placeholder="Günlük not..." aria-label="Not" />
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      return `
+        <div class="card" style="margin-bottom:16px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px;">
+            <div>
+              <h2 class="card-title">Günlük Takip Çizelgesi (${state.dailyLogs.length} Gün)</h2>
+              <p class="card-subtitle">
+                Günlük hedefler otomatik planlanır (Pzt/Çar/Cum <strong>8s</strong>, Sal/Per/Cmt <strong>6s</strong>, Paz <strong>0s</strong>) &bull;
+                Gerçekleşen: <strong>${fmtNum(totalActual, 2)} / ${fmtNum(totalTarget, 1)} s</strong>
+              </p>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="badge ${compliance >= 85 ? 'badge-done' : (compliance >= 50 ? 'badge-lsk' : 'badge-donem')}" style="font-size:0.84rem;padding:6px 12px;">
+                Uyum: %${fmtNum(compliance, 1)}
+              </span>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-add-week">+ 1 Hafta Ekle</button>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${compliance.toFixed(1)}%;"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="filter-pills">
+            ${weekPills.map(w => `
+              <button type="button" class="pill-btn ${uiFilters.dailyWeek === w ? 'active' : ''}" data-dweek="${w}">
+                ${w === 'Tümü' ? 'Tüm Günler' : `${w}. Hafta`}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tarih &amp; Sınav</th>
+                  <th>Gün</th>
+                  <th>Gün Türü</th>
+                  <th>Günlük Odak</th>
+                  <th class="num-right">Hedef</th>
+                  <th>Gerçekleşen (Saat)</th>
+                  <th class="num-right">Fark</th>
+                  <th class="num-center">Durum</th>
+                  <th>Not</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="4">GENEL TOPLAM (${state.dailyLogs.length} Gün)</td>
+                  <td class="num-right">${fmtNum(totalTarget, 1)} s</td>
+                  <td><strong>${fmtNum(totalActual, 2)} s</strong></td>
+                  <td class="num-right">${netDiff > 0 ? '+' : ''}${fmtNum(netDiff, 2)} s</td>
+                  <td class="num-center">%${fmtNum(compliance, 1)}</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindDailyLogEvents() {
+      document.querySelectorAll('[data-dweek]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          uiFilters.dailyWeek = btn.getAttribute('data-dweek');
+          renderActiveTab();
+        });
+      });
+
+      document.querySelectorAll('.dl-field').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          const id = e.target.closest('tr[data-day-id]').getAttribute('data-day-id');
+          const field = e.target.getAttribute('data-field');
+          const row = state.dailyLogs.find(x => x.id === id);
+          if (!row) return;
+          row[field] = field === 'gerceklesen' ? Math.max(0, Math.min(24, parseFloat(e.target.value) || 0)) : e.target.value;
+          saveState();
+          renderActiveTab();
+        });
+      });
+
+      document.querySelectorAll('.dl-quick-add').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = e.target.closest('tr[data-day-id]').getAttribute('data-day-id');
+          const row = state.dailyLogs.find(x => x.id === id);
+          if (!row) return;
+          const add = parseFloat(btn.getAttribute('data-add')) || 2.0;
+          row.gerceklesen = Math.round(((Number(row.gerceklesen) || 0) + add) * 100) / 100;
+          saveState();
+          renderActiveTab();
+          showToast(`${formatTRDate(row.tarih)} gününe +${fmtNum(add, 0)}s (1 blok) eklendi!`, 'success');
+        });
+      });
+
+      document.querySelectorAll('.dl-quick-hit').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = e.target.closest('tr[data-day-id]').getAttribute('data-day-id');
+          const row = state.dailyLogs.find(x => x.id === id);
+          if (!row) return;
+          const t = parseFloat(btn.getAttribute('data-target')) || 6.0;
+          row.gerceklesen = t;
+          saveState();
+          renderActiveTab();
+          showToast(`${formatTRDate(row.tarih)} için ${fmtNum(t, 0)}s hedefi tamamlandı!`, 'success');
+        });
+      });
+
+      const addWeekBtn = document.getElementById('btn-add-week');
+      if (addWeekBtn) {
+        addWeekBtn.addEventListener('click', () => {
+          const last = state.dailyLogs[state.dailyLogs.length - 1];
+          const baseDate = last ? parseISODate(last.tarih) : new Date();
+          for (let i = 1; i <= 7; i++) {
+            const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate() + i);
+            const iso = toISODate(d);
+            const dayName = JS_DAY_TO_TR[d.getDay()];
+            const isSunday = dayName === 'Pazar';
+            const dayExams = state.exams.filter(ex => ex.tarih === iso);
+            let gunTuru = isSunday ? 'Boş / Tampon Gün' : 'Çalışma Günü';
+            let odak = isSunday ? 'Boş / Tampon Gün (Dinlenme veya Telafi)' : `${dayName} 2 Saatlik Bloklar`;
+
+            if (dayExams.length) {
+              gunTuru = dayExams.some(e => e.tur === 'Klausur (Ana Sınav)') ? 'Klausur Günü' : 'LSK Günü';
+              odak = dayExams.map(e => e.ders).join(' + ');
+            }
+            state.dailyLogs.push({ id: 'day_' + iso + '_' + i, tarih: iso, gun: dayName, gunTuru, odak, gerceklesen: 0, not: '' });
+          }
+          saveState();
+          renderActiveTab();
+          showToast('Günlük Takibe +1 hafta (7 gün) eklendi.', 'success');
+        });
+      }
+    }
+
+    /* ========================================================================
+       TAB 6: 2 SAATLİK BLOK ODAK ZAMANLAYICISI
+       ======================================================================== */
+    function applyTimerPreset(presetKey) {
+      pauseTimer();
+      timer.presetMode = presetKey;
+      timer.phaseIndex = 0;
+
+      if (presetKey === 'single120') {
+        timer.phases = [{ label: '120 dk Tek Blok', seconds: 120 * 60, isBreak: false }];
+      } else if (presetKey === 'split2x50') {
+        timer.phases = [
+          { label: '1. Etap Odak (50 dk)', seconds: 50 * 60, isBreak: false },
+          { label: 'Ara Mola (10 dk)',    seconds: 10 * 60, isBreak: true },
+          { label: '2. Etap Odak (50 dk)', seconds: 50 * 60, isBreak: false }
+        ];
+      } else if (presetKey === 'pomo25') {
+        timer.phases = [
+          { label: 'Pomodoro Odak (25 dk)', seconds: 25 * 60, isBreak: false },
+          { label: 'Kısa Mola (5 dk)',      seconds: 5 * 60,  isBreak: true }
+        ];
+      } else {
+        timer.phases = [{ label: 'Serbest Kronometre', seconds: 0, isBreak: false }];
+      }
+
+      timer.remainingSeconds = timer.phases[0].seconds;
+    }
+
+    function playChime() {
+      if (!timer.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          const t0 = ctx.currentTime + idx * 0.14;
+          gain.gain.setValueAtTime(0.001, t0);
+          gain.gain.exponentialRampToValueAtTime(0.18, t0 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.55);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t0);
+          osc.stop(t0 + 0.58);
+        });
+      } catch (e) {
+        console.warn('Audio chime skipped:', e);
+      }
+    }
+
+    function updateNavTimerPill() {
+      const pill = document.getElementById('nav-timer-pill');
+      const displaySec = timer.presetMode === 'stopwatch' ? timer.elapsedStudySeconds : timer.remainingSeconds;
+      if (pill) {
+        if (timer.running) {
+          pill.style.display = 'inline-flex';
+          pill.textContent = formatClock(displaySec);
+        } else {
+          pill.style.display = 'none';
+        }
+      }
+      document.title = timer.running
+        ? `[${formatClock(displaySec)}] Sınav & LSK Çalışma Programı`
+        : 'Sınav & LSK Çalışma Programı v3';
+    }
+
+    function tickTimer() {
+      const now = Date.now();
+      const delta = Math.max(1, Math.round((now - (timer.lastTickAt || now)) / 1000));
+      timer.lastTickAt = now;
+
+      const curPhase = timer.phases[timer.phaseIndex] || timer.phases[0];
+      if (!curPhase.isBreak) {
+        timer.elapsedStudySeconds += delta;
+      }
+
+      if (timer.presetMode !== 'stopwatch') {
+        timer.remainingSeconds = Math.max(0, timer.remainingSeconds - delta);
+        if (timer.remainingSeconds === 0) {
+          playChime();
+          if (timer.phaseIndex < timer.phases.length - 1) {
+            timer.phaseIndex += 1;
+            const nextPhase = timer.phases[timer.phaseIndex];
+            timer.remainingSeconds = nextPhase.seconds;
+            showToast(`Yeni aşama başladı: ${nextPhase.label}`, 'info');
+            if (activeTab === 'timer') renderActiveTab();
+          } else {
+            pauseTimer();
+            showToast('2 saatlik odak oturumu tamamlandı! Bugünkü Takibe İşle butonuna basabilirsin.', 'success');
+          }
+        }
+      }
+
+      updateNavTimerPill();
+      if (activeTab === 'timer') updateTimerLiveNodes();
+    }
+
+    function startTimer() {
+      if (timer.running) return;
+      if (timer.presetMode !== 'stopwatch' && timer.remainingSeconds <= 0) {
+        timer.phaseIndex = 0;
+        timer.remainingSeconds = timer.phases[0].seconds;
+      }
+      timer.running = true;
+      timer.lastTickAt = Date.now();
+      timer.intervalId = setInterval(tickTimer, 1000);
+      updateNavTimerPill();
+      if (activeTab === 'timer') renderActiveTab();
+    }
+
+    function pauseTimer() {
+      timer.running = false;
+      if (timer.intervalId) { clearInterval(timer.intervalId); timer.intervalId = null; }
+      updateNavTimerPill();
+      if (activeTab === 'timer') renderActiveTab();
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      timer.elapsedStudySeconds = 0;
+      timer.phaseIndex = 0;
+      timer.remainingSeconds = timer.phases[0].seconds;
+      if (activeTab === 'timer') renderActiveTab();
+    }
+
+    function updateTimerLiveNodes() {
+      const clockEl = document.getElementById('timer-clock-text');
+      const ringEl = document.getElementById('timer-progress-circle');
+      const elapsedEl = document.getElementById('timer-elapsed-summary');
+      const curPhase = timer.phases[timer.phaseIndex] || timer.phases[0];
+      const displaySec = timer.presetMode === 'stopwatch' ? timer.elapsedStudySeconds : timer.remainingSeconds;
+
+      if (clockEl) clockEl.textContent = formatClock(displaySec);
+      if (elapsedEl) {
+        const hrs = Math.round((timer.elapsedStudySeconds / 3600) * 4) / 4;
+        elapsedEl.textContent = `${formatClock(timer.elapsedStudySeconds)} (~${fmtNum(hrs, 2)} saat net odak)`;
+      }
+      if (ringEl) {
+        const circ = 2 * Math.PI * 108;
+        let ratio = 0;
+        if (timer.presetMode === 'stopwatch') {
+          ratio = (timer.elapsedStudySeconds % 7200) / 7200;
+        } else {
+          ratio = curPhase.seconds > 0 ? (curPhase.seconds - timer.remainingSeconds) / curPhase.seconds : 0;
+        }
+        ringEl.style.strokeDashoffset = (circ * (1 - Math.min(1, Math.max(0, ratio)))).toFixed(2);
+      }
+    }
+
+    function renderTimer() {
+      const activeBlocks = getSortedWeeklyBlocks().filter(b => b.kategori !== 'Boş / Tampon Gün' && b.kategori !== 'Sabit Lab' && Number(b.sure) > 0);
+      const selectedBlock = activeBlocks.find(b => b.id === timer.selectedBlockId) || null;
+      const curPhase = timer.phases[timer.phaseIndex] || timer.phases[0];
+
+      const groupedOptions = DAYS_ORDER.map(day => {
+        const dayBlocks = activeBlocks.filter(b => b.gun === day);
+        if (!dayBlocks.length) return '';
+        return `<optgroup label="${day}">` +
+          dayBlocks.map(b => `<option value="${b.id}" ${timer.selectedBlockId === b.id ? 'selected' : ''}>${escapeHtml(b.saatAraligi)} — ${escapeHtml(b.ders)} (${fmtNum(b.sure, 0)}s)</option>`).join('') +
+          `</optgroup>`;
+      }).join('');
+
+      const displaySec = timer.presetMode === 'stopwatch' ? timer.elapsedStudySeconds : timer.remainingSeconds;
+      const circ = 2 * Math.PI * 108;
+      let ratio = 0;
+      if (timer.presetMode === 'stopwatch') {
+        ratio = (timer.elapsedStudySeconds % 7200) / 7200;
+      } else {
+        ratio = curPhase.seconds > 0 ? (curPhase.seconds - timer.remainingSeconds) / curPhase.seconds : 0;
+      }
+      const dashOffset = (circ * (1 - Math.min(1, Math.max(0, ratio)))).toFixed(2);
+      const elapsedHrs = Math.round((timer.elapsedStudySeconds / 3600) * 4) / 4;
+      const defaultSaveHrs = elapsedHrs >= 0.25 ? elapsedHrs : (selectedBlock ? Number(selectedBlock.sure) : 2.0);
+      const recentSessions = (state.timerSessions || []).slice(0, 6);
+
+      return `
+        <div class="timer-grid">
+          <!-- LEFT: 2-HOUR BLOCK FOCUS TIMER -->
+          <div class="card timer-display-box">
+            <h2 class="card-title" style="margin-bottom:12px;">2 Saatlik Blok Odak Zamanlayıcısı</h2>
+
+            <div class="preset-row">
+              <button type="button" class="pill-btn ${timer.presetMode === 'single120' ? 'active' : ''}" data-tpreset="single120">120 dk Tek Blok (2s)</button>
+              <button type="button" class="pill-btn ${timer.presetMode === 'split2x50' ? 'active' : ''}" data-tpreset="split2x50">2 × 50 dk (+10 dk Mola)</button>
+              <button type="button" class="pill-btn ${timer.presetMode === 'pomo25' ? 'active' : ''}" data-tpreset="pomo25">25 / 5 Pomodoro</button>
+              <button type="button" class="pill-btn ${timer.presetMode === 'stopwatch' ? 'active' : ''}" data-tpreset="stopwatch">Serbest Kronometre</button>
+            </div>
+
+            ${timer.phases.length > 1 ? `
+              <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:6px;">
+                ${timer.phases.map((p, idx) => `
+                  <span class="badge ${idx === timer.phaseIndex ? (p.isBreak ? 'badge-lsk' : 'badge-lab') : (idx < timer.phaseIndex ? 'badge-done' : 'badge-bos')}">
+                    ${idx + 1}. ${escapeHtml(p.label)}
+                  </span>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            <div class="timer-ring-wrap">
+              <svg width="248" height="248" viewBox="0 0 248 248">
+                <circle cx="124" cy="124" r="108" fill="none" stroke="var(--bg-subtle)" stroke-width="12"/>
+                <circle id="timer-progress-circle" cx="124" cy="124" r="108" fill="none"
+                  stroke="${curPhase.isBreak ? '#D97706' : (timer.running ? '#10B981' : '#0F766E')}"
+                  stroke-width="12" stroke-linecap="round"
+                  stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${dashOffset}"
+                  transform="rotate(-90 124 124)" style="transition:stroke-dashoffset 0.35s linear;"/>
+              </svg>
+              <div class="timer-center-text">
+                <div class="timer-clock" id="timer-clock-text">${formatClock(displaySec)}</div>
+                <div class="timer-mode-label">${escapeHtml(curPhase.label)}</div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:16px;">
+              ${!timer.running
+                ? `<button type="button" class="btn btn-primary" id="btn-timer-start" style="min-width:130px;padding:10px 20px;">Başlat</button>`
+                : `<button type="button" class="btn btn-outline" id="btn-timer-pause" style="min-width:130px;padding:10px 20px;">Duraklat</button>`
+              }
+              <button type="button" class="btn btn-outline" id="btn-timer-reset">Sıfırla</button>
+              <button type="button" class="btn btn-outline" id="btn-timer-sound">${timer.soundEnabled ? 'Ses: Açık' : 'Ses: Kapalı'}</button>
+            </div>
+
+            <div style="font-size:0.83rem;color:var(--text-secondary);background:var(--bg-subtle);padding:9px 14px;border-radius:var(--radius-sm);border:1px solid var(--border-color);">
+              Bu oturumda net odak: <strong id="timer-elapsed-summary">${formatClock(timer.elapsedStudySeconds)} (~${fmtNum(elapsedHrs, 2)} saat)</strong>
+            </div>
+          </div>
+
+          <!-- RIGHT: BLOCK LINK & ONE-CLICK LOG -->
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Çalışma Bloğu &amp; Bugünkü Takibe İşle</h2>
+                  <p class="card-subtitle">Tamamladığın 2 saatlik bloğu tek tıkla Günlük Takibe aktar</p>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div class="form-field">
+                  <label for="timer-block-select">2 Saatlik Blok Seç</label>
+                  <select id="timer-block-select" class="cell-select">
+                    <option value="custom" ${timer.selectedBlockId === 'custom' ? 'selected' : ''}>Serbest Çalışma Oturumu</option>
+                    ${groupedOptions}
+                  </select>
+                </div>
+
+                ${selectedBlock ? `
+                  <div style="padding:11px 13px;background:var(--bg-subtle);border-radius:var(--radius-sm);border:1px solid var(--border-color);font-size:0.83rem;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;">
+                      <span class="badge ${getCategoryBadgeClass(selectedBlock.kategori)}">${escapeHtml(selectedBlock.kategori)}</span>
+                      <span class="badge ${getStatusBadgeClass(selectedBlock.durum)}">${escapeHtml(selectedBlock.durum)}</span>
+                    </div>
+                    <div style="font-weight:800;">${escapeHtml(selectedBlock.gun)} (${escapeHtml(selectedBlock.saatAraligi)}) — ${escapeHtml(selectedBlock.ders)}</div>
+                    <div style="color:var(--text-muted);margin-top:2px;">${escapeHtml(selectedBlock.icerik)}</div>
+                  </div>
+                ` : ''}
+
+                <div class="form-row-2">
+                  <div class="form-field">
+                    <label for="timer-target-date">Kayıt Tarihi</label>
+                    <input type="date" id="timer-target-date" class="cell-input" value="${escapeHtml(timer.targetDate || getTodayISO())}" />
+                  </div>
+                  <div class="form-field">
+                    <label for="timer-manual-hours">İşlenecek Süre (Saat)</label>
+                    <input type="number" id="timer-manual-hours" step="0.25" min="0.25" max="12" class="cell-input" value="${defaultSaveHrs}" />
+                  </div>
+                </div>
+
+                ${selectedBlock ? `
+                  <label style="display:flex;align-items:center;gap:8px;font-size:0.83rem;cursor:pointer;">
+                    <input type="checkbox" id="timer-mark-done" ${timer.markCompletedOnSave ? 'checked' : ''} />
+                    <span>Seçili 2 saatlik bloğu <strong>"Tamamlandı"</strong> olarak işaretle</span>
+                  </label>
+                ` : ''}
+
+                <button type="button" class="btn btn-download" id="btn-save-session" style="width:100%;padding:11px;">
+                  Bugünkü Takibe İşle
+                </button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Son Odak Oturumları</h2>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                ${recentSessions.length
+                  ? recentSessions.map(s => `
+                    <div class="session-log-item">
+                      <div>
+                        <div style="font-weight:700;">${escapeHtml(s.label)}</div>
+                        <div style="font-size:0.75rem;color:var(--text-muted);">${formatTRDate(s.tarih)} &bull; ${escapeHtml(s.saat)}</div>
+                      </div>
+                      <span class="badge badge-done">+${fmtNum(s.hours, 2)} s</span>
+                    </div>
+                  `).join('')
+                  : `<p style="font-size:0.83rem;color:var(--text-muted);">Henüz kaydedilmiş odak oturumu yok.</p>`
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindTimerEvents() {
+      document.querySelectorAll('[data-tpreset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyTimerPreset(btn.getAttribute('data-tpreset'));
+          renderActiveTab();
+        });
+      });
+
+      const startBtn = document.getElementById('btn-timer-start');
+      if (startBtn) startBtn.addEventListener('click', startTimer);
+
+      const pauseBtn = document.getElementById('btn-timer-pause');
+      if (pauseBtn) pauseBtn.addEventListener('click', pauseTimer);
+
+      const resetBtn = document.getElementById('btn-timer-reset');
+      if (resetBtn) resetBtn.addEventListener('click', resetTimer);
+
+      const soundBtn = document.getElementById('btn-timer-sound');
+      if (soundBtn) {
+        soundBtn.addEventListener('click', () => {
+          timer.soundEnabled = !timer.soundEnabled;
+          if (timer.soundEnabled) playChime();
+          renderActiveTab();
+        });
+      }
+
+      const blockSel = document.getElementById('timer-block-select');
+      if (blockSel) blockSel.addEventListener('change', (e) => { timer.selectedBlockId = e.target.value; renderActiveTab(); });
+
+      const dateInp = document.getElementById('timer-target-date');
+      if (dateInp) dateInp.addEventListener('change', (e) => { timer.targetDate = e.target.value; });
+
+      const markChk = document.getElementById('timer-mark-done');
+      if (markChk) markChk.addEventListener('change', (e) => { timer.markCompletedOnSave = e.target.checked; });
+
+      const saveBtn = document.getElementById('btn-save-session');
+      if (saveBtn) {
+        saveBtn.addEventListener('click', () => {
+          const hrsInput = document.getElementById('timer-manual-hours');
+          let hoursToAdd = parseFloat(hrsInput ? hrsInput.value : 0) || 0;
+          if (hoursToAdd <= 0) {
+            showToast('Lütfen 0\'dan büyük bir çalışma süresi gir.', 'warn');
+            return;
+          }
+
+          const targetDate = (document.getElementById('timer-target-date').value || getTodayISO());
+          timer.targetDate = targetDate;
+
+          let dayRow = state.dailyLogs.find(d => d.tarih === targetDate);
+          if (!dayRow) {
+            const dt = parseISODate(targetDate) || new Date();
+            const dayName = JS_DAY_TO_TR[dt.getDay()];
+            dayRow = {
+              id: 'day_' + targetDate,
+              tarih: targetDate,
+              gun: dayName,
+              gunTuru: dayName === 'Pazar' ? 'Boş / Tampon Gün' : 'Çalışma Günü',
+              odak: 'Odak Zamanlayıcı Oturumu',
+              gerceklesen: 0,
+              not: ''
+            };
+            state.dailyLogs.push(dayRow);
+            state.dailyLogs.sort((a, b) => a.tarih.localeCompare(b.tarih));
+          }
+
+          dayRow.gerceklesen = Math.round(((Number(dayRow.gerceklesen) || 0) + hoursToAdd) * 100) / 100;
+
+          let label = 'Serbest Çalışma Oturumu';
+          const blk = state.weeklyBlocks.find(b => b.id === timer.selectedBlockId);
+          if (blk) {
+            label = `${blk.ders} (${blk.gun})`;
+            if (timer.markCompletedOnSave) blk.durum = 'Tamamlandı';
+          }
+
+          const now = new Date();
+          const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+          state.timerSessions.unshift({ id: uid('ts'), tarih: targetDate, saat: hhmm, label, hours: hoursToAdd });
+          if (state.timerSessions.length > 30) state.timerSessions.length = 30;
+
+          resetTimer();
+          saveState();
+          renderActiveTab();
+          showToast(`+${fmtNum(hoursToAdd, 2)} saat ${formatTRDate(targetDate)} Günlük Takibine işlendi!`, 'success');
+        });
+      }
+    }
+
+    /* ========================================================================
+       TAB ROUTING & BOOTSTRAP
+       ======================================================================== */
+    function switchTab(tabName) {
+      activeTab = tabName;
+      document.querySelectorAll('#main-tabs .tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+      });
+      renderActiveTab();
+    }
+
+    function renderActiveTab() {
+      const container = document.getElementById('tab-content');
+      if (!container) return;
+
+      if (activeTab === 'dailyPlan') {
+        container.innerHTML = renderDailyPlan();
+        bindDailyPlanEvents();
+      } else if (activeTab === 'weekly') {
+        container.innerHTML = renderWeekly();
+        bindWeeklyEvents();
+      } else if (activeTab === 'dashboard') {
+        container.innerHTML = renderDashboard();
+        bindDashboardEvents();
+      } else if (activeTab === 'exams') {
+        container.innerHTML = renderExams();
+        bindExamsEvents();
+      } else if (activeTab === 'dailyLog') {
+        container.innerHTML = renderDailyLog();
+        bindDailyLogEvents();
+      } else if (activeTab === 'timer') {
+        container.innerHTML = renderTimer();
+        bindTimerEvents();
+      }
+    }
+
+    function bindGlobalEvents() {
+      document.querySelectorAll('#main-tabs .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+
+      document.getElementById('btn-download-html').addEventListener('click', downloadStandaloneHtml);
+      document.getElementById('btn-export-csv').addEventListener('click', exportActiveCsv);
+      document.getElementById('btn-export-json').addEventListener('click', exportJsonBackup);
+
+      const fileInput = document.getElementById('json-file-input');
+      document.getElementById('btn-import-json').addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => {
+        handleJsonImport(e.target.files[0]);
+        e.target.value = '';
+      });
+
+      document.getElementById('btn-reset-default').addEventListener('click', () => {
+        openModal(
+          'Varsayılan v3 Programına Sıfırla',
+          `<p style="color:var(--text-secondary);">Tüm 2 saatlik bloklar (42s/hafta), 4 alttan ders (<strong>ET 1, İNFO 1, MMET, PRAKTİKUM İNFO</strong>), <strong>HÖMA 3 (sadece Pzt–Çar)</strong> kuralı ve 9 kesin sınav/LSK tarihi varsayılan haline döndürülecek. Onaylıyor musun?</p>`,
+          [
+            { label: 'Vazgeç', className: 'btn btn-outline', onClick: closeModal },
+            {
+              label: 'Evet, Sıfırla',
+              className: 'btn btn-primary',
+              onClick: () => {
+                const curTheme = state.theme;
+                state = createDefaultState();
+                state.theme = curTheme;
+                saveState();
+                closeModal();
+                renderActiveTab();
+                showToast('v3 2 saatlik blok programı varsayılan haline sıfırlandı!', 'success');
+              }
+            }
+          ]
+        );
+      });
+
+      document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme();
+        saveState();
+      });
+
+      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+      document.getElementById('app-modal').addEventListener('click', (e) => { if (e.target.id === 'app-modal') closeModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+    }
+
+    function init() {
+      loadState();
+      applyTheme();
+      bindGlobalEvents();
+      renderActiveTab();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+  </script>
+
+</body></html>

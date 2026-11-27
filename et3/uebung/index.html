@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RWTH Aachen ET3 Übung — Aufgabe 1.1–4.27 Sıfırdan Çözümler &amp; Pratik (ders-anlatim-neon)</title>
+  <link rel="stylesheet" href="../../shared/math.css" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="uebung.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menü">☰</button>
+      <div class="brand">
+        <div class="brand-badge uebung-badge">ET3 ÜBUNG</div>
+        <div>
+          <div class="brand-title">ET3 Übung — Aufgabe 1.1–4.27 (66 Tam Çözüm &amp; 25 Soru Tipi)</div>
+          <div class="brand-sub"><span class="badge cyan">ders-anlatim-neon • Sıfır Ön Bilgi</span> Prof. Dr.-Ing. A. Raake &amp; J.-R. Ohm (IENT • Ausgabe 2025)</div>
+        </div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a class="nav-vorlesung-link top-vorlesung-link" href="../index.html">📚 Vorlesung (V01–V12)</a>
+      <a class="nav-vorlesung-link top-vorlesung-link" href="../kgu/index.html" style="border-color:var(--accent-purple);color:var(--accent-purple);background:var(--accent-purple-bg)">📗 KGÜ (1.1–6.7)</a>
+      <a class="nav-hub-link top-hub-link" href="../../index.html">← Study Hub</a>
+      <div class="progress-pill" title="Tamamlanan Übung bölümleri">
+        <span id="progressText">0 / 7 Bölüm</span>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar"></div></div>
+      </div>
+      <button class="theme-btn" id="themeBtn" type="button">🌙 Gece Modu</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="nav-hub-link" href="../../index.html">🏠 RWTH Study Hub’a Dön</a>
+      <a class="nav-vorlesung-link" href="../index.html">📚 ET3 Vorlesung (V01–V12)</a>
+      <a class="nav-vorlesung-link" href="../kgu/index.html" style="border-color:var(--accent-purple);color:var(--accent-purple);background:var(--accent-purple-bg)">📗 ET3 KGÜ (S. 1–19 • 68 Görev)</a>
+      <input type="search" id="navSearch" class="sidebar-search" placeholder="🔍 Aufgabe no, soru tipi veya terim ara..." />
+
+      <div class="nav-group">
+        <div class="nav-group-title">🎯 Yol Haritası &amp; Sözlük</div>
+        <button class="nav-item active" data-sec="sec-u-overview" type="button">
+          <span>Übung Haritası, 25 Soru Tipi &amp; Kısaltmalar</span>
+          <span class="nav-check">✓</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">📘 Übung Çözümleri (1.1 – 4.27)</div>
+        <button class="nav-item" data-sec="sec-u-kap1" type="button">
+          <span>Kapitel 1: Aufgabe 1.1–1.13 (LTI, Faltung &amp; RC)</span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="nav-item" data-sec="sec-u-kap2" type="button">
+          <span>Kapitel 2: Aufgabe 2.1–2.11 (Laplace, PN &amp; OpAmp)</span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="nav-item" data-sec="sec-u-kap3" type="button">
+          <span>Kapitel 3: Aufgabe 3.1–3.15 (Fourier &amp; Hilbert)</span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="nav-item" data-sec="sec-u-kap4a" type="button">
+          <span>Kapitel 4A: Aufgabe 4.1–4.13 (Abtastung, LSI &amp; DTFT)</span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="nav-item" data-sec="sec-u-kap4b" type="button">
+          <span>Kapitel 4B: z-Transf. Başlangıç + Aufgabe 4.14–4.27</span>
+          <span class="nav-check">✓</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">🧪 İnteraktif Lab &amp; Anlama Kontrolü</div>
+        <button class="nav-item" data-sec="sec-u-labs-quiz" type="button">
+          <span>4 Canlı Übung Lab &amp; 20 Soruluk Mini-Quiz</span>
+          <span class="nav-check">✓</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main" id="mainContainer">
+      <section class="section-view active" id="sec-u-overview"></section>
+      <section class="section-view" id="sec-u-kap1"></section>
+      <section class="section-view" id="sec-u-kap2"></section>
+      <section class="section-view" id="sec-u-kap3"></section>
+      <section class="section-view" id="sec-u-kap4a"></section>
+      <section class="section-view" id="sec-u-kap4b"></section>
+      <section class="section-view" id="sec-u-labs-quiz"></section>
+    </main>
+  </div>
+
+  <!-- Modular content scripts (zero-CDN offline load order) -->
+  <script src="../../shared/math-render.js"></script>
+  <script src="js/section-u0-overview.js"></script>
+  <script src="js/section-u1-kap1.js"></script>
+  <script src="js/section-u2-kap2.js"></script>
+  <script src="js/section-u3-kap3.js"></script>
+  <script src="js/section-u4a-sampling-dtft.js"></script>
+  <script src="js/section-u4b-ztrans-dft.js"></script>
+  <script src="js/section-u5-labs-quiz.js"></script>
+  <script src="js/app.js"></script>
+<!-- artifact-status -->
+</body>
+</html>

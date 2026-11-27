@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RWTH Aachen Study Hub — Mühendislik Ders, Planlama &amp; Sınav Platformu</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --surface-elevated: #eef3f9;
+      --text: #152238;
+      --text-muted: #4b5d78;
+      --border: #d8e1ec;
+      --rwth-blue: #00549f;
+      --rwth-blue-dark: #003a70;
+      --rwth-blue-light: #e8f1fa;
+      --accent-cyan: #0098a1;
+      --accent-cyan-bg: #e6f7f8;
+      --accent-teal: #0f766e;
+      --accent-teal-bg: #ccfbf1;
+      --accent-green: #15803d;
+      --accent-green-bg: #f0fdf4;
+      --accent-amber: #d97706;
+      --accent-amber-bg: #fffbeb;
+      --accent-red: #dc2626;
+      --accent-red-bg: #fef2f2;
+      --accent-purple: #7c3aed;
+      --accent-purple-bg: #f5f3ff;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    body.dark {
+      --bg: #0c1220;
+      --surface: #131c2e;
+      --surface-alt: #182338;
+      --surface-elevated: #1e2d47;
+      --text: #e6eef8;
+      --text-muted: #98abc7;
+      --border: #263652;
+      --rwth-blue: #4da3ff;
+      --rwth-blue-dark: #2f81dc;
+      --rwth-blue-light: #162a45;
+      --accent-cyan: #2dd4bf;
+      --accent-cyan-bg: #112d32;
+      --accent-teal: #2dd4bf;
+      --accent-teal-bg: #112d2b;
+      --accent-green: #4ade80;
+      --accent-green-bg: #0f291a;
+      --accent-amber: #fbbf24;
+      --accent-amber-bg: #29200e;
+      --accent-red: #f87171;
+      --accent-red-bg: #2b1417;
+      --accent-purple: #a78bfa;
+      --accent-purple-bg: #1e1635;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15.5px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      background: linear-gradient(135deg, #00549f, #0098a1);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+    .brand-title { font-weight: 800; font-size: 16.5px; line-height: 1.2; }
+    .brand-sub { font-size: 12.5px; color: var(--text-muted); }
+
+    .topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .offline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-green-bg);
+      color: var(--accent-green);
+      border: 1px solid var(--accent-green);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .theme-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+    .theme-btn:hover { border-color: var(--rwth-blue); transform: translateY(-1px); }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 26px 22px 64px; }
+
+    .hero {
+      background: linear-gradient(135deg, #003a70 0%, #00549f 52%, #00828b 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 30px 34px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+    }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .hero-tag {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .hero h1 { font-size: clamp(23px, 3vw, 32px); font-weight: 850; line-height: 1.22; margin-bottom: 10px; }
+    .hero p { max-width: 860px; font-size: 15px; opacity: 0.94; margin-bottom: 16px; }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .stat-val { font-size: 18.5px; font-weight: 800; line-height: 1.2; }
+    .stat-lbl { font-size: 12.3px; opacity: 0.92; margin-top: 2px; }
+
+    /* PLANNER V3 LIVE CARD */
+    .planner-card {
+      background: var(--surface);
+      border: 1.5px solid var(--accent-teal);
+      border-left: 6px solid var(--accent-teal);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow-md);
+    }
+    .planner-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .planner-title-wrap h2 { font-size: 20px; font-weight: 850; color: var(--text); margin-bottom: 3px; }
+    .planner-sub { font-size: 13.5px; color: var(--text-muted); }
+    .planner-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .exam-chip {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .exam-chip.urgent {
+      border-color: var(--accent-red);
+      background: var(--accent-red-bg);
+    }
+    .exam-chip.soon {
+      border-color: var(--accent-amber);
+      background: var(--accent-amber-bg);
+    }
+    .exam-chip-name { font-weight: 800; font-size: 13.5px; color: var(--text); line-height: 1.25; }
+    .exam-chip-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .cd-badge {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11.8px;
+      font-weight: 800;
+      white-space: nowrap;
+      background: var(--rwth-blue-light);
+      color: var(--rwth-blue);
+    }
+    .cd-badge.today { background: var(--accent-red); color: #fff; }
+    .cd-badge.urgent { background: var(--accent-amber); color: #fff; }
+    .cd-badge.past { background: var(--surface-elevated); color: var(--text-muted); }
+    .cd-badge.ok { background: var(--accent-teal-bg); color: var(--accent-teal); }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 26px 0 14px;
+      flex-wrap: wrap;
+    }
+    .section-heading h2 { font-size: 20px; font-weight: 800; color: var(--text); }
+    .section-heading span { font-size: 13px; color: var(--text-muted); font-weight: 600; }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .course-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .course-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--rwth-blue); }
+    .course-card.featured {
+      border-color: var(--rwth-blue);
+      background: linear-gradient(180deg, var(--surface) 0%, var(--surface-alt) 100%);
+    }
+
+    .course-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .course-code {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--rwth-blue-light);
+      color: var(--rwth-blue);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 12.5px;
+    }
+    .status-badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+    .status-badge.active { background: var(--accent-cyan-bg); color: var(--accent-cyan); }
+    .status-badge.ready { background: var(--accent-green-bg); color: var(--accent-green); }
+    .status-badge.upcoming { background: var(--accent-amber-bg); color: var(--accent-amber); }
+
+    .course-title { font-size: 20px; font-weight: 800; color: var(--text); line-height: 1.3; margin-top: 8px; }
+    .course-prof { font-size: 13.5px; color: var(--text-muted); font-weight: 600; margin-top: 3px; }
+
+    .meta-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .meta-pill {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .meta-pill strong { color: var(--rwth-blue); }
+
+    .topic-list { margin: 8px 0 4px 18px; font-size: 14px; color: var(--text-muted); }
+    .topic-list li { margin-bottom: 5px; }
+    .topic-list strong { color: var(--text); }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--rwth-blue); color: var(--rwth-blue); }
+    .btn.primary { background: var(--rwth-blue); border-color: var(--rwth-blue); color: #fff; }
+    .btn.primary:hover { background: var(--rwth-blue-dark); border-color: var(--rwth-blue-dark); color: #fff; }
+    .btn.teal { background: var(--accent-teal); border-color: var(--accent-teal); color: #fff; }
+    .btn.teal:hover { filter: brightness(0.92); color: #fff; }
+
+    .future-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent-purple);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .future-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+    .future-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .future-item h4 { font-size: 14.5px; font-weight: 800; color: var(--rwth-blue); margin-bottom: 6px; }
+    .future-item p { font-size: 13.5px; color: var(--text-muted); }
+    .code-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: var(--text);
+    }
+
+    .footer {
+      margin-top: 34px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+    }
+
+    @media (max-width: 960px) {
+      .planner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 860px) {
+      .courses-grid, .future-grid, .planner-grid { grid-template-columns: 1fr; }
+      .hero { padding: 24px 20px; }
+      .container { padding: 18px 14px 48px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">RWTH STUDY HUB</div>
+        <div>
+          <div class="brand-title">RWTH Aachen Mühendislik Çalışma &amp; Sınav Merkezi</div>
+          <div class="brand-sub">Sıfırdan Sezgisel Anlatım • Almanca–Türkçe Çift Terimli • %100 Offline</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="offline-pill">✓ %100 Çevrimdışı (Zero CDN)</span>
+        <a class="btn teal" href="planner/index.html" style="min-height:44px;padding:8px 14px">📅 Çalışma Programı v3</a>
+        <button class="theme-btn" id="hubThemeBtn" type="button">🌙 Gece Modu</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-tags">
+        <span class="hero-tag">🏛️ RWTH Aachen Elektrotechnik &amp; Informationstechnik</span>
+        <span class="hero-tag">📱 Telefon, Tablet &amp; WhatsApp Tek-Dosya Uyumlu</span>
+        <span class="hero-tag">🧮 Görsel Casio fx-991ES Plus 2nd Ed. Eğitmenli</span>
+      </div>
+      <h1>Tüm RWTH Ders Notların, Canlı Laboratuvarların, Hesap Makinesi Simülatörün ve Sınav Planlayıcın Tek Çatıda!</h1>
+      <p>Her ders slaytı adım adım türetmeler (<strong>Steppers</strong>), Almanca kavramların anında Türkçe karşılıkları (<strong>Fachtermini</strong>), interaktif SVG laboratuvarları ve soru tipi dedektörleriyle hazırlanmıştır. Tüm modüler sürümler ve tek-dosya offline paketler internet olmadan da eksiksiz matematik dizgisiyle çalışır.</p>
+
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-val">81 Modül + 170 Görev</div>
+          <div class="stat-lbl">ET3 Vorlesung (22) + Übung (66) + KGÜ (68) + HÖMA 3 Skript (19) &amp; Übung+KGÜ (36) + GET1 (17)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">30 Canlı SVG Lab</div>
+          <div class="stat-lbl">ET3 (11 Vorlesung + 4 Übung + 4 KGÜ) + HÖMA 3 (8 Skript + 3 Übung/KGÜ Labı)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">Görsel Casio + 9 Sınav</div>
+          <div class="stat-lbl">10 Senaryo Tuş Eğitmeni + Planlayıcı v3 Geri Sayım</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">%100 Offline</div>
+          <div class="stat-lbl">Paylaşımlı Offline Math Engine (Zero CDN)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE EXAM & LSK PLANNER V3 WIDGET -->
+    <section class="planner-card" aria-labelledby="plannerCardTitle">
+      <div class="planner-head">
+        <div class="planner-title-wrap">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+            <span class="course-code">📅 Planlayıcı v3 • Canlı Senkron</span>
+            <span class="status-badge active" id="plannerSyncBadge">Varsayılan 9 Sınav Yüklü</span>
+          </div>
+          <h2 id="plannerCardTitle">📅 Sınav &amp; LSK Çalışma Programı v3</h2>
+          <div class="planner-sub" id="plannerSummary">2 saatlik bloklar • Haftalık çalışma takvimi, log defteri ve 9 sınav için canlı geri sayım</div>
+        </div>
+        <a class="btn teal" href="planner/index.html">📅 Çalışma Programı v3’ü Aç →</a>
+      </div>
+      <div class="planner-grid" id="plannerExamGrid"></div>
+    </section>
+
+    <div class="section-heading">
+      <h2>📚 Aktif Ders Portalları</h2>
+      <span>Tek dosyalı offline sürümü telefonuna atabilir veya modüler sürümle tarayıcıda gezinebilirsin</span>
+    </div>
+
+    <div class="courses-grid">
+      <!-- ET3 CARD -->
+      <article class="course-card featured">
+        <div>
+          <div class="course-top">
+            <span class="course-code">ET3 • IENT</span>
+            <span class="status-badge active">⚡ %100 LSK Müfredatı • V01–V12 (Kap. 1–4)</span>
+          </div>
+          <h3 class="course-title">ET3 — Grundgebiete der Elektrotechnik 3 (Signale und Systeme)</h3>
+          <div class="course-prof">Prof. Dr.-Ing. Alexander Raake • Institut für Nachrichtentechnik (IENT)</div>
+
+          <div class="meta-pills">
+            <span class="meta-pill">📅 LSK: <strong>14 Ocak</strong></span>
+            <span class="meta-pill">🏛️ Hauptklausur: <strong>17 Mart</strong></span>
+            <span class="meta-pill">📄 Vorlesung: <strong>V01 (F.13–50) – V12 (22 Modül • 11 Lab)</strong></span>
+            <span class="meta-pill">📝 Übung: <strong>Aufgabe 1.1–4.27 (66 Tam Çözüm • 25 Soru Tipi • 4 Lab)</strong></span>
+            <span class="meta-pill">📗 KGÜ: <strong>S. 1–19 • Aufgabe 1.1–6.7 (68 Tam Çözüm • 24 Soru Tipi • 4 Lab)</strong></span>
+            <span class="meta-pill">🧮 Hesap Makinesi: <strong>Görsel Casio fx-991ES Plus 2nd Ed. (10 Senaryo)</strong></span>
+            <span class="meta-pill">🎯 Dedektör &amp; Sözlük: <strong>28 Dedektör • 169 Terim • 35 Soruluk LSK Simülatörü</strong></span>
+          </div>
+
+          <ul class="topic-list">
+            <li><strong>Vorlesung (V01–V12 • Kap. 1–4 Tamamı):</strong> Zaman alanı, <em>Faltung</em>, Dirac, Laplace &amp; <em>KB/ROC</em>, RLC, OpAmp/Butterworth, Fourier-Reihen/Transf., <em>Hilbert</em>, STFT, PN-Bode, <em>Abtasttheorem</em>, LSI/FIR/IIR, DTFT, DFT &amp; Radix-2 FFT.</li>
+            <li><strong>Übung Portalı (Aufgabe 1.1–4.27 • ders-anlatim-neon):</strong> 66 sorunun tamamı sıfır adım atlamadan çözüldü + <strong>Sıfırdan z-Transformation Başlangıç Rehberi</strong> + 25 Soru Tipi için 1’e 1 özgün pratik soruları (75 ipucu) + 4 canlı SVG laboratuvarı + 20 soruluk mini-quiz.</li>
+            <li><strong>KGÜ Portalı (S. 1–19 • Aufgabe 1.1–6.7 • ders-anlatim-neon):</strong> <em>Kleingruppenübungen</em> kitapçığının Kapitel 1–7 arasındaki tüm 68 sorusu sıfırdan çözüldü + <strong>Kap. 5 Bandpass/Eşdeğer TP</strong> &amp; <strong>Kap. 6–7 Korrelation/Stochastik</strong> sıfırdan köprüleri + 24 özgün pratik (72 ipucu) + 3 resmi PDF baskı hatası düzeltmesi + 4 canlı lab &amp; 20-Q quiz!</li>
+          </ul>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn primary" href="et3/ET3-Master.html">📱 Vorlesung Tek Dosya (V01–V12)</a>
+          <a class="btn" href="et3/index.html">🧩 Vorlesung Modüler</a>
+          <a class="btn teal" href="et3/ET3-Uebung-Master.html">📝 Übung Tek Dosya (1.1–4.27)</a>
+          <a class="btn" href="et3/uebung/index.html">🧩 Übung Modüler</a>
+          <a class="btn primary" href="et3/ET3-KGU-Master.html" style="background:#7c3aed;border-color:#7c3aed">📗 KGÜ Tek Dosya (S. 1–19 • 68 Görev)</a>
+          <a class="btn" href="et3/kgu/index.html">🧩 KGÜ Modüler</a>
+        </div>
+      </article>
+
+      <!-- HÖMA 3 CARD -->
+      <article class="course-card featured">
+        <div>
+          <div class="course-top">
+            <span class="course-code">HÖMA 3 • Math</span>
+            <span class="status-badge active">⚡ Kap. 1–4 &amp; 7–9 • Hesap Makinesiz</span>
+          </div>
+          <h3 class="course-title">HÖMA 3 — Höhere Mathematik III</h3>
+          <div class="course-prof">Prof. Dr. Christof Melcher • RWTH Aachen (WS 2026/27)</div>
+
+          <div class="meta-pills">
+            <span class="meta-pill">📅 Hauptklausur: <strong>22 Şubat 2027</strong></span>
+            <span class="meta-pill">🚫 Kural: <strong>Hesap Makinesiz Sınav</strong></span>
+            <span class="meta-pill">📦 Skript: <strong>19 Modül • 8 Canlı SVG Lab</strong></span>
+            <span class="meta-pill">📝 Birleşik Übung &amp; KGÜ: <strong>Blatt 1–5 (A1–A20, B1–B12) + Teil 1 (36 Görev • 3 Lab • 20-Q Quiz)</strong></span>
+            <span class="meta-pill">🎯 Dedektör &amp; Sözlük: <strong>26 Dedektör • 140+ Terim • 35 Soruluk Simülatör</strong></span>
+          </div>
+
+          <ul class="topic-list">
+            <li><strong>Kap. 1–2 (Vektoranalysis &amp; Kurvenintegrale):</strong> <em>Jacobimatrix</em>, Gradient, Coulomb-Potential, <em>Divergenz</em>, <em>Rotation</em>, Laplace, <em>Graßmann</em>, eğri integralleri, <em>1. Hauptsatz</em>, <em>Poincaré-Lemma</em>, <em>Sterngebiet</em> &amp; <em>Homotopie</em>.</li>
+            <li><strong>Kap. 3–4 (Çok Katlı &amp; Düzlemde İntegral Teoremleri):</strong> <em>Parameterintegrale</em>, <em>Leibnizregel</em>, <em>Majorantenkriterium</em>, <em>Fubini</em>, <em>Cavalieri</em>, <em>Normalbereiche</em> (Typ I/II &amp; 3D), <em>Stokes/Green</em>, <em>Gauß 2D</em> &amp; <em>Planimeter</em>.</li>
+            <li><strong>Kap. 7–9 (Fonksiyon Dizileri, Fourier &amp; Stokastik):</strong> <em>Punktweise</em> vs. <em>gleichmäßige Konvergenz</em>, <em>Weierstraß M-Test</em>, <em>Cauchy-Hadamard</em>, <em>Fourier-Polynome</em>, <em>Dirichlet-Kern</em>, <em>Parseval</em>, <em>σ-Algebra</em>, 4 <em>Urnenmodelle</em>, <em>Bayes</em>, Binomial/Poisson/Normal, <em>Tschebyschew</em> &amp; 2D normal dağılım.</li>
+            <li><strong>Birleşik Übung &amp; KGÜ Portalı (Blatt 1–5 + Teil 1 • ders-anlatim-neon):</strong> <em>Teil A (Globalübung)</em>, <em>Teil B (KGÜ)</em> ve <em>Teil 1 Fragenkatalog</em>’un tüm 36 görevi sıfır adım atlamadan tek portalda çözüldü + 3 canlı SVG lab &amp; 20 soruluk kontrol quizi (<em>Blatt 6+</em> modüler eklentiye hazır).</li>
+          </ul>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn primary" href="homa3/HOMA3-Master.html">📱 HÖMA 3 Tek Dosya</a>
+          <a class="btn" href="homa3/index.html">🧩 Skript Modüler</a>
+          <a class="btn teal" href="homa3/HOMA3-Uebung-KGU-Master.html">📝 Birleşik Übung &amp; KGÜ (Tek Dosya — Blatt 1–5 + Teil 1)</a>
+          <a class="btn" href="homa3/uebung-kgu/index.html">🧩 Übung &amp; KGÜ Modüler</a>
+        </div>
+      </article>
+
+      <!-- GET1 CARD -->
+      <article class="course-card">
+        <div>
+          <div class="course-top">
+            <span class="course-code">GET1 • ISEA</span>
+            <span class="status-badge ready">✓ Hazır • Offline Math Engine Aktif</span>
+          </div>
+          <h3 class="course-title">GET1 — Grundgebiete der Elektrotechnik 1</h3>
+          <div class="course-prof">Prof. Dr. rer. nat. Dirk Uwe Sauer • ISEA</div>
+
+          <div class="meta-pills">
+            <span class="meta-pill">📅 LSK: <strong>25.11.2026</strong></span>
+            <span class="meta-pill">🧮 Hesap Makinesi: <strong>Casio fx-991ES Plus 2nd Ed.</strong></span>
+            <span class="meta-pill">📦 Kapsam: <strong>17 Modül Hazır</strong></span>
+          </div>
+
+          <ul class="topic-list">
+            <li><strong>Matematik Temelleri:</strong> <em>Komplexe Zahlen</em> (G1 M1 F.1–28, Euler, 4 bölge, dönen fazör), <em>Lineare Algebra</em> (M2 F.1–48 + Z1 F.1–20: Vektörler, Matrisler, Determinant &amp; 16 adımlı <em>Gauß-Jordan</em>).</li>
+            <li><strong>Elektroteknik 1 (Kap. 02–05 • Aufgaben 1–18):</strong> SI birimleri, elektrik alan &amp; potansiyel, kondansatör &amp; RC, VZS/EZS, direnç &amp; gerilim/akım bölücü, kaynak dönüşümleri, 8 spanning tree ile çevre akımları analizi.</li>
+            <li><strong>Çevrimdışı Matematik Desteği:</strong> Artık hem <span class="code-tag">GET1-LSK-Master.html</span> hem de modüler <span class="code-tag">get1/index.html</span> sürümü sıfır CDN ile paylaşımlı offline math motorunu kullanır.</li>
+          </ul>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn primary" href="get1/GET1-LSK-Master.html">📱 GET1 Offline Tek Dosya (GET1-LSK-Master.html)</a>
+          <a class="btn" href="get1/index.html">🧩 Modüler Sürüm (get1/index.html)</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- FUTURE COURSES & WEEKLY UPDATE ARCHITECTURE -->
+    <section class="future-card">
+      <div class="course-top">
+        <span class="course-code">🧩 Modüler Büyüme Mimarisi</span>
+        <span class="status-badge upcoming">🔄 Haftalık PDF Eklenti Sistemi</span>
+      </div>
+      <h3 class="course-title" style="margin-top:10px">Gelecek Dersler &amp; Haftalık Güncelleme (ET3 V13+, Höhere Mathematik 3, MMET, İNFO 1, vb.)</h3>
+      <p style="margin-top:6px;color:var(--text-muted)">Bu çalışma merkezi, dönem boyunca yeni ders PDF’leri geldikçe eski modüllere hiç dokunmadan temiz ve güvenli bir şekilde genişleyebilmen için modüler dosya yapısıyla tasarlandı:</p>
+
+      <div class="future-grid">
+        <div class="future-item">
+          <h4>1. ET3 V13+ (Kapitel 5+ / Hauptklausur): z-Transformation, Korrelation &amp; Stochastik</h4>
+          <p>Hauptklausur (17 Mart) için Kapitel 5+ konuları geldiğinde yalnızca yeni <span class="code-tag">et3/js/section-v13-*.js</span> dosyası eklenir ve <span class="code-tag">et3/build.py</span> ile tek tıkla güncellenmiş <span class="code-tag">ET3-Master.html</span> üretilir. Eski V01–V12 notların %100 korunur.</p>
+        </div>
+        <div class="future-item">
+          <h4>2. Paylaşımlı Offline Math Motoru</h4>
+          <p><span class="code-tag">shared/math.css</span> ve <span class="code-tag">shared/math-render.js</span> tüm derslerin modüler sürümlerinde LaTeX ifadelerini internet olmadan anında HTML/CSS matematik kutularına çevirir.</p>
+        </div>
+        <div class="future-item">
+          <h4>3. Tek Merkezli Planlama &amp; Sıfır Çakışma</h4>
+          <p><span class="code-tag">planner/index.html</span> içinde güncellediğin sınav tarihleri ve durumları (<span class="code-tag">sinav_lsk_plan_v3</span>) buradaki Hub ana sayfasına anlık yansır; ilerleme tiklerin ise derslere göre ayrı anahtarlarda saklanır.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      RWTH Aachen Study Hub • ET3 (Prof. Raake / IENT) • HÖMA 3 (Prof. Melcher / Math) • GET1 (Prof. Sauer / ISEA) • Planlayıcı v3 • %100 Offline HTML/CSS/JS
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      var THEME_KEY = 'rwth_hub_theme_v1';
+      var PLAN_KEY = 'sinav_lsk_plan_v3';
+
+      function safeGet(k, fb) { try { return localStorage.getItem(k) || fb; } catch (e) { return fb; } }
+      function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+      var btn = document.getElementById('hubThemeBtn');
+      if (safeGet(THEME_KEY, 'light') === 'dark') document.body.classList.add('dark');
+      function syncBtn() {
+        if (!btn) return;
+        btn.textContent = document.body.classList.contains('dark') ? '☀️ Gündüz Modu' : '🌙 Gece Modu';
+      }
+      syncBtn();
+      if (btn) {
+        btn.addEventListener('click', function () {
+          document.body.classList.toggle('dark');
+          safeSet(THEME_KEY, document.body.classList.contains('dark') ? 'dark' : 'light');
+          syncBtn();
+        });
+      }
+
+      var DEFAULT_EXAMS = [
+        { ders: 'ET 1 — LSK 1', kategori: 'Alttan Ders', tur: 'LSK (Bonus Quiz)', tarih: '2026-11-25', durum: 'Hazır' },
+        { ders: 'ET 1 — LSK 2', kategori: 'Alttan Ders', tur: 'LSK (Bonus Quiz)', tarih: '2027-01-13', durum: 'Devam Ediyor' },
+        { ders: 'ET 3 — LSK 1', kategori: 'Dönem Dersi', tur: 'LSK (Bonus Quiz)', tarih: '2027-01-14', durum: 'Başlanmadı' },
+        { ders: 'ET 1 — LSK 3', kategori: 'Alttan Ders', tur: 'LSK (Bonus Quiz)', tarih: '2027-02-03', durum: 'Başlanmadı' },
+        { ders: 'MMET — Klausur', kategori: 'Alttan Ders', tur: 'Klausur (Ana Sınav)', tarih: '2027-02-10', durum: 'Devam Ediyor' },
+        { ders: 'İNFO 1 — Klausur', kategori: 'Alttan Ders', tur: 'Klausur (Ana Sınav)', tarih: '2027-02-11', durum: 'Devam Ediyor' },
+        { ders: 'ET 1 — Klausur', kategori: 'Alttan Ders', tur: 'Klausur (Ana Sınav)', tarih: '2027-02-17', durum: 'Devam Ediyor' },
+        { ders: 'HÖMA 3 — Klausur', kategori: 'Dönem Dersi', tur: 'Klausur (Ana Sınav)', tarih: '2027-02-22', durum: 'Devam Ediyor' },
+        { ders: 'ET 3 — Klausur', kategori: 'Dönem Dersi', tur: 'Klausur (Ana Sınav)', tarih: '2027-03-17', durum: 'Başlanmadı' }
+      ];
+
+      function parseLocalDate(ymd) {
+        var parts = String(ymd || '').split('-');
+        if (parts.length !== 3) return null;
+        return new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+      }
+
+      function esc(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function renderPlannerSummary() {
+        var grid = document.getElementById('plannerExamGrid');
+        var badge = document.getElementById('plannerSyncBadge');
+        var summary = document.getElementById('plannerSummary');
+        if (!grid) return;
+
+        var exams = DEFAULT_EXAMS;
+        var fromStorage = false;
+        var blocksCount = 0;
+        var logsCount = 0;
+        try {
+          var raw = localStorage.getItem(PLAN_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.exams) && parsed.exams.length) {
+              exams = parsed.exams;
+              fromStorage = true;
+            }
+            if (parsed && Array.isArray(parsed.blocks)) blocksCount = parsed.blocks.length;
+            if (parsed && Array.isArray(parsed.logs)) logsCount = parsed.logs.length;
+          }
+        } catch (e) {}
+
+        if (badge) {
+          badge.textContent = fromStorage ? '✓ localStorage ile Canlı Senkron' : 'Varsayılan 9 Sınav Yüklü';
+        }
+        if (summary) {
+          summary.textContent = fromStorage
+            ? (exams.length + ' sınav takip ediliyor • ' + blocksCount + ' çalışma bloğu • ' + logsCount + ' kayıtlı log (sinav_lsk_plan_v3)')
+            : '2 saatlik bloklar • 42s/Hafta • Planlayıcıda değişiklik yaptığında burası otomatik güncellenir';
+        }
+
+        var today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        var sorted = exams.slice().sort(function (a, b) {
+          return String(a.tarih || '').localeCompare(String(b.tarih || ''));
+        });
+
+        grid.innerHTML = sorted.map(function (ex) {
+          var dt = parseLocalDate(ex.tarih);
+          var diffDays = dt ? Math.round((dt.getTime() - today.getTime()) / 86400000) : null;
+          var cdText = ex.tarih || '—';
+          var cdCls = 'cd-badge ok';
+          var cardCls = 'exam-chip';
+          if (diffDays !== null) {
+            if (diffDays === 0) {
+              cdText = 'BUGÜN!';
+              cdCls = 'cd-badge today';
+              cardCls = 'exam-chip urgent';
+            } else if (diffDays < 0) {
+              cdText = Math.abs(diffDays) + ' gün geçti';
+              cdCls = 'cd-badge past';
+            } else if (diffDays <= 14) {
+              cdText = diffDays + ' gün kaldı';
+              cdCls = 'cd-badge urgent';
+              cardCls = 'exam-chip soon';
+            } else {
+              cdText = diffDays + ' gün kaldı';
+            }
+          }
+          var dateFmt = dt
+            ? dt.toLocaleDateString('tr-TR', { day: '2-digit', month: 'short', year: 'numeric' })
+            : esc(ex.tarih);
+          return (
+            '<div class="' + cardCls + '">' +
+              '<div style="min-width:0">' +
+                '<div class="exam-chip-name">' + esc(ex.ders) + '</div>' +
+                '<div class="exam-chip-meta">' + dateFmt + ' • ' + esc(ex.durum || ex.tur || '') + '</div>' +
+              '</div>' +
+              '<span class="' + cdCls + '">' + cdText + '</span>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      renderPlannerSummary();
+    })();
+  </script>
+</body>
+</html>

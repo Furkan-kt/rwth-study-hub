@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RWTH Aachen GET1 — 25.11.2026 LSK Master Çalışma Platformu</title>
+  <link rel="stylesheet" href="../shared/math.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" id="menuBtn" aria-label="Menü">☰</button>
+      <div class="brand">
+        <div class="brand-badge">RWTH GET1</div>
+        <div>
+          <div class="brand-title">LSK Master Rehberi — 25.11.2026</div>
+          <div class="brand-sub">Prof. D. U. Sauer (ISEA) • Casio fx-991ES Plus 2nd Ed. • Matematik & Elektroteknik</div>
+        </div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="progress-pill" title="Tamamlanan çalışma modülleri">
+        <span id="progressText">0 / 17 Modül</span>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar"></div></div>
+      </div>
+      <button class="theme-btn" id="themeBtn">🌙 Gece Modu</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <input type="search" id="navSearch" class="sidebar-search" placeholder="🔍 Konu, görev veya formül ara..." />
+
+      <div class="nav-group">
+        <div class="nav-group-title">🎯 Başlangıç & Strateji</div>
+        <button class="nav-item active" data-sec="sec-overview">
+          <span>Sınav Haritası & 15 Kritik Tuzak</span>
+          <span class="nav-check">✓</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">📖 Sözlük & Karşılaştırma</div>
+        <button class="nav-item" data-sec="sec-glossary">
+          <span>Almanca–Türkçe Açılımlar & Flashcard</span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="nav-item" data-sec="sec-compare">
+          <span>Zıt Kavramlar Tablosu & Karar Rehberi</span>
+          <span class="nav-check">✓</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">🧮 Hesap Makinesi</div>
+        <button class="nav-item" data-sec="sec-casio">
+          <span>Casio fx-991ES Plus 2nd Ed. Eğitmeni</span>
+          <span class="nav-check">✓</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">📐 Matematik (Tüm Slaytlar Eksiksiz)</div>
+        <button class="nav-item" data-sec="sec-complex">
+          <span>Komplexe Zahlen (G1 M1 • S.1–28)</span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="nav-item" data-sec="sec-linalg-vec">
+          <span>Lineare Algebra I: Vektoren (M2 • S.1–17, 36)</span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="nav-item" data-sec="sec-linalg-mat">
+          <span>Lineare Algebra II: Matrizen & Det (M2 • S.18–41)</span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="nav-item" data-sec="sec-linalg-gauss">
+          <span>Lineare Algebra III: Gauß-Jordan (Z1 S.1–20 + M2 S.42–46)</span>
+          <span class="nav-check">✓</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">⚡ Elektroteknik 1 (Kap. 02–05 • A.1–18)</div>
+        <button class="nav-item" data-sec="sec-et-kap2">
+          <span>Kap. 02: SI-Einheiten & Termini (A.1–3)</span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="nav-item" data-sec="sec-et-kap3">
+          <span>Kap. 03: Feld, Potential & Teiler (A.4–7)</span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="nav-item" data-sec="sec-et-kap4">
+          <span>Kap. 04: Kondensatoren & RC (A.8–9)</span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="nav-item" data-sec="sec-et-kap5a">
+          <span>Kap. 05A: Akku, VZS/EZS & Widerstände (A.10–12)</span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="nav-item" data-sec="sec-et-kap5b">
+          <span>Kap. 05B: Reihen-Parallel & Ladeschaltung (A.13–14)</span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="nav-item" data-sec="sec-et-kap5c">
+          <span>Kap. 05C: Strom-/Spannungsteiler (A.15–16)</span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="nav-item" data-sec="sec-et-kap5d">
+          <span>Kap. 05D: Quellen, Messgeräte & Maschen (A.17–18)</span>
+          <span class="nav-check">✓</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">🏆 Pekiştirme & Sınav Simülasyonu</div>
+        <button class="nav-item" data-sec="sec-extra-math">
+          <span>Ekstra Matematik LSK Soruları (Çözümlü)</span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="nav-item" data-sec="sec-quiz">
+          <span>İnteraktif LSK Mini Sınavı (12 Soru)</span>
+          <span class="nav-check">✓</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main" id="mainContainer">
+      <!-- Sections are mounted dynamically by modular JS files for clean maintenance & instant file:// loading -->
+      <section class="section-view active" id="sec-overview"></section>
+      <section class="section-view" id="sec-glossary"></section>
+      <section class="section-view" id="sec-compare"></section>
+      <section class="section-view" id="sec-casio"></section>
+      <section class="section-view" id="sec-complex"></section>
+      <section class="section-view" id="sec-linalg-vec"></section>
+      <section class="section-view" id="sec-linalg-mat"></section>
+      <section class="section-view" id="sec-linalg-gauss"></section>
+      <section class="section-view" id="sec-et-kap2"></section>
+      <section class="section-view" id="sec-et-kap3"></section>
+      <section class="section-view" id="sec-et-kap4"></section>
+      <section class="section-view" id="sec-et-kap5a"></section>
+      <section class="section-view" id="sec-et-kap5b"></section>
+      <section class="section-view" id="sec-et-kap5c"></section>
+      <section class="section-view" id="sec-et-kap5d"></section>
+      <section class="section-view" id="sec-extra-math"></section>
+      <section class="section-view" id="sec-quiz"></section>
+    </main>
+  </div>
+
+  <!-- Modular content scripts (standard script tags so file:// double-click works with zero CORS issues!) -->
+  <script src="js/section-overview.js"></script>
+  <script src="js/section-glossary.js"></script>
+  <script src="js/section-compare.js"></script>
+  <script src="js/section-casio.js"></script>
+  <script src="js/section-complex.js"></script>
+  <script src="js/section-linalg.js"></script>
+  <script src="js/section-et1-kap234.js"></script>
+  <script src="js/section-et1-kap5a.js"></script>
+  <script src="js/section-et1-kap5b.js"></script>
+  <script src="js/section-extra-quiz.js"></script>
+  <script src="../shared/math-render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

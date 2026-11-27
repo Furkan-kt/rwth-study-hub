@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RWTH Aachen ET3 KGÜ — Aufgabe 1.1–6.7 (S. 1–19) Sıfırdan Çözümler &amp; Pratik (ders-anlatim-neon)</title>
+  <link rel="stylesheet" href="../../shared/math.css" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../uebung/uebung.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menü">☰</button>
+      <div class="brand">
+        <div class="brand-badge uebung-badge" style="background:linear-gradient(135deg,#7c3aed,#00549f)">ET3 KGÜ</div>
+        <div>
+          <div class="brand-title">ET3 Kleingruppenübungen (KGÜ) — S. 1–19 (68 Tam Çözüm &amp; 24 Soru Tipi)</div>
+          <div class="brand-sub"><span class="badge cyan">ders-anlatim-neon • Sıfır Ön Bilgi</span> Prof. A. Raake, C. Rohlfing &amp; J.-R. Ohm (IENT • Ausgabe 2025)</div>
+        </div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a class="nav-vorlesung-link top-vorlesung-link" href="../index.html">📚 Vorlesung</a>
+      <a class="nav-vorlesung-link top-vorlesung-link" href="../uebung/index.html" style="border-color:var(--accent-cyan);color:var(--accent-cyan);background:var(--accent-cyan-bg)">📝 Übung</a>
+      <a class="nav-hub-link top-hub-link" href="../../index.html">← Study Hub</a>
+      <div class="progress-pill" title="Tamamlanan KGÜ bölümleri">
+        <span id="progressText">0 / 8 Bölüm</span>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar"></div></div>
+      </div>
+      <button class="theme-btn" id="themeBtn" type="button">🌙 Gece Modu</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="nav-hub-link" href="../../index.html">🏠 RWTH Study Hub’a Dön</a>
+      <a class="nav-vorlesung-link" href="../index.html">📚 ET3 Vorlesung (V01–V12)</a>
+      <a class="nav-vorlesung-link" href="../uebung/index.html" style="border-color:var(--accent-cyan);color:var(--accent-cyan);background:var(--accent-cyan-bg)">📝 ET3 Übung (1.1–4.27)</a>
+      <input type="search" id="navSearch" class="sidebar-search" placeholder="🔍 KGÜ Aufgabe, soru tipi veya terim ara..." />
+
+      <div class="nav-group">
+        <div class="nav-group-title">🎯 Yol Haritası &amp; Kısaltmalar</div>
+        <button class="nav-item active" data-sec="sec-k-overview" type="button">
+          <span>KGÜ Haritası, 24 Soru Tipi &amp; PDF Hata Notları</span>
+          <span class="nav-check">✓</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">📗 KGÜ Çözümleri (S. 1–19 • 68 Görev)</div>
+        <button class="nav-item" data-sec="sec-k-kap1" type="button">
+          <span>Kapitel 1: Aufgabe 1.1–1.14 (Sinyaller, LTI &amp; Faltung)</span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="nav-item" data-sec="sec-k-kap2" type="button">
+          <span>Kapitel 2: Aufgabe 2.1–2.8 (Laplace, KB/ROC &amp; DGL)</span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="nav-item" data-sec="sec-k-kap3" type="button">
+          <span>Kapitel 3: Aufgabe 3.1–3.14 (Fourier-Reihe &amp; FT)</span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="nav-item" data-sec="sec-k-kap4" type="button">
+          <span>Kapitel 4: Aufgabe 4.1–4.19 (Abtastung, z-Tr. &amp; Allpass)</span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="nav-item" data-sec="sec-k-kap5" type="button">
+          <span>Kapitel 5: Bandpass Köprüsü + Aufgabe 5.1–5.6 (Echo &amp; TP)</span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="nav-item" data-sec="sec-k-kap67" type="button">
+          <span>Kapitel 6–7: Stochastik Köprüsü + Aufgabe 6.1–6.7 (AKF &amp; PDF)</span>
+          <span class="nav-check">✓</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">🧪 İnteraktif Lab &amp; Anlama Kontrolü</div>
+        <button class="nav-item" data-sec="sec-k-labs-quiz" type="button">
+          <span>4 Canlı KGÜ Labı &amp; 20 Soruluk Mini-Quiz</span>
+          <span class="nav-check">✓</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main" id="mainContainer">
+      <section class="section-view active" id="sec-k-overview"></section>
+      <section class="section-view" id="sec-k-kap1"></section>
+      <section class="section-view" id="sec-k-kap2"></section>
+      <section class="section-view" id="sec-k-kap3"></section>
+      <section class="section-view" id="sec-k-kap4"></section>
+      <section class="section-view" id="sec-k-kap5"></section>
+      <section class="section-view" id="sec-k-kap67"></section>
+      <section class="section-view" id="sec-k-labs-quiz"></section>
+    </main>
+  </div>
+
+  <!-- Modular content scripts (zero-CDN offline load order) -->
+  <script src="../../shared/math-render.js"></script>
+  <script src="js/section-k0-overview.js"></script>
+  <script src="js/section-k1-kap1.js"></script>
+  <script src="js/section-k2-kap2.js"></script>
+  <script src="js/section-k3-kap3.js"></script>
+  <script src="js/section-k4-kap4.js"></script>
+  <script src="js/section-k5-kap5.js"></script>
+  <script src="js/section-k67-kap67.js"></script>
+  <script src="js/section-k6-labs-quiz.js"></script>
+  <script src="js/app.js"></script>
+<!-- artifact-status -->
+</body>
+</html>

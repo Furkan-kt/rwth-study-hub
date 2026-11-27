@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RWTH Aachen ET3 — Signale und Systeme Master Çalışma Platformu (V01–V12 • Kap. 1–4 LSK)</title>
+  <link rel="stylesheet" href="../shared/math.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menü">☰</button>
+      <div class="brand">
+        <div class="brand-badge">RWTH ET3</div>
+        <div>
+          <div class="brand-title">Signale und Systeme — Master Rehberi (V01–V12 • Kap. 1–4 LSK)</div>
+          <div class="brand-sub"><span class="badge">LSK 14 Ocak • Asıl Sınav 17 Mart • Casio Serbest</span> Prof. Dr.-Ing. A. Raake (IENT)</div>
+        </div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a class="nav-hub-link top-hub-link" href="uebung/index.html" style="border-color:var(--accent-cyan);color:var(--accent-cyan);background:var(--accent-cyan-bg)">📝 Übung (1.1–4.27)</a>
+      <a class="nav-hub-link top-hub-link" href="kgu/index.html" style="border-color:var(--accent-purple);color:var(--accent-purple);background:var(--accent-purple-bg)">📗 KGÜ (1.1–6.7)</a>
+      <a class="nav-hub-link top-hub-link" href="../index.html">← Study Hub</a>
+      <div class="progress-pill" title="Tamamlanan çalışma modülleri">
+        <span id="progressText">0 / 22 Modül</span>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar"></div></div>
+      </div>
+      <button class="theme-btn" id="themeBtn" type="button">🌙 Gece Modu</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="nav-hub-link" href="../index.html">🏠 RWTH Study Hub’a Dön</a>
+      <a class="nav-hub-link" href="uebung/index.html" style="border-color:var(--accent-cyan);color:var(--accent-cyan);background:var(--accent-cyan-bg)">📝 ET3 Übung (Aufgabe 1.1–4.27)</a>
+      <a class="nav-hub-link" href="kgu/index.html" style="border-color:var(--accent-purple);color:var(--accent-purple);background:var(--accent-purple-bg)">📗 ET3 KGÜ (S. 1–19 • 68 Görev)</a>
+      <input type="search" id="navSearch" class="sidebar-search" placeholder="🔍 Konu, formül veya terim ara..." />
+
+      <div class="nav-group">
+        <div class="nav-group-title">🎯 Başlangıç &amp; Strateji</div>
+        <button class="nav-item active" data-sec="sec-et3-overview" type="button">
+          <span>ET3 Yol Haritası &amp; Kritik Tuzaklar</span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="nav-item" data-sec="sec-et3-detector" type="button">
+          <span>🎯 Soru Tipi Dedektörü (28 Kalıp)</span>
+          <span class="nav-check">✓</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">🧮 Hesap Makinesi</div>
+        <button class="nav-item" data-sec="sec-et3-casio" type="button">
+          <span>🧮 Casio fx-991ES Plus 2nd Ed. (10 Senaryo)</span>
+          <span class="nav-check">✓</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">📖 Sözlük &amp; Karşılaştırma</div>
+        <button class="nav-item" data-sec="sec-et3-glossary" type="button">
+          <span>Almanca–Türkçe Sözlük 165+ &amp; Flashcard</span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="nav-item" data-sec="sec-et3-compare" type="button">
+          <span>Zıt Kavramlar &amp; 24 Karar Matrisi</span>
+          <span class="nav-check">✓</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">📡 V01: Zaman Alanı &amp; LTI</div>
+        <button class="nav-item" data-sec="sec-et3-v01-signals" type="button">
+          <span>V01A: Sinyaller, Euler, Dönüşümler &amp; Lab 1</span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="nav-item" data-sec="sec-et3-v01-rc-lti" type="button">
+          <span>V01B: Frekans Yanıtı, RC &amp; LTI Testi &amp; Lab 2</span>
+          <span class="nav-check">✓</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">🌊 V02–V03: Faltung &amp; Dirac</div>
+        <button class="nav-item" data-sec="sec-et3-v02-faltung" type="button">
+          <span>V02A: Faltung (Konvolüsyon) &amp; Cebir &amp; Lab 3</span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="nav-item" data-sec="sec-et3-v02v03-dirac" type="button">
+          <span>V02B–V03A: Dirac, İntegral, Türev, Kausalität &amp; BIBO</span>
+          <span class="nav-check">✓</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">🔁 V03–V04: Laplace &amp; RLC</div>
+        <button class="nav-item" data-sec="sec-et3-v03v04-laplace" type="button">
+          <span>V03B–V04A: Laplace, KB/ROC, Pol-Sıfır &amp; Lab 4</span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="nav-item" data-sec="sec-et3-v04-eindeutig" type="button">
+          <span>V04B: Eindeutigkeit (4 Durum) &amp; Türev/İntegral</span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="nav-item" data-sec="sec-et3-v04-rlc" type="button">
+          <span>V04C: RLC Kriech/Grenz/Schwingfall &amp; PBZ &amp; Lab 5</span>
+          <span class="nav-check">✓</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">🎛️ V05–V06: Stabilite, Sentez, OpAmp &amp; Butterworth</div>
+        <button class="nav-item" data-sec="sec-et3-v05-laplace-stab" type="button">
+          <span>V05: İleri PBZ, Çift Kutup &amp; p-Stabilite</span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="nav-item" data-sec="sec-et3-v06-synth-opamp" type="button">
+          <span>V06A: Sentez, OpAmp &amp; Butterworth + Lab 6</span>
+          <span class="nav-check">✓</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">📊 V06–V08: Fourier Analizi</div>
+        <button class="nav-item" data-sec="sec-et3-v06v07-fourier-series" type="button">
+          <span>V06B–V07A: Fourier-Reihen, Parseval &amp; Gibbs + Lab 7</span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="nav-item" data-sec="sec-et3-v07v08-fourier-trans" type="button">
+          <span>V07B–V08: Fourier-Transf., si &amp; Ш(t) + Lab 8</span>
+          <span class="nav-check">✓</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">🔬 V09–V10: Hilbert, STFT, PN &amp; Abtastung</div>
+        <button class="nav-item" data-sec="sec-et3-v09-hilbert-stft" type="button">
+          <span>V09: Sprung, Hilbert, Analytisches Signal &amp; STFT + Lab 9</span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="nav-item" data-sec="sec-et3-v10-pn-sampling" type="button">
+          <span>V10: PN-Bode, Abtasttheorem, Aliasing &amp; Diskr. Faltung + Lab 10</span>
+          <span class="nav-check">✓</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">💻 V11–V12: Zeitdiskret, FIR/IIR, DTFT, DFT &amp; FFT</div>
+        <button class="nav-item" data-sec="sec-et3-v11-lsi-firiir" type="button">
+          <span>V11: Diskrete Signale, Periodizität, LSI &amp; FIR/IIR</span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="nav-item" data-sec="sec-et3-v12-dtft-dft-fft" type="button">
+          <span>V12: DTFT (TP/HP), DFT, Period. Rect &amp; FFT + Lab 11</span>
+          <span class="nav-check">✓</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">🏆 Pratik &amp; Sınav Simülatörü</div>
+        <button class="nav-item" data-sec="sec-et3-practice" type="button">
+          <span>14 Çözümlü Örnek &amp; 11 Soru Üreteci</span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="nav-item" data-sec="sec-et3-quiz" type="button">
+          <span>35 Soruluk Zamanlı ET3 LSK Simülatörü</span>
+          <span class="nav-check">✓</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main" id="mainContainer">
+      <section class="section-view active" id="sec-et3-overview"></section>
+      <section class="section-view" id="sec-et3-detector"></section>
+      <section class="section-view" id="sec-et3-casio"></section>
+      <section class="section-view" id="sec-et3-glossary"></section>
+      <section class="section-view" id="sec-et3-compare"></section>
+      <section class="section-view" id="sec-et3-v01-signals"></section>
+      <section class="section-view" id="sec-et3-v01-rc-lti"></section>
+      <section class="section-view" id="sec-et3-v02-faltung"></section>
+      <section class="section-view" id="sec-et3-v02v03-dirac"></section>
+      <section class="section-view" id="sec-et3-v03v04-laplace"></section>
+      <section class="section-view" id="sec-et3-v04-eindeutig"></section>
+      <section class="section-view" id="sec-et3-v04-rlc"></section>
+      <section class="section-view" id="sec-et3-v05-laplace-stab"></section>
+      <section class="section-view" id="sec-et3-v06-synth-opamp"></section>
+      <section class="section-view" id="sec-et3-v06v07-fourier-series"></section>
+      <section class="section-view" id="sec-et3-v07v08-fourier-trans"></section>
+      <section class="section-view" id="sec-et3-v09-hilbert-stft"></section>
+      <section class="section-view" id="sec-et3-v10-pn-sampling"></section>
+      <section class="section-view" id="sec-et3-v11-lsi-firiir"></section>
+      <section class="section-view" id="sec-et3-v12-dtft-dft-fft"></section>
+      <section class="section-view" id="sec-et3-practice"></section>
+      <section class="section-view" id="sec-et3-quiz"></section>
+    </main>
+  </div>
+
+  <!-- Modular content scripts (zero-CDN offline load order) -->
+  <script src="../shared/math-render.js"></script>
+  <script src="js/section-overview-detector.js"></script>
+  <script src="js/section-casio.js"></script>
+  <script src="js/section-glossary-compare.js"></script>
+  <script src="js/section-v01-signals.js"></script>
+  <script src="js/section-v02-faltung.js"></script>
+  <script src="js/section-v0304-laplace.js"></script>
+  <script src="js/section-v04-rlc.js"></script>
+  <script src="js/section-v05v06-synth.js"></script>
+  <script src="js/section-v07v08-fourier.js"></script>
+  <script src="js/section-v09v10-hilbert-pn.js"></script>
+  <script src="js/section-v11v12-discrete-dft.js"></script>
+  <script src="js/section-practice-quiz.js"></script>
+  <script src="js/app.js"></script>
+<!-- artifact-status -->
+</body>
+</html>
