@@ -4381,27 +4381,67 @@
       timer.remainingSeconds = timer.phases[0].seconds;
     }
 
+    let timerAudioCtx = null;
+
+    function unlockTimerAudio() {
+      try {
+        if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
+          navigator.audioSession.type = 'playback';
+        }
+      } catch (e) {}
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!timerAudioCtx || timerAudioCtx.state === 'closed') {
+          timerAudioCtx = new AudioCtx();
+        }
+        if (timerAudioCtx.state !== 'running') {
+          try {
+            const buf = timerAudioCtx.createBuffer(1, 1, timerAudioCtx.sampleRate || 22050);
+            const src = timerAudioCtx.createBufferSource();
+            src.buffer = buf;
+            src.connect(timerAudioCtx.destination);
+            src.start(0);
+          } catch (e) {}
+          const p = timerAudioCtx.resume();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+        return timerAudioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
+
     function playChime() {
       if (!timer.soundEnabled) return;
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.value = freq;
-          const t0 = ctx.currentTime + idx * 0.14;
-          gain.gain.setValueAtTime(0.001, t0);
-          gain.gain.exponentialRampToValueAtTime(0.18, t0 + 0.04);
-          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.55);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(t0);
-          osc.stop(t0 + 0.58);
-        });
-        setTimeout(() => { try { ctx.close(); } catch (e) {} }, 1500);
+        const ctx = unlockTimerAudio();
+        if (!ctx) return;
+        const scheduleNotes = () => {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            const t0 = ctx.currentTime + 0.02 + idx * 0.14;
+            gain.gain.setValueAtTime(0.001, t0);
+            gain.gain.exponentialRampToValueAtTime(0.22, t0 + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.55);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.onended = () => { try { osc.disconnect(); gain.disconnect(); } catch (e) {} };
+            osc.start(t0);
+            osc.stop(t0 + 0.58);
+          });
+        };
+        if (ctx.state === 'running') {
+          scheduleNotes();
+        } else {
+          const p = ctx.resume();
+          if (p && typeof p.then === 'function') {
+            p.then(() => { if (ctx.state === 'running') scheduleNotes(); }).catch(() => {});
+          }
+        }
       } catch (e) {
         console.warn('Audio chime skipped:', e);
       }
@@ -4459,6 +4499,7 @@
 
     function startTimer() {
       if (timer.running) return;
+      if (timer.soundEnabled) unlockTimerAudio();
       if (timer.presetMode !== 'stopwatch' && timer.remainingSeconds <= 0) {
         timer.phaseIndex = 0;
         timer.remainingSeconds = timer.phases[0].seconds;

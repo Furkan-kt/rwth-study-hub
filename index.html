@@ -647,6 +647,8 @@
       justify-content: center;
       gap: 9px;
       cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       transition: transform 0.18s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease, color 0.22s ease;
@@ -663,6 +665,7 @@
     }
 
     .cosmic-cta-sound {
+      min-width: 162px;
       border: 1px solid rgba(147, 197, 253, 0.52);
       background: linear-gradient(135deg, rgba(30, 58, 138, 0.58) 0%, rgba(79, 70, 229, 0.44) 100%);
       color: #F8FAFC;
@@ -729,7 +732,7 @@
 
     .cosmic-cue {
       position: absolute;
-      bottom: 34px;
+      bottom: max(28px, env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
       z-index: 2;
@@ -753,8 +756,8 @@
 
     .cosmic-audio-btn {
       position: absolute;
-      top: 22px;
-      right: 24px;
+      top: max(22px, env(safe-area-inset-top));
+      right: max(24px, env(safe-area-inset-right));
       z-index: 10;
       min-width: 44px;
       height: 44px;
@@ -768,6 +771,8 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
       font-family: var(--font-cosmic-sans);
       font-size: 12px;
       font-weight: 600;
@@ -837,7 +842,7 @@
       .courses-grid, .future-grid, .planner-grid { grid-template-columns: 1fr; }
       .hero { padding: 24px 20px; }
       .container { padding: 18px 14px 48px; }
-      .cosmic-audio-btn { top: 16px; right: 16px; }
+      .cosmic-audio-btn { top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); }
       .cosmic-emblem { width: 48px; height: 48px; margin-bottom: 18px; }
     }
   </style>
@@ -1187,19 +1192,103 @@
       var resizeBound = false;
 
       /* --- Web Audio API Mystical Deep Space Ambient Synth (%100 Offline, Zero MP3) --- */
+      var isIOS = /iP(ad|hone|od)/.test(navigator.userAgent || '') ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var isMobileAudio = isIOS || /Android|Mobile/i.test(navigator.userAgent || '') ||
+        !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+
       var audioState = {
         ctx: null,
         masterGain: null,
+        dryGain: null,
         convolver: null,
         nodes: [],
+        graphBuilt: false,
+        silentBridge: null,
         chimeTimer: null,
         suspendTimer: null,
         blockedCheckTimer: null,
+        stateCheckTimer: null,
         isPlaying: false,
+        isStarting: false,
         userMuted: false,
         autoplayBlocked: false,
-        targetGain: 0.40
+        targetGain: 0.65
       };
+
+      function createSilentWavDataUri() {
+        var sampleRate = 22050;
+        var numSamples = 5512; // ~0.25s 16-bit mono PCM silence
+        var dataSize = numSamples * 2;
+        var buf = new ArrayBuffer(44 + dataSize);
+        var view = new DataView(buf);
+        function writeStr(off, s) {
+          for (var i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i));
+        }
+        writeStr(0, 'RIFF');
+        view.setUint32(4, 36 + dataSize, true);
+        writeStr(8, 'WAVE');
+        writeStr(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, 'data');
+        view.setUint32(40, dataSize, true);
+        var bytes = new Uint8Array(buf);
+        var binary = '';
+        for (var i = 0; i < bytes.length; i += 0x8000) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+        }
+        return 'data:audio/wav;base64,' + window.btoa(binary);
+      }
+
+      function ensureSilentAudioBridge() {
+        if (!isIOS || audioState.silentBridge || typeof Audio === 'undefined') return audioState.silentBridge;
+        try {
+          var el = new Audio();
+          el.setAttribute('playsinline', '');
+          el.setAttribute('webkit-playsinline', '');
+          el.playsInline = true;
+          el.loop = true;
+          el.preload = 'auto';
+          el.muted = false;
+          el.volume = 1;
+          el.src = createSilentWavDataUri();
+          audioState.silentBridge = el;
+        } catch (e) {}
+        return audioState.silentBridge;
+      }
+
+      function enablePlaybackAudioSession() {
+        try {
+          if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
+            navigator.audioSession.type = 'playback';
+          }
+        } catch (e) {}
+      }
+
+      function startSilentAudioBridge() {
+        if (!isIOS) return;
+        var el = ensureSilentAudioBridge();
+        if (!el) return;
+        try {
+          el.muted = false;
+          var p = el.play();
+          if (p && typeof p.catch === 'function') p.catch(function () {});
+        } catch (e) {}
+      }
+
+      function stopSilentAudioBridge() {
+        if (!audioState.silentBridge) return;
+        try {
+          audioState.silentBridge.pause();
+          audioState.silentBridge.currentTime = 0;
+        } catch (e) {}
+      }
 
       function isAudioActuallyRunning() {
         return !!(audioState.isPlaying && audioState.ctx && audioState.ctx.state === 'running');
@@ -1214,6 +1303,10 @@
         if (audioState.blockedCheckTimer) {
           clearTimeout(audioState.blockedCheckTimer);
           audioState.blockedCheckTimer = null;
+        }
+        if (audioState.stateCheckTimer) {
+          clearTimeout(audioState.stateCheckTimer);
+          audioState.stateCheckTimer = null;
         }
       }
 
@@ -1236,27 +1329,28 @@
           soundExploreBtnEl.setAttribute('aria-pressed', audioOn ? 'true' : 'false');
         }
         if (soundExploreLabelEl) {
-          soundExploreLabelEl.textContent = audioOn ? 'Uzaysal Ses Açık' : 'Sesle Keşfet';
+          soundExploreLabelEl.textContent = audioOn ? 'Ses Açık' : 'Sesle Keşfet';
         }
       }
 
-      function createImpulseResponse(ctx, durationSec, decay) {
-        var sampleRate = ctx.sampleRate;
-        var length = Math.floor(sampleRate * durationSec);
+      function createImpulseResponse(ctx, durationSec) {
+        var sampleRate = ctx.sampleRate || 44100;
+        var length = Math.max(1, Math.floor(sampleRate * durationSec));
         var impulse = ctx.createBuffer(2, length, sampleRate);
         for (var ch = 0; ch < 2; ch++) {
           var data = impulse.getChannelData(ch);
           for (var i = 0; i < length; i++) {
-            var env = Math.pow(1 - i / length, decay);
-            data[i] = (Math.random() * 2 - 1) * env * 0.62;
+            var t = 1 - i / length;
+            var env = t * t * Math.sqrt(t);
+            data[i] = (Math.random() * 2 - 1) * env * 0.58;
           }
         }
         return impulse;
       }
 
       function createPinkNoiseBuffer(ctx, durationSec) {
-        var sampleRate = ctx.sampleRate;
-        var length = Math.floor(sampleRate * durationSec);
+        var sampleRate = ctx.sampleRate || 44100;
+        var length = Math.max(1, Math.floor(sampleRate * durationSec));
         var buffer = ctx.createBuffer(1, length, sampleRate);
         var out = buffer.getChannelData(0);
         var b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
@@ -1268,7 +1362,7 @@
           b3 = 0.86650 * b3 + white * 0.3104856;
           b4 = 0.55000 * b4 + white * 0.5329522;
           b5 = -0.7616 * b5 - white * 0.0168980;
-          out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.048;
+          out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.045;
           b6 = white * 0.115926;
         }
         return buffer;
@@ -1282,14 +1376,16 @@
       }
 
       function triggerMysticChime() {
-        if (!introActive || introLeaving || !audioState.isPlaying || !audioState.ctx || !audioState.convolver) return;
+        if (!introActive || introLeaving || !audioState.isPlaying || !audioState.ctx) return;
         var ctx = audioState.ctx;
         if (ctx.state !== 'running') return;
+        var destBus = audioState.convolver || audioState.dryGain || audioState.masterGain;
+        if (!destBus) return;
 
-        // Mystical celestial D minor / Aeolian-Phrygian bell partials
+        // Mystical celestial D minor / Aeolian-Phrygian bell partials (clearly audible on phone speakers too)
         var scale = [587.33, 659.25, 698.46, 880.00, 1046.50, 1174.66];
         var freq = scale[Math.floor(Math.random() * scale.length)];
-        var now = ctx.currentTime;
+        var now = ctx.currentTime + 0.02;
 
         var osc = ctx.createOscillator();
         var harmonic = ctx.createOscillator();
@@ -1300,29 +1396,48 @@
         osc.frequency.setValueAtTime(freq, now);
         harmonic.type = 'sine';
         harmonic.frequency.setValueAtTime(freq * 1.5, now); // ethereal fifth overtone
-        harmGain.gain.setValueAtTime(0.28, now);
+        harmGain.gain.setValueAtTime(0.32, now);
 
         env.gain.setValueAtTime(0.0001, now);
-        env.gain.linearRampToValueAtTime(0.065, now + 1.25);
-        env.gain.exponentialRampToValueAtTime(0.0001, now + 4.8);
+        env.gain.linearRampToValueAtTime(0.11, now + 0.55);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + 4.4);
 
         osc.connect(env);
         harmonic.connect(harmGain);
         harmGain.connect(env);
 
+        var outNode = env;
         if (typeof ctx.createStereoPanner === 'function') {
           var panner = ctx.createStereoPanner();
-          panner.pan.setValueAtTime((Math.random() * 1.3) - 0.65, now);
+          panner.pan.setValueAtTime((Math.random() * 1.2) - 0.6, now);
           env.connect(panner);
-          panner.connect(audioState.convolver);
-        } else {
-          env.connect(audioState.convolver);
+          outNode = panner;
         }
+
+        if (audioState.convolver) outNode.connect(audioState.convolver);
+        if (audioState.dryGain) {
+          var drySend = ctx.createGain();
+          drySend.gain.setValueAtTime(0.38, now);
+          outNode.connect(drySend);
+          drySend.connect(audioState.dryGain);
+        } else if (!audioState.convolver) {
+          outNode.connect(destBus);
+        }
+
+        osc.onended = function () {
+          try {
+            osc.disconnect();
+            harmonic.disconnect();
+            harmGain.disconnect();
+            env.disconnect();
+            if (outNode !== env) outNode.disconnect();
+          } catch (e) {}
+        };
 
         osc.start(now);
         harmonic.start(now);
-        osc.stop(now + 5.0);
-        harmonic.stop(now + 5.0);
+        osc.stop(now + 4.6);
+        harmonic.stop(now + 4.6);
       }
 
       function scheduleMysticChimes(initialDelayMs) {
@@ -1339,84 +1454,88 @@
         }, delay);
       }
 
-      function buildAmbientGraph() {
-        var AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return null;
-
-        var ctx = new AudioCtx();
+      function populateAmbientGraph(ctx) {
+        if (!ctx || audioState.graphBuilt) return;
         var nodes = [];
+        var now = ctx.currentTime;
 
-        // Master output bus with smooth safety compressor
+        // Master output bus with gentle safety compressor (tuned so sub-bass never ducks phone-audible mids)
         var masterGain = ctx.createGain();
-        masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        masterGain.gain.setValueAtTime(0.0001, now);
 
         var compressor = ctx.createDynamicsCompressor();
-        compressor.threshold.setValueAtTime(-16, ctx.currentTime);
-        compressor.knee.setValueAtTime(22, ctx.currentTime);
-        compressor.ratio.setValueAtTime(3.5, ctx.currentTime);
-        compressor.attack.setValueAtTime(0.04, ctx.currentTime);
-        compressor.release.setValueAtTime(0.35, ctx.currentTime);
+        compressor.threshold.setValueAtTime(-10, now);
+        compressor.knee.setValueAtTime(24, now);
+        compressor.ratio.setValueAtTime(2.4, now);
+        compressor.attack.setValueAtTime(0.03, now);
+        compressor.release.setValueAtTime(0.25, now);
 
-        // Warm low-pass pad bus with slow organic sweep
+        // Warm low-pass pad bus (open enough for phone micro-speakers while staying lush and cosmic)
         var padFilter = ctx.createBiquadFilter();
         padFilter.type = 'lowpass';
-        padFilter.frequency.setValueAtTime(560, ctx.currentTime);
-        padFilter.Q.setValueAtTime(0.95, ctx.currentTime);
+        padFilter.frequency.setValueAtTime(1200, now);
+        padFilter.Q.setValueAtTime(0.85, now);
 
         var filterLfo = ctx.createOscillator();
         var filterLfoGain = ctx.createGain();
         filterLfo.type = 'sine';
-        filterLfo.frequency.setValueAtTime(0.052, ctx.currentTime);
-        filterLfoGain.gain.setValueAtTime(220, ctx.currentTime);
+        filterLfo.frequency.setValueAtTime(0.052, now);
+        filterLfoGain.gain.setValueAtTime(340, now);
         filterLfo.connect(filterLfoGain);
         filterLfoGain.connect(padFilter.frequency);
         filterLfo.start();
         nodes.push(filterLfo);
 
-        // Deep Cathedral-Space Procedural Stereo Reverb
+        // Deep Cathedral-Space Procedural Stereo Reverb (lighter IR on mobile + safe fallback)
         var dryGain = ctx.createGain();
-        dryGain.gain.setValueAtTime(0.62, ctx.currentTime);
+        dryGain.gain.setValueAtTime(0.72, now);
 
-        var wetGain = ctx.createGain();
-        wetGain.gain.setValueAtTime(0.56, ctx.currentTime);
-
-        var convolver = ctx.createConvolver();
-        convolver.buffer = createImpulseResponse(ctx, 3.8, 2.3);
+        var convolver = null;
+        try {
+          convolver = ctx.createConvolver();
+          convolver.buffer = createImpulseResponse(ctx, isMobileAudio ? 2.1 : 3.2);
+          var wetGain = ctx.createGain();
+          wetGain.gain.setValueAtTime(0.54, now);
+          padFilter.connect(convolver);
+          convolver.connect(wetGain);
+          wetGain.connect(masterGain);
+        } catch (e) {
+          convolver = null;
+        }
 
         padFilter.connect(dryGain);
-        padFilter.connect(convolver);
-        convolver.connect(wetGain);
         dryGain.connect(masterGain);
-        wetGain.connect(masterGain);
         masterGain.connect(compressor);
         compressor.connect(ctx.destination);
 
-        // Mystical Celestial D Minor 9 / Ethereal Space Voicing
+        // Mystical Celestial D Minor 9 Voicing (full-spectrum: deep bass on headphones + crisp mids on phone speakers)
         var voices = [
-          { freq: 36.71,  type: 'sine',     gain: 0.28, pan:  0.00 }, // D1 deep sub expanse
-          { freq: 73.42,  type: 'triangle', gain: 0.24, pan: -0.26 }, // D2 root left
-          { freq: 73.70,  type: 'triangle', gain: 0.24, pan:  0.26 }, // D2 root detuned right
-          { freq: 110.00, type: 'sine',     gain: 0.18, pan: -0.38 }, // A2 open fifth
-          { freq: 109.72, type: 'triangle', gain: 0.13, pan:  0.38 }, // A2 warm shimmer
-          { freq: 174.61, type: 'sine',     gain: 0.14, pan: -0.45 }, // F3 mystical minor third
-          { freq: 175.05, type: 'triangle', gain: 0.09, pan:  0.45 }, // F3 beating ethereal pair
-          { freq: 220.00, type: 'sine',     gain: 0.11, pan:  0.00 }, // A3 celestial fifth
-          { freq: 261.63, type: 'sine',     gain: 0.08, pan: -0.52 }, // C4 floating seventh
-          { freq: 329.63, type: 'sine',     gain: 0.075,pan:  0.52 }, // E4 mystical ninth halo
-          { freq: 330.20, type: 'sine',     gain: 0.06, pan: -0.22 }  // E4 stereo shimmer
+          { freq: 36.71,  type: 'sine',     gain: 0.12,  pan:  0.00 }, // D1 deep sub expanse
+          { freq: 73.42,  type: 'triangle', gain: 0.14,  pan: -0.26 }, // D2 root left
+          { freq: 73.70,  type: 'triangle', gain: 0.14,  pan:  0.26 }, // D2 root detuned right
+          { freq: 110.00, type: 'sine',     gain: 0.14,  pan: -0.35 }, // A2 open fifth
+          { freq: 146.83, type: 'triangle', gain: 0.13,  pan:  0.30 }, // D3 warm octave
+          { freq: 174.61, type: 'sine',     gain: 0.13,  pan: -0.42 }, // F3 mystical minor third
+          { freq: 220.00, type: 'triangle', gain: 0.14,  pan:  0.15 }, // A3 celestial fifth
+          { freq: 293.66, type: 'sine',     gain: 0.13,  pan: -0.32 }, // D4 phone-clear center
+          { freq: 329.63, type: 'sine',     gain: 0.11,  pan:  0.48 }, // E4 mystical ninth halo
+          { freq: 330.30, type: 'triangle', gain: 0.08,  pan: -0.24 }, // E4 stereo shimmer
+          { freq: 440.00, type: 'sine',     gain: 0.095, pan:  0.38 }, // A4 upper fifth halo
+          { freq: 523.25, type: 'sine',     gain: 0.07,  pan: -0.45 }, // C5 floating seventh
+          { freq: 587.33, type: 'sine',     gain: 0.06,  pan:  0.20 }  // D5 starlight crown
         ];
 
         voices.forEach(function (v) {
           var osc = ctx.createOscillator();
           var g = ctx.createGain();
           osc.type = v.type;
-          osc.frequency.setValueAtTime(v.freq, ctx.currentTime);
-          g.gain.setValueAtTime(v.gain, ctx.currentTime);
+          osc.frequency.setValueAtTime(v.freq, now);
+          g.gain.setValueAtTime(v.gain, now);
 
           osc.connect(g);
           if (typeof ctx.createStereoPanner === 'function') {
             var panner = ctx.createStereoPanner();
-            panner.pan.setValueAtTime(v.pan, ctx.currentTime);
+            panner.pan.setValueAtTime(v.pan, now);
             g.connect(panner);
             panner.connect(padFilter);
           } else {
@@ -1428,81 +1547,88 @@
 
         // Swirling Ethereal Choir Formant Layer (slow 3D stereo drift)
         var choirConfigs = [
-          { oscFreq: 146.83, formantFreq: 580,  lfoRate: 0.075, gain: 0.075 },
-          { oscFreq: 220.00, formantFreq: 1180, lfoRate: 0.105, gain: 0.055 }
+          { oscFreq: 293.66, formantFreq: 680,  lfoRate: 0.075, gain: 0.09 },
+          { oscFreq: 440.00, formantFreq: 1220, lfoRate: 0.105, gain: 0.07 }
         ];
         choirConfigs.forEach(function (cfg) {
           var cOsc = ctx.createOscillator();
           cOsc.type = 'sawtooth';
-          cOsc.frequency.setValueAtTime(cfg.oscFreq, ctx.currentTime);
+          cOsc.frequency.setValueAtTime(cfg.oscFreq, now);
 
           var formant = ctx.createBiquadFilter();
           formant.type = 'bandpass';
-          formant.frequency.setValueAtTime(cfg.formantFreq, ctx.currentTime);
-          formant.Q.setValueAtTime(3.4, ctx.currentTime);
+          formant.frequency.setValueAtTime(cfg.formantFreq, now);
+          formant.Q.setValueAtTime(3.2, now);
 
           var cGain = ctx.createGain();
-          cGain.gain.setValueAtTime(cfg.gain, ctx.currentTime);
+          cGain.gain.setValueAtTime(cfg.gain, now);
 
           cOsc.connect(formant);
           formant.connect(cGain);
 
+          var choirOut = cGain;
           if (typeof ctx.createStereoPanner === 'function') {
             var cPan = ctx.createStereoPanner();
             var panLfo = ctx.createOscillator();
             var panDepth = ctx.createGain();
             panLfo.type = 'sine';
-            panLfo.frequency.setValueAtTime(cfg.lfoRate, ctx.currentTime);
-            panDepth.gain.setValueAtTime(0.65, ctx.currentTime);
+            panLfo.frequency.setValueAtTime(cfg.lfoRate, now);
+            panDepth.gain.setValueAtTime(0.6, now);
             panLfo.connect(panDepth);
             panDepth.connect(cPan.pan);
             panLfo.start();
             nodes.push(panLfo);
 
             cGain.connect(cPan);
-            cPan.connect(convolver);
-          } else {
-            cGain.connect(convolver);
+            choirOut = cPan;
           }
+
+          if (convolver) choirOut.connect(convolver);
+          var choirDry = ctx.createGain();
+          choirDry.gain.setValueAtTime(0.45, now);
+          choirOut.connect(choirDry);
+          choirDry.connect(dryGain);
 
           cOsc.start();
           nodes.push(cOsc);
         });
 
         // Soft Cosmic Nebula Wind (Bandpass-swept pink noise)
-        var noiseSrc = ctx.createBufferSource();
-        noiseSrc.buffer = createPinkNoiseBuffer(ctx, 4.0);
-        noiseSrc.loop = true;
+        try {
+          var noiseSrc = ctx.createBufferSource();
+          noiseSrc.buffer = createPinkNoiseBuffer(ctx, isMobileAudio ? 2.6 : 4.0);
+          noiseSrc.loop = true;
 
-        var noiseFilter = ctx.createBiquadFilter();
-        noiseFilter.type = 'bandpass';
-        noiseFilter.frequency.setValueAtTime(380, ctx.currentTime);
-        noiseFilter.Q.setValueAtTime(2.2, ctx.currentTime);
+          var noiseFilter = ctx.createBiquadFilter();
+          noiseFilter.type = 'bandpass';
+          noiseFilter.frequency.setValueAtTime(520, now);
+          noiseFilter.Q.setValueAtTime(2.0, now);
 
-        var noiseLfo = ctx.createOscillator();
-        var noiseLfoGain = ctx.createGain();
-        noiseLfo.type = 'sine';
-        noiseLfo.frequency.setValueAtTime(0.048, ctx.currentTime);
-        noiseLfoGain.gain.setValueAtTime(190, ctx.currentTime);
-        noiseLfo.connect(noiseLfoGain);
-        noiseLfoGain.connect(noiseFilter.frequency);
-        noiseLfo.start();
+          var noiseLfo = ctx.createOscillator();
+          var noiseLfoGain = ctx.createGain();
+          noiseLfo.type = 'sine';
+          noiseLfo.frequency.setValueAtTime(0.048, now);
+          noiseLfoGain.gain.setValueAtTime(220, now);
+          noiseLfo.connect(noiseLfoGain);
+          noiseLfoGain.connect(noiseFilter.frequency);
+          noiseLfo.start();
 
-        var noiseGain = ctx.createGain();
-        noiseGain.gain.setValueAtTime(0.068, ctx.currentTime);
+          var noiseGain = ctx.createGain();
+          noiseGain.gain.setValueAtTime(0.058, now);
 
-        noiseSrc.connect(noiseFilter);
-        noiseFilter.connect(noiseGain);
-        noiseGain.connect(convolver);
-        noiseGain.connect(dryGain);
-        noiseSrc.start();
-        nodes.push(noiseSrc, noiseLfo);
+          noiseSrc.connect(noiseFilter);
+          noiseFilter.connect(noiseGain);
+          if (convolver) noiseGain.connect(convolver);
+          noiseGain.connect(dryGain);
+          noiseSrc.start();
+          nodes.push(noiseSrc, noiseLfo);
+        } catch (e) {}
 
-        audioState.ctx = ctx;
         audioState.masterGain = masterGain;
+        audioState.dryGain = dryGain;
         audioState.convolver = convolver;
         audioState.nodes = nodes;
-        return ctx;
+        audioState.graphBuilt = true;
       }
 
       function startAmbientAudio(fadeSec, fromUserGesture) {
@@ -1515,41 +1641,87 @@
           clearTimeout(audioState.blockedCheckTimer);
           audioState.blockedCheckTimer = null;
         }
+        if (audioState.stateCheckTimer) {
+          clearTimeout(audioState.stateCheckTimer);
+          audioState.stateCheckTimer = null;
+        }
         try {
+          var AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+
+          // 1. Configure iOS/mobile playback session & silent bridge SYNCHRONOUSLY inside user gesture
+          enablePlaybackAudioSession();
+          if (fromUserGesture) {
+            startSilentAudioBridge();
+          }
+
           if (audioState.ctx && audioState.ctx.state === 'closed') {
             audioState.ctx = null;
             audioState.masterGain = null;
+            audioState.dryGain = null;
             audioState.convolver = null;
             audioState.nodes = [];
+            audioState.graphBuilt = false;
           }
 
-          var ctx = audioState.ctx || buildAmbientGraph();
-          if (!ctx) return;
+          var ctx = audioState.ctx;
+          if (!ctx) {
+            ctx = new AudioCtx();
+            audioState.ctx = ctx;
+            audioState.graphBuilt = false;
+          }
+
+          // 2. Wake iOS/WebKit hardware audio SYNCHRONOUSLY before heavy buffer allocation
+          if (fromUserGesture && ctx.state !== 'running') {
+            try {
+              var unlockBuf = ctx.createBuffer(1, 1, ctx.sampleRate || 22050);
+              var unlockSrc = ctx.createBufferSource();
+              unlockSrc.buffer = unlockBuf;
+              unlockSrc.connect(ctx.destination);
+              if (typeof unlockSrc.start === 'function') unlockSrc.start(0);
+            } catch (e) {}
+          }
+
+          var resumePromise = null;
+          if (ctx.state !== 'running' && typeof ctx.resume === 'function') {
+            try {
+              resumePromise = ctx.resume();
+            } catch (e) {}
+          }
+
+          // 3. Build synth graph (lightweight on mobile, safe against Convolver errors)
+          populateAmbientGraph(ctx);
 
           var applyFadeIn = function () {
             if (!introActive || introLeaving || audioState.userMuted || audioState.ctx !== ctx) return;
-            if (ctx.state !== 'running') return;
+            if (ctx.state !== 'running' || !audioState.masterGain) return;
             if (audioState.blockedCheckTimer) {
               clearTimeout(audioState.blockedCheckTimer);
               audioState.blockedCheckTimer = null;
             }
+            if (audioState.stateCheckTimer) {
+              clearTimeout(audioState.stateCheckTimer);
+              audioState.stateCheckTimer = null;
+            }
+            audioState.isStarting = false;
             audioState.autoplayBlocked = false;
             if (audioState.isPlaying) {
               updateAudioButtonUI();
               return;
             }
             var now = ctx.currentTime;
-            var dur = typeof fadeSec === 'number' ? fadeSec : 1.4;
+            var dur = typeof fadeSec === 'number' ? fadeSec : 0.9;
             audioState.masterGain.gain.cancelScheduledValues(now);
-            var cur = Math.max(0.0001, audioState.masterGain.gain.value);
+            var cur = Math.max(0.001, audioState.masterGain.gain.value);
             audioState.masterGain.gain.setValueAtTime(cur, now);
-            audioState.masterGain.gain.linearRampToValueAtTime(audioState.targetGain, now + dur);
+            audioState.masterGain.gain.setTargetAtTime(audioState.targetGain, now + 0.01, Math.max(0.14, dur * 0.32));
             audioState.isPlaying = true;
             updateAudioButtonUI();
-            scheduleMysticChimes(950);
+            scheduleMysticChimes(180);
           };
 
           var markBlockedIfStillSuspended = function () {
+            audioState.isStarting = false;
             if (!introActive || introLeaving || audioState.userMuted) return;
             if (audioState.ctx !== ctx || ctx.state === 'running') return;
             audioState.isPlaying = false;
@@ -1557,68 +1729,58 @@
             updateAudioButtonUI();
           };
 
-          var retryFreshContext = function () {
-            if (!introActive || introLeaving || audioState.userMuted) return;
-            stopAndDestroyAmbientAudio(0);
-            var freshCtx = buildAmbientGraph();
-            if (!freshCtx) return;
-            ctx = freshCtx;
-            if (freshCtx.state === 'running') {
+          ctx.onstatechange = function () {
+            if (audioState.ctx !== ctx) return;
+            if (ctx.state === 'running' && introActive && !introLeaving && !audioState.userMuted) {
               applyFadeIn();
-            } else {
-              var p2 = freshCtx.resume();
-              if (p2 && typeof p2.then === 'function') {
-                p2.then(function () {
-                  if (freshCtx.state === 'running') applyFadeIn();
-                  else markBlockedIfStillSuspended();
-                }).catch(markBlockedIfStillSuspended);
-              }
+            } else if (ctx.state !== 'running' && audioState.isPlaying) {
+              audioState.isPlaying = false;
+              audioState.isStarting = false;
+              stopMysticChimes();
+              updateAudioButtonUI();
             }
           };
 
           if (ctx.state === 'running') {
             applyFadeIn();
           } else {
-            ctx.onstatechange = function () {
-              if (audioState.ctx !== ctx) return;
-              if (ctx.state === 'running' && introActive && !introLeaving && !audioState.userMuted) {
-                applyFadeIn();
-              } else if (ctx.state !== 'running' && audioState.isPlaying) {
-                audioState.isPlaying = false;
-                updateAudioButtonUI();
-              }
-            };
-            var p = ctx.resume();
-            if (p && typeof p.then === 'function') {
-              p.then(function () {
+            audioState.isStarting = true;
+            if (resumePromise && typeof resumePromise.then === 'function') {
+              resumePromise.then(function () {
                 if (ctx.state === 'running') {
                   applyFadeIn();
-                } else if (fromUserGesture) {
-                  retryFreshContext();
                 } else {
-                  markBlockedIfStillSuspended();
+                  audioState.stateCheckTimer = setTimeout(function () {
+                    audioState.stateCheckTimer = null;
+                    if (audioState.ctx === ctx && ctx.state === 'running') applyFadeIn();
+                    else markBlockedIfStillSuspended();
+                  }, 140);
                 }
-              }).catch(function () {
-                if (fromUserGesture) {
-                  retryFreshContext();
-                } else {
-                  markBlockedIfStillSuspended();
-                }
-              });
+              }).catch(markBlockedIfStillSuspended);
+            } else {
+              audioState.stateCheckTimer = setTimeout(function () {
+                audioState.stateCheckTimer = null;
+                if (audioState.ctx === ctx && ctx.state === 'running') applyFadeIn();
+                else markBlockedIfStillSuspended();
+              }, 140);
             }
             if (!fromUserGesture) {
               audioState.blockedCheckTimer = setTimeout(function () {
                 audioState.blockedCheckTimer = null;
                 markBlockedIfStillSuspended();
-              }, 220);
+              }, 260);
             }
           }
-        } catch (e) {}
+        } catch (e) {
+          audioState.isStarting = false;
+        }
       }
 
       function pauseAmbientAudio(fadeSec) {
         clearAudioTimers();
+        audioState.isStarting = false;
         audioState.autoplayBlocked = false;
+        stopSilentAudioBridge();
         if (!audioState.ctx || !audioState.masterGain) {
           audioState.isPlaying = false;
           updateAudioButtonUI();
@@ -1627,11 +1789,11 @@
         try {
           var ctx = audioState.ctx;
           var now = ctx.currentTime;
-          var dur = typeof fadeSec === 'number' ? fadeSec : 0.65;
+          var dur = typeof fadeSec === 'number' ? fadeSec : 0.55;
           audioState.masterGain.gain.cancelScheduledValues(now);
           var cur = Math.max(0.0001, audioState.masterGain.gain.value);
           audioState.masterGain.gain.setValueAtTime(cur, now);
-          audioState.masterGain.gain.linearRampToValueAtTime(0.0001, now + dur);
+          audioState.masterGain.gain.setTargetAtTime(0.0001, now + 0.01, Math.max(0.08, dur * 0.25));
           audioState.isPlaying = false;
           updateAudioButtonUI();
           audioState.suspendTimer = setTimeout(function () {
@@ -1639,12 +1801,14 @@
             if (!audioState.isPlaying && audioState.ctx === ctx && ctx.state === 'running') {
               ctx.suspend().catch(function () {});
             }
-          }, Math.round(dur * 1000) + 60);
+          }, Math.round(dur * 1000) + 120);
         } catch (e) {}
       }
 
       function stopAndDestroyAmbientAudio(fadeSec) {
         clearAudioTimers();
+        audioState.isStarting = false;
+        stopSilentAudioBridge();
         var ctx = audioState.ctx;
         var masterGain = audioState.masterGain;
         var nodes = audioState.nodes.slice();
@@ -1655,21 +1819,23 @@
 
         audioState.ctx = null;
         audioState.masterGain = null;
+        audioState.dryGain = null;
         audioState.convolver = null;
         audioState.nodes = [];
+        audioState.graphBuilt = false;
 
         try {
-          var dur = typeof fadeSec === 'number' ? fadeSec : 0.85;
+          var dur = typeof fadeSec === 'number' ? fadeSec : 0.75;
           if (masterGain && ctx.state === 'running' && dur > 0) {
             var now = ctx.currentTime;
             masterGain.gain.cancelScheduledValues(now);
             var cur = Math.max(0.0001, masterGain.gain.value);
             masterGain.gain.setValueAtTime(cur, now);
-            masterGain.gain.linearRampToValueAtTime(0.0001, now + dur);
+            masterGain.gain.setTargetAtTime(0.0001, now + 0.01, Math.max(0.08, dur * 0.25));
             setTimeout(function () {
               nodes.forEach(function (n) { try { n.stop(); } catch (e) {} });
               try { ctx.close(); } catch (e) {}
-            }, Math.round(dur * 1000) + 80);
+            }, Math.round(dur * 1000) + 140);
           } else {
             nodes.forEach(function (n) { try { n.stop(); } catch (e) {} });
             try { ctx.close(); } catch (e) {}
@@ -1677,10 +1843,18 @@
         } catch (e) {}
       }
 
+      function isIntroActionControl(target) {
+        if (!target) return false;
+        if (audioBtnEl && (target === audioBtnEl || audioBtnEl.contains(target))) return true;
+        if (soundExploreBtnEl && (target === soundExploreBtnEl || soundExploreBtnEl.contains(target))) return true;
+        if (enterHubBtnEl && (target === enterHubBtnEl || enterHubBtnEl.contains(target))) return true;
+        return false;
+      }
+
       function onFirstInteractionUnlock(ev) {
-        if (!introActive || introLeaving || audioState.userMuted || isAudioActuallyRunning()) return;
-        if (ev && audioBtnEl && (ev.target === audioBtnEl || audioBtnEl.contains(ev.target))) return;
-        startAmbientAudio(1.4, true);
+        if (!introActive || introLeaving || audioState.userMuted || isAudioActuallyRunning() || audioState.isStarting) return;
+        if (ev && isIntroActionControl(ev.target)) return;
+        startAmbientAudio(0.9, true);
       }
 
       /* --- Single Lightweight Canvas: Gliding Multi-Depth Starfield & Shooting Stars --- */
@@ -1986,7 +2160,8 @@
         introActive = true;
         introLeaving = false;
         audioState.userMuted = false;
-        audioState.autoplayBlocked = false;
+        audioState.autoplayBlocked = !fromReplay;
+        ensureSilentAudioBridge();
         updateAudioButtonUI();
 
         resizeCosmicCanvas();
@@ -2001,7 +2176,7 @@
         rafId = window.requestAnimationFrame(cosmicTick);
 
         if (fromReplay) {
-          startAmbientAudio(1.2, true);
+          startAmbientAudio(0.95, true);
         }
       }
 
@@ -2010,11 +2185,11 @@
         if (!introActive || introLeaving) return;
         if (isAudioActuallyRunning()) {
           audioState.userMuted = true;
-          pauseAmbientAudio(0.6);
+          pauseAmbientAudio(0.55);
         } else {
           audioState.userMuted = false;
           audioState.autoplayBlocked = false;
-          startAmbientAudio(1.1, true);
+          startAmbientAudio(0.85, true);
         }
       }
 
@@ -2044,12 +2219,11 @@
           return;
         }
         if (ev.key === 'Tab') return;
-        if (enterHubBtnEl && (ev.target === enterHubBtnEl || enterHubBtnEl.contains(ev.target))) return;
-        if (soundExploreBtnEl && (ev.target === soundExploreBtnEl || soundExploreBtnEl.contains(ev.target))) return;
+        if (isIntroActionControl(ev.target)) return;
         onFirstInteractionUnlock(ev);
       });
 
-      // Intro interaction handlers (parallax pointer + scroll / swipe up -> enter hub)
+      // Intro interaction handlers (parallax pointer + tap sky to unlock audio + scroll / swipe up -> enter hub)
       if (introEl) {
         introEl.addEventListener('pointermove', function (ev) {
           if (!introActive) return;
@@ -2066,23 +2240,48 @@
           }
         }, { passive: true });
 
+        var touchStartX = null;
         var touchStartY = null;
+        var touchMoved = false;
         introEl.addEventListener('touchstart', function (ev) {
           if (ev.touches && ev.touches.length === 1) {
+            touchStartX = ev.touches[0].clientX;
             touchStartY = ev.touches[0].clientY;
+            touchMoved = false;
           }
         }, { passive: true });
 
         introEl.addEventListener('touchmove', function (ev) {
           if (!introActive || introLeaving || touchStartY === null) return;
           if (ev.touches && ev.touches.length === 1) {
+            var dx = touchStartX !== null ? (touchStartX - ev.touches[0].clientX) : 0;
             var dy = touchStartY - ev.touches[0].clientY;
+            if (Math.abs(dx) > 12 || Math.abs(dy) > 12) {
+              touchMoved = true;
+            }
             if (Math.abs(dy) > 26) {
+              touchStartX = null;
               touchStartY = null;
               enterHub();
             }
           }
         }, { passive: true });
+
+        introEl.addEventListener('touchend', function (ev) {
+          var wasTap = touchStartY !== null && !touchMoved;
+          touchStartX = null;
+          touchStartY = null;
+          touchMoved = false;
+          if (!introActive || introLeaving || !wasTap) return;
+          if (isIntroActionControl(ev.target)) return;
+          onFirstInteractionUnlock(ev);
+        }, { passive: true });
+
+        introEl.addEventListener('click', function (ev) {
+          if (!introActive || introLeaving) return;
+          if (isIntroActionControl(ev.target)) return;
+          onFirstInteractionUnlock(ev);
+        });
       }
 
       // Pause/resume intro audio gracefully if browser tab visibility changes while on intro
@@ -2090,8 +2289,8 @@
         if (!introActive || introLeaving) return;
         if (document.hidden) {
           if (isAudioActuallyRunning()) pauseAmbientAudio(0.35);
-        } else if (!audioState.userMuted) {
-          startAmbientAudio(1.0, false);
+        } else if (!audioState.userMuted && audioState.ctx) {
+          startAmbientAudio(0.8, false);
         }
       });
 
