@@ -462,7 +462,7 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
     <span class="badge purple">1'e 1 Sınav Pratiği</span>
   </div>
   <p><strong>Bölüm A:</strong> İntegral tanımı (2.6) üzerinden aşağıdaki iki sinyalin Laplace dönüşümünü ve KB’sini hesaplayınız:</p>
-  <p>(i) \(s_a(t) = e^{-3t}\cdot\varepsilon(t - 2)\) &qquad (ii) \(s_b(t) = \cosh(3t)\cdot\varepsilon(-t)\)</p>
+  <p>(i) \(s_a(t) = e^{-3t}\cdot\varepsilon(t - 2)\) &emsp;&emsp; (ii) \(s_b(t) = \cosh(3t)\cdot\varepsilon(-t)\)</p>
   <p><strong>Bölüm B:</strong> İki sağ yanlı sinyalin Laplace dönüşümleri \(X_1(p) = \frac{3p + 10}{(p+2)(p+4)}\) ve \(X_2(p) = \frac{p - 4}{(p+2)(p+5)}\) olarak verilmiştir. \(X_1(p)\), \(X_2(p)\) ve \(X_1(p) + X_2(p)\)’nin kutuplarını, toplamın sıfır noktasını ve genişleyen KB’sini belirleyiniz.</p>
 
   <div class="hint-row">
@@ -980,7 +980,7 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
   </div>
   <p>Aşağıdaki PN-diyagramında \(H_0 = 1\), kutuplar \(p_{\text{P1}} = +1\) ve \(p_{\text{P2,3}} = -1 \pm j2\), sıfır \(p_{\text{N1}} = +3\) olarak verilmiştir. Üç aday yakınsama bölgesini inceleyiniz:</p>
   <ul>
-    <li><strong>(i)</strong> \(-1 < \operatorname{Re}\{p\} < 1\) &qquad <strong>(ii)</strong> \(\operatorname{Re}\{p\} > 1\) &qquad <strong>(iii)</strong> \(1 < \operatorname{Re}\{p\} < 3\)</li>
+    <li><strong>(i)</strong> \(-1 < \operatorname{Re}\{p\} < 1\) &emsp;&emsp; <strong>(ii)</strong> \(\operatorname{Re}\{p\} > 1\) &emsp;&emsp; <strong>(iii)</strong> \(1 < \operatorname{Re}\{p\} < 3\)</li>
   </ul>
   <p>Her bir aday için: Geçerli mi? Kararlı mı? Mümkün olanlar için \(H(p)\) ve tam PBZ ile \(h(t)\)’yi bulunuz!</p>
 

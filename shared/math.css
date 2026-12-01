@@ -1,69 +1,350 @@
 /* Built-in Zero-CDN Publication-Grade Offline Math CSS (GET1 + ET3 + HÖMA 3 + Shared Hub) */
 .m-inline {
-  font-family: 'Cambria Math', 'STIX Two Math', Georgia, serif;
-  font-size: 1.04em;
+  font-family: 'Cambria Math', 'STIX Two Math', 'Latin Modern Math', Georgia, serif;
+  font-size: 1.03em;
+  font-style: normal;
+  line-height: 1.25;
   white-space: nowrap;
+  padding: 0 0.06em;
 }
 .m-disp {
-  font-family: 'Cambria Math', 'STIX Two Math', Georgia, serif;
+  font-family: 'Cambria Math', 'STIX Two Math', 'Latin Modern Math', Georgia, serif;
   font-size: 1.12em;
+  font-style: normal;
   text-align: center;
-  margin: 10px 0;
+  margin: 12px 0;
   overflow-x: auto;
+  overflow-y: hidden;
   max-width: 100%;
-  padding: 6px 4px;
-  line-height: 1.55;
+  padding: 8px 6px;
+  line-height: 1.6;
 }
+
+/* Crisp subscripts & superscripts: never distort line-height or collide */
+.m-inline sub,
+.m-disp sub,
+.m-inline sup,
+.m-disp sup {
+  font-size: 0.72em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+.m-inline sup,
+.m-disp sup {
+  top: -0.44em;
+  margin-left: 0.03em;
+}
+.m-inline sub,
+.m-disp sub {
+  bottom: -0.24em;
+  margin-left: 0.03em;
+}
+
+/* Stacked simultaneous subscript + superscript (e.g. x_1^2, C_0^1, \int_a^b, \sum_{j=1}^m inline) */
+.m-subsup {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  vertical-align: middle;
+  line-height: 1.08;
+  font-size: 0.68em;
+  margin-left: 0.07em;
+  margin-right: 0.05em;
+  gap: 0.14em;
+  text-align: left;
+}
+.m-subsup > .m-sup,
+.m-subsup > .m-sub {
+  display: block;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.m-subsup > .m-sup {
+  transform: translateY(-0.08em);
+}
+.m-subsup > .m-sub {
+  transform: translateY(0.08em);
+}
+
+/* Big operators with stacked vertical limits in display math (\sum, \prod, \lim, \bigcup, ...) */
+.m-bigop-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  margin: 0 0.2em;
+  line-height: 1;
+  gap: 0.14em;
+}
+.m-bigop-sym {
+  display: block;
+  font-size: 1.48em;
+  line-height: 1.02;
+  font-weight: 400;
+}
+.m-bigop-word {
+  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  font-size: 0.96em;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.m-lim-top,
+.m-lim-bot {
+  display: block;
+  font-size: 0.68em;
+  line-height: 1.12;
+  white-space: nowrap;
+  text-align: center;
+}
+.m-lim-empty {
+  visibility: hidden;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Big operators in inline math */
+.m-bigop-inline {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.1em;
+  line-height: 1.1;
+}
+.m-bigop-inline > .m-bigop-sym {
+  font-size: 1.18em;
+  line-height: 1;
+}
+.m-bigop-inline > .m-bigop-word {
+  font-size: 0.94em;
+  margin-right: 0.08em;
+}
+
+/* Integrals (\int, \iint, \oint, ...) with crisp side-stacked limits */
+.m-int-wrap {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.14em;
+  line-height: 1.05;
+}
+.m-int-sym {
+  display: inline-block;
+  font-size: 1.52em;
+  line-height: 1;
+  margin-right: 0.04em;
+}
+.m-inline .m-int-sym {
+  font-size: 1.22em;
+}
+.m-int-wrap > .m-subsup {
+  gap: 0.36em;
+  font-size: 0.68em;
+  margin-left: 0.04em;
+}
+.m-inline .m-int-wrap > .m-subsup {
+  gap: 0.18em;
+}
+.m-int-sub {
+  bottom: -0.45em !important;
+  margin-left: 0.04em;
+}
+.m-int-sup {
+  top: -0.58em !important;
+  margin-left: 0.04em;
+}
+
+/* Mid-height multiplication dot (\cdot) — unmistakably distinct from a sentence period (.) */
+.m-cdot {
+  display: inline-block;
+  padding: 0 0.16em;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Clear visual sentence pause when a period separates two adjacent inline formulas */
+.m-sent-gap {
+  display: inline-block;
+  width: 0.62em;
+}
+
 .m-txt { font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif); font-style: normal; font-size: 0.92em; }
 .m-op { font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif); font-style: normal; font-size: 0.94em; font-weight: 600; }
-.m-cal { font-family: 'Segoe Script', 'Brush Script MT', 'Apple Chancery', Georgia, serif; font-style: italic; font-weight: 700; padding-right: 1px; }
+.m-cal { font-family: 'Segoe Script', 'Brush Script MT', 'Apple Chancery', Georgia, serif; font-style: italic; font-weight: 700; padding-right: 0.08em; }
 .m-thsp { display: inline-block; width: 0.16em; }
+
+/* Fractions: stretch bar across the full width of wider numerator/denominator */
 .m-frac {
-  display: inline-flex; flex-direction: column; align-items: center;
-  vertical-align: middle; margin: 0 2px; line-height: 1.15; font-size: 0.94em;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  vertical-align: middle;
+  margin: 0 0.16em;
+  line-height: 1.22;
+  font-size: 0.93em;
+  text-align: center;
 }
 .m-tfrac { font-size: 0.82em; }
-.m-num { border-bottom: 1.3px solid currentColor; padding: 0 3px 1px; text-align: center; }
-.m-den { padding: 1px 3px 0; text-align: center; }
-.m-sqrt { display: inline-flex; align-items: stretch; vertical-align: middle; margin: 0 2px; }
-.m-rad { font-size: 1.15em; line-height: 1; padding-right: 1px; }
-.m-radbody { border-top: 1.3px solid currentColor; padding: 1px 3px 0 2px; }
+.m-num {
+  border-bottom: 1.25px solid currentColor;
+  padding: 0.06em 0.24em 0.14em;
+  text-align: center;
+}
+.m-den {
+  padding: 0.14em 0.24em 0.04em;
+  text-align: center;
+}
+
+/* Square roots: seamless scalable SVG radical connected to exact top border */
+.m-sqrt {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  margin: 0 0.14em;
+  line-height: 1.25;
+}
+.m-sqrt-idx {
+  font-size: 0.66em;
+  line-height: 1;
+  align-self: flex-start;
+  margin-right: -0.22em;
+  margin-top: 0.08em;
+  position: relative;
+  z-index: 1;
+}
+.m-rad {
+  display: inline-flex;
+  align-items: stretch;
+  width: 0.62em;
+  flex-shrink: 0;
+  margin-right: -0.5px;
+}
+.m-rad-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+.m-radbody {
+  display: inline-flex;
+  align-items: center;
+  border-top: 1.35px solid currentColor;
+  padding: 0.12em 0.22em 0.04em 0.1em;
+}
+
 .m-ul { text-decoration: underline; text-underline-offset: 2px; }
-.m-ol { text-decoration: overline; }
-.m-vec { position: relative; display: inline-block; padding-top: 2px; }
-.m-vec::before { content: '→'; position: absolute; top: -0.58em; left: 50%; transform: translateX(-50%); font-size: 0.68em; line-height: 1; }
-.m-hat { position: relative; display: inline-block; }
-.m-hat::before { content: '^'; position: absolute; top: -0.45em; left: 50%; transform: translateX(-50%); font-size: 0.72em; }
-.m-dot { position: relative; display: inline-block; padding-top: 2px; }
-.m-dot::before { content: '·'; position: absolute; top: -0.52em; left: 50%; transform: translateX(-50%); font-size: 1em; font-weight: 900; line-height: 1; }
-.m-ddot { position: relative; display: inline-block; padding-top: 2px; }
-.m-ddot::before { content: '··'; position: absolute; top: -0.52em; left: 50%; transform: translateX(-50%); font-size: 0.95em; font-weight: 900; letter-spacing: -1px; line-height: 1; }
-.m-tilde { position: relative; display: inline-block; padding-top: 2px; }
-.m-tilde::before { content: '~'; position: absolute; top: -0.5em; left: 50%; transform: translateX(-50%); font-size: 0.8em; line-height: 1; }
+.m-ol { border-top: 1.2px solid currentColor; display: inline-block; line-height: 1.1; padding-top: 0.08em; }
+
+/* Accents (\vec, \hat, \dot, \ddot, \tilde): consistent line-box so they never overlap letters */
+.m-vec,
+.m-hat,
+.m-dot,
+.m-ddot,
+.m-tilde {
+  position: relative;
+  display: inline-block;
+  line-height: 1.05;
+  padding-top: 0.16em;
+  vertical-align: baseline;
+}
+.m-vec::before {
+  content: '→';
+  position: absolute;
+  top: -0.44em;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.66em;
+  line-height: 1;
+  font-style: normal;
+  font-weight: 600;
+  pointer-events: none;
+}
+.m-hat::before {
+  content: 'ˆ';
+  position: absolute;
+  top: -0.34em;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.86em;
+  line-height: 1;
+  font-style: normal;
+  pointer-events: none;
+}
+.m-dot::before {
+  content: '·';
+  position: absolute;
+  top: -0.42em;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1em;
+  font-weight: 900;
+  line-height: 1;
+  font-style: normal;
+  pointer-events: none;
+}
+.m-ddot::before {
+  content: '··';
+  position: absolute;
+  top: -0.42em;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.94em;
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 1;
+  font-style: normal;
+  pointer-events: none;
+}
+.m-tilde::before {
+  content: '~';
+  position: absolute;
+  top: -0.4em;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.8em;
+  line-height: 1;
+  font-style: normal;
+  pointer-events: none;
+}
+
 .m-cancel { text-decoration: line-through; text-decoration-color: var(--accent-red, #dc2626); text-decoration-thickness: 1.8px; opacity: 0.8; }
-.m-stack { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; line-height: 1; }
-.m-stacktop { font-size: 0.68em; line-height: 1; margin-bottom: 1px; }
-.m-stackbot { line-height: 1.05; }
-.m-mat { display: inline-flex; align-items: center; vertical-align: middle; margin: 0 3px; padding: 2px 5px; }
-.m-pmat { border-left: 2px solid currentColor; border-right: 2px solid currentColor; border-radius: 10px / 50%; }
-.m-bmat { border-left: 2px solid currentColor; border-right: 2px solid currentColor; }
-.m-cases { border-left: 2.5px solid currentColor; border-radius: 8px 0 0 8px / 22% 0 0 22%; padding-left: 8px; }
-.m-cases .m-mat-tbl td { text-align: left !important; padding: 2px 6px !important; }
-.m-aligned .m-mat-tbl td { text-align: left !important; padding: 2px 5px !important; }
+.m-stack { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; line-height: 1.08; gap: 1px; }
+.m-stacktop { font-size: 0.68em; line-height: 1.05; }
+.m-stackbot { line-height: 1.08; }
+
+/* Matrices, determinants, cases, aligned */
+.m-mat { display: inline-flex; align-items: center; vertical-align: middle; margin: 0 3px; padding: 3px 6px; }
+.m-pmat { border-left: 1.8px solid currentColor; border-right: 1.8px solid currentColor; border-radius: 10px / 50%; }
+.m-bmat {
+  border-left: 1.8px solid currentColor;
+  border-right: 1.8px solid currentColor;
+  background:
+    linear-gradient(currentColor, currentColor) top left / 6px 1.8px no-repeat,
+    linear-gradient(currentColor, currentColor) bottom left / 6px 1.8px no-repeat,
+    linear-gradient(currentColor, currentColor) top right / 6px 1.8px no-repeat,
+    linear-gradient(currentColor, currentColor) bottom right / 6px 1.8px no-repeat;
+}
+.m-vmat { border-left: 1.8px solid currentColor; border-right: 1.8px solid currentColor; }
+.m-cases { border-left: 2.4px solid currentColor; border-radius: 8px 0 0 8px / 22% 0 0 22%; padding-left: 8px; }
+.m-cases .m-mat-tbl td { text-align: left !important; padding: 3px 7px !important; }
+.m-aligned .m-mat-tbl td { text-align: left !important; padding: 3px 6px !important; }
 .m-mat-tbl { border-collapse: collapse; width: auto !important; margin: 0; }
-.m-mat-tbl td { border: none !important; background: transparent !important; padding: 2px 7px !important; text-align: center !important; vertical-align: middle !important; }
+.m-mat-tbl td { border: none !important; background: transparent !important; padding: 3px 7px !important; text-align: center !important; vertical-align: middle !important; line-height: 1.35; }
 .m-mat-tbl td.m-bar { border-right: 1.6px solid currentColor !important; padding-right: 10px !important; }
+
 .m-ub { display: inline-flex; flex-direction: column; align-items: center; vertical-align: top; margin: 0 2px; }
-.m-ubmain { border-bottom: 1.5px solid var(--rwth-blue, #00549f); padding: 0 3px 1px; }
-.m-ublbl { font-family: var(--font-sans, sans-serif); font-size: 0.72em; color: var(--text-muted, #4b5d78); margin-top: 2px; }
+.m-ubmain { border-bottom: 1.5px solid var(--rwth-blue, #00549f); padding: 0 3px 2px; }
+.m-ublbl { font-family: var(--font-sans, sans-serif); font-size: 0.72em; color: var(--text-muted, #4b5d78); margin-top: 3px; line-height: 1.25; }
 .m-ob { display: inline-flex; flex-direction: column; align-items: center; vertical-align: bottom; margin: 0 2px; }
-.m-oblbl { font-family: var(--font-sans, sans-serif); font-size: 0.72em; color: var(--text-muted, #4b5d78); margin-bottom: 2px; }
-.m-obmain { border-top: 1.5px solid var(--rwth-blue, #00549f); padding: 1px 3px 0; }
-.m-xarr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 6px; line-height: 1; }
+.m-oblbl { font-family: var(--font-sans, sans-serif); font-size: 0.72em; color: var(--text-muted, #4b5d78); margin-bottom: 3px; line-height: 1.25; }
+.m-obmain { border-top: 1.5px solid var(--rwth-blue, #00549f); padding: 2px 3px 0; }
+.m-xarr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 6px; line-height: 1.05; }
 .m-xtop { font-size: 0.74em; color: var(--rwth-blue, #00549f); font-weight: 700; margin-bottom: 1px; }
 .m-xline { font-size: 0.88em; letter-spacing: -1px; }
 .m-delim { font-size: 1.15em; }
-.m-boxed { display: inline-block; border: 1.6px solid currentColor; padding: 2px 7px; border-radius: 5px; margin: 0 2px; }
+.m-boxed { display: inline-block; border: 1.6px solid currentColor; padding: 3px 8px; border-radius: 5px; margin: 0 2px; }
 .m-fcorr {
   display: inline-block;
   font-family: 'Cambria Math', 'STIX Two Math', Georgia, serif;

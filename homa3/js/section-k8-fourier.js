@@ -50,7 +50,7 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
     <p>3 boyutlu uzayda bir \(\mathbf{v}\) vektörünün \(\hat{\mathbf{e}}_1, \hat{\mathbf{e}}_2, \hat{\mathbf{e}}_3\) eksenlerindeki koordinatlarını nasıl buluruz? Sadece skaler çarpımla: \(v_k = \mathbf{v} \cdot \hat{\mathbf{e}}_k\)! Fonksiyonlar dünyasında da <strong>birebir aynı mucize</strong> çalışır: \(\hat{e}_k(x) = e^{ikx}\) fonksiyonları, \(L^2\) iç çarpımına göre birbirine dik ve boyu \(1\) olan birim eksenlerdir (ONS). Bu yüzden \(f\)'nin \(k\). frekanstaki katsayısı sadece bir iç çarpımdır: \(c_k = \langle f, \hat{e}_k \rangle\)!</p>
   </div>
 
-  <p><strong>Periyodiklik ve \(T \to 2\pi\) Ölçeklemesi:</strong> Bir \(f : \mathbb{R} \to \mathbb{C}\) fonksiyonu, tüm \(x \in \mathbb{R}\) için \(f(x + T) = f(x)\) şartını sağlıyorsa \(T &gt; 0\) periyotlu (<span class="de-term" data-tr="Periyodik fonksiyon: Her T uzunluğundan sonra değerlerini birebir tekrarlayan fonksiyon.">periodisch mit Periode \(T\)</span>) denir. Genel bir \(T\) periyodunu yeni bir fonksiyon tanımlayarak daima \(2\pi\) standart periyoduna çevirebiliriz:</p>
+  <p><strong>Periyodiklik ve \(T \to 2\pi\) Ölçeklemesi:</strong> Bir \(f : \mathbb{R} \to \mathbb{C}\) fonksiyonu, tüm \(x \in \mathbb{R}\) için \(f(x + T) = f(x)\) şartını sağlıyorsa \(T > 0\) periyotlu (<span class="de-term" data-tr="Periyodik fonksiyon: Her T uzunluğundan sonra değerlerini birebir tekrarlayan fonksiyon.">periodisch mit Periode \(T\)</span>) denir. Genel bir \(T\) periyodunu yeni bir fonksiyon tanımlayarak daima \(2\pi\) standart periyoduna çevirebiliriz:</p>
   <div class="formula-card">
     \[ \tilde{f}(x) := f\!\left(\frac{T}{2\pi}\,x\right) \implies \tilde{f}(x + 2\pi) = f\!\left(\frac{T}{2\pi}(x + 2\pi)\right) = f\!\left(\frac{T}{2\pi}x + T\right) = f\!\left(\frac{T}{2\pi}x\right) = \tilde{f}(x). \]
     <p>Bu yüzden teoriyi tümüyle \(T = 2\pi\) ve karmaşık trigonometrik taban fonksiyonları \(\hat{e}_k(x) := e^{ikx}\) (\(x \in \mathbb{R},\; k \in \mathbb{Z}\)) üzerinde kurarız!</p>
@@ -325,7 +325,7 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(\frac{\pi-x}{2}\) hedef fonksiyonunu tam olarak dışarı ayırdık! Artık geriye kalan tek şey, baştaki integralin \(x \in [\delta, 2\pi-\delta]\) aralığında düzgün olarak sıfıra gittiğini göstermek. (Not: Skript S. 63'ün son satırında integralin önündeki \(\frac{1}{2}\) sabiti yazım gereği düşmüş olsa da sıfıra giden integrali etkilemez; biz tam doğru \(\frac{1}{2}\) katsayısıyla takip ediyoruz.)</div>
     </div>
     <div class="step-item" data-step-title="Sägezahn Yakınsaklığı (Adım 4): Kısmi İntegrasyonla [δ, 2π−δ]'da Düzgün Sıfıra Gidiş">
-      <p>Herhangi bir \(\delta &gt; 0\) sabitleyelim ve \(x \in [\delta, 2\pi-\delta]\) alalım. Bu aralıkta \(\frac{y}{2} \in [\frac{\delta}{2}, \pi - \frac{\delta}{2}]\) olduğundan \(\sin\frac{y}{2} \ge \sin\frac{\delta}{2} &gt; 0\)'dır! Dolayısıyla \(\varphi(y) := \frac{1}{\sin(y/2)}\) ve türevi \(\varphi'(y) = -\frac{\cos(y/2)}{2\sin^2(y/2)}\), \([\delta, 2\pi-\delta]\) üzerinde sınırlıdır (\(|\varphi(y)| \le M_0,\; |\varphi'(y)| \le M_1\)).</p>
+      <p>Herhangi bir \(\delta > 0\) sabitleyelim ve \(x \in [\delta, 2\pi-\delta]\) alalım. Bu aralıkta \(\frac{y}{2} \in [\frac{\delta}{2}, \pi - \frac{\delta}{2}]\) olduğundan \(\sin\frac{y}{2} \ge \sin\frac{\delta}{2} > 0\)'dır! Dolayısıyla \(\varphi(y) := \frac{1}{\sin(y/2)}\) ve türevi \(\varphi'(y) = -\frac{\cos(y/2)}{2\sin^2(y/2)}\), \([\delta, 2\pi-\delta]\) üzerinde sınırlıdır (\(|\varphi(y)| \le M_0,\; |\varphi'(y)| \le M_1\)).</p>
       <p>\(\sin\!\left((N+\frac{1}{2})y\right) = -\frac{d}{dy}\left(\frac{\cos((N+\frac{1}{2})y)}{N+\frac{1}{2}}\right)\) yazarak kısmi integrasyon yapalım:</p>
       \[ \begin{aligned} \int_\pi^x \varphi(y)\sin\!\left(\left(N+\frac{1}{2}\right)y\right) dy &= -\int_\pi^x \varphi(y)\,\frac{d}{dy}\frac{\cos\!\left((N+\frac{1}{2})y\right)}{N + \frac{1}{2}}\,dy \\ &= -\left[\frac{\varphi(y)\cos\!\left((N+\frac{1}{2})y\right)}{N + \frac{1}{2}}\right]_{y=\pi}^{x} + \int_\pi^x \frac{\varphi'(y)\cos\!\left((N+\frac{1}{2})y\right)}{N + \frac{1}{2}}\,dy. \end{aligned} \]
       <p>\(|\cos(\dots)| \le 1\) ile mutlak değer tahmini yapalım:</p>
@@ -347,7 +347,7 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
     </div>
     <div class="step-item" data-step-title="Adım 2: M-Testi ve Süreklilikle Eşitliği Uç Noktalara [0, 2π] Genişlet">
       <p>Böylece tüm \(x \in (0, 2\pi)\) için \(\frac{(\pi-x)^2}{4} = \sum_{k=1}^\infty \frac{\cos(kx)}{k^2} + C\) (burada \(C = \sum_{k=1}^\infty \frac{(-1)^{k+1}}{k^2}\)) bulduk. Şimdi Weierstraß M-Testini (Satz 7.9) uygulayalım:</p>
-      \[ \left|\frac{\cos(kx)}{k^2}\right| \le \frac{1}{k^2} =: M_k \quad \forall x \in \mathbb{R}, \qquad \sum_{k=1}^\infty \frac{1}{k^2} &lt; \infty. \]
+      \[ \left|\frac{\cos(kx)}{k^2}\right| \le \frac{1}{k^2} =: M_k \quad \forall x \in \mathbb{R}, \qquad \sum_{k=1}^\infty \frac{1}{k^2} < \infty. \]
       <p>O hâlde \(\sum_{k=1}^\infty \frac{\cos(kx)}{k^2}\) tüm \(\mathbb{R}\) üzerinde <strong>düzgün yakınsar</strong> ve Satz 7.4 gereği sürekli bir fonksiyondur! Sol taraf \(\frac{(\pi-x)^2}{4}\) de \([0,2\pi]\) üzerinde sürekli olduğuna göre, açık aralık \((0,2\pi)\)'deki eşitlik limit alınarak uç noktalar \(x=0\) ve \(x=2\pi\)'ye de taşınır!</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İki sürekli fonksiyon açık \((0,2\pi)\) aralığında her noktada eşitse, uç noktalardaki limitleri de eşit olmak zorundadır — böylece Lemma 8.9 tüm kapalı \([0,2\pi]\) aralığında kesinlik kazanır!</div>
     </div>
@@ -420,7 +420,7 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
       \[ c_0 = \frac{\pi}{2}, \qquad c_k = \begin{cases} 0, & k \neq 0 \text{ çift} \\ -\frac{2}{\pi k^2}, & k \text{ tek} \end{cases}. \]
 
       <p><strong>3. M-Testi ile Düzgün Yakınsaklık:</strong></p>
-      <p>Her \(x \in \mathbb{R}\) için \(\left|-\frac{4}{\pi}\frac{\cos((2m+1)x)}{(2m+1)^2}\right| \le \frac{4}{\pi(2m+1)^2} =: M_m\) ve \(\sum_{m=0}^\infty \frac{1}{(2m+1)^2} \le \sum_{k=1}^\infty \frac{1}{k^2} &lt; \infty\) olduğundan Satz 7.9 (Weierstraß M-Testi) ile seri tüm \(\mathbb{R}\) üzerinde <strong>düzgün yakınsar</strong>!</p>
+      <p>Her \(x \in \mathbb{R}\) için \(\left|-\frac{4}{\pi}\frac{\cos((2m+1)x)}{(2m+1)^2}\right| \le \frac{4}{\pi(2m+1)^2} =: M_m\) ve \(\sum_{m=0}^\infty \frac{1}{(2m+1)^2} \le \sum_{k=1}^\infty \frac{1}{k^2} < \infty\) olduğundan Satz 7.9 (Weierstraß M-Testi) ile seri tüm \(\mathbb{R}\) üzerinde <strong>düzgün yakınsar</strong>!</p>
 
       <div class="plaus-box">
         <div class="plaus-title">✓ Plausibilitätsprüfung (El İle Sağlama)</div>
@@ -504,7 +504,7 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
         \[ \|T_N f\|_2^2 = \sum_{|k|\le N} |c_k|^2 \le \|f\|_2^2 = \frac{1}{2\pi}\int_0^{2\pi} |f(x)|^2\,dx. \]
       </li>
     </ol>
-    <p><strong>Bemerkung 8.12 (Riemann-Lebesgue Çıkarımı — Satz 8.21'in Anahtarı!):</strong> Tüm \(N\)'ler için kısmi toplamlar \(\|f\|_2^2\) ile üstten sınırlı olduğundan \(\sum_{k\in\mathbb{Z}} |c_k|^2 &lt; \infty\) yakınsar. Bir serinin genel terimi sıfıra gitmek zorunda olduğundan <strong>Fourier katsayıları her R-integre edilebilir \(f\) için sıfır dizisi oluşturur</strong>:</p>
+    <p><strong>Bemerkung 8.12 (Riemann-Lebesgue Çıkarımı — Satz 8.21'in Anahtarı!):</strong> Tüm \(N\)'ler için kısmi toplamlar \(\|f\|_2^2\) ile üstten sınırlı olduğundan \(\sum_{k\in\mathbb{Z}} |c_k|^2 < \infty\) yakınsar. Bir serinin genel terimi sıfıra gitmek zorunda olduğundan <strong>Fourier katsayıları her R-integre edilebilir \(f\) için sıfır dizisi oluşturur</strong>:</p>
     \[ \lim_{|k|\to\infty} c_k = 0 \qquad \Longleftrightarrow \qquad \lim_{|k|\to\infty} \int_0^{2\pi} f(x)\,e^{ikx}\,dx = 0 \quad \forall f \in \mathcal{R}([0,2\pi];\mathbb{C}). \]
   </div>
 
@@ -672,7 +672,7 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
     <div class="step-item" data-step-title="Adım 2: Dirichlet Çekirdeğini Aç ve Yardımcı Fonksiyon g(y)'yi Tanımla">
       <p>\(x\)'i sabitleyip \(D_N(y) = \frac{\sin\left((N+\frac{1}{2})y\right)}{\sin(y/2)}\) ifadesini \(I_N\)'de yerine koyalım:</p>
       \[ I_N = \frac{1}{2\pi}\int_0^{2\pi} g(y)\,\sin\!\left(\left(N + \frac{1}{2}\right)y\right) dy, \qquad g(y) := \frac{\bigl(f(x+y) - f(x^+)\bigr) + \bigl(f(x-y) - f(x^-)\bigr)}{2\sin\frac{y}{2}}. \]
-      <p><strong>Kritik Kontrol — Payda \(y=0\) ve \(y=2\pi\)'de Sıfır Oluyor, \(g(y)\) Patlar mı?</strong> HAYIR! Çünkü küçük \(y &gt; 0\) için \(\lim_{y\searrow 0} \frac{2\sin(y/2)}{y} = \lim_{y\searrow 0} \frac{\sin(y/2)}{y/2} = 1\) (yani \(2\sin\frac{y}{2} \approx y\)):</p>
+      <p><strong>Kritik Kontrol — Payda \(y=0\) ve \(y=2\pi\)'de Sıfır Oluyor, \(g(y)\) Patlar mı?</strong> HAYIR! Çünkü küçük \(y > 0\) için \(\lim_{y\searrow 0} \frac{2\sin(y/2)}{y} = \lim_{y\searrow 0} \frac{\sin(y/2)}{y/2} = 1\) (yani \(2\sin\frac{y}{2} \approx y\)):</p>
       \[ \lim_{y\searrow 0} g(y) = \lim_{y\searrow 0} \frac{y}{2\sin\frac{y}{2}} \cdot \left(\frac{f(x+y) - f(x^+)}{y} + \frac{f(x-y) - f(x^-)}{y}\right) = 1 \cdot \bigl(f'(x^+) + f'(x^-)\bigr). \]
       <p>Benzer şekilde \(y \nearrow 2\pi\) ucunda \(u = 2\pi - y \searrow 0\) koyarsak \(2\sin(\frac{2\pi - u}{2}) = 2\sin(\pi - \frac{u}{2}) = 2\sin\frac{u}{2} \approx u\) ve \(f\)'nin \(2\pi\)-periyodikliğiyle \(f(x+2\pi-u)=f(x-u)\), \(f(x-2\pi+u)=f(x+u)\) olduğu için limit yine aynı sonlu \(f'(x^+) + f'(x^-)\) değerine gider! Dolayısıyla \(g\) tüm \([0,2\pi]\) üzerinde <strong>parçalı sürekli</strong>, yani \(g \in \mathcal{R}([0,2\pi];\mathbb{C})\) (R-integre edilebilir) bir fonksiyondur!</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Parçalı \(C^1\) hipotezi tam burada altın değerindedir: tek yönlü türevlerin varlığı, \(D_N(y)\)'nin paydasındaki \(1/\sin(y/2)\) kutbunu tamamen iptal edip \(g(y)\)'yi sınırlı ve R-integre edilebilir hâle getirdi!</div>
@@ -766,9 +766,9 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
     <h4>Satz 8.26 — Katsayıların Sönümünden Süreklilik &amp; \(C^m\)-Pürüzsüzlük (Skript S. 76)</h4>
     <p>Doğrudan bir trigonometrik seri \(f(x) := \sum_{k\in\mathbb{Z}} c_k e^{ikx}\) verildiğinde:</p>
     <ul>
-      <li>Eğer \(\sum_{k\in\mathbb{Z}} |c_k| &lt; \infty\) ise, Fourier serisi <strong>düzgün yakınsar</strong> (çünkü \(|c_k e^{ikx}| = |c_k|\), Weierstraß M-Testi Satz 7.9!) ve dolayısıyla \(f(x)\) <strong>süreklidir</strong> (\(f \in C^0(\mathbb{R})\)).</li>
+      <li>Eğer \(\sum_{k\in\mathbb{Z}} |c_k| < \infty\) ise, Fourier serisi <strong>düzgün yakınsar</strong> (çünkü \(|c_k e^{ikx}| = |c_k|\), Weierstraß M-Testi Satz 7.9!) ve dolayısıyla \(f(x)\) <strong>süreklidir</strong> (\(f \in C^0(\mathbb{R})\)).</li>
       <li>Eğer bir \(m \in \mathbb{N}\) için
-        \[ \sum_{k\in\mathbb{Z}} |k|^m\,|c_k| &lt; \infty \]
+        \[ \sum_{k\in\mathbb{Z}} |k|^m\,|c_k| < \infty \]
         ise, \(\ell \le m\) mertebesindeki tüm formal türev serileri de M-Testiyle düzgün yakınsar (çünkü \(|(ik)^\ell c_k e^{ikx}| = |k|^\ell |c_k| \le |k|^m |c_k|\) for \(k \neq 0\)), dolayısıyla Satz 7.8 gereği \(f\) <strong>\(m\) kez sürekli türevlenebilirdir (\(C^m\))</strong> ve terim terim türev alınabilir:
         \[ \boxed{\frac{d^\ell}{dx^\ell} f(x) = \sum_{k\in\mathbb{Z}} (ik)^\ell c_k\,e^{ikx} \qquad \forall\, 1 \le \ell \le m.} \]
       </li>
@@ -778,12 +778,12 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
   <div class="table-wrap">
     <table class="sym-table">
       <thead>
-        <tr><th>Katsayı Sönüm Hızı \(|c_k|\)</th><th>\(\sum |k|^m |c_k| &lt; \infty\) En Büyük \(m\)</th><th>Satz 8.26 Garantisi</th><th>Tipik Örnek</th></tr>
+        <tr><th>Katsayı Sönüm Hızı \(|c_k|\)</th><th>\(\sum |k|^m |c_k| < \infty\) En Büyük \(m\)</th><th>Satz 8.26 Garantisi</th><th>Tipik Örnek</th></tr>
       </thead>
       <tbody>
-        <tr><td>\(|c_k| \sim \frac{1}{|k|}\)</td><td>\(\sum |c_k| = \infty\) (ama \(\sum |c_k|^2 &lt; \infty\))</td><td>\(L^2\)-yakınsaklık (sıçrama olabilir!)</td><td>Sägezahn, Kare Dalga</td></tr>
-        <tr><td>\(|c_k| \sim \frac{1}{|k|^2}\)</td><td>\(m = 0\) (\(\sum 1/k^2 &lt; \infty\), ama \(\sum 1/k = \infty\))</td><td>Düzgün yakınsaklık &amp; \(C^0\) (kırık köşe olabilir)</td><td>Üçgen Dalga \(|x|\), Parabol \((\pi-x)^2/4\)</td></tr>
-        <tr><td>\(|c_k| \sim \frac{1}{|k|^3}\)</td><td>\(m = 1\) (\(\sum k/k^3 = \sum 1/k^2 &lt; \infty\))</td><td>\(C^1\) (1 kez terim terim türev serbest!)</td><td>\(c_k = (1+|k|^3)^{-1}\)</td></tr>
+        <tr><td>\(|c_k| \sim \frac{1}{|k|}\)</td><td>\(\sum |c_k| = \infty\) (ama \(\sum |c_k|^2 < \infty\))</td><td>\(L^2\)-yakınsaklık (sıçrama olabilir!)</td><td>Sägezahn, Kare Dalga</td></tr>
+        <tr><td>\(|c_k| \sim \frac{1}{|k|^2}\)</td><td>\(m = 0\) (\(\sum 1/k^2 < \infty\), ama \(\sum 1/k = \infty\))</td><td>Düzgün yakınsaklık &amp; \(C^0\) (kırık köşe olabilir)</td><td>Üçgen Dalga \(|x|\), Parabol \((\pi-x)^2/4\)</td></tr>
+        <tr><td>\(|c_k| \sim \frac{1}{|k|^3}\)</td><td>\(m = 1\) (\(\sum k/k^3 = \sum 1/k^2 < \infty\))</td><td>\(C^1\) (1 kez terim terim türev serbest!)</td><td>\(c_k = (1+|k|^3)^{-1}\)</td></tr>
         <tr><td>\(|c_k| \sim \frac{1}{|k|^{m+2}}\) (veya \(e^{-\alpha|k|}\))</td><td>Verilen \(m\) (veya \(\forall m \implies C^\infty\))</td><td>\(C^m\) (üstel sönümde \(C^\infty\)!)</td><td>Isı/Laplace çözümleri \(r^{|k|}\)</td></tr>
       </tbody>
     </table>
@@ -809,7 +809,7 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
   <ol>
     <li><strong>Noktasal Limit (Satz 8.21):</strong> Fonksiyon parçalı \(C^1\) ise her \(x_0\)'da sağ limit \(f(x_0^+)\) ve sol limit \(f(x_0^-)\) değerlerini bul (uç noktalarda mutlaka \(2\pi\)-periyodikliği kullanarak komşu periyottan gelen limiti al!) ve \(\frac{1}{2}(f(x_0^+) + f(x_0^-))\) hesapla.</li>
     <li><strong>Düzgün Yakınsaklık (Satz 8.25):</strong> Parçalı \(C^1\) yanında <strong>hem iç sıçrama noktalarını hem de periyot sınırını \(f(-\pi^+) = f(\pi^-)\)</strong> kontrol et! Tek bir sıçrama varsa düzgün yakınsaklık <strong>yoktur</strong>; hiç sıçrama yoksa <strong>vardır</strong>!</li>
-    <li><strong>Katsayıdan Pürüzsüzlük (Satz 8.26):</strong> \(|k|^m |c_k| \sim |k|^{m - p}\) üssünü incele. \(\sum |k|^{m-p} &lt; \infty \iff p - m &gt; 1 \iff m &lt; p - 1\).</li>
+    <li><strong>Katsayıdan Pürüzsüzlük (Satz 8.26):</strong> \(|k|^m |c_k| \sim |k|^{m - p}\) üssünü incele. \(\sum |k|^{m-p} < \infty \iff p - m > 1 \iff m < p - 1\).</li>
     <li><strong>Parseval ile Seri Toplamı (Satz 8.13 / Bem. 8.14):</strong> Sol tarafta \(\frac{1}{\pi}\int_{-\pi}^\pi f(x)^2\,dx\) (veya karmaşıkta \(\frac{1}{2\pi}\int |f|^2\,dx\)) hesapla, sağ tarafta \(\frac{1}{2}a_0^2 + \sum_{n=1}^\infty (a_n^2 + b_n^2)\) (veya \(\sum |c_n|^2\)) ile eşitleyip istenen toplamı yalnız bırak!</li>
   </ol>
 </div>
@@ -820,9 +820,9 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
     <span class="badge purple">1'e 1 Pratik</span>
   </div>
   <ol>
-    <li><strong>Noktasal &amp; Düzgün Yakınsaklık:</strong> \(2\pi\)-periyodik \(f\) fonksiyonu \([-\pi, \pi)\) üzerinde \(f(x) = \begin{cases} 0, & -\pi \le x &lt; 0 \\ x, & 0 \le x &lt; \pi \end{cases}\) olarak veriliyor. Fourier serisi \(Tf(x)\) değerini \(x = 0\), \(x = \pi\), \(x = -\pi\) ve \(x = \frac{\pi}{2}\) noktalarında bulunuz. \(T_N f \to f\) tüm \(\mathbb{R}\)'de düzgün yakınsar mı?</li>
+    <li><strong>Noktasal &amp; Düzgün Yakınsaklık:</strong> \(2\pi\)-periyodik \(f\) fonksiyonu \([-\pi, \pi)\) üzerinde \(f(x) = \begin{cases} 0, & -\pi \le x < 0 \\ x, & 0 \le x < \pi \end{cases}\) olarak veriliyor. Fourier serisi \(Tf(x)\) değerini \(x = 0\), \(x = \pi\), \(x = -\pi\) ve \(x = \frac{\pi}{2}\) noktalarında bulunuz. \(T_N f \to f\) tüm \(\mathbb{R}\)'de düzgün yakınsar mı?</li>
     <li><strong>Satz 8.26 Pürüzsüzlük:</strong> \(h(x) = \sum_{k\in\mathbb{Z}} \frac{1}{(1 + k^2)^2}\,e^{ikx}\) serisi için Satz 8.26'nın garanti ettiği en büyük \(m \in \mathbb{N}_0\) (\(h \in C^m(\mathbb{R})\)) değeri kaçtır?</li>
-    <li><strong>Parseval Uygulaması:</strong> \([-\pi, \pi)\) üzerinde \(g(x) = \begin{cases} -1, & -\pi \le x &lt; 0 \\ +1, & 0 \le x &lt; \pi \end{cases}\) (kare dalga) fonksiyonunun gerçel Fourier katsayıları \(a_k = 0\), çift \(k\) için \(b_k = 0\) ve tek \(k = 2m+1\) için \(b_{2m+1} = \frac{4}{\pi(2m+1)}\) olduğuna göre, Parseval özdeşliği (Bem. 8.14) ile \(\sum_{m=0}^\infty \frac{1}{(2m+1)^2}\) toplamını tam olarak hesaplayınız!</li>
+    <li><strong>Parseval Uygulaması:</strong> \([-\pi, \pi)\) üzerinde \(g(x) = \begin{cases} -1, & -\pi \le x < 0 \\ +1, & 0 \le x < \pi \end{cases}\) (kare dalga) fonksiyonunun gerçel Fourier katsayıları \(a_k = 0\), çift \(k\) için \(b_k = 0\) ve tek \(k = 2m+1\) için \(b_{2m+1} = \frac{4}{\pi(2m+1)}\) olduğuna göre, Parseval özdeşliği (Bem. 8.14) ile \(\sum_{m=0}^\infty \frac{1}{(2m+1)^2}\) toplamını tam olarak hesaplayınız!</li>
   </ol>
   <div class="hint-row">
     <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
@@ -833,7 +833,7 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
     <p>1. şıkta \(x = \pi\) noktasının hemen sağında yeni periyot başlar, yani \(f(\pi^+) = f(-\pi^+) = 0\) olur! Soldan yaklaşırken \(f(\pi^-) = \pi\). Bu iki değeri ortalamayı unutma!</p>
   </div>
   <div class="hint-panel" data-hint-panel="2">
-    <p>2. şıkta büyük \(|k|\) için \(|c_k| = \frac{1}{(1+k^2)^2} \sim \frac{1}{k^4}\), yani \(|k|^m |c_k| \sim |k|^{m-4}\); \(\sum |k|^{m-4} &lt; \infty\) olması için \(4 - m &gt; 1\) şartını kontrol et. 3. şıkta \(g(x)^2 = (\pm 1)^2 = 1\) olduğundan sol integral aşırı kolaydır!</p>
+    <p>2. şıkta büyük \(|k|\) için \(|c_k| = \frac{1}{(1+k^2)^2} \sim \frac{1}{k^4}\), yani \(|k|^m |c_k| \sim |k|^{m-4}\); \(\sum |k|^{m-4} < \infty\) olması için \(4 - m > 1\) şartını kontrol et. 3. şıkta \(g(x)^2 = (\pm 1)^2 = 1\) olduğundan sol integral aşırı kolaydır!</p>
   </div>
   <div class="hint-panel" data-hint-panel="3">
     <p>Ara kontrol: 1. şıkta \(Tf(0)=0,\; Tf(\pm\pi)=\frac{\pi}{2},\; Tf(\frac{\pi}{2})=\frac{\pi}{2}\) ve düzgün DEĞİL! 2. şıkta en büyük \(m = 2\) (\(h \in C^2\)). 3. şıkta \(\frac{1}{\pi}\int_{-\pi}^{\pi} 1\,dx = 2 = \frac{16}{\pi^2}\sum_{m=0}^\infty \frac{1}{(2m+1)^2} \implies \frac{\pi^2}{8}\).</p>
@@ -854,7 +854,7 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
       <p><strong>2. Satz 8.26 ile En Büyük \(m\):</strong></p>
       <p>\(|c_k| = \frac{1}{(1 + k^2)^2}\). \(k \neq 0\) için \(\frac{|k|^m}{(1+k^2)^2} \le \frac{|k|^m}{k^4} = \frac{1}{|k|^{4 - m}}\) ve aynı zamanda \(1 + k^2 \le 2k^2\) olduğundan \(\frac{|k|^m}{(1+k^2)^2} \ge \frac{1}{4 |k|^{4-m}}\).</p>
       <ul>
-        <li>\(m = 2\): \(4 - m = 2 &gt; 1 \implies \sum_{k\neq 0} \frac{1}{|k|^2} &lt; \infty \implies \sum_{k\in\mathbb{Z}} |k|^2 |c_k| &lt; \infty\) (yakınsak!).</li>
+        <li>\(m = 2\): \(4 - m = 2 > 1 \implies \sum_{k\neq 0} \frac{1}{|k|^2} < \infty \implies \sum_{k\in\mathbb{Z}} |k|^2 |c_k| < \infty\) (yakınsak!).</li>
         <li>\(m = 3\): \(4 - m = 1 \implies \sum_{k\neq 0} \frac{1}{4|k|} = \infty\) (harmonik seri ıraksak!).</li>
       </ul>
       <p>Dolayısıyla Satz 8.26'nın garanti ettiği en büyük mertebe <strong>\(m = 2\)</strong>, yani <strong>\(h \in C^2(\mathbb{R})\)</strong>'dir!</p>

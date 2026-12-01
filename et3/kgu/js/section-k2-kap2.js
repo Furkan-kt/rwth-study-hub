@@ -1766,7 +1766,7 @@ window.KGU_SECTIONS['sec-k-kap2'] = String.raw`
     <span class="badge purple">1’e 1 Sınav Pratiği • Model: KGÜ 2.7 &amp; 2.8</span>
   </div>
   <p><strong>Bölüm A:</strong> Aşağıdaki iki zaman sinyalinin Laplace dönüşümünü \(S(p)\), kutuplarını, sıfırlarını ve KB’sini bulunuz:<br />
-  (i) \(s_1(t) = |t|\,e^{-3|t|}\) &qquad (ii) \(s_2(t) = \delta(4t) + 2\varepsilon(4t)\)</p>
+  (i) \(s_1(t) = |t|\,e^{-3|t|}\) &emsp;&emsp; (ii) \(s_2(t) = \delta(4t) + 2\varepsilon(4t)\)</p>
   <p><strong>Bölüm B:</strong> Giriş–çıkış ilişkisi \(\frac{\mathrm{d}^2 g(t)}{\mathrm{d}t^2} - 2\frac{\mathrm{d}g(t)}{\mathrm{d}t} - 3g(t) = 4s(t)\) olan bir LTI sistem için \(H(p)\)’yi bulunuz ve (i) <strong>stabil</strong>, (ii) <strong>kausal</strong>, (iii) <strong>weder stabil noch kausal</strong> durumlarına karşılık gelen 3 ayrı dürtü yanıtını KB’leriyle birlikte hesaplayınız.</p>
 
   <div class="hint-row">

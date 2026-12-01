@@ -40,7 +40,7 @@ window.KGU_SECTIONS['sec-k-labs-quiz'] = String.raw`
   <div class="card-header">
     <div>
       <div class="card-title">Lab K3 — KGÜ 5.1 &amp; 5.6: Yankı (Echo) Kararlılığı &amp; İdeal Bandpass → Eşdeğer Alçak Geçiren</div>
-      <div style="font-size:13px;color:var(--text-muted)">Yankı katsayısı \(\alpha\)’yı \(|\alpha|&lt;1\) ve \(|\alpha|\ge 1\) arasında sürükle; ardından 5.6(b)’deki \(5&lt;F&lt;7\) penceresinde 6 Hz darbesinin geçişini dene</div>
+      <div style="font-size:13px;color:var(--text-muted)">Yankı katsayısı \(\alpha\)’yı \(|\alpha|<1\) ve \(|\alpha|\ge 1\) arasında sürükle; ardından 5.6(b)’deki \(5<F<7\) penceresinde 6 Hz darbesinin geçişini dene</div>
     </div>
     <span class="slide-badge">KAPİTEL 5 • KGÜ 5.1 &amp; 5.6</span>
   </div>

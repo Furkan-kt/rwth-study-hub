@@ -80,9 +80,9 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
         <tr><td>\(T,\; F = f_0 = \frac{1}{T}\)</td><td>Periode &amp; Grundfrequenz</td><td>Tekrar süresi \(T\) ve temel frekans \(F = 1/T\)</td><td>\(\text{s},\; \text{Hz}=\text{s}^{-1}\)</td></tr>
         <tr><td>\(S_p(k)\)</td><td>Fourier-Reihenkoeffizient</td><td>\(S_p(k) = \frac{1}{T}\int_{-T/2}^{T/2} s_p(t) e^{-j2\pi k F t}\,dt\), sentez: \(s_p(t) = \sum_{k=-\infty}^{\infty} S_p(k) e^{j2\pi k F t}\)</td><td>\(s_p(t)\) ile aynı</td></tr>
         <tr><td>\(S(f)\)</td><td>Fourier-Transformierte (Spektrum)</td><td>\(S(f) = \int_{-\infty}^{\infty} s(t) e^{-j2\pi f t}\,dt\), ters: \(s(t) = \int_{-\infty}^{\infty} S(f) e^{+j2\pi f t}\,df\)</td><td>\([s]\cdot\text{s}\)</td></tr>
-        <tr><td>\(\varepsilon(t)\)</td><td>Sprungfunktion (Heaviside)</td><td>Birim basamak fonksiyonu: \(t &lt; 0\) için \(0\), \(t &gt; 0\) için \(1\)</td><td>boyutsuz</td></tr>
+        <tr><td>\(\varepsilon(t)\)</td><td>Sprungfunktion (Heaviside)</td><td>Birim basamak fonksiyonu: \(t < 0\) için \(0\), \(t > 0\) için \(1\)</td><td>boyutsuz</td></tr>
         <tr><td>\(\delta(t)\)</td><td>Dirac-Impuls (Delta-Distribution)</td><td>\(t=0\)’da sonsuz dar, alanı \(1\) olan dürtü; eleme özelliği \(\int f(t)\delta(t-t_0)\,dt = f(t_0)\)</td><td>\(\text{s}^{-1}\)</td></tr>
-        <tr><td>\(\operatorname{rect}(x)\)</td><td>Rechteckfunktion</td><td>Dikdörtgen darbesi: \(|x| &lt; \frac{1}{2}\) için \(1\), \(|x| &gt; \frac{1}{2}\) için \(0\) (toplam genişlik \(1\))</td><td>boyutsuz</td></tr>
+        <tr><td>\(\operatorname{rect}(x)\)</td><td>Rechteckfunktion</td><td>Dikdörtgen darbesi: \(|x| < \frac{1}{2}\) için \(1\), \(|x| > \frac{1}{2}\) için \(0\) (toplam genişlik \(1\))</td><td>boyutsuz</td></tr>
         <tr><td>\(\operatorname{si}(x)\)</td><td>Spaltfunktion (IENT notasyonu!)</td><td>\(\operatorname{si}(x) = \frac{\sin(x)}{x}\) (\(x=0\)’da limit \(1\)); dikkat: \(\operatorname{rect}(t) \fcorr \operatorname{si}(\pi f)\)</td><td>boyutsuz</td></tr>
         <tr><td>\(h(t),\; H(f)\)</td><td>Impulsantwort &amp; Übertragungsfunktion</td><td>LTI sistemin dürtü yanıtı ve frekans yanıtı (\(h(t) \fcorr H(f)\), \(g = s * h \fcorr G = S\cdot H\))</td><td>\(\text{s}^{-1}\), boyutsuz</td></tr>
         <tr><td>\(*\)</td><td>Faltungsoperator (Convolution)</td><td>Konvolüsyon: \((s * h)(t) = \int_{-\infty}^{\infty} s(\tau) h(t - \tau)\,d\tau\)</td><td>—</td></tr>
@@ -134,8 +134,8 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
     <p>Aşağıdaki üç sinyalin <span class="de-term" data-tr="Çift bileşen: s_g(-t) = s_g(t) sağlayan, y eksenine göre ayna simetrik kısım.">gerade Komponente</span> \(s_g(t)\) ve <span class="de-term" data-tr="Tek bileşen: s_u(-t) = -s_u(t) sağlayan, orijine göre nokta simetrik kısım.">ungerade Komponente</span> \(s_u(t)\) bileşenlerini tüm karakteristik değerleriyle birlikte çiziniz:</p>
     <ul>
       <li><strong>a)</strong> \([0, 2]\) aralığında üçgen darbe: \(t=0\)’da \(0\), \(t=1\)’de tepe değeri \(1\), \(t=2\)’de \(0\); dışarıda \(0\).</li>
-      <li><strong>b)</strong> \(t &lt; -2\) için \(0\); \([-2, -1]\)’de \(0\to 1\) yükselir; \([-1, 0]\)’da \(1\to 0\) iner; \([0, 1]\)’de \(0\to 1\) yükselir; \(t \ge 1\) için sonsuza dek sabit \(1\) kalır.</li>
-      <li><strong>c)</strong> Asimetrik “V” fonksiyonu: \(t &lt; 0\) için \(s(t) = -2t\), \(t \ge 0\) için \(s(t) = t\) (her iki kol sonsuza uzanır).</li>
+      <li><strong>b)</strong> \(t < -2\) için \(0\); \([-2, -1]\)’de \(0\to 1\) yükselir; \([-1, 0]\)’da \(1\to 0\) iner; \([0, 1]\)’de \(0\to 1\) yükselir; \(t \ge 1\) için sonsuza dek sabit \(1\) kalır.</li>
+      <li><strong>c)</strong> Asimetrik “V” fonksiyonu: \(t < 0\) için \(s(t) = -2t\), \(t \ge 0\) için \(s(t) = t\) (her iki kol sonsuza uzanır).</li>
     </ul>
   </div>
 
@@ -154,14 +154,14 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
 
     <div class="step-item revealed" data-step-title="Adım 1 — Şık (a): [0, 2] Üzerindeki Üçgen Darbe">
       <p>Önce verilen grafiği parçalı cebirsel formülle yazalım:</p>
-      \[ s(t) = \begin{cases} t, & 0 \le t \le 1 \\ 2 - t, & 1 &lt; t \le 2 \\ 0, & \text{diğer tüm } t \end{cases} \]
-      <p>Şimdi \(t\) yerine \(-t\) koyarak ayna sinyali \(s(-t)\)’yi elde edelim (\(0 \le -t \le 1 \iff -1 \le t \le 0\) ve \(1 &lt; -t \le 2 \iff -2 \le t &lt; -1\)):</p>
-      \[ s(-t) = \begin{cases} 2 + t, & -2 \le t &lt; -1 \\ -t, & -1 \le t \le 0 \\ 0, & \text{diğer tüm } t \end{cases} \]
+      \[ s(t) = \begin{cases} t, & 0 \le t \le 1 \\ 2 - t, & 1 < t \le 2 \\ 0, & \text{diğer tüm } t \end{cases} \]
+      <p>Şimdi \(t\) yerine \(-t\) koyarak ayna sinyali \(s(-t)\)’yi elde edelim (\(0 \le -t \le 1 \iff -1 \le t \le 0\) ve \(1 < -t \le 2 \iff -2 \le t < -1\)):</p>
+      \[ s(-t) = \begin{cases} 2 + t, & -2 \le t < -1 \\ -t, & -1 \le t \le 0 \\ 0, & \text{diğer tüm } t \end{cases} \]
       <p>Dikkat: \(s(t)\) yalnızca \([0,2]\)’de, \(s(-t)\) yalnızca \([-2,0]\)’da sıfırdan farklıdır — yani <strong>çakışmazlar</strong>! Bölge bölge toplama ve çıkarma yapalım:</p>
       <ul>
         <li>\(-2 \le t \le 0\) aralığında \(s(t)=0\): \(s_g(t) = \frac{0 + s(-t)}{2} = \mathbf{+\frac{1}{2}s(-t)}\) (tepe \(t=-1\)’de \(+0{,}5\)), ve \(s_u(t) = \frac{0 - s(-t)}{2} = \mathbf{-\frac{1}{2}s(-t)}\) (çukur \(t=-1\)’de \(-0{,}5\)).</li>
         <li>\(0 \le t \le 2\) aralığında \(s(-t)=0\): \(s_g(t) = \frac{s(t) + 0}{2} = \mathbf{+\frac{1}{2}s(t)}\) (tepe \(t=+1\)’de \(+0{,}5\)), ve \(s_u(t) = \frac{s(t) - 0}{2} = \mathbf{+\frac{1}{2}s(t)}\) (tepe \(t=+1\)’de \(+0{,}5\)).</li>
-        <li>\(|t| &gt; 2\) ve \(t = 0\): hem \(s_g(t)=0\) hem \(s_u(t)=0\).</li>
+        <li>\(|t| > 2\) ve \(t = 0\): hem \(s_g(t)=0\) hem \(s_u(t)=0\).</li>
       </ul>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Destek aralıkları \([0,2]\) ve \([-2,0]\) çakışmadığı için her tarafta yalnızca tek bir sinyal aktifti; bu yüzden \(s_g\) iki simetrik \(0{,}5\) yüksekliğinde pozitif üçgen, \(s_u\) ise solda \(-0{,}5\)’e inen ve sağda \(+0{,}5\)’e çıkan zıt işaretli iki üçgen oluşturdu.</div>
     </div>
@@ -174,12 +174,12 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
             <tr><th>Aralık</th><th>\(s(t)\)</th><th>\(s(-t)\)</th><th>\(s_g(t) = \frac{s(t)+s(-t)}{2}\)</th><th>\(s_u(t) = \frac{s(t)-s(-t)}{2}\)</th></tr>
           </thead>
           <tbody>
-            <tr><td>\(t &lt; -2\)</td><td>\(0\)</td><td>\(1\)</td><td>\(\frac{0+1}{2} = \mathbf{0{,}5}\)</td><td>\(\frac{0-1}{2} = \mathbf{-0{,}5}\)</td></tr>
+            <tr><td>\(t < -2\)</td><td>\(0\)</td><td>\(1\)</td><td>\(\frac{0+1}{2} = \mathbf{0{,}5}\)</td><td>\(\frac{0-1}{2} = \mathbf{-0{,}5}\)</td></tr>
             <tr><td>\(-2 \le t \le -1\)</td><td>\(t+2\)</td><td>\(1\)</td><td>\(\frac{(t+2)+1}{2} = \mathbf{\frac{t+3}{2}}\) (\(0{,}5\to 1\))</td><td>\(\frac{(t+2)-1}{2} = \mathbf{\frac{t+1}{2}}\) (\(-0{,}5\to 0\))</td></tr>
             <tr><td>\(-1 \le t \le 0\)</td><td>\(-t\)</td><td>\(-t\)</td><td>\(\frac{-t+(-t)}{2} = \mathbf{-t}\) (\(1\to 0\))</td><td>\(\frac{-t-(-t)}{2} = \mathbf{0}\)</td></tr>
             <tr><td>\(0 \le t \le 1\)</td><td>\(t\)</td><td>\(t\)</td><td>\(\frac{t+t}{2} = \mathbf{t}\) (\(0\to 1\))</td><td>\(\frac{t-t}{2} = \mathbf{0}\)</td></tr>
             <tr><td>\(1 \le t \le 2\)</td><td>\(1\)</td><td>\(2-t\)</td><td>\(\frac{1+(2-t)}{2} = \mathbf{\frac{3-t}{2}}\) (\(1\to 0{,}5\))</td><td>\(\frac{1-(2-t)}{2} = \mathbf{\frac{t-1}{2}}\) (\(0\to +0{,}5\))</td></tr>
-            <tr><td>\(t &gt; 2\)</td><td>\(1\)</td><td>\(0\)</td><td>\(\frac{1+0}{2} = \mathbf{0{,}5}\)</td><td>\(\frac{1-0}{2} = \mathbf{+0{,}5}\)</td></tr>
+            <tr><td>\(t > 2\)</td><td>\(1\)</td><td>\(0\)</td><td>\(\frac{1+0}{2} = \mathbf{0{,}5}\)</td><td>\(\frac{1-0}{2} = \mathbf{+0{,}5}\)</td></tr>
           </tbody>
         </table>
       </div>
@@ -190,12 +190,12 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
     <div class="step-item" data-step-title="Adım 3 — Şık (c): Asimetrik V Fonksiyonu s(t) = −2t (t<0), s(t) = t (t≥0)">
       <p>Önce \(s(-t)\)’yi her iki yarı-doğruda dikkatlice bulalım:</p>
       <ul>
-        <li>Eğer \(t &lt; 0\) ise \(-t &gt; 0\)’dır. Pozitif argüman kuralı \(s(u) = u\) olduğundan \(s(-t) = (-t) = \mathbf{-t}\).</li>
+        <li>Eğer \(t < 0\) ise \(-t > 0\)’dır. Pozitif argüman kuralı \(s(u) = u\) olduğundan \(s(-t) = (-t) = \mathbf{-t}\).</li>
         <li>Eğer \(t \ge 0\) ise \(-t \le 0\)’dır. Negatif argüman kuralı \(s(u) = -2u\) olduğundan \(s(-t) = -2(-t) = \mathbf{+2t}\).</li>
       </ul>
       <p>Şimdi her iki yarı-doğruda \(s_g(t)\) ve \(s_u(t)\)’yi satır satır hesaplayalım:</p>
       \[ \begin{aligned}
-      t &lt; 0: \quad s_g(t) &= \frac{(-2t) + (-t)}{2} = \frac{-3t}{2} = \mathbf{-\frac{3}{2}t}, & s_u(t) &= \frac{(-2t) - (-t)}{2} = \frac{-2t + t}{2} = \mathbf{-\frac{t}{2}} \\
+      t < 0: \quad s_g(t) &= \frac{(-2t) + (-t)}{2} = \frac{-3t}{2} = \mathbf{-\frac{3}{2}t}, & s_u(t) &= \frac{(-2t) - (-t)}{2} = \frac{-2t + t}{2} = \mathbf{-\frac{t}{2}} \\
       t \ge 0: \quad s_g(t) &= \frac{t + 2t}{2} = \frac{3t}{2} = \mathbf{+\frac{3}{2}t}, & s_u(t) &= \frac{t - 2t}{2} = \frac{-t}{2} = \mathbf{-\frac{t}{2}}
       \end{aligned} \]
       <p>İki yarı-doğruyu tek kapalı ifadede birleştirelim:</p>
@@ -460,7 +460,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
     <ul>
       <li>\(s_p(t)\) <strong>gerçel değerlidir</strong> (<em>reellwertig</em>).</li>
       <li>\(s_p(t)\) <strong>tek fonksiyondur</strong> (<em>ungerade</em>: \(s_p(-t) = -s_p(t)\)).</li>
-      <li>\(s_p(t)\), \(T = 2\) periyotludur ve \(|k| &gt; 1\) için \(S_p(k) = 0\)’dır.</li>
+      <li>\(s_p(t)\), \(T = 2\) periyotludur ve \(|k| > 1\) için \(S_p(k) = 0\)’dır.</li>
       <li>\(\frac{1}{2}\int_{-1}^{1} s_p^2(t)\,dt = 1\).</li>
     </ul>
     <p>Bu koşulları sağlayan <strong>iki farklı sinyal</strong> belirtiniz. Başka sinyal olabilir mi?</p>
@@ -494,7 +494,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
     </div>
 
     <div class="step-item" data-step-title="Adım 3: Bant Sınırı (|k| >1 için 0) ile Zaman Sinyalinin Formu">
-      <p>\(|k| &gt; 1\) için \(S_p(k) = 0\) ve \(S_p(0) = 0\) olduğundan seride yalnızca \(k = +1\) ve \(k = -1\) kalır! \(F = \frac{1}{T} = \frac{1}{2}\) olduğundan \(2\pi F t = \pi t\) olur. Ayrıca \(S_p(-1) = -S_p(1)\) kullanarak:</p>
+      <p>\(|k| > 1\) için \(S_p(k) = 0\) ve \(S_p(0) = 0\) olduğundan seride yalnızca \(k = +1\) ve \(k = -1\) kalır! \(F = \frac{1}{T} = \frac{1}{2}\) olduğundan \(2\pi F t = \pi t\) olur. Ayrıca \(S_p(-1) = -S_p(1)\) kullanarak:</p>
       \[ s_p(t) = S_p(1) e^{j\pi t} + S_p(-1) e^{-j\pi t} = S_p(1)\bigl(e^{j\pi t} - e^{-j\pi t}\bigr) = S_p(1)\cdot\bigl(2j\sin(\pi t)\bigr) \]
       <p>\(S_p(1) = j\Im\{S_p(1)\}\) yerine konduğunda (\(j\cdot j = -1\)):</p>
       \[ s_p(t) = 2j \cdot \bigl(j\Im\{S_p(1)\}\bigr)\sin(\pi t) = -2\Im\{S_p(1)\}\sin(\pi t) \]
@@ -528,14 +528,14 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
     <span class="badge purple">Kendi Başına Dene • 3 Kademeli İpucu</span>
   </div>
   <p><strong>Bölüm A:</strong> Gerçel değerli ve \(T = 6\) periyotlu bir \(s_p(t)\) sinyalinin tüm Fourier serisi katsayıları \(0\)’dır; yalnızca \(S_p(0) = 3\), \(S_p(1) = S_p^*(-1) = -1 + j\sqrt{3}\) ve \(S_p(2) = S_p^*(-2) = -2j\) sıfırdan farklıdır. (i) \(s_p(t)\)’yi kosinüs süperpozisyonu (Form 3.13) olarak yazınız. (ii) Parseval teoremiyle sinyalin ortalama gücünü \(L_s = \frac{1}{6}\int_{-3}^{3} s_p^2(t)\,dt\) hesaplayınız.<br />
-  <strong>Bölüm B:</strong> Gerçel değerli, <strong>çift</strong>, \(T = 4\) periyotlu, \(S_p(0) = 0\), \(|k| &gt; 1\) için \(S_p(k) = 0\) ve \(\frac{1}{4}\int_{-2}^{2} s_p^2(t)\,dt = 8\) koşullarını sağlayan <strong>tüm</strong> sinyalleri bulunuz.</p>
+  <strong>Bölüm B:</strong> Gerçel değerli, <strong>çift</strong>, \(T = 4\) periyotlu, \(S_p(0) = 0\), \(|k| > 1\) için \(S_p(k) = 0\) ve \(\frac{1}{4}\int_{-2}^{2} s_p^2(t)\,dt = 8\) koşullarını sağlayan <strong>tüm</strong> sinyalleri bulunuz.</p>
 
   <div class="hint-row">
     <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
     <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
     <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değeri</button>
   </div>
-  <div class="hint-panel" data-hint-panel="1">Bölüm A’da önce \(F = \frac{1}{6}\) değerini yaz ve \(-1+j\sqrt{3}\) karmaşık sayısının <strong>II. kadranda</strong> (\(\Re &lt; 0, \Im &gt; 0\)) olduğuna dikkat et! Bölüm B’de “gerçel + çift” koşulunun \(S_p(k)\) üzerine hangi kısıtı getirdiğini (sanal kısmın sıfırlanması!) çıkar.</div>
+  <div class="hint-panel" data-hint-panel="1">Bölüm A’da önce \(F = \frac{1}{6}\) değerini yaz ve \(-1+j\sqrt{3}\) karmaşık sayısının <strong>II. kadranda</strong> (\(\Re < 0, \Im > 0\)) olduğuna dikkat et! Bölüm B’de “gerçel + çift” koşulunun \(S_p(k)\) üzerine hangi kısıtı getirdiğini (sanal kısmın sıfırlanması!) çıkar.</div>
   <div class="hint-panel" data-hint-panel="2">Bölüm A’da \(s_p(t) = S_p(0) + \sum_{k=1}^{2} 2|S_p(k)|\cos(2\pi k F t + \varphi_k)\) ve Parseval \(L_s = |S_p(0)|^2 + 2|S_p(1)|^2 + 2|S_p(2)|^2\) kullan. Bölüm B’de gerçel ve çift sinyalde \(S_p(1) = S_p(-1) \in \mathbb{R}\), dolayısıyla \(s_p(t) = 2S_p(1)\cos(\frac{\pi}{2}t)\) ve \(2S_p(1)^2 = 8\) çöz!</div>
   <div class="hint-panel" data-hint-panel="3">Ara kontrol: Bölüm A’da \(|S_p(1)| = 2\), \(\varphi_1 = \frac{2\pi}{3}\), \(|S_p(2)| = 2\), \(\varphi_2 = -\frac{\pi}{2}\) ve \(L_s = 25\) çıkmalıdır! Bölüm B’de \(S_p(1) = \pm 2\) çıkar.</div>
 
@@ -593,13 +593,13 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
   <div class="aufgabe-prompt">
     <p>Aşağıdaki <strong>7 periyodik sinyalin tamamı</strong> için Fourier serisi katsayılarını \(S_p(k)\) belirleyiniz (a–f grafikleri aşağıda Şekil K3.2’de PDF’e birebir sadık olarak çizilmiştir):</p>
     <ul>
-      <li><strong>a)</strong> Testere dişi (<span class="de-term" data-tr="Testere dişi dalga: Her periyotta doğrusal artıp periyot sonunda ani sıçramayla geri düşen periyodik sinyal.">Sägezahnsignal</span>): \(T = 2\), \(-1 &lt; t &lt; 1\) için \(s_p(t) = t\).</li>
+      <li><strong>a)</strong> Testere dişi (<span class="de-term" data-tr="Testere dişi dalga: Her periyotta doğrusal artıp periyot sonunda ani sıçramayla geri düşen periyodik sinyal.">Sägezahnsignal</span>): \(T = 2\), \(-1 < t < 1\) için \(s_p(t) = t\).</li>
       <li><strong>b)</strong> Simetrik yamuk darbe dizisi: \(T = 6\), \([-2,-1]\)’de \(t+2\), \([-1,1]\)’de \(1\), \([1,2]\)’de \(2-t\), \([-3,-2]\) ve \([2,3]\)’te \(0\).</li>
       <li><strong>c)</strong> Asimetrik üçgen dalga: \(T = 3\), \([-2,0]\)’da \(t+2\) (\(0\to 2\)), \([0,1]\)’de \(2(1-t)\) (\(2\to 0\)).</li>
       <li><strong>d)</strong> İşaret değiştiren Dirac dürtü dizisi: \(T = 2\), çift tam sayılarda \(t=2n\) ağırlık \((+1)\), tek tam sayılarda \(t=2n+1\) ağırlık \((-2)\).</li>
       <li><strong>e)</strong> Çift kutuplu (bipolar) dikdörtgen darbe dizisi: \(T = 6\), \([-2,-1]\)’de \(+1\), \([1,2]\)’de \(-1\), \([-3,3]\)’ün geri kalanında \(0\).</li>
       <li><strong>f)</strong> Merdiven (basamaklı) dikdörtgen darbe dizisi: \(T = 3\), \([0,1]\)’de \(+2\), \([1,2]\)’de \(+1\), \([2,3]\)’te \(0\).</li>
-      <li><strong>g)</strong> Periyodik üstel sinyal: \(T = 2\) ve \(-1 &lt; t &lt; 1\) için \(s_p(t) = e^{-t}\).</li>
+      <li><strong>g)</strong> Periyodik üstel sinyal: \(T = 2\) ve \(-1 < t < 1\) için \(s_p(t) = e^{-t}\).</li>
     </ul>
   </div>
 
@@ -971,7 +971,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
     <div class="practice-title">Özgün Pratik Sorusu KT-10 (Soru Tipi KT-10 — 1’e 1 Pratik)</div>
     <span class="badge purple">Kendi Başına Dene • 3 Kademeli İpucu</span>
   </div>
-  <p><strong>Bölüm A:</strong> \(T = 4\) periyotlu bir \(s_p(t)\) sinyali, \([0, 4)\) temel periyodunda şu şekilde tanımlıdır: \(0 \le t &lt; 1\) için \(s_p(t) = 3\), \(2 \le t &lt; 3\) için \(s_p(t) = -1\), ve \([0,4)\) aralığının geri kalanında \(s_p(t) = 0\). Dirac tarağı + konvolüsyon yöntemiyle \(S_p(k)\) katsayılarını bulunuz.<br />
+  <p><strong>Bölüm A:</strong> \(T = 4\) periyotlu bir \(s_p(t)\) sinyali, \([0, 4)\) temel periyodunda şu şekilde tanımlıdır: \(0 \le t < 1\) için \(s_p(t) = 3\), \(2 \le t < 3\) için \(s_p(t) = -1\), ve \([0,4)\) aralığının geri kalanında \(s_p(t) = 0\). Dirac tarağı + konvolüsyon yöntemiyle \(S_p(k)\) katsayılarını bulunuz.<br />
   <strong>Bölüm B:</strong> Bu sinyalden \(g_p(t) = \frac{d}{dt}\bigl[s_p\!\left(2t + \frac{1}{2}\right)\bigr]\) sinyali üretiliyor. \(g_p(t)\)’nin yeni periyodu \(T_1\), yeni temel frekansı \(F_1\) ve Fourier serisi katsayıları \(G_p(k)\) (\(S_p(k)\) cinsinden) nedir?</p>
 
   <div class="hint-row">
@@ -1051,7 +1051,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
     </div>
 
     <div class="step-item revealed" data-step-title="Adım 1 (Ortak Hazırlık): h(t) = e^(−4|t|) İçin Transfer Fonksiyonu H(f)">
-      <p>Mutlak değerli üstel fonksiyonu pozitif (\(t \ge 0\)) ve negatif (\(t &lt; 0\)) iki parçaya ayıralım:</p>
+      <p>Mutlak değerli üstel fonksiyonu pozitif (\(t \ge 0\)) ve negatif (\(t < 0\)) iki parçaya ayıralım:</p>
       \[ h(t) = e^{-4|t|} = e^{-4t}\varepsilon(t) + e^{+4t}\varepsilon(-t) \]
       <p>Her iki parçanın FT’sini doğrudan integral ile sıfırdan hesaplayalım:</p>
       <ul>
@@ -1132,7 +1132,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
     </div>
 
     <div class="step-item revealed" data-step-title="Adım 1 — Şık (a): s(t) Periyodik midir? (İrrasyonellik İspatı)">
-      <p>Eğer \(s(t)\) temel frekansı \(f_0 &gt; 0\) olan periyodik bir sinyal olsaydı, Fourier dönüşümü yalnızca \(f_0\)’ın tam sayı katlarında bulunan Dirac çizgilerinden oluşmak zorundaydı:</p>
+      <p>Eğer \(s(t)\) temel frekansı \(f_0 > 0\) olan periyodik bir sinyal olsaydı, Fourier dönüşümü yalnızca \(f_0\)’ın tam sayı katlarında bulunan Dirac çizgilerinden oluşmak zorundaydı:</p>
       \[ S(f) = \sum_{k=-\infty}^{\infty} c_k\,\delta(f - k f_0) \stackrel{!}{=} \delta(f - \sqrt{3}) + \delta(f - 5) \]
       <p>Bunun sağlanması için \(k_1, k_2 \in \mathbb{Z}\setminus\{0\}\) tam sayıları ile şu iki denklem eşzamanlı sağlanmalıdır:</p>
       \[ k_1\cdot f_0 = \sqrt{3} \qquad \text{ve} \qquad k_2\cdot f_0 = 5 \]
@@ -1303,7 +1303,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
     </li>
     <li><strong>Araç 3 — Çarpım ↔ Konvolüsyon &amp; Modülasyon:</strong> Zamanda \(x(t)\cdot\cos(2\pi f_0 t)\) çarpmak frekansta \(\frac{1}{2}[X(f-f_0) + X(f+f_0)]\) kopyası üretir; \(x(t)\cdot\sin(2\pi f_0 t)\) ise \(\frac{1}{2j}[X(f-f_0) - X(f+f_0)]\) üretir! İki \(\operatorname{si}\) çarpımında ise zamanda çarpmak = frekansta iki \(\operatorname{rect}\)’i konvolüsyon yapmaktır (3.14f)!</li>
     <li><strong>Araç 4 — Gerçel + Kausal Sinyali Yalnız \(\Re\{S(f)\}\)’den Kurtarma (Aufgabe 3.13!):</strong>
-      \(s(t)\) gerçel \(\implies \mathcal{F}^{-1}\{\Re\{S(f)\}\} = s_g(t)\). \(s(t)\) kausal (\(t &lt; 0\) için \(0\)) \(\implies t &gt; 0\) için \(s_g(t) = \frac{1}{2}[s(t) + 0] = \frac{1}{2}s(t)\), dolayısıyla:
+      \(s(t)\) gerçel \(\implies \mathcal{F}^{-1}\{\Re\{S(f)\}\} = s_g(t)\). \(s(t)\) kausal (\(t < 0\) için \(0\)) \(\implies t > 0\) için \(s_g(t) = \frac{1}{2}[s(t) + 0] = \frac{1}{2}s(t)\), dolayısıyla:
       \[ \boxed{s(t) = 2\,s_g(t)\cdot\varepsilon(t)} \]
     </li>
   </ol>
@@ -1346,7 +1346,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
       <p>Önce parantez içindeki iki basamak fonksiyonunun türevini ayrı ayrı, <strong>zincir kuralıyla</strong> (<em>Kettenregel</em>) dikkatlice alalım:</p>
       <ul>
         <li>\(\varepsilon(t - 2)\): \(t = +2\)’de \(0\)’dan \(+1\)’e yukarı sıçrar; türevi \(\frac{d}{dt}\varepsilon(t - 2) = +\delta(t - 2)\).</li>
-        <li>\(\varepsilon(-2 - t)\): \(-2 - t &gt; 0 \iff t &lt; -2\) için \(1\), \(t &gt; -2\) için \(0\)’dır! Yani \(t = -2\)’de \(+1\)’den \(0\)’a <strong>aşağı</strong> sıçrar! Zincir kuralıyla da:
+        <li>\(\varepsilon(-2 - t)\): \(-2 - t > 0 \iff t < -2\) için \(1\), \(t > -2\) için \(0\)’dır! Yani \(t = -2\)’de \(+1\)’den \(0\)’a <strong>aşağı</strong> sıçrar! Zincir kuralıyla da:
           \[ \frac{d}{dt}\varepsilon(-2 - t) = \delta(-2 - t)\cdot\frac{d}{dt}(-2 - t) = \delta\bigl(-(t + 2)\bigr)\cdot(-1) = \mathbf{-\delta(t + 2)} \]
           (Çünkü Dirac çift fonksiyondur: \(\delta(-u) = \delta(u)\).)</li>
       </ul>
@@ -1374,7 +1374,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
 
   <div class="aufgabe-prompt">
     <p>Aşağıdaki rampa sinyalini (<span class="de-term" data-tr="Rampa sinyali: 0'dan 1'e sonlu bir aralıkta doğrusal olarak yükselen yumuşatılmış basamak fonksiyonu.">Rampensignal</span>) ele alınız:</p>
-    \[ s(t) = \begin{cases} 0, & t &lt; -\dfrac{1}{2} \\ t + \dfrac{1}{2}, & -\dfrac{1}{2} \le t \le \dfrac{1}{2} \\ 1, & t &gt; \dfrac{1}{2} \end{cases} \]
+    \[ s(t) = \begin{cases} 0, & t < -\dfrac{1}{2} \\ t + \dfrac{1}{2}, & -\dfrac{1}{2} \le t \le \dfrac{1}{2} \\ 1, & t > \dfrac{1}{2} \end{cases} \]
     <ul>
       <li><strong>a)</strong> Sinyali bir dikdörtgen darbesinin uygun ikinci bir fonksiyonla konvolüsyonu olarak ifade ediniz.</li>
       <li><strong>b)</strong> FT’nin integral özelliğini (<em>Integrationseigenschaft</em>) kullanarak \(S(f)\) için kapalı bir ifade bulunuz.</li>
@@ -1449,9 +1449,9 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
       <p>Herhangi bir \(x(t)\) fonksiyonunun birim basamak \(\varepsilon(t)\) ile konvolüsyonu, o fonksiyonun \(-\infty\)’dan \(t\)’ye kadar olan birikimli integralidir: \((x * \varepsilon)(t) = \int_{-\infty}^{\infty} x(\tau)\varepsilon(t - \tau)\,d\tau = \int_{-\infty}^{t} x(\tau)\,d\tau\) (çünkü \(\varepsilon(t-\tau) = 1 \iff \tau \le t\)).</p>
       <p>Şimdi \(x(t) = \operatorname{rect}(t)\) alalım ve üç bölgede \(\int_{-\infty}^{t}\operatorname{rect}(\tau)\,d\tau\) integralini doğrulayalım:</p>
       <ul>
-        <li>\(t &lt; -\frac{1}{2}\): \(\operatorname{rect}(\tau) = 0 \implies \int_{-\infty}^{t} 0\,d\tau = \mathbf{0}\).</li>
+        <li>\(t < -\frac{1}{2}\): \(\operatorname{rect}(\tau) = 0 \implies \int_{-\infty}^{t} 0\,d\tau = \mathbf{0}\).</li>
         <li>\(-\frac{1}{2} \le t \le \frac{1}{2}\): \(\int_{-1/2}^{t} 1\,d\tau = \bigl[\tau\bigr]_{-1/2}^{t} = \mathbf{t + \frac{1}{2}}\).</li>
-        <li>\(t &gt; \frac{1}{2}\): \(\int_{-1/2}^{1/2} 1\,d\tau = \frac{1}{2} - \left(-\frac{1}{2}\right) = \mathbf{1}\).</li>
+        <li>\(t > \frac{1}{2}\): \(\int_{-1/2}^{1/2} 1\,d\tau = \frac{1}{2} - \left(-\frac{1}{2}\right) = \mathbf{1}\).</li>
       </ul>
       \[ \boxed{s(t) = \varepsilon(t) * \operatorname{rect}(t) = \int_{-\infty}^{t} \operatorname{rect}(\tau)\,d\tau} \]
       <p><em>(Bonus Kontrol — Konvolüsyon Teoremiyle FT):</em> \(S(f) = \mathcal{F}\{\varepsilon(t)\}\cdot\mathcal{F}\{\operatorname{rect}(t)\} = \left(\frac{1}{j2\pi f} + \frac{1}{2}\delta(f)\right)\cdot\operatorname{si}(\pi f) = \frac{\operatorname{si}(\pi f)}{j2\pi f} + \frac{1}{2}\underbrace{\operatorname{si}(0)}_{=1}\delta(f)\)!</p>
@@ -1467,16 +1467,16 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
     </div>
 
     <div class="step-item" data-step-title="Adım 3 — Şık (c): Çift/Tek Ayrıştırma + Türev Özelliği ile Karşılaştırma">
-      <p>Önce \(s(t) = s_g(t) + s_u(t)\) bileşenlerini üç bölgede açıkça hesaplayalım (\(s(-t)\) için: \(t &lt; -\frac{1}{2}\Rightarrow 1\), \(|t|\le\frac{1}{2}\Rightarrow -t+\frac{1}{2}\), \(t &gt; \frac{1}{2}\Rightarrow 0\)):</p>
+      <p>Önce \(s(t) = s_g(t) + s_u(t)\) bileşenlerini üç bölgede açıkça hesaplayalım (\(s(-t)\) için: \(t < -\frac{1}{2}\Rightarrow 1\), \(|t|\le\frac{1}{2}\Rightarrow -t+\frac{1}{2}\), \(t > \frac{1}{2}\Rightarrow 0\)):</p>
       <ul>
         <li><strong>Çift bileşen \(s_g(t) = \frac{s(t)+s(-t)}{2}\):</strong>
-          \(t &lt; -\frac{1}{2}\): \(\frac{0+1}{2} = \frac{1}{2}\); \(|t|\le\frac{1}{2}\): \(\frac{(t+\frac{1}{2})+(-t+\frac{1}{2})}{2} = \frac{1}{2}\); \(t &gt; \frac{1}{2}\): \(\frac{1+0}{2} = \frac{1}{2}\)!
+          \(t < -\frac{1}{2}\): \(\frac{0+1}{2} = \frac{1}{2}\); \(|t|\le\frac{1}{2}\): \(\frac{(t+\frac{1}{2})+(-t+\frac{1}{2})}{2} = \frac{1}{2}\); \(t > \frac{1}{2}\): \(\frac{1+0}{2} = \frac{1}{2}\)!
           Yani tüm \(t \in \mathbb{R}\) için \(s_g(t) = \mathbf{\frac{1}{2}}\) sabitidir! FT’si:
           \[ s_g(t) = \frac{1}{2} \quad \fcorr \quad \Re\{S(f)\} = \mathbf{\frac{1}{2}\delta(f)} \]
         </li>
         <li><strong>Tek bileşen \(s_u(t) = s(t) - s_g(t) = s(t) - \frac{1}{2}\):</strong>
-          \(t &lt; -\frac{1}{2}\Rightarrow -\frac{1}{2}\), \(|t|\le\frac{1}{2}\Rightarrow t\), \(t &gt; \frac{1}{2}\Rightarrow +\frac{1}{2}\).
-          Şimdi \(s_u(t)\)’nin türevini alalım: sıçrama yoktur, eğim yalnızca \(|t| &lt; \frac{1}{2}\)’de \(1\)’dir:
+          \(t < -\frac{1}{2}\Rightarrow -\frac{1}{2}\), \(|t|\le\frac{1}{2}\Rightarrow t\), \(t > \frac{1}{2}\Rightarrow +\frac{1}{2}\).
+          Şimdi \(s_u(t)\)’nin türevini alalım: sıçrama yoktur, eğim yalnızca \(|t| < \frac{1}{2}\)’de \(1\)’dir:
           \[ \frac{d}{dt}s_u(t) = \operatorname{rect}(t) \quad \fcorr \quad j2\pi f\cdot S_u(f) = \operatorname{si}(\pi f) \]
           \(s_u(t)\) <strong>tek</strong> bir fonksiyon olduğundan DC bileşeni (ve dolayısıyla \(\delta(f)\) terimi) kesinlikle sıfırdır! Bu yüzden güvenle \(j2\pi f\)’ye bölebiliriz:
           \[ S_u(f) = j\Im\{S(f)\} = \mathbf{\frac{1}{j2\pi f}\operatorname{si}(\pi f)} \]
@@ -1508,7 +1508,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
 
   <div class="aufgabe-prompt">
     <p>Aşağıdaki sonlu destekli sinyali ele alınız:</p>
-    \[ s(t) = \begin{cases} \dfrac{t + 1}{2}, & |t| \le \dfrac{1}{2} \\ 0, & |t| &gt; \dfrac{1}{2} \end{cases} \]
+    \[ s(t) = \begin{cases} \dfrac{t + 1}{2}, & |t| \le \dfrac{1}{2} \\ 0, & |t| > \dfrac{1}{2} \end{cases} \]
     <ul>
       <li><strong>a)</strong> Fourier dönüşüm tablolarını (ve türev özelliğini) kullanarak \(S(f)\) spektrumu için kapalı bir ifade bulunuz.</li>
       <li><strong>b)</strong> (a)’daki sonucun gerçel kısmının \(\Re\{S(f)\}\), \(s(t)\)’nin çift bileşeninin \(s_g(t)\) Fourier dönüşümüne eşit olup olmadığını kontrol ediniz.</li>
@@ -1527,7 +1527,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
       <p>Sinyali soldan sağa tarayıp iki uçtaki sıçramaları ve aralıktaki eğimi tek tek okuyalım:</p>
       <ul>
         <li>Sol sınır \(t = -\frac{1}{2}\): Değer \(0\)’dan \(\frac{-1/2 + 1}{2} = \frac{1/2}{2} = \mathbf{+\frac{1}{4}}\)’e yukarı sıçrar \(\implies +\frac{1}{4}\delta\bigl(t + \frac{1}{2}\bigr)\).</li>
-        <li>İç bölge \(-\frac{1}{2} &lt; t &lt; +\frac{1}{2}\): Eğim \(\frac{d}{dt}\left(\frac{t+1}{2}\right) = \mathbf{+\frac{1}{2}}\) sabittir \(\implies +\frac{1}{2}\operatorname{rect}(t)\).</li>
+        <li>İç bölge \(-\frac{1}{2} < t < +\frac{1}{2}\): Eğim \(\frac{d}{dt}\left(\frac{t+1}{2}\right) = \mathbf{+\frac{1}{2}}\) sabittir \(\implies +\frac{1}{2}\operatorname{rect}(t)\).</li>
         <li>Sağ sınır \(t = +\frac{1}{2}\): Değer \(\frac{+1/2 + 1}{2} = \frac{3/2}{2} = \mathbf{+\frac{3}{4}}\)’ten \(0\)’a aşağı sıçrar \(\implies -\frac{3}{4}\delta\bigl(t - \frac{1}{2}\bigr)\).</li>
       </ul>
       <p>Toplam türev ve onun FT’si (\(s(t)\) sonlu destekli olduğundan \(\delta(f)\) sabiti yoktur!):</p>
@@ -1557,7 +1557,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
       <p>\(s(t)\) sinyalinin çift bileşeni \(s_g(t) = \frac{1}{2}[s(t) + s(-t)]\):</p>
       <ul>
         <li>\(|t| \le \frac{1}{2}\) için: \(s_g(t) = \frac{1}{2}\left[\frac{t + 1}{2} + \frac{-t + 1}{2}\right] = \frac{1}{2}\cdot\frac{2}{2} = \mathbf{\frac{1}{2}}\).</li>
-        <li>\(|t| &gt; \frac{1}{2}\) için: \(s_g(t) = \frac{0 + 0}{2} = 0\).</li>
+        <li>\(|t| > \frac{1}{2}\) için: \(s_g(t) = \frac{0 + 0}{2} = 0\).</li>
       </ul>
       <p>Yani \(s_g(t) = \frac{1}{2}\operatorname{rect}(t)\)! Bunun Fourier dönüşümü:</p>
       \[ \mathcal{F}\bigl\{s_g(t)\bigr\} = \mathcal{F}\!\left\{\frac{1}{2}\operatorname{rect}(t)\right\} = \frac{1}{2}\operatorname{si}(\pi f) \]
@@ -1583,7 +1583,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
     <p>Fourier spektrumu \(S(f)\) olan bir \(s(t)\) sinyali hakkında şu üç bilgi biliniyor:</p>
     <ul>
       <li><strong>a)</strong> \(s(t)\) gerçel değerlidir.</li>
-      <li><strong>b)</strong> \(s(t)\) kausaldır (<span class="de-term" data-tr="Kausal (nedensel) sinyal: Negatif zamanlarda (t < 0) tamamen sıfır olan, t = 0'da başlayan fiziksel sinyal.">kausal</span>), yani tüm \(t &lt; 0\) için \(s(t) = 0\).</li>
+      <li><strong>b)</strong> \(s(t)\) kausaldır (<span class="de-term" data-tr="Kausal (nedensel) sinyal: Negatif zamanlarda (t < 0) tamamen sıfır olan, t = 0'da başlayan fiziksel sinyal.">kausal</span>), yani tüm \(t < 0\) için \(s(t) = 0\).</li>
       <li><strong>c)</strong> \(\int_{-\infty}^{\infty} \Re\{S(f)\}\,e^{j2\pi f t}\,df = |t|\,e^{-|t|}\).</li>
     </ul>
     <p>\(s(t)\) sinyalini bulunuz.</p>
@@ -1591,7 +1591,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
 
   <div class="intuition-box">
     <div class="intuition-title">Sıfırdan Sezgi: Kausal Sinyalde Çift Bileşen Neden Sinyalin Tamamını Ele Verir?</div>
-    <p>Normalde bir sinyalin yalnızca çift bileşenini \(s_g(t) = \frac{s(t)+s(-t)}{2}\) bilmek \(s(t)\)’yi tek başına belirlemeye yetmez (tek bileşen bilinmiyordur). <strong>AMA</strong> sinyal kausalsa (\(t &lt; 0\) için \(s(t) = 0\)), herhangi bir pozitif \(t &gt; 0\) anında \(-t &lt; 0\) olduğundan \(s(-t) = 0\)’dır! Yani pozitif zamanda \(s_g(t) = \frac{s(t)+0}{2} = \frac{1}{2}s(t)\) olur — çift bileşeni \(2\) ile çarpıp negatif zamanı \(\varepsilon(t)\) ile kırptığında orijinal \(s(t)\)’nin tamamı ortaya çıkar!</p>
+    <p>Normalde bir sinyalin yalnızca çift bileşenini \(s_g(t) = \frac{s(t)+s(-t)}{2}\) bilmek \(s(t)\)’yi tek başına belirlemeye yetmez (tek bileşen bilinmiyordur). <strong>AMA</strong> sinyal kausalsa (\(t < 0\) için \(s(t) = 0\)), herhangi bir pozitif \(t > 0\) anında \(-t < 0\) olduğundan \(s(-t) = 0\)’dır! Yani pozitif zamanda \(s_g(t) = \frac{s(t)+0}{2} = \frac{1}{2}s(t)\) olur — çift bileşeni \(2\) ile çarpıp negatif zamanı \(\varepsilon(t)\) ile kırptığında orijinal \(s(t)\)’nin tamamı ortaya çıkar!</p>
   </div>
 
   <div class="stepper">
@@ -1611,11 +1611,11 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
     </div>
 
     <div class="step-item" data-step-title="Adım 2: Koşul (b) — Kausalite ile s(t) ve s_g(t) Arasındaki Köprü">
-      <p>Kausalite gereği \(s(t) = s(t)\cdot\varepsilon(t)\) (tüm \(t &lt; 0\) için \(s(t) = 0\)). Çift bileşenin tanımını inceleyelim:</p>
+      <p>Kausalite gereği \(s(t) = s(t)\cdot\varepsilon(t)\) (tüm \(t < 0\) için \(s(t) = 0\)). Çift bileşenin tanımını inceleyelim:</p>
       \[ s_g(t) = \frac{1}{2}\bigl[s(t) + s(-t)\bigr] \]
       <ul>
-        <li>Eğer \(t &gt; 0\) ise \(-t &lt; 0\) olduğundan \(s(-t) = 0\). Bu nedenle \(s_g(t) = \frac{1}{2}s(t) \implies s(t) = 2s_g(t)\).</li>
-        <li>Eğer \(t &lt; 0\) ise kausaliteden \(s(t) = 0\).</li>
+        <li>Eğer \(t > 0\) ise \(-t < 0\) olduğundan \(s(-t) = 0\). Bu nedenle \(s_g(t) = \frac{1}{2}s(t) \implies s(t) = 2s_g(t)\).</li>
+        <li>Eğer \(t < 0\) ise kausaliteden \(s(t) = 0\).</li>
         <li>\(t = 0\) noktasında \(|0|e^{-0} = 0\) olduğundan sıçrama/Dirac belirsizliği yoktur (\(s(0)=0\)).</li>
       </ul>
       <p>İki durumu birim basamak \(\varepsilon(t)\) ile tek satırda birleştirelim: \(s(t) = 2 s_g(t)\cdot\varepsilon(t)\).</p>
@@ -1623,7 +1623,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
     </div>
 
     <div class="step-item" data-step-title="Adım 3: s_g(t) = |t|e^(−|t|) Yerine Koyma ve Sadeleştirme">
-      <p>\(\varepsilon(t)\) yalnızca \(t &gt; 0\) için sıfırdan farklıdır ve \(t &gt; 0\) iken \(|t| = t\) olur:</p>
+      <p>\(\varepsilon(t)\) yalnızca \(t > 0\) için sıfırdan farklıdır ve \(t > 0\) iken \(|t| = t\) olur:</p>
       \[ s(t) = 2\,s_g(t)\cdot\varepsilon(t) = 2|t|\,e^{-|t|}\,\varepsilon(t) = \boxed{2t\,e^{-t}\,\varepsilon(t)} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(\varepsilon(t)\) çarpanı zaten negatif zamanları sıfırladığı için mutlak değer işaretini kaldırıp en sade kapalı biçimi yazdık.</div>
     </div>
@@ -1631,7 +1631,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
 
   <div class="plaus-box">
     <div class="plaus-title">✓ Plausibilitätsprüfung (Geriye Doğru Çift Bileşen ve Spektrum Kontrolü)</div>
-    <p>\(s(t) = 2te^{-t}\varepsilon(t)\) için çift bileşen: \(t &gt; 0\)’da \(\frac{2te^{-t}+0}{2} = te^{-t}\); \(t &lt; 0\)’da \(\frac{0 + 2(-t)e^{-(-t)}}{2} = (-t)e^{t} = |t|e^{-|t|}\). Tüm \(t\) için \(s_g(t) = |t|e^{-|t|}\)! Ayrıca \(S(f) = \frac{2}{(1+j2\pi f)^2} = \frac{2[(1-4\pi^2 f^2) - j4\pi f]}{(1+4\pi^2 f^2)^2}\) olup gerçel kısmı \(\frac{2(1-4\pi^2 f^2)}{(1+4\pi^2 f^2)^2}\) gerçekten \(|t|e^{-|t|}\)’nin FT’sidir ✓!</p>
+    <p>\(s(t) = 2te^{-t}\varepsilon(t)\) için çift bileşen: \(t > 0\)’da \(\frac{2te^{-t}+0}{2} = te^{-t}\); \(t < 0\)’da \(\frac{0 + 2(-t)e^{-(-t)}}{2} = (-t)e^{t} = |t|e^{-|t|}\). Tüm \(t\) için \(s_g(t) = |t|e^{-|t|}\)! Ayrıca \(S(f) = \frac{2}{(1+j2\pi f)^2} = \frac{2[(1-4\pi^2 f^2) - j4\pi f]}{(1+4\pi^2 f^2)^2}\) olup gerçel kısmı \(\frac{2(1-4\pi^2 f^2)}{(1+4\pi^2 f^2)^2}\) gerçekten \(|t|e^{-|t|}\)’nin FT’sidir ✓!</p>
   </div>
 </article>
 
@@ -1645,15 +1645,15 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
   <div class="aufgabe-prompt">
     <p>Aşağıdaki <strong>10 sinyalin tamamı</strong> için Fourier dönüşümünü \(S(f)\) adım adım hesaplayınız (g ve h şıklarına ait <strong>Abbildung 3.1a &amp; 3.1b</strong> şekilleri aşağıda Şekil K3.5’te PDF’e birebir sadık olarak çizilmiştir):</p>
     <ul>
-      <li><strong>a)</strong> \(s(t) = \bigl[e^{-at}\cos(2\pi f_0 t)\bigr]\varepsilon(t),\; a &gt; 0\) gerçel</li>
+      <li><strong>a)</strong> \(s(t) = \bigl[e^{-at}\cos(2\pi f_0 t)\bigr]\varepsilon(t),\; a > 0\) gerçel</li>
       <li><strong>b)</strong> \(s(t) = e^{-3|t|}\sin(2t)\)</li>
-      <li><strong>c)</strong> \(s(t) = 1 + \cos(\pi t)\) (\(|t| \le 1\)), \(0\) (\(|t| &gt; 1\))</li>
-      <li><strong>d)</strong> \(s(t) = \sum_{k=0}^{\infty} b^k \delta(t - kT),\; T &gt; 0,\; |b| &lt; 1\) gerçel</li>
+      <li><strong>c)</strong> \(s(t) = 1 + \cos(\pi t)\) (\(|t| \le 1\)), \(0\) (\(|t| > 1\))</li>
+      <li><strong>d)</strong> \(s(t) = \sum_{k=0}^{\infty} b^k \delta(t - kT),\; T > 0,\; |b| < 1\) gerçel</li>
       <li><strong>e)</strong> \(s(t) = \bigl[t\,e^{-2t}\sin(4t)\bigr]\varepsilon(t)\)</li>
       <li><strong>f)</strong> \(s(t) = \operatorname{si}(\pi t)\cdot\dfrac{\sin\bigl[2\pi(t - 1)\bigr]}{\pi(t - 1)}\)</li>
       <li><strong>g)</strong> \(s(t)\), <strong>Abb. 3.1a</strong>’daki tek merdiven-rampa sinyali</li>
       <li><strong>h)</strong> \(s(t)\), <strong>Abb. 3.1b</strong>’deki iki ağırlıklı periyodik Dirac dizisi</li>
-      <li><strong>i)</strong> \(s(t) = 1 - t^2\) (\(0 &lt; t &lt; 1\)), diğer yerlerde \(0\)</li>
+      <li><strong>i)</strong> \(s(t) = 1 - t^2\) (\(0 < t < 1\)), diğer yerlerde \(0\)</li>
       <li><strong>j)</strong> \(s(t) = \sum_{n=-\infty}^{\infty} e^{-|t - 2n|}\)</li>
     </ul>
   </div>
@@ -1785,8 +1785,8 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
     <div class="step-item" data-step-title="Adım 4 — Şık (d): Geometrik Dirac Dizisi Σ_{k=0}^∞ b^k δ(t − kT), |b| < 1">
       <p>Doğrusallıkla her terimin FT’sini (\(\delta(t - kT) \fcorr e^{-j2\pi k f T}\)) tek tek alıp toplayalım:</p>
       \[ S(f) = \sum_{k=0}^{\infty} b^k\,e^{-j2\pi k f T} = \sum_{k=0}^{\infty} \bigl(b\,e^{-j2\pi f T}\bigr)^k \]
-      <p>Bu bir <strong>geometrik seridir</strong> (\(\sum_{k=0}^{\infty} q^k = \frac{1}{1 - q}\), yakınsama şartı \(|q| &lt; 1\)). Ortak çarpan \(q = b\,e^{-j2\pi f T}\) için mutlak değeri kontrol edelim:</p>
-      \[ |q| = \bigl|b\,e^{-j2\pi f T}\bigr| = |b|\cdot\underbrace{\bigl|e^{-j2\pi f T}\bigr|}_{= 1} = |b| &lt; 1 \quad (\text{yakınsama garantili!}) \]
+      <p>Bu bir <strong>geometrik seridir</strong> (\(\sum_{k=0}^{\infty} q^k = \frac{1}{1 - q}\), yakınsama şartı \(|q| < 1\)). Ortak çarpan \(q = b\,e^{-j2\pi f T}\) için mutlak değeri kontrol edelim:</p>
+      \[ |q| = \bigl|b\,e^{-j2\pi f T}\bigr| = |b|\cdot\underbrace{\bigl|e^{-j2\pi f T}\bigr|}_{= 1} = |b| < 1 \quad (\text{yakınsama garantili!}) \]
       <p>Dolayısıyla kapalı toplam:</p>
       \[ \boxed{S(f) = \frac{1}{1 - b\,e^{-j2\pi f T}}} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Bu ifade aynı zamanda 1. mertebe ayrık IIR yankı filtresinin frekans yanıtıdır (Kapitel 4 ve 5’te karşımıza sık sık çıkacak)!</div>
@@ -1815,19 +1815,19 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
       <p>Zaman çarpımı \(\fcorr\) frekans konvolüsyonu \(S(f) = \int_{-\infty}^{\infty} \operatorname{rect}(f - \nu)\operatorname{rect}\bigl(\frac{\nu}{2}\bigr) e^{-j2\pi\nu}\,d\nu\):</p>
       <p>İntegrandın sıfır olmadığı bölge: \(\nu \in [-1, +1]\) <strong>VE</strong> \(\nu \in \bigl[f - \frac{1}{2}, f + \frac{1}{2}\bigr]\) kesişimidir! 4 durumu eksiksiz çözelim:</p>
       <ol>
-        <li><strong>\(|f| &gt; \frac{3}{2}\):</strong> Aralıklar hiç kesişmez \(\implies S(f) = \mathbf{0}\).</li>
-        <li><strong>\(-\frac{1}{2} &lt; f &lt; +\frac{1}{2}\) (Tam Örtüşme — ŞAŞIRTICI SIFIR!):</strong> Kesişim \(\bigl[f - \frac{1}{2}, f + \frac{1}{2}\bigr]\) (tam uzunluk \(1\)!):
+        <li><strong>\(|f| > \frac{3}{2}\):</strong> Aralıklar hiç kesişmez \(\implies S(f) = \mathbf{0}\).</li>
+        <li><strong>\(-\frac{1}{2} < f < +\frac{1}{2}\) (Tam Örtüşme — ŞAŞIRTICI SIFIR!):</strong> Kesişim \(\bigl[f - \frac{1}{2}, f + \frac{1}{2}\bigr]\) (tam uzunluk \(1\)!):
           \[ S(f) = \int_{f-1/2}^{f+1/2} e^{-j2\pi\nu}\,d\nu = \left[\frac{e^{-j2\pi\nu}}{-j2\pi}\right]_{f-1/2}^{f+1/2} = \frac{e^{-j2\pi f}}{-j2\pi}\Bigl(\underbrace{e^{-j\pi}}_{=-1} - \underbrace{e^{+j\pi}}_{=-1}\Bigr) = \mathbf{0}! \]
         </li>
-        <li><strong>\(-\frac{3}{2} &lt; f &lt; -\frac{1}{2}\) (Sol Kısmi Örtüşme \(\bigl[-1, f + \frac{1}{2}\bigr]\)):</strong>
+        <li><strong>\(-\frac{3}{2} < f < -\frac{1}{2}\) (Sol Kısmi Örtüşme \(\bigl[-1, f + \frac{1}{2}\bigr]\)):</strong>
           \[ S(f) = \int_{-1}^{f+1/2} e^{-j2\pi\nu}\,d\nu = \frac{e^{-j2\pi(f+1/2)} - e^{+j2\pi}}{-j2\pi} = \frac{j}{2\pi}\Bigl(\underbrace{e^{-j\pi}}_{=-1}e^{-j2\pi f} - 1\Bigr) = \mathbf{-\frac{j}{2\pi}\bigl(1 + e^{-j2\pi f}\bigr)} \]
         </li>
-        <li><strong>\(+\frac{1}{2} &lt; f &lt; +\frac{3}{2}\) (Sağ Kısmi Örtüşme \(\bigl[f - \frac{1}{2}, +1\bigr]\)):</strong>
+        <li><strong>\(+\frac{1}{2} < f < +\frac{3}{2}\) (Sağ Kısmi Örtüşme \(\bigl[f - \frac{1}{2}, +1\bigr]\)):</strong>
           \[ S(f) = \int_{f-1/2}^{1} e^{-j2\pi\nu}\,d\nu = \frac{e^{-j2\pi} - e^{-j2\pi(f-1/2)}}{-j2\pi} = \frac{j}{2\pi}\Bigl(1 - \underbrace{e^{+j\pi}}_{=-1}e^{-j2\pi f}\Bigr) = \mathbf{+\frac{j}{2\pi}\bigl(1 + e^{-j2\pi f}\bigr)} \]
         </li>
       </ol>
-      \[ \boxed{S(f) = \begin{cases} 0, & |f| &gt; \dfrac{3}{2} \;\text{ ve }\; -\dfrac{1}{2} &lt; f &lt; \dfrac{1}{2} \\ -\dfrac{j}{2\pi}\bigl(1 + e^{-j2\pi f}\bigr), & -\dfrac{3}{2} &lt; f &lt; -\dfrac{1}{2} \\ +\dfrac{j}{2\pi}\bigl(1 + e^{-j2\pi f}\bigr), & \dfrac{1}{2} &lt; f &lt; \dfrac{3}{2} \end{cases}} \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(-\frac{1}{2} &lt; f &lt; \frac{1}{2}\) bölgesinde \(e^{-j2\pi\nu}\) fonksiyonu tam \(1\) tam periyot üzerinden entegre edildiği için tüm orta bant tamamen sıfırlandı! (Aşağıdaki Şekil K3.6’da bu 3 bölge görselleştirilmiştir.)</div>
+      \[ \boxed{S(f) = \begin{cases} 0, & |f| > \dfrac{3}{2} \;\text{ ve }\; -\dfrac{1}{2} < f < \dfrac{1}{2} \\ -\dfrac{j}{2\pi}\bigl(1 + e^{-j2\pi f}\bigr), & -\dfrac{3}{2} < f < -\dfrac{1}{2} \\ +\dfrac{j}{2\pi}\bigl(1 + e^{-j2\pi f}\bigr), & \dfrac{1}{2} < f < \dfrac{3}{2} \end{cases}} \]
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(-\frac{1}{2} < f < \frac{1}{2}\) bölgesinde \(e^{-j2\pi\nu}\) fonksiyonu tam \(1\) tam periyot üzerinden entegre edildiği için tüm orta bant tamamen sıfırlandı! (Aşağıdaki Şekil K3.6’da bu 3 bölge görselleştirilmiştir.)</div>
     </div>
 
     <div class="step-item" data-step-title="Adım 7 — Şık (g): Abb. 3.1a Sinyalinin Türev Teoremiyle FT’si">
@@ -1950,7 +1950,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
   </div>
   <p><strong>Bölüm A (Türev Teoremiyle FT):</strong> Aşağıdaki kausal üçgen rampa darbesinin Fourier dönüşümünü \(S(f)\) türev özelliğini kullanarak bulunuz ve \(f \to 0\) limitiyle alan sağlamasını yapınız:
   \[ s(t) = \begin{cases} t, & 0 \le t \le 2 \\ 0, & \text{diğer tüm } t \end{cases} \]
-  <strong>Bölüm B (Gerçel &amp; Kausal Sinyal Kurtarma):</strong> Gerçel değerli ve kausal (\(t &lt; 0\) için \(0\)) bir \(x(t)\) sinyali için \(\int_{-\infty}^{\infty} \Re\{X(f)\}\,e^{j2\pi f t}\,df = 3\,e^{-2|t|}\) olduğu biliniyor. \(x(t)\) sinyalini tüm \(t \in \mathbb{R}\) için yazınız.</p>
+  <strong>Bölüm B (Gerçel &amp; Kausal Sinyal Kurtarma):</strong> Gerçel değerli ve kausal (\(t < 0\) için \(0\)) bir \(x(t)\) sinyali için \(\int_{-\infty}^{\infty} \Re\{X(f)\}\,e^{j2\pi f t}\,df = 3\,e^{-2|t|}\) olduğu biliniyor. \(x(t)\) sinyalini tüm \(t \in \mathbb{R}\) için yazınız.</p>
 
   <div class="hint-row">
     <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
@@ -1973,7 +1973,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
       \[ S(f) = \mathbf{\frac{\operatorname{si}(2\pi f)\,e^{-j2\pi f} - e^{-j4\pi f}}{j\pi f}} \]
       <p>4) <em>Alan / Limit Kontrolü (\(f \to 0\)):</em> \(\operatorname{si}(2\pi f) \approx 1\), \(e^{-j2\pi f} \approx 1 - j2\pi f\), \(e^{-j4\pi f} \approx 1 - j4\pi f \implies\) pay \(\approx (1 - j2\pi f) - (1 - j4\pi f) = +j2\pi f\), payda \(j\pi f \implies S(0) = \frac{j2\pi f}{j\pi f} = \mathbf{2} = \frac{2\cdot 2}{2}\) (üçgen alanı!) ✓.</p>
       <p><strong>Bölüm B Çözümü:</strong></p>
-      <p>\(x(t)\) gerçel olduğundan \(x_g(t) = \mathcal{F}^{-1}\{\Re\{X(f)\}\} = 3e^{-2|t|}\). \(x(t)\) kausal olduğundan \(t &gt; 0\) için \(x(-t)=0 \implies x_g(t)=\frac{1}{2}x(t)\), yani:</p>
+      <p>\(x(t)\) gerçel olduğundan \(x_g(t) = \mathcal{F}^{-1}\{\Re\{X(f)\}\} = 3e^{-2|t|}\). \(x(t)\) kausal olduğundan \(t > 0\) için \(x(-t)=0 \implies x_g(t)=\frac{1}{2}x(t)\), yani:</p>
       \[ x(t) = 2x_g(t)\,\varepsilon(t) = 2\cdot 3e^{-2|t|}\varepsilon(t) = \mathbf{6e^{-2t}\varepsilon(t)} \]
       <p><em>Sağlama:</em> \(x_g(t) = \frac{1}{2}[6e^{-2t}\varepsilon(t) + 6e^{2t}\varepsilon(-t)] = 3e^{-2|t|}\) ✓!</p>
     </div>

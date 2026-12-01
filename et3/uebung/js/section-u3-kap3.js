@@ -263,7 +263,7 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
 
   <div class="plaus-box">
     <div class="plaus-title">✓ Mantık &amp; Birim Kontrolü (Plausibilitätsprüfung)</div>
-    <p>1) \(|H(F)| = 0{,}532 &lt; |H(3F)| = 0{,}883 &lt; 1\): Pasif yüksek geçiren filtrede genlik asla \(1\)’i geçemez ve frekans arttıkça \(1\)’e yaklaşır. ✓<br />
+    <p>1) \(|H(F)| = 0{,}532 < |H(3F)| = 0{,}883 < 1\): Pasif yüksek geçiren filtrede genlik asla \(1\)’i geçemez ve frekans arttıkça \(1\)’e yaklaşır. ✓<br />
     2) \(2\pi F T\) boyutsuzdur (\(\text{s}^{-1}\cdot\text{s} = 1\)); \(t_0 = -\varphi/(2\pi F)\) birimi \(\text{rad}/\text{s}^{-1} = \text{s}\) çıkar. ✓</p>
   </div>
 
@@ -315,10 +315,10 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
       \[ -\frac{1}{2} \le \frac{t}{T} - \frac{1}{4} \le \frac{1}{2} \xrightarrow{+\frac{1}{4}} -\frac{1}{4} \le \frac{t}{T} \le \frac{3}{4} \implies -\frac{T}{4} \le t \le \frac{3T}{4} \]
       <p>Zaman aynası \(s_2(-t)\) ise \(-\frac{T}{4} \le -t \le \frac{3T}{4} \implies -\frac{3T}{4} \le t \le \frac{T}{4}\) aralığında \(1\)’dir! Dikkat: \(s_2(t)\) ile \(s_2(-t)\), <strong>\(\bigl[-\frac{T}{4}, +\frac{T}{4}\bigr]\)</strong> aralığında <strong>üst üste biner</strong>! 5 bölgeyi tek tek hesaplayalım:</p>
       <ul>
-        <li>\(t &lt; -\frac{3T}{4}\) veya \(t &gt; \frac{3T}{4}\): \(s_2=0,\; s_2(-t)=0 \implies s_{2,g}=0,\; s_{2,u}=0\).</li>
-        <li>\(-\frac{3T}{4} \le t &lt; -\frac{T}{4}\): \(s_2=0,\; s_2(-t)=1 \implies s_{2,g} = \frac{0+1}{2} = \mathbf{\frac{1}{2}},\quad s_{2,u} = \frac{0-1}{2} = \mathbf{-\frac{1}{2}}\).</li>
+        <li>\(t < -\frac{3T}{4}\) veya \(t > \frac{3T}{4}\): \(s_2=0,\; s_2(-t)=0 \implies s_{2,g}=0,\; s_{2,u}=0\).</li>
+        <li>\(-\frac{3T}{4} \le t < -\frac{T}{4}\): \(s_2=0,\; s_2(-t)=1 \implies s_{2,g} = \frac{0+1}{2} = \mathbf{\frac{1}{2}},\quad s_{2,u} = \frac{0-1}{2} = \mathbf{-\frac{1}{2}}\).</li>
         <li>\(-\frac{T}{4} \le t \le \frac{T}{4}\) (çakışma bölgesi!): \(s_2=1,\; s_2(-t)=1 \implies s_{2,g} = \frac{1+1}{2} = \mathbf{1},\quad s_{2,u} = \frac{1-1}{2} = \mathbf{0}\)!</li>
-        <li>\(\frac{T}{4} &lt; t \le \frac{3T}{4}\): \(s_2=1,\; s_2(-t)=0 \implies s_{2,g} = \frac{1+0}{2} = \mathbf{\frac{1}{2}},\quad s_{2,u} = \frac{1-0}{2} = \mathbf{+\frac{1}{2}}\).</li>
+        <li>\(\frac{T}{4} < t \le \frac{3T}{4}\): \(s_2=1,\; s_2(-t)=0 \implies s_{2,g} = \frac{1+0}{2} = \mathbf{\frac{1}{2}},\quad s_{2,u} = \frac{1-0}{2} = \mathbf{+\frac{1}{2}}\).</li>
       </ul>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Çakışma bölgesinde iki \(1\)’in ortalaması \(1\) (basamaklı piramit tepe!) verirken farkları \(1-1=0\) çıkar; bu yüzden \(s_{2,u}(t)\) ortada \(\bigl[-\frac{T}{4}, \frac{T}{4}\bigr]\) boşluğuna sahiptir!</div>
     </div>
@@ -621,7 +621,7 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
     </div>
 
     <div class="step-item revealed" data-step-title="Adım 1: Temel Periyot Denklemi ve DC Bileşeni S_p(0)">
-      <p>Periyodiklik gereği \(\bigl(\frac{T}{2}, T\bigr)\) parçasını \(T\) kadar sola kaydırırsak \(\bigl(-\frac{T}{2}, 0\bigr)\) aralığında \(-1\)’den \(0\)’a aynı eğimle çıkar! Böylece simetrik temel periyot \(-\frac{T}{2} &lt; t &lt; \frac{T}{2}\) üzerinde <strong>tek bir doğru denklemi</strong> elde ederiz:</p>
+      <p>Periyodiklik gereği \(\bigl(\frac{T}{2}, T\bigr)\) parçasını \(T\) kadar sola kaydırırsak \(\bigl(-\frac{T}{2}, 0\bigr)\) aralığında \(-1\)’den \(0\)’a aynı eğimle çıkar! Böylece simetrik temel periyot \(-\frac{T}{2} < t < \frac{T}{2}\) üzerinde <strong>tek bir doğru denklemi</strong> elde ederiz:</p>
       \[ s_p(t) = \frac{t}{T/2} = \frac{2}{T}\,t \qquad \left(-\frac{T}{2} < t < \frac{T}{2}\right) \]
       <p>Kontrol: \(t = -\frac{T}{2} \implies -1\); \(t = 0 \implies 0\); \(t = +\frac{T}{2} \implies +1\). ✓</p>
       <p>DC bileşeni (\(k=0\)):</p>
@@ -881,9 +881,9 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
       \[ S_p(k) = j\frac{\cos(k\pi)}{k\pi} = j\frac{(-1)^k}{k\pi} = j b_k \quad (k \neq 0), \qquad S_p(0) = 0, \qquad a_k = \Re\{S_p(k)\} = 0 \]
       <p><strong>Genlik spektrumu:</strong></p>
       \[ |S_p(k)| = \left|j\frac{(-1)^k}{k\pi}\right| = \frac{1}{|k|\pi} \quad (k \neq 0), \qquad |S_p(0)| = 0 \]
-      <p><strong>Faz spektrumu \(\varphi_p(k)\):</strong> \(S_p(k)\) saf sanal eksendedir (\(a_k = 0\)), yani faz ya \(+\frac{\pi}{2}\) (\(b_k > 0\)) ya da \(-\frac{\pi}{2}\) (\(b_k < 0\)) olur! Pozitif harmonikler \(k &gt; 0\) için:</p>
+      <p><strong>Faz spektrumu \(\varphi_p(k)\):</strong> \(S_p(k)\) saf sanal eksendedir (\(a_k = 0\)), yani faz ya \(+\frac{\pi}{2}\) (\(b_k > 0\)) ya da \(-\frac{\pi}{2}\) (\(b_k < 0\)) olur! Pozitif harmonikler \(k > 0\) için:</p>
       \[ \varphi_p(k) = \begin{cases} -\dfrac{\pi}{2}, & k > 0\text{ tek }\;(b_k = -\frac{1}{k\pi} < 0) \\ +\dfrac{\pi}{2}, & k > 0\text{ çift }\;(b_k = +\frac{1}{k\pi} > 0) \end{cases} \]
-      <p><em>Negatif \(k &lt; 0\) notu:</em> Gerçel sinyallerde faz tek simetriktir (\(\varphi_p(-k) = -\varphi_p(k)\)), dolayısıyla \(k = -1, -3, \ldots\) için \(+\frac{\pi}{2}\) ve \(k = -2, -4, \ldots\) için \(-\frac{\pi}{2}\) olur.</p>
+      <p><em>Negatif \(k < 0\) notu:</em> Gerçel sinyallerde faz tek simetriktir (\(\varphi_p(-k) = -\varphi_p(k)\)), dolayısıyla \(k = -1, -3, \ldots\) için \(+\frac{\pi}{2}\) ve \(k = -2, -4, \ldots\) için \(-\frac{\pi}{2}\) olur.</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Saf sanal bir sayının \(a_k = 0\) olduğu için \(\arctan(b_k/0)\) ifadesini işaretine göre doğrudan \(\pm\frac{\pi}{2}\) olarak belirledik (PDF S. 50’de pozitif \(k\)’lar için \(\varphi_p(k) = \mp \pi/2\) verilir).</div>
     </div>
 
@@ -895,7 +895,7 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
       \[ S_{p1}(k) = (-1)^k \cdot S_p(k) = (-1)^k \cdot j\frac{(-1)^k}{k\pi} = j\frac{\overbrace{(-1)^{2k}}^{= +1}}{k\pi} = \mathbf{\frac{j}{k\pi}} = j b_{1k} \qquad (a_{1k} = 0) \]
       <ul>
         <li><strong>Genlik:</strong> \(|S_{p1}(k)| = |(-1)^k|\cdot |S_p(k)| = 1 \cdot |S_p(k)| = \frac{1}{|k|\pi}\) (zaman kaydırması genliği <strong>asla</strong> değiştirmez!).</li>
-        <li><strong>Faz (\(k &gt; 0\)):</strong> \(b_{1k} = +\frac{1}{k\pi} &gt; 0\) tüm pozitif \(k\)’lar için pozitiftir \(\implies \mathbf{\varphi_{p1}(k) = +\frac{\pi}{2}}\) (tüm \(k &gt; 0\) için sabit; \(k &lt; 0\) için \(-\frac{\pi}{2}\))!</li>
+        <li><strong>Faz (\(k > 0\)):</strong> \(b_{1k} = +\frac{1}{k\pi} > 0\) tüm pozitif \(k\)’lar için pozitiftir \(\implies \mathbf{\varphi_{p1}(k) = +\frac{\pi}{2}}\) (tüm \(k > 0\) için sabit; \(k < 0\) için \(-\frac{\pi}{2}\))!</li>
       </ul>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \((-1)^k \cdot (-1)^k = +1\) sayesinde işaret değişimi ortadan kalktı ve faz tüm pozitif harmoniklerde sabit \(+\frac{\pi}{2}\) oldu!</div>
     </div>
@@ -1027,7 +1027,7 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
     <div class="practice-title">Özgün Pratik Sorusu 13 (Soru Tipi 13 — 1’e 1 Pratik)</div>
     <span class="badge purple">Kendi Başına Dene • 3 Kademeli İpucu</span>
   </div>
-  <p>\(T\) periyotlu simetrik kare dalga \(x_p(t)\), \(0 &lt; t &lt; \frac{T}{2}\) aralığında \(+2\) ve \(-\frac{T}{2} &lt; t &lt; 0\) aralığında \(-2\) değerini alıyor.<br />
+  <p>\(T\) periyotlu simetrik kare dalga \(x_p(t)\), \(0 < t < \frac{T}{2}\) aralığında \(+2\) ve \(-\frac{T}{2} < t < 0\) aralığında \(-2\) değerini alıyor.<br />
   <strong>a)</strong> Yalnızca simetri incelemesiyle hangi Fourier katsayılarının (\(X_p(0)\), \(a_k\), \(b_k\), çift \(k\)) kesin sıfır olacağını öngörünüz.<br />
   <strong>b)</strong> İntegral tanımından \(X_p(k)\) katsayılarını eksiksiz hesaplayınız.<br />
   <strong>c)</strong> Verschiebesatz kullanarak \(\frac{T}{4}\) <strong>sola</strong> kaydırılmış \(x_{p1}(t) = x_p\bigl(t + \frac{T}{4}\bigr)\) sinyalinin \(X_{p1}(k)\) katsayılarını bulunuz ve simetriyle doğrulayınız.</p>
@@ -1070,7 +1070,7 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
     <li><strong>Parseval Teoremi (<span class="de-term" data-tr="Parseval Güç Teoremi: Zaman alanındaki ortalama güç, frekans katsayılarının mutlak karelerinin toplamına eşittir.">Parsevalsches Theorem</span>):</strong>
       \[ L_s = \frac{1}{T}\int_{-T/2}^{T/2} |s_p(t)|^2\,dt = \sum_{k=-\infty}^{\infty} |S_p(k)|^2 = S_p(0)^2 + 2\sum_{k=1}^{\infty} |S_p(k)|^2 \]
       <strong>Kritik ayrım:</strong> Toplam RMS \(S_{\mathrm{eff,ges}} = \sqrt{L_s}\) içine \(S_p(0)^2\) dâhildir; yalnızca AC (Wechselanteil) RMS sorulursa \(S_p(0)^2\) çıkarılır!</li>
-    <li><strong>Periyodik LTI Yanıtı:</strong> Konvolüsyon yerine frekansta çarp: \(G_p(k) = S_p(k)\cdot H(kF)\). Genlik-faz biçiminde \(S_p(k) &lt; 0\) olduğunda faza \(\pm\pi\) eklemeyi unutma!</li>
+    <li><strong>Periyodik LTI Yanıtı:</strong> Konvolüsyon yerine frekansta çarp: \(G_p(k) = S_p(k)\cdot H(kF)\). Genlik-faz biçiminde \(S_p(k) < 0\) olduğunda faza \(\pm\pi\) eklemeyi unutma!</li>
   </ol>
 </div>
 
@@ -1256,7 +1256,7 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
     <div class="step-item" data-step-title="Adım 3: 2. Eşdeğer Yazım (Genlik |G_p(k)| ve Faz φ_p(k) — İşaret Sıçraması!)">
       <p>Ders notu (3.13) genlik-faz biçimiyle yazarsak:</p>
       \[ g_p(t) = \underbrace{G_p(0)}_{=0} + 2\sum_{k=1}^{\infty} |S_p(k)|\cdot |H(kF)|\cdot\cos\bigl(2\pi kFt + \varphi_p(k)\bigr) \]
-      <p>Burada \(|H(kF)| = \frac{2\pi k}{\sqrt{1 + 4\pi^2 k^2}}\) ve filtrenin kendi fazı \(\varphi_H(kF) = \arctan\bigl(\frac{1}{2\pi k}\bigr)\)’dir. <strong>DİKKAT:</strong> Giriş katsayısı \(S_p(k) = \frac{T_b}{T}\operatorname{si}(\pi k \frac{T_b}{T})\), \(\operatorname{si}\) fonksiyonunun negatif loblarında <strong>negatif</strong> (\(\Re\{S_p(k)\} &lt; 0\)) olabilir! Negatif gerçel bir çarpan \(-1 = e^{\pm j\pi}\) fazı \(\pm\pi\) kaydırır! Dolayısıyla toplam faz:</p>
+      <p>Burada \(|H(kF)| = \frac{2\pi k}{\sqrt{1 + 4\pi^2 k^2}}\) ve filtrenin kendi fazı \(\varphi_H(kF) = \arctan\bigl(\frac{1}{2\pi k}\bigr)\)’dir. <strong>DİKKAT:</strong> Giriş katsayısı \(S_p(k) = \frac{T_b}{T}\operatorname{si}(\pi k \frac{T_b}{T})\), \(\operatorname{si}\) fonksiyonunun negatif loblarında <strong>negatif</strong> (\(\Re\{S_p(k)\} < 0\)) olabilir! Negatif gerçel bir çarpan \(-1 = e^{\pm j\pi}\) fazı \(\pm\pi\) kaydırır! Dolayısıyla toplam faz:</p>
       \[ \mathbf{\varphi_p(k) = \arctan\!\left(\frac{1}{2\pi k}\right) + \begin{cases} \pm\pi, & \Re\{S_p(k)\} < 0 \\ 0, & \text{diğer } (\Re\{S_p(k)\} \ge 0) \end{cases}} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(|S_p(k)|\) mutlak değer alındığında \(S_p(k)\)’nın eksi işareti kaybolmamalıdır; o eksi işareti tam olarak faza eklenen \(\pm\pi\) teriminde korunur!</div>
     </div>
@@ -1600,7 +1600,7 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
 
   <div class="aufgabe-prompt">
     <p><strong>a)</strong> \(T = \frac{1}{F}\) uzunluklu bir aralık üzerinden ve \(m, n \in \mathbb{N}\) için hesaplayınız:<br />
-    (i) \(\displaystyle\int_T \sin(2\pi mFt)\sin(2\pi nFt)\,dt\) &qquad (ii) \(\displaystyle\int_T e^{j2\pi mFt}e^{-j2\pi nFt}\,dt\)<br />
+    (i) \(\displaystyle\int_T \sin(2\pi mFt)\sin(2\pi nFt)\,dt\) &emsp;&emsp; (ii) \(\displaystyle\int_T e^{j2\pi mFt}e^{-j2\pi nFt}\,dt\)<br />
     <strong>b)</strong> (i) (a)’daki örnekleri \(\{\varphi_k(t)\}\) fonksiyon sistemleri olarak tanımlayıp \([T]\) üzerinde <em>orthogonal</em> ve <em>orthonormal</em> olup olmadıklarını belirleyiniz.<br />
     (ii) Ortonormal \(\varphi_k(t)\) ve kompleks \(c_k\) ile \(s(t) = \sum_k c_k\varphi_k(t)\) için genel \(\displaystyle\int_T |s(t)|^2\,dt = \sum_k |c_k|^2\) eşitliğini ispatlayınız.</p>
   </div>
@@ -1619,7 +1619,7 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
       \[ I_{\sin} = \frac{1}{2}\int_0^T \Bigl[\cos\bigl(2\pi(m-n)Ft\bigr) - \cos\bigl(2\pi(m+n)Ft\bigr)\Bigr]\,dt \]
       <p>Herhangi bir sıfır olmayan \(r \in \mathbb{Z}\setminus\{0\}\) tam sayısı için \(\int_0^T \cos(2\pi rFt)\,dt = \bigl[\frac{\sin(2\pi rFt)}{2\pi rF}\bigr]_0^T = \frac{\sin(2\pi r) - \sin(0)}{2\pi rF} = 0\) (tam periyotlarda kosinüsün alanı sıfırdır!). Şimdi tüm \(m, n \in \mathbb{N}\) durumlarını ayıralım:</p>
       <ul>
-        <li><strong>\(m \neq n\):</strong> Hem \(m-n \neq 0\) hem \(m+n &gt; 0\) olduğundan iki kosinüs integrali de \(0 \implies I_{\sin} = \mathbf{0}\).</li>
+        <li><strong>\(m \neq n\):</strong> Hem \(m-n \neq 0\) hem \(m+n > 0\) olduğundan iki kosinüs integrali de \(0 \implies I_{\sin} = \mathbf{0}\).</li>
         <li><strong>\(m = n = 0\):</strong> \(\sin(0) = 0 \implies I_{\sin} = \mathbf{0}\).</li>
         <li><strong>\(m = n \neq 0\):</strong> Birinci terimde \(\cos(0) = 1\), ikinci terimde \(m+n = 2m \neq 0\) olduğundan integral \(0\). Kalan:
           \[ I_{\sin} = \frac{1}{2}\int_0^T 1\,dt = \mathbf{\frac{T}{2}} \]</li>

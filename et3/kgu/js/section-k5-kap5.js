@@ -248,7 +248,7 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
      Aufgabe 5.1 (a–c) + Özgün Pratik Kartı KT-18
      ====================================================================== -->
 <div class="rezept-box" id="kt-18">
-  <div class="rezept-title">SORU TİPİ KT-18 (Aufgabe 5.1) — Çözüm Tarifi (Rezept): Yankı (Echo) Sistemi, BIBO Kararlılık Sınırı (\(|\alpha| &lt; 1\)) &amp; FIR Ters Sistem</div>
+  <div class="rezept-title">SORU TİPİ KT-18 (Aufgabe 5.1) — Çözüm Tarifi (Rezept): Yankı (Echo) Sistemi, BIBO Kararlılık Sınırı (\(|\alpha| < 1\)) &amp; FIR Ters Sistem</div>
   <p><strong>Sınavda nasıl tanırsın?</strong> Çıkış \(g(t)\)’nin kendisinin gecikmiş hâlini geri besleme olarak içerdiği bir zaman denklemi (ör. \(g(t) = s(t) \pm \alpha g(t - T)\)) verilip: (a) dürtü yanıtı \(h(t)\), (b) kararlılık aralığı / kararsızlık kanıtı ve (c) yankıyı temizleyen <span class="de-term" data-tr="Ters sistem: Bozulmayı geri alan kaskad sistem">inverses System</span> istendiğinde şu 4 adımlı tarifi izle:</p>
   <ol>
     <li><strong>Dürtü Yanıtı \(h(t)\) (İki Yoldan Biriyle):</strong> Denklemde \(s(t) = \delta(t)\) ve \(g(t) = h(t)\) yaz; \(h(t - T)\) ifadesini denklemde art arda yerine koyarak (\(\text{özyineleme}\)) sonsuz dürtü trenini \(h(t) = \sum_{k=0}^{\infty} (\pm\alpha)^k\delta(t - kT)\) çıkar. <em>Kontrol için</em> Fourier dönüşümüyle \(H(f) = \frac{1}{1 \mp \alpha e^{-j2\pi f T}}\) yaz ve geometrik seri aç!</li>
@@ -332,7 +332,7 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
       \]
       <p>Burada her \(k \ge 0\) darbesi birbirinden ayrı \(t = kT\) noktalarında oturduğu ve \(\delta(t - kT) \ge 0\) olduğu için mutlak değer toplamın içine tam olarak dağıtılabilir! Elde ettiğimiz seri, oranı \(q = |\alpha|\) olan bir geometrik seridir:</p>
       \[
-      \int_{0^-}^{\infty} |h(t)|\,\mathrm{d}t = \sum_{k=0}^{\infty} |\alpha|^k = \begin{cases} \dfrac{1}{1 - |\alpha|} < \infty, & |\alpha| < 1 \quad (\text{BIBO kararlı}) \\[0pt] \infty, & |\alpha| \ge 1 \quad (\text{BIBO kararsız / instabil!}) \end{cases}
+      \int_{0^-}^{\infty} |h(t)|\,\mathrm{d}t = \sum_{k=0}^{\infty} |\alpha|^k = \begin{cases} \dfrac{1}{1 - |\alpha|} < \infty, & |\alpha| < 1 \quad (\text{BIBO kararlı}) \\ \infty, & |\alpha| \ge 1 \quad (\text{BIBO kararsız / instabil!}) \end{cases}
       \]
       <p>Özellikle sorunun sorduğu \(\alpha \ge 1\) bölgesinde (\(\alpha > 0\) iken \(|\alpha| = \alpha\) ve kararlı bölgede \(\frac{1}{1-\alpha}\)):</p>
       <ul>
@@ -927,9 +927,9 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
 
   <div class="aufgabe-prompt">
     <p><strong>Soru:</strong> Dürtü yanıtı \(h(t) = \dfrac{\sin\big[4(t - 1)\big]}{t - 1}\) olan bir LTI sistem ele alınsın. Aşağıdaki 4 farklı giriş sinyali için çıkış sinyallerini belirleyiniz:<br />
-    <strong>a)</strong> \(s_1(t) = \cos\!\left(6t + \dfrac{\pi}{2}\right)\) &qquad
+    <strong>a)</strong> \(s_1(t) = \cos\!\left(6t + \dfrac{\pi}{2}\right)\) &emsp;&emsp;
     <strong>b)</strong> \(s_2(t) = \displaystyle\sum_{k=0}^{\infty} \left(\dfrac{1}{2}\right)^k \sin(3kt)\)<br />
-    <strong>c)</strong> \(s_3(t) = \dfrac{\sin\big[4(t + 1)\big]}{t + 1}\) &qquad
+    <strong>c)</strong> \(s_3(t) = \dfrac{\sin\big[4(t + 1)\big]}{t + 1}\) &emsp;&emsp;
     <strong>d)</strong> \(s_4(t) = \left(\dfrac{\sin(2t)}{\pi t}\right)^2\)</p>
   </div>
 

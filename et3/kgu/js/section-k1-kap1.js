@@ -54,10 +54,10 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
         <tr><td><strong>SI</strong></td><td>Système International d'Unités</td><td>Uluslararası Birim Sistemi (\(\text{s},\; \text{Hz},\; \text{rad}\))</td><td>—</td></tr>
         <tr><td>\(s(t),\; g(t)\)</td><td>Eingangssignal, Ausgangssignal</td><td>Sistemin giriş sinyali ve çıkış (yanıt) sinyali</td><td>Sinyale bağlı (ör. \(\text{V}\))</td></tr>
         <tr><td>\(h(t),\; h_{\varepsilon}(t)\)</td><td>Impulsantwort, Sprungantwort</td><td>Dürtü yanıtı (\(\delta(t)\) girişine çıkış) ve basamak yanıtı (\(\varepsilon(t)\) girişine çıkış)</td><td>\(\text{s}^{-1},\; 1\)</td></tr>
-        <tr><td>\(\varepsilon(t)\)</td><td>Sprungfunktion (Heaviside-Funktion)</td><td>Birim basamak: \(t&lt;0\) için \(0\), \(t&gt;0\) için \(1\) (sıçrama anı \(t=0\)'da \(1/2\))</td><td>Boyutsuz (\(1\))</td></tr>
+        <tr><td>\(\varepsilon(t)\)</td><td>Sprungfunktion (Heaviside-Funktion)</td><td>Birim basamak: \(t<0\) için \(0\), \(t>0\) için \(1\) (sıçrama anı \(t=0\)'da \(1/2\))</td><td>Boyutsuz (\(1\))</td></tr>
         <tr><td>\(\delta(t)\)</td><td>Dirac-Impuls (Dirac-Stoß)</td><td>\(t=0\)'da sonsuz ince, toplam alanı \(1\) olan birim dürtü dağılımı</td><td>\(\text{s}^{-1}\)</td></tr>
-        <tr><td>\(\operatorname{rect}(t)\)</td><td>Rechteckimpuls (Rechteckfunktion)</td><td>Birim dikdörtgen darbe: \(|t|&lt;\frac{1}{2}\) için \(1\), \(|t|&gt;\frac{1}{2}\) için \(0\) (genişlik \(1\), alan \(1\))</td><td>Boyutsuz (\(1\))</td></tr>
-        <tr><td>\(\Lambda(t)\)</td><td>Dreieckimpuls (Dreieckfunktion)</td><td>Birim üçgen darbe: \(|t|\le 1\) için \(1-|t|\), \(|t|&gt;1\) için \(0\) (taban \(2\), alan \(1\))</td><td>Boyutsuz (\(1\))</td></tr>
+        <tr><td>\(\operatorname{rect}(t)\)</td><td>Rechteckimpuls (Rechteckfunktion)</td><td>Birim dikdörtgen darbe: \(|t|<\frac{1}{2}\) için \(1\), \(|t|>\frac{1}{2}\) için \(0\) (genişlik \(1\), alan \(1\))</td><td>Boyutsuz (\(1\))</td></tr>
+        <tr><td>\(\Lambda(t)\)</td><td>Dreieckimpuls (Dreieckfunktion)</td><td>Birim üçgen darbe: \(|t|\le 1\) için \(1-|t|\), \(|t|>1\) için \(0\) (taban \(2\), alan \(1\))</td><td>Boyutsuz (\(1\))</td></tr>
         <tr><td>\(*\)</td><td>Faltung (Faltungsoperator)</td><td>Konvolüsyon integrali: \((s*h)(t)=\int_{-\infty}^{\infty}s(\tau)h(t-\tau)\,\mathrm{d}\tau\)</td><td>—</td></tr>
       </tbody>
     </table>
@@ -69,10 +69,10 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
      ========================================================================= -->
 <div class="rezept-box" id="kt-1">
   <div class="rezept-title">Soru Tipi KT-1 (Aufgabe 1.1 &amp; 1.3): Zaman Kaydırma, Aynalama, Ölçekleme &amp; Sıfır Bölgesi Analizi — Çözüm Tarifi (Rezept)</div>
-  <p><strong>Sınavda nereden tanırsın?</strong> Sana bir \(s(t)\) sinyalinin ya sıfır olduğu bölge (örneğin \(s(t)=0\) için \(t&lt;3\)) ya da grafiği verilir ve \(s(a\cdot t + b)\) biçiminde dönüştürülmüş yeni sinyallerin sıfır bölgesi, çizimi veya <span class="de-term" data-tr="Dirac dürtüsüyle çarpma sonucu tek bir noktadaki değerin süzülüp çekilmesi özelliği.">Ausblendeigenschaft</span> (Dirac süzme özelliği) ile çarpımı sorulur.</p>
+  <p><strong>Sınavda nereden tanırsın?</strong> Sana bir \(s(t)\) sinyalinin ya sıfır olduğu bölge (örneğin \(s(t)=0\) için \(t<3\)) ya da grafiği verilir ve \(s(a\cdot t + b)\) biçiminde dönüştürülmüş yeni sinyallerin sıfır bölgesi, çizimi veya <span class="de-term" data-tr="Dirac dürtüsüyle çarpma sonucu tek bir noktadaki değerin süzülüp çekilmesi özelliği.">Ausblendeigenschaft</span> (Dirac süzme özelliği) ile çarpımı sorulur.</p>
   <ol>
-    <li><strong>Sıfırdan Altın Kural — Argüman (Parantez İçi) Yöntemi:</strong> Bir fonksiyonun parantez içine ne yazarsan yaz, fonksiyon o parantez içindeki sayıyı \(u\) gibi okur! Eğer \(s(u)=0\) koşulu \(u&lt;3\) için geçerliyse, \(s(\text{ifade})=0\) koşulu da tam olarak \(\text{ifade}&lt;3\) eşitsizliğinin sağlandığı \(t\) değerlerinde geçerlidir.</li>
-    <li><strong>İşaret Değiştirme Hatasını Önle:</strong> Eşitsizliğin her iki tarafını negatif bir sayıyla (örneğin \(-1\) ile) çarparken veya bölerken <strong>eşitsizlik yönü ters döner</strong> (\(&lt;\) işareti \(&gt;\) olur).</li>
+    <li><strong>Sıfırdan Altın Kural — Argüman (Parantez İçi) Yöntemi:</strong> Bir fonksiyonun parantez içine ne yazarsan yaz, fonksiyon o parantez içindeki sayıyı \(u\) gibi okur! Eğer \(s(u)=0\) koşulu \(u<3\) için geçerliyse, \(s(\text{ifade})=0\) koşulu da tam olarak \(\text{ifade}<3\) eşitsizliğinin sağlandığı \(t\) değerlerinde geçerlidir.</li>
+    <li><strong>İşaret Değiştirme Hatasını Önle:</strong> Eşitsizliğin her iki tarafını negatif bir sayıyla (örneğin \(-1\) ile) çarparken veya bölerken <strong>eşitsizlik yönü ters döner</strong> (\(<\) işareti \(>\) olur).</li>
     <li><strong>Toplam vs. Çarpım Sıfır Bölgesi:</strong>
       <ul>
         <li><em>Toplamda</em> \(s_A(t)+s_B(t)=0\) garantisi için <strong>HER İKİSİ BİRDEN</strong> sıfır olmalıdır \(\implies\) iki bölgenin <strong>kesişimi (VE / \(\land\))</strong> alınır.</li>
@@ -90,7 +90,7 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
       <tbody>
         <tr><td>\(t\)</td><td>Zeitvariable</td><td>Bağımsız zaman değişkeni</td><td>\(\text{s}\)</td></tr>
         <tr><td>\(u = a t + b\)</td><td>Argument (Transformierte Zeit)</td><td>Sinyalin parantez içindeki dönüştürülmüş zaman değeri</td><td>\(\text{s}\)</td></tr>
-        <tr><td>\(a\)</td><td>Zeitskalierungsfaktor</td><td>Zaman ölçekleme katsayısı (\(|a|&gt;1\): sıkıştırma, \(0&lt;|a|&lt;1\): genişletme, \(a&lt;0\): aynalama)</td><td>Boyutsuz (\(1\))</td></tr>
+        <tr><td>\(a\)</td><td>Zeitskalierungsfaktor</td><td>Zaman ölçekleme katsayısı (\(|a|>1\): sıkıştırma, \(0<|a|<1\): genişletme, \(a<0\): aynalama)</td><td>Boyutsuz (\(1\))</td></tr>
         <tr><td>\(b\)</td><td>Zeitverschiebungsparameter</td><td>Zaman kaydırma parametresi</td><td>\(\text{s}\)</td></tr>
       </tbody>
     </table>
@@ -105,9 +105,9 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>DE · Orijinal Metin:</strong> <em>Es sei \(s(t) = 0\) für \(t &lt; 3\). Geben Sie für jedes der im Folgenden definierten Signale die Bereiche an, in denen sie ebenfalls Null sind:</em></p>
+    <p><strong>DE · Orijinal Metin:</strong> <em>Es sei \(s(t) = 0\) für \(t < 3\). Geben Sie für jedes der im Folgenden definierten Signale die Bereiche an, in denen sie ebenfalls Null sind:</em></p>
     <p>a) \(s(1 - t)\) &emsp; b) \(s(1 - t) + s(2 - t)\) &emsp; c) \(s(1 - t) \cdot s(2 - t)\) &emsp; d) \(s(3t)\) &emsp; e) \(s\!\left(\frac{t}{3}\right)\)</p>
-    <p><strong>Türkçe:</strong> \(t &lt; 3\) için \(s(t) = 0\) olduğu biliniyor (\(t \ge 3\) bölgesinde \(s(t)\)'nin ne değer aldığı bilinmiyor, sıfırdan farklı olabilir). Yukarıda tanımlanan beş sinyalin her biri için, kesin olarak sıfır oldukları \(t\) zaman aralıklarını bulunuz.</p>
+    <p><strong>Türkçe:</strong> \(t < 3\) için \(s(t) = 0\) olduğu biliniyor (\(t \ge 3\) bölgesinde \(s(t)\)'nin ne değer aldığı bilinmiyor, sıfırdan farklı olabilir). Yukarıda tanımlanan beş sinyalin her biri için, kesin olarak sıfır oldukları \(t\) zaman aralıklarını bulunuz.</p>
   </div>
 
   <div class="stepper">
@@ -122,19 +122,19 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
 
     <div class="step-item">
       <div class="step-num" style="font-weight:800;font-size:13.5px;color:var(--rwth-blue);margin-bottom:6px">Adım 1 — a) Şıkkı: \(s(1 - t)\) Sinyalinin Sıfır Bölgesi</div>
-      <p>Elimizdeki tek bilgi şudur: \(s(\text{argüman}) = 0\), ne zaman ki \(\text{argüman} &lt; 3\) olsun. Burada parantez içindeki argüman \(1 - t\)'dir. Öyleyse koşulu doğrudan yazar ve \(t\)'yi adım adım yalnız bırakırız:</p>
+      <p>Elimizdeki tek bilgi şudur: \(s(\text{argüman}) = 0\), ne zaman ki \(\text{argüman} < 3\) olsun. Burada parantez içindeki argüman \(1 - t\)'dir. Öyleyse koşulu doğrudan yazar ve \(t\)'yi adım adım yalnız bırakırız:</p>
       \[ \begin{aligned} 1 - t &< 3 \\ -t &< 3 - 1 \\ -t &< 2 \\ (-1)\cdot(-t) &> (-1)\cdot 2 \\ t &> -2 \end{aligned} \]
-      <p>Dolayısıyla \(\boxed{s(1 - t) = 0 \quad \text{için } t &gt; -2}\) bulunur.</p>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Önce eşitliğin/eşitsizliğin her iki tarafından \(1\) çıkardık ki \(-t\) yalnız kalsın. Ardından \(t\)'nin önündeki eksi işaretinden kurtulmak için her iki tarafı \(-1\) ile çarptık; negatif sayıyla çarpma sayı doğrusunu ters çevirdiği için \(&lt;\) yönü \(&gt;\) olarak değişti.</div>
+      <p>Dolayısıyla \(\boxed{s(1 - t) = 0 \quad \text{için } t > -2}\) bulunur.</p>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Önce eşitliğin/eşitsizliğin her iki tarafından \(1\) çıkardık ki \(-t\) yalnız kalsın. Ardından \(t\)'nin önündeki eksi işaretinden kurtulmak için her iki tarafı \(-1\) ile çarptık; negatif sayıyla çarpma sayı doğrusunu ters çevirdiği için \(<\) yönü \(>\) olarak değişti.</div>
     </div>
 
     <div class="step-item">
       <div class="step-num" style="font-weight:800;font-size:13.5px;color:var(--rwth-blue);margin-bottom:6px">Adım 2 — b) Şıkkı: Toplam Sinyali \(s(1 - t) + s(2 - t)\) İçin Kesin Sıfır Bölgesi</div>
       <p>Önce ikinci terim olan \(s(2 - t)\)'nin sıfır olduğu bölgeyi aynı yöntemle bulalım:</p>
       \[ \begin{aligned} 2 - t &< 3 \\ -t &< 3 - 2 \\ -t &< 1 \\ t &> -1 \end{aligned} \]
-      <p>Şimdi elimizde iki bilgi var: birinci terim \(s(1-t) = 0\) (\(t &gt; -2\) için) ve ikinci terim \(s(2-t) = 0\) (\(t &gt; -1\) için). Bu iki terimin <strong>toplamının</strong> garantili olarak sıfır olabilmesi için, \(t\ge 3\) bölgesindeki \(s(t)\) değerlerini bilmediğimizden, <strong>her iki terimin aynı anda (VE)</strong> sıfır olması gerekir:</p>
+      <p>Şimdi elimizde iki bilgi var: birinci terim \(s(1-t) = 0\) (\(t > -2\) için) ve ikinci terim \(s(2-t) = 0\) (\(t > -1\) için). Bu iki terimin <strong>toplamının</strong> garantili olarak sıfır olabilmesi için, \(t\ge 3\) bölgesindeki \(s(t)\) değerlerini bilmediğimizden, <strong>her iki terimin aynı anda (VE)</strong> sıfır olması gerekir:</p>
       \[ (t > -2) \land (t > -1) \iff t > \max(-2, -1) \iff \boxed{t > -1} \]
-      <p><em>Kontrol:</em> Örneğin \(t = -1{,}5\) alırsak birinci terim \(s(1 - (-1{,}5)) = s(2{,}5) = 0\) olur ama ikinci terim \(s(2 - (-1{,}5)) = s(3{,}5)\) olur; \(3{,}5 \ge 3\) olduğu için toplam sıfır olmak zorunda değildir! Oysa \(t &gt; -1\) için hem \(1-t &lt; 2 &lt; 3\) hem \(2-t &lt; 3\) sağlanır ve toplam kesinlikle \(0 + 0 = 0\) olur.</p>
+      <p><em>Kontrol:</em> Örneğin \(t = -1{,}5\) alırsak birinci terim \(s(1 - (-1{,}5)) = s(2{,}5) = 0\) olur ama ikinci terim \(s(2 - (-1{,}5)) = s(3{,}5)\) olur; \(3{,}5 \ge 3\) olduğu için toplam sıfır olmak zorunda değildir! Oysa \(t > -1\) için hem \(1-t < 2 < 3\) hem \(2-t < 3\) sağlanır ve toplam kesinlikle \(0 + 0 = 0\) olur.</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İki bilinmeyen sayının toplamı sadece ikisi birden sıfırsa garantili sıfır çıkar (birinin pozitif diğerinin negatif olup birbirini götüreceğini varsayamayız). Bu yüzden iki aralığın kesişimini (<span class="de-term" data-tr="Kesişim kümesi — her iki koşulun aynı anda sağlandığı ortak aralık.">Schnittmenge</span>) aldık.</div>
     </div>
 
@@ -148,14 +148,14 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
 
     <div class="step-item">
       <div class="step-num" style="font-weight:800;font-size:13.5px;color:var(--rwth-blue);margin-bottom:6px">Adım 4 — d) Şıkkı: Zaman Sıkıştırma \(s(3t)\)</div>
-      <p>Parantez içindeki argüman \(3t\)'dir. Koşul olan \(3t &lt; 3\) eşitsizliğinin her iki tarafını pozitif \(3\) sayısına bölelim (pozitif sayıya böldüğümüz için eşitsizlik yönü değişmez):</p>
+      <p>Parantez içindeki argüman \(3t\)'dir. Koşul olan \(3t < 3\) eşitsizliğinin her iki tarafını pozitif \(3\) sayısına bölelim (pozitif sayıya böldüğümüz için eşitsizlik yönü değişmez):</p>
       \[ 3t < 3 \implies \frac{3t}{3} < \frac{3}{3} \implies \boxed{t < 1} \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sinyali \(3\) kat hızlandırdığımızda (<span class="de-term" data-tr="Zaman sıkıştırması — sinyalin zaman ekseninde daha hızlı akıp daralması.">Zeitstauchung</span>), normalde \(t = 3\) saniyede başlayan kısım \(3\) kat erken, yani \(t = 1\) saniyede başlar. Bu yüzden sıfır bölgesi \(t &lt; 1\) olarak daralır.</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sinyali \(3\) kat hızlandırdığımızda (<span class="de-term" data-tr="Zaman sıkıştırması — sinyalin zaman ekseninde daha hızlı akıp daralması.">Zeitstauchung</span>), normalde \(t = 3\) saniyede başlayan kısım \(3\) kat erken, yani \(t = 1\) saniyede başlar. Bu yüzden sıfır bölgesi \(t < 1\) olarak daralır.</div>
     </div>
 
     <div class="step-item">
       <div class="step-num" style="font-weight:800;font-size:13.5px;color:var(--rwth-blue);margin-bottom:6px">Adım 5 — e) Şıkkı: Zaman Genişletme \(s\!\left(\frac{t}{3}\right)\)</div>
-      <p>Parantez içindeki argüman \(\frac{t}{3}\)'tür. Koşul olan \(\frac{t}{3} &lt; 3\) eşitsizliğinin her iki tarafını pozitif \(3\) sayısıyla çarpalım:</p>
+      <p>Parantez içindeki argüman \(\frac{t}{3}\)'tür. Koşul olan \(\frac{t}{3} < 3\) eşitsizliğinin her iki tarafını pozitif \(3\) sayısıyla çarpalım:</p>
       \[ \frac{t}{3} < 3 \implies 3\cdot \frac{t}{3} < 3\cdot 3 \implies \boxed{t < 9} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sinyali \(3\) kat yavaşlattığımızda (<span class="de-term" data-tr="Zaman genişletmesi — sinyalin zaman ekseninde yavaşlayıp uzaması.">Zeitstreckung</span>), normalde \(t = 3\) saniyede başlayan kısım \(3\) kat geç, yani \(t = 9\) saniyede başlar.</div>
     </div>
@@ -163,7 +163,7 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
 
   <div class="plaus-box">
     <div class="plaus-title">✓ Plausibilitätsprüfung (Mantık &amp; Sınır Kontrolü)</div>
-    <p>Her şıkta bulduğumuz sınır noktasının hemen içinden ve hemen dışından birer sayı deneyelim: <strong>a)</strong> \(t=0 &gt; -2 \Rightarrow s(1)=0\) ✓; <strong>b)</strong> \(t=0 &gt; -1 \Rightarrow s(1)+s(2)=0+0=0\) ✓, ama \(t=-1{,}5 \Rightarrow s(2{,}5)+s(3{,}5)\) garantili sıfır değil ✓; <strong>c)</strong> \(t=-1{,}5 &gt; -2 \Rightarrow 0\cdot s(3{,}5)=0\) ✓; <strong>d)</strong> \(t=0{,}5 &lt; 1 \Rightarrow s(1{,}5)=0\) ✓; <strong>e)</strong> \(t=6 &lt; 9 \Rightarrow s(2)=0\) ✓. Tüm 5 sonuç hem sezgisel hem cebirsel olarak doğrulandı!</p>
+    <p>Her şıkta bulduğumuz sınır noktasının hemen içinden ve hemen dışından birer sayı deneyelim: <strong>a)</strong> \(t=0 > -2 \Rightarrow s(1)=0\) ✓; <strong>b)</strong> \(t=0 > -1 \Rightarrow s(1)+s(2)=0+0=0\) ✓, ama \(t=-1{,}5 \Rightarrow s(2{,}5)+s(3{,}5)\) garantili sıfır değil ✓; <strong>c)</strong> \(t=-1{,}5 > -2 \Rightarrow 0\cdot s(3{,}5)=0\) ✓; <strong>d)</strong> \(t=0{,}5 < 1 \Rightarrow s(1{,}5)=0\) ✓; <strong>e)</strong> \(t=6 < 9 \Rightarrow s(2)=0\) ✓. Tüm 5 sonuç hem sezgisel hem cebirsel olarak doğrulandı!</p>
   </div>
 </article>
 
@@ -248,7 +248,7 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
       <ul>
         <li>\(u = -2 \mapsto t = -1\) (değer \(0\)'dan \(-1\)'e düşer); \(u = -1 \mapsto t = 0\) (rampa \((-1,-1)\to(0,0)\), sonra \(+1\)'e sıçrar)</li>
         <li>\(u \in (-1, 0) \mapsto t \in (0, 1)\): sabit \(+1\); \(u \in (0, 1) \mapsto t \in (1, 2)\): sabit \(+2\)</li>
-        <li>\(u \in (1, 2) \mapsto t \in (2, 3)\): \((2,1)\)'den \((3,0)\)'a doğrusal düşüş; \(t &gt; 3\): \(0\).</li>
+        <li>\(u \in (1, 2) \mapsto t \in (2, 3)\): \((2,1)\)'den \((3,0)\)'a doğrusal düşüş; \(t > 3\): \(0\).</li>
       </ul>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Parantez içinde \(-1\) görünce sola değil <strong>sağa</strong> kaymasının sebebi \(t - 1 = u \implies t = u + 1\) olmasıdır (olaylar \(1\) saniye gecikerek gerçekleşir).</div>
     </div>
@@ -292,15 +292,15 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
 
     <div class="step-item">
       <div class="step-num" style="font-weight:800;font-size:13.5px;color:var(--rwth-blue);margin-bottom:6px">Adım 6 — e) Şıkkı: \([s(t) + s(-t)]\,\varepsilon(t)\)</div>
-      <p>Önce \(\varepsilon(t)\) birim basamak çarpanına bakalım: \(t &lt; 0\) için \(\varepsilon(t) = 0\) olduğundan, <strong>negatif zaman ekseninin tamamında sonuç sıfırdır</strong>! Sadece \(t \ge 0\) için \(s(t) + s(-t)\) toplamını hesaplayacağız:</p>
+      <p>Önce \(\varepsilon(t)\) birim basamak çarpanına bakalım: \(t < 0\) için \(\varepsilon(t) = 0\) olduğundan, <strong>negatif zaman ekseninin tamamında sonuç sıfırdır</strong>! Sadece \(t \ge 0\) için \(s(t) + s(-t)\) toplamını hesaplayacağız:</p>
       <ul>
-        <li><strong>\(0 &lt; t &lt; 1\):</strong> Burada \(s(t) = 2\). Peki \(s(-t)\) nedir? \(t \in (0, 1)\) ise \(-t \in (-1, 0)\) olur; orijinal grafikte \((-1, 0)\) aralığında \(s(\cdot) = 1\) olduğundan \(s(-t) = 1\)'dir! Toplam:
+        <li><strong>\(0 < t < 1\):</strong> Burada \(s(t) = 2\). Peki \(s(-t)\) nedir? \(t \in (0, 1)\) ise \(-t \in (-1, 0)\) olur; orijinal grafikte \((-1, 0)\) aralığında \(s(\cdot) = 1\) olduğundan \(s(-t) = 1\)'dir! Toplam:
           \[ s(t) + s(-t) = 2 + 1 = 3 \]
         </li>
-        <li><strong>\(1 &lt; t &lt; 2\):</strong> Burada \(s(t) = 2 - t\). Aynı zamanda \(-t \in (-2, -1)\) aralığındadır; orijinal grafikte bu aralıkta \(s(u) = u + 1\) olduğundan \(u = -t\) yazınca \(s(-t) = -t + 1 = 1 - t\) bulunur! İkisini toplayalım:
+        <li><strong>\(1 < t < 2\):</strong> Burada \(s(t) = 2 - t\). Aynı zamanda \(-t \in (-2, -1)\) aralığındadır; orijinal grafikte bu aralıkta \(s(u) = u + 1\) olduğundan \(u = -t\) yazınca \(s(-t) = -t + 1 = 1 - t\) bulunur! İkisini toplayalım:
           \[ s(t) + s(-t) = (2 - t) + (1 - t) = 3 - 2t \]
           Uç değerleri kontrol edelim: \(t = 1^+\)'da \(3 - 2(1) = +1\), \(t = 1{,}5\)'ta \(3 - 3 = 0\), \(t = 2^-\)'de \(3 - 2(2) = -1\).</li>
-        <li><strong>\(t &gt; 2\):</strong> Hem \(s(t) = 0\) hem \(s(-t) = 0\) (çünkü \(-t &lt; -2\)) \(\implies\) toplam \(0\).</li>
+        <li><strong>\(t > 2\):</strong> Hem \(s(t) = 0\) hem \(s(-t) = 0\) (çünkü \(-t < -2\)) \(\implies\) toplam \(0\).</li>
       </ul>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Aslında \(\frac{1}{2}[s(t)+s(-t)]\) bir sinyalin <span class="de-term" data-tr="Çift (simetrik) sinyal bileşeni: s_g(-t) = s_g(t).">gerader Anteil</span> (çift bileşeni) demektir. Burada \(2\) katını alıp \(\varepsilon(t)\) ile sadece \(t \ge 0\) tarafını kestik.</div>
     </div>
@@ -448,7 +448,7 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
     <div class="practice-title">Sana Özel Özgün Alıştırma — KT-1 (Sıfır Bölgesi, Grafik Dönüşümü &amp; Dirac Süzme)</div>
     <span class="badge purple">1'e 1 Pratik</span>
   </div>
-  <p><strong>Bölüm A:</strong> Bir \(x(t)\) sinyali için \(t &lt; 4\) iken \(x(t) = 0\) olduğu biliniyor. Aşağıdaki sinyallerin kesin olarak sıfır oldukları \(t\) aralıklarını bulunuz:</p>
+  <p><strong>Bölüm A:</strong> Bir \(x(t)\) sinyali için \(t < 4\) iken \(x(t) = 0\) olduğu biliniyor. Aşağıdaki sinyallerin kesin olarak sıfır oldukları \(t\) aralıklarını bulunuz:</p>
   <p>(i) \(x(2 - t)\) &emsp; (ii) \(x(2 - t) + x(5 - t)\) &emsp; (iii) \(x(2 - t)\cdot x(5 - t)\) &emsp; (iv) \(x(4t - 2)\)</p>
   <p><strong>Bölüm B:</strong> Yeni bir \(w(t)\) sinyali \([0, 1]\) aralığında sabit \(2\), \([1, 3]\) aralığında ise \((1, 2)\)'den \((3, 0)\)'a doğrusal inen bir rampadır (diğer her yerde \(0\)). \(y_1(t) = w(3 - 2t)\) sinyalinin köşe noktalarını ve \(y_2(t) = w(t)\left[\delta(t - 2) - 2\delta\!\left(t - \frac{1}{2}\right)\right]\) ifadesinin sonucunu bulunuz.</p>
   <div class="hint-row">
@@ -457,18 +457,18 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
     <button type="button" class="hint-btn" data-hint="3">İpucu 3: Adım Adım Tam Çözümü Göster</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">
-    <p>Bölüm A'da her şık için parantez içindeki ifadeyi \(&lt; 4\) yap. Toplamda (ii) kesişim (\(\land\)), çarpımda (iii) birleşim (\(\lor\)) almayı unutma! Bölüm B'de \(u = 3 - 2t\) yazıp \(t = \frac{3-u}{2}\) formülüyle \(u \in \{0, 1, 3\}\) köşelerini taşı.</p>
+    <p>Bölüm A'da her şık için parantez içindeki ifadeyi \(< 4\) yap. Toplamda (ii) kesişim (\(\land\)), çarpımda (iii) birleşim (\(\lor\)) almayı unutma! Bölüm B'de \(u = 3 - 2t\) yazıp \(t = \frac{3-u}{2}\) formülüyle \(u \in \{0, 1, 3\}\) köşelerini taşı.</p>
   </div>
   <div class="hint-panel" data-hint-panel="2">
-    <p><strong>Ara kontrol değerleri:</strong> Bölüm A'da \(x(2-t)=0\) için \(t &gt; -2\), \(x(5-t)=0\) için \(t &gt; 1\) bulmalısın. Bölüm B'de \(w(t)\) eğik kısmının formülü \(3 - t\)'dir; dolayısıyla \(w(2) = 1\) ve \(w(1/2) = 2\)'dir.</p>
+    <p><strong>Ara kontrol değerleri:</strong> Bölüm A'da \(x(2-t)=0\) için \(t > -2\), \(x(5-t)=0\) için \(t > 1\) bulmalısın. Bölüm B'de \(w(t)\) eğik kısmının formülü \(3 - t\)'dir; dolayısıyla \(w(2) = 1\) ve \(w(1/2) = 2\)'dir.</p>
   </div>
   <div class="hint-panel" data-hint-panel="3">
     <p><strong>Bölüm A Tam Çözüm:</strong></p>
     <ul>
-      <li>(i) \(2 - t &lt; 4 \implies -t &lt; 2 \implies t &gt; -2\).</li>
-      <li>(ii) İkinci terim: \(5 - t &lt; 4 \implies -t &lt; -1 \implies t &gt; 1\). Toplamda kesişim: \((t &gt; -2) \land (t &gt; 1) \implies \boxed{t &gt; 1}\).</li>
-      <li>(iii) Çarpımda birleşim: \((t &gt; -2) \lor (t &gt; 1) \implies \boxed{t &gt; -2}\).</li>
-      <li>(iv) \(4t - 2 &lt; 4 \implies 4t &lt; 6 \implies \boxed{t &lt; \frac{3}{2}}\).</li>
+      <li>(i) \(2 - t < 4 \implies -t < 2 \implies t > -2\).</li>
+      <li>(ii) İkinci terim: \(5 - t < 4 \implies -t < -1 \implies t > 1\). Toplamda kesişim: \((t > -2) \land (t > 1) \implies \boxed{t > 1}\).</li>
+      <li>(iii) Çarpımda birleşim: \((t > -2) \lor (t > 1) \implies \boxed{t > -2}\).</li>
+      <li>(iv) \(4t - 2 < 4 \implies 4t < 6 \implies \boxed{t < \frac{3}{2}}\).</li>
     </ul>
     <p><strong>Bölüm B Tam Çözüm:</strong></p>
     <ul>
@@ -483,7 +483,7 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
      ========================================================================= -->
 <div class="rezept-box" id="kt-2">
   <div class="rezept-title">Soru Tipi KT-2 (Aufgabe 1.2): Kompleks Sinyalden \(\operatorname{Re}\{s(t)\} = A e^{-at}\cos(\omega t + \varphi)\) Çıkarma — Çözüm Tarifi (Rezept)</div>
-  <p><strong>Sınavda nereden tanırsın?</strong> Sana \(j\), \(e^{j\alpha}\), \(\sin\) veya negatif katsayı içeren karmaşık veya gerçel sinyaller verilir ve bunların <strong>gerçel kısmını</strong> (<span class="de-term" data-tr="Gerçel kısım — bir z = x + jy karmaşık sayısının x parçası.">Realteil</span>) kesinlikle \(A \ge 0\) ve \(-\pi &lt; \varphi \le \pi\) koşullarıyla standart kosinüs biçiminde yazman istenir.</p>
+  <p><strong>Sınavda nereden tanırsın?</strong> Sana \(j\), \(e^{j\alpha}\), \(\sin\) veya negatif katsayı içeren karmaşık veya gerçel sinyaller verilir ve bunların <strong>gerçel kısmını</strong> (<span class="de-term" data-tr="Gerçel kısım — bir z = x + jy karmaşık sayısının x parçası.">Realteil</span>) kesinlikle \(A \ge 0\) ve \(-\pi < \varphi \le \pi\) koşullarıyla standart kosinüs biçiminde yazman istenir.</p>
   <ol>
     <li><strong>Sıfırdan Ön Bilgi — Karmaşık Sayılar &amp; Euler Formülü:</strong> Elektrik mühendisliğinde sanal birim \(j\) ile gösterilir (\(j^2 = -1\); akım \(i\) ile karışmaması için). Bir \(z = x + jy\) karmaşık sayısında \(\operatorname{Re}\{z\} = x\) ve \(\operatorname{Im}\{z\} = y\)'dir. <strong>Euler formülü:</strong>
       \[ e^{j\theta} = \cos(\theta) + j\sin(\theta) \]
@@ -496,7 +496,7 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
         <li>\(-\sin(\theta) = \cos\!\left(\theta + \frac{\pi}{2}\right)\)</li>
       </ul>
     </li>
-    <li><strong>Fazı Temel Aralığa Çek (\(-\pi &lt; \varphi \le \pi\)):</strong> \(\cos\) fonksiyonu \(2\pi\) periyotlu olduğundan \(\varphi\) açısına istediğin kadar \(\pm 2\pi\) ekleyip çıkararak tam olarak \((-\pi, \pi]\) aralığına getir!</li>
+    <li><strong>Fazı Temel Aralığa Çek (\(-\pi < \varphi \le \pi\)):</strong> \(\cos\) fonksiyonu \(2\pi\) periyotlu olduğundan \(\varphi\) açısına istediğin kadar \(\pm 2\pi\) ekleyip çıkararak tam olarak \((-\pi, \pi]\) aralığına getir!</li>
   </ol>
   <div class="table-wrap">
     <table class="sym-table">
@@ -507,7 +507,7 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
         <tr><td>\(A\)</td><td>Amplitude (\(A \ge 0\))</td><td>Negatif olmayan tepe genliği</td><td>Sinyale bağlı</td></tr>
         <tr><td>\(a\)</td><td>Dämpfungskonstante</td><td>Sönümleme katsayısı (\(e^{-at}\) içindeki eksinin önündeki sayı)</td><td>\(\text{s}^{-1}\)</td></tr>
         <tr><td>\(\omega\)</td><td>Kreisfrequenz</td><td>Açısal frekans (\(\omega = 2\pi f\))</td><td>\(\text{rad/s}\)</td></tr>
-        <tr><td>\(\varphi\)</td><td>Nullphasenwinkel (\(-\pi &lt; \varphi \le \pi\))</td><td>Başlangıç faz açısı (radyan cinsinden temel aralıkta)</td><td>\(\text{rad}\)</td></tr>
+        <tr><td>\(\varphi\)</td><td>Nullphasenwinkel (\(-\pi < \varphi \le \pi\))</td><td>Başlangıç faz açısı (radyan cinsinden temel aralıkta)</td><td>\(\text{rad}\)</td></tr>
         <tr><td>\(j\)</td><td>Imaginäre Einheit</td><td>Sanal birim (\(j^2 = -1\))</td><td>Boyutsuz (\(1\))</td></tr>
       </tbody>
     </table>
@@ -522,9 +522,9 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>DE · Orijinal Metin:</strong> <em>Drücken Sie den Realteil der folgenden Signale jeweils in der Form \(A e^{-at}\cos(\omega t + \varphi)\) aus, wobei \(A, a, \omega\) und \(\varphi\) reell seien, \(A \ge 0\) und \(-\pi &lt; \varphi \le \pi\):</em></p>
+    <p><strong>DE · Orijinal Metin:</strong> <em>Drücken Sie den Realteil der folgenden Signale jeweils in der Form \(A e^{-at}\cos(\omega t + \varphi)\) aus, wobei \(A, a, \omega\) und \(\varphi\) reell seien, \(A \ge 0\) und \(-\pi < \varphi \le \pi\):</em></p>
     <p>a) \(s_1(t) = -2\) &emsp; b) \(s_2(t) = \sqrt{2}\,e^{j\frac{\pi}{4}}\cos(3t + 2\pi)\) &emsp; c) \(s_3(t) = e^{-t}\sin(3t + \pi)\) &emsp; d) \(s_4(t) = j\,e^{(-2 + j100)t}\)</p>
-    <p><strong>Türkçe:</strong> Aşağıdaki sinyallerin her birinin gerçel kısmını, \(A, a, \omega, \varphi \in \mathbb{R}\), \(A \ge 0\) ve \(-\pi &lt; \varphi \le \pi\) koşullarına uyacak şekilde \(A e^{-at}\cos(\omega t + \varphi)\) biçiminde yazınız.</p>
+    <p><strong>Türkçe:</strong> Aşağıdaki sinyallerin her birinin gerçel kısmını, \(A, a, \omega, \varphi \in \mathbb{R}\), \(A \ge 0\) ve \(-\pi < \varphi \le \pi\) koşullarına uyacak şekilde \(A e^{-at}\cos(\omega t + \varphi)\) biçiminde yazınız.</p>
   </div>
 
   <div class="stepper">
@@ -542,7 +542,7 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
       <p>Sinyal zaten tamamen gerçeldir, dolayısıyla \(\operatorname{Re}\{s_1(t)\} = -2\)'dir. Hedef formda \(A \ge 0\) şartı olduğundan \(A = -2\) <strong>yazılamaz</strong>! Bunun yerine eksi işaretini \(\cos(\pi) = -1\) özdeşliğine aktarırız; sabit olduğu için \(e^{0\cdot t} = 1\) ve \(\omega = 0\) seçeriz:</p>
       \[ \operatorname{Re}\{s_1(t)\} = -2 = 2 \cdot 1 \cdot (-1) = \boxed{2\,e^{0t}\cos(0t + \pi)} \]
       <p>Parametre kontrolü: \(A = 2 \ge 0\), \(a = 0\), \(\omega = 0\), \(\varphi = \pi \in (-\pi, \pi]\).</p>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sınav tuzağı şudur: \(\cos(-\pi) = -1\) de doğru gibi görünür ama soruda \(-\pi &lt; \varphi \le \pi\) (sol uç hariç, sağ uç dâhil!) şartı verildiği için \(\varphi = -\pi\) yasaktır, tek doğru açı \(\varphi = +\pi\)'dir!</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sınav tuzağı şudur: \(\cos(-\pi) = -1\) de doğru gibi görünür ama soruda \(-\pi < \varphi \le \pi\) (sol uç hariç, sağ uç dâhil!) şartı verildiği için \(\varphi = -\pi\) yasaktır, tek doğru açı \(\varphi = +\pi\)'dir!</div>
     </div>
 
     <div class="step-item">
@@ -581,7 +581,7 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <strong>Klausur-Tipp (Sınav Tuzağı):</strong> \(A \ge 0\) ve \(-\pi &lt; \varphi \le \pi\) sınırlarını her zaman son satırda tek tek kontrol et! Özellikle \(-e^{-2t}\cos(\omega t)\) gibi bir ifadeyi eksi genlikle bırakmak ya da \(\varphi = 2\pi\) yazmak RWTH sınavında tam puan kaybettirir.
+    <strong>Klausur-Tipp (Sınav Tuzağı):</strong> \(A \ge 0\) ve \(-\pi < \varphi \le \pi\) sınırlarını her zaman son satırda tek tek kontrol et! Özellikle \(-e^{-2t}\cos(\omega t)\) gibi bir ifadeyi eksi genlikle bırakmak ya da \(\varphi = 2\pi\) yazmak RWTH sınavında tam puan kaybettirir.
   </div>
 
   <div class="plaus-box">
@@ -596,8 +596,8 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
     <div class="practice-title">Sana Özel Özgün Alıştırma — KT-2 (Kompleks Sinyalden Standart Kosinüse Geçiş)</div>
     <span class="badge purple">1'e 1 Pratik</span>
   </div>
-  <p>Aşağıdaki iki sinyalin gerçel kısımlarını \(A \ge 0\) ve \(-\pi &lt; \varphi \le \pi\) olacak biçimde \(A e^{-at}\cos(\omega t + \varphi)\) standardında yazınız:</p>
-  <p>(a) \(z_1(t) = -3j\,e^{(-4 + j50)t}\) &qquad (b) \(z_2(t) = 2\sqrt{3}\,e^{-j\frac{\pi}{6}}\sin(5t - \pi)\)</p>
+  <p>Aşağıdaki iki sinyalin gerçel kısımlarını \(A \ge 0\) ve \(-\pi < \varphi \le \pi\) olacak biçimde \(A e^{-at}\cos(\omega t + \varphi)\) standardında yazınız:</p>
+  <p>(a) \(z_1(t) = -3j\,e^{(-4 + j50)t}\) &emsp;&emsp; (b) \(z_2(t) = 2\sqrt{3}\,e^{-j\frac{\pi}{6}}\sin(5t - \pi)\)</p>
   <div class="hint-row">
     <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
     <button type="button" class="hint-btn" data-hint="2">İpucu 2: Formül &amp; Ara Kontrol</button>
@@ -995,7 +995,7 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
       \[ g(t) = \int_{-\infty}^{t} s(\tau - 2)\,e^{-(t-\tau)}\,\mathrm{d}\tau = \int_{-\infty}^{\infty} s(\tau - 2)\,\varepsilon(t - \tau)\,e^{-(t-\tau)}\,\mathrm{d}\tau \]
       <p>Bu integral, \(s(t - 2)\) sinyali ile \(\varepsilon(t)e^{-t}\) fonksiyonunun konvolüsyonudur:</p>
       \[ g(t) = s(t - 2) * \left[\varepsilon(t)\,e^{-t}\right] \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(\tau &gt; t\) olduğunda \(t - \tau &lt; 0 \implies \varepsilon(t-\tau) = 0\) olduğu için üst sınırı \(+\infty\)'a genişletmek integralin değerini hiç değiştirmedi, ama standart konvolüsyon yapısını açığa çıkardı.</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(\tau > t\) olduğunda \(t - \tau < 0 \implies \varepsilon(t-\tau) = 0\) olduğu için üst sınırı \(+\infty\)'a genişletmek integralin değerini hiç değiştirmedi, ama standart konvolüsyon yapısını açığa çıkardı.</div>
     </div>
 
     <div class="step-item">
@@ -1005,7 +1005,7 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
       <p>Sonuçta dürtü yanıtı:</p>
       \[ \boxed{h(t) = \left[\varepsilon(t)\,e^{-t}\right] * \delta(t - 2) = e^{-(t - 2)}\,\varepsilon(t - 2)} \]
       <p><em>Hızlı Doğrulama (Doğrudan \(s(t) = \delta(t)\) Koyma):</em> İntegralde \(s(\tau-2) = \delta(\tau-2)\) koyarsak, \(\tau = 2\) noktası integral aralığı \((-\infty, t]\) içine ancak \(t \ge 2\) iken girer ve \(e^{-(t-\tau)}|_{\tau=2} = e^{-(t-2)}\) değerini çeker: \(h(t) = e^{-(t-2)}\varepsilon(t-2)\)!</p>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sistem hem \(2\) saniyelik saf gecikme (\(\delta(t-2)\)) hem de 1. dereceden üstel sönümleme (\(e^{-t}\varepsilon(t)\)) içeriyor. \(t &lt; 0\) için \(h(t) = 0\) olduğundan sistem <strong>nedenseldir (<span class="de-term" data-tr="Nedensel sistem — çıkışı gelecekteki girişlere bağlı olmayan (t&lt;0 için h(t)=0 olan) sistem.">kausal</span>)</strong>!</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sistem hem \(2\) saniyelik saf gecikme (\(\delta(t-2)\)) hem de 1. dereceden üstel sönümleme (\(e^{-t}\varepsilon(t)\)) içeriyor. \(t < 0\) için \(h(t) = 0\) olduğundan sistem <strong>nedenseldir (<span class="de-term" data-tr="Nedensel sistem — çıkışı gelecekteki girişlere bağlı olmayan (t&lt;0 için h(t)=0 olan) sistem.">kausal</span>)</strong>!</div>
     </div>
 
     <div class="step-item">
@@ -1022,11 +1022,11 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
       <div class="step-num" style="font-weight:800;font-size:13.5px;color:var(--rwth-blue);margin-bottom:6px">Adım 4 — b) Şıkkı: Üç Zaman Bölgesinde İntegrali Satır Satır Hesapla</div>
       <p>İntegralimiz \(g(t) = \int_{-\infty}^{t} e^{-(t-\tau)} s(\tau - 2)\,\mathrm{d}\tau\) ve \(s(\tau - 2) = 1 \iff 1 \le \tau \le 4\). Üst sınır \(t\)'nin konumuna göre 3 bölge oluşur:</p>
       <ul>
-        <li><strong>1. Bölge (\(t &lt; 1\)):</strong> İntegral bölgesi \((-\infty, t]\), \([1, 4]\) aralığına hiç ulaşmaz \(\implies g(t) = 0\).</li>
+        <li><strong>1. Bölge (\(t < 1\)):</strong> İntegral bölgesi \((-\infty, t]\), \([1, 4]\) aralığına hiç ulaşmaz \(\implies g(t) = 0\).</li>
         <li><strong>2. Bölge (\(1 \le t \le 4\)):</strong> İntegral yalnız \(\tau \in [1, t]\) aralığında sıfırdan farklıdır (\(e^{-(t-\tau)} = e^{-t}e^{\tau}\), \(e^{-t}\) \(\tau\)'ya bağlı olmadığı için integral dışına çıkar):
           \[ g(t) = \int_{1}^{t} e^{-t}e^{\tau}\,\mathrm{d}\tau = e^{-t}\left[e^{\tau}\right]_{1}^{t} = e^{-t}\left(e^{t} - e^{1}\right) = e^{-t}e^{t} - e^{-t}e^{1} = 1 - e^{-(t - 1)} \]
         </li>
-        <li><strong>3. Bölge (\(t &gt; 4\)):</strong> Üst sınır \(t &gt; 4\) olduğundan \([1, 4]\) aralığının tamamı entegre edilir:
+        <li><strong>3. Bölge (\(t > 4\)):</strong> Üst sınır \(t > 4\) olduğundan \([1, 4]\) aralığının tamamı entegre edilir:
           \[ g(t) = \int_{1}^{4} e^{-t}e^{\tau}\,\mathrm{d}\tau = e^{-t}\left[e^{\tau}\right]_{1}^{4} = e^{-t}\left(e^{4} - e^{1}\right) = e^{-t}\cdot e^{1}\left(e^{3} - 1\right) = \left(e^{3} - 1\right)e^{-(t - 1)} \]
         </li>
       </ul>
@@ -1140,7 +1140,7 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
     <p>\(T = \frac{T_0}{3} \to 0\) koyarsak: \(\delta(-3t) = \frac{1}{3}\lim_{T\to 0}\frac{1}{T}\operatorname{rect}\!\left(\frac{t}{T}\right) = \boxed{\frac{1}{3}\delta(t)}\).</p>
     <p><strong>3) Tam Çözüm:</strong></p>
     \[ g(t) = \int_{-\infty}^{\infty} s(\tau + 1)\cdot 2e^{-3(t-\tau)}\varepsilon(t-\tau)\,\mathrm{d}\tau = s(t + 1) * \left[2e^{-3t}\varepsilon(t)\right] = s(t) * \underbrace{\delta(t + 1) * \left[2e^{-3t}\varepsilon(t)\right]}_{=\,h(t)} \]
-    <p>Dolayısıyla \(\boxed{h(t) = 2e^{-3(t + 1)}\varepsilon(t + 1)}\). \(-1 \le t &lt; 0\) aralığında \(h(t) &gt; 0\) olduğu (yani \(t &lt; 0\) iken sıfır olmadığı) için sistem <strong>nedensel değildir (nicht kausal)</strong> — gelecekteki \(s(\tau+1)\) değerine bakmaktadır!</p>
+    <p>Dolayısıyla \(\boxed{h(t) = 2e^{-3(t + 1)}\varepsilon(t + 1)}\). \(-1 \le t < 0\) aralığında \(h(t) > 0\) olduğu (yani \(t < 0\) iken sıfır olmadığı) için sistem <strong>nedensel değildir (nicht kausal)</strong> — gelecekteki \(s(\tau+1)\) değerine bakmaktadır!</p>
   </div>
 </div>
 
@@ -1218,7 +1218,7 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
       \[ g(t) = \int_{-\infty}^{\infty} e^{-\alpha\tau}\varepsilon(\tau)\,e^{-\beta(t-\tau)}\varepsilon(t-\tau)\,\mathrm{d}\tau \]
       <p>İki birim basamak çarpanının aynı anda \(1\) olma şartı: \(\varepsilon(\tau) = 1 \iff \tau \ge 0\) ve \(\varepsilon(t-\tau) = 1 \iff t-\tau \ge 0 \iff \tau \le t\).</p>
       <ul>
-        <li><strong>Eğer \(t &lt; 0\) ise:</strong> \(0 \le \tau \le t\) aralığı boştur \(\implies g(t) = 0\).</li>
+        <li><strong>Eğer \(t < 0\) ise:</strong> \(0 \le \tau \le t\) aralığı boştur \(\implies g(t) = 0\).</li>
         <li><strong>Eğer \(t \ge 0\) ise:</strong> İntegral sınırları \(\tau = 0\)'dan \(\tau = t\)'ye kadardır. Üstel kuralı \(e^{-\beta(t-\tau)} = e^{-\beta t}\cdot e^{+\beta\tau}\) yazıp \(\tau\)'ya bağlı olmayan \(e^{-\beta t}\)'yi dışarı alalım:
           \[ g(t) = e^{-\beta t}\int_{0}^{t} e^{-\alpha\tau}e^{\beta\tau}\,\mathrm{d}\tau = e^{-\beta t}\int_{0}^{t} e^{(\beta - \alpha)\tau}\,\mathrm{d}\tau \]
         </li>
@@ -1227,7 +1227,7 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
       \[ g(t) = e^{-\beta t}\left[\frac{e^{(\beta-\alpha)\tau}}{\beta - \alpha}\right]_{0}^{t} = \frac{e^{-\beta t}}{\beta - \alpha}\left(e^{(\beta-\alpha)t} - e^{0}\right) = \frac{e^{-\beta t}e^{\beta t}e^{-\alpha t} - e^{-\beta t}}{\beta - \alpha} = \frac{1}{\beta - \alpha}\left[e^{-\alpha t} - e^{-\beta t}\right] \quad (t \ge 0) \]
       <p><strong>Durum 2 (\(\alpha = \beta\)):</strong> Şimdi \(\beta - \alpha = 0\) olduğu için sıfıra bölemeyiz! Ama integralin içi \(e^{0\cdot\tau} = 1\) gibi çok sade bir sabite dönüşür:</p>
       \[ g(t) = e^{-\beta t}\int_{0}^{t} 1\,\mathrm{d}\tau = e^{-\beta t}\left[\tau\right]_{0}^{t} = t\,e^{-\beta t} \quad (t \ge 0) \]
-      <p>Her iki durumu \(t &lt; 0\) koşulunu içeren \(\varepsilon(t)\) ile birleştirelim:</p>
+      <p>Her iki durumu \(t < 0\) koşulunu içeren \(\varepsilon(t)\) ile birleştirelim:</p>
       \[ \boxed{g(t) = \begin{cases} \dfrac{1}{\beta - \alpha}\left[e^{-\alpha t} - e^{-\beta t}\right]\varepsilon(t) & \text{için } \alpha \neq \beta \\ t\,e^{-\beta t}\,\varepsilon(t) & \text{için } \alpha = \beta \end{cases}} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(\alpha = \beta\) özel durumunu ayırmak zorunludur, çünkü aksi hâlde \(\frac{0}{0}\) belirsizliği doğar. Kontrol: \(\alpha \to \beta\) limitinde L'Hôpital kuralı (\(\alpha\)'ya göre türev): \(\lim_{\alpha\to\beta}\frac{-t e^{-\alpha t}}{-1} = t e^{-\beta t}\) tam eşleşir!</div>
     </div>
@@ -1243,14 +1243,14 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
         <li><strong>\(t \le 1\) için:</strong> Üst sınır \(t\)'dir (\(\tau\to -\infty\) iken \(e^{2\tau} \to 0\)):
           \[ g_1(t) = \int_{-\infty}^{t} e^{2\tau}\,\mathrm{d}\tau = \left[\frac{1}{2}e^{2\tau}\right]_{-\infty}^{t} = \frac{1}{2}e^{2t} - 0 = \frac{1}{2}e^{2t} \]
         </li>
-        <li><strong>\(t &gt; 1\) için:</strong> Üst sınır \(1\)'de kesilir (çünkü \(\tau &gt; 1\) iken \(\varepsilon(1-\tau) = 0\)):
+        <li><strong>\(t > 1\) için:</strong> Üst sınır \(1\)'de kesilir (çünkü \(\tau > 1\) iken \(\varepsilon(1-\tau) = 0\)):
           \[ g_1(t) = \int_{-\infty}^{1} e^{2\tau}\,\mathrm{d}\tau = \left[\frac{1}{2}e^{2\tau}\right]_{-\infty}^{1} = \frac{1}{2}e^{2} \]
         </li>
       </ul>
       <p>\(g_1(t)\)'yi basamak fonksiyonlarıyla tek satırda yazıp Dirac kaydırmalarıyla birleştirelim:</p>
       \[ g_1(t) = \frac{1}{2}e^{2t}\,\varepsilon(1 - t) + \frac{1}{2}e^{2}\,\varepsilon(t - 1) \]
       \[ \boxed{g(t) = \left[\frac{1}{2}e^{2t}\,\varepsilon(1 - t) + \frac{1}{2}e^{2}\,\varepsilon(t - 1)\right] * \left[\delta(t) - 2\delta(t - 2) + \delta(t - 5)\right]} \]
-      <p><em>Sınır Noktası \(t = 1\) Notu (Lösung S. 24 Dipnotu):</em> \(t = 1\)'de \(\varepsilon(0) = \frac{1}{2}\) kabulüyle \(\frac{1}{2}e^2\cdot\frac{1}{2} + \frac{1}{2}e^2\cdot\frac{1}{2} = \frac{1}{2}e^2\) çıkar — yani \(g_1(t)\), \(t=1\)'de tamamen süreklidir ve hiç sorun çıkarmaz! Ayrıca \(t &gt; 6\) için üç kaydırılmış terimin tamamı \(\frac{1}{2}e^2\) sabitine girdiğinden \(g(t) = \frac{1}{2}e^2 - 2\cdot\frac{1}{2}e^2 + \frac{1}{2}e^2 = 0\) olur (beklendiği gibi, çünkü \(s\) \(t=5\)'te, \(h\) \(t=1\)'de biter \(\implies g\) tam \(5+1=6\)'da biter!).</p>
+      <p><em>Sınır Noktası \(t = 1\) Notu (Lösung S. 24 Dipnotu):</em> \(t = 1\)'de \(\varepsilon(0) = \frac{1}{2}\) kabulüyle \(\frac{1}{2}e^2\cdot\frac{1}{2} + \frac{1}{2}e^2\cdot\frac{1}{2} = \frac{1}{2}e^2\) çıkar — yani \(g_1(t)\), \(t=1\)'de tamamen süreklidir ve hiç sorun çıkarmaz! Ayrıca \(t > 6\) için üç kaydırılmış terimin tamamı \(\frac{1}{2}e^2\) sabitine girdiğinden \(g(t) = \frac{1}{2}e^2 - 2\cdot\frac{1}{2}e^2 + \frac{1}{2}e^2 = 0\) olur (beklendiği gibi, çünkü \(s\) \(t=5\)'te, \(h\) \(t=1\)'de biter \(\implies g\) tam \(5+1=6\)'da biter!).</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Üç ayrı aralıkta uzun integraller almak yerine, LTI kaydırma özelliğini kullanarak yalnızca tek bir \(g_1(t)\) integrali aldık ve üç kopyasını (\(\delta(t) - 2\delta(t-2) + \delta(t-5)\)) ekledik!</div>
     </div>
 
@@ -1263,14 +1263,14 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
       </ul>
       <p>Aynalanmış-kaydırılmış \(h(t-\tau) = 2\) olma aralığı: \(1 \le t - \tau \le 3 \iff t - 3 \le \tau \le t - 1\). Bu hareketli pencere \([t-3, t-1]\) ile sabit \([0, 2]\) aralığının örtüşmesini 4 bölgeye ayıralım:</p>
       <ul>
-        <li><strong>1. Bölge (\(t &lt; 1\)):</strong> Sağ uç \(t - 1 &lt; 0 \implies\) örtüşme yok \(\implies g(t) = 0\).</li>
+        <li><strong>1. Bölge (\(t < 1\)):</strong> Sağ uç \(t - 1 < 0 \implies\) örtüşme yok \(\implies g(t) = 0\).</li>
         <li><strong>2. Bölge (\(1 \le t \le 3\)):</strong> Pencere soldan girer; örtüşme \(\tau \in [0,\; t - 1]\):
           \[ g(t) = 2\int_{0}^{t-1}\sin(\pi\tau)\,\mathrm{d}\tau = 2\left[-\frac{1}{\pi}\cos(\pi\tau)\right]_{0}^{t-1} = -\frac{2}{\pi}\left[\cos(\pi(t-1)) - \cos(0)\right] = \frac{2}{\pi}\left[1 - \cos(\pi[t - 1])\right] \]
           Karakteristik değerler: \(g(1) = 0\), \(g(2) = \frac{2}{\pi}(1 - \cos\pi) = \frac{4}{\pi}\), \(g(3) = \frac{2}{\pi}(1 - \cos 2\pi) = 0\).</li>
         <li><strong>3. Bölge (\(3 \le t \le 5\)):</strong> Pencere sağdan çıkar; örtüşme \(\tau \in [t - 3,\; 2]\):
           \[ g(t) = 2\int_{t-3}^{2}\sin(\pi\tau)\,\mathrm{d}\tau = 2\left[-\frac{1}{\pi}\cos(\pi\tau)\right]_{t-3}^{2} = \frac{2}{\pi}\left[\cos(\pi[t - 3]) - \cos(2\pi)\right] = \frac{2}{\pi}\left[\cos(\pi[t - 3]) - 1\right] \]
           Karakteristik değerler: \(g(3) = 0\), \(g(4) = \frac{2}{\pi}(\cos\pi - 1) = -\frac{4}{\pi}\), \(g(5) = \frac{2}{\pi}(\cos 2\pi - 1) = 0\).</li>
-        <li><strong>4. Bölge (\(t &gt; 5\)):</strong> Sol uç \(t - 3 &gt; 2 \implies\) örtüşme bitti \(\implies g(t) = 0\).</li>
+        <li><strong>4. Bölge (\(t > 5\)):</strong> Sol uç \(t - 3 > 2 \implies\) örtüşme bitti \(\implies g(t) = 0\).</li>
       </ul>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İki sinyalin de genişliği \(2\) olduğundan "tamamen içine girme" durumu sadece tek bir an olan \(t = 3\)'te gerçekleşir; o anda \(\sin(\pi\tau)\)'nun bir tam periyodu toplandığı için \(g(3) = 0\) çıkar!</div>
     </div>
@@ -1434,7 +1434,7 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
 
   <div class="plaus-box">
     <div class="plaus-title">✓ Plausibilitätsprüfung (Alan &amp; Destek Kontrolü — 1.6 Tamamı)</div>
-    <p><strong>a)</strong> \(\alpha, \beta &gt; 0\) için \(\int_0^\infty s = \frac{1}{\alpha}\), \(\int_0^\infty h = \frac{1}{\beta}\) ve \(\int_0^\infty g = \frac{1}{\beta-\alpha}(\frac{1}{\alpha}-\frac{1}{\beta}) = \frac{1}{\alpha\beta}\) ✓! <strong>c)(i)</strong> \(\text{Alan}(s)=0\) olduğundan \(\text{Alan}(g)\) de pozitif ve negatif tepeciklerin tam simetrisiyle \(0\) çıkar; destek \([0+1, 2+3] = [1, 5]\) ✓! <strong>c)(ii)</strong> \(s(t) = 1\) (\(a=0, b=1\)) verilirse \(g(t) = 1\cdot\int h = 1\cdot(\frac{4}{3}-\frac{1}{3}) = 1\) ✓! <strong>c)(iii)</strong> \(g_1(t)\) desteği \([0-\frac{1}{2}, 1+\frac{1}{2}] = [-\frac{1}{2}, \frac{3}{2}]\) ve alanı \(\frac{1}{2}\cdot 1 = \frac{1}{2}\) ✓!</p>
+    <p><strong>a)</strong> \(\alpha, \beta > 0\) için \(\int_0^\infty s = \frac{1}{\alpha}\), \(\int_0^\infty h = \frac{1}{\beta}\) ve \(\int_0^\infty g = \frac{1}{\beta-\alpha}(\frac{1}{\alpha}-\frac{1}{\beta}) = \frac{1}{\alpha\beta}\) ✓! <strong>c)(i)</strong> \(\text{Alan}(s)=0\) olduğundan \(\text{Alan}(g)\) de pozitif ve negatif tepeciklerin tam simetrisiyle \(0\) çıkar; destek \([0+1, 2+3] = [1, 5]\) ✓! <strong>c)(ii)</strong> \(s(t) = 1\) (\(a=0, b=1\)) verilirse \(g(t) = 1\cdot\int h = 1\cdot(\frac{4}{3}-\frac{1}{3}) = 1\) ✓! <strong>c)(iii)</strong> \(g_1(t)\) desteği \([0-\frac{1}{2}, 1+\frac{1}{2}] = [-\frac{1}{2}, \frac{3}{2}]\) ve alanı \(\frac{1}{2}\cdot 1 = \frac{1}{2}\) ✓!</p>
   </div>
 </article>
 
@@ -1548,8 +1548,8 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>DE · Orijinal Metin:</strong> <em>Es sei \(s(t) = \operatorname{rect}(t)\) und \(h(t) = s\!\left(\frac{t}{\alpha}\right)\) mit \(0 &lt; \alpha \le 1\). Bestimmen und skizzieren Sie (unter Angabe aller charakteristischen Werte) \(g(t) = s(t) * h(t)\).</em></p>
-    <p><strong>Türkçe:</strong> \(s(t) = \operatorname{rect}(t)\) ve \(0 &lt; \alpha \le 1\) için \(h(t) = \operatorname{rect}\!\left(\frac{t}{\alpha}\right)\) veriliyor. Tüm karakteristik değerleriyle \(g(t) = s(t) * h(t)\) konvolüsyonunu belirleyip çiziniz.</p>
+    <p><strong>DE · Orijinal Metin:</strong> <em>Es sei \(s(t) = \operatorname{rect}(t)\) und \(h(t) = s\!\left(\frac{t}{\alpha}\right)\) mit \(0 < \alpha \le 1\). Bestimmen und skizzieren Sie (unter Angabe aller charakteristischen Werte) \(g(t) = s(t) * h(t)\).</em></p>
+    <p><strong>Türkçe:</strong> \(s(t) = \operatorname{rect}(t)\) ve \(0 < \alpha \le 1\) için \(h(t) = \operatorname{rect}\!\left(\frac{t}{\alpha}\right)\) veriliyor. Tüm karakteristik değerleriyle \(g(t) = s(t) * h(t)\) konvolüsyonunu belirleyip çiziniz.</p>
     <p style="margin-top:8px"><button type="button" class="step-btn primary" onclick="goKguSec('sec-k-labs-quiz','klab-rect-trap');return false">Bu Soruyu Canlı Lab K1'de \(\alpha\) Sürgüsüyle Dene ▶</button></p>
   </div>
 
@@ -1565,7 +1565,7 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
 
     <div class="step-item">
       <div class="step-num" style="font-weight:800;font-size:13.5px;color:var(--rwth-blue);margin-bottom:6px">Adım 1 — İki Pencerenin Destek Aralıklarını Belirle</div>
-      <p>Verilen \(0 &lt; \alpha \le 1\) koşulu çok önemlidir: \(h(t)\) darbesi \(s(t)\)'den <strong>daha dar</strong> (veya \(\alpha=1\)'de eşit) demektir!</p>
+      <p>Verilen \(0 < \alpha \le 1\) koşulu çok önemlidir: \(h(t)\) darbesi \(s(t)\)'den <strong>daha dar</strong> (veya \(\alpha=1\)'de eşit) demektir!</p>
       <ul>
         <li>Sabit pencere \(s(\tau) = \operatorname{rect}(\tau) = 1 \iff -\frac{1}{2} \le \tau \le +\frac{1}{2}\) (genişlik \(1\)).</li>
         <li>Hareketli (aynalanmış) pencere \(h(t-\tau) = \operatorname{rect}\!\left(\frac{t-\tau}{\alpha}\right) = 1 \iff -\frac{\alpha}{2} \le t - \tau \le +\frac{\alpha}{2} \iff t - \frac{\alpha}{2} \le \tau \le t + \frac{\alpha}{2}\) (genişlik \(\alpha\)).</li>

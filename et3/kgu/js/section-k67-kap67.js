@@ -64,7 +64,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
 
   <div class="grid-2">
     <div class="formula-card">
-      <h4>Enerji Sinyalleri (\(E &lt; \infty\)) — AKF, KKF &amp; ESD</h4>
+      <h4>Enerji Sinyalleri (\(E < \infty\)) — AKF, KKF &amp; ESD</h4>
       <p>Sonlu enerjili sinyallerde (ör. darbeler, dürtü yanıtları \(h(t)\)):</p>
       \[
       \begin{aligned}
@@ -76,7 +76,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
       \[ \varphi^{E}_{ss}(\tau) \;\fcorr\; \Phi^{E}_{ss}(f) = |S(f)|^2, \qquad E_s = \varphi^{E}_{ss}(0) = \int_{-\infty}^{\infty} |S(f)|^2\,\mathrm{d}f \]
     </div>
     <div class="formula-card">
-      <h4>Güç Sinyalleri &amp; Durağan Rastgele Süreçler (\(L &lt; \infty\)) — AKF &amp; LDS</h4>
+      <h4>Güç Sinyalleri &amp; Durağan Rastgele Süreçler (\(L < \infty\)) — AKF &amp; LDS</h4>
       <p>Sonsuz süreli periyodik veya rastgele sinyallerde zaman ortalaması (veya istatistiksel beklenen değer \(\mathcal{E}\{\cdot\}\)) alınır:</p>
       \[
       \begin{aligned}
@@ -134,7 +134,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
       <ul>
         <li><strong>Toplam Olasılık (Normalizasyon):</strong> \(\int_{-\infty}^{\infty} p_s(x)\,\mathrm{d}x = 1\) ve daima \(p_s(x) \ge 0\).</li>
         <li><strong>CDF ↔ PDF İlişkisi:</strong> \(P_s(x) = \operatorname{Prob}\{s \le x\} = \int_{-\infty}^{x} p_s(\xi)\,\mathrm{d}\xi\) ve \(p_s(x) = \frac{\mathrm{d}}{\mathrm{d}x}P_s(x)\).</li>
-        <li><strong>Aralık Olasılığı:</strong> \(\operatorname{Prob}\{x_1 &lt; s \le x_2\} = \int_{x_1}^{x_2} p_s(x)\,\mathrm{d}x = P_s(x_2) - P_s(x_1)\).</li>
+        <li><strong>Aralık Olasılığı:</strong> \(\operatorname{Prob}\{x_1 < s \le x_2\} = \int_{x_1}^{x_2} p_s(x)\,\mathrm{d}x = P_s(x_2) - P_s(x_1)\).</li>
         <li><strong>Ortalama (1. Moment):</strong> \(m_s = \mathcal{E}\{s\} = \int_{-\infty}^{\infty} x\,p_s(x)\,\mathrm{d}x\).</li>
         <li><strong>Karesel Ortalama / Güç (2. Moment):</strong> \(L_s = \mathcal{E}\{s^2\} = \int_{-\infty}^{\infty} x^2\,p_s(x)\,\mathrm{d}x\).</li>
         <li><strong>Varyans (2. Merkezi Moment):</strong> \(\sigma_s^2 = \mathcal{E}\{(s - m_s)^2\} = L_s - m_s^2\).</li>
@@ -145,7 +145,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
       <h4>Beyaz Gürültü, 2 Özel Dağılım &amp; Bağımsız Toplam</h4>
       <ul>
         <li><strong>Beyaz Gürültü (<span class="de-term" data-tr="Beyaz gürültü — tüm frekanslarda sabit güç yoğunluğuna sahip, farklı anlarda tamamen ilişkisiz ideal gürültü modeli">Weißes Rauschen</span>):</strong>
-          \[ \Phi_{ss}(f) = N_0 = \text{sabit} &gt; 0 \;\Longleftrightarrow\; \varphi_{ss}(\tau) = N_0\,\delta(\tau) \]
+          \[ \Phi_{ss}(f) = N_0 = \text{sabit} > 0 \;\Longleftrightarrow\; \varphi_{ss}(\tau) = N_0\,\delta(\tau) \]
           (Tıpkı beyaz ışığın tüm renkleri eşit taşıması gibi, beyaz gürültü de tüm frekansları eşit güç yoğunluğu \(N_0\) ile taşır!)</li>
         <li><strong>Düzgün Dağılım (<span class="de-term" data-tr="Düzgün dağılım — belirli bir [a, b] aralığındaki tüm değerlerin eşit olasılık yoğunluğuna sahip olması">Gleichverteilung</span>) \([x_1, x_2]\):</strong> Genişlik \(\Delta = x_2 - x_1\), merkez \(m_s = \frac{x_1+x_2}{2}\):
           \[ p_s(x) = \frac{1}{\Delta}\operatorname{rect}\!\left(\frac{x - m_s}{\Delta}\right), \qquad \sigma_s^2 = \frac{\Delta^2}{12}, \qquad L_s = \frac{\Delta^2}{12} + m_s^2 \]</li>
@@ -549,7 +549,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
   <div class="plaus-box">
     <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>1) Gerçel sinyalin AKF’si daima çifttir: \(\varphi^E_{ss}(-\tau) = 2\delta(-\tau) + \delta(-\tau+T) + \delta(-\tau-T) = 2\delta(\tau) + \delta(\tau-T) + \delta(\tau+T) = \varphi^E_{ss}(\tau)\) ✓.<br />
-    2) AKF’nin en büyük değeri daima \(\tau = 0\)’dadır (ağırlık \(2 &gt; 1\)) ✓.<br />
+    2) AKF’nin en büyük değeri daima \(\tau = 0\)’dadır (ağırlık \(2 > 1\)) ✓.<br />
     3) ESD her frekansta gerçel, çift ve negatif değildir (\(0 \le 2 + 2\cos(2\pi f T) \le 4\)) ✓.</p>
   </div>
 </article>
@@ -561,7 +561,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
     <span class="badge purple">KKF ile Toplam Güç • Ağırlıklı Çift-Dirac AKF &amp; ESD</span>
   </div>
   <p><strong>a)</strong> Ağırlıklı çift Dirac darbesi \(s(t) = 3\delta(t) - \delta(t - 2T)\) için enerji öz-korelasyon fonksiyonu \(\varphi^E_{ss}(\tau)\) ve enerji yoğunluk spektrumu \(\Phi^E_{ss}(f) = |S(f)|^2\) ifadelerini hesaplayınız.<br />
-  <strong>b)</strong> İki gerçel güç sinyali \(s_1(t) = 4\cos(2\pi f_0 t)\) ve \(s_2(t) = 6\cos\!\left(2\pi f_0 t + \frac{\pi}{3}\right)\) (\(f_0 &gt; 0\)) toplanarak \(s(t) = s_1(t) + s_2(t)\) elde ediliyor. Aufgabe 6.1(b) formülünü kullanarak \(L_1\), \(L_2\), \(\varphi^L_{12}(0)\) ve toplam ortalama güç \(L\)’yi hesaplayınız.</p>
+  <strong>b)</strong> İki gerçel güç sinyali \(s_1(t) = 4\cos(2\pi f_0 t)\) ve \(s_2(t) = 6\cos\!\left(2\pi f_0 t + \frac{\pi}{3}\right)\) (\(f_0 > 0\)) toplanarak \(s(t) = s_1(t) + s_2(t)\) elde ediliyor. Aufgabe 6.1(b) formülünü kullanarak \(L_1\), \(L_2\), \(\varphi^L_{12}(0)\) ve toplam ortalama güç \(L\)’yi hesaplayınız.</p>
 
   <div class="hint-row">
     <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
@@ -589,7 +589,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
       \]
       <p>3. Adım: Fourier dönüşümüyle ESD:</p>
       \[ \Phi^E_{ss}(f) = |S(f)|^2 = 10 - 3e^{+j4\pi f T} - 3e^{-j4\pi f T} = \boxed{10 - 6\cos(4\pi f T)} \]
-      <p><em>Kontrol:</em> \(|S(f)|^2 = |3 - e^{-j4\pi f T}|^2 = (3 - \cos(4\pi f T))^2 + \sin^2(4\pi f T) = 9 - 6\cos(4\pi f T) + 1 = 10 - 6\cos(4\pi f T) \ge 4 &gt; 0\) ✓!</p>
+      <p><em>Kontrol:</em> \(|S(f)|^2 = |3 - e^{-j4\pi f T}|^2 = (3 - \cos(4\pi f T))^2 + \sin^2(4\pi f T) = 9 - 6\cos(4\pi f T) + 1 = 10 - 6\cos(4\pi f T) \ge 4 > 0\) ✓!</p>
 
       <p><strong>b) İki Kosinüsün Toplam Gücü (KKF ile):</strong></p>
       <p>1. Adım: Tekil güçler (\(\frac{1}{T_0}\int_0^{T_0} \cos^2(2\pi f_0 t + \phi)\,\mathrm{d}t = \frac{1}{2}\) olduğundan):</p>
@@ -658,7 +658,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
       <p>\(t = 0\) anında açılan ideal integratörün \(t = T\) anındaki çıkışı (tek bir \({}^k s(t)\) gerçekleşmesi için):</p>
       \[ {}^k g(T) = \int_{0}^{T} {}^k s(\xi)\,\mathrm{d}\xi \]
       <p>Şimdi ipucunda verilen dürtü yanıtı \(h(t) = \operatorname{rect}\!\left(\frac{t}{T} - \frac{1}{2}\right)\) fonksiyonunun nerede \(1\), nerede \(0\) olduğunu eşitsizlikle adım adım çözelim (\(\operatorname{rect}(u) = 1 \iff -\frac{1}{2} \le u \le +\frac{1}{2}\)):</p>
-      \[ -\frac{1}{2} \le \frac{t}{T} - \frac{1}{2} \le \frac{1}{2} \;\xrightarrow{+\frac{1}{2}}\; 0 \le \frac{t}{T} \le 1 \;\xrightarrow{\cdot\, T\;(T&gt;0)}\; 0 \le t \le T \]
+      \[ -\frac{1}{2} \le \frac{t}{T} - \frac{1}{2} \le \frac{1}{2} \;\xrightarrow{+\frac{1}{2}}\; 0 \le \frac{t}{T} \le 1 \;\xrightarrow{\cdot\, T\;(T>0)}\; 0 \le t \le T \]
       <p>Yani \(h(t)\), tam \([0, T]\) aralığında yüksekliği \(1\) olan bir dikdörtgen penceredir! Şimdi konvolüsyon tanımını yazıp \(t = T\) koyalım:</p>
       \[ \big[{}^k s * h\big](T) = \int_{-\infty}^{\infty} {}^k s(\xi)\,h(T - \xi)\,\mathrm{d}\xi \]
       <p>\(h(T - \xi)\) ne zaman \(1\) olur? Argümanı \(0 \le T - \xi \le T\) olduğunda! Eşitsizliğin her yerinden \(T\) çıkarıp \(-1\) ile çarpalım (eşitsizlik yön değiştirir!):</p>
@@ -721,7 +721,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
     <span class="badge purple">Beyaz Gürültü + RC Alçak Geçiren &amp; Kazançlı İntegratör</span>
   </div>
   <p>Sıfır ortalamalı, güç yoğunluğu \(\Phi_{ss}(f) = N_0\) olan beyaz gürültü \(s(t)\) iki farklı sisteme ayrı ayrı uygulanmaktadır:<br />
-  <strong>a)</strong> Dürtü yanıtı \(h_1(t) = A\,e^{-\alpha t}\varepsilon(t)\) (\(A &gt; 0,\; \alpha &gt; 0\)) olan kararlı birinci dereceden RC alçak geçiren filtrenin çıkışındaki ortalama güç \(\mathcal{E}\{g_1^2(t)\}\)’yi <strong>hem zaman alanında (\(\varphi^E_{h_1 h_1}(0)\)) hem frekans alanında (\(\int |H_1(f)|^2 N_0\,\mathrm{d}f\))</strong> hesaplayınız.<br />
+  <strong>a)</strong> Dürtü yanıtı \(h_1(t) = A\,e^{-\alpha t}\varepsilon(t)\) (\(A > 0,\; \alpha > 0\)) olan kararlı birinci dereceden RC alçak geçiren filtrenin çıkışındaki ortalama güç \(\mathcal{E}\{g_1^2(t)\}\)’yi <strong>hem zaman alanında (\(\varphi^E_{h_1 h_1}(0)\)) hem frekans alanında (\(\int |H_1(f)|^2 N_0\,\mathrm{d}f\))</strong> hesaplayınız.<br />
   <strong>b)</strong> \(t = 0\) anında açılan kazançlı integratör \(g_2(T) = 3\int_{0}^{T} s(t)\,\mathrm{d}t\) için \(N_0 = 2\text{ V}^2/\text{Hz}\) ve \(T = 4\text{ s}\) değerlerinde \(\mathcal{E}\{g_2^2(T)\}\) değerini (SI birimiyle!) bulunuz.</p>
 
   <div class="hint-row">
@@ -769,7 +769,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
     <li><strong>Bilinmeyen Sabiti Alan = 1 ile Bul:</strong> \(\int_{-\infty}^{\infty} p_s(x)\,\mathrm{d}x = 1\) (üçgen/dikdörtgende alan formülü + integral kontrolü; ayrık Dirac toplamında ağırlıklar toplamı \(= 1\)).</li>
     <li><strong>CDF’yi Parça Parça İntegralle Kur:</strong> \(P_s(x) = \int_{-\infty}^{x} p_s(\xi)\,\mathrm{d}\xi\). Her geçiş noktasında soldan ve sağdan değerlerin sürekli birleştiğini kontrol et (ayrık süreçlerde ise \(P_s(x)\) tam olasılık miktarı kadar yukarı basamak zıplar ve türevi \(p_s(x)\) Dirac iğneleri verir!).</li>
     <li><strong>Momentleri Sırayla Hesapla:</strong> \(m_s = \int x\,p_s(x)\,\mathrm{d}x\), \(L_s = \int x^2\,p_s(x)\,\mathrm{d}x\), ardından <strong>Steiner (Kaydırma) Teoremi</strong> ile \(\sigma_s^2 = L_s - m_s^2\) ve gerekirse standart sapma \(\sigma_s = \sqrt{\sigma_s^2}\). (Düzgün dağılım kısayolu: \(\sigma^2 = \frac{\Delta^2}{12}\)!)</li>
-    <li><strong>Aralık Olasılığı = CDF Farkı:</strong> \(\operatorname{Prob}\{x_1 &lt; s \le x_2\} = P_s(x_2) - P_s(x_1)\).</li>
+    <li><strong>Aralık Olasılığı = CDF Farkı:</strong> \(\operatorname{Prob}\{x_1 < s \le x_2\} = P_s(x_2) - P_s(x_1)\).</li>
     <li><strong>Bağımsız İki Süreç Toplanıyorsa PDF’leri Konvolve Et:</strong> \(p_f(x) = (p_s * p_n)(x)\). İki dikdörtgenin \([a_1, b_1]\) ve \([a_2, b_2]\) konvolüsyonu bir <strong>yamuktur</strong>: alt destek \([a_1 + a_2,\; b_1 + b_2]\), üst düzlük ise kısa dikdörtgenin uzun dikdörtgenin tamamen içine sığdığı aralıktır!</li>
   </ol>
 </div>
@@ -786,12 +786,12 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
     <strong>a)</strong> <em>Wie groß ist \(a\)?</em><br />
     <strong>b)</strong> <em>Bestimmen Sie die zugehörige Verteilungsfunktion \(P_s(x)\).</em><br />
     <strong>c)</strong> <em>Wie groß sind Mittelwert, quadratischer Mittelwert und Streuung?</em><br />
-    <strong>d)</strong> <em>Mit welcher Wahrscheinlichkeit liegt die Zufallsgröße \(s(t_1)\) im Bereich \(0 &lt; s(t_1) \le 0{,}3\)?</em></p>
+    <strong>d)</strong> <em>Mit welcher Wahrscheinlichkeit liegt die Zufallsgröße \(s(t_1)\) im Bereich \(0 < s(t_1) \le 0{,}3\)?</em></p>
     <p><strong>Türkçe:</strong> \(p_s(x) = a\Lambda(2x)\) olasılık yoğunluk fonksiyonu (PDF) verilmektedir.<br />
     <strong>a)</strong> \(a\) sabiti kaçtır?<br />
     <strong>b)</strong> Buna karşılık gelen kümülatif dağılım fonksiyonunu (CDF) \(P_s(x)\) belirleyiniz.<br />
     <strong>c)</strong> Ortalama değer (<span class="de-term" data-tr="Ortalama değer / beklenen değer m_s = E{s}">Mittelwert</span>), karesel ortalama (<span class="de-term" data-tr="Karesel ortalama / toplam güç L_s = E{s²}">quadratischer Mittelwert</span>) ve varyans (<span class="de-term" data-tr="RWTH ET3 standardında varyans σ_s²">Streuung</span>) kaçtır?<br />
-    <strong>d)</strong> \(s(t_1)\) rastgele değişkeninin \(0 &lt; s(t_1) \le 0{,}3\) aralığında bulunma olasılığı nedir?</p>
+    <strong>d)</strong> \(s(t_1)\) rastgele değişkeninin \(0 < s(t_1) \le 0{,}3\) aralığında bulunma olasılığı nedir?</p>
   </div>
 
   <div class="stepper">
@@ -805,15 +805,15 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
     <div class="step-item" data-step-title="Adım 1 (Ön Bilgi + a): Λ(2x) parçalı tanımını yaz ve alan = 1 şartıyla a = 2 bul">
       <p>Önce üçgen fonksiyonu (<span class="de-term" data-tr="Üçgen fonksiyonu — u=0’da 1, |u|≥1 için 0 olan simetrik üçgen">Dreieckfunktion</span>) \(\Lambda(u)\)’nun tanımını sıfırdan yazalım:</p>
       \[
-      \Lambda(u) = \begin{cases} 1 - |u|, & |u| \le 1 \\ 0, & |u| &gt; 1 \end{cases}
+      \Lambda(u) = \begin{cases} 1 - |u|, & |u| \le 1 \\ 0, & |u| > 1 \end{cases}
       \]
       <p>Burada \(u = 2x\) yerleştirelim. \(|2x| \le 1 \iff -1 \le 2x \le 1 \iff -0{,}5 \le x \le +0{,}5\). Mutlak değeri iki yarıda açalım (\(x \le 0\) için \(|2x| = -2x\); \(\;x \ge 0\) için \(|2x| = +2x\)):</p>
       \[
       p_s(x) = a\Lambda(2x) = \begin{cases}
       0, & x \le -0{,}5 \\
-      a(1 + 2x), & -0{,}5 &lt; x \le 0 \\
-      a(1 - 2x), & 0 &lt; x \le 0{,}5 \\
-      0, & x &gt; 0{,}5
+      a(1 + 2x), & -0{,}5 < x \le 0 \\
+      a(1 - 2x), & 0 < x \le 0{,}5 \\
+      0, & x > 0{,}5
       \end{cases}
       \]
       <p>Geçerli bir PDF için tüm gerçel eksendeki toplam alan tam \(1\) olmalıdır (\(\int_{-\infty}^{\infty} p_s(x)\,\mathrm{d}x = 1\)):</p>
@@ -832,8 +832,8 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
 
     <div class="step-item" data-step-title="Adım 2 (b): Parçalı CDF P_s(x) = ∫_{-∞}^x p_s(ξ) dξ hesabını 4 bölgede yap">
       <p>Kümülatif dağılım fonksiyonu \(P_s(x) = \int_{-\infty}^{x} p_s(\xi)\,\mathrm{d}\xi\)’yi \(p_s\)’nin kırılma noktalarına göre 4 ayrı bölgede satır satır hesaplayalım (entegrasyon değişkenini üst sınır \(x\) ile karışmaması için \(\xi\) seçiyoruz):</p>
-      <p><strong>Bölge 1 (\(-\infty &lt; x \le -0{,}5\)):</strong> Bu aralıkta \(p_s(\xi) = 0\) olduğundan \(P_s(x) = 0\).</p>
-      <p><strong>Bölge 2 (\(-0{,}5 &lt; x \le 0\)):</strong></p>
+      <p><strong>Bölge 1 (\(-\infty < x \le -0{,}5\)):</strong> Bu aralıkta \(p_s(\xi) = 0\) olduğundan \(P_s(x) = 0\).</p>
+      <p><strong>Bölge 2 (\(-0{,}5 < x \le 0\)):</strong></p>
       \[
       \begin{aligned}
       P_s(x) &= \int_{-0{,}5}^{x} (2 + 4\xi)\,\mathrm{d}\xi = \Big[2\xi + 2\xi^2\Big]_{-0{,}5}^{x} \\
@@ -843,7 +843,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
       \end{aligned}
       \]
       <p>Sınır kontrolü: \(x = -0{,}5 \implies P_s(-0{,}5) = 0\) ✓; \(\;x = 0 \implies P_s(0) = 2(0{,}5)^2 = 0{,}5\) ✓!</p>
-      <p><strong>Bölge 3 (\(0 &lt; x \le 0{,}5\)):</strong> İntegrali \(x = 0\)’da parçalayalım (çünkü \(-0{,}5\)’ten \(0\)’a kadar biriken alan \(P_s(0) = 0{,}5\)’tir):</p>
+      <p><strong>Bölge 3 (\(0 < x \le 0{,}5\)):</strong> İntegrali \(x = 0\)’da parçalayalım (çünkü \(-0{,}5\)’ten \(0\)’a kadar biriken alan \(P_s(0) = 0{,}5\)’tir):</p>
       \[
       \begin{aligned}
       P_s(x) &= P_s(0) + \int_{0}^{x} (2 - 4\xi)\,\mathrm{d}\xi = 0{,}5 + \Big[2\xi - 2\xi^2\Big]_{0}^{x} \\
@@ -851,14 +851,14 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
       \end{aligned}
       \]
       <p>Resmi çözümdeki kompakt tam-kare biçimiyle özdeşliğini kontrol edelim: \(1 - 2(x - 0{,}5)^2 = 1 - 2(x^2 - x + 0{,}25) = 1 - 2x^2 + 2x - 0{,}5 = 0{,}5 + 2x - 2x^2\) — birebir aynı! Sınır kontrolü: \(x = 0 \implies 0{,}5\) ✓; \(\;x = 0{,}5 \implies 1 - 0 = 1\) ✓!</p>
-      <p><strong>Bölge 4 (\(0{,}5 &lt; x &lt; \infty\)):</strong> Tüm olasılık kütlesi geride kaldığı için \(P_s(x) = 1\).</p>
+      <p><strong>Bölge 4 (\(0{,}5 < x < \infty\)):</strong> Tüm olasılık kütlesi geride kaldığı için \(P_s(x) = 1\).</p>
       \[
       \boxed{
       P_s(x) = \begin{cases}
-      0, & -\infty &lt; x \le -0{,}5 \\
-      2(x + 0{,}5)^2, & -0{,}5 &lt; x \le 0 \\
-      1 - 2(x - 0{,}5)^2, & 0 &lt; x \le 0{,}5 \\
-      1, & 0{,}5 &lt; x &lt; \infty
+      0, & -\infty < x \le -0{,}5 \\
+      2(x + 0{,}5)^2, & -0{,}5 < x \le 0 \\
+      1 - 2(x - 0{,}5)^2, & 0 < x \le 0{,}5 \\
+      1, & 0{,}5 < x < \infty
       \end{cases}}
       \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Her bölgede önceki bölgenin birikimli değerini ekleyerek (süreklilik!) iki parabol kolundan oluşan pürüzsüz bir S-eğrisi kurduk ve resmi çözümdeki \(1 - 2(x - 0{,}5)^2\) yazılımıyla cebirsel özdeşliğini satır satır kanıtladık.</div>
@@ -890,14 +890,14 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
     </div>
 
     <div class="step-item" data-step-title="Adım 5 (d): Prob{0 < s(t₁) ≤ 0,3} = P_s(0,3) − P_s(0) = 0,42">
-      <p>Aralık olasılığı formülü gereği \(\operatorname{Prob}\{x_1 &lt; s(t_1) \le x_2\} = P_s(x_2) - P_s(x_1)\). Burada \(x_1 = 0\) ve \(x_2 = 0{,}3\):</p>
+      <p>Aralık olasılığı formülü gereği \(\operatorname{Prob}\{x_1 < s(t_1) \le x_2\} = P_s(x_2) - P_s(x_1)\). Burada \(x_1 = 0\) ve \(x_2 = 0{,}3\):</p>
       <ul>
         <li>\(x_2 = 0{,}3 \in (0,\; 0{,}5]\) (Bölge 3):
           \[ P_s(0{,}3) = 1 - 2(0{,}3 - 0{,}5)^2 = 1 - 2(-0{,}2)^2 = 1 - 2(0{,}04) = 1 - 0{,}08 = 0{,}92 \]</li>
         <li>\(x_1 = 0\) (Bölge 2/3 sınırı): \(P_s(0) = 0{,}50\).</li>
       </ul>
       <p>İkisini çıkaralım:</p>
-      \[ \operatorname{Prob}\big\{0 &lt; s(t_1) \le 0{,}3\big\} = P_s(0{,}3) - P_s(0) = 0{,}92 - 0{,}50 = \boxed{0{,}42} \quad (42\%) \]
+      \[ \operatorname{Prob}\big\{0 < s(t_1) \le 0{,}3\big\} = P_s(0{,}3) - P_s(0) = 0{,}92 - 0{,}50 = \boxed{0{,}42} \quad (42\%) \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> (b) şıkkında hazır bulduğumuz \(P_s(x)\) fonksiyonunu doğrudan kullanarak yeni bir integral açmadan iki çıkarma işlemiyle kesin olasılığa ulaştık!</div>
     </div>
   </div>
@@ -1059,7 +1059,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
         <li><strong>Toplam güç \(L_n\) (= varyans \(\sigma_n^2\)):</strong> LDS altındaki toplam alan:
           \[ L_n = \sigma_n^2 = \int_{-\infty}^{\infty} \Phi_{nn}(f)\,\mathrm{d}f = \int_{-2}^{2} \frac{3}{4}\,\mathrm{d}f = \frac{3}{4}\cdot 4 = \boxed{3} \]</li>
         <li><strong>Düzgün PDF’nin genişliği \(w_n\):</strong> \(n(t)\) sıfır ortalamalı düzgün dağılımlı olduğundan \(p_n(x) = \frac{1}{w_n}\operatorname{rect}\!\left(\frac{x}{w_n}\right)\) biçimindedir (resmi çözümde genişliğe tekrar \(b\) harfi verilmiş; (a)’daki \(b = \frac{4}{3}\) ile karışmaması için burada \(w_n\) diyoruz). Düzgün dağılım varyans formülü:
-          \[ \sigma_n^2 = \frac{w_n^2}{12} = 3 \;\Longrightarrow\; w_n^2 = 36 \;\Longrightarrow\; w_n = 6 \quad (w_n &gt; 0) \]</li>
+          \[ \sigma_n^2 = \frac{w_n^2}{12} = 3 \;\Longrightarrow\; w_n^2 = 36 \;\Longrightarrow\; w_n = 6 \quad (w_n > 0) \]</li>
       </ol>
       <p>Dolayısıyla gürültünün PDF’si \([-3,\; +3]\) aralığında sabit \(\frac{1}{6}\) değerini alır:</p>
       \[ \boxed{p_n(x) = \frac{1}{6}\operatorname{rect}\!\left(\frac{x}{6}\right)} \quad (\text{destek } [-3,\; +3]) \]
@@ -1077,12 +1077,12 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
       <p>Örtüşme aralığı \(\big[\max(-1,\, x - 3),\; \min(3,\, x + 3)\big]\) olup, \(p_f(x) = \frac{1}{4}\cdot\frac{1}{6}\cdot(\text{örtüşme uzunluğu}) = \frac{1}{24}\cdot L(x)\)’tir! Şimdi 5 bölgeyi tek tek açalım:</p>
       <ol>
         <li><strong>Sol dış bölge (\(x + 3 \le -1 \iff x \le -4\)):</strong> Örtüşme yok \(\implies p_f(x) = 0\).</li>
-        <li><strong>Yükselen sol yamaç (\(-4 \le x \le 0\)):</strong> Burada \(x - 3 \le -3 &lt; -1\) ve \(x + 3 \le 3\), dolayısıyla örtüşme \([-1,\; x + 3]\)’tür:
+        <li><strong>Yükselen sol yamaç (\(-4 \le x \le 0\)):</strong> Burada \(x - 3 \le -3 < -1\) ve \(x + 3 \le 3\), dolayısıyla örtüşme \([-1,\; x + 3]\)’tür:
           \[ L(x) = (x + 3) - (-1) = x + 4 \;\Longrightarrow\; p_f(x) = \frac{x + 4}{24} \]
           Uç noktalar: \(p_f(-4) = 0\); \(\;p_f(0) = \frac{4}{24} = \frac{1}{6}\)!</li>
         <li><strong>Üst düzlük / plato (\(0 \le x \le 2\)):</strong> Kısa dikdörtgen \([-1, 3]\), uzun dikdörtgen \([x - 3,\; x + 3]\) içine tam sığar (\(-1 \ge x - 3 \iff x \le 2\) VE \(3 \le x + 3 \iff x \ge 0\)):
           \[ L(x) = 3 - (-1) = 4 \;\Longrightarrow\; p_f(x) = \frac{4}{24} = \boxed{\frac{1}{6}} \qquad \text{aralık: } \boxed{0 \le x \le 2} \]</li>
-        <li><strong>İnen sağ yamaç (\(2 \le x \le 6\)):</strong> Burada \(x - 3 \ge -1\) ve \(x + 3 \ge 5 &gt; 3\), dolayısıyla örtüşme \([x - 3,\; 3]\)’tür:
+        <li><strong>İnen sağ yamaç (\(2 \le x \le 6\)):</strong> Burada \(x - 3 \ge -1\) ve \(x + 3 \ge 5 > 3\), dolayısıyla örtüşme \([x - 3,\; 3]\)’tür:
           \[ L(x) = 3 - (x - 3) = 6 - x \;\Longrightarrow\; p_f(x) = \frac{6 - x}{24} \]
           Uç noktalar: \(p_f(2) = \frac{4}{24} = \frac{1}{6}\); \(\;p_f(6) = 0\)!</li>
         <li><strong>Sağ dış bölge (\(x - 3 \ge 3 \iff x \ge 6\)):</strong> Örtüşme yok \(\implies p_f(x) = 0\).</li>
@@ -1095,11 +1095,11 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
       \[
       \boxed{
       p_f(x) = \begin{cases}
-      0, & x &lt; -4 \\
+      0, & x < -4 \\
       \dfrac{x + 4}{24}, & -4 \le x \le 0 \\
       \dfrac{1}{6}, & 0 \le x \le 2 \\
       \dfrac{6 - x}{24}, & 2 \le x \le 6 \\
-      0, & x &gt; 6
+      0, & x > 6
       \end{cases}}
       \]
       <ul>
@@ -1214,7 +1214,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
 
   <div class="intuition-box">
     <div class="intuition-title">Sıfırdan Sezgi: Ayrık Değerler Alan Bir Sinyalin PDF’si Neden Dirac İğnelerinden Oluşur?</div>
-    <p>Şimdiye kadar 6.4 ve 6.5’te sinyal sürekli bir aralıktaki her gerçel değeri alabiliyordu. Burada ise <strong>NRZ</strong> (<em>Non-Return-to-Zero</em> — Sıfıra Dönmeyen İkili Kodlama) sinyali herhangi bir \(t\) anında <strong>yalnızca \(0\) veya \(1\)</strong> değerini alabilir — örneğin \(0{,}37\) değerini <em>asla</em> almaz! Dolayısıyla kümülatif olasılık \(P_s(x) = \operatorname{Prob}\{s \le x\}\), \(x = 0\)’da aniden \(0{,}5\) yukarı zıplar, \(0 \le x &lt; 1\) arasında tamamen yatay kalır ve \(x = 1\)’de aniden \(1\)’e zıplar! Birim basamağın (\(\varepsilon\)) türevi Dirac darbesi (\(\delta\)) olduğu için, bu basamaklı CDF’nin türevi olan \(p_s(x)\) tam \(x = 0\) ve \(x = 1\) noktalarına oturmuş iki <strong>Dirac iğnesi</strong> olur!</p>
+    <p>Şimdiye kadar 6.4 ve 6.5’te sinyal sürekli bir aralıktaki her gerçel değeri alabiliyordu. Burada ise <strong>NRZ</strong> (<em>Non-Return-to-Zero</em> — Sıfıra Dönmeyen İkili Kodlama) sinyali herhangi bir \(t\) anında <strong>yalnızca \(0\) veya \(1\)</strong> değerini alabilir — örneğin \(0{,}37\) değerini <em>asla</em> almaz! Dolayısıyla kümülatif olasılık \(P_s(x) = \operatorname{Prob}\{s \le x\}\), \(x = 0\)’da aniden \(0{,}5\) yukarı zıplar, \(0 \le x < 1\) arasında tamamen yatay kalır ve \(x = 1\)’de aniden \(1\)’e zıplar! Birim basamağın (\(\varepsilon\)) türevi Dirac darbesi (\(\delta\)) olduğu için, bu basamaklı CDF’nin türevi olan \(p_s(x)\) tam \(x = 0\) ve \(x = 1\) noktalarına oturmuş iki <strong>Dirac iğnesi</strong> olur!</p>
   </div>
 
   <div class="stepper">
@@ -1238,8 +1238,8 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
     <div class="step-item" data-step-title="Adım 2 (b): Eşit olasılıklar (0,5 / 0,5) için basamaklı CDF P_s(x) ve Dirac PDF p_s(x)">
       <p>Herhangi bir \(t\) anında \(\operatorname{Prob}\{s(t) = 0\} = \frac{1}{2}\) ve \(\operatorname{Prob}\{s(t) = 1\} = \frac{1}{2}\)’dir. Kümülatif dağılım fonksiyonu \(P_s(x) = \operatorname{Prob}\{s(t) \le x\}\)’i üç bölgede yazalım:</p>
       <ul>
-        <li>\(x &lt; 0\): Ne \(0\) ne \(1\) bu değerin altındadır \(\implies P_s(x) = 0\).</li>
-        <li>\(0 \le x &lt; 1\): Yalnızca \(s = 0\) olayı \(s \le x\) şartını sağlar \(\implies P_s(x) = \frac{1}{2}\).</li>
+        <li>\(x < 0\): Ne \(0\) ne \(1\) bu değerin altındadır \(\implies P_s(x) = 0\).</li>
+        <li>\(0 \le x < 1\): Yalnızca \(s = 0\) olayı \(s \le x\) şartını sağlar \(\implies P_s(x) = \frac{1}{2}\).</li>
         <li>\(x \ge 1\): Hem \(s = 0\) hem \(s = 1\) olayı \(s \le x\) şartını sağlar \(\implies P_s(x) = \frac{1}{2} + \frac{1}{2} = 1\).</li>
       </ul>
       <p>Birim basamak \(\varepsilon(x)\) ile kapalı yazım ve türevini alarak PDF (\(\frac{\mathrm{d}}{\mathrm{d}x}\varepsilon(x - x_0) = \delta(x - x_0)\)):</p>
@@ -1377,7 +1377,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
     <div class="practice-title">Özgün Pratik Sorusu KT-23 (Soru Tipi KT-23 — 1’e 1 Sınav Provası)</div>
     <span class="badge purple">Bağımsız Düzgün Toplam (Yamuk PDF) • 3-Seviyeli Ayrık Süreç</span>
   </div>
-  <p><strong>a)</strong> İki istatistiksel bağımsız rastgele süreç: \(s(t)\) aralığı \([0,\; 2]\) üzerinde, \(n(t)\) ise \([-2,\; +2]\) üzerinde düzgün dağılımlıdır. \(f(t) = s(t) + n(t)\) toplam sürecinin yamuk olasılık yoğunluğu \(p_f(x) = (p_s * p_n)(x)\)’in alt desteğini, üst düzlük aralığını, tepe yüksekliğini ve \(\operatorname{Prob}\{0 &lt; f(t) \le 2\}\) olasılığını hesaplayınız.<br />
+  <p><strong>a)</strong> İki istatistiksel bağımsız rastgele süreç: \(s(t)\) aralığı \([0,\; 2]\) üzerinde, \(n(t)\) ise \([-2,\; +2]\) üzerinde düzgün dağılımlıdır. \(f(t) = s(t) + n(t)\) toplam sürecinin yamuk olasılık yoğunluğu \(p_f(x) = (p_s * p_n)(x)\)’in alt desteğini, üst düzlük aralığını, tepe yüksekliğini ve \(\operatorname{Prob}\{0 < f(t) \le 2\}\) olasılığını hesaplayınız.<br />
   <strong>b)</strong> Üç seviyeli ayrık bir süreç, \(x \in \{-1,\; 0,\; +2\}\) genliklerini sırasıyla \(0{,}2\), \(0{,}5\) ve \(0{,}3\) olasılıklarıyla almaktadır. \(p_s(x)\), \(P_s(x)\), \(m_s\), \(L_s\) ve \(\sigma_s^2\) değerlerini bulunuz.</p>
 
   <div class="hint-row">
@@ -1387,7 +1387,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
   </div>
   <div class="hint-panel" data-hint-panel="1">(a) \(p_s(x)\) genişlik \(2\), yükseklik \(\frac{1}{2}\); \(p_n(x)\) genişlik \(4\), yükseklik \(\frac{1}{4}\). Örtüşme aralığı \([\max(0, x-2),\; \min(2, x+2)]\)’yi incele! (b) Her ayrık değer \(x_i\) için PDF’de \(P_i\,\delta(x - x_i)\) terimi yaz.</div>
   <div class="hint-panel" data-hint-panel="2">(a) Üst düzlük, kısa aralık \([0, 2]\)’nin \([x-2, x+2]\) içine tam girdiği aralıktır (\(x - 2 \le 0\) ve \(x + 2 \ge 2\)). Tepe yüksekliği \(= h_s\cdot h_n\cdot\min(w_s, w_n)\). (b) \(m_s = \sum x_i P_i\), \(L_s = \sum x_i^2 P_i\), \(\sigma_s^2 = L_s - m_s^2\).</div>
-  <div class="hint-panel" data-hint-panel="3">Kontrol değerleri: (a) Alt destek \([-2,\; 4]\), üst düzlük \([0,\; 2]\), tepe yüksekliği \(\frac{1}{4}\), \(\operatorname{Prob}\{0 &lt; f \le 2\} = 0{,}50\). (b) \(m_s = 0{,}4\), \(L_s = 1{,}4\), \(\sigma_s^2 = 1{,}24\).</div>
+  <div class="hint-panel" data-hint-panel="3">Kontrol değerleri: (a) Alt destek \([-2,\; 4]\), üst düzlük \([0,\; 2]\), tepe yüksekliği \(\frac{1}{4}\), \(\operatorname{Prob}\{0 < f \le 2\} = 0{,}50\). (b) \(m_s = 0{,}4\), \(L_s = 1{,}4\), \(\sigma_s^2 = 1{,}24\).</div>
 
   <details class="sol-box">
     <summary>Adım Adım Tam Çözümü Göster (Pratik KT-23)</summary>
@@ -1400,7 +1400,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
         <li><strong>Tepe yüksekliği:</strong> \(\frac{1}{2}\cdot\frac{1}{4}\cdot 2 = \boxed{\frac{1}{4}}\).</li>
         <li><strong>Alan kontrolü:</strong> \(\frac{6 + 2}{2}\cdot\frac{1}{4} = 4\cdot\frac{1}{4} = 1\) ✓!</li>
         <li><strong>Aralık olasılığı:</strong> \((0,\; 2]\) aralığı tam üst düzlük olduğu için \(p_f(x) = \frac{1}{4}\) sabittir:
-          \[ \operatorname{Prob}\{0 &lt; f(t) \le 2\} = \int_{0}^{2} \frac{1}{4}\,\mathrm{d}x = 2\cdot\frac{1}{4} = \boxed{0{,}50} \quad (50\%) \]</li>
+          \[ \operatorname{Prob}\{0 < f(t) \le 2\} = \int_{0}^{2} \frac{1}{4}\,\mathrm{d}x = 2\cdot\frac{1}{4} = \boxed{0{,}50} \quad (50\%) \]</li>
       </ul>
       <p><strong>b) 3-Seviyeli Ayrık Süreç:</strong></p>
       \[
@@ -1424,7 +1424,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
   <div class="rezept-title">SORU TİPİ KT-24 (Aufgabe 6.7) — Çözüm Tarifi (Rezept): Gauss Süreci AKF/LDS Analizi, \(m_s = \pm\sqrt{c}\) &amp; Wiener-Lee Yankı Çıkışı \(\mu_{gg}(\tau)\)</div>
   <p><strong>Sınavda nereden tanırsın?</strong> Sana durağan, gerçel bir <strong>Gauss sürecinin</strong> (<span class="de-term" data-tr="Gauss dağılımlı süreç — her t anındaki genliği normal (çan eğrisi) dağılıma uyan ve istatistiği yalnızca m_s ile φ_ss(τ) tarafından tamamen belirlenen süreç">Gauß-verteilter Prozess</span>) AKF’si (genellikle \(a e^{-\pi\tau^2} + b\delta(\tau) + c\) formunda) verilir; beyaz gürültü koşulu, \(L_s, \sigma_s^2, m_s\), LDS \(\Phi_{ss}(f)\), Gauss PDF \(p_s(x)\) ve bir LTI filtreden geçtikten sonraki çıkış oto-kovaryansı \(\mu_{gg}(\tau)\) sorulur. 4 adımlı şablon:</p>
   <ol>
-    <li><strong>Beyaz Gürültü Testi:</strong> \(\varphi_{ss}(\tau) = N_0\delta(\tau)\) (\(N_0 &gt; 0\)) olmalı \(\implies\) Dirac dışındaki tüm terimler (\(a, c\)) sıfırlanır, Dirac katsayısı kesin pozitif (\(b &gt; 0\)) olmalıdır.</li>
+    <li><strong>Beyaz Gürültü Testi:</strong> \(\varphi_{ss}(\tau) = N_0\delta(\tau)\) (\(N_0 > 0\)) olmalı \(\implies\) Dirac dışındaki tüm terimler (\(a, c\)) sıfırlanır, Dirac katsayısı kesin pozitif (\(b > 0\)) olmalıdır.</li>
     <li><strong>AKF’den 3 Büyüklüğü Oku (\(\pm\) İşaret Tuzağına Dikkat!):</strong> \(L_s = \varphi_{ss}(0)\), \(m_s^2 = \lim_{\tau\to\infty}\varphi_{ss}(\tau) \implies m_s = \pm\sqrt{c}\) (her iki işaret de zorunlu!), \(\sigma_s^2 = L_s - m_s^2\).</li>
     <li><strong>LDS ve Gauss PDF’yi Yaz:</strong> Öz-ikili Gauss çifti \(e^{-\pi\tau^2} \fcorr e^{-\pi f^2}\) (ve ölçekli hâli \(e^{-\pi(\tau/T)^2} \fcorr |T| e^{-\pi(fT)^2}\)) ile \(c \fcorr c\delta(f)\) kullan. PDF için \(m_s = \pm\sqrt{c}\) ve \(\sigma_s^2 = a\) değerlerini Gauss formülüne yerleştir (işaretin \((x \mp \sqrt{c})^2\) şeklinde ters çevrildiğine dikkat!).</li>
     <li><strong>Wiener-Lee ile Çıkış Kovaryansını \(\mu_{gg}(\tau)\) Bul:</strong> \(h(t)\)’nin enerji-AKF’si \(\varphi^E_{hh}(\tau) = h^*(-\tau) * h(\tau)\)’yu hesapla. \(\varphi_{gg} = \varphi_{ss} * \varphi^E_{hh}\) ve \(m_g = m_s H(0)\) yazıp \(\mu_{gg} = \varphi_{gg} - m_g^2\) al (kısayol kontrolü: doğrudan \(\mu_{gg} = \mu_{ss} * \varphi^E_{hh}\)!).</li>
@@ -1462,16 +1462,16 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
     </div>
 
     <div class="step-item" data-step-title="Adım 1 (a): Beyaz gürültü şartı — a = c = 0 ve b >0">
-      <p>Beyaz gürültü, tüm frekans ekseninde sabit ve pozitif bir güç yoğunluk spektrumuna (\(\Phi_{ss}(f) = N_0 &gt; 0\)) sahip süreçtir. Bunun zaman alanındaki AKF karşılığı yalnızca orijinde tek bir Dirac dürtüsüdür: \(\varphi_{ss}(\tau) = N_0\,\delta(\tau)\) (\(N_0 &gt; 0\)).</p>
+      <p>Beyaz gürültü, tüm frekans ekseninde sabit ve pozitif bir güç yoğunluk spektrumuna (\(\Phi_{ss}(f) = N_0 > 0\)) sahip süreçtir. Bunun zaman alanındaki AKF karşılığı yalnızca orijinde tek bir Dirac dürtüsüdür: \(\varphi_{ss}(\tau) = N_0\,\delta(\tau)\) (\(N_0 > 0\)).</p>
       <p>Verilen \(\varphi_{ss}(\tau) = a e^{-\pi\tau^2} + b\delta(\tau) + c\) ifadesinin Fourier dönüşümünü (LDS) göz önüne alalım:</p>
       \[ \Phi_{ss}(f) = a\,e^{-\pi f^2} + b + c\,\delta(f) \]
       <ul>
         <li>\(a e^{-\pi f^2}\) frekansa bağlı olarak sönümlenir (sabit değil!) \(\implies a = 0\) olmalı.</li>
         <li>\(c\delta(f)\) yalnızca \(f = 0\)’da sonsuz bir DC iğnesi oluşturur (sabit değil!) \(\implies c = 0\) olmalı.</li>
-        <li>Geriye sabit \(b\) kalır; gürültünün sıfır sinyali olmaması için \(b &gt; 0\) kesin pozitif olmalıdır!</li>
+        <li>Geriye sabit \(b\) kalır; gürültünün sıfır sinyali olmaması için \(b > 0\) kesin pozitif olmalıdır!</li>
       </ul>
-      \[ \boxed{a = 0,\quad c = 0 \quad \land \quad b &gt; 0} \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sadece \(b \ge 0\) değil, özellikle <strong>\(b &gt; 0\)</strong> (kesin büyüktür!) yazılması gerektiğini vurguladık — çünkü \(a = b = c = 0\) olursa sinyal tamamen \(0\) olur, beyaz gürültü olmaz!</div>
+      \[ \boxed{a = 0,\quad c = 0 \quad \land \quad b > 0} \]
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sadece \(b \ge 0\) değil, özellikle <strong>\(b > 0\)</strong> (kesin büyüktür!) yazılması gerektiğini vurguladık — çünkü \(a = b = c = 0\) olursa sinyal tamamen \(0\) olur, beyaz gürültü olmaz!</div>
     </div>
 
     <div class="step-item" data-step-title="Adım 2 (b): b = 0 iken L_s = a + c, m_s = ±√c ve σ_s² = a">
@@ -1493,7 +1493,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
       <p><em>Hızlı Doğrulama:</em> \(\int_{-\infty}^{\infty} e^{-\pi f^2}\,\mathrm{d}f = 1\) olduğundan \(\int_{-\infty}^{\infty} \Phi_{ss}(f)\,\mathrm{d}f = a\cdot 1 + c = a + c = L_s\) ✓!</p>
       <p><strong>2) Gauss PDF \(p_s(x)\):</strong> Genel Gauss (Normal) olasılık yoğunluğu formülü:</p>
       \[ p_s(x) = \frac{1}{\sqrt{2\pi\sigma_s^2}}\,e^{-\frac{(x - m_s)^2}{2\sigma_s^2}} \]
-      <p>(b) şıkkında bulduğumuz \(\sigma_s^2 = a\) (burada dejenere olmayan dağılım için \(a &gt; 0\)) ve \(m_s = \pm\sqrt{c}\) değerlerini dikkatle yerleştirelim:</p>
+      <p>(b) şıkkında bulduğumuz \(\sigma_s^2 = a\) (burada dejenere olmayan dağılım için \(a > 0\)) ve \(m_s = \pm\sqrt{c}\) değerlerini dikkatle yerleştirelim:</p>
       <ul>
         <li>\(m_s = +\sqrt{c}\) (üst işaret) ise \(x - m_s = x - \sqrt{c}\) (üst işaret: eksi!).</li>
         <li>\(m_s = -\sqrt{c}\) (alt işaret) ise \(x - m_s = x + \sqrt{c}\) (alt işaret: artı!).</li>

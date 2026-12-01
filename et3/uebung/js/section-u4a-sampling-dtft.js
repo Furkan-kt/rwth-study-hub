@@ -67,12 +67,12 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   <div class="grid-2">
     <div class="formula-card">
       <h4>Araç A: \(\operatorname{rect}(x)\) ve RWTH \(\operatorname{si}(x)\) Tanımları</h4>
-      \[ \operatorname{rect}(x) = \begin{cases} 1, & |x| &lt; \frac{1}{2} \\ 0, & |x| &gt; \frac{1}{2} \end{cases}, \qquad \operatorname{si}(x) := \frac{\sin(x)}{x} \]
+      \[ \operatorname{rect}(x) = \begin{cases} 1, & |x| < \frac{1}{2} \\ 0, & |x| > \frac{1}{2} \end{cases}, \qquad \operatorname{si}(x) := \frac{\sin(x)}{x} \]
       <p><strong>Kritik RWTH Notasyonu:</strong> RWTH ET3 dersinde \(\operatorname{si}(x)\) fonksiyonunda <strong>\(\pi\) gizli değildir</strong>! \(\operatorname{si}(0)=1\) ve ilk sıfırları \(x = \pm\pi\) noktasındadır. Dikdörtgen-si Fourier çifti: \(\operatorname{rect}\!\left(\frac{t}{T}\right) \fcorr T\operatorname{si}(\pi f T)\) ve \(2f_{\mathrm{g}}\operatorname{si}(2\pi f_{\mathrm{g}} t) \fcorr \operatorname{rect}\!\left(\frac{f}{2f_{\mathrm{g}}}\right)\).</p>
     </div>
     <div class="formula-card">
       <h4>Araç B: Sürekli \(\delta(t)\) ile Ayrık \(\delta(n)\) Farkı</h4>
-      \[ \delta(n) = \begin{cases} 1, & n = 0 \\ 0, & n \neq 0 \end{cases}, \qquad \varepsilon(n) = \begin{cases} 1, & n \ge 0 \\ 0, & n &lt; 0 \end{cases} \]
+      \[ \delta(n) = \begin{cases} 1, & n = 0 \\ 0, & n \neq 0 \end{cases}, \qquad \varepsilon(n) = \begin{cases} 1, & n \ge 0 \\ 0, & n < 0 \end{cases} \]
       <p>Sürekli \(\delta(t)\) sonsuz yüksekliğe ve \(1/\mathrm{s}\) birimine sahip bir dağılımdır; integral içinde değer çeker. Ayrık \(\delta(n)\) ise sadece \(n=0\) indeksinde \(1\), diğer tam sayılarda \(0\) olan sıradan bir dizidir! Ayrıca her \(n \in \mathbb{Z}\) için \(\varepsilon(n) = \delta(n) + \varepsilon(n-1)\) bağıntısı altın değerindedir.</p>
     </div>
     <div class="formula-card">
@@ -82,7 +82,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
     </div>
     <div class="formula-card">
       <h4>Araç D: Sonsuz Geometrik Seri (DTFT &amp; BIBO Temeli)</h4>
-      \[ \sum_{k=0}^{\infty} q^k = 1 + q + q^2 + q^3 + \dots = \frac{1}{1 - q} \qquad \text{yalnızca } |q| &lt; 1 \text{ için!} \]
+      \[ \sum_{k=0}^{\infty} q^k = 1 + q + q^2 + q^3 + \dots = \frac{1}{1 - q} \qquad \text{yalnızca } |q| < 1 \text{ için!} \]
       <p>Toplam \(k=1\)'den başlarsa \(k=0\) terimi (\(q^0=1\)) eksiktir: \(\sum_{k=1}^{\infty} q^k = \frac{1}{1-q} - 1 = \frac{q}{1-q}\). Eğer \(|q| \ge 1\) ise terimler küçülmediği için toplam sonsuza ıraksar (yakınsamaz).</p>
     </div>
   </div>
@@ -177,7 +177,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   <ol>
     <li><strong>Temel Spektrumu Bul:</strong> Önce örneklenmemiş sinyalin \(S(f)\) spektrumunu ve en yüksek frekansı \(f_{\mathrm{g}}\)'yi yaz.</li>
     <li><strong>Kopyalama Formülünü Uygula:</strong> İdeal örnekleme frekansta kopyalama demektir: \(S_{\mathrm{a}}(f) = \frac{1}{T}\sum_{n=-\infty}^{\infty} S(f - nr) = r\sum_{n=-\infty}^{\infty} S(f - nr)\).</li>
-    <li><strong>Örtüşme &amp; Filtre Penceresi Kontrolü:</strong> \(n=\pm 1\) kopyalarının sol/sağ kenarlarını (\(r - f_{\mathrm{g}}\) veya \(r - F\)) yeniden oluşturma filtresinin kesim/durdurma kenarıyla karşılaştır! (İdeal TP için \(r - F &gt; f_{\mathrm{g}}\), sonlu eğimli TP için \(f_1 \ge f_{\mathrm{g}}\) ve \(r - f_{\mathrm{g}} \ge f_2\).)</li>
+    <li><strong>Örtüşme &amp; Filtre Penceresi Kontrolü:</strong> \(n=\pm 1\) kopyalarının sol/sağ kenarlarını (\(r - f_{\mathrm{g}}\) veya \(r - F\)) yeniden oluşturma filtresinin kesim/durdurma kenarıyla karşılaştır! (İdeal TP için \(r - F > f_{\mathrm{g}}\), sonlu eğimli TP için \(f_1 \ge f_{\mathrm{g}}\) ve \(r - f_{\mathrm{g}} \ge f_2\).)</li>
     <li><strong>ZOH Basamak Eğrisi Varsayılırsa:</strong> \(s_{\mathrm{a}}(t)\)'yi \(\operatorname{rect}(t/T)\) ile konvolüsyona sok \(\implies\) frekansta \(T\operatorname{si}(\pi f T)\) ile çarp; \(\frac{1}{T}\) ile \(T\) sadeleşir ve taban bantta \(\operatorname{si}(\pi f T)\) düşüşü kalır.</li>
     <li><strong>Geri Beslemeli Denkleştirici (4.5c):</strong> Pozitif geri besleme döngüsünde \(\frac{S(f)}{X(f)} = \frac{1}{1 - H_{\mathrm{R}}(f)}\) formülünü istenen \(\frac{1}{\operatorname{si}(\pi f T)}\) ile eşitleyip \(H_{\mathrm{R}}(f)\) ve \(h_{\mathrm{R}}(t)\)'yi çek!</li>
   </ol>
@@ -301,7 +301,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
 <!-- AUFGABE 4.2 -->
 <article class="aufgabe-card" id="a4-2">
   <div class="aufgabe-head">
-    <div class="aufgabe-title">Aufgabe 4.2 — Kosinüsün 3 Farklı Hızda Örneklenmesi, Aliasing &amp; Minimum Hız \(r &gt; 2.2F\)</div>
+    <div class="aufgabe-title">Aufgabe 4.2 — Kosinüsün 3 Farklı Hızda Örneklenmesi, Aliasing &amp; Minimum Hız \(r > 2.2F\)</div>
     <span class="page-ref">PDF S. 21 (Kitap S. 15) • Çözüm PDF S. 61 (Kitap S. 55)</span>
   </div>
   <div class="aufgabe-prompt">
@@ -346,7 +346,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
         <li>\(n = -1\) (kırmızı, merkez \(-0.75F\)): \(-r_1 + F = +0.25F = +\frac{F}{4}\) (<strong>İÇERİDE!</strong>), \(-r_1 - F = -1.75F\) (dışarıda).</li>
         <li>\(n = +2\) (mor, merkez \(+1.50F\)): \(2r_1 - F = +0.50F = +\frac{F}{2}\) (<strong>İÇERİDE!</strong>), \(2r_1 + F = +2.50F\) (dışarıda).</li>
         <li>\(n = -2\) (kahverengi/turuncu, merkez \(-1.50F\)): \(-2r_1 + F = -0.50F = -\frac{F}{2}\) (<strong>İÇERİDE!</strong>), \(-2r_1 - F = -2.50F\) (dışarıda).</li>
-        <li>\(n = \pm 3\) (merkez \(\pm 2.25F\)): \(\pm(3r_1 - F) = \pm 1.25F \implies 1.25F &gt; 1.2F\) (<strong>kıl payı DIŞARIDA!</strong>).</li>
+        <li>\(n = \pm 3\) (merkez \(\pm 2.25F\)): \(\pm(3r_1 - F) = \pm 1.25F \implies 1.25F > 1.2F\) (<strong>kıl payı DIŞARIDA!</strong>).</li>
       </ul>
       <p>Filtre çıkış spektrumu üç simetrik darbe çifti içerir: \(\pm\frac{F}{4}\), \(\pm\frac{F}{2}\) ve \(\pm F\) (her birinin ağırlığı \(\frac{1}{2T}\)). Ters Fourier dönüşümüyle her \(\frac{1}{2T}[\delta(f-f_0)+\delta(f+f_0)]\) çifti \(\frac{1}{T}\cos(2\pi f_0 t)\) verir:</p>
       \[ g_1(t) = \frac{1}{T}\left[\cos\!\left(2\pi \frac{F}{4} t\right) + \cos\!\left(2\pi \frac{F}{2} t\right) + \cos(2\pi F t)\right] \]
@@ -359,22 +359,22 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
         <li>\(n = 0\): \(\pm F = \pm 1.00F\) \(\implies\) <strong>İÇERİDE!</strong></li>
         <li>\(n = +1\): \(r_2 - F = +0.25F = +\frac{F}{4}\) (<strong>İÇERİDE!</strong>), \(r_2 + F = +2.25F\) (dışarıda).</li>
         <li>\(n = -1\): \(-r_2 + F = -0.25F = -\frac{F}{4}\) (<strong>İÇERİDE!</strong>), \(-r_2 - F = -2.25F\) (dışarıda).</li>
-        <li>\(n = \pm 2\): \(\pm(2r_2 - F) = \pm 1.50F &gt; 1.2F\) (dışarıda).</li>
+        <li>\(n = \pm 2\): \(\pm(2r_2 - F) = \pm 1.50F > 1.2F\) (dışarıda).</li>
       </ul>
       \[ g_2(t) = \frac{1}{T}\left[\cos\!\left(2\pi \frac{F}{4} t\right) + \cos(2\pi F t)\right] \]
       <p><strong>Durum 3: \(r_3 = \frac{9}{4}F = 2.25F\):</strong></p>
       <ul>
         <li>\(n = 0\): \(\pm F = \pm 1.00F\) \(\implies\) <strong>İÇERİDE!</strong></li>
-        <li>\(n = \pm 1\): \(\pm(r_3 - F) = \pm(2.25F - F) = \pm 1.25F &gt; 1.2F\) \(\implies\) <strong>DIŞARIDA!</strong></li>
+        <li>\(n = \pm 1\): \(\pm(r_3 - F) = \pm(2.25F - F) = \pm 1.25F > 1.2F\) \(\implies\) <strong>DIŞARIDA!</strong></li>
       </ul>
       \[ g_3(t) = \frac{1}{T}\cos(2\pi F t) \]
       <div class="why-note"><strong>Neden bu adımı yaptık?</strong> \(r_3 = 2.25F\) hızında en yakın sahte darbe \(1.25F\) konumuna itildiği için \(f_{\mathrm{g}} = 1.2F\) penceresinin dışında kalır ve çıkışta yalnızca özgün kosinüs (ölçek \(1/T\) ile) elde edilir.</div>
     </div>
 
     <div class="step-item" data-step-title="Adım 4 (c): Hatasız yeniden oluşturma için minimum r sınırını bul">
-      <p>Özgün darbe çifti \(\pm F\) zaten \(|F| &lt; 1.2F\) olduğu için geçirme bandının içindedir. İçeri sızabilecek <strong>en yakın</strong> sahte (alias) Dirac darbeleri \(n = \pm 1\) kopyalarının \(\pm(r - F)\) konumlarındaki darbeleridir. Bu darbelerin kesin olarak filtre dışında kalması için:</p>
-      \[ r - F &gt; f_{\mathrm{g}} = 1.2F \implies r &gt; 1.2F + F \implies \boxed{r &gt; 2.2F} \]
-      <div class="why-note"><strong>Neden bu adımı yaptık?</strong> Eğer filtre tam \(f_{\mathrm{g}} = F\) noktasından kesseydi \(r &gt; 2F\) yeterdi; ancak filtre \(1.2F\)'ye kadar açık olduğu için \(F\) ile \(1.2F\) arasındaki boşluğa alias darbesi girmemesi adına örnekleme hızını \(0.2F\) daha artırmak zorundayız.</div>
+      <p>Özgün darbe çifti \(\pm F\) zaten \(|F| < 1.2F\) olduğu için geçirme bandının içindedir. İçeri sızabilecek <strong>en yakın</strong> sahte (alias) Dirac darbeleri \(n = \pm 1\) kopyalarının \(\pm(r - F)\) konumlarındaki darbeleridir. Bu darbelerin kesin olarak filtre dışında kalması için:</p>
+      \[ r - F > f_{\mathrm{g}} = 1.2F \implies r > 1.2F + F \implies \boxed{r > 2.2F} \]
+      <div class="why-note"><strong>Neden bu adımı yaptık?</strong> Eğer filtre tam \(f_{\mathrm{g}} = F\) noktasından kesseydi \(r > 2F\) yeterdi; ancak filtre \(1.2F\)'ye kadar açık olduğu için \(F\) ile \(1.2F\) arasındaki boşluğa alias darbesi girmemesi adına örnekleme hızını \(0.2F\) daha artırmak zorundayız.</div>
     </div>
   </div>
 
@@ -476,11 +476,11 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
 
   <div class="plaus-box">
     <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
-    <p>\(r_1 &lt; r_2 &lt; r_3\) hızı arttıkça kopyalar birbirinden uzaklaşır: önce 2 alias çifti (\(\pm F/4, \pm F/2\)), sonra 1 alias çifti (\(\pm F/4\)), sonunda \(r_3 = 2.25F &gt; 2.2F\) ile 0 alias kalır! Ayrıca \(r_3 = 2.25F\) değerinin c) şıkkında bulduğumuz \(r &gt; 2.2F\) sınırını kıl payı aşması iki şıkkın kendi kendini doğruladığını gösterir.</p>
+    <p>\(r_1 < r_2 < r_3\) hızı arttıkça kopyalar birbirinden uzaklaşır: önce 2 alias çifti (\(\pm F/4, \pm F/2\)), sonra 1 alias çifti (\(\pm F/4\)), sonunda \(r_3 = 2.25F > 2.2F\) ile 0 alias kalır! Ayrıca \(r_3 = 2.25F\) değerinin c) şıkkında bulduğumuz \(r > 2.2F\) sınırını kıl payı aşması iki şıkkın kendi kendini doğruladığını gösterir.</p>
   </div>
   <div class="trap-box">
-    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): \(r &gt; 2F\) Yazıp Geçme!</div>
-    <p>Nyquist teoremi \(r &gt; 2F\) der ama bu yalnızca <strong>kesim frekansı tam \(f_{\mathrm{g}} = F\)</strong> seçilen ideal filtre için geçerlidir! Filtre \(f_{\mathrm{g}} = 1.2F\) olarak sabit verildiyse mutlaka \(r - F &gt; f_{\mathrm{g}} \implies r &gt; 2.2F\) eşitsizliğini kur!</p>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): \(r > 2F\) Yazıp Geçme!</div>
+    <p>Nyquist teoremi \(r > 2F\) der ama bu yalnızca <strong>kesim frekansı tam \(f_{\mathrm{g}} = F\)</strong> seçilen ideal filtre için geçerlidir! Filtre \(f_{\mathrm{g}} = 1.2F\) olarak sabit verildiyse mutlaka \(r - F > f_{\mathrm{g}} \implies r > 2.2F\) eşitsizliğini kur!</p>
   </div>
 </article>
 
@@ -523,7 +523,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
           \[ f_2 \le r - f_{\mathrm{g}} \implies r \ge f_2 + f_{\mathrm{g}} \implies \boxed{r_{\min} = f_2 + f_{\mathrm{g}}} \]
         </li>
       </ol>
-      <div class="why-note"><strong>Neden bu adımı yaptık?</strong> Gerçek analog filtreler aniden dikey inemediğinden (\(f_2 &gt; f_1\)), \(f_{\mathrm{g}}\) ile \(r - f_{\mathrm{g}}\) arasında en az \(f_2 - f_1\) genişliğinde bir geçiş koridoru açmak için aşırı örnekleme (<span class="de-term" data-tr="Aşırı örnekleme — Nyquist hızından daha yüksek hızda örnekleme">Überabtastung</span>) yaparız.</div>
+      <div class="why-note"><strong>Neden bu adımı yaptık?</strong> Gerçek analog filtreler aniden dikey inemediğinden (\(f_2 > f_1\)), \(f_{\mathrm{g}}\) ile \(r - f_{\mathrm{g}}\) arasında en az \(f_2 - f_1\) genişliğinde bir geçiş koridoru açmak için aşırı örnekleme (<span class="de-term" data-tr="Aşırı örnekleme — Nyquist hızından daha yüksek hızda örnekleme">Überabtastung</span>) yaparız.</div>
     </div>
   </div>
 
@@ -604,7 +604,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
 
     <div class="step-item" data-step-title="Adım 1: Özgün sinyalin Fourier dönüşümünü yaz">
       <p>Temel Fourier çifti \(2f_{\mathrm{g}}\operatorname{si}(2\pi f_{\mathrm{g}} t) \fcorr \operatorname{rect}\!\left(\frac{f}{2f_{\mathrm{g}}}\right)\) gereği:</p>
-      \[ S(f) = \operatorname{rect}\!\left(\frac{f}{2f_{\mathrm{g}}}\right) = \begin{cases} 1, & |f| &lt; f_{\mathrm{g}} \\ 0, & |f| &gt; f_{\mathrm{g}} \end{cases} \]
+      \[ S(f) = \operatorname{rect}\!\left(\frac{f}{2f_{\mathrm{g}}}\right) = \begin{cases} 1, & |f| < f_{\mathrm{g}} \\ 0, & |f| > f_{\mathrm{g}} \end{cases} \]
       <div class="why-note"><strong>Neden bu adımı yaptık?</strong> Spektrum \([-f_{\mathrm{g}}, +f_{\mathrm{g}}]\) aralığında genişliği \(2f_{\mathrm{g}}\) ve yüksekliği \(1\) olan saf bir dikdörtgendir; kesim frekansı tam \(f_{\mathrm{g}}\)'dir.</div>
     </div>
 
@@ -726,11 +726,11 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
       \]
       <p>Burada \(\frac{1}{T}\) ile \(T\) çarpılıp tam \(1\) olur! Taban bantta (\(|f| \le f_{\mathrm{g}} = \frac{1}{2T}\)) yalnızca \(n=0\) kopyası bulunduğu için:</p>
       \[ S_{\mathrm{Tre}}(f) = S(f)\cdot \operatorname{si}(\pi f T) \qquad (|f| \le f_{\mathrm{g}}) \]
-      <div class="why-note"><strong>Neden bu adımı yaptık?</strong> \(S_{\mathrm{Tre}}(f)\)'nin iki kusurunu açıkça gördük: (1) \(|f| &gt; f_{\mathrm{g}}\) bölgesinde tamamen sönmemiş yüksek frekanslı yan kopyalar kalır, (2) \(|f| \le f_{\mathrm{g}}\) içinde özgün \(S(f)\) spektrumu \(\operatorname{si}(\pi f T)\) çarpanıyla bükülür.</div>
+      <div class="why-note"><strong>Neden bu adımı yaptık?</strong> \(S_{\mathrm{Tre}}(f)\)'nin iki kusurunu açıkça gördük: (1) \(|f| > f_{\mathrm{g}}\) bölgesinde tamamen sönmemiş yüksek frekanslı yan kopyalar kalır, (2) \(|f| \le f_{\mathrm{g}}\) içinde özgün \(S(f)\) spektrumu \(\operatorname{si}(\pi f T)\) çarpanıyla bükülür.</div>
     </div>
 
     <div class="step-item" data-step-title="Adım 3 (b): Hatasız yeniden oluşturma ve denkleştirme filtresi H(f)">
-      <p>Önce \(|f| &gt; f_{\mathrm{g}}\) bölgesindeki tüm yan kopyaları ideal alçak geçiren \(\operatorname{rect}\!\left(\frac{f}{2f_{\mathrm{g}}}\right)\) ile keselim, ardından taban banttaki \(\operatorname{si}(\pi f T)\) bükülmesini tersine çevirmek için \(H(f)\) ile çarpalım:</p>
+      <p>Önce \(|f| > f_{\mathrm{g}}\) bölgesindeki tüm yan kopyaları ideal alçak geçiren \(\operatorname{rect}\!\left(\frac{f}{2f_{\mathrm{g}}}\right)\) ile keselim, ardından taban banttaki \(\operatorname{si}(\pi f T)\) bükülmesini tersine çevirmek için \(H(f)\) ile çarpalım:</p>
       \[ S_{\mathrm{Tre}}(f)\cdot H(f) \stackrel{!}{=} S(f) \]
       <p>Taban bantta \(S_{\mathrm{Tre}}(f) = S(f)\operatorname{si}(\pi f T)\) olduğuna göre her iki tarafı \(\operatorname{si}(\pi f T)\) ile bölüp yalnızca \(|f| \le f_{\mathrm{g}}\) aralığını geçiririz:</p>
       \[ \boxed{H(f) = \frac{1}{\operatorname{si}(\pi f T)} \cdot \operatorname{rect}\!\left(\frac{f}{2f_{\mathrm{g}}}\right)} \]
@@ -825,7 +825,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
 
   <div class="plaus-box">
     <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
-    <p>DC'de (\(f=0\)) \(\operatorname{si}(0)=1 \implies H_{\mathrm{R}}(0)=0\) (geri besleme yok, kazanç \(1\)). Geçirme bandı kenarı \(f=f_{\mathrm{g}}=\frac{1}{2T}\)'de \(H_{\mathrm{R}}(f_{\mathrm{g}}) = 1 - \frac{2}{\pi} \approx 0.363 &lt; 1\) olduğundan döngü kazancı daima \(1\)'den küçüktür ve pozitif geri besleme <strong>kararlı</strong> kalır: \(\frac{1}{1 - 0.363} \approx 1.571 = \frac{\pi}{2}\)!</p>
+    <p>DC'de (\(f=0\)) \(\operatorname{si}(0)=1 \implies H_{\mathrm{R}}(0)=0\) (geri besleme yok, kazanç \(1\)). Geçirme bandı kenarı \(f=f_{\mathrm{g}}=\frac{1}{2T}\)'de \(H_{\mathrm{R}}(f_{\mathrm{g}}) = 1 - \frac{2}{\pi} \approx 0.363 < 1\) olduğundan döngü kazancı daima \(1\)'den küçüktür ve pozitif geri besleme <strong>kararlı</strong> kalır: \(\frac{1}{1 - 0.363} \approx 1.571 = \frac{\pi}{2}\)!</p>
   </div>
   <div class="trap-box">
     <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): Geri Besleme İşaretine Dikkat!</div>
@@ -849,8 +849,8 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
     <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değerleri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">(a) \(n=0, \pm 1, \pm 2\) için \(nr \pm F\) konumlarını hesapla ve hangilerinin \([-1.1F, +1.1F]\) içine düştüğünü işaretle. (b) İlk spektral kopyanın sol kenarı \(r - f_{\mathrm{g}}\) en az \(f_2\) olmalıdır.</div>
-  <div class="hint-panel" data-hint-panel="2">(a) \(S_{\mathrm{a}}(f) = \frac{1}{2T}\sum [\delta(f-(nr-F))+\delta(f-(nr+F))]\) ve alias sınır koşulu \(r - F &gt; f_{\mathrm{g}}\). (b) \(r_{\min} = f_2 + f_{\mathrm{g}}\). (c) \(\operatorname{si}(x) = \frac{\sin x}{x}\) ve \(H_{\mathrm{R}}(f) = 1 - \operatorname{si}(\pi f T)\).</div>
-  <div class="hint-panel" data-hint-panel="3">Kontrol değerleri: (a) \(r_1 - F = +0.75F\) içeride, \(r_{\min} &gt; 21\,\mathrm{kHz}\). (b) \(r_{\min} = 15\,\mathrm{kHz}\). (c) \(\operatorname{si}(\pi/4) = \frac{2\sqrt{2}}{\pi} \approx 0.9003\).</div>
+  <div class="hint-panel" data-hint-panel="2">(a) \(S_{\mathrm{a}}(f) = \frac{1}{2T}\sum [\delta(f-(nr-F))+\delta(f-(nr+F))]\) ve alias sınır koşulu \(r - F > f_{\mathrm{g}}\). (b) \(r_{\min} = f_2 + f_{\mathrm{g}}\). (c) \(\operatorname{si}(x) = \frac{\sin x}{x}\) ve \(H_{\mathrm{R}}(f) = 1 - \operatorname{si}(\pi f T)\).</div>
+  <div class="hint-panel" data-hint-panel="3">Kontrol değerleri: (a) \(r_1 - F = +0.75F\) içeride, \(r_{\min} > 21\,\mathrm{kHz}\). (b) \(r_{\min} = 15\,\mathrm{kHz}\). (c) \(\operatorname{si}(\pi/4) = \frac{2\sqrt{2}}{\pi} \approx 0.9003\).</div>
 
   <details class="sol-box">
     <summary>✓ Adım Adım Tam Çözümü Göster (Pratik 17)</summary>
@@ -860,12 +860,12 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
         <li>\(n=0\): \(\pm F = \pm 1.00F\) (\(|f| \le 1.1F\) içinde ✓)</li>
         <li>\(n=+1\): \(r - F = +0.75F = +\frac{3}{4}F\) (içinde ✓), \(r + F = +2.75F\) (dışında)</li>
         <li>\(n=-1\): \(-r + F = -0.75F = -\frac{3}{4}F\) (içinde ✓), \(-r - F = -2.75F\) (dışında)</li>
-        <li>\(n=\pm 2\): \(\pm(2r - F) = \pm 2.50F &gt; 1.1F\) (dışında)</li>
+        <li>\(n=\pm 2\): \(\pm(2r - F) = \pm 2.50F > 1.1F\) (dışında)</li>
       </ul>
       \[ g(t) = \frac{1}{T}\left[\cos\!\left(2\pi\cdot\frac{3}{4}F t\right) + \cos(2\pi F t)\right] \quad \big(7.5\,\mathrm{kHz} \text{ alias} + 10\,\mathrm{kHz} \text{ özgün}\big) \]
-      <p>Hatasız yeniden oluşturma sınırı: \(r - F &gt; f_{\mathrm{g}} = 1.1F \implies r &gt; 2.1F = 21\,\mathrm{kHz}\).</p>
+      <p>Hatasız yeniden oluşturma sınırı: \(r - F > f_{\mathrm{g}} = 1.1F \implies r > 2.1F = 21\,\mathrm{kHz}\).</p>
       <p><strong>b)</strong> \(f_1 = f_{\mathrm{g}} = 6\,\mathrm{kHz}\) şartı sağlanıyor. Durdurma kenarı şartı:</p>
-      \[ r_{\min} = f_2 + f_{\mathrm{g}} = 9\,\mathrm{kHz} + 6\,\mathrm{kHz} = 15\,\mathrm{kHz} \quad (&gt; r_{\mathrm{N}} = 12\,\mathrm{kHz}) \]
+      \[ r_{\min} = f_2 + f_{\mathrm{g}} = 9\,\mathrm{kHz} + 6\,\mathrm{kHz} = 15\,\mathrm{kHz} \quad (> r_{\mathrm{N}} = 12\,\mathrm{kHz}) \]
       <p><strong>c)</strong> \(f = \frac{1}{4T} \implies \pi f T = \frac{\pi}{4}\):</p>
       \[ \operatorname{si}\!\left(\frac{\pi}{4}\right) = \frac{\sin(\pi/4)}{\pi/4} = \frac{\sqrt{2}/2}{\pi/4} = \frac{2\sqrt{2}}{\pi} \approx 0.9003 \]
       \[ H_{\mathrm{R}}\!\left(\frac{1}{4T}\right) = 1 - \operatorname{si}\!\left(\frac{\pi}{4}\right) = 1 - \frac{2\sqrt{2}}{\pi} \approx 0.0997 \]
@@ -1256,7 +1256,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
     <div class="step-item" data-step-title="Adım 2: Örtüşme toplamı ile yamuğun 4 bölgesini çıkar">
       <p>Konvolüsyon tanımı: \(g(n) = \sum_{m=-\infty}^{\infty} s_1(m)\,s_2(n - m)\). Her iki dizi kendi aralığında \(1\) olduğuna göre \(g(n)\), hem \(-2 \le m \le 2\) hem de \(-5 \le n - m \le 5 \iff n - 5 \le m \le n + 5\) şartlarını birlikte sağlayan tam sayı \(m\)'lerin adedidir!</p>
       <ol>
-        <li><strong>Sıfır bölgesi (\(|n| &gt; M_1 + M_2 = 7\)):</strong> İki aralık hiç kesişmez \(\implies g(n) = 0\).</li>
+        <li><strong>Sıfır bölgesi (\(|n| > M_1 + M_2 = 7\)):</strong> İki aralık hiç kesişmez \(\implies g(n) = 0\).</li>
         <li><strong>Yükselen kenar (\(-7 \le n \le -3\)):</strong> \(n=-7\)'de yalnızca \(m=-2\) çakışır (\(g(-7)=1\)); \(n\) her \(1\) arttığında \(1\) yeni örnek eklenir:
           \[ g(-7)=1,\quad g(-6)=2,\quad g(-5)=3,\quad g(-4)=4,\quad g(-3)=5 \]
         </li>
@@ -1506,14 +1506,14 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   <ol>
     <li><strong>Blok Şemadan Fark Denklemini Oku:</strong> Çıkış \(g(n)\)'yi yalnız bırak. \(\delta(n-1)\) kutusundan geçen her sinyal \(1\) adım gecikir (\(x(n) \to x(n-1)\)).</li>
     <li><strong>FIR ve IIR Parçalarını Ayır:</strong> \(g(n) = \underbrace{\sum a_q s(n-q)}_{\text{FIR (ileri besleme)}} + \underbrace{\sum b_p g(n-p)}_{\text{IIR (geri besleme)}}\).</li>
-    <li><strong>İmpuls Cevabını Bul (\(s(n)=\delta(n)\), nedensel: \(n&lt;0\) için \(h(n)=0\)):</strong>
+    <li><strong>İmpuls Cevabını Bul (\(s(n)=\delta(n)\), nedensel: \(n<0\) için \(h(n)=0\)):</strong>
       <ul>
         <li>1. derece saf IIR \(g(n) = b\,g(n-1) + s(n) \implies h(n) = b^n \varepsilon(n)\).</li>
         <li>Karma FIR + IIR (4.12): Kaskad olarak ayır \(\implies h(n) = h_{\text{FIR}}(n) * h_{\text{IIR}}(n)\). İlk birkaç \(n=0,1,2,3\) değerini doğrudan fark denkleminden yerine koyarak sağlamasını yap!</li>
       </ul>
     </li>
     <li><strong>Ters Filtre Numarası (4.10):</strong> \(\varepsilon(n) = \delta(n) + \varepsilon(n-1)\) ayrışımıyla \(h(n) - b h(n-1) = \delta(n) \implies h_1(n) = \delta(n) - b\delta(n-1)\).</li>
-    <li><strong>Nedensellik &amp; BIBO Kararlılık:</strong> \(h(n)=0\;(\forall n&lt;0) \iff\) nedensel (kausal). \(\sum_{n=-\infty}^{\infty}|h(n)| &lt; \infty \iff\) BIBO-kararlı (amplitudenstabil); 1. derece IIR'de bu tam olarak \(|b| &lt; 1\) demektir!</li>
+    <li><strong>Nedensellik &amp; BIBO Kararlılık:</strong> \(h(n)=0\;(\forall n<0) \iff\) nedensel (kausal). \(\sum_{n=-\infty}^{\infty}|h(n)| < \infty \iff\) BIBO-kararlı (amplitudenstabil); 1. derece IIR'de bu tam olarak \(|b| < 1\) demektir!</li>
   </ol>
 </div>
 
@@ -1543,7 +1543,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
     </div>
 
     <div class="step-item" data-step-title="Adım 2 (a): s(n) = δ(n) için impuls cevabını adım adım hesapla">
-      <p>Sistem nedensel ve başlangıçta durgun (\(g(n)=0,\; n&lt;0\)) kabul edilir:</p>
+      <p>Sistem nedensel ve başlangıçta durgun (\(g(n)=0,\; n<0\)) kabul edilir:</p>
       <ul>
         <li>\(n = 0\): \(g(0) = \delta(0 - 1) + g(-1) = \delta(-1) + 0 = 0 + 0 = 0\) <strong>(Sıfır olduğuna dikkat!)</strong></li>
         <li>\(n = 1\): \(g(1) = \delta(1 - 1) + g(0) = \delta(0) + 0 = 1 + 0 = 1\)</li>
@@ -1557,12 +1557,12 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
     <div class="step-item" data-step-title="Adım 3 (b): s(n) = ε(n) için basamak cevabını (Sprungantwort) hesapla">
       <p>Şimdi \(s(n) = \varepsilon(n)\) koyup tek tek ilerleyelim:</p>
       <ul>
-        <li>\(n &lt; 0\): \(g(n) = 0\)</li>
+        <li>\(n < 0\): \(g(n) = 0\)</li>
         <li>\(n = 0\): \(g(0) = \varepsilon(-1) + g(-1) = 0 + 0 = 0\)</li>
         <li>\(n = 1\): \(g(1) = \varepsilon(0) + g(0) = 1 + 0 = 1\)</li>
         <li>\(n = 2\): \(g(2) = \varepsilon(1) + g(1) = 1 + 1 = 2\)</li>
         <li>\(n = 3\): \(g(3) = \varepsilon(2) + g(2) = 1 + 2 = 3\)</li>
-        <li>Genel olarak tüm \(n \ge 0\) için \(g(n) = n\), \(n &lt; 0\) için \(0\):</li>
+        <li>Genel olarak tüm \(n \ge 0\) için \(g(n) = n\), \(n < 0\) için \(0\):</li>
       </ul>
       \[ \boxed{s(n) = \varepsilon(n) \implies g(n) = n\cdot \varepsilon(n)} \qquad (\text{Sprungantwort}) \]
       <div class="why-note"><strong>Neden bu adımı yaptık?</strong> Konvolüsyonla da doğrulanır: \(g(n) = \varepsilon(n)*\varepsilon(n-1) = \sum_{k=0}^{n-1} 1 = n\) (\(n\ge 1\)) ve \(n=0\)'da \(0\), yani tam \(n\,\varepsilon(n)\) (çünkü \(n=0\)'da \(0\cdot 1 = 0\))!</div>
@@ -1695,12 +1695,12 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
       <p>a) şıkkındaki \(h(n) = \delta(n) + \frac{1}{5}h(n - 1)\) özdeşliğinde \(\delta(n)\) yerine genel giriş \(s(n)\), \(h(n)\) yerine çıkış \(g(n)\) yazdığımızda 1. derece IIR fark denklemi çıkar (Kitap Gl. 4.33):</p>
       \[ g(n) = s(n) + \frac{1}{5}\,g(n - 1) \iff h(n) = \sum_{k=0}^{\infty}\left(\frac{1}{5}\right)^k \delta(n - k) \]
       <ul>
-        <li><strong>Nedensellik (Kausalität):</strong> Tüm \(n &lt; 0\) için \(h(n) = 0 \implies\) <strong>kausal (nedensel)</strong>.</li>
+        <li><strong>Nedensellik (Kausalität):</strong> Tüm \(n < 0\) için \(h(n) = 0 \implies\) <strong>kausal (nedensel)</strong>.</li>
         <li><strong>BIBO Kararlılığı (Amplitudenstabilität):</strong> Geometrik seriyle mutlak toplamı hesaplayalım:
-          \[ \sum_{n=-\infty}^{\infty} |h(n)| = \sum_{n=0}^{\infty} \left(\frac{1}{5}\right)^n = \frac{1}{1 - \frac{1}{5}} = \frac{1}{\frac{4}{5}} = \frac{5}{4} = 1.25 &lt; \infty \implies \textbf{amplitudenstabil!} \]
+          \[ \sum_{n=-\infty}^{\infty} |h(n)| = \sum_{n=0}^{\infty} \left(\frac{1}{5}\right)^n = \frac{1}{1 - \frac{1}{5}} = \frac{1}{\frac{4}{5}} = \frac{5}{4} = 1.25 < \infty \implies \textbf{amplitudenstabil!} \]
         </li>
       </ul>
-      <div class="why-note"><strong>Neden bu adımı yaptık?</strong> Geri besleme katsayısı \(\left|\frac{1}{5}\right| &lt; 1\) olduğu için her döngüde yankı 5 kat küçülür ve toplam enerji sonlu kalır.</div>
+      <div class="why-note"><strong>Neden bu adımı yaptık?</strong> Geri besleme katsayısı \(\left|\frac{1}{5}\right| < 1\) olduğu için her döngüde yankı 5 kat küçülür ve toplam enerji sonlu kalır.</div>
     </div>
   </div>
 
@@ -1781,9 +1781,9 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
     </div>
 
     <div class="step-item" data-step-title="Adım 1: Girişe s(n) = δ(n) ver ve nedensellik şartını uygula">
-      <p>İmpuls cevabı \(h(n)\), girişe \(s(n) = \delta(n)\) verildiğindeki çıkıştır. Sistem nedensel olduğundan \(n &lt; 0\) için \(h(n) = 0\)'dır:</p>
+      <p>İmpuls cevabı \(h(n)\), girişe \(s(n) = \delta(n)\) verildiğindeki çıkıştır. Sistem nedensel olduğundan \(n < 0\) için \(h(n) = 0\)'dır:</p>
       \[ h(n) = \frac{1}{4}\,h(n - 1) + \delta(n) \]
-      <div class="why-note"><strong>Neden bu adımı yaptık?</strong> \(h(-1) = 0\) başlangıç koşulunu bilmeden özyinelemeyi başlatamayız; "kausal" kelimesi tam olarak tüm \(n &lt; 0\) için \(h(n) = 0\) olduğunu garanti eder.</div>
+      <div class="why-note"><strong>Neden bu adımı yaptık?</strong> \(h(-1) = 0\) başlangıç koşulunu bilmeden özyinelemeyi başlatamayız; "kausal" kelimesi tam olarak tüm \(n < 0\) için \(h(n) = 0\) olduğunu garanti eder.</div>
     </div>
 
     <div class="step-item" data-step-title="Adım 2: Özyinelemeyi n = 0, 1, 2, 3 için tek tek aç ve kapalı formu kur">
@@ -1795,13 +1795,13 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
       </ul>
       <p>Genel kapalı ifade (her \(n \in \mathbb{Z}\) için \(\varepsilon(n)\) ile tek satırda):</p>
       \[ \boxed{h(n) = \sum_{k=0}^{\infty}\left(\frac{1}{4}\right)^k \delta(n - k) = \left(\frac{1}{4}\right)^n \varepsilon(n)} \]
-      <div class="why-note"><strong>Neden bu adımı yaptık?</strong> \(\varepsilon(n)\) çarpanı \(n &lt; 0\) değerlerini otomatik sıfırlarken \(n \ge 0\) için tam \(\left(\frac{1}{4}\right)^n\) geometrik sönümünü verir.</div>
+      <div class="why-note"><strong>Neden bu adımı yaptık?</strong> \(\varepsilon(n)\) çarpanı \(n < 0\) değerlerini otomatik sıfırlarken \(n \ge 0\) için tam \(\left(\frac{1}{4}\right)^n\) geometrik sönümünü verir.</div>
     </div>
   </div>
 
   <div class="plaus-box">
     <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
-    <p>Denklemde yerine koyalım: \(h(n) - \frac{1}{4}h(n-1) = \left(\frac{1}{4}\right)^n[\delta(n)+\varepsilon(n-1)] - \frac{1}{4}\left(\frac{1}{4}\right)^{n-1}\varepsilon(n-1) = \delta(n)\) ✓! Ayrıca \(\sum_{n=0}^{\infty}|h(n)| = \frac{1}{1 - 1/4} = \frac{4}{3} &lt; \infty \implies\) BIBO-kararlı.</p>
+    <p>Denklemde yerine koyalım: \(h(n) - \frac{1}{4}h(n-1) = \left(\frac{1}{4}\right)^n[\delta(n)+\varepsilon(n-1)] - \frac{1}{4}\left(\frac{1}{4}\right)^{n-1}\varepsilon(n-1) = \delta(n)\) ✓! Ayrıca \(\sum_{n=0}^{\infty}|h(n)| = \frac{1}{1 - 1/4} = \frac{4}{3} < \infty \implies\) BIBO-kararlı.</p>
   </div>
 </article>
 
@@ -1864,7 +1864,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
         <li>\(n=4\): \(h(4) = 0 + 0 + 2(12) = 24\) &emsp; (Formül: \(2^4\cdot\frac{3}{2} = 24\) ✓)</li>
       </ul>
       <p><strong>Kararlılık:</strong> \(n \ge 2\) için \(h(n) = \frac{3}{2}\cdot 2^n \to \infty\) olduğu için \(\sum_{n=0}^{\infty}|h(n)| = \infty \implies\) <strong>nicht amplitudenstabil (BIBO-KARARSIZ!)</strong></p>
-      <div class="why-note"><strong>Neden bu adımı yaptık?</strong> Geri besleme çarpanı \(|b| = 2 &gt; 1\) olduğu için çıkış her adımda ikiye katlanarak patlar; tek bir \(\delta(n)\) darbesi bile sistemi sonsuza götürür!</div>
+      <div class="why-note"><strong>Neden bu adımı yaptık?</strong> Geri besleme çarpanı \(|b| = 2 > 1\) olduğu için çıkış her adımda ikiye katlanarak patlar; tek bir \(\delta(n)\) darbesi bile sistemi sonsuza götürür!</div>
     </div>
   </div>
 
@@ -1972,7 +1972,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
   <div class="hint-panel" data-hint-panel="1">Önce \(g(n)\)'yi yalnız bırak: \(g(n) = s(n) - 3s(n-1) - \frac{1}{3}g(n-1)\). Geri besleme katsayısının <strong>negatif</strong> (\(b = -\frac{1}{3}\)) olduğuna dikkat et!</div>
   <div class="hint-panel" data-hint-panel="2">\(h_1(n) = \delta(n) - 3\delta(n-1)\) ve \(h_2(n) = \left(-\frac{1}{3}\right)^n \varepsilon(n)\) yazıp \(h = h_1 * h_2\) al. \(\left(-\frac{1}{3}\right)^{n-1} = -3\left(-\frac{1}{3}\right)^n\) özdeşliğini kullan!</div>
-  <div class="hint-panel" data-hint-panel="3">Ara kontrol: \(h(0) = 1\), \(h(1) = -\frac{10}{3}\), \(h(2) = +\frac{10}{9}\). Mutlak değer toplamı \(\sum_{n=0}^{\infty}|h(n)| = 6 &lt; \infty\)!</div>
+  <div class="hint-panel" data-hint-panel="3">Ara kontrol: \(h(0) = 1\), \(h(1) = -\frac{10}{3}\), \(h(2) = +\frac{10}{9}\). Mutlak değer toplamı \(\sum_{n=0}^{\infty}|h(n)| = 6 < \infty\)!</div>
 
   <details class="sol-box">
     <summary>✓ Adım Adım Tam Çözümü Göster (Pratik 19)</summary>
@@ -1987,7 +1987,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
       \]
       <p>Özyineleme kontrolü: \(h(0)=1\); \(h(1) = -3 - \frac{1}{3}(1) = -\frac{10}{3}\); \(h(2) = -\frac{1}{3}\left(-\frac{10}{3}\right) = +\frac{10}{9}\) — kapalı formülle tam uyumlu ✓!</p>
       <p><strong>b) BIBO Kararlılığı:</strong></p>
-      \[ \sum_{n=0}^{\infty} |h(n)| = |h(0)| + \sum_{n=1}^{\infty} 10\left(\frac{1}{3}\right)^n = 1 + 10\cdot\frac{\frac{1}{3}}{1 - \frac{1}{3}} = 1 + 10\cdot\frac{1}{2} = 6 &lt; \infty \implies \textbf{BIBO-kararlı!} \]
+      \[ \sum_{n=0}^{\infty} |h(n)| = |h(0)| + \sum_{n=1}^{\infty} 10\left(\frac{1}{3}\right)^n = 1 + 10\cdot\frac{\frac{1}{3}}{1 - \frac{1}{3}} = 1 + 10\cdot\frac{1}{2} = 6 < \infty \implies \textbf{BIBO-kararlı!} \]
       <p><strong>c) IIR Ters Filtre:</strong> \(b = -\frac{1}{3}\) olduğundan \(h_{\mathrm{IIR}}(n) - b h_{\mathrm{IIR}}(n-1) = h_{\mathrm{IIR}}(n) + \frac{1}{3}h_{\mathrm{IIR}}(n-1) = \delta(n) \implies h_{\mathrm{inv}}(n) = \delta(n) + \frac{1}{3}\delta(n - 1)\).</p>
     </div>
   </details>
@@ -2002,7 +2002,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   <ol>
     <li><strong>Tanım Denklemini Yaz (Gl. 4.38):</strong> \(S_{\mathrm{a}}(f) = \sum_{n=-\infty}^{\infty} s(n)\,e^{-j2\pi f n}\).</li>
     <li><strong>Sonlu \(\delta\) Toplamlarında Doğrudan Yerine Koy:</strong> \(\delta(n - n_0) \fcorr e^{-j2\pi f n_0}\) kuralını her terime uygula; simetrik çiftleri Euler ile \(2\cos(\cdot)\) veya \(2j\sin(\cdot)\)'e topla!</li>
-    <li><strong>Üstel Dizilerde Geometrik Seri Kur:</strong> Tek taraflı \(a^n\varepsilon(n)\) için \(q = a e^{-j2\pi f}\) (\(|q|=|a|&lt;1\)) ile \(\frac{1}{1 - a e^{-j2\pi f}}\). Çift taraflı \(a^{|n|}\) için toplamı mutlaka \(n \ge 0\) ve \(n \le -1\) diye ikiye böl!</li>
+    <li><strong>Üstel Dizilerde Geometrik Seri Kur:</strong> Tek taraflı \(a^n\varepsilon(n)\) için \(q = a e^{-j2\pi f}\) (\(|q|=|a|<1\)) ile \(\frac{1}{1 - a e^{-j2\pi f}}\). Çift taraflı \(a^{|n|}\) için toplamı mutlaka \(n \ge 0\) ve \(n \le -1\) diye ikiye böl!</li>
     <li><strong>Özelliklerle Kısalt:</strong> Kaydırma \(s(n-n_0) \fcorr S_{\mathrm{a}}(f)e^{-j2\pi f n_0}\); zamanla çarpma \(n\cdot s(n) \fcorr \frac{j}{2\pi}\frac{\mathrm{d}}{\mathrm{d}f}S_{\mathrm{a}}(f)\). Sonucu mutlaka \(f=0\) noktasında \(S_{\mathrm{a}}(0) = \sum_{n=-\infty}^{\infty} s(n)\) ile doğrula!</li>
   </ol>
 </div>
@@ -2019,7 +2019,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
     <strong>b)</strong> \(s(n - n_0)\) &emsp;
     <strong>c)</strong> \(\delta(n - 1) + \delta(n + 1)\) &emsp;
     <strong>d)</strong> \(\delta(n + 2) - \delta(n - 2)\)<br />
-    <strong>e)</strong> \(s(n) = a^{|n|}\) (\(|a| &lt; 1\)) &emsp;
+    <strong>e)</strong> \(s(n) = a^{|n|}\) (\(|a| < 1\)) &emsp;
     <strong>f)</strong> \(s(n) - s(n - 1)\) &emsp;
     <strong>g)</strong> \(s(n) + s(n - 1)\) &emsp;
     <strong>h)</strong> \(n\cdot s(n)\) &emsp;
@@ -2065,11 +2065,11 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
       &= \underbrace{\sum_{n=0}^{\infty} a^{n} e^{-j2\pi f n}}_{\text{Sağ yarı } (n \ge 0)} \;+\; \underbrace{\sum_{n=-\infty}^{-1} a^{-n} e^{-j2\pi f n}}_{\text{Sol yarı } (n \le -1)}
       \end{aligned}
       \]
-      <p><strong>Sağ yarı:</strong> \(q_1 := a e^{-j2\pi f}\). Yakınsama kontrolü: \(|q_1| = |a|\cdot |e^{-j2\pi f}| = |a|\cdot 1 = |a| &lt; 1\) ✓! Geometrik seri \(\sum_{n=0}^{\infty} q_1^n = \frac{1}{1 - q_1}\):</p>
+      <p><strong>Sağ yarı:</strong> \(q_1 := a e^{-j2\pi f}\). Yakınsama kontrolü: \(|q_1| = |a|\cdot |e^{-j2\pi f}| = |a|\cdot 1 = |a| < 1\) ✓! Geometrik seri \(\sum_{n=0}^{\infty} q_1^n = \frac{1}{1 - q_1}\):</p>
       \[ \sum_{n=0}^{\infty} \left(a e^{-j2\pi f}\right)^n = \frac{1}{1 - a e^{-j2\pi f}} \]
       <p><strong>Sol yarı:</strong> Yeni indis \(k := -n\) tanımlayalım. \(n = -1 \to k = 1\) ve \(n = -\infty \to k = +\infty\) olur; ayrıca \(-j2\pi f n = +j2\pi f k\) elde edilir:</p>
       \[ \sum_{n=-\infty}^{-1} \left(a e^{+j2\pi f}\right)^{-n} = \sum_{k=1}^{\infty} \left(a e^{+j2\pi f}\right)^k \]
-      <p>Burada \(q_2 := a e^{+j2\pi f}\) (\(|q_2| = |a| &lt; 1\) ✓). <strong>Kritik dikkat:</strong> Toplam \(k = 0\)'dan değil \(k = 1\)'den başlıyor! Dolayısıyla \(k=0\) terimini (\(q_2^0 = 1\)) çıkarırız (veya ilk terim \(q_2\)'yi dışarı alırız):</p>
+      <p>Burada \(q_2 := a e^{+j2\pi f}\) (\(|q_2| = |a| < 1\) ✓). <strong>Kritik dikkat:</strong> Toplam \(k = 0\)'dan değil \(k = 1\)'den başlıyor! Dolayısıyla \(k=0\) terimini (\(q_2^0 = 1\)) çıkarırız (veya ilk terim \(q_2\)'yi dışarı alırız):</p>
       \[ \sum_{k=1}^{\infty} q_2^k = \frac{1}{1 - q_2} - 1 = \frac{1 - (1 - q_2)}{1 - q_2} = \frac{q_2}{1 - q_2} = \frac{a e^{+j2\pi f}}{1 - a e^{+j2\pi f}} \]
       <div class="why-note"><strong>Neden bu adımı yaptık?</strong> \(n=0\) terimini hem sağ hem sol yarıya saymak en tehlikeli hatadır! Sağ yarıyı \(n \ge 0\), sol yarıyı \(n \le -1\) (\(\iff k \ge 1\)) ayırarak \(n=0\) terimini tam 1 kez saymış olduk.</div>
     </div>
@@ -2093,7 +2093,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
       \end{aligned}
       \]
       <p>Pay ve paydayı birleştirince meşhur kapalı formül çıkar:</p>
-      \[ \boxed{S_{\mathrm{a}}(f) = \frac{1 - a^2}{1 + a^2 - 2a\cos(2\pi f)}} \qquad (|a| &lt; 1) \]
+      \[ \boxed{S_{\mathrm{a}}(f) = \frac{1 - a^2}{1 + a^2 - 2a\cos(2\pi f)}} \qquad (|a| < 1) \]
       <div class="why-note"><strong>Neden bu adımı yaptık?</strong> Paydadaki \(-a e^{j2\pi f} - a e^{-j2\pi f}\) çifti Euler formülüyle tamamen reel \(-2a\cos(2\pi f)\)'ye dönüştü; böylece tüm karmaşık üstel terimler sadeleşti!</div>
     </div>
 
@@ -2131,7 +2131,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
     <div class="step-item" data-step-title="Adım 7 (i): Kaydırılmış Üstel Dizi s(n) = (1/2)^(n−1) ε(n − 1)">
       <p>Bu diziyi önce kaydırılmamış \(x(n) := \left(\frac{1}{2}\right)^n \varepsilon(n)\) dizisinin \(n_0 = 1\) kadar sağa kaydırılmış hâli olarak yazalım:</p>
       \[ s(n) = x(n - 1) = \left[\left(\frac{1}{2}\right)^n \varepsilon(n)\right] * \delta(n - 1) \]
-      <p><strong>1. Parça: \(x(n)\)'nin DTFT'si</strong> (geometrik seri, \(q = \frac{1}{2}e^{-j2\pi f}\), \(|q| = \frac{1}{2} &lt; 1\)):</p>
+      <p><strong>1. Parça: \(x(n)\)'nin DTFT'si</strong> (geometrik seri, \(q = \frac{1}{2}e^{-j2\pi f}\), \(|q| = \frac{1}{2} < 1\)):</p>
       \[ X_{\mathrm{a}}(f) = \sum_{n=0}^{\infty} \left(\frac{1}{2}\right)^n e^{-j2\pi f n} = \sum_{n=0}^{\infty} \left(\frac{1}{2}e^{-j2\pi f}\right)^n = \frac{1}{1 - \frac{1}{2}e^{-j2\pi f}} \]
       <p><strong>2. Parça: Zaman kaydırma teoremi (b) ile \(n_0 = 1\):</strong></p>
       \[ \boxed{S_{\mathrm{a}}(f) = X_{\mathrm{a}}(f)\cdot e^{-j2\pi f} = \frac{1}{1 - \frac{1}{2}e^{-j2\pi f}}\cdot e^{-j2\pi f}} \]
@@ -2200,7 +2200,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
         <tr><td><strong>b)</strong></td><td>\(s(n - n_0)\)</td><td>\(S_{\mathrm{a}}(f)\,e^{-j2\pi f n_0}\)</td><td>\(S_{\mathrm{a}}(0)\cdot 1\) ✓</td></tr>
         <tr><td><strong>c)</strong></td><td>\(\delta(n - 1) + \delta(n + 1)\)</td><td>\(2\cos(2\pi f)\)</td><td>\(2\cos(0) = 2\) ✓</td></tr>
         <tr><td><strong>d)</strong></td><td>\(\delta(n + 2) - \delta(n - 2)\)</td><td>\(2j\sin(4\pi f)\)</td><td>\(2j\sin(0) = 0\) ✓</td></tr>
-        <tr><td><strong>e)</strong></td><td>\(a^{|n|}\) (\(|a| &lt; 1\))</td><td>\(\dfrac{1 - a^2}{1 + a^2 - 2a\cos(2\pi f)}\)</td><td>\(\dfrac{1-a^2}{(1-a)^2} = \dfrac{1+a}{1-a}\) ✓</td></tr>
+        <tr><td><strong>e)</strong></td><td>\(a^{|n|}\) (\(|a| < 1\))</td><td>\(\dfrac{1 - a^2}{1 + a^2 - 2a\cos(2\pi f)}\)</td><td>\(\dfrac{1-a^2}{(1-a)^2} = \dfrac{1+a}{1-a}\) ✓</td></tr>
         <tr><td><strong>f)</strong></td><td>\(s(n) - s(n - 1)\)</td><td>\(S_{\mathrm{a}}(f)\,\big[1 - e^{-j2\pi f}\big]\)</td><td>\(0\) ✓</td></tr>
         <tr><td><strong>g)</strong></td><td>\(s(n) + s(n - 1)\)</td><td>\(S_{\mathrm{a}}(f)\,\big[1 + e^{-j2\pi f}\big]\)</td><td>\(2 S_{\mathrm{a}}(0)\) ✓</td></tr>
         <tr><td><strong>h)</strong></td><td>\(n\cdot s(n)\)</td><td>\(\dfrac{j}{2\pi}\,\dfrac{\mathrm{d}}{\mathrm{d}f} S_{\mathrm{a}}(f)\)</td><td>türev kuralı ✓</td></tr>

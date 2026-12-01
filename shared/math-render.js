@@ -34,6 +34,8 @@
 
   function escapeHtmlText(txt) {
     return txt
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
       .replace(/\\_/g, '_')
       .replace(/\\%/g, '%')
       .replace(/\\&/g, '&')
@@ -67,7 +69,7 @@
     partial: '∂', nabla: '∇', infty: '∞', ell: 'ℓ', hbar: 'ℏ',
     imath: 'ı', jmath: 'ȷ', prime: '′',
     Sha: 'Ш', comb: 'Ш',
-    cdot: '·', times: '×', div: '÷', pm: '±', mp: '∓',
+    cdot: '<span class="m-cdot">·</span>', times: '×', div: '÷', pm: '±', mp: '∓',
     ast: '*', star: '*', bullet: '•', circ: '∘',
     oplus: '⊕', otimes: '⊗', odot: '⊙',
     parallel: '∥', perp: '⊥', mid: '|', nmid: '∤', angle: '∠', mho: '℧',
@@ -105,13 +107,66 @@
     limits: '', nolimits: ''
   };
 
-  var MATHBB = { R: 'ℝ', C: 'ℂ', Z: 'ℤ', N: 'ℕ', Q: 'ℚ', P: 'ℙ', E: '𝔼', D: '𝔻', B: '𝔹', K: '𝕂', F: '𝔽', S: '𝕊' };
+  var MATHBB = {
+    R: 'ℝ', C: 'ℂ', Z: 'ℤ', N: 'ℕ', Q: 'ℚ', P: 'ℙ', E: '𝔼',
+    D: '𝔻', B: '𝔹', K: '𝕂', F: '𝔽', S: '𝕊',
+    '1': '𝟙', T: '𝕋', I: '𝕀', A: '𝔸', H: 'ℍ', L: '𝕃'
+  };
 
   var DELIM_CMDS = {
     left: 1, right: 1, middle: 1, Bigg: 1, Big: 1, bigg: 1, big: 1,
     Bigl: 1, Bigr: 1, bigl: 1, bigr: 1, Biggl: 1, Biggr: 1,
     bigm: 1, Bigm: 1, biggm: 1, Biggm: 1
   };
+
+  var BIGOP_SYM_LIMITS = {
+    sum: 1, prod: 1, coprod: 1, bigcup: 1, bigcap: 1,
+    bigsqcup: 1, bigoplus: 1, bigotimes: 1, bigvee: 1, bigwedge: 1
+  };
+
+  var BIGOP_WORD_LIMITS = {
+    lim: 1, limsup: 1, liminf: 1, sup: 1, inf: 1, max: 1, min: 1
+  };
+
+  var BIGOP_INTS = {
+    int: 1, iint: 1, iiint: 1, oint: 1, oiint: 1, idotsint: 1
+  };
+
+  var RADICAL_SVG = '<svg class="m-rad-svg" viewBox="0 0 12 24" preserveAspectRatio="none"><path d="M0.5 14 L3.8 23 L10.5 0.7 L12 0.7" fill="none" stroke="currentColor" stroke-width="1.45" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+
+  function readOptionalScripts(s, i) {
+    var sub = null, sup = null, forceLimits = null;
+    var n = s.length;
+    while (i < n) {
+      var saved = i;
+      while (i < n && s[i] === ' ') i++;
+      if (s.slice(i, i + 7) === '\\limits' && (i + 7 >= n || !/[A-Za-z]/.test(s[i + 7]))) {
+        forceLimits = true;
+        i += 7;
+        continue;
+      }
+      if (s.slice(i, i + 9) === '\\nolimits' && (i + 9 >= n || !/[A-Za-z]/.test(s[i + 9]))) {
+        forceLimits = false;
+        i += 9;
+        continue;
+      }
+      if (i < n && s[i] === '_' && sub === null) {
+        var rSub = readAtom(s, i + 1);
+        sub = rSub[0];
+        i = rSub[1];
+        continue;
+      }
+      if (i < n && s[i] === '^' && sup === null) {
+        var rSup = readAtom(s, i + 1);
+        sup = rSup[0];
+        i = rSup[1];
+        continue;
+      }
+      i = saved;
+      break;
+    }
+    return { sub: sub, sup: sup, forceLimits: forceLimits, next: i };
+  }
 
   function splitMatrixRows(body) {
     var rows = [], cur = [], depth = 0, envDepth = 0, i = 0;
@@ -207,7 +262,11 @@
     return [s.length, s.length];
   }
 
-  function texToHtml(s) {
+  function texToHtml(s, isDisplay) {
+    if (!s) return '';
+    // Prevent double-escaping pre-encoded &lt; / &gt; inside LaTeX math
+    s = s.replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+    var disp = !!isDisplay;
     var out = [];
     var i = 0;
     var n = s.length;
@@ -241,6 +300,56 @@
         }
         var cmd = m[1];
         i += m[0].length;
+
+        if (cmd === 'displaystyle') { disp = true; continue; }
+        if (cmd === 'textstyle') { disp = false; continue; }
+
+        if (BIGOP_SYM_LIMITS[cmd] || BIGOP_WORD_LIMITS[cmd]) {
+          var isWordOp = !!BIGOP_WORD_LIMITS[cmd];
+          var sc = readOptionalScripts(s, i);
+          i = sc.next;
+          var symHtml = SYMBOLS[cmd];
+          var symCls = isWordOp ? 'm-bigop-sym m-bigop-word' : 'm-bigop-sym';
+          var useStack = (sc.forceLimits === true) || (disp && sc.forceLimits !== false);
+          if (sc.sub !== null || sc.sup !== null) {
+            var subH = sc.sub !== null ? texToHtml(sc.sub, false) : '';
+            var supH = sc.sup !== null ? texToHtml(sc.sup, false) : '';
+            if (useStack) {
+              var topPart = sc.sup !== null
+                ? '<span class="m-lim-top">' + supH + '</span>'
+                : '<span class="m-lim-top m-lim-empty">&nbsp;</span>';
+              var botPart = sc.sub !== null
+                ? '<span class="m-lim-bot">' + subH + '</span>'
+                : '<span class="m-lim-bot m-lim-empty">&nbsp;</span>';
+              out.push('<span class="m-bigop-stack">' + topPart + '<span class="' + symCls + '">' + symHtml + '</span>' + botPart + '</span>');
+            } else if (sc.sub !== null && sc.sup !== null) {
+              out.push('<span class="m-bigop-inline"><span class="' + symCls + '">' + symHtml + '</span><span class="m-subsup"><span class="m-sup">' + supH + '</span><span class="m-sub">' + subH + '</span></span></span>');
+            } else if (sc.sub !== null) {
+              out.push('<span class="m-bigop-inline"><span class="' + symCls + '">' + symHtml + '</span><sub>' + subH + '</sub></span>');
+            } else {
+              out.push('<span class="m-bigop-inline"><span class="' + symCls + '">' + symHtml + '</span><sup>' + supH + '</sup></span>');
+            }
+          } else {
+            out.push(isWordOp ? '<span class="m-op">' + symHtml + '</span>' : '<span class="m-bigop">' + symHtml + '</span>');
+          }
+          continue;
+        }
+
+        if (BIGOP_INTS[cmd]) {
+          var scInt = readOptionalScripts(s, i);
+          i = scInt.next;
+          var intSym = SYMBOLS[cmd];
+          if (scInt.sub !== null && scInt.sup !== null) {
+            out.push('<span class="m-int-wrap"><span class="m-int-sym">' + intSym + '</span><span class="m-subsup"><span class="m-sup">' + texToHtml(scInt.sup, false) + '</span><span class="m-sub">' + texToHtml(scInt.sub, false) + '</span></span></span>');
+          } else if (scInt.sub !== null) {
+            out.push('<span class="m-int-wrap"><span class="m-int-sym">' + intSym + '</span><sub class="m-int-sub">' + texToHtml(scInt.sub, false) + '</sub></span>');
+          } else if (scInt.sup !== null) {
+            out.push('<span class="m-int-wrap"><span class="m-int-sym">' + intSym + '</span><sup class="m-int-sup">' + texToHtml(scInt.sup, false) + '</sup></span>');
+          } else {
+            out.push('<span class="m-int-sym">' + intSym + '</span>');
+          }
+          continue;
+        }
 
         if (DELIM_CMDS[cmd]) {
           while (i < n && s[i] === ' ') i++;
@@ -284,6 +393,7 @@
               if (spec.indexOf('|') !== -1) barAfter = spec.indexOf('|') - 1;
             }
           }
+          var cellDisp = (env === 'aligned' || env === 'align' || env === 'align*');
           var rows = splitMatrixRows(body);
           var rowsHtml = [];
           for (var rIdx = 0; rIdx < rows.length; rIdx++) {
@@ -291,7 +401,7 @@
             var tds = [];
             for (var cIdx = 0; cIdx < cells.length; cIdx++) {
               var cls = (barAfter !== null && cIdx === barAfter) ? ' class="m-bar"' : '';
-              tds.push('<td' + cls + '>' + texToHtml(cells[cIdx]) + '</td>');
+              tds.push('<td' + cls + '>' + texToHtml(cells[cIdx], cellDisp) + '</td>');
             }
             rowsHtml.push('<tr>' + tds.join('') + '</tr>');
           }
@@ -299,7 +409,7 @@
           var envMap = {
             pmatrix: 'm-mat m-pmat',
             bmatrix: 'm-mat m-bmat',
-            vmatrix: 'm-mat m-bmat',
+            vmatrix: 'm-mat m-vmat',
             cases: 'm-mat m-cases',
             aligned: 'm-mat m-aligned',
             align: 'm-mat m-aligned',
@@ -318,7 +428,7 @@
           var denRes = readAtom(s, i);
           var den = denRes[0]; i = denRes[1];
           var fCls = cmd === 'tfrac' ? 'm-frac m-tfrac' : 'm-frac';
-          out.push('<span class="' + fCls + '"><span class="m-num">' + texToHtml(num) + '</span><span class="m-den">' + texToHtml(den) + '</span></span>');
+          out.push('<span class="' + fCls + '"><span class="m-num">' + texToHtml(num, false) + '</span><span class="m-den">' + texToHtml(den, false) + '</span></span>');
           continue;
         }
 
@@ -329,13 +439,13 @@
           while (i < n && s[i] === ' ') i++;
           var bDenRes = readAtom(s, i);
           var bDen = bDenRes[0]; i = bDenRes[1];
-          out.push('<span class="m-mat m-pmat"><table class="m-mat-tbl"><tr><td>' + texToHtml(bNum) + '</td></tr><tr><td>' + texToHtml(bDen) + '</td></tr></table></span>');
+          out.push('<span class="m-mat m-pmat"><table class="m-mat-tbl"><tr><td>' + texToHtml(bNum, false) + '</td></tr><tr><td>' + texToHtml(bDen, false) + '</td></tr></table></span>');
           continue;
         }
 
         if (cmd === 'pmod') {
           var pmRes = readAtom(s, i); i = pmRes[1];
-          out.push(' (mod ' + texToHtml(pmRes[0]) + ')');
+          out.push(' (mod ' + texToHtml(pmRes[0], false) + ')');
           continue;
         }
 
@@ -345,60 +455,60 @@
           if (i < n && s[i] === '[') {
             var endBr = s.indexOf(']', i + 1);
             if (endBr !== -1) {
-              idxHtml = '<sup style="font-size:0.72em;margin-right:-2px">' + texToHtml(s.slice(i + 1, endBr)) + '</sup>';
+              idxHtml = '<span class="m-sqrt-idx">' + texToHtml(s.slice(i + 1, endBr), false) + '</span>';
               i = endBr + 1;
             }
           }
           var sqRes = readAtom(s, i);
           i = sqRes[1];
-          out.push('<span class="m-sqrt">' + idxHtml + '<span class="m-rad">√</span><span class="m-radbody">' + texToHtml(sqRes[0]) + '</span></span>');
+          out.push('<span class="m-sqrt">' + idxHtml + '<span class="m-rad" aria-hidden="true">' + RADICAL_SVG + '</span><span class="m-radbody">' + texToHtml(sqRes[0], false) + '</span></span>');
           continue;
         }
 
         var atomRes;
         if (cmd === 'underline') {
           atomRes = readAtom(s, i); i = atomRes[1];
-          out.push('<span class="m-ul">' + texToHtml(atomRes[0]) + '</span>');
+          out.push('<span class="m-ul">' + texToHtml(atomRes[0], false) + '</span>');
           continue;
         }
         if (cmd === 'overline' || cmd === 'bar') {
           atomRes = readAtom(s, i); i = atomRes[1];
-          out.push('<span class="m-ol">' + texToHtml(atomRes[0]) + '</span>');
+          out.push('<span class="m-ol">' + texToHtml(atomRes[0], false) + '</span>');
           continue;
         }
         if (cmd === 'vec') {
           atomRes = readAtom(s, i); i = atomRes[1];
-          out.push('<span class="m-vec">' + texToHtml(atomRes[0]) + '</span>');
+          out.push('<span class="m-vec">' + texToHtml(atomRes[0], false) + '</span>');
           continue;
         }
         if (cmd === 'hat' || cmd === 'widehat') {
           atomRes = readAtom(s, i); i = atomRes[1];
-          out.push('<span class="m-hat">' + texToHtml(atomRes[0]) + '</span>');
+          out.push('<span class="m-hat">' + texToHtml(atomRes[0], false) + '</span>');
           continue;
         }
         if (cmd === 'dot') {
           atomRes = readAtom(s, i); i = atomRes[1];
-          out.push('<span class="m-dot">' + texToHtml(atomRes[0]) + '</span>');
+          out.push('<span class="m-dot">' + texToHtml(atomRes[0], false) + '</span>');
           continue;
         }
         if (cmd === 'ddot') {
           atomRes = readAtom(s, i); i = atomRes[1];
-          out.push('<span class="m-ddot">' + texToHtml(atomRes[0]) + '</span>');
+          out.push('<span class="m-ddot">' + texToHtml(atomRes[0], false) + '</span>');
           continue;
         }
         if (cmd === 'tilde' || cmd === 'widetilde') {
           atomRes = readAtom(s, i); i = atomRes[1];
-          out.push('<span class="m-tilde">' + texToHtml(atomRes[0]) + '</span>');
+          out.push('<span class="m-tilde">' + texToHtml(atomRes[0], false) + '</span>');
           continue;
         }
-        if (cmd === 'mathbf' || cmd === 'textbf') {
+        if (cmd === 'mathbf' || cmd === 'textbf' || cmd === 'boldsymbol') {
           atomRes = readAtom(s, i); i = atomRes[1];
-          out.push('<strong>' + texToHtml(atomRes[0]) + '</strong>');
+          out.push('<strong>' + texToHtml(atomRes[0], false) + '</strong>');
           continue;
         }
         if (cmd === 'textit' || cmd === 'mathit') {
           atomRes = readAtom(s, i); i = atomRes[1];
-          out.push('<em>' + texToHtml(atomRes[0]) + '</em>');
+          out.push('<em>' + texToHtml(atomRes[0], false) + '</em>');
           continue;
         }
         if (cmd === 'text' || cmd === 'textrm' || cmd === 'mathsf' || cmd === 'mathtt') {
@@ -413,7 +523,7 @@
         }
         if (cmd === 'mathcal' || cmd === 'mathscr') {
           atomRes = readAtom(s, i); i = atomRes[1];
-          out.push('<span class="m-cal">' + texToHtml(atomRes[0]) + '</span>');
+          out.push('<span class="m-cal">' + texToHtml(atomRes[0], false) + '</span>');
           continue;
         }
         if (cmd === 'mathbb') {
@@ -424,29 +534,29 @@
         }
         if (cmd === 'cancel') {
           atomRes = readAtom(s, i); i = atomRes[1];
-          out.push('<span class="m-cancel">' + texToHtml(atomRes[0]) + '</span>');
+          out.push('<span class="m-cancel">' + texToHtml(atomRes[0], false) + '</span>');
           continue;
         }
         if (cmd === 'stackrel' || cmd === 'overset') {
           var tRes = readAtom(s, i); i = tRes[1];
           var bRes = readAtom(s, i); i = bRes[1];
-          out.push('<span class="m-stack"><span class="m-stacktop">' + texToHtml(tRes[0]) + '</span><span class="m-stackbot">' + texToHtml(bRes[0]) + '</span></span>');
+          out.push('<span class="m-stack"><span class="m-stacktop">' + texToHtml(tRes[0], false) + '</span><span class="m-stackbot">' + texToHtml(bRes[0], false) + '</span></span>');
           continue;
         }
         if (cmd === 'underset') {
           var ubRes = readAtom(s, i); i = ubRes[1];
           var utRes = readAtom(s, i); i = utRes[1];
-          out.push('<span class="m-stack"><span class="m-stackbot">' + texToHtml(utRes[0]) + '</span><span class="m-stacktop">' + texToHtml(ubRes[0]) + '</span></span>');
+          out.push('<span class="m-stack"><span class="m-stackbot">' + texToHtml(utRes[0], false) + '</span><span class="m-stacktop">' + texToHtml(ubRes[0], false) + '</span></span>');
           continue;
         }
         if (cmd === 'xrightarrow') {
           atomRes = readAtom(s, i); i = atomRes[1];
-          out.push('<span class="m-xarr"><span class="m-xtop">' + texToHtml(atomRes[0]) + '</span><span class="m-xline">───▶</span></span>');
+          out.push('<span class="m-xarr"><span class="m-xtop">' + texToHtml(atomRes[0], false) + '</span><span class="m-xline">───▶</span></span>');
           continue;
         }
         if (cmd === 'xleftarrow') {
           atomRes = readAtom(s, i); i = atomRes[1];
-          out.push('<span class="m-xarr"><span class="m-xtop">' + texToHtml(atomRes[0]) + '</span><span class="m-xline">◀───</span></span>');
+          out.push('<span class="m-xarr"><span class="m-xtop">' + texToHtml(atomRes[0], false) + '</span><span class="m-xline">◀───</span></span>');
           continue;
         }
         if (cmd === 'underbrace') {
@@ -457,7 +567,7 @@
             var lblRes = readAtom(s, i + 1);
             ubLbl = lblRes[0]; i = lblRes[1];
           }
-          out.push('<span class="m-ub"><span class="m-ubmain">' + texToHtml(atomRes[0]) + '</span><span class="m-ublbl">' + texToHtml(ubLbl) + '</span></span>');
+          out.push('<span class="m-ub"><span class="m-ubmain">' + texToHtml(atomRes[0], disp) + '</span><span class="m-ublbl">' + texToHtml(ubLbl, false) + '</span></span>');
           continue;
         }
         if (cmd === 'overbrace') {
@@ -468,20 +578,20 @@
             var obLblRes = readAtom(s, i + 1);
             obLbl = obLblRes[0]; i = obLblRes[1];
           }
-          var obLblHtml = obLbl ? '<span class="m-oblbl">' + texToHtml(obLbl) + '</span>' : '';
-          out.push('<span class="m-ob">' + obLblHtml + '<span class="m-obmain">' + texToHtml(atomRes[0]) + '</span></span>');
+          var obLblHtml = obLbl ? '<span class="m-oblbl">' + texToHtml(obLbl, false) + '</span>' : '';
+          out.push('<span class="m-ob">' + obLblHtml + '<span class="m-obmain">' + texToHtml(atomRes[0], disp) + '</span></span>');
           continue;
         }
         if (cmd === 'boxed') {
           atomRes = readAtom(s, i); i = atomRes[1];
-          out.push('<span class="m-boxed">' + texToHtml(atomRes[0]) + '</span>');
+          out.push('<span class="m-boxed">' + texToHtml(atomRes[0], disp) + '</span>');
           continue;
         }
         if (cmd === 'color' || cmd === 'textcolor') {
           var colRes = readAtom(s, i); i = colRes[1];
           if (cmd === 'textcolor') {
             var bodyRes = readAtom(s, i); i = bodyRes[1];
-            out.push('<span style="color:' + escapeHtmlText(colRes[0]) + '">' + texToHtml(bodyRes[0]) + '</span>');
+            out.push('<span style="color:' + escapeHtmlText(colRes[0]) + '">' + texToHtml(bodyRes[0], false) + '</span>');
           }
           continue;
         }
@@ -508,21 +618,31 @@
         }
         if (Object.prototype.hasOwnProperty.call(SYMBOLS, cmd)) {
           out.push(SYMBOLS[cmd]);
+          // Consume command-terminating space after \nabla and \partial when directly followed by an identifier (so \nabla f -> ∇f, \partial x -> ∂x)
+          if ((cmd === 'nabla' || cmd === 'partial') && i < n && s[i] === ' ') {
+            var nextCh = i + 1 < n ? s[i + 1] : '';
+            if (/[A-Za-z0-9(\[{]/.test(nextCh) || (nextCh === '\\' && /^\\(?:mathbf|vec|hat|bar|tilde|overline|underline|mathcal|mathbb|alpha|beta|gamma|delta|epsilon|varepsilon|theta|lambda|mu|nu|xi|pi|rho|sigma|tau|phi|varphi|psi|omega|Omega|Phi|Psi|Gamma|Delta|Theta|Lambda|Sigma|Pi|Xi|ell|partial)\b/.test(s.slice(i + 1)))) {
+              i++;
+            }
+          }
           continue;
         }
         out.push(cmd);
         continue;
-      } else if (ch === '^') {
-        var supRes = readAtom(s, i + 1); i = supRes[1];
-        out.push('<sup>' + texToHtml(supRes[0]) + '</sup>');
-        continue;
-      } else if (ch === '_') {
-        var subRes = readAtom(s, i + 1); i = subRes[1];
-        out.push('<sub>' + texToHtml(subRes[0]) + '</sub>');
+      } else if (ch === '^' || ch === '_') {
+        var scAny = readOptionalScripts(s, i);
+        i = scAny.next;
+        if (scAny.sub !== null && scAny.sup !== null) {
+          out.push('<span class="m-subsup"><span class="m-sup">' + texToHtml(scAny.sup, false) + '</span><span class="m-sub">' + texToHtml(scAny.sub, false) + '</span></span>');
+        } else if (scAny.sup !== null) {
+          out.push('<sup>' + texToHtml(scAny.sup, false) + '</sup>');
+        } else if (scAny.sub !== null) {
+          out.push('<sub>' + texToHtml(scAny.sub, false) + '</sub>');
+        }
         continue;
       } else if (ch === '{') {
         var bInner = readBrace(s, i); i = bInner[1];
-        out.push(texToHtml(bInner[0]));
+        out.push(texToHtml(bInner[0], disp));
         continue;
       } else if (ch === '-') {
         out.push('−');
@@ -548,13 +668,19 @@
     return out.join('');
   }
 
+  function addSentenceGaps(htmlStr) {
+    // Clearly separate a sentence-ending period after inline math from a following inline math expression
+    return htmlStr.replace(/(<\/span>)\.[ \t]+((?:<(?:strong|em)>)?<span class="m-inline">)/g, '$1.<span class="m-sent-gap"></span>$2');
+  }
+
   function convertHtml(htmlStr) {
     if (!htmlStr || typeof htmlStr !== 'string') return htmlStr;
-    return htmlStr.replace(/\\\[([\s\S]+?)\\\]|\$\$([\s\S]+?)\$\$|\\\(([\s\S]+?)\\\)/g, function (_, disp1, disp2, inl) {
-      if (disp1 !== undefined) return '<div class="m-disp">' + texToHtml(disp1) + '</div>';
-      if (disp2 !== undefined) return '<div class="m-disp">' + texToHtml(disp2) + '</div>';
-      return '<span class="m-inline">' + texToHtml(inl) + '</span>';
+    var rendered = htmlStr.replace(/\\\[([\s\S]+?)\\\]|\$\$([\s\S]+?)\$\$|\\\(([\s\S]+?)\\\)/g, function (_, disp1, disp2, inl) {
+      if (disp1 !== undefined) return '<div class="m-disp">' + texToHtml(disp1, true) + '</div>';
+      if (disp2 !== undefined) return '<div class="m-disp">' + texToHtml(disp2, true) + '</div>';
+      return '<span class="m-inline">' + texToHtml(inl, false) + '</span>';
     });
+    return addSentenceGaps(rendered);
   }
 
   function renderMathInElement(rootEl) {
@@ -577,12 +703,13 @@
       var val = txtNode.nodeValue;
       var esc = val.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       var span = document.createElement('span');
-      span.innerHTML = esc.replace(/\\\[([\s\S]+?)\\\]|\$\$([\s\S]+?)\$\$|\\\(([\s\S]+?)\\\)/g, function (_, d1, d2, inl) {
+      var htmlOut = esc.replace(/\\\[([\s\S]+?)\\\]|\$\$([\s\S]+?)\$\$|\\\(([\s\S]+?)\\\)/g, function (_, d1, d2, inl) {
         var raw = d1 !== undefined ? d1 : (d2 !== undefined ? d2 : inl);
         raw = raw.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-        if (d1 !== undefined || d2 !== undefined) return '<div class="m-disp">' + texToHtml(raw) + '</div>';
-        return '<span class="m-inline">' + texToHtml(raw) + '</span>';
+        if (d1 !== undefined || d2 !== undefined) return '<div class="m-disp">' + texToHtml(raw, true) + '</div>';
+        return '<span class="m-inline">' + texToHtml(raw, false) + '</span>';
       });
+      span.innerHTML = addSentenceGaps(htmlOut);
       var frag = document.createDocumentFragment();
       while (span.firstChild) frag.appendChild(span.firstChild);
       if (txtNode.parentNode) txtNode.parentNode.replaceChild(frag, txtNode);
