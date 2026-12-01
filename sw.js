@@ -6,8 +6,8 @@
 
 'use strict';
 
-const SHELL_CACHE = 'rwth-hub-shell-v2';
-const RUNTIME_CACHE = 'rwth-hub-runtime-v2';
+const SHELL_CACHE = 'rwth-hub-shell-v3';
+const RUNTIME_CACHE = 'rwth-hub-runtime-v3';
 
 const PRECACHE_PATHS = [
   './',

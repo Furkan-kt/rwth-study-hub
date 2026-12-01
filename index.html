@@ -644,8 +644,10 @@
       top: 22px;
       right: 24px;
       z-index: 10;
-      width: 44px;
+      min-width: 44px;
       height: 44px;
+      padding: 0 11px;
+      gap: 0;
       border-radius: 999px;
       border: 1px solid rgba(203, 213, 225, 0.22);
       background: rgba(11, 16, 38, 0.62);
@@ -654,7 +656,11 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.16s ease;
+      font-family: var(--font-cosmic-sans);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.16s ease, padding 0.22s ease, gap 0.22s ease, box-shadow 0.22s ease;
     }
     .cosmic-audio-btn:hover {
       border-color: rgba(147, 197, 253, 0.6);
@@ -671,10 +677,30 @@
       background: rgba(30, 58, 138, 0.36);
       color: #F8FAFC;
     }
+    .cosmic-audio-btn .cosmic-audio-label {
+      display: none;
+      white-space: nowrap;
+    }
+    .cosmic-audio-btn.is-autoplay-blocked {
+      padding: 0 15px 0 12px;
+      gap: 7px;
+      border-color: rgba(147, 197, 253, 0.58);
+      background: rgba(30, 58, 138, 0.44);
+      color: #F8FAFC;
+      animation: cosmicAudioPulse 2.4s ease-in-out infinite;
+    }
+    .cosmic-audio-btn.is-autoplay-blocked .cosmic-audio-label {
+      display: inline;
+    }
+    @keyframes cosmicAudioPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(147, 197, 253, 0.36); }
+      50% { box-shadow: 0 0 0 7px rgba(147, 197, 253, 0); }
+    }
     .cosmic-audio-btn svg {
       width: 20px;
       height: 20px;
       display: block;
+      flex-shrink: 0;
     }
     .cosmic-audio-btn .icon-sound-on { display: none; }
     .cosmic-audio-btn .icon-sound-off { display: block; }
@@ -689,7 +715,8 @@
       }
       .cosmic-center,
       .cosmic-author,
-      .cosmic-cue {
+      .cosmic-cue,
+      .cosmic-audio-btn.is-autoplay-blocked {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
@@ -717,12 +744,12 @@
     <canvas class="cosmic-canvas" id="cosmicCanvas" aria-hidden="true"></canvas>
 
     <button
-      class="cosmic-audio-btn is-active"
+      class="cosmic-audio-btn"
       id="cosmicAudioBtn"
       type="button"
       aria-label="Uzaysal Arka Plan Sesini Aç veya Kapat"
-      aria-pressed="true"
-      title="Uzaysal Sesi Kapat"
+      aria-pressed="false"
+      title="Uzaysal Sesi Aç"
     >
       <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -734,6 +761,7 @@
         <line x1="22" y1="9" x2="16" y2="15"></line>
         <line x1="16" y1="9" x2="22" y2="15"></line>
       </svg>
+      <span class="cosmic-audio-label">Sesi Aç</span>
     </button>
 
     <div class="cosmic-center">
@@ -1036,19 +1064,44 @@
         convolver: null,
         nodes: [],
         chimeTimer: null,
+        suspendTimer: null,
+        blockedCheckTimer: null,
         isPlaying: false,
         userMuted: false,
+        autoplayBlocked: false,
         targetGain: 0.40
       };
 
+      function isAudioActuallyRunning() {
+        return !!(audioState.isPlaying && audioState.ctx && audioState.ctx.state === 'running');
+      }
+
+      function clearAudioTimers() {
+        stopMysticChimes();
+        if (audioState.suspendTimer) {
+          clearTimeout(audioState.suspendTimer);
+          audioState.suspendTimer = null;
+        }
+        if (audioState.blockedCheckTimer) {
+          clearTimeout(audioState.blockedCheckTimer);
+          audioState.blockedCheckTimer = null;
+        }
+      }
+
       function updateAudioButtonUI() {
         if (!audioBtnEl) return;
-        var audioOn = !audioState.userMuted;
+        var audioOn = isAudioActuallyRunning();
+        var blocked = !audioOn && !audioState.userMuted && audioState.autoplayBlocked;
         audioBtnEl.classList.toggle('is-active', audioOn);
+        audioBtnEl.classList.toggle('is-autoplay-blocked', blocked);
         audioBtnEl.setAttribute('aria-pressed', audioOn ? 'true' : 'false');
         audioBtnEl.setAttribute(
           'title',
-          audioOn ? 'Uzaysal Sesi Kapat' : 'Uzaysal Sesi Aç'
+          audioOn
+            ? 'Uzaysal Sesi Kapat'
+            : (blocked
+                ? 'Tarayıcı otomatik sesi engelledi — başlatmak için tıklayın'
+                : 'Uzaysal Sesi Aç')
         );
       }
 
@@ -1317,16 +1370,40 @@
         return ctx;
       }
 
-      function startAmbientAudio(fadeSec) {
-        if (!introActive || introLeaving) return;
+      function startAmbientAudio(fadeSec, fromUserGesture) {
+        if (!introActive || introLeaving || audioState.userMuted) return;
+        if (audioState.suspendTimer) {
+          clearTimeout(audioState.suspendTimer);
+          audioState.suspendTimer = null;
+        }
+        if (audioState.blockedCheckTimer) {
+          clearTimeout(audioState.blockedCheckTimer);
+          audioState.blockedCheckTimer = null;
+        }
         try {
+          if (audioState.ctx && audioState.ctx.state === 'closed') {
+            audioState.ctx = null;
+            audioState.masterGain = null;
+            audioState.convolver = null;
+            audioState.nodes = [];
+          }
+
           var ctx = audioState.ctx || buildAmbientGraph();
           if (!ctx) return;
 
           var applyFadeIn = function () {
-            if (!introActive || introLeaving || audioState.userMuted || !audioState.ctx) return;
-            if (audioState.ctx.state !== 'running') return;
-            var now = audioState.ctx.currentTime;
+            if (!introActive || introLeaving || audioState.userMuted || audioState.ctx !== ctx) return;
+            if (ctx.state !== 'running') return;
+            if (audioState.blockedCheckTimer) {
+              clearTimeout(audioState.blockedCheckTimer);
+              audioState.blockedCheckTimer = null;
+            }
+            audioState.autoplayBlocked = false;
+            if (audioState.isPlaying) {
+              updateAudioButtonUI();
+              return;
+            }
+            var now = ctx.currentTime;
             var dur = typeof fadeSec === 'number' ? fadeSec : 1.4;
             audioState.masterGain.gain.cancelScheduledValues(now);
             var cur = Math.max(0.0001, audioState.masterGain.gain.value);
@@ -1337,24 +1414,76 @@
             scheduleMysticChimes(950);
           };
 
+          var markBlockedIfStillSuspended = function () {
+            if (!introActive || introLeaving || audioState.userMuted) return;
+            if (audioState.ctx !== ctx || ctx.state === 'running') return;
+            audioState.isPlaying = false;
+            audioState.autoplayBlocked = true;
+            updateAudioButtonUI();
+          };
+
+          var retryFreshContext = function () {
+            if (!introActive || introLeaving || audioState.userMuted) return;
+            stopAndDestroyAmbientAudio(0);
+            var freshCtx = buildAmbientGraph();
+            if (!freshCtx) return;
+            ctx = freshCtx;
+            if (freshCtx.state === 'running') {
+              applyFadeIn();
+            } else {
+              var p2 = freshCtx.resume();
+              if (p2 && typeof p2.then === 'function') {
+                p2.then(function () {
+                  if (freshCtx.state === 'running') applyFadeIn();
+                  else markBlockedIfStillSuspended();
+                }).catch(markBlockedIfStillSuspended);
+              }
+            }
+          };
+
           if (ctx.state === 'running') {
             applyFadeIn();
           } else {
             ctx.onstatechange = function () {
-              if (ctx.state === 'running' && introActive && !introLeaving && !audioState.userMuted && !audioState.isPlaying) {
+              if (audioState.ctx !== ctx) return;
+              if (ctx.state === 'running' && introActive && !introLeaving && !audioState.userMuted) {
                 applyFadeIn();
+              } else if (ctx.state !== 'running' && audioState.isPlaying) {
+                audioState.isPlaying = false;
+                updateAudioButtonUI();
               }
             };
             var p = ctx.resume();
             if (p && typeof p.then === 'function') {
-              p.then(applyFadeIn).catch(function () {});
+              p.then(function () {
+                if (ctx.state === 'running') {
+                  applyFadeIn();
+                } else if (fromUserGesture) {
+                  retryFreshContext();
+                } else {
+                  markBlockedIfStillSuspended();
+                }
+              }).catch(function () {
+                if (fromUserGesture) {
+                  retryFreshContext();
+                } else {
+                  markBlockedIfStillSuspended();
+                }
+              });
+            }
+            if (!fromUserGesture) {
+              audioState.blockedCheckTimer = setTimeout(function () {
+                audioState.blockedCheckTimer = null;
+                markBlockedIfStillSuspended();
+              }, 220);
             }
           }
         } catch (e) {}
       }
 
       function pauseAmbientAudio(fadeSec) {
-        stopMysticChimes();
+        clearAudioTimers();
+        audioState.autoplayBlocked = false;
         if (!audioState.ctx || !audioState.masterGain) {
           audioState.isPlaying = false;
           updateAudioButtonUI();
@@ -1370,7 +1499,8 @@
           audioState.masterGain.gain.linearRampToValueAtTime(0.0001, now + dur);
           audioState.isPlaying = false;
           updateAudioButtonUI();
-          setTimeout(function () {
+          audioState.suspendTimer = setTimeout(function () {
+            audioState.suspendTimer = null;
             if (!audioState.isPlaying && audioState.ctx === ctx && ctx.state === 'running') {
               ctx.suspend().catch(function () {});
             }
@@ -1379,11 +1509,12 @@
       }
 
       function stopAndDestroyAmbientAudio(fadeSec) {
-        stopMysticChimes();
+        clearAudioTimers();
         var ctx = audioState.ctx;
         var masterGain = audioState.masterGain;
         var nodes = audioState.nodes.slice();
         audioState.isPlaying = false;
+        audioState.autoplayBlocked = false;
         updateAudioButtonUI();
         if (!ctx) return;
 
@@ -1394,7 +1525,7 @@
 
         try {
           var dur = typeof fadeSec === 'number' ? fadeSec : 0.85;
-          if (masterGain && ctx.state === 'running') {
+          if (masterGain && ctx.state === 'running' && dur > 0) {
             var now = ctx.currentTime;
             masterGain.gain.cancelScheduledValues(now);
             var cur = Math.max(0.0001, masterGain.gain.value);
@@ -1412,9 +1543,9 @@
       }
 
       function onFirstInteractionUnlock(ev) {
-        if (!introActive || introLeaving || audioState.userMuted || audioState.isPlaying) return;
+        if (!introActive || introLeaving || audioState.userMuted || isAudioActuallyRunning()) return;
         if (ev && audioBtnEl && (ev.target === audioBtnEl || audioBtnEl.contains(ev.target))) return;
-        startAmbientAudio(1.4);
+        startAmbientAudio(1.4, true);
       }
 
       /* --- Single Lightweight Canvas: Gliding Multi-Depth Starfield & Shooting Stars --- */
@@ -1714,6 +1845,7 @@
         introActive = true;
         introLeaving = false;
         audioState.userMuted = false;
+        audioState.autoplayBlocked = false;
         updateAudioButtonUI();
 
         resizeCosmicCanvas();
@@ -1728,7 +1860,7 @@
         rafId = window.requestAnimationFrame(cosmicTick);
 
         // Try starting Web Audio immediately (succeeds when replay-clicked or autoplay permitted)
-        startAmbientAudio(fromReplay ? 1.2 : 1.6);
+        startAmbientAudio(fromReplay ? 1.2 : 1.6, !!fromReplay);
       }
 
       // Audio toggle button (starts/stops cosmic drone without dismissing intro)
@@ -1736,19 +1868,19 @@
         audioBtnEl.addEventListener('click', function (ev) {
           ev.stopPropagation();
           if (!introActive || introLeaving) return;
-          if (!audioState.userMuted) {
+          if (isAudioActuallyRunning()) {
             audioState.userMuted = true;
             pauseAmbientAudio(0.6);
           } else {
             audioState.userMuted = false;
-            startAmbientAudio(1.2);
+            audioState.autoplayBlocked = false;
+            startAmbientAudio(1.2, true);
           }
         });
       }
 
-      // Unlock Web Audio on first user gesture if browser autoplay policy suspended it
+      // Unlock Web Audio on keyboard gesture if browser autoplay policy suspended it
       document.addEventListener('keydown', onFirstInteractionUnlock, { passive: true });
-      document.addEventListener('pointerdown', onFirstInteractionUnlock, { passive: true });
 
       // Intro interaction handlers (click / wheel / swipe up -> enter hub)
       if (introEl) {
@@ -1763,7 +1895,6 @@
           var h = window.innerHeight || 1;
           canvasState.pointerX = (ev.clientX / w - 0.5) * 2;
           canvasState.pointerY = (ev.clientY / h - 0.5) * 2;
-          onFirstInteractionUnlock(ev);
         }, { passive: true });
 
         introEl.addEventListener('wheel', function (ev) {
@@ -1796,9 +1927,9 @@
       document.addEventListener('visibilitychange', function () {
         if (!introActive || introLeaving) return;
         if (document.hidden) {
-          if (audioState.isPlaying) pauseAmbientAudio(0.35);
-        } else if (!audioState.userMuted && audioState.ctx) {
-          startAmbientAudio(1.0);
+          if (isAudioActuallyRunning()) pauseAmbientAudio(0.35);
+        } else if (!audioState.userMuted) {
+          startAmbientAudio(1.0, false);
         }
       });
 
