@@ -525,7 +525,7 @@
         radial-gradient(ellipse 75% 70% at 78% 76%, rgba(27, 16, 58, 0.68) 0%, transparent 66%),
         linear-gradient(155deg, #05060D 0%, #0B1026 48%, #1B103A 82%, #05060D 100%);
       color: #F1F5F9;
-      cursor: pointer;
+      cursor: default;
       user-select: none;
       -webkit-user-select: none;
       opacity: 1;
@@ -615,6 +615,118 @@
       }
     }
 
+    .cosmic-actions {
+      margin-top: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      pointer-events: auto;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: cosmicActionsEnter 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.62s forwards;
+    }
+    @keyframes cosmicActionsEnter {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .cosmic-cta {
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-family: var(--font-cosmic-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 0.18s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease, color 0.22s ease;
+    }
+    .cosmic-cta:hover {
+      transform: translateY(-2px);
+    }
+    .cosmic-cta:active {
+      transform: translateY(0) scale(0.98);
+    }
+    .cosmic-cta:focus-visible {
+      outline: 2px solid #93C5FD;
+      outline-offset: 3px;
+    }
+
+    .cosmic-cta-sound {
+      border: 1px solid rgba(147, 197, 253, 0.52);
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.58) 0%, rgba(79, 70, 229, 0.44) 100%);
+      color: #F8FAFC;
+      box-shadow: 0 8px 28px rgba(30, 58, 138, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      animation: cosmicAudioPulse 2.8s ease-in-out infinite;
+    }
+    .cosmic-cta-sound:hover {
+      border-color: rgba(191, 219, 254, 0.85);
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.68) 0%, rgba(99, 102, 241, 0.56) 100%);
+      color: #FFFFFF;
+    }
+    .cosmic-cta-sound.is-playing {
+      animation: none;
+      border-color: rgba(165, 180, 252, 0.58);
+      background: rgba(30, 58, 138, 0.38);
+      box-shadow: 0 0 22px rgba(99, 102, 241, 0.28);
+    }
+
+    .cosmic-sound-bars {
+      display: none;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 13px;
+    }
+    .cosmic-cta-sound.is-playing .cosmic-sound-bars {
+      display: inline-flex;
+    }
+    .cosmic-cta-sound.is-playing .cosmic-sound-spark {
+      display: none;
+    }
+    .cosmic-sound-bars i {
+      display: block;
+      width: 2.5px;
+      border-radius: 99px;
+      background: #93C5FD;
+      animation: cosmicEqBar 1.05s ease-in-out infinite;
+    }
+    .cosmic-sound-bars i:nth-child(1) { height: 5px; animation-delay: 0s; }
+    .cosmic-sound-bars i:nth-child(2) { height: 12px; animation-delay: 0.22s; }
+    .cosmic-sound-bars i:nth-child(3) { height: 8px; animation-delay: 0.44s; }
+    @keyframes cosmicEqBar {
+      0%, 100% { transform: scaleY(0.45); opacity: 0.72; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+
+    .cosmic-cta-enter {
+      border: 1px solid rgba(203, 213, 225, 0.28);
+      background: rgba(11, 16, 38, 0.58);
+      color: rgba(241, 245, 249, 0.92);
+    }
+    .cosmic-cta-enter:hover {
+      border-color: rgba(226, 232, 240, 0.62);
+      background: rgba(30, 41, 59, 0.68);
+      color: #FFFFFF;
+    }
+    .cosmic-cta-enter svg {
+      width: 15px;
+      height: 15px;
+      transition: transform 0.18s ease;
+    }
+    .cosmic-cta-enter:hover svg {
+      transform: translateX(3px);
+    }
+
     .cosmic-cue {
       position: absolute;
       bottom: 34px;
@@ -677,24 +789,14 @@
       background: rgba(30, 58, 138, 0.36);
       color: #F8FAFC;
     }
-    .cosmic-audio-btn .cosmic-audio-label {
-      display: none;
-      white-space: nowrap;
-    }
     .cosmic-audio-btn.is-autoplay-blocked {
-      padding: 0 15px 0 12px;
-      gap: 7px;
-      border-color: rgba(147, 197, 253, 0.58);
-      background: rgba(30, 58, 138, 0.44);
+      border-color: rgba(147, 197, 253, 0.44);
+      background: rgba(30, 58, 138, 0.32);
       color: #F8FAFC;
-      animation: cosmicAudioPulse 2.4s ease-in-out infinite;
-    }
-    .cosmic-audio-btn.is-autoplay-blocked .cosmic-audio-label {
-      display: inline;
     }
     @keyframes cosmicAudioPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(147, 197, 253, 0.36); }
-      50% { box-shadow: 0 0 0 7px rgba(147, 197, 253, 0); }
+      0%, 100% { box-shadow: 0 8px 28px rgba(30, 58, 138, 0.36), 0 0 0 0 rgba(147, 197, 253, 0.34); }
+      50% { box-shadow: 0 8px 28px rgba(30, 58, 138, 0.36), 0 0 0 8px rgba(147, 197, 253, 0); }
     }
     .cosmic-audio-btn svg {
       width: 20px;
@@ -715,8 +817,10 @@
       }
       .cosmic-center,
       .cosmic-author,
+      .cosmic-actions,
       .cosmic-cue,
-      .cosmic-audio-btn.is-autoplay-blocked {
+      .cosmic-cta-sound,
+      .cosmic-sound-bars i {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
@@ -761,17 +865,39 @@
         <line x1="22" y1="9" x2="16" y2="15"></line>
         <line x1="16" y1="9" x2="22" y2="15"></line>
       </svg>
-      <span class="cosmic-audio-label">Sesi Aç</span>
     </button>
 
     <div class="cosmic-center">
       <img class="cosmic-emblem" src="assets/icon.svg" alt="" width="56" height="56" aria-hidden="true" />
       <h1 class="cosmic-headline">RWTH STUDY HUB'a Hoş Geldiniz</h1>
       <p class="cosmic-author">made by Furkan Kahraman</p>
+      <div class="cosmic-actions">
+        <button
+          class="cosmic-cta cosmic-cta-sound"
+          id="cosmicSoundExploreBtn"
+          type="button"
+          aria-pressed="false"
+        >
+          <span class="cosmic-sound-spark" aria-hidden="true">✦</span>
+          <span class="cosmic-sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="cosmicSoundExploreLabel">Sesle Keşfet</span>
+        </button>
+        <button
+          class="cosmic-cta cosmic-cta-enter"
+          id="cosmicEnterHubBtn"
+          type="button"
+        >
+          <span>Hub'a Gir</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
     </div>
 
     <div class="cosmic-cue" aria-hidden="true">
-      <span>Devam etmek için tıklayın veya kaydırın</span>
+      <span>Geçmek için aşağı kaydırın</span>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="6 9 12 15 18 9"></polyline>
       </svg>
@@ -1046,6 +1172,9 @@
       var canvasEl = document.getElementById('cosmicCanvas');
       var hubShellEl = document.getElementById('hubShell');
       var audioBtnEl = document.getElementById('cosmicAudioBtn');
+      var soundExploreBtnEl = document.getElementById('cosmicSoundExploreBtn');
+      var soundExploreLabelEl = document.getElementById('cosmicSoundExploreLabel');
+      var enterHubBtnEl = document.getElementById('cosmicEnterHubBtn');
       var replayIntroBtn = document.getElementById('replayIntroBtn');
 
       var reducedMotionQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -1089,20 +1218,26 @@
       }
 
       function updateAudioButtonUI() {
-        if (!audioBtnEl) return;
         var audioOn = isAudioActuallyRunning();
         var blocked = !audioOn && !audioState.userMuted && audioState.autoplayBlocked;
-        audioBtnEl.classList.toggle('is-active', audioOn);
-        audioBtnEl.classList.toggle('is-autoplay-blocked', blocked);
-        audioBtnEl.setAttribute('aria-pressed', audioOn ? 'true' : 'false');
-        audioBtnEl.setAttribute(
-          'title',
-          audioOn
-            ? 'Uzaysal Sesi Kapat'
-            : (blocked
-                ? 'Tarayıcı otomatik sesi engelledi — başlatmak için tıklayın'
-                : 'Uzaysal Sesi Aç')
-        );
+        if (audioBtnEl) {
+          audioBtnEl.classList.toggle('is-active', audioOn);
+          audioBtnEl.classList.toggle('is-autoplay-blocked', blocked);
+          audioBtnEl.setAttribute('aria-pressed', audioOn ? 'true' : 'false');
+          audioBtnEl.setAttribute(
+            'title',
+            audioOn
+              ? 'Uzaysal Sesi Kapat'
+              : 'Uzaysal Sesi Aç'
+          );
+        }
+        if (soundExploreBtnEl) {
+          soundExploreBtnEl.classList.toggle('is-playing', audioOn);
+          soundExploreBtnEl.setAttribute('aria-pressed', audioOn ? 'true' : 'false');
+        }
+        if (soundExploreLabelEl) {
+          soundExploreLabelEl.textContent = audioOn ? 'Uzaysal Ses Açık' : 'Sesle Keşfet';
+        }
       }
 
       function createImpulseResponse(ctx, durationSec, decay) {
@@ -1863,32 +1998,52 @@
         startAmbientAudio(fromReplay ? 1.2 : 1.6, !!fromReplay);
       }
 
-      // Audio toggle button (starts/stops cosmic drone without dismissing intro)
+      function toggleAmbientAudio(ev) {
+        if (ev) ev.stopPropagation();
+        if (!introActive || introLeaving) return;
+        if (isAudioActuallyRunning()) {
+          audioState.userMuted = true;
+          pauseAmbientAudio(0.6);
+        } else {
+          audioState.userMuted = false;
+          audioState.autoplayBlocked = false;
+          startAmbientAudio(1.1, true);
+        }
+      }
+
+      // Top-right speaker button & center "Sesle Keşfet" CTA (both toggle cosmic ambient audio while staying on intro)
       if (audioBtnEl) {
-        audioBtnEl.addEventListener('click', function (ev) {
+        audioBtnEl.addEventListener('click', toggleAmbientAudio);
+      }
+      if (soundExploreBtnEl) {
+        soundExploreBtnEl.addEventListener('click', toggleAmbientAudio);
+      }
+      if (enterHubBtnEl) {
+        enterHubBtnEl.addEventListener('click', function (ev) {
           ev.stopPropagation();
-          if (!introActive || introLeaving) return;
-          if (isAudioActuallyRunning()) {
-            audioState.userMuted = true;
-            pauseAmbientAudio(0.6);
-          } else {
-            audioState.userMuted = false;
-            audioState.autoplayBlocked = false;
-            startAmbientAudio(1.2, true);
-          }
+          enterHub();
         });
       }
 
-      // Unlock Web Audio on keyboard gesture if browser autoplay policy suspended it
-      document.addEventListener('keydown', onFirstInteractionUnlock, { passive: true });
-
-      // Intro interaction handlers (click / wheel / swipe up -> enter hub)
-      if (introEl) {
-        introEl.addEventListener('click', function (ev) {
-          if (audioBtnEl && (ev.target === audioBtnEl || audioBtnEl.contains(ev.target))) return;
+      // Keyboard controls while on intro (Escape enters hub; M toggles sound; other non-navigation keys unlock audio if suspended)
+      document.addEventListener('keydown', function (ev) {
+        if (!introActive || introLeaving) return;
+        if (ev.key === 'Escape') {
           enterHub();
-        });
+          return;
+        }
+        if (ev.key === 'm' || ev.key === 'M') {
+          toggleAmbientAudio();
+          return;
+        }
+        if (ev.key === 'Tab') return;
+        if (enterHubBtnEl && (ev.target === enterHubBtnEl || enterHubBtnEl.contains(ev.target))) return;
+        if (soundExploreBtnEl && (ev.target === soundExploreBtnEl || soundExploreBtnEl.contains(ev.target))) return;
+        onFirstInteractionUnlock(ev);
+      });
 
+      // Intro interaction handlers (parallax pointer + scroll / swipe up -> enter hub)
+      if (introEl) {
         introEl.addEventListener('pointermove', function (ev) {
           if (!introActive) return;
           var w = window.innerWidth || 1;
