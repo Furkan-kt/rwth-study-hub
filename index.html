@@ -639,32 +639,6 @@
       to { opacity: 1; }
     }
 
-    .cosmic-progress-track {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 2px;
-      background: rgba(148, 163, 184, 0.12);
-      z-index: 3;
-      pointer-events: none;
-    }
-    .cosmic-progress-bar {
-      height: 100%;
-      width: 100%;
-      transform-origin: left center;
-      transform: scaleX(0);
-      background: linear-gradient(90deg, #1E3A8A, #818CF8, #CBD5E1);
-    }
-    .cosmic-progress-bar.is-running {
-      transition: transform 8.3s linear;
-      transform: scaleX(1);
-    }
-    .cosmic-progress-bar.is-paused {
-      transition: opacity 0.35s ease;
-      opacity: 0.25;
-    }
-
     .cosmic-audio-btn {
       position: absolute;
       top: 22px;
@@ -743,12 +717,12 @@
     <canvas class="cosmic-canvas" id="cosmicCanvas" aria-hidden="true"></canvas>
 
     <button
-      class="cosmic-audio-btn"
+      class="cosmic-audio-btn is-active"
       id="cosmicAudioBtn"
       type="button"
       aria-label="Uzaysal Arka Plan Sesini Aç veya Kapat"
-      aria-pressed="false"
-      title="Uzaysal Sesi Aç / Kapat"
+      aria-pressed="true"
+      title="Uzaysal Sesi Kapat"
     >
       <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -773,10 +747,6 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="6 9 12 15 18 9"></polyline>
       </svg>
-    </div>
-
-    <div class="cosmic-progress-track" aria-hidden="true">
-      <div class="cosmic-progress-bar" id="cosmicProgressBar"></div>
     </div>
   </div>
 
@@ -1048,7 +1018,6 @@
       var canvasEl = document.getElementById('cosmicCanvas');
       var hubShellEl = document.getElementById('hubShell');
       var audioBtnEl = document.getElementById('cosmicAudioBtn');
-      var progressBarEl = document.getElementById('cosmicProgressBar');
       var replayIntroBtn = document.getElementById('replayIntroBtn');
 
       var reducedMotionQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -1057,7 +1026,6 @@
       var introActive = false;
       var introLeaving = false;
       var rafId = null;
-      var autoAdvanceTimer = null;
       var cleanupTimer = null;
       var resizeBound = false;
 
@@ -1075,11 +1043,12 @@
 
       function updateAudioButtonUI() {
         if (!audioBtnEl) return;
-        audioBtnEl.classList.toggle('is-active', audioState.isPlaying);
-        audioBtnEl.setAttribute('aria-pressed', audioState.isPlaying ? 'true' : 'false');
+        var audioOn = !audioState.userMuted;
+        audioBtnEl.classList.toggle('is-active', audioOn);
+        audioBtnEl.setAttribute('aria-pressed', audioOn ? 'true' : 'false');
         audioBtnEl.setAttribute(
           'title',
-          audioState.isPlaying ? 'Uzaysal Sesi Kapat' : 'Uzaysal Sesi Aç'
+          audioOn ? 'Uzaysal Sesi Kapat' : 'Uzaysal Sesi Aç'
         );
       }
 
@@ -1371,6 +1340,11 @@
           if (ctx.state === 'running') {
             applyFadeIn();
           } else {
+            ctx.onstatechange = function () {
+              if (ctx.state === 'running' && introActive && !introLeaving && !audioState.userMuted && !audioState.isPlaying) {
+                applyFadeIn();
+              }
+            };
             var p = ctx.resume();
             if (p && typeof p.then === 'function') {
               p.then(applyFadeIn).catch(function () {});
@@ -1437,22 +1411,10 @@
         } catch (e) {}
       }
 
-      function pauseAutoAdvance() {
-        if (autoAdvanceTimer) {
-          clearTimeout(autoAdvanceTimer);
-          autoAdvanceTimer = null;
-        }
-        if (progressBarEl) {
-          progressBarEl.classList.remove('is-running');
-          progressBarEl.classList.add('is-paused');
-        }
-      }
-
       function onFirstInteractionUnlock(ev) {
         if (!introActive || introLeaving || audioState.userMuted || audioState.isPlaying) return;
-        if (ev && ev.type === 'pointermove') {
-          startAmbientAudio(1.4);
-        }
+        if (ev && audioBtnEl && (ev.target === audioBtnEl || audioBtnEl.contains(ev.target))) return;
+        startAmbientAudio(1.4);
       }
 
       /* --- Single Lightweight Canvas: Gliding Multi-Depth Starfield & Shooting Stars --- */
@@ -1719,7 +1681,6 @@
         introLeaving = true;
         introActive = false;
 
-        pauseAutoAdvance();
         // Critically stop cosmic ambient sound with smooth fade-out upon leaving intro
         stopAndDestroyAmbientAudio(0.8);
 
@@ -1766,17 +1727,6 @@
         stopCosmicCanvas();
         rafId = window.requestAnimationFrame(cosmicTick);
 
-        // Start progress line & fluid auto-advance timer (paused if user clicks audio button)
-        if (progressBarEl) {
-          progressBarEl.classList.remove('is-running', 'is-paused');
-          void progressBarEl.offsetWidth;
-          progressBarEl.classList.add('is-running');
-        }
-        if (autoAdvanceTimer) clearTimeout(autoAdvanceTimer);
-        autoAdvanceTimer = setTimeout(function () {
-          if (introActive && !introLeaving) enterHub();
-        }, 8500);
-
         // Try starting Web Audio immediately (succeeds when replay-clicked or autoplay permitted)
         startAmbientAudio(fromReplay ? 1.2 : 1.6);
       }
@@ -1786,9 +1736,7 @@
         audioBtnEl.addEventListener('click', function (ev) {
           ev.stopPropagation();
           if (!introActive || introLeaving) return;
-          // User actively engaged with cosmic audio; keep intro open until they click/scroll to enter
-          pauseAutoAdvance();
-          if (audioState.isPlaying) {
+          if (!audioState.userMuted) {
             audioState.userMuted = true;
             pauseAmbientAudio(0.6);
           } else {
@@ -1797,6 +1745,10 @@
           }
         });
       }
+
+      // Unlock Web Audio on first user gesture if browser autoplay policy suspended it
+      document.addEventListener('keydown', onFirstInteractionUnlock, { passive: true });
+      document.addEventListener('pointerdown', onFirstInteractionUnlock, { passive: true });
 
       // Intro interaction handlers (click / wheel / swipe up -> enter hub)
       if (introEl) {
