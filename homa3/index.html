@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
   <link rel="manifest" href="../manifest.webmanifest" />
-  <script id="rwth-theme-init">(function(){try{var d=document.documentElement;if(localStorage.getItem('rwth_hub_theme_v1')==='dark')d.classList.add('dark');if(localStorage.getItem('rwth_sidebar_collapsed_v1')==='1')d.classList.add('sidebar-collapsed');}catch(e){}})();</script>
+  <script id="rwth-theme-init">(function(){try{var d=document.documentElement;if(localStorage.getItem('rwth_hub_theme_v1')==='dark')d.classList.add('dark');if(localStorage.getItem('rwth_sidebar_collapsed_v1')==='1')d.classList.add('sidebar-collapsed');if(localStorage.getItem('rwth_hub_notebook_mode_v1')!=='academic')d.classList.add('notebook-mode');}catch(e){}})();</script>
   <link rel="stylesheet" href="../shared/math.css" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="../shared/study-ui.css" />
@@ -233,6 +233,7 @@
   <script src="js/section-k9-stochastik.js"></script>
   <script src="js/section-practice-quiz.js"></script>
   <script src="js/app.js"></script>
+  <script src="../shared/notebook-mode.js"></script>
   <script src="../shared/pwa.js"></script>
 <!-- artifact-status -->
 </body>

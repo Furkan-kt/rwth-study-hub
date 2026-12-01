@@ -186,10 +186,19 @@ def main():
 
     if not os.path.isfile(shared_study_ui_css_path):
         fail(f'Missing shared study UI CSS: {shared_study_ui_css_path}')
+    shared_dir = os.path.dirname(shared_study_ui_css_path)
+    shared_notebook_js_path = os.path.join(shared_dir, 'notebook-mode.js')
+    if not os.path.isfile(shared_notebook_js_path):
+        fail(f'Missing shared notebook JS: {shared_notebook_js_path}')
     math_css = open(shared_math_css_path, encoding='utf-8').read()
     homa3_css = open(homa3_css_path, encoding='utf-8').read()
     uk_css = open(uk_css_path, encoding='utf-8').read()
-    study_ui_css = open(shared_study_ui_css_path, encoding='utf-8').read()
+    study_ui_css = re.sub(
+        r"url\(['\"]?\./fonts/([^'\")]+)['\"]?\)",
+        lambda m: "url('data:font/woff2;base64," + base64.b64encode(open(os.path.join(shared_dir, 'fonts', m.group(1)), 'rb').read()).decode('ascii') + "')",
+        open(shared_study_ui_css_path, encoding='utf-8').read(),
+    )
+    notebook_js_raw = open(shared_notebook_js_path, encoding='utf-8').read()
 
     m_body = re.search(r'<body>(.*?)<!-- Modular content scripts', idx_html, re.S)
     if not m_body:
@@ -220,7 +229,7 @@ def main():
   <meta name="theme-color" content="#0B0F17" />
   <title>RWTH Aachen HÖMA 3 — Birleşik Übung &amp; KGÜ Portalı (Blatt 1–5 + Teil 1 Fragenkatalog)</title>
   <link rel="icon" type="image/svg+xml" href="{icon_data_uri}" />
-  <script id="rwth-theme-init">(function(){{try{{var d=document.documentElement;if(localStorage.getItem('rwth_hub_theme_v1')==='dark')d.classList.add('dark');if(localStorage.getItem('rwth_sidebar_collapsed_v1')==='1')d.classList.add('sidebar-collapsed');}}catch(e){{}}}})();</script>
+  <script id="rwth-theme-init">(function(){{try{{var d=document.documentElement;if(localStorage.getItem('rwth_hub_theme_v1')==='dark')d.classList.add('dark');if(localStorage.getItem('rwth_sidebar_collapsed_v1')==='1')d.classList.add('sidebar-collapsed');if(localStorage.getItem('rwth_hub_notebook_mode_v1')!=='academic')d.classList.add('notebook-mode');}}catch(e){{}}}})();</script>
   <style>
 {math_css}
 {homa3_css}
@@ -233,6 +242,8 @@ def main():
 <script>
 /* === app.js === */
 {app_raw}
+/* === shared/notebook-mode.js === */
+{notebook_js_raw}
 </script>
 <!-- artifact-status -->
 </body>

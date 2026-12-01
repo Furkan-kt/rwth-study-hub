@@ -6,8 +6,8 @@
 
 'use strict';
 
-const SHELL_CACHE = 'rwth-hub-shell-v1';
-const RUNTIME_CACHE = 'rwth-hub-runtime-v1';
+const SHELL_CACHE = 'rwth-hub-shell-v2';
+const RUNTIME_CACHE = 'rwth-hub-runtime-v2';
 
 const PRECACHE_PATHS = [
   './',
@@ -22,6 +22,11 @@ const PRECACHE_PATHS = [
   './shared/math.css',
   './shared/math-render.js',
   './shared/study-ui.css',
+  './shared/notebook-mode.js',
+  './shared/fonts/shantell-sans-latin-400.woff2',
+  './shared/fonts/shantell-sans-latin-600.woff2',
+  './shared/fonts/shantell-sans-latin-ext-400.woff2',
+  './shared/fonts/shantell-sans-latin-ext-600.woff2',
   './shared/pwa.js',
 
   './planner/',

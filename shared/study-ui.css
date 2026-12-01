@@ -921,3 +921,292 @@ body.dark .zbridge-hero {
     animation: none !important;
   }
 }
+
+/* ============================================================================
+   NOTEBOOK MODE ("Defter Modu") — Shantell Sans (Self-Hosted DE+TR) + Crisp Math
+   Balanced GoodNotes (Light) + Automatic Chalkboard (Dark) • Zero-CDN Offline
+   ============================================================================ */
+@font-face {
+  font-family: 'Shantell Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/shantell-sans-latin-ext-400.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Shantell Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/shantell-sans-latin-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Shantell Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/shantell-sans-latin-ext-600.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Shantell Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/shantell-sans-latin-600.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --font-notebook: 'Shantell Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --nb-paper: #FAF8F3;
+  --nb-paper-card: rgba(255, 253, 248, 0.78);
+  --nb-dot: #D8D0BE;
+  --nb-border: #E6E0D0;
+  --nb-text: #2A2F38;
+  --nb-muted: #5F5445;
+  --nb-ink: #1B3A6B;
+  --nb-note-bg: rgba(255, 252, 242, 0.85);
+  --nb-note-border: #D9CBB2;
+  --nb-hl-bg: rgba(254, 243, 199, 0.62);
+  --nb-hl-border: rgba(27, 58, 107, 0.48);
+}
+
+html.dark,
+body.dark {
+  --nb-paper: #1A232B;
+  --nb-paper-card: rgba(21, 30, 38, 0.76);
+  --nb-dot: rgba(180, 210, 232, 0.15);
+  --nb-border: #2D3C48;
+  --nb-text: #E5EDF2;
+  --nb-muted: #A9BECB;
+  --nb-ink: #93D5FF;
+  --nb-note-bg: rgba(147, 213, 255, 0.06);
+  --nb-note-border: #385063;
+  --nb-hl-bg: rgba(250, 204, 21, 0.14);
+  --nb-hl-border: rgba(250, 204, 21, 0.42);
+}
+
+/* Topbar Defter / Akademik Toggle Button (matches .theme-btn hairline design) */
+.notebook-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 150ms var(--ease-ui), border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+.notebook-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--text);
+}
+.notebook-btn:active {
+  transform: scale(0.97);
+}
+.notebook-btn:focus-visible {
+  outline: 2px solid var(--rwth-blue);
+  outline-offset: 2px;
+}
+html.notebook-mode .notebook-btn {
+  background: #FAF8F3;
+  border-color: #D8CEB8;
+  color: #1B3A6B;
+}
+html.notebook-mode .notebook-btn:hover {
+  background: #F4EFE3;
+  border-color: #BFA982;
+  color: #142B52;
+}
+html.dark.notebook-mode .notebook-btn {
+  background: rgba(147, 213, 255, 0.1);
+  border-color: rgba(147, 213, 255, 0.32);
+  color: #93D5FF;
+}
+html.dark.notebook-mode .notebook-btn:hover {
+  background: rgba(147, 213, 255, 0.16);
+  border-color: rgba(147, 213, 255, 0.5);
+  color: #BAE6FD;
+}
+
+/* Balanced GoodNotes Paper Surfaces (Worked Solutions, Formula Derivations, Practice, Recipes) */
+html.notebook-mode .stepper,
+html.notebook-mode .formula-box,
+html.notebook-mode .formula-card,
+html.notebook-mode .hint-panel,
+html.notebook-mode .practice-card,
+html.notebook-mode .recipe-body {
+  background-color: var(--nb-paper) !important;
+  background-image: radial-gradient(var(--nb-dot) 1.15px, transparent 1.15px);
+  background-size: 22px 22px;
+  border-color: var(--nb-border);
+  color: var(--nb-text);
+}
+
+html.notebook-mode .stepper {
+  padding: 16px 18px;
+  border-radius: 12px;
+}
+
+html.notebook-mode .step-item {
+  background: var(--nb-paper-card);
+  border-color: var(--nb-border);
+  border-left: 3px solid var(--nb-ink);
+  color: var(--nb-text);
+}
+
+html.notebook-mode .step-item[data-step-title]::before {
+  font-family: var(--font-notebook);
+  font-weight: 600;
+  color: var(--nb-ink);
+  letter-spacing: 0.01em;
+}
+
+/* Shantell Sans applied cleanly to solution prose, intuition, plausibility & recipe steps */
+html.notebook-mode .step-item p,
+html.notebook-mode .step-item li,
+html.notebook-mode .why-note,
+html.notebook-mode .hint-panel p,
+html.notebook-mode .hint-panel li,
+html.notebook-mode .practice-card > p,
+html.notebook-mode .formula-box,
+html.notebook-mode .formula-card,
+html.notebook-mode .rezept-box p,
+html.notebook-mode .rezept-box li,
+html.notebook-mode .plaus-box p,
+html.notebook-mode .plaus-box li,
+html.notebook-mode .plaus-tip,
+html.notebook-mode .intuition-box p,
+html.notebook-mode .intuition-box li,
+html.notebook-mode .recipe-body .cue-text,
+html.notebook-mode .recipe-body .step-content,
+html.notebook-mode .recipe-body .check-row {
+  font-family: var(--font-notebook);
+  font-weight: 400;
+  font-size: 15.6px;
+  line-height: 1.72;
+  color: var(--nb-text);
+}
+
+html.notebook-mode .step-item strong,
+html.notebook-mode .hint-panel strong,
+html.notebook-mode .formula-box strong,
+html.notebook-mode .formula-card strong,
+html.notebook-mode .rezept-box strong,
+html.notebook-mode .plaus-box strong,
+html.notebook-mode .intuition-box strong,
+html.notebook-mode .why-note strong,
+html.notebook-mode .recipe-body strong {
+  font-weight: 600;
+}
+
+/* Soft notebook callouts (Why-note, Intuition, Plausibility, Rezept) */
+html.notebook-mode .why-note {
+  background: var(--nb-note-bg);
+  border-color: var(--nb-note-border);
+  color: var(--nb-muted);
+  font-size: 14.5px;
+}
+html.notebook-mode .why-note strong {
+  color: var(--nb-ink);
+}
+
+html.notebook-mode .rezept-box,
+html.notebook-mode .plaus-box,
+html.notebook-mode .intuition-box {
+  background-color: var(--nb-paper);
+  border-color: var(--nb-border);
+}
+html.notebook-mode .rezept-title,
+html.notebook-mode .plaus-title,
+html.notebook-mode .intuition-title,
+html.notebook-mode .practice-title {
+  font-family: var(--font-notebook);
+  font-weight: 600;
+}
+
+/* Crisp Math Preservation inside Notebook Surfaces (NEVER cursive math!) */
+html.notebook-mode .stepper .m-inline,
+html.notebook-mode .stepper .m-disp,
+html.notebook-mode .formula-box .m-inline,
+html.notebook-mode .formula-box .m-disp,
+html.notebook-mode .formula-card .m-inline,
+html.notebook-mode .formula-card .m-disp,
+html.notebook-mode .hint-panel .m-inline,
+html.notebook-mode .hint-panel .m-disp,
+html.notebook-mode .practice-card .m-inline,
+html.notebook-mode .practice-card .m-disp,
+html.notebook-mode .rezept-box .m-inline,
+html.notebook-mode .rezept-box .m-disp,
+html.notebook-mode .plaus-box .m-inline,
+html.notebook-mode .plaus-box .m-disp,
+html.notebook-mode .intuition-box .m-inline,
+html.notebook-mode .intuition-box .m-disp,
+html.notebook-mode .recipe-body .m-inline,
+html.notebook-mode .recipe-body .m-disp,
+html.notebook-mode .formula-strip .m-inline,
+html.notebook-mode .formula-strip .m-disp {
+  font-family: 'Cambria Math', 'STIX Two Math', Georgia, serif;
+  color: var(--nb-ink);
+  font-weight: 400;
+}
+
+html.notebook-mode .stepper .m-disp,
+html.notebook-mode .formula-box .m-disp,
+html.notebook-mode .hint-panel .m-disp {
+  font-size: 1.14em;
+  margin: 12px 0;
+  padding: 7px 6px;
+}
+
+/* Subtle Final-Answer Result Highlight for \boxed{...} */
+html.notebook-mode .m-boxed {
+  background: var(--nb-hl-bg);
+  border: 1.5px solid var(--nb-hl-border);
+  border-radius: 7px;
+  padding: 3px 9px;
+  color: var(--nb-ink);
+}
+html.dark.notebook-mode .m-boxed {
+  color: #FEF08A;
+}
+
+/* Keep UI chrome, code, tables & diagrams razor-sharp inside notebook containers */
+html.notebook-mode .step-controls,
+html.notebook-mode .step-btn,
+html.notebook-mode .hint-btn,
+html.notebook-mode .badge,
+html.notebook-mode .teil-badge,
+html.notebook-mode .page-ref,
+html.notebook-mode .check-tag,
+html.notebook-mode .kw-chip,
+html.notebook-mode .recipe-block-label,
+html.notebook-mode table,
+html.notebook-mode svg {
+  font-family: var(--font-sans);
+}
+html.notebook-mode code,
+html.notebook-mode pre {
+  font-family: var(--font-mono);
+}
+
+@media (max-width: 640px) {
+  .notebook-btn span {
+    display: none;
+  }
+  .notebook-btn {
+    padding: 6px 9px;
+  }
+}
