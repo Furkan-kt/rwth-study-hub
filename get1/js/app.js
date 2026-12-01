@@ -190,13 +190,26 @@
     if (search) {
       search.addEventListener('input', () => {
         const q = search.value.trim().toLowerCase();
-        document.querySelectorAll('.nav-item[data-sec]').forEach((btn) => {
-          const secEl = document.getElementById(btn.dataset.sec);
-          const hay = (btn.textContent + ' ' + (secEl ? secEl.textContent : '')).toLowerCase();
-          btn.style.display = !q || hay.includes(q) ? '' : 'none';
+        document.querySelectorAll('.nav-group').forEach((grp) => {
+          let visible = 0;
+          grp.querySelectorAll('.nav-item[data-sec]').forEach((btn) => {
+            const secEl = document.getElementById(btn.dataset.sec);
+            const hay = (btn.textContent + ' ' + (secEl ? secEl.textContent : '')).toLowerCase();
+            const show = !q || hay.includes(q);
+            btn.style.display = show ? '' : 'none';
+            if (show) visible++;
+          });
+          grp.style.display = visible > 0 ? '' : 'none';
         });
       });
     }
+    window.addEventListener('storage', (ev) => {
+      if (!ev || ev.key !== STORAGE_THEME) return;
+      const nextDark = ev.newValue === 'dark';
+      document.documentElement.classList.toggle('dark', nextDark);
+      document.body.classList.toggle('dark', nextDark);
+      syncThemeBtn();
+    });
     updateProgressUI();
   }
 
@@ -416,17 +429,25 @@
     const toggleBtn = document.getElementById('phasorToggle');
     let running = true;
     let angle = 0;
+    let rafId = null;
+
+    function startLoop() {
+      if (rafId === null && running) rafId = requestAnimationFrame(frame);
+    }
 
     toggleBtn.addEventListener('click', () => {
       running = !running;
       toggleBtn.textContent = running ? 'Durdur / Başlat' : '▶ Devam Et';
+      if (running) startLoop();
+      else if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
     });
     phiSlider.addEventListener('input', () => {
       document.getElementById('phasorPhiVal').textContent = `${phiSlider.value}°`;
+      if (!running) drawFrame();
     });
+    chk3.addEventListener('change', () => { if (!running) drawFrame(); });
 
-    function frame() {
-      if (running) angle = (angle + 0.025) % (Math.PI * 2);
+    function drawFrame() {
       const W = canvas.width, H = canvas.height;
       ctx.clearRect(0, 0, W, H);
       const cx = 115, cy = H / 2, R = 74;
@@ -473,10 +494,19 @@
         ctx.stroke();
         ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(waveX0, py, 4.5, 0, Math.PI * 2); ctx.fill();
       });
-
-      requestAnimationFrame(frame);
     }
-    requestAnimationFrame(frame);
+
+    function frame() {
+      if (!running) { rafId = null; return; }
+      const sec = canvas.closest('.section-view');
+      if (!sec || sec.classList.contains('active')) {
+        angle = (angle + 0.025) % (Math.PI * 2);
+        drawFrame();
+      }
+      rafId = requestAnimationFrame(frame);
+    }
+    drawFrame();
+    startLoop();
   }
 
   /* ---------- 7. INTERACTIVE 16-STEP GAUSS-JORDAN VISUALIZER ---------- */

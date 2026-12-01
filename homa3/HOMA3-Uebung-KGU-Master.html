@@ -1947,6 +1947,10 @@ body {
   transition: none;
 }
 
+[id] {
+  scroll-margin-top: calc(var(--header-h, 60px) + 16px);
+}
+
 /* Crisp 1.5px stroke inline icons */
 .ui-icon {
   width: 15px;
@@ -2900,7 +2904,9 @@ html.notebook-mode .formula-box,
 html.notebook-mode .formula-card,
 html.notebook-mode .hint-panel,
 html.notebook-mode .practice-card,
-html.notebook-mode .recipe-body {
+html.notebook-mode .recipe-body,
+html.notebook-mode details.solution .sol-body,
+html.notebook-mode .step-card {
   background-color: var(--nb-paper) !important;
   background-image: radial-gradient(var(--nb-dot) 1.15px, transparent 1.15px);
   background-size: 22px 22px;
@@ -2943,6 +2949,10 @@ html.notebook-mode .plaus-box li,
 html.notebook-mode .plaus-tip,
 html.notebook-mode .intuition-box p,
 html.notebook-mode .intuition-box li,
+html.notebook-mode details.solution .sol-body p,
+html.notebook-mode details.solution .sol-body li,
+html.notebook-mode .step-card p,
+html.notebook-mode .step-card li,
 html.notebook-mode .recipe-body .cue-text,
 html.notebook-mode .recipe-body .step-content,
 html.notebook-mode .recipe-body .check-row {
@@ -7353,6 +7363,13 @@ html.notebook-mode pre {
         syncThemeBtn();
       });
     }
+    window.addEventListener('storage', (ev) => {
+      if (!ev || ev.key !== STORAGE_THEME) return;
+      const nextDark = ev.newValue === 'dark';
+      document.documentElement.classList.toggle('dark', nextDark);
+      document.body.classList.toggle('dark', nextDark);
+      syncThemeBtn();
+    });
 
     const navSearch = document.getElementById('navSearch');
     if (navSearch) {
@@ -7982,7 +7999,7 @@ html.notebook-mode pre {
         title: 'Blatt 4 A13(a) G₂ = {r < 3} ∖ ({r ≤ 1} ∪ [2,3]×{0})',
         ok: false,
         verdict: '✗ Einfach zusammenhängend DEĞİL! (r ≤ 1 deliği kapalı kaldı)',
-        intTxt: '∮_{r=1.5} F_vort·dx = +2π ≈ +6.283 ≠ 0',
+        intTxt: '∮(r=1.5) F_vort·dx = +2π ≈ +6.283 ≠ 0',
         note: 'Kesik x=2\'de durduğu için r = 1.5 çemberi içteki r ≤ 1 deliğini tamamen sarar; noktaya küçültülürken deliğe ÇARPAR!',
         loop: (ss, th) => {
           const rad = 1.5 * (1 - ss);
@@ -7995,7 +8012,7 @@ html.notebook-mode pre {
         title: 'Blatt 4 B7(a) G₁ = B₂(0) ∖ {|x| + |y| ≤ 1}',
         ok: false,
         verdict: '✗ Einfach zusammenhängend DEĞİL! (Sınırlı baklava deliği)',
-        intTxt: '∮_{r=1.45} F_vort·dx = +2π ≈ +6.283 ≠ 0',
+        intTxt: '∮(r=1.45) F_vort·dx = +2π ≈ +6.283 ≠ 0',
         note: 'Sınırlı |x|+|y| ≤ 1 baklavası bölge içinde kapalı delik bırakır (A14); etrafından geçen çember küçülürken deliğe çarpar!',
         loop: (ss, th) => {
           const rad = 1.48 * (1 - ss);
@@ -8021,7 +8038,7 @@ html.notebook-mode pre {
         title: 'Blatt 4 A15(a) Ω₁ = ℝ² ∖ {(0,0), (3,0)}: γ₀ vs γ₁',
         ok: false,
         verdict: '✗ HOMOTOPİK DEĞİL! (γ₀ (0,0)\'ı, γ₁ (3,0)\'ı sarıyor)',
-        intTxt: 'F₀ = (−y,x)/(x²+y²): ∮_{γ₀} = +2π ≠ 0 = ∮_{γ₁}',
+        intTxt: 'F₀ = (−y,x)/(x²+y²): ∮(γ₀) = +2π ≠ 0 = ∮(γ₁)',
         note: 'γ₀ = (2 cos θ, sin θ) ve γ₁ = (3+cos θ, sin θ) doğrusal kaydırılırsa her iki delikten de geçmek zorunda kalır!',
         loop: (ss, th) => [3 * ss + (2 - ss) * Math.cos(th), Math.sin(th)],
         hitsHole: (ss) => Math.abs(ss - 0.5) < 0.16,
@@ -8031,7 +8048,7 @@ html.notebook-mode pre {
         title: 'Blatt 4 B8(b) Ω = ℝ² ∖ {0}: r = 1 → r = 2 (CCW)',
         ok: true,
         verdict: '✓ HOMOTOPİK! H(s,t) = ((1+s)cos 2πt, (1+s)sin 2πt)',
-        intTxt: 'Her s ∈ [0, 1] için ∮_{H(s,·)} F_vort·dx = +2π (SABİT ✓)',
+        intTxt: 'Her s ∈ [0, 1] için ∮(H(s,·)) F_vort·dx = +2π (SABİT ✓)',
         note: 'Yarıçap r(s) = 1 + s ≥ 1 > 0 olduğundan eğri hiçbir an orijine (0,0) değmeden büyür; integral +2π korunur!',
         loop: (ss, th) => [(1 + ss) * Math.cos(th), (1 + ss) * Math.sin(th)],
         hitsHole: () => false,
@@ -8041,7 +8058,7 @@ html.notebook-mode pre {
         title: 'Blatt 4 B8(c) Ω = ℝ² ∖ {0}: CCW vs CW Birim Çember',
         ok: false,
         verdict: '✗ HOMOTOPİK DEĞİL! (Ters yönelim: +2π ≠ −2π)',
-        intTxt: '∮_{γ₀} F_vort·dx = +2π ≠ −2π = ∮_{γ₁} F_vort·dx',
+        intTxt: '∮(γ₀) F_vort·dx = +2π ≠ −2π = ∮(γ₁) F_vort·dx',
         note: 'Doğrusal deformasyon H(s,t) = (cos 2πt, (1−2s)sin 2πt) tam s = 0.5 anında y = 0 eksenine çöker ve (0,0) deliğine ÇARPAR!',
         loop: (ss, th) => [Math.cos(th), (1 - 2 * ss) * Math.sin(th)],
         hitsHole: (ss) => Math.abs(ss - 0.5) < 0.08,
@@ -8477,20 +8494,20 @@ html.notebook-mode pre {
       {
         grp: 'b12',
         tag: 'Blatt 2 · A5 (Teil A)',
-        q: '4. Levi-Civita daraltma özdeşliği ∑_{k=1}³ ε_{ijk}·ε_{kmn} neye eşittir ve hangi vektör özdeşliğini doğrudan kanıtlar?',
+        q: '4. Levi-Civita daraltma özdeşliği ∑ₖ₌₁³ εᵢⱼₖ·εₖₘₙ neye eşittir ve hangi vektör özdeşliğini doğrudan kanıtlar?',
         opts: [
-          'δ_{im}δ_{jn} + δ_{in}δ_{jm} (Skaler çarpım)',
-          'δ_{im}δ_{jn} − δ_{in}δ_{jm} (Graßmann özdeşliği: a×(b×c) = b(a·c) − c(a·b))',
-          'δ_{ij}δ_{mn} (Jacobi özdeşliği)',
-          '0 (çünkü ε_{ijk} antisimetriktir)',
+          'δᵢₘδⱼₙ + δᵢₙδⱼₘ (Skaler çarpım)',
+          'δᵢₘδⱼₙ − δᵢₙδⱼₘ (Graßmann özdeşliği: a×(b×c) = b(a·c) − c(a·b))',
+          'δᵢⱼδₘₙ (Jacobi özdeşliği)',
+          '0 (çünkü εᵢⱼₖ antisimetriktir)',
         ],
         ans: 1,
-        exp: 'Blatt 2 A5(a)–(b): Döngüsel simetriyle ε_{kmn} = ε_{mnk} yazıldığında ∑_k ε_{ijk}ε_{mnk} = δ_{im}δ_{jn} − δ_{in}δ_{jm} çıkar ve bu Graßmann (BAC−CAB) özdeşliğini tek satırda verir!',
+        exp: 'Blatt 2 A5(a)–(b): Döngüsel simetriyle εₖₘₙ = εₘₙₖ yazıldığında ∑_k εᵢⱼₖεₘₙₖ = δᵢₘδⱼₙ − δᵢₙδⱼₘ çıkar ve bu Graßmann (BAC−CAB) özdeşliğini tek satırda verir!',
       },
       {
         grp: 'b12',
         tag: 'Blatt 2 · A7 & A8 (Teil A)',
-        q: '5. F(t) = ∫_{−∞}^∞ e^(−x²)cos(xt) dx parametreli integrali için kısmi integrasyon sonucu hangi DGL ve kapalı çözüm elde edilir?',
+        q: '5. F(t) = ∫<sub>−∞</sub>^∞ e^(−x²)cos(xt) dx parametreli integrali için kısmi integrasyon sonucu hangi DGL ve kapalı çözüm elde edilir?',
         opts: [
           'F′(t) = −(t/2)F(t), F(0) = √π ⇒ F(t) = √π · e^(−t²/4)',
           'F′(t) = −2t·F(t), F(0) = √π ⇒ F(t) = √π · e^(−t²)',
@@ -8601,7 +8618,7 @@ html.notebook-mode pre {
         q: '13. Ω = ℝ²∖{0} içinde γ₀(t) = (cos 2πt, sin 2πt)ᵀ ile γ₁(t) = (cos 2πt, −sin 2πt)ᵀ (B8c) neden HOMOTOPİK DEĞİLDİR?',
         opts: [
           'Çünkü yarıçapları farklıdır',
-          'Çünkü F = (−y,x)/(x²+y²) için rot F = 0 iken ∮_{γ₀} F·dx = +2π ≠ −2π = ∮_{γ₁} F·dx (zıt yönelim)!',
+          'Çünkü F = (−y,x)/(x²+y²) için rot F = 0 iken ∮<sub>γ₀</sub> F·dx = +2π ≠ −2π = ∮<sub>γ₁</sub> F·dx (zıt yönelim)!',
           'Çünkü başlangıç noktaları (1, 0) farklıdır',
           'Aslında homotopiktirler',
         ],
@@ -8611,7 +8628,7 @@ html.notebook-mode pre {
       {
         grp: 'b34',
         tag: 'Blatt 4 · A16 & B9 (Teil A & B)',
-        q: '14. Blatt 4 A16\'daki Φ(x) = ∫_{γ_x} F·dx potansiyel inşası neden Ω = ℝ²∖{(0, 1)} bölgesinde BOZULUR?',
+        q: '14. Blatt 4 A16\'daki Φ(x) = ∫<sub>γ_x</sub> F·dx potansiyel inşası neden Ω = ℝ²∖{(0, 1)} bölgesinde BOZULUR?',
         opts: [
           'Çünkü (0,0) ∉ Ω olur',
           'Çünkü Ω basit bağlantılı değildir: (0,1) etrafındaki girdap alanında (0,1)\'in solundan ve sağından giden iki yolun integrali 2π fark eder (Φ iyi tanımlı değil!)',
@@ -8626,7 +8643,7 @@ html.notebook-mode pre {
       {
         grp: 'b5',
         tag: 'Blatt 5 · A17 & A18 (Teil A)',
-        q: '15. Blatt 5 A17\'deki A = (−∫_{−∞}^y F₃ dt, 0, ∫_{−∞}^y F₁ dt)ᵀ formülünün (rot A)₂ = F₂ eşitliğini kanıtlarken hangi hipotez kritik rol oynar?',
+        q: '15. Blatt 5 A17\'deki A = (−∫<sub>−∞</sub>^y F₃ dt, 0, ∫<sub>−∞</sub>^y F₁ dt)ᵀ formülünün (rot A)₂ = F₂ eşitliğini kanıtlarken hangi hipotez kritik rol oynar?',
         opts: [
           'rot F = 0 şartı',
           'div F = 0 şartı: −(∂_x F₁ + ∂_z F₃) = ∂_y F₂ yazılarak t-integrali FTC ile F₂(x,y,z) − 0 = F₂ verir!',
@@ -8634,12 +8651,12 @@ html.notebook-mode pre {
           'F\'nin radyal simetrik olması',
         ],
         ans: 1,
-        exp: 'Blatt 5 A17(a): (rot A)₂ = ∂_z A₁ − ∂_x A₃ = −∫_{−∞}^y (∂_z F₃ + ∂_x F₁) dt. div F = 0 sayesinde integrand tam ∂_t F₂(x,t,z) olur ve kompakt destekle alt sınır 0 gider ⇒ F₂!',
+        exp: 'Blatt 5 A17(a): (rot A)₂ = ∂_z A₁ − ∂_x A₃ = −∫<sub>−∞</sub>^y (∂_z F₃ + ∂_x F₁) dt. div F = 0 sayesinde integrand tam ∂_t F₂(x,t,z) olur ve kompakt destekle alt sınır 0 gider ⇒ F₂!',
       },
       {
         grp: 'b5',
         tag: 'Blatt 5 · A19 (Teil A)',
-        q: '16. Blatt 5 A19\'daki Φ(s) = ∫₀^{2π} (1 + s·cos θ)/(1 + 2s·cos θ + s²) dθ fonksiyonu s = 1\'de 2π → π → 0 sıçraması yapar. Bu neden Satz 3.1 (süreklilik) ile ÇELİŞMEZ?',
+        q: '16. Blatt 5 A19\'daki Φ(s) = ∫₀<sup>2π</sup> (1 + s·cos θ)/(1 + 2s·cos θ + s²) dθ fonksiyonu s = 1\'de 2π → π → 0 sıçraması yapar. Bu neden Satz 3.1 (süreklilik) ile ÇELİŞMEZ?',
         opts: [
           'Çünkü integral aralığı [0, 2π] sonsuzdur',
           'Çünkü integrand g(s, θ), (s, θ) = (1, π) noktasında paydası 1 − 2 + 1 = 0 olduğundan [0, 2]×[0, 2π] üzerinde SÜREKLİ DEĞİLDİR!',
@@ -8682,13 +8699,13 @@ html.notebook-mode pre {
         tag: 'Teil 1 · Frage 2 & 3 (Fragenkatalog)',
         q: '19. Frage 3\'teki kompakt silindir destekli F = (1 − ρ²)² e₃ (ρ ≤ 1) alanı için ρ > 1 dışında F ≡ 0 olmasına karşın neden HİÇBİR A (rot A = F) vektör potansiyeli tüm ρ > 1\'de sıfır olamaz?',
         opts: [
-          'Çünkü R > 1 çemberinde Stokes teoremiyle ∮_{K_R} A·dx = ∬_{D_R} F₃ dx dy = π/3 ≠ 0 olmak zorundadır (Aharonov–Bohm etkisi!)',
+          'Çünkü R > 1 çemberinde Stokes teoremiyle ∮<sub>K_R</sub> A·dx = ∬<sub>D_R</sub> F₃ dx dy = π/3 ≠ 0 olmak zorundadır (Aharonov–Bohm etkisi!)',
           'Çünkü F süreksizdir',
           'Çünkü Poincaré formülü daima yanlıştır',
           'Çünkü div A = 0 seçilmemiştir',
         ],
         ans: 0,
-        exp: 'Teil 1 Frage 3: Akı ∬_{ρ≤1} (1−ρ²)² dA = 2π∫₀¹ ρ(1−ρ²)² dρ = π/3 ≠ 0! Stokes gereği R > 1 çemberinde ∮_{K_R} A·dx = π/3 ≠ 0 kalır; bu yüzden A asla tüm ρ > 1\'de 0 olamaz!',
+        exp: 'Teil 1 Frage 3: Akı ∬<sub>ρ≤1</sub> (1−ρ²)² dA = 2π∫₀¹ ρ(1−ρ²)² dρ = π/3 ≠ 0! Stokes gereği R > 1 çemberinde ∮<sub>K_R</sub> A·dx = π/3 ≠ 0 kalır; bu yüzden A asla tüm ρ > 1\'de 0 olamaz!',
       },
       {
         grp: 't1',

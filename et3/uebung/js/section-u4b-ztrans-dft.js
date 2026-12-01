@@ -383,7 +383,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Diskriminant negatif (\(-3\)) çıktığı için kökler kompleks eşlenik oldu; genliklerini hesaplayarak ikisinin de <strong>tam birim çember (\(|z| = 1\)) üzerinde</strong> oturduğunu kanıtladık!</div>
     </div>
 
-    <div class="step-item" data-step-title="Adım 5 (c): S(z = e^{j2πf}) doğrulaması ve sıfırların geometrik karşılaştırması">
+    <div class="step-item" data-step-title="Adım 5 (c): S(z = e^(j2πf)) doğrulaması ve sıfırların geometrik karşılaştırması">
       <p>Birim çember \(|z| = 1\), KB’nin (\(z \neq 0\)) içinde yer aldığı için \(z = e^{j2\pi f}\) değerini doğrudan \(S(z)\) içine koyabiliriz:</p>
       \[
       \begin{aligned}
@@ -404,7 +404,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4b1-svg-4-14" viewBox="0 0 820 270" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.14 DTFT grafiği ve z-düzlemi kutup-sıfır diyagramı">
+    <svg id="u4b1-svg-4-14" viewBox="0 0 820 270" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.14 DTFT grafiği ve z-düzlemi kutup-sıfır diyagramı">
       <defs>
         <marker id="u4b1-arr-muted-14" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -573,7 +573,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4b1-svg-4-15" viewBox="0 0 780 265" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.15 z-düzlemi kutup-sıfır diyagramı ve KB |z| &gt; 1/2">
+    <svg id="u4b1-svg-4-15" viewBox="0 0 780 265" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.15 z-düzlemi kutup-sıfır diyagramı ve KB |z| &gt; 1/2">
       <defs>
         <marker id="u4b1-arr-muted-15" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -721,7 +721,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4b1-svg-4-16" viewBox="0 0 820 278" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.16 Kutup-sıfır diyagramı ve 3 olası dairesel yakınsama bölgesi">
+    <svg id="u4b1-svg-4-16" viewBox="0 0 820 278" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.16 Kutup-sıfır diyagramı ve 3 olası dairesel yakınsama bölgesi">
       <defs>
         <marker id="u4b1-arr-muted-16" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -868,7 +868,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4b1-svg-4-18" viewBox="0 0 760 205" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.18 ayrık zaman dizisi s(n) ve yakınsama bölgesi 0 &lt; |z| &lt; sonsuz">
+    <svg id="u4b1-svg-4-18" viewBox="0 0 760 205" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.18 ayrık zaman dizisi s(n) ve yakınsama bölgesi 0 &lt; |z| &lt; sonsuz">
       <defs>
         <marker id="u4b1-arr-muted-18" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -1153,7 +1153,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4b1-svg-4-17" viewBox="0 0 820 290" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.17d Paralel IIR blok şeması ve 3 KB özeti">
+    <svg id="u4b1-svg-4-17" viewBox="0 0 820 290" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.17d Paralel IIR blok şeması ve 3 KB özeti">
       <defs>
         <marker id="u4b1-arr-text-17" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text)"/>
@@ -1325,7 +1325,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4b1-svg-4-19" viewBox="0 0 780 264" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.19 z-düzlemi kutup-sıfır diyagramı ve kausal kararsızlık ispatı">
+    <svg id="u4b1-svg-4-19" viewBox="0 0 780 264" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.19 z-düzlemi kutup-sıfır diyagramı ve kausal kararsızlık ispatı">
       <defs>
         <marker id="u4b1-arr-muted-19" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -1463,7 +1463,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4b1-svg-4-20" viewBox="0 0 800 264" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.20 IIR blok şeması ve z-düzlemi PN diyagramı">
+    <svg id="u4b1-svg-4-20" viewBox="0 0 800 264" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.20 IIR blok şeması ve z-düzlemi PN diyagramı">
       <defs>
         <marker id="u4b1-arr-text-20" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text)"/>
@@ -1694,7 +1694,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4b1-svg-4-21" viewBox="0 0 820 282" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.21 iç içe 2-gecikmeli Fibonacci IIR blok şeması ve altın oran kutup-sıfır diyagramı">
+    <svg id="u4b1-svg-4-21" viewBox="0 0 820 282" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.21 iç içe 2-gecikmeli Fibonacci IIR blok şeması ve altın oran kutup-sıfır diyagramı">
       <defs>
         <marker id="u4b1-arr-text-21" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text)"/>
@@ -1941,7 +1941,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4b2-svg-4-22-stems" viewBox="0 0 800 205" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.22 h1(n), h3(n) ve bulunan h2(n) ayrık zaman grafikleri">
+    <svg id="u4b2-svg-4-22-stems" viewBox="0 0 800 205" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.22 h1(n), h3(n) ve bulunan h2(n) ayrık zaman grafikleri">
       <defs>
         <marker id="u4b2-arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -2085,7 +2085,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4b2-svg-4-22-pn" viewBox="0 0 680 265" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.22b H1(z) Pol-Nullstellen-Diagramm ve KB |z| > 0">
+    <svg id="u4b2-svg-4-22-pn" viewBox="0 0 680 265" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.22b H1(z) Pol-Nullstellen-Diagramm ve KB |z| > 0">
       <defs>
         <pattern id="u4b2-hatch-blue" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <line x1="0" y1="0" x2="0" y2="9" stroke="var(--rwth-blue)" stroke-width="1.3" opacity="0.24"/>
@@ -2258,7 +2258,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4b2-svg-4-23" viewBox="0 0 780 235" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.23 H1(z) PN-Diyagramı ve g_eps(n) ile h1(n) karşılaştırması">
+    <svg id="u4b2-svg-4-23" viewBox="0 0 780 235" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.23 H1(z) PN-Diyagramı ve g_eps(n) ile h1(n) karşılaştırması">
       <defs>
         <pattern id="u4b2-hatch-green" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
           <line x1="0" y1="0" x2="0" y2="9" stroke="var(--accent-green)" stroke-width="1.3" opacity="0.22"/>
@@ -2438,7 +2438,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4b2-svg-4-24-hw" viewBox="0 0 800 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.24 Kaskad ve H2(z) Donanım Blok Şeması">
+    <svg id="u4b2-svg-4-24-hw" viewBox="0 0 800 250" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.24 Kaskad ve H2(z) Donanım Blok Şeması">
       <defs>
         <marker id="u4b2-arr-txt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text)"/>
@@ -2728,7 +2728,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
 
   <!-- SVG 4.25a: Periodic Sawtooth H_a(f) -->
   <div class="diagram-box">
-    <svg id="u4b2-svg-4-25-a" viewBox="0 0 780 215" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.25a İdeal Ayrık Türevleyici Periyodik Testere Grafiği H_a(f)">
+    <svg id="u4b2-svg-4-25-a" viewBox="0 0 780 215" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.25a İdeal Ayrık Türevleyici Periyodik Testere Grafiği H_a(f)">
       <defs>
         <marker id="u4b2-arr-25a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -2778,7 +2778,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
 
   <!-- SVG 4.25c: 2-panel Magnitude |H0(f)| = 2|sin(2pi f)| AND PDF S.64 2j sin(2pi f) -->
   <div class="diagram-box">
-    <svg id="u4b2-svg-4-25-c" viewBox="0 0 780 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.25c Genlik |H0(f)| = 2|sin(2πf)| ve PDF S. 64 2j sin(2πf) grafikleri">
+    <svg id="u4b2-svg-4-25-c" viewBox="0 0 780 220" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.25c Genlik |H0(f)| = 2|sin(2πf)| ve PDF S. 64 2j sin(2πf) grafikleri">
       <defs>
         <marker id="u4b2-arr-25c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -2922,7 +2922,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
 
   <!-- 3-Panel Bandpass Sampling SVG + Reconstruction Block Diagram -->
   <div class="diagram-box">
-    <svg id="u4b2-svg-4-26" viewBox="0 0 780 410" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.26 Bandpass-Abtastung 3 panelli spektrum ve geri kazanım şeması">
+    <svg id="u4b2-svg-4-26" viewBox="0 0 780 410" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.26 Bandpass-Abtastung 3 panelli spektrum ve geri kazanım şeması">
       <defs>
         <marker id="u4b2-arr-26" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -3146,7 +3146,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
 
   <!-- SVG 4.27a: Both periodic stem plots (i) M=7 and (ii) M=6 -->
   <div class="diagram-box">
-    <svg id="u4b2-svg-4-27-a" viewBox="0 0 780 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.27a(i) M=7 ve 4.27a(ii) M=6 periyodik dizileri">
+    <svg id="u4b2-svg-4-27-a" viewBox="0 0 780 250" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.27a(i) M=7 ve 4.27a(ii) M=6 periyodik dizileri">
       <defs>
         <marker id="u4b2-arr-27a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -3431,7 +3431,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
 
   <!-- SVG 4.27b: Unit Circle 6th Roots (z, z*, -z, -z*) + Sparse 6-Periodic DFT Spectrum -->
   <div class="diagram-box">
-    <svg id="u4b2-svg-4-27-b" viewBox="0 0 780 235" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.27b z = 1/2 + j√3/2 birim çember kökleri ve 6-periyodik seyrek DFT spektrumu">
+    <svg id="u4b2-svg-4-27-b" viewBox="0 0 780 235" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.27b z = 1/2 + j√3/2 birim çember kökleri ve 6-periyodik seyrek DFT spektrumu">
       <defs>
         <marker id="u4b2-arr-27b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>

@@ -1794,6 +1794,10 @@ body {
   transition: none;
 }
 
+[id] {
+  scroll-margin-top: calc(var(--header-h, 60px) + 16px);
+}
+
 /* Crisp 1.5px stroke inline icons */
 .ui-icon {
   width: 15px;
@@ -2747,7 +2751,9 @@ html.notebook-mode .formula-box,
 html.notebook-mode .formula-card,
 html.notebook-mode .hint-panel,
 html.notebook-mode .practice-card,
-html.notebook-mode .recipe-body {
+html.notebook-mode .recipe-body,
+html.notebook-mode details.solution .sol-body,
+html.notebook-mode .step-card {
   background-color: var(--nb-paper) !important;
   background-image: radial-gradient(var(--nb-dot) 1.15px, transparent 1.15px);
   background-size: 22px 22px;
@@ -2790,6 +2796,10 @@ html.notebook-mode .plaus-box li,
 html.notebook-mode .plaus-tip,
 html.notebook-mode .intuition-box p,
 html.notebook-mode .intuition-box li,
+html.notebook-mode details.solution .sol-body p,
+html.notebook-mode details.solution .sol-body li,
+html.notebook-mode .step-card p,
+html.notebook-mode .step-card li,
 html.notebook-mode .recipe-body .cue-text,
 html.notebook-mode .recipe-body .step-content,
 html.notebook-mode .recipe-body .check-row {
@@ -9354,7 +9364,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sinyal işlemede ünlü <strong>Hann penceresi</strong>nin spektrumunu elde ettik: yan kulaklar birbirini büyük ölçüde sönümlediği için <span class="m-inline"><span class="m-op">rect</span></span>’e göre çok daha hızlı (<span class="m-inline">1/f<sup>3</sup></span>) söner!</div>
     </div>
 
-    <div class="step-item" data-step-title="Adım 4 — Şık (d): Geometrik Dirac Dizisi Σ_{k=0}^∞ b^k δ(t − kT), |b| < 1">
+    <div class="step-item" data-step-title="Adım 4 — Şık (d): Geometrik Dirac Dizisi Σₖ₌₀^∞ b^k δ(t − kT), |b| < 1">
       <p>Doğrusallıkla her terimin FT’sini (<span class="m-inline">δ(t − kT) <span class="m-fcorr">∘─●</span> e<sup>−j2π k f T</sup></span>) tek tek alıp toplayalım:</p>
       <div class="m-disp"> S(f) = <span class="m-bigop-stack"><span class="m-lim-top">∞</span><span class="m-bigop-sym">∑</span><span class="m-lim-bot">k=0</span></span> b<sup>k</sup><span class="m-thsp"></span>e<sup>−j2π k f T</sup> = <span class="m-bigop-stack"><span class="m-lim-top">∞</span><span class="m-bigop-sym">∑</span><span class="m-lim-bot">k=0</span></span> <span class="m-delim">(</span>b<span class="m-thsp"></span>e<sup>−j2π f T</sup><span class="m-delim">)</span><sup>k</sup> </div>
       <p>Bu bir <strong>geometrik seridir</strong> (<span class="m-inline"><span class="m-bigop-inline"><span class="m-bigop-sym">∑</span><span class="m-subsup"><span class="m-sup">∞</span><span class="m-sub">k=0</span></span></span> q<sup>k</sup> = <span class="m-frac"><span class="m-num">1</span><span class="m-den">1 − q</span></span></span>, yakınsama şartı <span class="m-inline">|q| &lt; 1</span>). Ortak çarpan <span class="m-inline">q = b<span class="m-thsp"></span>e<sup>−j2π f T</sup></span> için mutlak değeri kontrol edelim:</p>
@@ -9438,7 +9448,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İki kez kısmi integrasyonun tüm ara terimlerini gösterdik ve <span class="m-inline">a = −j2π f</span> kuvvetlerindeki <span class="m-inline">(−j)<sup>2</sup> = −1</span>, <span class="m-inline">(−j)<sup>3</sup> = +j</span> işaretlerini satır satır doğruladık!</div>
     </div>
 
-    <div class="step-item" data-step-title="Adım 10 — Şık (j): Periyodikleştirilmiş Çift Üstel Σ_{n=−∞}^∞ e^(−|t − 2n|)">
+    <div class="step-item" data-step-title="Adım 10 — Şık (j): Periyodikleştirilmiş Çift Üstel Σ(n=−∞)^∞ e^(−|t − 2n|)">
       <p>Sonsuz kaydırılmış kopyaların toplamı, ana fonksiyon ile bir Dirac tarağının konvolüsyonudur (<span class="de-term" data-tr="Periyodikleştirme: Bir temel sinyali T aralıklı Dirac tarağıyla konvolüsyon yaparak T-periyotlu sinyal üretme.">Periodisierung</span>):</p>
       <div class="m-disp"> s(t) = <span class="m-bigop-stack"><span class="m-lim-top">∞</span><span class="m-bigop-sym">∑</span><span class="m-lim-bot">n=−∞</span></span> e<sup>−|t − 2n|</sup> = e<sup>−|t|</sup> * <span class="m-bigop-stack"><span class="m-lim-top">∞</span><span class="m-bigop-sym">∑</span><span class="m-lim-bot">n=−∞</span></span>δ(t − 2n) </div>
       <p>İki bileşenin FT’si:</p>
@@ -9673,7 +9683,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
 
   <h3>4) Kapitel 4 Görsel Zihin Haritası (KT-13 … KT-17 Bağlantısı)</h3>
   <div class="diagram-box">
-    <svg id="k4a-svg-mindmap" viewBox="0 0 860 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kapitel 4 Görsel Zihin Haritası">
+    <svg id="k4a-svg-mindmap" viewBox="0 0 860 220" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kapitel 4 Görsel Zihin Haritası">
       <rect x="6" y="6" width="848" height="208" rx="12" fill="var(--surface-alt)" stroke="var(--border)" />
       <!-- Connector arrows -->
       <line x1="176" y1="110" x2="196" y2="110" stroke="var(--rwth-blue)" stroke-width="2.2" />
@@ -9863,7 +9873,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="k4a-svg-4-1" viewBox="0 0 820 285" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.1 Bandpass Spektrum Kopyaları ve Geri Kazanım Filtresi">
+    <svg id="k4a-svg-4-1" viewBox="0 0 820 285" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.1 Bandpass Spektrum Kopyaları ve Geri Kazanım Filtresi">
       <rect x="6" y="6" width="808" height="273" rx="12" fill="var(--surface-alt)" stroke="var(--border)" />
       <!-- Top panel: Original S(f) -->
       <text x="26" y="28" font-size="12" font-weight="800" fill="var(--rwth-blue)">1) Orijinal Bandpass Spektrumu S(f): yalnızca f₀ &lt; |f| &lt; 2f₀ bölgesinde dolu</text>
@@ -10039,7 +10049,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="k4a-svg-4-2" viewBox="0 0 820 300" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.2 Zaman ve Frekans Grafikleri">
+    <svg id="k4a-svg-4-2" viewBox="0 0 820 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.2 Zaman ve Frekans Grafikleri">
       <rect x="6" y="6" width="808" height="288" rx="12" fill="var(--surface-alt)" stroke="var(--border)" />
       <!-- Left: Time domain s(t) & s_a(t) -->
       <text x="205" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="var(--rwth-blue)">Zaman Alanı: s(t) = si²(πt) &amp; s_a(t) (r = 2, T = 0,5)</text>
@@ -10208,7 +10218,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="k4a-svg-4-3" viewBox="0 0 820 310" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.3 Örneklenmiş Kosinüs Spektrumu ve Üçgen Aliasing Eğrisi">
+    <svg id="k4a-svg-4-3" viewBox="0 0 820 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.3 Örneklenmiş Kosinüs Spektrumu ve Üçgen Aliasing Eğrisi">
       <rect x="6" y="6" width="808" height="298" rx="12" fill="var(--surface-alt)" stroke="var(--border)" />
       <!-- Top panel: S_a(f) with rect(f) for example F=0.3 -->
       <text x="26" y="28" font-size="12" font-weight="800" fill="var(--rwth-blue)">1) Örneklenmiş Kosinüs Spektrumu S_a(f) (r = 1) ve Alçak Geçiren Pencere H(f) = rect(f)</text>
@@ -10360,7 +10370,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="k4a-svg-4-4" viewBox="0 0 820 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.4 Abb 4.1 Blok Diyagramı ve Spektrum Genişlemesi">
+    <svg id="k4a-svg-4-4" viewBox="0 0 820 230" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.4 Abb 4.1 Blok Diyagramı ve Spektrum Genişlemesi">
       <rect x="6" y="6" width="808" height="218" rx="12" fill="var(--surface-alt)" stroke="var(--border)" />
       <!-- Left: Abb. 4.1 Block diagram -->
       <text x="200" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="var(--rwth-blue)">Abb. 4.1: Çarpım ve Örnekleme Sistemi</text>
@@ -10754,7 +10764,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="k4a-svg-4-7" viewBox="0 0 820 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.7 Kaskad LSI Blokları ve Dürtü Yanıtı h(n)">
+    <svg id="k4a-svg-4-7" viewBox="0 0 820 220" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.7 Kaskad LSI Blokları ve Dürtü Yanıtı h(n)">
       <rect x="6" y="6" width="808" height="208" rx="12" fill="var(--surface-alt)" stroke="var(--border)" />
       <!-- Left: Cascade diagrams -->
       <text x="215" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="var(--rwth-blue)">Kaskad LSI Değişme Özelliği: L₁ → L₂ ≡ L₂ → L₁</text>
@@ -11058,7 +11068,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="k4a-svg-4-9" viewBox="0 0 820 235" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.9 Ayrık Konvolüsyon Stem Grafikleri g1 ve g2=g3">
+    <svg id="k4a-svg-4-9" viewBox="0 0 820 235" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.9 Ayrık Konvolüsyon Stem Grafikleri g1 ve g2=g3">
       <rect x="6" y="6" width="808" height="223" rx="12" fill="var(--surface-alt)" stroke="var(--border)" />
       <!-- Left: g1(n) -->
       <text x="205" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="var(--rwth-blue)">a) g₁(n) = s(n) * h(n)</text>
@@ -11221,7 +11231,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="k4a-svg-4-10" viewBox="0 0 820 355" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.10 Kaskad Sistemi ve Ayrık Stem Grafikleri">
+    <svg id="k4a-svg-4-10" viewBox="0 0 820 355" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.10 Kaskad Sistemi ve Ayrık Stem Grafikleri">
       <rect x="6" y="6" width="808" height="343" rx="12" fill="var(--surface-alt)" stroke="var(--border)" />
       <!-- Top banner: 3-block cascade Abb. 4.2(i) -->
       <text x="410" y="26" text-anchor="middle" font-size="12" font-weight="800" fill="var(--rwth-blue)">Abb. 4.2(i): 3'lü LSI Kaskad Zinciri (h = h₁ * h₂ * h₂)</text>
@@ -11757,7 +11767,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
 
   <!-- SVG #1: 4.12(g) Ring ROC 1/4 &lt; |z| &lt; 2 + Mini comparison of 4.12(d,e,f,h) -->
   <div class="diagram-box">
-    <svg id="k4b-svg-412g" viewBox="0 0 840 310" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.12g halka yakınsama bölgesi 1/4 &lt; |z| &lt; 2 ve PN diyagramı">
+    <svg id="k4b-svg-412g" viewBox="0 0 840 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.12g halka yakınsama bölgesi 1/4 &lt; |z| &lt; 2 ve PN diyagramı">
       <defs>
         <marker id="k4b-arr-m12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -12321,7 +12331,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
 
   <!-- SVG #2: 4.14(c) s(m) and g(n) stem plots -->
   <div class="diagram-box">
-    <svg id="k4b-svg-414c" viewBox="0 0 840 265" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.14c s(m) giriş dizisi ve g(n) konvolüsyon çıkışı stem grafiği">
+    <svg id="k4b-svg-414c" viewBox="0 0 840 265" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.14c s(m) giriş dizisi ve g(n) konvolüsyon çıkışı stem grafiği">
       <defs>
         <marker id="k4b-arr-m14" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -12493,7 +12503,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
 
   <!-- SVG #3: 4.15 z-plane PN diagram -->
   <div class="diagram-box">
-    <svg id="k4b-svg-415" viewBox="0 0 760 295" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.15 z-düzlemi kutup-sıfır diyagramı ve KB |z| > 1/2">
+    <svg id="k4b-svg-415" viewBox="0 0 760 295" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.15 z-düzlemi kutup-sıfır diyagramı ve KB |z| > 1/2">
       <defs>
         <marker id="k4b-arr-m15" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -12848,7 +12858,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
 
   <!-- SVG #4: 4.16 Cascade Block Diagrams (Top: 2 x P=2, Bottom: 4 x P=1) -->
   <div class="diagram-box">
-    <svg id="k4b-svg-416" viewBox="0 0 860 405" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.16 System 1 için P=2 ve P=1 IIR kaskad blok diyagramları">
+    <svg id="k4b-svg-416" viewBox="0 0 860 405" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.16 System 1 için P=2 ve P=1 IIR kaskad blok diyagramları">
       <defs>
         <marker id="k4b-arr-b16" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--rwth-blue)"/>
@@ -13319,7 +13329,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Resmi PDF çözümünün doğrudan yazdığı <span class="m-inline">A<span class="m-thsp"></span><span class="m-frac"><span class="m-num">z<sup>−1</sup> − a</span><span class="m-den">1 − a z<sup>−1</sup></span></span></span> formunun <span class="m-inline">C<span class="m-thsp"></span><span class="m-frac"><span class="m-num">z − 1/a</span><span class="m-den">z − a</span></span></span> çarpımından nasıl çıktığını 3 satırda gösterdik; <span class="m-inline">z</span> çarpanı sadeleşip <span class="m-inline">−<span class="m-frac"><span class="m-num">C</span><span class="m-den">a</span></span></span> sabiti <span class="m-inline">A</span> adını aldı.</div>
     </div>
 
-    <div class="step-item" data-step-title="Adım 2: Yakınsama Bölgesi |z| >a ve Birim Çember (DTFT) Geçişi z = e^{j2πf}">
+    <div class="step-item" data-step-title="Adım 2: Yakınsama Bölgesi |z| >a ve Birim Çember (DTFT) Geçişi z = e^(j2πf)">
       <p>Kausal ve kararlı sistem için tek kutup <span class="m-inline">z<sub><span class="m-txt">P</span></sub> = a</span> (<span class="m-inline">0 &lt; a &lt; 1</span>) olduğundan yakınsama bölgesi:</p>
       <div class="m-disp">
       <span class="m-txt">KB: </span> |z| &gt; a
@@ -13359,7 +13369,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
 
   <!-- SVG #5: 4.19 Discrete Allpass Unit-Circle Mirror Pole-Zero Diagram -->
   <div class="diagram-box">
-    <svg id="k4b-svg-419" viewBox="0 0 820 295" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.19 Ayrık Allpass birim çember ayna kutup-sıfır diyagramı">
+    <svg id="k4b-svg-419" viewBox="0 0 820 295" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.19 Ayrık Allpass birim çember ayna kutup-sıfır diyagramı">
       <defs>
         <marker id="k4b-arr-m19" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -13653,7 +13663,7 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
 
   <!-- SVG 1: General Bandpass -> Analytic H_+ -> Equivalent Lowpass H_T Bridge -->
   <div class="diagram-box">
-    <svg id="k5-br-svg" viewBox="0 0 860 270" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bandpass sistemden analitik spektrum ve eşdeğer alçak geçiren sisteme 3 adımlı dönüşüm">
+    <svg id="k5-br-svg" viewBox="0 0 860 270" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bandpass sistemden analitik spektrum ve eşdeğer alçak geçiren sisteme 3 adımlı dönüşüm">
       <defs>
         <marker id="k5-br-arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -13871,7 +13881,7 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
 
   <!-- SVG 2: Echo Feedback Block Diagram + FIR Inverse Cancellation + Impulse Train -->
   <div class="diagram-box">
-    <svg id="k5-51-svg" viewBox="0 0 860 300" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 5.1 yankı geri besleme bloğu, FIR ters sistem blok şeması ve dürtü yanıtı">
+    <svg id="k5-51-svg" viewBox="0 0 860 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 5.1 yankı geri besleme bloğu, FIR ters sistem blok şeması ve dürtü yanıtı">
       <defs>
         <marker id="k5-51-arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--rwth-blue)"/>
@@ -14225,7 +14235,7 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
 
   <!-- SVG 3: Two Shifted Triangles and Their Sum h(t) for Aufgabe 5.3 -->
   <div class="diagram-box">
-    <svg id="k5-53-svg" viewBox="0 0 840 275" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 5.3 iki kaydırılmış üçgen ve toplam dürtü yanıtı h(t) grafiği">
+    <svg id="k5-53-svg" viewBox="0 0 840 275" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 5.3 iki kaydırılmış üçgen ve toplam dürtü yanıtı h(t) grafiği">
       <defs>
         <marker id="k5-53-arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -14496,7 +14506,7 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
 
   <!-- SVG 4: Ideal TP Spectrum & All 4 Inputs Overlay (Aufgabe 5.5) -->
   <div class="diagram-box">
-    <svg id="k5-55-svg" viewBox="0 0 860 272" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 5.5 ideal alçak geçiren filtre spektrumu ve 4 farklı girişin spektrum karşılaştırması">
+    <svg id="k5-55-svg" viewBox="0 0 860 272" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 5.5 ideal alçak geçiren filtre spektrumu ve 4 farklı girişin spektrum karşılaştırması">
       <defs>
         <marker id="k5-55-arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -14763,7 +14773,7 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
 
   <!-- SVG 5: Aufgabe 5.6 Bandpass H(f) -> Analytic H_+(f) -> Equivalent TP H_T(f) Visual Transformation -->
   <div class="diagram-box">
-    <svg id="k5-56-svg" viewBox="0 0 860 365" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 5.6 ideal bandpass H(f), Dirac tarağı 5 &lt; F &lt; 7 penceresi, H_+(f) ve H_T(f) dönüşüm diyagramı">
+    <svg id="k5-56-svg" viewBox="0 0 860 365" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 5.6 ideal bandpass H(f), Dirac tarağı 5 &lt; F &lt; 7 penceresi, H_+(f) ve H_T(f) dönüşüm diyagramı">
       <defs>
         <marker id="k5-56-arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -15088,7 +15098,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
 
   <!-- ZİHİN HARİTASI SVG (BONUS SVG) -->
   <div class="diagram-box">
-    <svg id="k67-svg-bridge" viewBox="0 0 860 278" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kapitel 6 ve 7 Korrelation, Wiener-Lee ve Stochastik Görsel Zihin Haritası">
+    <svg id="k67-svg-bridge" viewBox="0 0 860 278" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kapitel 6 ve 7 Korrelation, Wiener-Lee ve Stochastik Görsel Zihin Haritası">
       <defs>
         <marker id="k67-b-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--rwth-blue)" />
@@ -15402,7 +15412,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
 
   <!-- SVG 1: Aufgabe 6.2 AKF & ESD -->
   <div class="diagram-box">
-    <svg id="k67-svg-6-2" viewBox="0 0 820 245" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 6.2 Çift Dirac darbesinin AKF ve ESD grafikleri">
+    <svg id="k67-svg-6-2" viewBox="0 0 820 245" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 6.2 Çift Dirac darbesinin AKF ve ESD grafikleri">
       <defs>
         <marker id="k67-62-arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)" />
@@ -15722,7 +15732,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> <span class="m-inline">Λ(2x)</span> argümanındaki <span class="m-inline">2</span> çarpanı üçgeni yatayda yarı yarıya sıkıştırdığı (taban <span class="m-inline">[−1,1]</span>’den <span class="m-inline">[−0,5, 0,5]</span>’e indiği) için, toplam alanın <span class="m-inline">1</span> kalması adına yüksekliğin iki katına (<span class="m-inline">a = 2</span>) çıkması gerektiğini hem integral hem üçgen alanıyla kanıtladık.</div>
     </div>
 
-    <div class="step-item" data-step-title="Adım 2 (b): Parçalı CDF P_s(x) = ∫_{-∞}^x p_s(ξ) dξ hesabını 4 bölgede yap">
+    <div class="step-item" data-step-title="Adım 2 (b): Parçalı CDF P_s(x) = ∫(-∞)^x p_s(ξ) dξ hesabını 4 bölgede yap">
       <p>Kümülatif dağılım fonksiyonu <span class="m-inline">P<sub>s</sub>(x) = <span class="m-int-wrap"><span class="m-int-sym">∫</span><span class="m-subsup"><span class="m-sup">x</span><span class="m-sub">−∞</span></span></span> p<sub>s</sub>(ξ)<span class="m-thsp"></span><span class="m-op">d</span>ξ</span>’yi <span class="m-inline">p<sub>s</sub></span>’nin kırılma noktalarına göre 4 ayrı bölgede satır satır hesaplayalım (entegrasyon değişkenini üst sınır <span class="m-inline">x</span> ile karışmaması için <span class="m-inline">ξ</span> seçiyoruz):</p>
       <p><strong>Bölge 1 (<span class="m-inline">−∞ &lt; x ≤ −0,5</span>):</strong> Bu aralıkta <span class="m-inline">p<sub>s</sub>(ξ) = 0</span> olduğundan <span class="m-inline">P<sub>s</sub>(x) = 0</span>.</p>
       <p><strong>Bölge 2 (<span class="m-inline">−0,5 &lt; x ≤ 0</span>):</strong></p>
@@ -15779,7 +15789,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
 
   <!-- SVG 2: Aufgabe 6.4 PDF & CDF -->
   <div class="diagram-box">
-    <svg id="k67-svg-6-4" viewBox="0 0 820 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 6.4 Üçgen PDF p_s(x) = 2Λ(2x) ve S-eğrisi CDF P_s(x)">
+    <svg id="k67-svg-6-4" viewBox="0 0 820 250" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 6.4 Üçgen PDF p_s(x) = 2Λ(2x) ve S-eğrisi CDF P_s(x)">
       <defs>
         <marker id="k67-64-arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)" />
@@ -15979,7 +15989,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
 
   <!-- SVG 3: Aufgabe 6.5 Uniform * Uniform = Trapezoid -->
   <div class="diagram-box">
-    <svg id="k67-svg-6-5" viewBox="0 0 820 338" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 6.5c İki düzgün PDF’nin konvolüsyonu ile oluşan yamuk p_f(x)">
+    <svg id="k67-svg-6-5" viewBox="0 0 820 338" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 6.5c İki düzgün PDF’nin konvolüsyonu ile oluşan yamuk p_f(x)">
       <defs>
         <marker id="k67-65-arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)" />
@@ -16142,7 +16152,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
 
   <!-- SVG 4: Aufgabe 6.6 NRZ waveform, CDF, Equal PDF, Biased PDF -->
   <div class="diagram-box">
-    <svg id="k67-svg-6-6" viewBox="0 0 820 356" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 6.6 NRZ gerçekleşme, basamaklı CDF, eşit ve yanlı Dirac PDF grafikleri">
+    <svg id="k67-svg-6-6" viewBox="0 0 820 356" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 6.6 NRZ gerçekleşme, basamaklı CDF, eşit ve yanlı Dirac PDF grafikleri">
       <defs>
         <marker id="k67-66-arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)" />
@@ -16389,7 +16399,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
 
   <!-- SVG 5: Aufgabe 6.7 Input AKF & Output 3-peak Gaussian Autocovariance -->
   <div class="diagram-box">
-    <svg id="k67-svg-6-7" viewBox="0 0 820 252" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 6.7 Giriş Gauss AKF ve yankı çıkışı 3-tepeli Gauss oto-kovaryansı">
+    <svg id="k67-svg-6-7" viewBox="0 0 820 252" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 6.7 Giriş Gauss AKF ve yankı çıkışı 3-tepeli Gauss oto-kovaryansı">
       <defs>
         <marker id="k67-67-arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)" />
@@ -16639,8 +16649,10 @@ window.KGU_SECTIONS['sec-k-labs-quiz'] = String.raw`
       btn.classList.toggle('done', doneSet.has(btn.dataset.sec));
     });
     document.querySelectorAll('.done-toggle[data-done]').forEach((btn) => {
+      if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent.replace(/^[☑☐✓]\s*/, '').trim() || 'Tamamlandı';
       const isDone = doneSet.has(btn.dataset.done);
       btn.classList.toggle('checked', isDone);
+      btn.textContent = (isDone ? '☑ ' : '☐ ') + btn.dataset.origLabel;
     });
   }
 
@@ -16762,13 +16774,27 @@ window.KGU_SECTIONS['sec-k-labs-quiz'] = String.raw`
     if (navSearch) {
       navSearch.addEventListener('input', () => {
         const q = navSearch.value.trim().toLowerCase();
-        document.querySelectorAll('.nav-item[data-sec]').forEach((btn) => {
-          const secEl = document.getElementById(btn.dataset.sec);
-          const hay = (btn.textContent + ' ' + (secEl ? secEl.textContent : '')).toLowerCase();
-          btn.style.display = (!q || hay.includes(q)) ? '' : 'none';
+        document.querySelectorAll('.nav-group').forEach((grp) => {
+          let visible = 0;
+          grp.querySelectorAll('.nav-item[data-sec]').forEach((btn) => {
+            const secEl = document.getElementById(btn.dataset.sec);
+            const hay = (btn.textContent + ' ' + (secEl ? secEl.textContent : '')).toLowerCase();
+            const show = !q || hay.includes(q);
+            btn.style.display = show ? '' : 'none';
+            if (show) visible++;
+          });
+          grp.style.display = visible > 0 ? '' : 'none';
         });
       });
     }
+
+    window.addEventListener('storage', (ev) => {
+      if (!ev || ev.key !== THEME_KEY) return;
+      const nextDark = ev.newValue === 'dark';
+      document.documentElement.classList.toggle('dark', nextDark);
+      document.body.classList.toggle('dark', nextDark);
+      syncThemeBtn();
+    });
 
     const abbrFilter = document.getElementById('abbrFilter');
     if (abbrFilter) {
@@ -16841,31 +16867,50 @@ window.KGU_SECTIONS['sec-k-labs-quiz'] = String.raw`
 
   /* ---------- 5. GERMAN TERM TOOLTIPS ---------- */
   function initDeTooltips() {
+    const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     let pop = null;
+    let activeEl = null;
+    let pinned = false;
     function closePop() {
       if (pop) { pop.remove(); pop = null; }
-      document.querySelectorAll('.de-term.active').forEach((el) => el.classList.remove('active'));
+      if (activeEl) { activeEl.classList.remove('active'); activeEl = null; }
+      pinned = false;
     }
+    function showPop(term, pin) {
+      const tr = term.dataset.tr;
+      if (!tr) return;
+      closePop();
+      activeEl = term;
+      pinned = !!pin;
+      term.classList.add('active');
+      pop = document.createElement('div');
+      pop.className = 'de-popover';
+      pop.innerHTML = `<strong>DE · ${esc(term.textContent.trim())}</strong><span>${esc(tr)}</span>`;
+      document.body.appendChild(pop);
+      const r = term.getBoundingClientRect();
+      const top = r.top - pop.offsetHeight - 8 < 68 ? Math.min(window.innerHeight - pop.offsetHeight - 12, r.bottom + 8) : r.top - pop.offsetHeight - 8;
+      const left = Math.max(10, Math.min(window.innerWidth - pop.offsetWidth - 12, r.left));
+      pop.style.top = `${Math.max(10, top)}px`;
+      pop.style.left = `${left}px`;
+    }
+    document.body.addEventListener('mouseover', (e) => {
+      const term = e.target.closest('.de-term[data-tr]');
+      if (term && !pinned) showPop(term, false);
+    });
+    document.body.addEventListener('mouseout', (e) => {
+      const term = e.target.closest('.de-term[data-tr]');
+      if (term && !pinned && (!pop || !pop.contains(e.relatedTarget))) closePop();
+    });
     document.addEventListener('click', (e) => {
       const term = e.target.closest('.de-term[data-tr]');
       if (!term) {
         if (pop && !e.target.closest('.de-popover')) closePop();
         return;
       }
-      const already = term.classList.contains('active');
-      closePop();
-      if (already) return;
-      term.classList.add('active');
-      pop = document.createElement('div');
-      pop.className = 'de-popover';
-      pop.innerHTML = `<strong>DE · ${term.textContent}</strong><span>${term.dataset.tr}</span>`;
-      document.body.appendChild(pop);
-      const r = term.getBoundingClientRect();
-      const top = Math.min(window.innerHeight - pop.offsetHeight - 12, r.bottom + 8);
-      const left = Math.max(10, Math.min(window.innerWidth - pop.offsetWidth - 12, r.left));
-      pop.style.top = `${Math.max(10, top)}px`;
-      pop.style.left = `${left}px`;
+      if (pinned && activeEl === term) { closePop(); return; }
+      showPop(term, true);
     });
+    window.addEventListener('scroll', () => { if (pop) closePop(); }, { passive: true });
   }
 
   /* ---------- 6. LAB K1: KGÜ 1.8 TRAPEZ & KGÜ 1.10 IMPULSKAMM*Λ ---------- */

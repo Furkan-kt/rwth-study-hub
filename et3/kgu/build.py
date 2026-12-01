@@ -4,7 +4,7 @@ import os
 import re
 import sys
 
-kgu_root = r'C:\Users\hp victus\.gemini\antigravity\scratch\rwth-study-hub\et3\kgu'
+kgu_root = os.path.dirname(os.path.abspath(__file__))
 et3_root = os.path.normpath(os.path.join(kgu_root, '..'))
 shared_math_css_path = os.path.normpath(os.path.join(et3_root, '..', 'shared', 'math.css'))
 shared_study_ui_css_path = os.path.normpath(os.path.join(et3_root, '..', 'shared', 'study-ui.css'))

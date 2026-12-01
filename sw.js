@@ -6,8 +6,8 @@
 
 'use strict';
 
-const SHELL_CACHE = 'rwth-hub-shell-v5';
-const RUNTIME_CACHE = 'rwth-hub-runtime-v5';
+const SHELL_CACHE = 'rwth-hub-shell-v6';
+const RUNTIME_CACHE = 'rwth-hub-runtime-v6';
 
 const PRECACHE_PATHS = [
   './',
@@ -157,6 +157,14 @@ function isHtmlRequest(request, url) {
   return url.pathname.endsWith('/') || /\.html?$/i.test(url.pathname);
 }
 
+async function matchRuntimeFirst(request, opts) {
+  const rtCache = await caches.open(RUNTIME_CACHE);
+  const rtHit = await rtCache.match(request, opts);
+  if (rtHit) return rtHit;
+  const shCache = await caches.open(SHELL_CACHE);
+  return shCache.match(request, opts);
+}
+
 async function networkFirstHtml(request, url) {
   try {
     const networkResponse = await fetch(request);
@@ -166,20 +174,22 @@ async function networkFirstHtml(request, url) {
     }
     return networkResponse;
   } catch (err) {
-    const exactMatch = await caches.match(request);
+    const exactMatch = await matchRuntimeFirst(request);
     if (exactMatch) return exactMatch;
 
-    const cleanMatch = await caches.match(request, { ignoreSearch: true });
+    const cleanMatch = await matchRuntimeFirst(request, { ignoreSearch: true });
     if (cleanMatch) return cleanMatch;
 
     if (url.pathname.endsWith('/')) {
       const dirIndexUrl = new URL('index.html', url.href).href;
-      const dirIndexMatch = await caches.match(dirIndexUrl);
+      const dirIndexMatch = await matchRuntimeFirst(dirIndexUrl);
       if (dirIndexMatch) return dirIndexMatch;
     }
 
-    const rootFallback = await caches.match(new URL('./index.html', self.registration.scope).href);
-    if (rootFallback) return rootFallback;
+    if (!/-Master\.html$/i.test(url.pathname)) {
+      const rootFallback = await matchRuntimeFirst(new URL('./index.html', self.registration.scope).href);
+      if (rootFallback) return rootFallback;
+    }
 
     return new Response('Çevrimdışı önbellekte bu sayfa bulunamadı.', {
       status: 503,
@@ -189,7 +199,7 @@ async function networkFirstHtml(request, url) {
 }
 
 async function staleWhileRevalidateAsset(request) {
-  const cached = await caches.match(request, { ignoreSearch: true });
+  const cached = await matchRuntimeFirst(request, { ignoreSearch: true });
 
   const updatePromise = fetch(request)
     .then(async (networkResponse) => {

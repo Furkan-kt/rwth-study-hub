@@ -219,7 +219,7 @@ window.SECTIONS['sec-et3-practice'] = String.raw`
       Payda derecesi \(P = 2\), pay derecesi \(Q = 1 < P \implies A_0 = 0\). \(p_{P,1} = -2\) noktasında \(k=2\). dereceden (çift) kutup vardır:
       \[ H(p) = \frac{p+7}{(p+2)^2} = \frac{A_{1,1}}{p+2} + \frac{A_{1,2}}{(p+2)^2}. \]
     </div>
-    <div class="step-item" data-step-title="2. Adım: Türev Formülü (2.47) İle A_{1,2} ve A_{1,1}">
+    <div class="step-item" data-step-title="2. Adım: Türev Formülü (2.47) İle A(1,2) ve A(1,1)">
       \(H(p)(p+2)^2 = p + 7\).<br>
       • \(j = 2\): \(A_{1,2} = \lim_{p\to -2} (p+7) = -2 + 7 = \mathbf{5}\).<br>
       • \(j = 1\): \(A_{1,1} = \frac{1}{(2-1)!}\lim_{p\to -2}\frac{d}{dp}(p+7) = \mathbf{1}\).

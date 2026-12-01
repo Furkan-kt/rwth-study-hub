@@ -1782,7 +1782,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sinyal işlemede ünlü <strong>Hann penceresi</strong>nin spektrumunu elde ettik: yan kulaklar birbirini büyük ölçüde sönümlediği için \(\operatorname{rect}\)’e göre çok daha hızlı (\(1/f^3\)) söner!</div>
     </div>
 
-    <div class="step-item" data-step-title="Adım 4 — Şık (d): Geometrik Dirac Dizisi Σ_{k=0}^∞ b^k δ(t − kT), |b| < 1">
+    <div class="step-item" data-step-title="Adım 4 — Şık (d): Geometrik Dirac Dizisi Σₖ₌₀^∞ b^k δ(t − kT), |b| < 1">
       <p>Doğrusallıkla her terimin FT’sini (\(\delta(t - kT) \fcorr e^{-j2\pi k f T}\)) tek tek alıp toplayalım:</p>
       \[ S(f) = \sum_{k=0}^{\infty} b^k\,e^{-j2\pi k f T} = \sum_{k=0}^{\infty} \bigl(b\,e^{-j2\pi f T}\bigr)^k \]
       <p>Bu bir <strong>geometrik seridir</strong> (\(\sum_{k=0}^{\infty} q^k = \frac{1}{1 - q}\), yakınsama şartı \(|q| < 1\)). Ortak çarpan \(q = b\,e^{-j2\pi f T}\) için mutlak değeri kontrol edelim:</p>
@@ -1872,7 +1872,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İki kez kısmi integrasyonun tüm ara terimlerini gösterdik ve \(a = -j2\pi f\) kuvvetlerindeki \((-j)^2 = -1\), \((-j)^3 = +j\) işaretlerini satır satır doğruladık!</div>
     </div>
 
-    <div class="step-item" data-step-title="Adım 10 — Şık (j): Periyodikleştirilmiş Çift Üstel Σ_{n=−∞}^∞ e^(−|t − 2n|)">
+    <div class="step-item" data-step-title="Adım 10 — Şık (j): Periyodikleştirilmiş Çift Üstel Σ(n=−∞)^∞ e^(−|t − 2n|)">
       <p>Sonsuz kaydırılmış kopyaların toplamı, ana fonksiyon ile bir Dirac tarağının konvolüsyonudur (<span class="de-term" data-tr="Periyodikleştirme: Bir temel sinyali T aralıklı Dirac tarağıyla konvolüsyon yaparak T-periyotlu sinyal üretme.">Periodisierung</span>):</p>
       \[ s(t) = \sum_{n=-\infty}^{\infty} e^{-|t - 2n|} = e^{-|t|} * \sum_{n=-\infty}^{\infty}\delta(t - 2n) \]
       <p>İki bileşenin FT’si:</p>

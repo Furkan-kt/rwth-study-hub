@@ -94,6 +94,10 @@ body {
   transition: none;
 }
 
+[id] {
+  scroll-margin-top: calc(var(--header-h, 60px) + 16px);
+}
+
 /* Crisp 1.5px stroke inline icons */
 .ui-icon {
   width: 15px;
@@ -1047,7 +1051,9 @@ html.notebook-mode .formula-box,
 html.notebook-mode .formula-card,
 html.notebook-mode .hint-panel,
 html.notebook-mode .practice-card,
-html.notebook-mode .recipe-body {
+html.notebook-mode .recipe-body,
+html.notebook-mode details.solution .sol-body,
+html.notebook-mode .step-card {
   background-color: var(--nb-paper) !important;
   background-image: radial-gradient(var(--nb-dot) 1.15px, transparent 1.15px);
   background-size: 22px 22px;
@@ -1090,6 +1096,10 @@ html.notebook-mode .plaus-box li,
 html.notebook-mode .plaus-tip,
 html.notebook-mode .intuition-box p,
 html.notebook-mode .intuition-box li,
+html.notebook-mode details.solution .sol-body p,
+html.notebook-mode details.solution .sol-body li,
+html.notebook-mode .step-card p,
+html.notebook-mode .step-card li,
 html.notebook-mode .recipe-body .cue-text,
 html.notebook-mode .recipe-body .step-content,
 html.notebook-mode .recipe-body .check-row {

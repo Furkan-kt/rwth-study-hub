@@ -4,7 +4,7 @@ import os
 import re
 import sys
 
-uk_root = r'C:\Users\hp victus\.gemini\antigravity\scratch\rwth-study-hub\homa3\uebung-kgu'
+uk_root = os.path.dirname(os.path.abspath(__file__))
 homa3_root = os.path.normpath(os.path.join(uk_root, '..'))
 shared_math_css_path = os.path.normpath(os.path.join(homa3_root, '..', 'shared', 'math.css'))
 shared_study_ui_css_path = os.path.normpath(os.path.join(homa3_root, '..', 'shared', 'study-ui.css'))

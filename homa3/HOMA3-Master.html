@@ -1750,6 +1750,10 @@ body {
   transition: none;
 }
 
+[id] {
+  scroll-margin-top: calc(var(--header-h, 60px) + 16px);
+}
+
 /* Crisp 1.5px stroke inline icons */
 .ui-icon {
   width: 15px;
@@ -2703,7 +2707,9 @@ html.notebook-mode .formula-box,
 html.notebook-mode .formula-card,
 html.notebook-mode .hint-panel,
 html.notebook-mode .practice-card,
-html.notebook-mode .recipe-body {
+html.notebook-mode .recipe-body,
+html.notebook-mode details.solution .sol-body,
+html.notebook-mode .step-card {
   background-color: var(--nb-paper) !important;
   background-image: radial-gradient(var(--nb-dot) 1.15px, transparent 1.15px);
   background-size: 22px 22px;
@@ -2746,6 +2752,10 @@ html.notebook-mode .plaus-box li,
 html.notebook-mode .plaus-tip,
 html.notebook-mode .intuition-box p,
 html.notebook-mode .intuition-box li,
+html.notebook-mode details.solution .sol-body p,
+html.notebook-mode details.solution .sol-body li,
+html.notebook-mode .step-card p,
+html.notebook-mode .step-card li,
 html.notebook-mode .recipe-body .cue-text,
 html.notebook-mode .recipe-body .step-content,
 html.notebook-mode .recipe-body .check-row {
@@ -8436,7 +8446,7 @@ window.SECTIONS['sec-hm3-k7-konv'] = String.raw`
       <p>Bu eşitsizliği hem <span class="m-inline">z = x</span> hem de <span class="m-inline">z = y</span> için aynı anda kullanabileceğiz!</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Bütçemiz toplam <span class="m-inline">ε</span>; üçgen eşitsizliğiyle 3 parça toplayacağımız için her parçaya <span class="m-inline">ε/3</span> bütçe ayırıyoruz. Düzgün yakınsaklık sayesinde tek bir <span class="m-inline">n<sub>0</sub></span> tüm <span class="m-inline">x, y ∈ [a,b]</span> için aynı anda geçerlidir!</div>
     </div>
-    <div class="step-item" data-step-title="Adım 2: Sabit f_{n₀}'ın Sürekliliğini Kullan (Ortadaki ε/3)">
+    <div class="step-item" data-step-title="Adım 2: Sabit f(n₀)'ın Sürekliliğini Kullan (Ortadaki ε/3)">
       <p>Artık <span class="m-inline">n<sub>0</sub></span> sabit bir doğal sayıdır ve <span class="m-inline">f<sub>n<sub>0</sub></sub> : [a,b] → ℂ</span> sürekli bir fonksiyondur. Sürekliliğin tanımı gereği (hatta <span class="m-inline">[a,b]</span> kompakt olduğu için düzgün süreklilikle) öyle bir <span class="m-inline">δ &gt; 0</span> vardır ki:</p>
       <div class="m-disp"> |x − y| &lt; δ ⟹ |f<sub>n<sub>0</sub></sub>(x) − f<sub>n<sub>0</sub></sub>(y)| &lt; <span class="m-frac"><span class="m-num">ε</span><span class="m-den">3</span></span>. </div>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Limit fonksiyonu <span class="m-inline">f</span>'nin sürekli olduğunu henüz bilmiyoruz; ama <span class="m-inline">f<sub>n<sub>0</sub></sub></span>'ın sürekli olduğunu biliyoruz! <span class="m-inline">x</span> ile <span class="m-inline">y</span> arasındaki mesafeyi kontrol eden <span class="m-inline">δ</span>'yı <span class="m-inline">f<sub>n<sub>0</sub></sub></span> üzerinden elde ediyoruz.</div>
@@ -9154,7 +9164,7 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
   </div>
 
   <div class="stepper">
-    <div class="step-item" data-step-title="Adım 1: cₖ ve c_{-k} Formüllerini Euler ile Türet">
+    <div class="step-item" data-step-title="Adım 1: cₖ ve c₋ₖ Formüllerini Euler ile Türet">
       <p>Tanımda <span class="m-inline">e<sup>−ikx</sup> = cos(kx) − isin(kx)</span> açılımını doğrudan yerine yazalım:</p>
       <div class="m-disp"> c<sub>k</sub> = <span class="m-frac"><span class="m-num">1</span><span class="m-den">2π</span></span><span class="m-int-wrap"><span class="m-int-sym">∫</span><span class="m-subsup"><span class="m-sup">2π</span><span class="m-sub">0</span></span></span> f(x)<span class="m-delim">(</span>cos(kx) − isin(kx)<span class="m-delim">)</span><span class="m-thsp"></span>dx = <span class="m-frac"><span class="m-num">1</span><span class="m-den">2</span></span><span class="m-ub"><span class="m-ubmain"><span class="m-delim">(</span><span class="m-frac"><span class="m-num">1</span><span class="m-den">π</span></span><span class="m-int-wrap"><span class="m-int-sym">∫</span><span class="m-subsup"><span class="m-sup">2π</span><span class="m-sub">0</span></span></span> f(x)cos(kx)<span class="m-thsp"></span>dx<span class="m-delim">)</span></span><span class="m-ublbl">a<sub>k</sub></span></span> − <span class="m-frac"><span class="m-num">i</span><span class="m-den">2</span></span><span class="m-ub"><span class="m-ubmain"><span class="m-delim">(</span><span class="m-frac"><span class="m-num">1</span><span class="m-den">π</span></span><span class="m-int-wrap"><span class="m-int-sym">∫</span><span class="m-subsup"><span class="m-sup">2π</span><span class="m-sub">0</span></span></span> f(x)sin(kx)<span class="m-thsp"></span>dx<span class="m-delim">)</span></span><span class="m-ublbl">b<sub>k</sub></span></span> = <span class="m-frac"><span class="m-num">1</span><span class="m-den">2</span></span>(a<sub>k</sub> − i b<sub>k</sub>). </div>
       <p>Benzer biçimde <span class="m-inline">e<sup>+ikx</sup> = cos(kx) + isin(kx)</span> koyunca <span class="m-inline">c<sub>−k</sub> = <span class="m-frac"><span class="m-num">1</span><span class="m-den">2</span></span>(a<sub>k</sub> + i b<sub>k</sub>)</span> elde edilir.</p>
@@ -9226,7 +9236,7 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
     <h4>Lemma 8.6 — Tüm 5 Rechenregeln (İspat ve Örneklerle, Skript S. 62–63)</h4>
     <p><span class="m-inline">f : ℝ → ℂ</span>, <span class="m-inline">2π</span>-periyodik ve <span class="m-inline">[0,2π]</span>'de R-integre edilebilir olsun:</p>
     <div class="stepper">
-      <div class="step-item" data-step-title="(i) Gerçel Fonksiyon (reellwertig): aₖ, bₖ ∈ ℝ ve cₖ = c̄_{-k}">
+      <div class="step-item" data-step-title="(i) Gerçel Fonksiyon (reellwertig): aₖ, bₖ ∈ ℝ ve cₖ = c̄₋ₖ">
         <p><span class="m-inline">f(x) ∈ ℝ</span> ise <span class="m-inline">a<sub>k</sub>, b<sub>k</sub></span> integrallerinin tamamı gerçel sayılardan oluşur, dolayısıyla <span class="m-inline">a<sub>k</sub>, b<sub>k</sub> ∈ ℝ</span>. Ayrıca <span class="m-inline">c<sub>−k</sub></span> ifadesinin karmaşık eşleniğini alalım (<span class="m-inline"><span class="m-ol">f(x)</span> = f(x)</span> ve <span class="m-inline"><span class="m-ol">e<sup>ikx</sup></span> = e<sup>−ikx</sup></span>):</p>
         <div class="m-disp"> <span class="m-ol">c<sub>−k</sub></span> = <span class="m-ol"><span class="m-frac"><span class="m-num">1</span><span class="m-den">2π</span></span><span class="m-int-wrap"><span class="m-int-sym">∫</span><span class="m-subsup"><span class="m-sup">2π</span><span class="m-sub">0</span></span></span> f(x)<span class="m-thsp"></span>e<sup>ikx</sup><span class="m-thsp"></span>dx</span> = <span class="m-frac"><span class="m-num">1</span><span class="m-den">2π</span></span><span class="m-int-wrap"><span class="m-int-sym">∫</span><span class="m-subsup"><span class="m-sup">2π</span><span class="m-sub">0</span></span></span> <span class="m-ol">f(x)</span><span class="m-thsp"></span><span class="m-ol">e<sup>ikx</sup></span><span class="m-thsp"></span>dx = <span class="m-frac"><span class="m-num">1</span><span class="m-den">2π</span></span><span class="m-int-wrap"><span class="m-int-sym">∫</span><span class="m-subsup"><span class="m-sup">2π</span><span class="m-sub">0</span></span></span> f(x)<span class="m-thsp"></span>e<sup>−ikx</sup><span class="m-thsp"></span>dx = c<sub>k</sub>. </div>
         <p><em>Örnek:</em> <span class="m-inline">f(x) = cos(x) = <span class="m-frac"><span class="m-num">1</span><span class="m-den">2</span></span>e<sup>ix</sup> + <span class="m-frac"><span class="m-num">1</span><span class="m-den">2</span></span>e<sup>−ix</sup> ⟹ c<sub>1</sub> = <span class="m-frac"><span class="m-num">1</span><span class="m-den">2</span></span> = <span class="m-ol">c<sub>−1</sub></span></span>.<span class="m-sent-gap"></span><span class="m-inline">f(x) = sin(x) = <span class="m-frac"><span class="m-num">1</span><span class="m-den">2i</span></span>e<sup>ix</sup> − <span class="m-frac"><span class="m-num">1</span><span class="m-den">2i</span></span>e<sup>−ix</sup> ⟹ c<sub>1</sub> = −<span class="m-frac"><span class="m-num">i</span><span class="m-den">2</span></span>,&nbsp; c<sub>−1</sub> = +<span class="m-frac"><span class="m-num">i</span><span class="m-den">2</span></span> = <span class="m-ol">c<sub>1</sub></span></span>.</p>
@@ -9244,7 +9254,7 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
         <p><em>Örnek:</em> Aşağıdaki Sägezahn fonksiyonu <span class="m-inline">f(x) = <span class="m-frac"><span class="m-num">π−x</span><span class="m-den">2</span></span></span> (<span class="m-inline">(0,2π)</span>) tek fonksiyondur (<span class="m-inline">f(−x) = f(2π−x) = <span class="m-frac"><span class="m-num">π−(2π−x)</span><span class="m-den">2</span></span> = −<span class="m-frac"><span class="m-num">π−x</span><span class="m-den">2</span></span> = −f(x)</span>), dolayısıyla tüm <span class="m-inline">a<sub>k</sub> = 0</span>!</p>
         <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Tek fonksiyonlarda ortalama değer <span class="m-inline">a<sub>0</sub>/2</span> dâhil tüm kosinüs katsayıları otomatik olarak sıfırlanır; yalnızca saf sinüs serisi kalır.</div>
       </div>
-      <div class="step-item" data-step-title="(iv) Kaydırma Kuralı (Verschiebung): f̃(x) := f(x + τ) ⇒ c̃ₖ = e^{iτk} cₖ">
+      <div class="step-item" data-step-title="(iv) Kaydırma Kuralı (Verschiebung): f̃(x) := f(x + τ) ⇒ c̃ₖ = e^(iτk) cₖ">
         <p><span class="m-inline"><span class="m-tilde">c</span><sub>k</sub> = <span class="m-frac"><span class="m-num">1</span><span class="m-den">2π</span></span><span class="m-int-wrap"><span class="m-int-sym">∫</span><span class="m-subsup"><span class="m-sup">2π</span><span class="m-sub">0</span></span></span> f(x+τ)<span class="m-thsp"></span>e<sup>−ikx</sup><span class="m-thsp"></span>dx</span> integralinde <span class="m-inline">y = x + τ</span> (<span class="m-inline">x = y − τ,&nbsp; dy = dx</span>) değişken değiştirmesi yapalım:</p>
         <div class="m-disp"> <span class="m-tilde">c</span><sub>k</sub> = <span class="m-frac"><span class="m-num">1</span><span class="m-den">2π</span></span><span class="m-int-wrap"><span class="m-int-sym">∫</span><span class="m-subsup"><span class="m-sup">2π + τ</span><span class="m-sub">τ</span></span></span> f(y)<span class="m-thsp"></span>e<sup>−ik(y − τ)</sup><span class="m-thsp"></span>dy = e<sup>iτ k</sup><span class="m-cdot">·</span> <span class="m-frac"><span class="m-num">1</span><span class="m-den">2π</span></span><span class="m-int-wrap"><span class="m-int-sym">∫</span><span class="m-subsup"><span class="m-sup">2π + τ</span><span class="m-sub">τ</span></span></span> f(y)<span class="m-thsp"></span>e<sup>−iky</sup><span class="m-thsp"></span>dy = e<sup>iτ k</sup><span class="m-thsp"></span>c<sub>k</sub>. </div>
         <p>Son adımda Bemerkung 8.3 (<span class="m-inline">2π</span>-periyodik integrandin aralığını <span class="m-inline">[τ, 2π+τ]</span>'dan <span class="m-inline">[0,2π]</span>'ye kaydırma) kullandık! <em>Örnek:</em> <span class="m-inline">f(x)</span> yerine <span class="m-inline">f(x+π)</span> koyarsak <span class="m-inline"><span class="m-tilde">c</span><sub>k</sub> = e<sup>iπ k</sup> c<sub>k</sub> = (−1)<sup>k</sup> c<sub>k</sub></span>; yani tek harmonikler işaret değiştirir, <span class="m-inline">|c<sub>k</sub>|</span> mutlak değeri hiç değişmez!</p>
@@ -9568,7 +9578,7 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
       <div class="m-disp"> <span class="m-frac"><span class="m-num">1</span><span class="m-den">4π</span></span><span class="m-int-wrap"><span class="m-int-sym">∫</span><span class="m-subsup"><span class="m-sup">π</span><span class="m-sub">−π</span></span></span> u<sup>2</sup><span class="m-thsp"></span>du = <span class="m-frac"><span class="m-num">1</span><span class="m-den">4π</span></span><span class="m-delim">[</span><span class="m-frac"><span class="m-num">u<sup>3</sup></span><span class="m-den">3</span></span><span class="m-delim">]</span><span class="m-subsup"><span class="m-sup">π</span><span class="m-sub">−π</span></span> = <span class="m-frac"><span class="m-num">1</span><span class="m-den">4π</span></span><span class="m-cdot">·</span> <span class="m-frac"><span class="m-num">π<sup>3</sup> − (−π<sup>3</sup>)</span><span class="m-den">3</span></span> = <span class="m-frac"><span class="m-num">2π<sup>3</sup></span><span class="m-den">12π</span></span> = <span class="m-frac"><span class="m-num">π<sup>2</sup></span><span class="m-den">6</span></span> ⟹ <span class="m-boxed"><span class="m-bigop-stack"><span class="m-lim-top">∞</span><span class="m-bigop-sym">∑</span><span class="m-lim-bot">k=1</span></span> <span class="m-frac"><span class="m-num">1</span><span class="m-den">k<sup>2</sup></span></span> = <span class="m-frac"><span class="m-num">π<sup>2</sup></span><span class="m-den">6</span></span>.</span> </div>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Basel problemini (Euler'in ünlü toplamını) sadece testere dişinin basit bir polinom integralini alarak 2 satırda çıkardık!</div>
     </div>
-    <div class="step-item" data-step-title="Ünlü Toplam 2: Alterne Seri ∑ (−1)^{k+1}/k² = π²/12">
+    <div class="step-item" data-step-title="Ünlü Toplam 2: Alterne Seri ∑ (−1)^(k+1)/k² = π²/12">
       <p>Kap. 8.2 Lemma 8.9'dan tüm <span class="m-inline">x ∈ [0, 2π]</span> için şunu kanıtlamıştık:</p>
       <div class="m-disp"> <span class="m-frac"><span class="m-num">(π − x)<sup>2</sup></span><span class="m-den">4</span></span> = <span class="m-bigop-stack"><span class="m-lim-top">∞</span><span class="m-bigop-sym">∑</span><span class="m-lim-bot">k=1</span></span> <span class="m-frac"><span class="m-num">cos(kx)</span><span class="m-den">k<sup>2</sup></span></span> + <span class="m-bigop-stack"><span class="m-lim-top">∞</span><span class="m-bigop-sym">∑</span><span class="m-lim-bot">k=1</span></span> <span class="m-frac"><span class="m-num">(−1)<sup>k+1</sup></span><span class="m-den">k<sup>2</sup></span></span>. </div>
       <p>Bu eşitlikte <span class="m-inline">x = 0</span> yerleştirelim (<span class="m-inline">cos(0) = 1</span>):</p>
@@ -12609,6 +12619,13 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
         syncThemeBtn();
       });
     }
+    window.addEventListener('storage', (ev) => {
+      if (!ev || ev.key !== STORAGE_THEME) return;
+      const nextDark = ev.newValue === 'dark';
+      document.documentElement.classList.toggle('dark', nextDark);
+      document.body.classList.toggle('dark', nextDark);
+      syncThemeBtn();
+    });
 
     const search = document.getElementById('navSearch');
     if (search) {
@@ -12918,7 +12935,7 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
         badge: 'Kap 2.1–2.2 • Def 2.2 & Lemma 2.7',
         title: '5. Doğrudan Parametrizasyonla Kurvenintegral ve Standart Kestirim',
         cue: 'Konservatif olmayan bir F alanı ve açık/kapalı bir γ(t) eğrisi boyunca ∫_γ F·dx veya üst sınır |∫_γ F·dx| soruluyor.',
-        recipe: 'Eğriyi γ: [a,b] → ℝⁿ olarak yaz, türev γ̇(t) al, F(γ(t))·γ̇(t) skaler çarpımını [a,b]\'de integre et. Kestirim için |∫_Γ F·dx| ≤ sup_{x∈Γ}|F(x)| · L(Γ), burada L(Γ) = ∫_a^b |γ̇(t)| dt.',
+        recipe: 'Eğriyi γ: [a,b] → ℝⁿ olarak yaz, türev γ̇(t) al, F(γ(t))·γ̇(t) skaler çarpımını [a,b]\'de integre et. Kestirim için |∫_Γ F·dx| ≤ sup<sub>x∈Γ</sub>|F(x)| · L(Γ), burada L(Γ) = ∫_a^b |γ̇(t)| dt.',
         trap: 'Eğrinin yönü ters çevrilirse (γ⁻¹) integral işaret değiştirir (−∫_γ F·dx)! Uzunluk L(Γ) ve ∫ f ds ise yön değişiminden etkilenmez.',
         check: 'Eğrinin başlangıç/bitiş noktalarını γ(a), γ(b) yerine koyarak kontrol et; ∫_γ F·dx sonucunun |∫| ≤ M·L(Γ) sınırını aşmadığını sına.',
         sec: 'sec-hm3-k2-kurve',
@@ -12948,7 +12965,7 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
         badge: 'Kap 2.3–2.5 • Bsp 2.12, Def 2.14 & Satz 2.25',
         title: '8. Topoloji Tuzağı: ℝ²∖{0} vs ℝ³∖{0}, Sterngebiet ve Homotopie',
         cue: 'rot F = 0 olmasına rağmen bölgenin delikli (ℝ²∖{0}, halka) veya kesikli (geschlitzte Ebene) olduğu bir konservatiflik sorusu.',
-        recipe: 'Satz 2.15 (Sterngebiet) ve Satz 2.25 (einfach zusammenhängend): ℝ²∖{0} basit bağlantılı DEĞİLDİR — Bsp 2.12 alanı F = (−y,x)/(x²+y²) için rot F = 0 ama ∮_{K_R} F·dx = 2π ≠ 0! Oysa ℝ³∖{0} ve geschlitzte Ebene ℝ²∖(−∞,0]×{0} basit bağlantılıdır.',
+        recipe: 'Satz 2.15 (Sterngebiet) ve Satz 2.25 (einfach zusammenhängend): ℝ²∖{0} basit bağlantılı DEĞİLDİR — Bsp 2.12 alanı F = (−y,x)/(x²+y²) için rot F = 0 ama ∮<sub>K_R</sub> F·dx = 2π ≠ 0! Oysa ℝ³∖{0} ve geschlitzte Ebene ℝ²∖(−∞,0]×{0} basit bağlantılıdır.',
         trap: 'rot F = 0 yalnızca GEREKLİ şarttır; tek başına konservatifliği garanti etmez! Bölgenin basit bağlantılı veya yıldız bölge olup olmadığını mutlaka yaz.',
         check: 'Deliğin etrafından birim çember γ(t) = (cos t, sin t) boyunca ∮ F·dx hesapla: 0 değilse konservatif olamaz; Homotopie (Satz 2.22) gereği her R>0 için aynı değer çıkar.',
         sec: 'sec-hm3-k2-poincare',
@@ -12959,8 +12976,8 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
         cat: 'k3',
         badge: 'Kap 3.1 • Satz 3.1 & Satz 3.3',
         title: '9. Parametreli İntegralde Türev ve Değişken Sınırlı Leibniz Kuralı',
-        cue: 'F(y) = ∫_{α(y)}^{β(y)} f(x, y) dx fonksiyonunun F′(y) türevi veya sürekliliği isteniyor.',
-        recipe: 'Sınırlar sabitse (Satz 3.1): F′(y) = ∫_a^b ∂f/∂y (x,y) dx. Sınırlar y\'ye bağlıysa (Leibniz, Satz 3.3): F′(y) = ∫_{α(y)}^{β(y)} ∂f/∂y dx + f(β(y),y)·β′(y) − f(α(y),y)·α′(y).',
+        cue: 'F(y) = ∫<sub>α(y)</sub><sup>β(y)</sup> f(x, y) dx fonksiyonunun F′(y) türevi veya sürekliliği isteniyor.',
+        recipe: 'Sınırlar sabitse (Satz 3.1): F′(y) = ∫_a^b ∂f/∂y (x,y) dx. Sınırlar y\'ye bağlıysa (Leibniz, Satz 3.3): F′(y) = ∫<sub>α(y)</sub><sup>β(y)</sup> ∂f/∂y dx + f(β(y),y)·β′(y) − f(α(y),y)·α′(y).',
         trap: 'Alt sınır terimindeki EKSİ işaretini (−f(α(y),y)·α′(y)) ve β′(y), α′(y) iç türev çarpanlarını unutmak en sık yapılan hatadır!',
         check: 'Basit bir f(x,y) = 1 veya f(x,y) = x test fonksiyonu koy: F(y) = β(y)−α(y) ⇒ F′(y) = β′(y)−α′(y) formülle uyuşuyor mu?',
         sec: 'sec-hm3-k3-param',
@@ -12969,7 +12986,7 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
         cat: 'k3',
         badge: 'Kap 3.2 • Bsp 3.4, Satz 3.5 & Bsp 3.6–3.8',
         title: '10. Uneigentliches Parameterintegral ve Majorantenkriterium (Γ, Laplace, FT)',
-        cue: '∫₀^∞ veya ∫_{−∞}^∞ biçiminde sonsuz sınırlı parametreli integralin sürekliliği/türevi (Γ(x), ℒf(x), f̂(ξ)) isteniyor.',
+        cue: '∫₀^∞ veya ∫<sub>−∞</sub>^∞ biçiminde sonsuz sınırlı parametreli integralin sürekliliği/türevi (Γ(x), ℒf(x), f̂(ξ)) isteniyor.',
         recipe: 'Satz 3.5: Her x₀ için bir V komşuluğunda |f(x,t)| ≤ g(t) (türev için |∂f/∂x| ≤ h(t)) olacak biçimde x\'ten BAĞIMSIZ ve ∫ g(t) dt < ∞ integrallenebilir majorant bul (Laplace Bsp 3.8\'de V=(x₀/2, ∞) üzerinde g(t) = c·e^(−x₀t/4)).',
         trap: 'Majorant g(t) parametre x\'e BAĞLI OLAMAZ! Majorant olmadan integral altına limit/türev sokulmaz (Bsp 3.4: ∫₀^∞ sin(tx)/t dt sıfırda süreksizdir!).',
         check: 'Seçtiğin g(t) gerçekten x\'ten bağımsız mı ve hem t → 0⁺ hem t → ∞ uçlarında integrallenebilir mi (t^p, e^(−ct) testleri)?',
@@ -12981,7 +12998,7 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
         title: '11. Fubini Teoremi ile İntegrasyon Sırası Değiştirme',
         cue: 'Verilen sırayla ilkel fonksiyonu bulunamayan (ör. cos(xy), e^(−y²), sin(x)/x) çift katlı integral soruluyor.',
         recipe: 'Bölgeyi D düzleminde çiz! İç sınırları dış değişken cinsinden yeniden çöz (Typ II dy dx ↔ Typ I dx dy). Sürekli fonksiyon + kompakt/normal bölge ⇒ Fubini sırayı değiştirmeye izin verir (Bsp 3.10: x·cos(xy) önce dy ile hemen sin(xy) olur!).',
-        trap: 'Değişken sınırlı bölgede sadece ∫_a^b ∫_{c(x)}^{d(x)} işaretlerinin yerini değiştirmek YASAKTIR — yeni sınırları mutlaka çizimden yeniden çıkar!',
+        trap: 'Değişken sınırlı bölgede sadece ∫_a^b ∫<sub>c(x)</sub><sup>d(x)</sup> işaretlerinin yerini değiştirmek YASAKTIR — yeni sınırları mutlaka çizimden yeniden çıkar!',
         check: 'Eski ve yeni sınırlarla f ≡ 1 koyup bölgenin |D| alanını her iki sırayla hesapla: alanlar aynı çıkmıyorsa sınırlar yanlıştır!',
         sec: 'sec-hm3-k3-mehrfach',
       },
@@ -13001,8 +13018,8 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
         cat: 'k4',
         badge: 'Kap 4.1 • Satz 4.3 & Bem 4.4',
         title: '13. 2D Stokes / Greensche Formel (Kapalı Çizgi İntegrali ↔ Alan İntegrali)',
-        cue: 'Pozitif yönlü kapalı ∂D sınırı boyunca zor bir ∮_{∂D} (P dx + Q dy) veya ∫_D rot F dA isteniyor.',
-        recipe: 'Satz 4.3 / Bem 4.4: ∮_{∂D} (P dx + Q dy) = ∬_D (∂Q/∂x − ∂P/∂y) dx dy. Çizgi integrali karışıksa (ör. polinomlar, parabol+doğru sınırı) alan integraline çevir; rot F sabitse sonuç (rot F)·|D| olarak anında çıkar!',
+        cue: 'Pozitif yönlü kapalı ∂D sınırı boyunca zor bir ∮<sub>∂D</sub> (P dx + Q dy) veya ∫_D rot F dA isteniyor.',
+        recipe: 'Satz 4.3 / Bem 4.4: ∮<sub>∂D</sub> (P dx + Q dy) = ∬_D (∂Q/∂x − ∂P/∂y) dx dy. Çizgi integrali karışıksa (ör. polinomlar, parabol+doğru sınırı) alan integraline çevir; rot F sabitse sonuç (rot F)·|D| olarak anında çıkar!',
         trap: '∂Q/∂x − ∂P/∂y sırası ve eğri yönü (CCW = +, CW = −) ters alınırsa sonuç tam ters işaretli çıkar! Ayrıca F, D\'nin İÇİNDE her noktada C¹ olmalı (delik/tekillik varsa uygulanmaz!).',
         check: 'Basit deneme: P = −y, Q = x koy ⇒ ∂Q/∂x − ∂P/∂y = 1 − (−1) = 2 > 0 ⇒ CCW çemberde ∮ = +2πR² > 0 (işaret tutuyor!).',
         sec: 'sec-hm3-k4-stokes',
@@ -13011,8 +13028,8 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
         cat: 'k4',
         badge: 'Kap 4.1 • Def 4.5, Bem 4.6 & Satz 4.7',
         title: '14. 2D Gauß Integralsatz (Dışa Akı ↔ Divergenz)',
-        cue: 'Sınırdan dışa doğru akı ∮_{∂D} F·ν ds (äußere Einheitsnormale ν) soruluyor.',
-        recipe: 'Satz 4.7: ∮_{∂D} F·ν ds = ∬_D div F dx dy = ∬_D (∂F₁/∂x + ∂F₂/∂y) dx dy. Eğer F·ν doğrudan verilmişse τ = ν⊥ ve ν = −τ⊥ dönüşümüyle Stokes\'a da eşdeğerdir.',
+        cue: 'Sınırdan dışa doğru akı ∮<sub>∂D</sub> F·ν ds (äußere Einheitsnormale ν) soruluyor.',
+        recipe: 'Satz 4.7: ∮<sub>∂D</sub> F·ν ds = ∬_D div F dx dy = ∬_D (∂F₁/∂x + ∂F₂/∂y) dx dy. Eğer F·ν doğrudan verilmişse τ = ν⊥ ve ν = −τ⊥ dönüşümüyle Stokes\'a da eşdeğerdir.',
         trap: 'Akı integralinde rot F değil div F kullanılır! ν mutlaka DIŞA dönük birim normal vektördür; içe dönük normal verildiyse önüne eksi gelir.',
         check: 'F = (x, y) radyal dışa akış için div F = 2 > 0 ⇒ dışa akı = +2|D| > 0 (fiziksel olarak kaynak dışa akı üretir!).',
         sec: 'sec-hm3-k4-stokes',
@@ -13022,7 +13039,7 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
         badge: 'Kap 4.1–4.2 • Bsp 4.2, Bsp 4.8 & Satz 4.10',
         title: '15. Planimeter Alan Formülü ve Ringgebiet / Delikli Bölge Yönelimi',
         cue: 'Parametrik kapalı bir eğrinin (Elips, Astroit, Kardioid) |D| alanı veya halkalı bölgede (Ringgebiet) sınır yönü isteniyor.',
-        recipe: 'Planimeter (Bsp 4.8): |D| = ½ ∮_{∂D} (x dy − y dx) = ½ ∫_a^b det(γ(t) | γ̇(t)) dt (Elips: |E| = πab). Ringgebiet (Bsp 4.2): yürürken iç bölge D daima SOLDA kalacak → dış çember CCW (+), iç delik çemberi CW (−)!',
+        recipe: 'Planimeter (Bsp 4.8): |D| = ½ ∮<sub>∂D</sub> (x dy − y dx) = ½ ∫_a^b det(γ(t) | γ̇(t)) dt (Elips: |E| = πab). Ringgebiet (Bsp 4.2): yürürken iç bölge D daima SOLDA kalacak → dış çember CCW (+), iç delik çemberi CW (−)!',
         trap: 'Planimeter formülündeki ½ çarpanını unutma (yoksa 2|D| çıkar)! Ringgebiet\'te iç sınırı CCW alırsan delik alanını çıkarmak yerine toplarsın.',
         check: 'Elipste a = b = R koy: |E| = πR² birim daire alanını veriyor mu? Halka için R₁ = 0 koy: tek daireye indirgeniyor mu?',
         sec: 'sec-hm3-k4-stokes',
@@ -13034,7 +13051,7 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
         badge: 'Kap 7.1 • Def 7.1, Bsp 7.2 & Satz 7.4',
         title: '16. Punktweise vs Gleichmäßige Konvergenz (Supremumsnorm Testi)',
         cue: 'Bir f_n(x) fonksiyon dizisinin I aralığında noktasal ve düzgün yakınsaklığı sorgulanıyor.',
-        recipe: '1) Her x için f(x) = lim_{n→∞} f_n(x) noktasal limitini bul. 2) Sürekli f_n dizisinin limiti f süreksizse (ör. xⁿ on [0,1]) Satz 7.4 gereği DÜZGÜN DEĞİLDİR! 3) Aksi halde a_n = sup_{x∈I} |f_n(x) − f(x)| hesabını türev (ekstremum) ile yap: a_n → 0 ⇔ düzgün yakınsak.',
+        recipe: '1) Her x için f(x) = lim<sub>n→∞</sub> f_n(x) noktasal limitini bul. 2) Sürekli f_n dizisinin limiti f süreksizse (ör. xⁿ on [0,1]) Satz 7.4 gereği DÜZGÜN DEĞİLDİR! 3) Aksi halde a_n = sup<sub>x∈I</sub> |f_n(x) − f(x)| hesabını türev (ekstremum) ile yap: a_n → 0 ⇔ düzgün yakınsak.',
         trap: 'Bir x₀ noktasında f_n(x₀) → f(x₀) olması düzgünlük vermez; kritik nokta x_n (ör. 1/√n) n ile hareket ediyor olabilir!',
         check: 'Şüpheli hareketli nokta testi: f_n\'nin tepe noktası x_n = 1/n veya 1/√n koyup f_n(x_n) → 0 mı yoksa ≠ 0 mı bak!',
         sec: 'sec-hm3-k7-konv',
@@ -13053,9 +13070,9 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
         cat: 'k7',
         badge: 'Kap 7.3 • Satz 7.9 (Weierstraß M-Test)',
         title: '18. Fonksiyon Serilerinde Weierstraß Majorantenkriterium (M-Test)',
-        cue: '∑_{k=1}^∞ f_k(x) serisinin I aralığında düzgün yakınsaklığını kanıtlamak isteniyor.',
+        cue: '∑ₖ₌₁^∞ f_k(x) serisinin I aralığında düzgün yakınsaklığını kanıtlamak isteniyor.',
         recipe: 'Satz 7.9: Her x ∈ I için |f_k(x)| ≤ M_k olacak şekilde x\'ten BAĞIMSIZ sayısal M_k üst sınırları bul ve ∑ M_k < ∞ olduğunu göster (p-serisi ∑1/k^p (p>1) veya geometrik seri ∑q^k (|q|<1)).',
-        trap: 'Sadece lim_{k→∞} M_k = 0 yetmez (ör. ∑ 1/k ıraksar)! Mutlaka ∑ M_k yakınsak olmalıdır. M-Testi yalnızca yeterli şarttır.',
+        trap: 'Sadece lim<sub>k→∞</sub> M_k = 0 yetmez (ör. ∑ 1/k ıraksar)! Mutlaka ∑ M_k yakınsak olmalıdır. M-Testi yalnızca yeterli şarttır.',
         check: '|sin(kx)| ≤ 1, |cos(kx)| ≤ 1, e^(−kx) ≤ e^(−k·a) (x≥a>0) gibi en sıkı x-bağımsız sınırı koyup ∑ M_k\'nın yakınsaklığını denetle.',
         sec: 'sec-hm3-k7-reihen',
       },
@@ -13064,9 +13081,9 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
         badge: 'Kap 7.3–7.4 • Satz 7.10–7.11 (Cauchy–Hadamard & Banach)',
         title: '19. Potenzreihe Yakınsama Yarıçapı R ve C⁰/Cᵏ Banach Uzayı',
         cue: '∑ a_k (z − z₀)^k kuvvet serisinin R yarıçapı, terim terim türevi veya ‖·‖_sup tamlığı soruluyor.',
-        recipe: 'Cauchy–Hadamard: R = 1 / lim sup |a_k|^(1/k) (veya limit varsa R = lim |a_k / a_{k+1}|). Her |z − z₀| ≤ r < R kompakt diskinde seri düzgün yakınsaktır ve içeride C^∞ (terim terim türev/integral serbest).',
+        recipe: 'Cauchy–Hadamard: R = 1 / lim sup |a_k|^(1/k) (veya limit varsa R = lim |a_k / aₖ₊₁|). Her |z − z₀| ≤ r < R kompakt diskinde seri düzgün yakınsaktır ve içeride C^∞ (terim terim türev/integral serbest).',
         trap: 'Sınır çemberinde |z − z₀| = R kuvvet serisi yakınsak da ıraksak da olabilir — uç noktalar x₀ ± R AYRI incelenmelidir! Ayrıca L²-normu sürekli olmayan fonksiyonlarda tam değildir ve sıfır-integral tuzağı (Halbnorm) vardır.',
-        check: 'Eğer seri ∑ a_k (x−x₀)^{2k} gibi çift kuvvetliyse w = (x−x₀)² koyarak R_w bulup sonra R_x = √R_w almayı unutma!',
+        check: 'Eğer seri ∑ a_k (x−x₀)<sup>2k</sup> gibi çift kuvvetliyse w = (x−x₀)² koyarak R_w bulup sonra R_x = √R_w almayı unutma!',
         sec: 'sec-hm3-k7-reihen',
       },
 
@@ -13076,7 +13093,7 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
         badge: 'Kap 8.1 • Def 8.2, Lemma 8.4 & Lemma 8.6',
         title: '20. Fourier Katsayıları (c_k ↔ a_k, b_k) ve Simetri/Türev Kuralları',
         cue: '2π-periyodik f fonksiyonunun c_k veya a_k, b_k Fourier katsayıları, ötelemesi veya türevinin katsayıları isteniyor.',
-        recipe: 'c_k = (1/2π)∫_0^{2π} f(x)e^(−ikx) dx. Reel form: T_N f = a₀/2 + ∑(a_k cos kx + b_k sin kx); dönüşüm c_k = ½(a_k − ib_k), c₀ = a₀/2. Lemma 8.6: Çift → b_k=0; Tek → a_k=0; f(x+τ) → e^(iτk)c_k; f′ → ik·c_k.',
+        recipe: 'c_k = (1/2π)∫_0<sup>2π</sup> f(x)e^(−ikx) dx. Reel form: T_N f = a₀/2 + ∑(a_k cos kx + b_k sin kx); dönüşüm c_k = ½(a_k − ib_k), c₀ = a₀/2. Lemma 8.6: Çift → b_k=0; Tek → a_k=0; f(x+τ) → e^(iτk)c_k; f′ → ik·c_k.',
         trap: 'Sabit terim a₀ değil a₀/2\'dir! Ayrıca c_k = ½(a_k − ib_k) denkleminde b_k = −2·Im(c_k) eksi işaretini ve f′ için −ik değil +ik çarpanını karıştırma!',
         check: 'x = 0 veya x = π noktasında bulduğun serinin ilk 2–3 terimini toplayıp f(0)/f(π) değeriyle tutarlılığını hemen kontrol et.',
         sec: 'sec-hm3-k8-poly',
@@ -13096,9 +13113,9 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
         badge: 'Kap 8.2–8.3 • Lemma 8.11, Satz 8.13 & Bem 8.14',
         title: '22. Parseval Özdeşliği ve Bessel ile ∑ 1/k², ∑ 1/k⁴ Seri Toplamları',
         cue: 'Fourier açılımı bulunduktan sonra sayısal bir sonsuz seri toplamı (ör. ∑ 1/k², ∑ 1/k⁴) isteniyor.',
-        recipe: 'Satz 8.13 (Parseval): ∑_{k=−∞}^∞ |c_k|² = (1/2π)∫_0^{2π} |f(x)|² dx. Reel form (Bem 8.14): a₀²/2 + ∑_{k=1}^∞ (a_k² + b_k²) = (1/π)∫_0^{2π} |f(x)|² dx. Alternatif: sürekli bir x₀ noktasını doğrudan seriye koy!',
+        recipe: 'Satz 8.13 (Parseval): ∑<sub>k=−∞</sub>^∞ |c_k|² = (1/2π)∫_0<sup>2π</sup> |f(x)|² dx. Reel form (Bem 8.14): a₀²/2 + ∑ₖ₌₁^∞ (a_k² + b_k²) = (1/π)∫_0<sup>2π</sup> |f(x)|² dx. Alternatif: sürekli bir x₀ noktasını doğrudan seriye koy!',
         trap: 'Reel Parseval\'de sağ tarafta 1/π (1/2π DEĞİL!) ve sol tarafta a₀²/2 (a₀²/4 DEĞİL!) bulunur! Bu 2 faktörü en klasik puan kaybıdır.',
-        check: 'Sayısal büyüklük testi: ∑_{k=1}^∞ 1/k² > 1 + 1/4 + 1/9 ≈ 1.36 ve π²/6 ≈ 1.645; bulduğun kapalı ifade ilk 3 terimin toplamından büyük ve mantıklı mı?',
+        check: 'Sayısal büyüklük testi: ∑ₖ₌₁^∞ 1/k² > 1 + 1/4 + 1/9 ≈ 1.36 ve π²/6 ≈ 1.645; bulduğun kapalı ifade ilk 3 terimin toplamından büyük ve mantıklı mı?',
         sec: 'sec-hm3-k8-konv',
       },
 
@@ -13120,16 +13137,16 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
         cue: 'ℙ(A|B), "gegeben dass..." (verildiğinde), tanı testi / hileli zar (Bsp 9.15) veya 3+ olayın bağımsızlığı soruluyor.',
         recipe: 'ℙ(A|B) = ℙ(A∩B)/ℙ(B). A₁,…,A_n ayrık tam bölünme ise ℙ(B) = ∑ ℙ(B|Aᵢ)ℙ(Aᵢ) (Totale W.). Ters koşullu olasılık için Bayes: ℙ(A_k|B) = ℙ(B|A_k)ℙ(A_k) / ∑ ℙ(B|Aᵢ)ℙ(Aᵢ).',
         trap: 'İkişerli bağımsızlık (paarweise unabhängig) 3 olayın ortak bağımsızlığını (ℙ(A∩B∩C)=ℙ(A)ℙ(B)ℙ(C)) GARANTİ ETMEZ! Bayes\'te ℙ(A|B) ile ℙ(B|A) asla aynı değildir.',
-        check: 'Olasılık olasılık aksiyomları: 0 ≤ ℙ(A_k|B) ≤ 1 ve ∑_k ℙ(A_k|B) = 1 toplamı tam 1 ediyor mu kontrol et!',
+        check: 'Olasılık aksiyomları: 0 ≤ ℙ(A_k|B) ≤ 1 ve ∑_k ℙ(A_k|B) = 1 toplamı tam 1 ediyor mu kontrol et!',
         sec: 'sec-hm3-k9-grund',
       },
       {
         cat: 'k9',
         badge: 'Kap 9.3 • Def 9.16–9.27',
         title: '25. Verteilungsfunktion F_X, Yoğunluk f_X ve Binomial → Poisson Limiti',
-        cue: 'Bir ZV\'nin dağılım fonksiyonu F_X, yoğunluk sabiti c, ℙ(a < X ≤ b) veya nadir olay Poisson yaklaşımı soruluyor.',
-        recipe: 'Normalizasyon: diskrette ∑ p_k = 1, sürekli ZV\'de ∫_{−∞}^∞ f_X(x) dx = 1 (c sabitini buradan bul!). F_X(x) = ∫_{−∞}^x f_X(t) dt, F_X′ = f_X, ℙ(a<X≤b) = F_X(b)−F_X(a). Büyük n, küçük p (np=λ) ⇒ b_{n,p}(k) ≈ P_λ(k) = (λ^k/k!)e^(−λ).',
-        trap: 'Absolut-stetig ZV\'de tek nokta olasılığı DAİMA ℙ(X = x) = 0\'dır (o yüzden < ile ≤ fark etmez), ancak diskret ZV\'de uç noktalar hayati fark yaratır!',
+        cue: 'Bir ZV\'nin dağılım fonksiyonu F_X, yoğunluk sabiti c, ℙ(a &lt; X ≤ b) veya nadir olay Poisson yaklaşımı soruluyor.',
+        recipe: 'Normalizasyon: diskrette ∑ p_k = 1, sürekli ZV\'de ∫<sub>−∞</sub>^∞ f_X(x) dx = 1 (c sabitini buradan bul!). F_X(x) = ∫<sub>−∞</sub>^x f_X(t) dt, F_X′ = f_X, ℙ(a&lt;X≤b) = F_X(b)−F_X(a). Büyük n, küçük p (np=λ) ⇒ b<sub>n,p</sub>(k) ≈ P_λ(k) = (λ^k/k!)e^(−λ).',
+        trap: 'Absolut-stetig ZV\'de tek nokta olasılığı DAİMA ℙ(X = x) = 0\'dır (o yüzden &lt; ile ≤ fark etmez), ancak diskret ZV\'de uç noktalar hayati fark yaratır!',
         check: 'F_X(−∞) = 0, F_X(+∞) = 1 ve F_X monoton artan (f_X(x) ≥ 0) şartlarını mutlaka test et!',
         sec: 'sec-hm3-k9-grund',
       },
@@ -13138,7 +13155,7 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
         badge: 'Kap 9.4–9.5 • Satz 9.37, Def 9.40 & Bsp 9.48',
         title: '26. Momentler, Tschebyschew, Randdichte ve Unkorreliert vs Unabhängig',
         cue: '𝔼(X), Var(X), Tschebyschew üst sınırı, 2D yoğunluktan f_X/f_Y marjinal çıkarma veya bağımsızlık testi isteniyor.',
-        recipe: 'Var(X) = 𝔼(X²) − 𝔼(X)², Var(aX+b) = a²Var(X), Var(X+Y) = Var(X)+Var(Y)+2Cov(X,Y). Tschebyschew: ℙ(|X−μ|≥λ) ≤ σ²/λ². 2D yoğunluk: f_X(x) = ∫ f_{X,Y}(x,y) dy; bağımsızlık ⇔ f_{X,Y}(x,y) = f_X(x)·f_Y(y)!',
+        recipe: 'Var(X) = 𝔼(X²) − 𝔼(X)², Var(aX+b) = a²Var(X), Var(X+Y) = Var(X)+Var(Y)+2Cov(X,Y). Tschebyschew: ℙ(|X−μ|≥λ) ≤ σ²/λ². 2D yoğunluk: f_X(x) = ∫ f<sub>X,Y</sub>(x,y) dy; bağımsızlık ⇔ f<sub>X,Y</sub>(x,y) = f_X(x)·f_Y(y)!',
         trap: 'Cov(X,Y) = 0 (unkorreliert) tek başına BAĞIMSIZLIK VERMEZ (Bsp 9.42)! Ayrıca Tschebyschew λ ≤ σ iken σ²/λ² ≥ 1 önemsiz (trivial) sınır verir.',
         check: 'Var(X) ≥ 0 (negatif çıkarsa hesap yanlıştır!) ve bulduğun marjinal f_X için ∫ f_X(x) dx = 1 sağlamasını yap.',
         sec: 'sec-hm3-k9-momente',
@@ -13254,28 +13271,28 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
       { cat: 'k2', de: 'Doppelpunktfreie (einfache) Kurve', tr: 'Basit (Kendini Kesmeyen) Eğri', note: 'Uç noktalar dışında kendini kesmeyen (injektif) eğri (Def 2.1).' },
       { cat: 'k2', de: 'Kurvenintegral ∫_γ F·dx', tr: 'Çizgi (Eğri) İntegrali', note: '∫_a^b F(γ(t))·γ̇(t) dt; fiziksel olarak bir kuvvet alanının eğri boyunca yaptığı iş (Def 2.2).' },
       { cat: 'k2', de: 'Umparametrisierung τ', tr: 'Yeniden Parametrelendirme', note: 'τ′ > 0 yönü ve integrali korur; τ′ < 0 yönü ve integral işaretini ters çevirir (Lemma 2.3).' },
-      { cat: 'k2', de: 'Orientierungsumkehr γ⁻¹', tr: 'Yönelim Terslemesi', note: 'Eğriyi tersten gezme: ∫_{γ⁻¹} F·dx = −∫_γ F·dx (Bem 2.4).' },
+      { cat: 'k2', de: 'Orientierungsumkehr γ⁻¹', tr: 'Yönelim Terslemesi', note: 'Eğriyi tersten gezme: ∫<sub>γ⁻¹</sub> F·dx = −∫_γ F·dx (Bem 2.4).' },
       { cat: 'k2', de: 'Spur (Träger) einer Kurve Γ', tr: 'Eğrinin İzi (Geometrik Görüntü)', note: 'Γ = γ([a,b]) nokta kümesi; yönelim belirtilince ∫_Γ F·dx parametrizasyondan bağımsızdır.' },
       { cat: 'k2', de: 'Linienelement ds = |γ̇(t)| dt', tr: 'Yay Uzunluğu Elemanı ds', note: 'Eğri uzunluğu L(Γ) = ∫_a^b |γ̇(t)| dt; ∫_Γ F·dx = ∫_Γ (F·τ) ds (Def 2.6).' },
       { cat: 'k2', de: 'Einheitstangentialvektor τ', tr: 'Birim Teğet Vektör τ', note: 'τ(t) = γ̇(t) / |γ̇(t)|; yönlendirilmiş eğri boyunca birim hız vektörü (Def 2.6).' },
-      { cat: 'k2', de: 'Standardabschätzung', tr: 'Standart Çizgi İntegrali Kestirimi', note: '|∫_Γ F·dx| ≤ sup_{x∈Γ} |F(x)| · L(Γ); üst sınır tahmininde temel araç (Lemma 2.7).' },
+      { cat: 'k2', de: 'Standardabschätzung', tr: 'Standart Çizgi İntegrali Kestirimi', note: '|∫_Γ F·dx| ≤ sup<sub>x∈Γ</sub> |F(x)| · L(Γ); üst sınır tahmininde temel araç (Lemma 2.7).' },
       { cat: 'k2', de: 'Gebiet (offen &amp; wegzusammenhängend)', tr: 'Bölge (Açık ve Yol-Bağlantılı)', note: 'Her iki noktası içinde kalan bir parçalı C¹ eğriyle birleştirilebilen açık küme (Def 2.8).' },
       { cat: 'k2', de: 'Wegunabhängigkeit / Konservativ', tr: 'Yoldan Bağımsızlık / Korunumlu Alan', note: 'Aynı uçlara sahip tüm eğrilerde ∫_γ F·dx eşit ⇔ her kapalı eğride ∮ F·dx = 0 (Def 2.9, Lemma 2.10).' },
       { cat: 'k2', de: '1. Hauptsatz für Kurvenintegrale', tr: 'Çizgi İntegralleri 1. Temel Teoremi', note: '∫_γ ∇h·dx = h(x₁)−h(x₀) ve F konservatif ⇔ F = ∇h Gradientenfeld\'dir (Satz 2.11).' },
-      { cat: 'k2', de: 'Wirbelfeld Bsp 2.12 (−y, x)/(x²+y²)', tr: 'Delikli Düzlem Girdap Alanı', note: 'ℝ²∖{0}\'da rot F = 0 ama ∮_{K_R} F·dx = 2π ≠ 0 → integrabel olmasına karşın konservatif DEĞİL!' },
+      { cat: 'k2', de: 'Wirbelfeld Bsp 2.12 (−y, x)/(x²+y²)', tr: 'Delikli Düzlem Girdap Alanı', note: 'ℝ²∖{0}\'da rot F = 0 ama ∮<sub>K_R</sub> F·dx = 2π ≠ 0 → integrabel olmasına karşın konservatif DEĞİL!' },
       { cat: 'k2', de: 'Sterngebiet (sternförmig)', tr: 'Yıldız Bölge', note: 'Bir x₀ merkezinden tüm x ∈ Ω noktalarına giden doğru parçasını tamamen içeren küme (Def 2.14).' },
       { cat: 'k2', de: 'Poincaré-Lemma (Satz 2.15)', tr: 'Poincaré Lemması', note: 'Sterngebiet üzerinde rot F = 0 ⇒ F = ∇φ (φ(x) = ∫₀¹ F(tx)·x dt) ve div B = 0 ⇒ B = rot A.' },
       { cat: 'k2', de: 'Integration längs Koordinatenachsen', tr: 'Koordinat Eksenleri Boyunca İntegrasyon', note: 'φ(x,y,z) potansiyelini adım adım x, y, z integralleriyle bulma yöntemi (Lemma 2.18, Bsp 2.19).' },
-      { cat: 'k2', de: 'Homotopie / Homotopieinvarianz', tr: 'Homotopi (Sürekli Deformasyon)', note: 'İki eğri bölge dışına çıkmadan sürekli deforme edilebiliyorsa integrabel alanda ∫_{γ₀} = ∫_{γ₁} (Satz 2.22).' },
+      { cat: 'k2', de: 'Homotopie / Homotopieinvarianz', tr: 'Homotopi (Sürekli Deformasyon)', note: 'İki eğri bölge dışına çıkmadan sürekli deforme edilebiliyorsa integrabel alanda ∫<sub>γ₀</sub> = ∫<sub>γ₁</sub> (Satz 2.22).' },
       { cat: 'k2', de: 'Einfach zusammenhängend', tr: 'Basit Bağlantılı Bölge', note: 'Her kapalı eğrinin bir noktaya büzülebildiği bölge: ℝ³∖{0} EVET, ℝ²∖{0} HAYIR! (Def 2.23, Lemma 2.24).' },
       { cat: 'k2', de: 'Geschlitzte Ebene &amp; Argumentfunktion', tr: 'Yarık (Kesikli) Düzlem &amp; Açı Potansiyeli', note: 'ℝ²∖(−∞,0]×{0} yıldız bölgedir; Bsp 2.12 burada φ(x,y) = arg(x+iy) potansiyeline sahiptir (Satz 2.25).' },
 
       // Kap 3: Param & Mehrfach (21)
       { cat: 'k3', de: 'Parameterintegral F(x) = ∫_a^b f(x,t) dt', tr: 'Parametreli İntegral', note: 'İntegrandın ek bir x parametresine bağlı olduğu integral; C¹ ise ∂F/∂x_k = ∫ ∂f/∂x_k dt (Satz 3.1).' },
-      { cat: 'k3', de: 'Leibnizregel (variable Grenzen)', tr: 'Leibniz İntegral Türev Kuralı', note: 'd/dy ∫_{α(y)}^{β(y)} f(x,y)dx = ∫ ∂f/∂y dx + f(β,y)β′ − f(α,y)α′ (Satz 3.3).' },
+      { cat: 'k3', de: 'Leibnizregel (variable Grenzen)', tr: 'Leibniz İntegral Türev Kuralı', note: 'd/dy ∫<sub>α(y)</sub><sup>β(y)</sup> f(x,y)dx = ∫ ∂f/∂y dx + f(β,y)β′ − f(α,y)α′ (Satz 3.3).' },
       { cat: 'k3', de: 'Uneigentliches Parameterintegral', tr: 'Genelleştirilmiş Parametreli İntegral', note: 'Sınırlarından en az biri ±∞ veya tekil olan parametreli integral; Bsp 3.4\'te süreklilik bozulabilir!' },
       { cat: 'k3', de: 'Majorantenkriterium (Satz 3.5)', tr: 'Majorant (Üst Sınır) Kriteri', note: '|f(x,t)| ≤ g(t) (x\'ten bağımsız, ∫ g < ∞) ⇒ F sürekli; |∂f/∂x| ≤ h(t) ⇒ türev integral altına girer.' },
-      { cat: 'k3', de: 'Fourier-Transformation f̂(ξ)', tr: 'Fourier Dönüşümü (Parametreli İntegral)', note: 'f̂(ξ) = ∫_{−∞}^∞ f(t)e^(−iξt) dt; |f| integrallenebilirse f̂ süreklidir (Bsp 3.6).' },
+      { cat: 'k3', de: 'Fourier-Transformation f̂(ξ)', tr: 'Fourier Dönüşümü (Parametreli İntegral)', note: 'f̂(ξ) = ∫<sub>−∞</sub>^∞ f(t)e^(−iξt) dt; |f| integrallenebilirse f̂ süreklidir (Bsp 3.6).' },
       { cat: 'k3', de: 'Gamma-Funktion Γ(x)', tr: 'Gamma Fonksiyonu', note: 'Γ(x) = ∫₀^∞ t^(x−1)e^(−t) dt (x > 0); Γ(n+1) = n! ve Γ ∈ C^∞((0,∞)) (Bsp 3.7).' },
       { cat: 'k3', de: 'Laplace-Transformation ℒf(x)', tr: 'Laplace Dönüşümü', note: 'ℒf(x) = ∫₀^∞ e^(−xt)f(t) dt; yerel komşuluk V=(x₀/2,∞) majorantıyla C^∞ (Bsp 3.8).' },
       { cat: 'k3', de: 'n-dimensionaler Quader Q', tr: 'n-Boyutlu Dikdörtgenler Prizması (Kutu)', note: 'Q = [a₁,b₁]×…×[aₙ,bₙ]; hacmi |Q| = ∏(bᵢ − aᵢ) (Kap 3.3).' },
@@ -13296,15 +13313,15 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
       // Kap 4: 2D Integralsätze (15)
       { cat: 'k4', de: 'Positiv orientierter Rand ∂D', tr: 'Pozitif Yönlendirilmiş Sınır', note: 'Sınır boyunca yürürken iç bölge D daima SOLDA kalacak şekilde seçilen yönelim (Def 4.1).' },
       { cat: 'k4', de: 'Ringgebiet-Orientierung', tr: 'Halka Bölge Sınır Yönelimi', note: 'Dış sınır saat yönü tersi (CCW, +), iç delik sınırı saat yönü (CW, −) (Bsp 4.2).' },
-      { cat: 'k4', de: 'Stokesscher Integralsatz in ℝ²', tr: 'Düzlemde Stokes Teoremi', note: '∬_D rot F dx = ∮_{∂D} F·dx; alan girdabı = sınır sirkülasyonu (Satz 4.3).' },
-      { cat: 'k4', de: 'Greensche Formel', tr: 'Green Formülü', note: '∬_D (∂Q/∂x − ∂P/∂y) dx dy = ∮_{∂D} (P dx + Q dy); 2D Stokes\'un bileşen yazımı (Bem 4.4).' },
+      { cat: 'k4', de: 'Stokesscher Integralsatz in ℝ²', tr: 'Düzlemde Stokes Teoremi', note: '∬_D rot F dx = ∮<sub>∂D</sub> F·dx; alan girdabı = sınır sirkülasyonu (Satz 4.3).' },
+      { cat: 'k4', de: 'Greensche Formel', tr: 'Green Formülü', note: '∬_D (∂Q/∂x − ∂P/∂y) dx dy = ∮<sub>∂D</sub> (P dx + Q dy); 2D Stokes\'un bileşen yazımı (Bem 4.4).' },
       { cat: 'k4', de: 'Äußerer Einheitsnormalenvektor ν', tr: 'Dış Birim Normal Vektör ν', note: '∂D sınırına dik ve D bölgesinin dışına bakan birim vektör (Def 4.5).' },
       { cat: 'k4', de: 'Beziehung τ = ν⊥', tr: 'Teğet–Normal Dönüşüm İlişkisi', note: 'ν = (ν₁, ν₂) ⇒ τ = (−ν₂, ν₁) = ν⊥ ve (ν⊥)⊥ = −ν; Stokes ile Gauß\'u bağlar (Bem 4.6).' },
-      { cat: 'k4', de: 'Gaußscher Integralsatz in ℝ²', tr: 'Düzlemde Gauss (Diverjans) Teoremi', note: '∬_D div F dx = ∮_{∂D} (F·ν) ds; iç kaynak toplamı = dışa net akı (Satz 4.7).' },
-      { cat: 'k4', de: 'Flussintegral ∮_{∂D} F·ν ds', tr: 'Akı (Flux) İntegrali', note: 'Vektör alanının kapalı sınırdan dışarı çıkan normal bileşeninin toplamı (Satz 4.7).' },
-      { cat: 'k4', de: 'Quellendichte (koordinatenfreie div)', tr: 'Koordinatsız Diverjans (Kaynak Yoğunluğu)', note: 'div F(x₀) = lim_{r→0} (1/|B_r|) ∮_{∂B_r} F·ν ds; akının alan başına limiti.' },
-      { cat: 'k4', de: 'Wirbeldichte (koordinatenfreie rot)', tr: 'Koordinatsız Rotasyon (Girdap Yoğunluğu)', note: 'rot F(x₀) = lim_{r→0} (1/|B_r|) ∮_{∂B_r} F·dx; sirkülasyonun alan başına limiti.' },
-      { cat: 'k4', de: 'Planimeter-Formel', tr: 'Planimetre Alan Formülü', note: '|D| = ½ ∮_{∂D} (x dy − y dx) = ½ ∫_a^b det(γ(t) | γ̇(t)) dt (Bsp 4.8).' },
+      { cat: 'k4', de: 'Gaußscher Integralsatz in ℝ²', tr: 'Düzlemde Gauss (Diverjans) Teoremi', note: '∬_D div F dx = ∮<sub>∂D</sub> (F·ν) ds; iç kaynak toplamı = dışa net akı (Satz 4.7).' },
+      { cat: 'k4', de: 'Flussintegral ∮<sub>∂D</sub> F·ν ds', tr: 'Akı (Flux) İntegrali', note: 'Vektör alanının kapalı sınırdan dışarı çıkan normal bileşeninin toplamı (Satz 4.7).' },
+      { cat: 'k4', de: 'Quellendichte (koordinatenfreie div)', tr: 'Koordinatsız Diverjans (Kaynak Yoğunluğu)', note: 'div F(x₀) = lim<sub>r→0</sub> (1/|B_r|) ∮<sub>∂B_r</sub> F·ν ds; akının alan başına limiti.' },
+      { cat: 'k4', de: 'Wirbeldichte (koordinatenfreie rot)', tr: 'Koordinatsız Rotasyon (Girdap Yoğunluğu)', note: 'rot F(x₀) = lim<sub>r→0</sub> (1/|B_r|) ∮<sub>∂B_r</sub> F·dx; sirkülasyonun alan başına limiti.' },
+      { cat: 'k4', de: 'Planimeter-Formel', tr: 'Planimetre Alan Formülü', note: '|D| = ½ ∮<sub>∂D</sub> (x dy − y dx) = ½ ∫_a^b det(γ(t) | γ̇(t)) dt (Bsp 4.8).' },
       { cat: 'k4', de: 'Ellipsenfläche |E| = πab', tr: 'Elips Alanı (Planimetre Uygulaması)', note: 'γ(t) = (a cos t, b sin t) ⇒ det(γ|γ̇) = ab(cos²t+sin²t) = ab ⇒ |E| = ½·2πab = πab (Bsp 4.8).' },
       { cat: 'k4', de: 'Innere Schnittkanten (Auslöschung)', tr: 'İç Kesim Kenarlarının Birbirini Götürmesi', note: 'Bitişik iki Normalbereich yapıştırıldığında ortak kenar zıt yönlerde iki kez geçilip sıfırlanır (S. 32).' },
       { cat: 'k4', de: 'Einfach zusammenhängend in ℝ² (Def 4.9)', tr: 'Düzlemde Basit Bağlantılılık', note: 'İçindeki her kapalı eğrinin çevrelediği bölgenin tamamı yine Ω içinde kalır (delik yoktur!).' },
@@ -13312,8 +13329,8 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
 
       // Kap 7: Folgen & Reihen (22)
       { cat: 'k7', de: 'Funktionenfolge (f_n)', tr: 'Fonksiyon Dizisi', note: 'Her n ∈ ℕ için I → ℂ (veya ℝ) tanımlı fonksiyonlar dizisi (Kap 7.1).' },
-      { cat: 'k7', de: 'Punktweise Konvergenz', tr: 'Noktasal Yakınsaklık', note: 'Her sabit x ∈ I için lim_{n→∞} f_n(x) = f(x); N(ε, x) noktaya bağlıdır (Def 7.1).' },
-      { cat: 'k7', de: 'Gleichmäßige Konvergenz', tr: 'Düzgün (Tekdüze) Yakınsaklık', note: 'sup_{x∈I} |f_n(x) − f(x)| → 0; N(ε) tüm x\'ler için ORTAKTIR (Def 7.1).' },
+      { cat: 'k7', de: 'Punktweise Konvergenz', tr: 'Noktasal Yakınsaklık', note: 'Her sabit x ∈ I için lim<sub>n→∞</sub> f_n(x) = f(x); N(ε, x) noktaya bağlıdır (Def 7.1).' },
+      { cat: 'k7', de: 'Gleichmäßige Konvergenz', tr: 'Düzgün (Tekdüze) Yakınsaklık', note: 'sup<sub>x∈I</sub> |f_n(x) − f(x)| → 0; N(ε) tüm x\'ler için ORTAKTIR (Def 7.1).' },
       { cat: 'k7', de: 'ε-Schlauch (ε-Streifen)', tr: 'ε-Tüpü (ε-Şeridi)', note: 'f(x) − ε ile f(x) + ε arasındaki bant; düzgün yakınsaklıkta n ≥ N için tüm grafik tüpün içine girer!' },
       { cat: 'k7', de: 'Gegenbeispiel f_n(x) = xⁿ auf [0,1]', tr: 'Klasik Karşı Örnek xⁿ', note: 'Noktasal limiti x<1 için 0, x=1 için 1 (süreksiz!) ⇒ sup|f_n−f| = 1, düzgün DEĞİL (Bsp 7.2).' },
       { cat: 'k7', de: 'Cauchy-Kriterium (gleichmäßig)', tr: 'Düzgün Cauchy Kriteri', note: 'f_n düzgün yakınsak ⇔ ∀ε>0 ∃N: m,n≥N ⇒ sup|f_m − f_n| < ε; limiti bilmeden test! (Lemma 7.3).' },
@@ -13321,37 +13338,37 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
       { cat: 'k7', de: 'ε/3-Argument', tr: 'Üçgen Eşitsizliği ε/3 İspatı', note: '|f(x)−f(x₀)| ≤ |f(x)−f_N(x)| + |f_N(x)−f_N(x₀)| + |f_N(x₀)−f(x₀)| < ε/3 + ε/3 + ε/3 = ε.' },
       { cat: 'k7', de: 'Vertauschbarkeit Limes &amp; Integral', tr: 'Limit ve İntegralin Yer Değiştirmesi', note: '[a,b]\'de f_n → f düzgün ⇒ lim ∫_a^b f_n = ∫_a^b f (Satz 7.6; noktasal yetmez!).' },
       { cat: 'k7', de: 'Vertauschbarkeit Limes &amp; Ableitung', tr: 'Limit ve Türevin Yer Değiştirmesi', note: 'f_n′ → g düzgün VE bir x₀\'da f_n(x₀) yakınsak ⇒ f′ = g (Satz 7.8; f_n düzgün yetmez!).' },
-      { cat: 'k7', de: 'Funktionenreihe ∑ f_k(x)', tr: 'Fonksiyon Serisi', note: 'S_N(x) = ∑_{k=0}^N f_k(x) kısmi toplamlar dizisinin yakınsaklığıyla tanımlanır (Kap 7.3).' },
+      { cat: 'k7', de: 'Funktionenreihe ∑ f_k(x)', tr: 'Fonksiyon Serisi', note: 'S_N(x) = ∑ₖ₌₀^N f_k(x) kısmi toplamlar dizisinin yakınsaklığıyla tanımlanır (Kap 7.3).' },
       { cat: 'k7', de: 'Weierstraßscher M-Test', tr: 'Weierstrass Majorant (M) Testi', note: '|f_k(x)| ≤ M_k (x-bağımsız) ve ∑ M_k < ∞ ⇒ ∑ f_k(x) mutlak ve düzgün yakınsaktır (Satz 7.9).' },
       { cat: 'k7', de: 'Potenzreihe ∑ a_k(z − z₀)^k', tr: 'Kuvvet Serisi', note: 'z₀ merkezli kuvvet serisi; |z−z₀| ≤ r < R disklerinde düzgün yakınsak ve C^∞ (Satz 7.10).' },
       { cat: 'k7', de: 'Konvergenzradius R', tr: 'Yakınsama Yarıçapı R', note: '|z−z₀| < R içinde yakınsak, |z−z₀| > R dışında ıraksak; sınır |z−z₀| = R ayrı incelenir!' },
-      { cat: 'k7', de: 'Cauchy-Hadamard-Formel', tr: 'Cauchy–Hadamard Formülü', note: 'R = 1 / lim sup_{k→∞} |a_k|^(1/k) (1/0 = ∞, 1/∞ = 0 konvansiyonuyla).' },
-      { cat: 'k7', de: 'Supremumsnorm ‖f‖_sup', tr: 'Supremum (Düzgünlük) Normu', note: '‖f‖_sup = sup_{x∈I} |f(x)|; f_n → f düzgün ⇔ ‖f_n − f‖_sup → 0 (Kap 7.4).' },
+      { cat: 'k7', de: 'Cauchy-Hadamard-Formel', tr: 'Cauchy–Hadamard Formülü', note: 'R = 1 / lim sup<sub>k→∞</sub> |a_k|^(1/k) (1/0 = ∞, 1/∞ = 0 konvansiyonuyla).' },
+      { cat: 'k7', de: 'Supremumsnorm ‖f‖_sup', tr: 'Supremum (Düzgünlük) Normu', note: '‖f‖_sup = sup<sub>x∈I</sub> |f(x)|; f_n → f düzgün ⇔ ‖f_n − f‖_sup → 0 (Kap 7.4).' },
       { cat: 'k7', de: 'Normierter Vektorraum (V, ‖·‖)', tr: 'Normlu Vektör Uzayı', note: 'Pozitif kesinlik, mutlak homojenlik ‖λf‖=|λ|‖f‖ ve üçgen eşitsizliği sağlayan uzay.' },
       { cat: 'k7', de: 'Banachraum C⁰([a,b]; ℂ)', tr: 'Banach (Tam Normlu) Uzay C⁰', note: 'Her Cauchy dizisinin yine uzay içinde yakınsadığı tam normlu uzay (Satz 7.11).' },
-      { cat: 'k7', de: 'C^k-Norm ‖f‖_{C^k}', tr: 'C^k Normu', note: '‖f‖_{C^k} = ∑_{j=0}^k ‖f^(j)‖_sup; C^k([a,b]) uzayını tam (Banach) yapar (Satz 7.11).' },
+      { cat: 'k7', de: 'C^k-Norm ‖f‖<sub>C^k</sub>', tr: 'C^k Normu', note: '‖f‖<sub>C^k</sub> = ∑ⱼ₌₀^k ‖f^(j)‖_sup; C^k([a,b]) uzayını tam (Banach) yapar (Satz 7.11).' },
       { cat: 'k7', de: 'Konvergenz im quadratischen Mittel (L²)', tr: 'Karesel Ortalama (L²) Yakınsaklık', note: '‖f_n − f‖₂ = (∫ |f_n − f|² dx)^(1/2) → 0; düzgün yakınsaklıktan zayıftır (Kap 7.5).' },
       { cat: 'k7', de: 'Hermitesches Skalarprodukt ⟨f, g⟩', tr: 'Hermitik İç Çarpım', note: '⟨f, g⟩ = (1/2π)∫ f(x)·ḡ(x) dx; ikinci argümanda eşlenik-doğrusal, Cauchy-Schwarz sağlar.' },
       { cat: 'k7', de: 'Halbnorm &amp; Hilbertraum L²', tr: 'Yarı Norm &amp; Hilbert Uzayı L²', note: 'Sürekli olmayanlarda ∫|f|²=0 olsa bile tek tek noktalarda f(x)≠0 olabilir (Bem 7.14)!' },
 
       // Kap 8: Fourierreihen (20)
       { cat: 'k8', de: '2π-periodische Funktion', tr: '2π-Periyodik Fonksiyon', note: 'Her x ∈ ℝ için f(x + 2π) = f(x); genel T-periyot x̃ = (2π/T)x ölçeklemesiyle 2π\'ye iner (Kap 8.1).' },
-      { cat: 'k8', de: 'Orthonormalsystem (ONS) ê_k(x) = e^(ikx)', tr: 'Ortonormal Sistem', note: '⟨ê_k, ê_m⟩ = (1/2π)∫_0^{2π} e^(i(k−m)x) dx = δ_{km} (Lemma 8.1).' },
-      { cat: 'k8', de: 'Trigonometrisches Polynom T_N f(x)', tr: 'N-inci Derece Fourier Polinomu', note: 'T_N f(x) = ∑_{k=−N}^N c_k e^(ikx) = a₀/2 + ∑_{k=1}^N (a_k cos kx + b_k sin kx) (Def 8.2).' },
-      { cat: 'k8', de: 'Komplexe Fourierkoeffizienten c_k', tr: 'Kompleks Fourier Katsayıları', note: 'c_k = ⟨f, ê_k⟩ = (1/2π)∫_δ^{δ+2π} f(x)e^(−ikx) dx (Def 8.2, Bem 8.3).' },
+      { cat: 'k8', de: 'Orthonormalsystem (ONS) ê_k(x) = e^(ikx)', tr: 'Ortonormal Sistem', note: '⟨ê_k, ê_m⟩ = (1/2π)∫_0<sup>2π</sup> e^(i(k−m)x) dx = δₖₘ (Lemma 8.1).' },
+      { cat: 'k8', de: 'Trigonometrisches Polynom T_N f(x)', tr: 'N-inci Derece Fourier Polinomu', note: 'T_N f(x) = ∑<sub>k=−N</sub>^N c_k e^(ikx) = a₀/2 + ∑ₖ₌₁^N (a_k cos kx + b_k sin kx) (Def 8.2).' },
+      { cat: 'k8', de: 'Komplexe Fourierkoeffizienten c_k', tr: 'Kompleks Fourier Katsayıları', note: 'c_k = ⟨f, ê_k⟩ = (1/2π)∫_δ<sup>δ+2π</sup> f(x)e^(−ikx) dx (Def 8.2, Bem 8.3).' },
       { cat: 'k8', de: 'Reelle Fourierkoeffizienten a_k, b_k', tr: 'Reel Fourier Katsayıları', note: 'a_k = (1/π)∫ f(x)cos(kx)dx, b_k = (1/π)∫ f(x)sin(kx)dx; c_k = ½(a_k − ib_k), c₀ = a₀/2 (Lemma 8.4).' },
-      { cat: 'k8', de: 'Konjugierte Symmetrie c_k = c̄_{−k}', tr: 'Eşlenik Simetri (Reel f)', note: 'f reel değerli ise c_k = c̄_{−k} ve a_k, b_k ∈ ℝ olur (Lemma 8.6 (i)).' },
+      { cat: 'k8', de: 'Konjugierte Symmetrie c_k = c̄₋ₖ', tr: 'Eşlenik Simetri (Reel f)', note: 'f reel değerli ise c_k = c̄₋ₖ ve a_k, b_k ∈ ℝ olur (Lemma 8.6 (i)).' },
       { cat: 'k8', de: 'Gerade / Ungerade Symmetrie', tr: 'Çift / Tek Fonksiyon Simetrisi', note: 'f çift ⇒ b_k = 0 (saf kosinüs); f tek ⇒ a_k = 0 (saf sinüs) (Lemma 8.6 (ii)–(iii)).' },
       { cat: 'k8', de: 'Verschiebungssatz (Fourier)', tr: 'Fourier Öteleme Kuralı', note: 'g(x) = f(x + τ) için c_k(g) = e^(iτk)·c_k(f); genlik |c_k| değişmez (Lemma 8.6 (iv)).' },
       { cat: 'k8', de: 'Ableitungssatz (Fourier)', tr: 'Fourier Türev Kuralı', note: 'Sürekli periyodik, parçalı C¹ f için c_k(f′) = i·k·c_k(f) (Lemma 8.6 (v)).' },
-      { cat: 'k8', de: 'Formale Fourierreihe Tf', tr: 'Biçimsel Fourier Serisi', note: 'Henüz yakınsaklığı kanıtlanmamış ∑_{k=−∞}^∞ c_k e^(ikx) gösterimi (Def 8.7).' },
-      { cat: 'k8', de: 'Sägezahnfunktion (π−x)/2', tr: 'Testere Dişi Fonksiyonu', note: '(0,2π)\'de (π−x)/2, f(0)=0 ⇒ Tf(x) = ∑_{k=1}^∞ sin(kx)/k; [δ, 2π−δ]\'de düzgün yakınsak (Kap 8.2).' },
-      { cat: 'k8', de: 'Integral des Sägezahns (π−x)²/4', tr: 'Parabolik Fourier Açılımı (Lemma 8.9)', note: '(π−x)²/4 = π²/12 + ∑_{k=1}^∞ cos(kx)/k²; M-Test ile [0,2π]\'de düzgün yakınsak!' },
+      { cat: 'k8', de: 'Formale Fourierreihe Tf', tr: 'Biçimsel Fourier Serisi', note: 'Henüz yakınsaklığı kanıtlanmamış ∑<sub>k=−∞</sub>^∞ c_k e^(ikx) gösterimi (Def 8.7).' },
+      { cat: 'k8', de: 'Sägezahnfunktion (π−x)/2', tr: 'Testere Dişi Fonksiyonu', note: '(0,2π)\'de (π−x)/2, f(0)=0 ⇒ Tf(x) = ∑ₖ₌₁^∞ sin(kx)/k; [δ, 2π−δ]\'de düzgün yakınsak (Kap 8.2).' },
+      { cat: 'k8', de: 'Integral des Sägezahns (π−x)²/4', tr: 'Parabolik Fourier Açılımı (Lemma 8.9)', note: '(π−x)²/4 = π²/12 + ∑ₖ₌₁^∞ cos(kx)/k²; M-Test ile [0,2π]\'de düzgün yakınsak!' },
       { cat: 'k8', de: 'L²-Bestapproximation', tr: 'L² En İyi Yaklaşım Özelliği', note: 'T_N f, tüm N. derece trigonometrik polinomlar arasında ‖f − P‖₂ hatasını minimize eder (Lemma 8.11).' },
-      { cat: 'k8', de: 'Besselsche Ungleichung', tr: 'Bessel Eşitsizliği', note: '∑_{k=−∞}^∞ |c_k|² ≤ ‖f‖₂²; doğrudan sonuç: lim_{|k|→∞} c_k = 0 (Riemann–Lebesgue, Lemma 8.11).' },
-      { cat: 'k8', de: 'Parseval-Identität (Satz 8.13)', tr: 'Parseval Özdeşliği', note: '∑_{k=−∞}^∞ |c_k|² = (1/2π)∫_0^{2π}|f|²dx; reelde a₀²/2 + ∑(a_k²+b_k²) = (1/π)∫|f|²dx (Bem 8.14).' },
-      { cat: 'k8', de: 'Periodische Faltung (D_N * f)', tr: 'Periyodik Konvolüsyon', note: 'T_N f(x) = (1/2π)∫_0^{2π} D_N(y)·f(x−y) dy; kısmi toplamı çekirdek integraline çevirir (Kap 8.5).' },
-      { cat: 'k8', de: 'Dirichlet-Kern D_N(x)', tr: 'Dirichlet Çekirdeği', note: 'D_N(x) = ∑_{|k|≤N} e^(ikx) = sin((N+½)x)/sin(x/2); D_N(0) = 2N+1, çift, (1/2π)∫ D_N = 1 (Lemma 8.19).' },
+      { cat: 'k8', de: 'Besselsche Ungleichung', tr: 'Bessel Eşitsizliği', note: '∑<sub>k=−∞</sub>^∞ |c_k|² ≤ ‖f‖₂²; doğrudan sonuç: lim<sub>|k|→∞</sub> c_k = 0 (Riemann–Lebesgue, Lemma 8.11).' },
+      { cat: 'k8', de: 'Parseval-Identität (Satz 8.13)', tr: 'Parseval Özdeşliği', note: '∑<sub>k=−∞</sub>^∞ |c_k|² = (1/2π)∫_0<sup>2π</sup>|f|²dx; reelde a₀²/2 + ∑(a_k²+b_k²) = (1/π)∫|f|²dx (Bem 8.14).' },
+      { cat: 'k8', de: 'Periodische Faltung (D_N * f)', tr: 'Periyodik Konvolüsyon', note: 'T_N f(x) = (1/2π)∫_0<sup>2π</sup> D_N(y)·f(x−y) dy; kısmi toplamı çekirdek integraline çevirir (Kap 8.5).' },
+      { cat: 'k8', de: 'Dirichlet-Kern D_N(x)', tr: 'Dirichlet Çekirdeği', note: 'D_N(x) = ∑<sub>|k|≤N</sub> e^(ikx) = sin((N+½)x)/sin(x/2); D_N(0) = 2N+1, çift, (1/2π)∫ D_N = 1 (Lemma 8.19).' },
       { cat: 'k8', de: 'Divergenz von ∫ |D_N(x)| dx', tr: 'Dirichlet L¹ Normunun Iraksaması', note: '(1/2π)∫ |D_N(x)|dx → ∞ (logaritmik); bu yüzden sadece süreklilik noktasal yakınsaklığa yetmez (Bem 8.20, 8.24).' },
       { cat: 'k8', de: 'Punktweise Konvergenz &amp; Sprungmittel', tr: 'Noktasal Yakınsaklık &amp; Sıçrama Ortalaması', note: 'Parçalı C¹ f için lim T_N f(x) = ½(f(x⁺) + f(x⁻)) (Satz 8.21, Bem 8.22).' },
       { cat: 'k8', de: 'Gleichmäßige Fourier-Konvergenz (8.25–26)', tr: 'Düzgün Fourier Yakınsaklığı &amp; C^m Kriteri', note: 'Sürekli (f(0)=f(2π)!) + parçalı C¹ ⇒ düzgün yakınsak (Satz 8.25); ∑|k|^m|c_k|<∞ ⇒ C^m (Satz 8.26).' },
@@ -13365,15 +13382,15 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
       { cat: 'k9', de: 'Laplace-Raum', tr: 'Laplace (Eşit Olasılıklı) Uzay', note: 'Sonlu Ω\'da her sonucun olasılığı 1/|Ω| ⇒ ℙ(A) = |A|/|Ω| (Kap 9.1).' },
       { cat: 'k9', de: 'Die 4 Urnenmodelle', tr: 'Dört Küp (Torba) Çekim Modeli', note: 'n^k (mZ,mR), n!/(n−k)! (oZ,mR), C(n,k) (oZ,oR), C(n+k−1,k) (mZ,oR — biyeksiyon ω̃ᵢ=ωᵢ+i−1).' },
       { cat: 'k9', de: 'Bernoulli-Experiment', tr: 'Bernoulli Deneyi', note: 'p başarı olasılıklı n bağımsız deneme: ℙⁿ(A_k) = C(n,k)·p^k·(1−p)^(n−k).' },
-      { cat: 'k9', de: 'Wahrscheinlichkeitsdichte ρ / f_X', tr: 'Olasılık Yoğunluk Fonksiyonu', note: 'f_X ≥ 0 ve ∫_{−∞}^∞ f_X(x) dx = 1; olasılık eğri altındaki alandır (Def 9.24).' },
+      { cat: 'k9', de: 'Wahrscheinlichkeitsdichte ρ / f_X', tr: 'Olasılık Yoğunluk Fonksiyonu', note: 'f_X ≥ 0 ve ∫<sub>−∞</sub>^∞ f_X(x) dx = 1; olasılık eğri altındaki alandır (Def 9.24).' },
       { cat: 'k9', de: 'Borel-Algebra ℬ', tr: 'Borel σ-Cebiri', note: 'ℝⁿ\'deki tüm açık kümelerin ürettiği en küçük σ-cebir; sürekli olasılıkların doğal alanı.' },
       { cat: 'k9', de: 'Bedingte Wahrscheinlichkeit ℙ(A|B)', tr: 'Koşullu Olasılık', note: 'ℙ(B) > 0 iken ℙ(A|B) = ℙ(A ∩ B) / ℙ(B); B gerçekleştiğinde A\'nın olasılığı (Def 9.9).' },
       { cat: 'k9', de: 'Stochastische Unabhängigkeit', tr: 'Stokastik Bağımsızlık', note: 'ℙ(A∩B) = ℙ(A)·ℙ(B); n olayda TÜM alt aile çarpımları tutmalıdır (Def 9.10, Def 9.13).' },
       { cat: 'k9', de: 'Gesetz der totalen Wahrscheinlichkeit', tr: 'Toplam Olasılık Yasası', note: 'Ω = ⋃ A_k (ayrık) ise ℙ(B) = ∑ ℙ(B|A_k)·ℙ(A_k) (Satz 9.14).' },
       { cat: 'k9', de: 'Formel von Bayes', tr: 'Bayes Teoremi', note: 'ℙ(A_k|B) = ℙ(B|A_k)ℙ(A_k) / ∑_j ℙ(B|A_j)ℙ(A_j); neden–sonuç olasılığını tersine çevirir (S. 87).' },
       { cat: 'k9', de: 'Zufallsvariable X: Ω → ℝ', tr: 'Rastgele Değişken', note: 'Her {X ≤ x} kümesi ℰ içinde (ölçülebilir) olan fonksiyon (Def 9.16).' },
-      { cat: 'k9', de: 'Verteilungsfunktion F_X(x)', tr: 'Dağılım Fonksiyonu (CDF)', note: 'F_X(x) = ℙ(X ≤ x); monoton artan, sağdan sürekli, lim_{−∞}=0, lim_{+∞}=1 (Lemma 9.19).' },
-      { cat: 'k9', de: 'Binomialverteilung b_{n,p}', tr: 'Binom Dağılımı', note: 'p_k = C(n,k)p^k(1−p)^(n−k); 𝔼(X) = np, Var(X) = np(1−p) (Bsp 9.21).' },
+      { cat: 'k9', de: 'Verteilungsfunktion F_X(x)', tr: 'Dağılım Fonksiyonu (CDF)', note: 'F_X(x) = ℙ(X ≤ x); monoton artan, sağdan sürekli, lim<sub>−∞</sub>=0, lim<sub>+∞</sub>=1 (Lemma 9.19).' },
+      { cat: 'k9', de: 'Binomialverteilung b<sub>n,p</sub>', tr: 'Binom Dağılımı', note: 'p_k = C(n,k)p^k(1−p)^(n−k); 𝔼(X) = np, Var(X) = np(1−p) (Bsp 9.21).' },
       { cat: 'k9', de: 'Poisson-Verteilung P_λ', tr: 'Poisson Dağılımı (Nadir Olay Limiti)', note: 'p_k = (λ^k/k!)e^(−λ); n→∞, np=λ iken Binomun limiti; 𝔼 = Var = λ (Bsp 9.22, 9.28, 9.33).' },
       { cat: 'k9', de: 'Hypergeometrische Verteilung', tr: 'Hipergeometrik Dağılım (Geri Koymasız)', note: 'p_k = C(M,k)·C(N−M, n−k) / C(N, n); Lotto 6 aus 49 modeli (Bsp 9.6, Bsp 9.23).' },
       { cat: 'k9', de: 'Normalverteilung N(μ, σ²)', tr: 'Normal (Gauss) Dağılımı', note: 'f(x) = (1/(√(2π)σ))·e^(−(x−μ)²/(2σ²)); 𝔼 = μ, Var = σ² (Bsp 9.27, 9.29, 9.34).' },
@@ -13382,7 +13399,7 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
       { cat: 'k9', de: 'Tschebyschew-Ungleichung', tr: 'Çebişev Eşitsizliği', note: 'ℙ(|X − μ| ≥ λ) ≤ Var(X) / λ²; her dağılım için geçerli, λ ≤ σ iken önemsiz (≥1) (Satz 9.37).' },
       { cat: 'k9', de: 'Kovarianz Cov(X, Y)', tr: 'Kovaryans', note: 'Cov(X,Y) = 𝔼(XY) − 𝔼(X)𝔼(Y); Var(X+Y) = Var(X)+Var(Y)+2Cov(X,Y) (Bem 9.36).' },
       { cat: 'k9', de: 'Unkorreliert vs. Unabhängig', tr: 'Korelasyonsuzluk vs. Bağımsızlık', note: 'Bağımsız ⇒ Cov=0 (unkorreliert), ama TERSİ YANLIŞTIR! (Bsp 9.42: Ω={1,2,3} karşı örneği!).' },
-      { cat: 'k9', de: 'Randdichte f_X(x) = ∫ f_{X,Y}(x,y) dy', tr: 'Marjinal (Kenar) Yoğunluk', note: 'Ortak 2D yoğunluktan diğer değişkeni −∞..∞ integre ederek elde edilen tekil yoğunluk (Satz 9.45).' },
+      { cat: 'k9', de: 'Randdichte f_X(x) = ∫ f<sub>X,Y</sub>(x,y) dy', tr: 'Marjinal (Kenar) Yoğunluk', note: 'Ortak 2D yoğunluktan diğer değişkeni −∞..∞ integre ederek elde edilen tekil yoğunluk (Satz 9.45).' },
       { cat: 'k9', de: 'Korrelierte 2D-Normalverteilung (Bsp 9.48)', tr: 'Korelasyonlu 2B Normal Dağılım', note: '0 ≤ ρ < 1 için f_X, f_Y hep N(0,1) kalır; bağımsızlık YALNIZ ρ = 0 iken sağlanır!' },
     ];
 
@@ -13987,8 +14004,8 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
         name: 'Parabol–Doğru: x² ≤ y ≤ x',
         yLo: (x) => x * x, yHi: (x) => x,
         xLo: (y) => y, xHi: (y) => Math.sqrt(y),
-        typ2Expr: '∫₀¹ ( ∫_{x²}ˣ (x+y) dy ) dx',
-        typ1Expr: '∫₀¹ ( ∫_y^{√y} (x+y) dx ) dy',
+        typ2Expr: '∫₀¹ ( ∫<sub>x²</sub>ˣ (x+y) dy ) dx',
+        typ1Expr: '∫₀¹ ( ∫_y<sup>√y</sup> (x+y) dx ) dy',
         areaTxt: '1/6 ≈ 0.1667',
         intTxt: '3/20 = 0.1500',
         topLabel: 'y = x',
@@ -13998,8 +14015,8 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
         name: 'Çeyrek Daire: x² + y² ≤ 1 (x,y ≥ 0)',
         yLo: () => 0, yHi: (x) => Math.sqrt(Math.max(0, 1 - x * x)),
         xLo: () => 0, xHi: (y) => Math.sqrt(Math.max(0, 1 - y * y)),
-        typ2Expr: '∫₀¹ ( ∫₀^{√(1−x²)} (x+y) dy ) dx',
-        typ1Expr: '∫₀¹ ( ∫₀^{√(1−y²)} (x+y) dx ) dy',
+        typ2Expr: '∫₀¹ ( ∫₀<sup>√(1−x²)</sup> (x+y) dy ) dx',
+        typ1Expr: '∫₀¹ ( ∫₀<sup>√(1−y²)</sup> (x+y) dx ) dy',
         areaTxt: 'π/4 ≈ 0.7854',
         intTxt: '2/3 ≈ 0.6667',
         topLabel: 'x² + y² = 1',
@@ -14355,7 +14372,7 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
         intLim: 0,
         uniform: false,
         yMax: 1.25,
-        note: 'Noktasal limit x=1\'de süreksiz! n ne kadar büyük olursa olsun sup_{x∈[0,1]} |xⁿ − f(x)| = 1 kalır → DÜZGÜN DEĞİL (Satz 7.4)!',
+        note: 'Noktasal limit x=1\'de süreksiz! n ne kadar büyük olursa olsun sup<sub>x∈[0,1]</sub> |xⁿ − f(x)| = 1 kalır → DÜZGÜN DEĞİL (Satz 7.4)!',
       },
       xdiv: {
         label: 'f_n(x) = x / (1 + n·x²) on [0, 1]',
@@ -14747,7 +14764,7 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
         <div class="card-header" style="margin-bottom:10px;padding-bottom:8px">
           <div>
             <div class="card-title" style="font-size:16px">Canlı Lab 7: 4 Urnenmodelle &amp; Binom / Poisson / Normal Dağılım Karşılaştırıcısı (Kap 9.1–9.3)</div>
-            <div style="font-size:12.5px;color:var(--text-muted)">Sekme A: 4 torba modeli tam sayım • Sekme B: b_{n,p} çubukları vs P_λ (λ=np) noktaları + N(μ, σ²) çan eğrisi</div>
+            <div style="font-size:12.5px;color:var(--text-muted)">Sekme A: 4 torba modeli tam sayım • Sekme B: b<sub>n,p</sub> çubukları vs P_λ (λ=np) noktaları + N(μ, σ²) çan eğrisi</div>
           </div>
           <span class="slide-badge">LAB 7</span>
         </div>
@@ -14915,8 +14932,8 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
             ${poisPts}
             <polyline points="${makePolylinePoints(nxs, nys, mx, my)}" fill="none" stroke="var(--accent-cyan)" stroke-width="2.6"/>
             ${xTicks}
-            <text x="${pL + 8}" y="${pT + 12}" font-size="11" font-weight="800" fill="var(--rwth-blue)">■ Binom b_{${dn},${fmtNum(dp, 2)}}</text>
-            <text x="${pL + 152}" y="${pT + 12}" font-size="11" font-weight="800" fill="var(--accent-amber)">● Poisson P_{${fmtNum(lam, 2)}}</text>
+            <text x="${pL + 8}" y="${pT + 12}" font-size="11" font-weight="800" fill="var(--rwth-blue)">■ Binom b(${dn}, ${fmtNum(dp, 2)})</text>
+            <text x="${pL + 152}" y="${pT + 12}" font-size="11" font-weight="800" fill="var(--accent-amber)">● Poisson P(${fmtNum(lam, 2)})</text>
             <text x="${pL + 286}" y="${pT + 12}" font-size="11" font-weight="800" fill="var(--accent-cyan)">━ Normal N(${fmtNum(mu, 2)}, ${fmtNum(varB, 2)})</text>
           </svg>
         `;
@@ -15146,7 +15163,7 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
         `;
 
         roEl.innerHTML = `
-          <div><strong>Bsp 9.48 (ρ = ${fmtNum(rho, 2)}):</strong> f<sub>X,Y</sub>(1,1) = <strong>${fmtNum(fxy11, 4)}</strong> &nbsp;vs.&nbsp; f<sub>X</sub>(1)·f<sub>Y</sub>(1) = <strong>${fmtNum(prod11, 4)}</strong> &nbsp;⇒&nbsp; ${indep ? '<strong style="color:var(--accent-green)">f_{X,Y} = f_X·f_Y ⇒ BAĞIMSIZ ✓</strong>' : '<strong style="color:var(--accent-red)">f_{X,Y} ≠ f_X·f_Y ⇒ BAĞIMLI ✗</strong>'}</div>
+          <div><strong>Bsp 9.48 (ρ = ${fmtNum(rho, 2)}):</strong> f<sub>X,Y</sub>(1,1) = <strong>${fmtNum(fxy11, 4)}</strong> &nbsp;vs.&nbsp; f<sub>X</sub>(1)·f<sub>Y</sub>(1) = <strong>${fmtNum(prod11, 4)}</strong> &nbsp;⇒&nbsp; ${indep ? '<strong style="color:var(--accent-green)">f<sub>X,Y</sub> = f_X·f_Y ⇒ BAĞIMSIZ ✓</strong>' : '<strong style="color:var(--accent-red)">f<sub>X,Y</sub> ≠ f_X·f_Y ⇒ BAĞIMLI ✗</strong>'}</div>
           <div style="margin-top:4px;font-family:var(--font-sans);color:var(--text-muted)">Kareye tamamlama sayesinde y integre edilince ρ tamamen yok olur ve marjinal f_X, f_Y her ρ ∈ [0, 1) için tam N(0,1) kalır!</div>
         `;
       }
@@ -15516,12 +15533,12 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
       {
         cat: 'k2',
         tag: 'Kap 2.1 • Lemma 2.3 & Bem 2.4 (Yönelim)',
-        q: '6. Bir γ eğrisinin yönelimi ters çevrilirse (γ⁻¹) çizgi integrali ∫_{γ⁻¹} F·dx ile yay uzunluğu L(γ⁻¹) nasıl değişir?',
+        q: '6. Bir γ eğrisinin yönelimi ters çevrilirse (γ⁻¹) çizgi integrali ∫<sub>γ⁻¹</sub> F·dx ile yay uzunluğu L(γ⁻¹) nasıl değişir?',
         opts: [
           'Her ikisi de işaret değiştirir',
-          '∫_{γ⁻¹} F·dx = −∫_γ F·dx (işaret değişir!), fakat L(γ⁻¹) = +L(γ) (değişmez!)',
+          '∫<sub>γ⁻¹</sub> F·dx = −∫_γ F·dx (işaret değişir!), fakat L(γ⁻¹) = +L(γ) (değişmez!)',
           'Her ikisi de aynı kalır',
-          '∫_{γ⁻¹} F·dx = 0 olur',
+          '∫<sub>γ⁻¹</sub> F·dx = 0 olur',
         ],
         ans: 1,
         exp: 'Lemma 2.3 & Bem 2.4: Vektör çizgi integrali yönelime bağlıdır ve γ⁻¹ ile eksi işaret alır; yay uzunluğu L(Γ) = ∫ |γ̇(t)| dt ise mutlak hız içerdiğinden yönelimden bağımsızdır!',
@@ -15532,7 +15549,7 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
         q: '7. Uzunluğu L(Γ) = 4 olan bir Γ eğrisi üzerinde |F(x)| ≤ 3 sağlanıyorsa |∫_Γ F·dx| için Lemma 2.7\'nin garanti ettiği üst sınır nedir?',
         opts: ['3/4', '7', '12', '36'],
         ans: 2,
-        exp: 'Lemma 2.7 (Standardabschätzung): |∫_Γ F·dx| ≤ sup_{x∈Γ}|F(x)| · L(Γ) ≤ 3 · 4 = 12!',
+        exp: 'Lemma 2.7 (Standardabschätzung): |∫_Γ F·dx| ≤ sup<sub>x∈Γ</sub>|F(x)| · L(Γ) ≤ 3 · 4 = 12!',
       },
       {
         cat: 'k2',
@@ -15554,11 +15571,11 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
         opts: [
           'rot F ≠ 0 olduğundan konservatif değildir',
           'rot F = 0 olduğundan ℝ²∖{0}\'da global skaler potansiyeli vardır',
-          'rot F = 0\'dır, ancak orijin etrafındaki her K_R çemberinde ∮_{K_R} F·dx = 2π ≠ 0 olduğu için konservatif DEĞİLDİR!',
-          '∮_{K_R} F·dx değeri yarıçap R ile doğru orantılıdır (2πR)',
+          'rot F = 0\'dır, ancak orijin etrafındaki her K_R çemberinde ∮<sub>K_R</sub> F·dx = 2π ≠ 0 olduğu için konservatif DEĞİLDİR!',
+          '∮<sub>K_R</sub> F·dx değeri yarıçap R ile doğru orantılıdır (2πR)',
         ],
         ans: 2,
-        exp: 'Bsp 2.12: ℝ²∖{0} basit bağlantılı değildir! Her yerde rot F = 0 olsa da K_R üzerinde ∮ F·dx = ∫₀^{2π} 1 dt = 2π (R\'den bağımsız!) ≠ 0 çıkar ⇒ konservatif değildir!',
+        exp: 'Bsp 2.12: ℝ²∖{0} basit bağlantılı değildir! Her yerde rot F = 0 olsa da K_R üzerinde ∮ F·dx = ∫₀<sup>2π</sup> 1 dt = 2π (R\'den bağımsız!) ≠ 0 çıkar ⇒ konservatif değildir!',
       },
       {
         cat: 'k2',
@@ -15578,11 +15595,11 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
       {
         cat: 'k3',
         tag: 'Kap 3.1 • Satz 3.3 (Leibnizregel)',
-        q: '11. F(y) = ∫_{α(y)}^{β(y)} f(x, y) dx için Leibniz kuralına (Satz 3.3) göre F′(y) ifadesi hangisidir?',
+        q: '11. F(y) = ∫<sub>α(y)</sub><sup>β(y)</sup> f(x, y) dx için Leibniz kuralına (Satz 3.3) göre F′(y) ifadesi hangisidir?',
         opts: [
-          '∫_{α(y)}^{β(y)} (∂f/∂y) dx + f(β(y), y) − f(α(y), y)',
-          '∫_{α(y)}^{β(y)} (∂f/∂y) dx + f(β(y), y)·β′(y) − f(α(y), y)·α′(y)',
-          '∫_{α(y)}^{β(y)} (∂f/∂y) dx + f(β(y), y)·β′(y) + f(α(y), y)·α′(y)',
+          '∫<sub>α(y)</sub><sup>β(y)</sup> (∂f/∂y) dx + f(β(y), y) − f(α(y), y)',
+          '∫<sub>α(y)</sub><sup>β(y)</sup> (∂f/∂y) dx + f(β(y), y)·β′(y) − f(α(y), y)·α′(y)',
+          '∫<sub>α(y)</sub><sup>β(y)</sup> (∂f/∂y) dx + f(β(y), y)·β′(y) + f(α(y), y)·α′(y)',
           'f(β(y), y)·β′(y) − f(α(y), y)·α′(y)',
         ],
         ans: 1,
@@ -15604,7 +15621,7 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
       {
         cat: 'k3',
         tag: 'Kap 3.3 • Satz 3.9 & Bsp 3.10 (Fubini)',
-        q: '13. Bsp 3.10\'daki ∫₀^{2π} ∫₀^{2π} x·cos(xy) dx dy integralinde Fubini ile önce y\'ye göre integre etmek neden büyük avantaj sağlar?',
+        q: '13. Bsp 3.10\'daki ∫₀<sup>2π</sup> ∫₀<sup>2π</sup> x·cos(xy) dx dy integralinde Fubini ile önce y\'ye göre integre etmek neden büyük avantaj sağlar?',
         opts: [
           'Çünkü x sabiti y\'ye göre integralde tam iç türev çarpanıdır: ∫ x·cos(xy) dy = sin(xy) doğrudan çıkar!',
           'Çünkü sınırlar sıfırlanır ve sonuç 0 olur',
@@ -15612,7 +15629,7 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
           'Çünkü Fubini yalnızca önce dy yapılınca geçerlidir',
         ],
         ans: 0,
-        exp: 'Bsp 3.10: Önce dx yaparsan kısmi integrasyon gerekir; önce dy yaparsan ∫₀^{2π} x·cos(xy) dy = [sin(xy)]₀^{2π} = sin(2πx) anında gelir ve sonuç (1/π)sin²(2π²) olur!',
+        exp: 'Bsp 3.10: Önce dx yaparsan kısmi integrasyon gerekir; önce dy yaparsan ∫₀<sup>2π</sup> x·cos(xy) dy = [sin(xy)]₀<sup>2π</sup> = sin(2πx) anında gelir ve sonuç (1/π)sin²(2π²) olur!',
       },
       {
         cat: 'k3',
@@ -15632,10 +15649,10 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
         tag: 'Kap 3.5 • Def 3.17 & Bsp 3.22 (Normalbereich)',
         q: '15. D = {(x, y): 0 ≤ x ≤ 1, x² ≤ y ≤ x} bölgesi Typ I (dx dy) olarak yazıldığında integral sınırları nasıl olur?',
         opts: [
-          '∫₀¹ ∫_{y²}^y f(x, y) dx dy',
-          '∫₀¹ ∫_y^{√y} f(x, y) dx dy',
-          '∫₀¹ ∫_0^{√y} f(x, y) dx dy',
-          '∫_{x²}^x ∫₀¹ f(x, y) dx dy',
+          '∫₀¹ ∫<sub>y²</sub>^y f(x, y) dx dy',
+          '∫₀¹ ∫_y<sup>√y</sup> f(x, y) dx dy',
+          '∫₀¹ ∫_0<sup>√y</sup> f(x, y) dx dy',
+          '∫<sub>x²</sub>^x ∫₀¹ f(x, y) dx dy',
         ],
         ans: 1,
         exp: 'Def 3.17: y sabitken x sola doğru y = x doğrusuna (x = y), sağa doğru y = x² parabolüne (x = √y) dayanır ⇒ 0 ≤ y ≤ 1 ve y ≤ x ≤ √y!',
@@ -15658,7 +15675,7 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
       {
         cat: 'k4',
         tag: 'Kap 4.1 • Satz 4.3 & Bem 4.4 (Greensche Formel)',
-        q: '17. Düzlemde Greensche Formel (2D Stokes) ∮_{∂D} (P dx + Q dy) çizgi integralini hangi alan integraline dönüştürür?',
+        q: '17. Düzlemde Greensche Formel (2D Stokes) ∮<sub>∂D</sub> (P dx + Q dy) çizgi integralini hangi alan integraline dönüştürür?',
         opts: [
           '∬_D (∂P/∂x + ∂Q/∂y) dx dy',
           '∬_D (∂P/∂y − ∂Q/∂x) dx dy',
@@ -15666,12 +15683,12 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
           '∬_D (∂P/∂x − ∂Q/∂y) dx dy',
         ],
         ans: 2,
-        exp: 'Satz 4.3 & Bem 4.4: ∮_{∂D} (P dx + Q dy) = ∬_D rot(P, Q) dx dy = ∬_D (∂Q/∂x − ∂P/∂y) dx dy! İlk seçenek Gauß (div), ikinci seçenek eksi hatalıdır!',
+        exp: 'Satz 4.3 & Bem 4.4: ∮<sub>∂D</sub> (P dx + Q dy) = ∬_D rot(P, Q) dx dy = ∬_D (∂Q/∂x − ∂P/∂y) dx dy! İlk seçenek Gauß (div), ikinci seçenek eksi hatalıdır!',
       },
       {
         cat: 'k4',
         tag: 'Kap 4.1 • Def 4.5, Bem 4.6 & Satz 4.7 (2D Gauß)',
-        q: '18. 2D Gauß teoremi ∬_D div F dx = ∮_{∂D} (F·ν) ds eşitliği, 2D Stokes teoreminden hangi vektör dönüşümü ile doğrudan elde edilir?',
+        q: '18. 2D Gauß teoremi ∬_D div F dx = ∮<sub>∂D</sub> (F·ν) ds eşitliği, 2D Stokes teoreminden hangi vektör dönüşümü ile doğrudan elde edilir?',
         opts: [
           'τ = ν⊥ ve div F = rot(F⊥) kullanılarak',
           'F = ∇φ alınarak',
@@ -15686,13 +15703,13 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
         tag: 'Kap 4.1 • Bsp 4.8 (Planimeter-Formel)',
         q: '19. Pozitif yönlü kapalı ∂D sınırı γ(t) = (x(t), y(t)) için Planimeter alan formülü |D| hangisidir?',
         opts: [
-          '∮_{∂D} (x dy − y dx)',
-          '½ ∮_{∂D} (x dy − y dx) = ½ ∫_a^b det(γ(t) | γ̇(t)) dt',
-          '½ ∮_{∂D} (x dx + y dy)',
-          '2 ∮_{∂D} (x dy + y dx)',
+          '∮<sub>∂D</sub> (x dy − y dx)',
+          '½ ∮<sub>∂D</sub> (x dy − y dx) = ½ ∫_a^b det(γ(t) | γ̇(t)) dt',
+          '½ ∮<sub>∂D</sub> (x dx + y dy)',
+          '2 ∮<sub>∂D</sub> (x dy + y dx)',
         ],
         ans: 1,
-        exp: 'Bsp 4.8: F = ½(−y, x) için rot F = ½(1 − (−1)) = 1 ⇒ |D| = ∬_D 1 dA = ½ ∮_{∂D} (x dy − y dx). ½ faktörü unutulursa 2|D| çıkar!',
+        exp: 'Bsp 4.8: F = ½(−y, x) için rot F = ½(1 − (−1)) = 1 ⇒ |D| = ∬_D 1 dA = ½ ∮<sub>∂D</sub> (x dy − y dx). ½ faktörü unutulursa 2|D| çıkar!',
       },
       {
         cat: 'k4',
@@ -15738,9 +15755,9 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
       {
         cat: 'k7',
         tag: 'Kap 7.3 • Satz 7.9 (Weierstraß M-Test)',
-        q: '23. ∑_{k=1}^∞ cos(kx) / k² serisinin ℝ üzerinde düzgün yakınsak olduğunu hangi kriter anında kanıtlar?',
+        q: '23. ∑ₖ₌₁^∞ cos(kx) / k² serisinin ℝ üzerinde düzgün yakınsak olduğunu hangi kriter anında kanıtlar?',
         opts: [
-          'Sadece lim_{k→∞} 1/k² = 0 olması',
+          'Sadece lim<sub>k→∞</sub> 1/k² = 0 olması',
           'Weierstraß M-Testi: |cos(kx)/k²| ≤ 1/k² = M_k (x\'ten bağımsız) ve ∑ 1/k² < ∞',
           'Cauchy-Hadamard kuvvet serisi formülü',
           'f_k fonksiyonlarının tek olması',
@@ -15782,7 +15799,7 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
         q: '26. Reel 2π-periyodik f fonksiyonunun reel Fourier katsayıları a_k, b_k ile kompleks c_k katsayıları arasındaki doğru dönüşüm hangisidir?',
         opts: [
           'c₀ = a₀ ve c_k = a_k + ib_k',
-          'c₀ = a₀/2 ve k ≥ 1 için c_k = ½(a_k − ib_k), c_{−k} = ½(a_k + ib_k)',
+          'c₀ = a₀/2 ve k ≥ 1 için c_k = ½(a_k − ib_k), c₋ₖ = ½(a_k + ib_k)',
           'c₀ = a₀/2 ve c_k = ½(a_k + ib_k)',
           'c_k = 2(a_k − ib_k)',
         ],
@@ -15805,12 +15822,12 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
       {
         cat: 'k8',
         tag: 'Kap 8.5 • Lemma 8.19 & Bem 8.20 (Dirichlet-Kern)',
-        q: '28. Dirichlet-Kern D_N(x) = ∑_{|k|≤N} e^(ikx) = sin((N+½)x)/sin(x/2) için hangi özellik YANLIŞTIR?',
+        q: '28. Dirichlet-Kern D_N(x) = ∑<sub>|k|≤N</sub> e^(ikx) = sin((N+½)x)/sin(x/2) için hangi özellik YANLIŞTIR?',
         opts: [
           'D_N(0) = 2N + 1 ve D_N çift, 2π-periyodiktir',
-          '(1/2π) ∫_0^{2π} D_N(x) dx = 1 (her N için normalize)',
+          '(1/2π) ∫_0<sup>2π</sup> D_N(x) dx = 1 (her N için normalize)',
           'T_N f = D_N * f (periyodik konvolüsyon)',
-          '(1/2π) ∫_0^{2π} |D_N(x)| dx her N için 1\'e eşit kalır',
+          '(1/2π) ∫_0<sup>2π</sup> |D_N(x)| dx her N için 1\'e eşit kalır',
         ],
         ans: 3,
         exp: 'Bem 8.20: D_N(x) işaret değiştirdiğinden integral 1 kalır, ama mutlak değerli L¹ normu (1/2π)∫ |D_N(x)|dx → ∞ logaritmik olarak IRAKSAR (sadece sürekliliğin yetmeme nedeni)!',
@@ -15831,15 +15848,15 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
       {
         cat: 'k8',
         tag: 'Kap 8.2–8.3 • Satz 8.13 & Bem 8.14 (Parseval)',
-        q: '30. Sägezahn fonksiyonu f(x) = (π−x)/2 ((0,2π)\'de) için b_k = 1/k, a_k = 0\'dır. Reel Parseval a₀²/2 + ∑(a_k²+b_k²) = (1/π)∫₀^{2π} |f(x)|² dx formülü hangi ünlü seri toplamını verir?',
+        q: '30. Sägezahn fonksiyonu f(x) = (π−x)/2 ((0,2π)\'de) için b_k = 1/k, a_k = 0\'dır. Reel Parseval a₀²/2 + ∑(a_k²+b_k²) = (1/π)∫₀<sup>2π</sup> |f(x)|² dx formülü hangi ünlü seri toplamını verir?',
         opts: [
-          '∑_{k=1}^∞ 1/k² = π²/12',
-          '∑_{k=1}^∞ 1/k² = π²/6',
-          '∑_{k=1}^∞ 1/k² = π²/4',
-          '∑_{k=1}^∞ 1/k² = π/2',
+          '∑ₖ₌₁^∞ 1/k² = π²/12',
+          '∑ₖ₌₁^∞ 1/k² = π²/6',
+          '∑ₖ₌₁^∞ 1/k² = π²/4',
+          '∑ₖ₌₁^∞ 1/k² = π/2',
         ],
         ans: 1,
-        exp: 'Bem 8.14: (1/π)∫₀^{2π} ((π−x)/2)² dx = (1/(4π))·(2π³/3) = π²/6 ⇒ ∑_{k=1}^∞ (1/k)² = π²/6! (Reel Parseval\'de sağ taraftaki 1/π katsayısına dikkat!)',
+        exp: 'Bem 8.14: (1/π)∫₀<sup>2π</sup> ((π−x)/2)² dx = (1/(4π))·(2π³/3) = π²/6 ⇒ ∑ₖ₌₁^∞ (1/k)² = π²/6! (Reel Parseval\'de sağ taraftaki 1/π katsayısına dikkat!)',
       },
 
       // Kap 9: Stochastik (5)
@@ -15906,7 +15923,7 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
           'Bağımsız değişkenlerin kovaryansı 1\'dir',
         ],
         ans: 1,
-        exp: 'Lemma 9.41, Bsp 9.42 & Bsp 9.48: Bağımsız ⇒ unkorreliert, ama tersi YANLIŞTIR! Bsp 9.48\'de kareye tamamlama ile f_X, f_Y hep N(0,1) çıkar; f_{X,Y} = f_X·f_Y ise ancak ρ = 0 iken tutar!',
+        exp: 'Lemma 9.41, Bsp 9.42 & Bsp 9.48: Bağımsız ⇒ unkorreliert, ama tersi YANLIŞTIR! Bsp 9.48\'de kareye tamamlama ile f_X, f_Y hep N(0,1) çıkar; f<sub>X,Y</sub> = f_X·f_Y ise ancak ρ = 0 iken tutar!',
       },
     ];
 

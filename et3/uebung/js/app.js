@@ -49,8 +49,10 @@
       btn.classList.toggle('done', doneSet.has(btn.dataset.sec));
     });
     document.querySelectorAll('.done-toggle[data-done]').forEach((btn) => {
+      if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent.replace(/^[☑☐✓]\s*/, '').trim() || 'Tamamlandı';
       const isDone = doneSet.has(btn.dataset.done);
       btn.classList.toggle('checked', isDone);
+      btn.textContent = (isDone ? '☑ ' : '☐ ') + btn.dataset.origLabel;
     });
   }
 
@@ -172,13 +174,27 @@
     if (navSearch) {
       navSearch.addEventListener('input', () => {
         const q = navSearch.value.trim().toLowerCase();
-        document.querySelectorAll('.nav-item[data-sec]').forEach((btn) => {
-          const secEl = document.getElementById(btn.dataset.sec);
-          const hay = (btn.textContent + ' ' + (secEl ? secEl.textContent : '')).toLowerCase();
-          btn.style.display = (!q || hay.includes(q)) ? '' : 'none';
+        document.querySelectorAll('.nav-group').forEach((grp) => {
+          let visible = 0;
+          grp.querySelectorAll('.nav-item[data-sec]').forEach((btn) => {
+            const secEl = document.getElementById(btn.dataset.sec);
+            const hay = (btn.textContent + ' ' + (secEl ? secEl.textContent : '')).toLowerCase();
+            const show = !q || hay.includes(q);
+            btn.style.display = show ? '' : 'none';
+            if (show) visible++;
+          });
+          grp.style.display = visible > 0 ? '' : 'none';
         });
       });
     }
+
+    window.addEventListener('storage', (ev) => {
+      if (!ev || ev.key !== THEME_KEY) return;
+      const nextDark = ev.newValue === 'dark';
+      document.documentElement.classList.toggle('dark', nextDark);
+      document.body.classList.toggle('dark', nextDark);
+      syncThemeBtn();
+    });
 
     const abbrFilter = document.getElementById('abbrFilter');
     if (abbrFilter) {
@@ -251,31 +267,50 @@
 
   /* ---------- 5. GERMAN TERM POPOVER TOOLTIPS ---------- */
   function initDeTooltips() {
+    const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     let pop = null;
+    let activeEl = null;
+    let pinned = false;
     function closePop() {
       if (pop) { pop.remove(); pop = null; }
-      document.querySelectorAll('.de-term.active').forEach((el) => el.classList.remove('active'));
+      if (activeEl) { activeEl.classList.remove('active'); activeEl = null; }
+      pinned = false;
     }
+    function showPop(term, pin) {
+      const tr = term.dataset.tr;
+      if (!tr) return;
+      closePop();
+      activeEl = term;
+      pinned = !!pin;
+      term.classList.add('active');
+      pop = document.createElement('div');
+      pop.className = 'de-popover';
+      pop.innerHTML = `<strong>DE · ${esc(term.textContent.trim())}</strong><span>${esc(tr)}</span>`;
+      document.body.appendChild(pop);
+      const r = term.getBoundingClientRect();
+      const top = r.top - pop.offsetHeight - 8 < 68 ? Math.min(window.innerHeight - pop.offsetHeight - 12, r.bottom + 8) : r.top - pop.offsetHeight - 8;
+      const left = Math.max(10, Math.min(window.innerWidth - pop.offsetWidth - 12, r.left));
+      pop.style.top = `${Math.max(10, top)}px`;
+      pop.style.left = `${left}px`;
+    }
+    document.body.addEventListener('mouseover', (e) => {
+      const term = e.target.closest('.de-term[data-tr]');
+      if (term && !pinned) showPop(term, false);
+    });
+    document.body.addEventListener('mouseout', (e) => {
+      const term = e.target.closest('.de-term[data-tr]');
+      if (term && !pinned && (!pop || !pop.contains(e.relatedTarget))) closePop();
+    });
     document.addEventListener('click', (e) => {
       const term = e.target.closest('.de-term[data-tr]');
       if (!term) {
         if (pop && !e.target.closest('.de-popover')) closePop();
         return;
       }
-      const already = term.classList.contains('active');
-      closePop();
-      if (already) return;
-      term.classList.add('active');
-      pop = document.createElement('div');
-      pop.className = 'de-popover';
-      pop.innerHTML = `<strong>DE · ${term.textContent}</strong><span>${term.dataset.tr}</span>`;
-      document.body.appendChild(pop);
-      const r = term.getBoundingClientRect();
-      const top = Math.min(window.innerHeight - pop.offsetHeight - 12, r.bottom + 8);
-      const left = Math.max(10, Math.min(window.innerWidth - pop.offsetWidth - 12, r.left));
-      pop.style.top = `${Math.max(10, top)}px`;
-      pop.style.left = `${left}px`;
+      if (pinned && activeEl === term) { closePop(); return; }
+      showPop(term, true);
     });
+    window.addEventListener('scroll', () => { if (pop) closePop(); }, { passive: true });
   }
 
   /* ---------- 6. LAB U1: AUFGABE 2.4 PN-DIAGRAMM & ROC (16 CASES) ---------- */
@@ -778,7 +813,7 @@
         q: 'h(t) = (1/T)ε(t)e^(−t/T) (T > 0) dürtü yanıtlı RC sistemi neden BIBO (amplitudenstabil) kararlıdır?',
         opts: ['Çünkü h(0) = 1/T sonludur', 'Çünkü ∫₀^∞ |h(τ)| dτ = 1 < ∞ (mutlak integrallenebilir)', 'Çünkü t < 0 için 0’dır', 'Çünkü sadece sinüs girişinde sınırlıdır'],
         ans: 1,
-        why: 't < 0 için 0 olması Kausalität (nedensellik) şartıdır, kararlılık şartı değil! BIBO kararlılık şartı daima ∫_{-∞}^{∞} |h(τ)| dτ < ∞ olmasıdır (burada değer tam 1 çıkar).'
+        why: 't < 0 için 0 olması Kausalität (nedensellik) şartıdır, kararlılık şartı değil! BIBO kararlılık şartı daima ∫<sub>-∞</sub><sup>∞</sup> |h(τ)| dτ < ∞ olmasıdır (burada değer tam 1 çıkar).'
       },
       {
         tag: 'Kap. 2 • Aufgabe 2.3',
@@ -810,10 +845,10 @@
       },
       {
         tag: 'Kap. 3 • Aufgabe 3.2(c)',
-        q: 'Kompleks değerli s₃(t) = j·rect(t/T − 1/2) sinyalinin çift (gerade) bileşeni s_{3,g}(t) nasıl tanımlanır?',
+        q: 'Kompleks değerli s₃(t) = j·rect(t/T − 1/2) sinyalinin çift (gerade) bileşeni s<sub>3,g</sub>(t) nasıl tanımlanır?',
         opts: ['½[s₃(t) + s₃(−t)]', '½[s₃(t) + s₃*(−t)] (eşlenik şart!)', '½[s₃(t) − s₃*(−t)]', 'Kompleks sinyallerde tanımlanmaz'],
         ans: 1,
-        why: 'Kompleks sinyallerde Hermitsel simetri geçerlidir: s_g(t) = ½[s(t) + s*(−t)]. j* = −j olduğundan s₃*(−t) = −j·rect(−t/T − 1/2) olur ve s_{3,g}(t) grafikte tek gibi görünse de Hermitsel çifttir!'
+        why: 'Kompleks sinyallerde Hermitsel simetri geçerlidir: s_g(t) = ½[s(t) + s*(−t)]. j* = −j olduğundan s₃*(−t) = −j·rect(−t/T − 1/2) olur ve s<sub>3,g</sub>(t) grafikte tek gibi görünse de Hermitsel çifttir!'
       },
       {
         tag: 'Kap. 3 • Aufgabe 3.5',
@@ -827,7 +862,7 @@
         q: 'S(f) = (1/2)rect(f/2) spektrumuna karşılık gelen s(t) = si(2πt) sinyalinin toplam alanı ∫s(t)dt ve enerjisi E_s sırasıyla kaçtır?',
         opts: ['Alan = 1, Enerji = 1', 'Alan = 1/2, Enerji = 1/2', 'Alan = 2, Enerji = 1/4', 'Alan = 0, Enerji = 1/2'],
         ans: 1,
-        why: 'Alan = S(0) = 1/2! Enerji ise Parseval teoreminden E_s = ∫|S(f)|² df = ∫_{-1}^{1} (1/2)² df = 2 · (1/4) = 1/2! İkisini de tek satırda frekans alanından bulabilirsin.'
+        why: 'Alan = S(0) = 1/2! Enerji ise Parseval teoreminden E_s = ∫|S(f)|² df = ∫₋₁¹ (1/2)² df = 2 · (1/4) = 1/2! İkisini de tek satırda frekans alanından bulabilirsin.'
       },
       {
         tag: 'Kap. 3 • Aufgabe 3.15',

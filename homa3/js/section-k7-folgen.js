@@ -244,7 +244,7 @@ window.SECTIONS['sec-hm3-k7-konv'] = String.raw`
       <p>Bu eşitsizliği hem \(z = x\) hem de \(z = y\) için aynı anda kullanabileceğiz!</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Bütçemiz toplam \(\varepsilon\); üçgen eşitsizliğiyle 3 parça toplayacağımız için her parçaya \(\varepsilon/3\) bütçe ayırıyoruz. Düzgün yakınsaklık sayesinde tek bir \(n_0\) tüm \(x, y \in [a,b]\) için aynı anda geçerlidir!</div>
     </div>
-    <div class="step-item" data-step-title="Adım 2: Sabit f_{n₀}'ın Sürekliliğini Kullan (Ortadaki ε/3)">
+    <div class="step-item" data-step-title="Adım 2: Sabit f(n₀)'ın Sürekliliğini Kullan (Ortadaki ε/3)">
       <p>Artık \(n_0\) sabit bir doğal sayıdır ve \(f_{n_0} : [a,b] \to \mathbb{C}\) sürekli bir fonksiyondur. Sürekliliğin tanımı gereği (hatta \([a,b]\) kompakt olduğu için düzgün süreklilikle) öyle bir \(\delta > 0\) vardır ki:</p>
       \[ |x - y| < \delta \implies |f_{n_0}(x) - f_{n_0}(y)| < \frac{\varepsilon}{3}. \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Limit fonksiyonu \(f\)'nin sürekli olduğunu henüz bilmiyoruz; ama \(f_{n_0}\)'ın sürekli olduğunu biliyoruz! \(x\) ile \(y\) arasındaki mesafeyi kontrol eden \(\delta\)'yı \(f_{n_0}\) üzerinden elde ediyoruz.</div>

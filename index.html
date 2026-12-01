@@ -1953,7 +1953,11 @@
         try { sessionStorage.setItem(INTRO_SEEN_KEY, '1'); } catch (e) {}
 
         document.body.classList.remove('intro-lock');
-        if (hubShellEl) hubShellEl.classList.add('hub-visible');
+        if (hubShellEl) {
+          hubShellEl.classList.add('hub-visible');
+          hubShellEl.removeAttribute('inert');
+          hubShellEl.removeAttribute('aria-hidden');
+        }
         if (introEl) introEl.classList.add('is-leaving');
 
         var cleanupDelay = prefersReducedMotion ? 240 : 760;
@@ -1975,6 +1979,8 @@
         document.documentElement.classList.remove('intro-skipped');
         introEl.classList.remove('is-gone', 'is-leaving');
         hubShellEl.classList.remove('hub-visible');
+        hubShellEl.setAttribute('inert', '');
+        hubShellEl.setAttribute('aria-hidden', 'true');
         document.body.classList.add('intro-lock');
 
         introActive = true;
@@ -1994,8 +2000,9 @@
         stopCosmicCanvas();
         rafId = window.requestAnimationFrame(cosmicTick);
 
-        // Try starting Web Audio immediately (succeeds when replay-clicked or autoplay permitted)
-        startAmbientAudio(fromReplay ? 1.2 : 1.6, !!fromReplay);
+        if (fromReplay) {
+          startAmbientAudio(1.2, true);
+        }
       }
 
       function toggleAmbientAudio(ev) {
@@ -2100,7 +2107,11 @@
       // Decide whether to show cosmic intro or open hub directly in same session
       var alreadySeen = document.documentElement.classList.contains('intro-skipped');
       if (alreadySeen) {
-        if (hubShellEl) hubShellEl.classList.add('hub-visible');
+        if (hubShellEl) {
+          hubShellEl.classList.add('hub-visible');
+          hubShellEl.removeAttribute('inert');
+          hubShellEl.removeAttribute('aria-hidden');
+        }
         if (introEl) introEl.classList.add('is-gone');
       } else {
         startIntroExperience(false);

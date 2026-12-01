@@ -212,6 +212,13 @@
         syncThemeBtn();
       });
     }
+    window.addEventListener('storage', (ev) => {
+      if (!ev || ev.key !== STORAGE_THEME) return;
+      const nextDark = ev.newValue === 'dark';
+      document.documentElement.classList.toggle('dark', nextDark);
+      document.body.classList.toggle('dark', nextDark);
+      syncThemeBtn();
+    });
 
     const search = document.getElementById('navSearch');
     if (search) {
@@ -425,7 +432,7 @@
       {
         id: 'et3_calc_pbz',
         label: '3. CALC İle PBZ (Zuhaltemethode)',
-        title: 'CALC Tuşuyla Basit Kesir Kalıntısı: A₁ = [(p+5)/(p+3)]_{p=−1}',
+        title: 'CALC Tuşuyla Basit Kesir Kalıntısı: A₁ = [(p+5)/(p+3)]ₚ₌₋₁',
         desc: 'Kapatma yönteminde (Zuhaltemethode) paydayı sıfırlayan çarpanı elinle kapatıp kalan kesri X ile yaz; CALC ile p = p_P,i koy ve A_i kalıntısını saniyede doğrula!',
         steps: [
           { k: 'MODE', inds: ['R', 'MATH'], expr: '1:COMP', res: '', title: 'MODE 1 (COMP) Aç', text: 'Reel kutuplarda MODE 1, kompleks kutuplarda MODE 2 (CMPLX) kullanabilirsin (CALC her ikisinde çalışır!).' },
@@ -459,11 +466,11 @@
         desc: 'Fourier katsayısı S_p(k) = (1/T)∫ s_p(t)cos(2πkFt) dt veya Parseval zaman integrali (1/T)∫|s_p(t)|² dt hesabını COMP (R) modunda ∫dx ile doğrula!',
         steps: [
           { k: 'MODE', inds: ['R', 'MATH'], expr: '1:COMP', res: '', title: 'MODE 1 (COMP) + R (Radyan) Kontrolü!', text: 'DİKKAT: ∫dx tuşu CMPLX modunda ÇALIŞMAZ ve cos(2πt) için mutlaka üstte R (Radyan) olmalıdır!' },
-          { k: '1', inds: ['R', 'MATH'], expr: '1', res: '', title: 'Örnek: ∫_{-0.25}^{0.25} cos(2π·X) dX', text: 'T=1, T₁=1/4 kare dalganın S_p(1) reel integralini doğrulayalım.' },
-          { k: 'INT', inds: ['R', 'MATH'], expr: '∫_{□}^{□}(□) dX', res: '', title: '∫dx Tuşuna Bas', text: 'Belirli integral şablonu açılır.' },
+          { k: '1', inds: ['R', 'MATH'], expr: '1', res: '', title: 'Örnek: ∫(-0.25)^(0.25) cos(2π·X) dX', text: 'T=1, T₁=1/4 kare dalganın S_p(1) reel integralini doğrulayalım.' },
+          { k: 'INT', inds: ['R', 'MATH'], expr: '∫(□)^(□)(□) dX', res: '', title: '∫dx Tuşuna Bas', text: 'Belirli integral şablonu açılır.' },
           { k: 'COS', inds: ['R', 'MATH'], expr: '∫(cos(2πX)) dX', res: '', title: 'İntegrandi Yaz: cos(2·π·X)', text: 'π için SHIFT + ×10ˣ, X için ALPHA + ) bas, parantezi kapat.' },
           { k: 'NEG', inds: ['R', 'MATH'], expr: 'Alt: -0.25 | Üst: 0.25', res: '', title: 'Ok Tuşlarıyla Sınırları Gir: −0.25 ve 0.25', text: 'Alt sınırı -0.25, ▲ basıp üst sınırı 0.25 yaz.' },
-          { k: 'EQ', inds: ['R', 'MATH'], expr: '∫_{-0.25}^{0.25} cos(2πX) dX', res: '0.3183098862', title: '= Bas → 1/π ≈ 0,31831!', text: 'Eşitlik: sin(π/2)/π = 1/π = 0,31831! Parseval gücü ve Faltung integrallerini de birebir böyle kontrol edebilirsin!' },
+          { k: 'EQ', inds: ['R', 'MATH'], expr: '∫(-0.25)^(0.25) cos(2πX) dX', res: '0.3183098862', title: '= Bas → 1/π ≈ 0,31831!', text: 'Eşitlik: sin(π/2)/π = 1/π = 0,31831! Parseval gücü ve Faltung integrallerini de birebir böyle kontrol edebilirsin!' },
         ],
       },
       {
@@ -514,7 +521,7 @@
           { k: 'FRAC', inds: ['R', 'CMPLX', 'MATH'], expr: '[1]/[1-0.5∠(-π÷3)]', res: '', title: '1 / (1 − 0,5∠(−π/3)) Gir', text: 'b=0,5, f=1/6 ⇒ 2πf = π/3. Açı sembolü ∠ için SHIFT + (−) bas, içine (−π÷3) yaz!' },
           { k: 'NEG', inds: ['S', 'R', 'CMPLX', 'MATH'], expr: '1/(1-0.5∠(-π/3))', res: '', title: 'SHIFT + 2 → 3: ▶r∠θ Seç', text: 'Genlik ve faz okumak için polar dönüşümü seçiyoruz.' },
           { k: 'EQ', inds: ['R', 'CMPLX', 'MATH'], expr: '▶r∠θ', res: '1.1547∠-0.5236', title: 'Sonuç: |H_a(1/6)| = 2/√3 ≈ 1,1547, φ = −π/6 (−30°)!', text: 'cos(2πf)=b=0,5 noktasındaki tam maksimum faz sapması (−30° = −π/6 rad) doğrulandı!' },
-          { k: '2', inds: ['R', 'CMPLX', 'MATH'], expr: '1∠(-3π÷4)▶a+bi', res: '-0.7071-0.7071i', title: 'DFT W₈³ = 1∠(−6π/8) = −0,7071 − 0,7071i!', text: 'DFT/FFT sorularında W_M^{nk} = 1∠(−2πnk/M) yazıp ▶a+bi ile Kartezyen vektörleri anında çıkar!' },
+          { k: '2', inds: ['R', 'CMPLX', 'MATH'], expr: '1∠(-3π÷4)▶a+bi', res: '-0.7071-0.7071i', title: 'DFT W₈³ = 1∠(−6π/8) = −0,7071 − 0,7071i!', text: 'DFT/FFT sorularında W_M^(nk) = 1∠(−2πnk/M) yazıp ▶a+bi ile Kartezyen vektörleri anında çıkar!' },
         ],
       },
     ];
@@ -1921,7 +1928,7 @@
         <div class="card-header" style="margin-bottom:10px;padding-bottom:8px">
           <div>
             <div class="card-title" style="font-size:16px">Canlı Laboratuvar 7: Fourier-Reihen &amp; Gibbs-Phänomen Sentezleyici (V06 F.46–55 • V07 F.11–18)</div>
-            <div style="font-size:12.5px;color:var(--text-muted)">Üst: İdeal kare dalga s_p(t) &amp; N harmonikli kısmi toplam s_{p,N}(t) • Alt: Ayrık tayf S_p(k) ve si-zarfı</div>
+            <div style="font-size:12.5px;color:var(--text-muted)">Üst: İdeal kare dalga s_p(t) &amp; N harmonikli kısmi toplam s<sub>p,N</sub>(t) • Alt: Ayrık tayf S_p(k) ve si-zarfı</div>
           </div>
           <span class="slide-badge">LAB 7</span>
         </div>
@@ -2061,8 +2068,8 @@
         <div>
           <strong>DC (S_p(0)):</strong> ${fmtNum(coeffs[0], 4)} &nbsp;|&nbsp;
           <strong>Toplam Güç L_s:</strong> ${fmtNum(Ls, 4)} &nbsp;|&nbsp;
-          <strong>Parseval Gücü L_{s,${N}}:</strong> ${fmtNum(Lsn, 5)} (%${fmtNum((Lsn / Ls) * 100, 2)}) &nbsp;|&nbsp;
-          <strong>Hata Gücü L_{e,${N}}:</strong> ${fmtNum(Le, 5)}<br>
+          <strong>Parseval Gücü L<sub>s,${N}</sub>:</strong> ${fmtNum(Lsn, 5)} (%${fmtNum((Lsn / Ls) * 100, 2)}) &nbsp;|&nbsp;
+          <strong>Hata Gücü L<sub>e,${N}</sub>:</strong> ${fmtNum(Le, 5)}<br>
           <span style="font-family:var(--font-sans)">N = 79 olsa bile hata gücü L_e → 0 olur ama sıçrama kenarındaki Gibbs aşımı ~%8.95'te SABİT kalır! T₁/T küçüldükçe tayfın genişlediğine dikkat et.</span>
         </div>
       `;
@@ -3033,7 +3040,7 @@
         id: 7, cat: 'v02', badge: 'V03 F.16–18 • Sistem Özelliği',
         title: '7. Kausalität (Nedensellik) &amp; BIBO-Stabilität Testi',
         cue: '"Ist das System kausal / BIBO-stabil?" sorusu gelirse',
-        recipe: '1) Kausal: t &lt; 0 için h(t) = 0 mı? 2) BIBO: ∫_{-∞}^{∞} |h(τ)| dτ &lt; ∞ sonlu mu? 3) Laplace p-düzleminde: σ = 0 sanal ekseni KB içinde mi?',
+        recipe: '1) Kausal: t &lt; 0 için h(t) = 0 mı? 2) BIBO: ∫<sub>-∞</sub><sup>∞</sup> |h(τ)| dτ &lt; ∞ sonlu mu? 3) Laplace p-düzleminde: σ = 0 sanal ekseni KB içinde mi?',
         trap: 'Differentiator (h(t)=δ\'(t)) kausaldır ama BIBO-İNSTABİLDİR!',
         casio: 'Üstel integrallerde ∞ sınırının yakınsaması için üstel katsayı işaretini kontrol et.',
         sec: 'sec-et3-v02v03-dirac',
@@ -3069,7 +3076,7 @@
         id: 11, cat: 'v04', badge: 'V04 F.23–24, 32–44 • DGL &amp; PBZ',
         title: '11. DGL\'den H(p) → PBZ (Zuhaltemethode) → h(t)',
         cue: 'DGL veya devre şemasından H(p) ve h(t) istenirse',
-        recipe: '1) d^n/dt^n ↔ p^n ile H(p) yaz. 2) Q=P ise A₀ = lim_{p→∞} H(p) = H₀ ayır! 3) Zuhaltemethode A_i = [H(p)(p−p_P,i)]_{p=p_P,i}.',
+        recipe: '1) d^n/dt^n ↔ p^n ile H(p) yaz. 2) Q=P ise A₀ = lim<sub>p→∞</sub> H(p) = H₀ ayır! 3) Zuhaltemethode A_i = [H(p)(p−p_P,i)]<sub>p=p_P,i</sub>.',
         trap: 'Q=P durumunda A₀·δ(t) terimini ayırmadan PBZ yaparsan çözüm yanlış çıkar!',
         casio: 'CALC tuşu + X ile kalıntıları saniyede doğrula (Senaryo 3).',
         sec: 'sec-et3-v04-rlc',
@@ -3087,8 +3094,8 @@
         id: 13, cat: 'v05', badge: 'V05 F.26–33 • İleri PBZ',
         title: '13. Tekrarlı Kutup k-ten Grades &amp; Formelsammlung PBZ',
         cue: 'Paydada (p−p_P)^k (ör. (p+α)²) veya eşlenik kompleks (p+α)²+ω₀² varsa',
-        recipe: '1) (p−p_P)^k için ∑_{j=1}^k A_{i,j}/(p−p_P)^j aç. 2) A_{i,j} = 1/(k−j)! lim d^{k−j}/dp^{k−j}[H(p)(p−p_P)^k]. 3) Formelsammlung: 1/(p+α)^n ↔ t^{n−1}/(n−1)! e^{-αt}ε(t)!',
-        trap: 'Tekrarlı kutupta basit Zuhaltemethode SADECE en yüksek kuvvet A_{i,k} için çalışır; A_{i,1} için türev veya katsayı karşılaştırma şarttır!',
+        recipe: '1) (p−p_P)^k için ∑ⱼ₌₁^k A<sub>i,j</sub>/(p−p_P)^j aç. 2) A<sub>i,j</sub> = 1/(k−j)! lim d<sup>k−j</sup>/dp<sup>k−j</sup>[H(p)(p−p_P)^k]. 3) Formelsammlung: 1/(p+α)^n ↔ tⁿ⁻¹/(n−1)! e<sup>-αt</sup>ε(t)!',
+        trap: 'Tekrarlı kutupta basit Zuhaltemethode SADECE en yüksek kuvvet A<sub>i,k</sub> için çalışır; A<sub>i,1</sub> için türev veya katsayı karşılaştırma şarttır!',
         casio: 'Eşlenik çiftlerde (p+α)²+ω₀² tablosunu kullan: payda p+α → cos, payda ω₀ → sin!',
         sec: 'sec-et3-v05-laplace-stab',
       },
@@ -3107,7 +3114,7 @@
         cue: 'Blok diyagram H₁(p), H₂(p) geri besleme veya Direkt/Kaskat/Paralel dönüşümü sorulursa',
         recipe: '1) Negatif geri besleme: H(p) = H₁/(1 + H₁H₂). 2) H(p) → çarpım (Kaskat), PBZ (Paralel), DGL+1/p zinciri (Direkt). 3) Direkt formda türevlerin elenmesi için Q ≤ P şartını kontrol et!',
         trap: 'Q &gt; P (pay derecesi &gt; payda derecesi) ise saf türev alıcı olmadan sistem gerçeklenemez!',
-        casio: 'Kurzzeit-Integrator H(p) = (1/p)(1−e^{-pT₀}) için p=0\'da 0/0 iptalini unutma (stabil!).',
+        casio: 'Kurzzeit-Integrator H(p) = (1/p)(1−e<sup>-pT₀</sup>) için p=0\'da 0/0 iptalini unutma (stabil!).',
         sec: 'sec-et3-v06-synth-opamp',
       },
       {
@@ -3132,7 +3139,7 @@
         id: 18, cat: 'v07', badge: 'V06 F.34–55 • V07 F.2–26',
         title: '18. Fourier-Reihen S_p(k), Parseval Gücü &amp; Gibbs-Phänomen',
         cue: 'Periyodik sinyal s_p(t), S_p(k), b_k = −2Im{S_p}, Parseval L_s veya Gibbs aşımı sorulursa',
-        recipe: '1) Sinüzoidse Euler ile katsayı karşılaştır; kare/parçalı ise S_p(k) = (1/T)∫ s_p(t)e^{-j2πkFt}dt (k=0\'ı ayrı çöz!). 2) Parseval: L_s = ∑|S_p(k)|². 3) LTI çıkış: G_p(k) = S_p(k)·H(kF).',
+        recipe: '1) Sinüzoidse Euler ile katsayı karşılaştır; kare/parçalı ise S_p(k) = (1/T)∫ s_p(t)e<sup>-j2πkFt</sup>dt (k=0\'ı ayrı çöz!). 2) Parseval: L_s = ∑|S_p(k)|². 3) LTI çıkış: G_p(k) = S_p(k)·H(kF).',
         trap: 'sin(2πkFt) katsayısı b_k = −2·Im{S_p(k)} eksi işaretlidir! Ve Gibbs aşımı (~%8.95) N→∞ ile YOK OLMAZ!',
         casio: 'MODE 1 (R) modunda ∫dx ile S_p(k) ve L_s integralini saniyede doğrula (Senaryo 5); Lab 7 ile gör!',
         sec: 'sec-et3-v06v07-fourier-series',
@@ -3141,7 +3148,7 @@
         id: 19, cat: 'v07', badge: 'V07 F.27–51 • V08 F.2–26',
         title: '19. Fourier-Transformation (rect ↔ si, Dualität, Ähnlichkeit, Öteleme)',
         cue: 'S(f) = F{s(t)}, si-fonksiyonu, bant genişliği, simetri veya enerji dönüşümü sorulursa',
-        recipe: '1) rect(t/T) ∘─● |T|·si(πTf) (ilk sıfır ±1/T). 2) Zaman ötelemesi s(t−t₀) → ·e^{-j2πft₀}. 3) Dualite: s(t)∘─●S(f) ⇒ S(t)∘─●s(−f). 4) s(t) reel+çift ise S(f) reel+çifttir!',
+        recipe: '1) rect(t/T) ∘─● |T|·si(πTf) (ilk sıfır ±1/T). 2) Zaman ötelemesi s(t−t₀) → ·e<sup>-j2πft₀</sup>. 3) Dualite: s(t)∘─●S(f) ⇒ S(t)∘─●s(−f). 4) s(t) reel+çift ise S(f) reel+çifttir!',
         trap: 'Ähnlichkeit s(bt) → (1/|b|)·S(f/b) mutlak değerli |b| ister! İdeal alçak geçiren h(t)=si(πt) kausal DEĞİLDİR!',
         casio: 'Lab 8 ile T ve t₀ oynayarak |S(f)| ve faz sıçramalarını canlı test et!',
         sec: 'sec-et3-v07v08-fourier-trans',
@@ -3150,7 +3157,7 @@
         id: 20, cat: 'v07', badge: 'V08 F.27–39 • Singuläre Signale',
         title: '20. Tekil Sinyaller: cos/sin δ-Spektrumu, Scha Ш(t) &amp; Basamak ε(t)',
         cue: 'cos(2πFt), sin(2πFt), sabit c, Dirac tarağı Ш(t) veya ε(t)\'nin Fourier dönüşümü sorulursa',
-        recipe: '1) e^{±j2πFt} ∘─● δ(f∓F). 2) cos → ½[δ(f+F)+δ(f−F)], sin → (j/2)[δ(f+F)−δ(f−F)]. 3) ∑δ(t−nT) ∘─● (1/T)∑δ(f−k/T). 4) ε(t) ∘─● 1/(j2πf) + ½δ(f)!',
+        recipe: '1) e<sup>±j2πFt</sup> ∘─● δ(f∓F). 2) cos → ½[δ(f+F)+δ(f−F)], sin → (j/2)[δ(f+F)−δ(f−F)]. 3) ∑δ(t−nT) ∘─● (1/T)∑δ(f−k/T). 4) ε(t) ∘─● 1/(j2πf) + ½δ(f)!',
         trap: 'sin(2πFt)\'de f=−F\'de +j/2, f=+F\'de −j/2 vardır! Ve ε(t) dönüşümünde türevden kaybolan c·δ(f) DC terimini sakın unutma!',
         casio: 'Periyodik sinyal spektrumu için daima S_p(f) = ∑ S_p(k)δ(f−kF) bağlantısını kullan.',
         sec: 'sec-et3-v07v08-fourier-trans',
@@ -3158,7 +3165,7 @@
       {
         id: 21, cat: 'v09', badge: 'V09 F.16–22 • Sprung, İntegrasyon & sgn',
         title: '21. Basamak S_ε(f), Fourier İntegrasyon Teoremi & Signum',
-        cue: 'ε(t), sgn(t), geschalteter Cosinus ε(t)cos(2πFt) veya ∫_{-∞}^t s(τ)dτ FT\'si sorulursa',
+        cue: 'ε(t), sgn(t), geschalteter Cosinus ε(t)cos(2πFt) veya ∫<sub>-∞</sub>^t s(τ)dτ FT\'si sorulursa',
         recipe: '1) ε(t) ∘─● ½δ(f) − j/(2πf) ve sgn(t) = 2ε(t)−1 ∘─● −j/(πf). 2) İntegrasyon (3.102): ∫s(τ)dτ ∘─● S(f)/(j2πf) + ½S(0)δ(f). 3) Çarpım ε(t)·cos için FT faltung s₁*s₂ uygula!',
         trap: 'İntegrasyon Teoreminde S(f) içinde f=0 noktasında Dirac darbesi VARSA bu teorem KULLANILAMAZ (δ(f)·δ(f) tanımsızdır)!',
         casio: 'f ≠ 0 noktalarındaki kompleks S(f) değerlerini CMPLX modunda anında doğrula.',
@@ -3204,27 +3211,27 @@
         id: 26, cat: 'v11', badge: 'V11 F.37–45 • V12 F.17–19 • LSI, FIR/IIR',
         title: '26. Fark Denklemi (FIR vs IIR), h(n)=bⁿε(n) & Ayrık Faltung',
         cue: 'g(n) = ∑a_q s(n−q) + ∑b_p g(n−p), FIR/IIR bellek sayısı veya M uzunluklu rect * bⁿε(n) varsa',
-        recipe: '1) P=0 ise FIR (non-rekursiv), P≥1 ise IIR (rekursiv); bellek Q+P. 2) g(n)=s(n)+bg(n−1) ⇒ h(n)=bⁿε(n) (|b|<1 stabil!). 3) M\'li rect faltungu: 0≤n<M için (1−b^{n+1})/(1−b); n≥M için (b^{n−M+1}−b^{n+1})/(1−b)!',
-        trap: 'Ayrık fark denklemi katsayıları (a_q, b_p) sürekli DGL katsayılarına EŞİT DEĞİLDİR! Ve bⁿ ile sürekli e^{-bt} içindeki b\'ler aynı sayı değildir!',
+        recipe: '1) P=0 ise FIR (non-rekursiv), P≥1 ise IIR (rekursiv); bellek Q+P. 2) g(n)=s(n)+bg(n−1) ⇒ h(n)=bⁿε(n) (|b|&lt;1 stabil!). 3) M\'li rect faltungu: 0≤n&lt;M için (1−bⁿ⁺¹)/(1−b); n≥M için (b<sup>n−M+1</sup>−bⁿ⁺¹)/(1−b)!',
+        trap: 'Ayrık fark denklemi katsayıları (a_q, b_p) sürekli DGL katsayılarına EŞİT DEĞİLDİR! Ve bⁿ ile sürekli e<sup>-bt</sup> içindeki b\'ler aynı sayı değildir!',
         casio: 'Lab 11 Sekme A\'da M=4 rect faltung çubuklarını canlı kontrol et!',
         sec: 'sec-et3-v11-lsi-firiir',
       },
       {
         id: 27, cat: 'v11', badge: 'V12 F.20–29 • DTFT (TP ↔ HP)',
         title: '27. DTFT (T=1), IIR 1. Derece |H_a(f)| & TP ↔ HP Kayması',
-        cue: 'S_a(f) = ∑s(n)e^(-j2πfn), H_a(f)=1/(1−be^(-j2πf)), 0<b<1 vs −1<b<0 sorulursa',
-        recipe: '1) DTFT periyodu 1\'dir ([-1/2, 1/2]). 2) |H_a(f)| = 1/√(1−2b cos(2πf)+b²): tepe 1/(1−|b|), dip 1/(1+|b|). 3) Faz ekstremleri cos(2πf)=b noktasında ±arctan(|b|/√(1−b²))!',
-        trap: '0 < b < 1 Tiefpass iken, −1 < b < 0 yapınca h(n) (−1)ⁿ ile çarpılır ve H_a(f) tam f = 1/2 kayarak HOCHPASS olur!',
+        cue: 'S_a(f) = ∑s(n)e^(−j2πfn), H_a(f)=1/(1−be^(−j2πf)), 0&lt;b&lt;1 vs −1&lt;b&lt;0 sorulursa',
+        recipe: '1) DTFT periyodu 1\'dir ([−1/2, 1/2]). 2) |H_a(f)| = 1/√(1−2b cos(2πf)+b²): tepe 1/(1−|b|), dip 1/(1+|b|). 3) Faz ekstremleri cos(2πf)=b noktasında ±arctan(|b|/√(1−b²))!',
+        trap: '0 &lt; b &lt; 1 Tiefpass iken, −1 &lt; b &lt; 0 yapınca h(n) (−1)ⁿ ile çarpılır ve H_a(f) tam f = 1/2 kayarak HOCHPASS olur!',
         casio: 'MODE 2 (CMPLX, R) ile 1/(1−b∠(-2πf)) hesabı için Senaryo 9\'u izle!',
         sec: 'sec-et3-v12-dtft-dft-fft',
       },
       {
         id: 28, cat: 'v11', badge: 'V12 F.31–43 • DFT, Zero-Padding & FFT',
         title: '28. DFT (Periyodik Rect), Zero-Padding & Radix-2 FFT Hızı',
-        cue: 'S_d(k)=∑s_d(n)W_M^{nk}, 2N₁+1 dikdörtgeni, M=10,20,40 veya FFT çarpma sayısı M lb M sorulursa',
-        recipe: '1) Zaman & frekans ikisi de ayrık+periyodik (M örnek). 2) Periyodik rect: S_d(k)=sin(2πk(N₁+½)/M)/sin(kπ/M), S_d(0)=2N₁+1. 3) Radix-2 FFT (M=2^L): S_d = S_{d,1} + W_M^k S_{d,2} ⇒ O(M·lb M)!',
+        cue: 'S_d(k)=∑s_d(n)W_M<sup>nk</sup>, 2N₁+1 dikdörtgeni, M=10,20,40 veya FFT çarpma sayısı M lb M sorulursa',
+        recipe: '1) Zaman & frekans ikisi de ayrık+periyodik (M örnek). 2) Periyodik rect: S_d(k)=sin(2πk(N₁+½)/M)/sin(kπ/M), S_d(0)=2N₁+1. 3) Radix-2 FFT (M=2^L): S_d = S<sub>d,1</sub> + W_M^k S<sub>d,2</sub> ⇒ O(M·lb M)!',
         trap: 'L uzunluklu sinyalde M < L seçilirse periyodik örtüşme (Zeit-Aliasing) olur! Zero-padding (M↑) spektrum zarfını DEĞİŞTİRMEZ, sadece frekans örneklerini sıklaştırır!',
-        casio: 'W_M^{nk} = 1∠(−2πnk/M) kontrolü (Senaryo 9) & Lab 11 Sekme B!',
+        casio: 'W_M<sup>nk</sup> = 1∠(−2πnk/M) kontrolü (Senaryo 9) & Lab 11 Sekme B!',
         sec: 'sec-et3-v12-dtft-dft-fft',
       },
     ];
@@ -3340,7 +3347,7 @@
       { cat: 'lti', de: 'Linearität (Superposition)', tr: 'Doğrusallık (Süperpozisyon)', note: 'Tr{∑ a_i s_i(t)} = ∑ a_i Tr{s_i(t)}. 0 giriş → 0 çıkış şarttır!' },
       { cat: 'lti', de: 'Zeitinvarianz', tr: 'Zamanla Değişmezlik', note: 'Tr{s(t − t₀)} = g(t − t₀). Sistem parametreleri zamanla değişmez.' },
       { cat: 'lti', de: 'LTI-System (Linear Time-Invariant)', tr: 'Doğrusal Zamanla Değişmeyen Sistem', note: 'Hem lineer hem zeitinvariant sistem; h(t) ile tam tanımlanır.' },
-      { cat: 'lti', de: 'Faltung / Faltungsintegral (s * h)', tr: 'Konvolüsyon / Evrişim İntegrali', note: 'g(t) = ∫_{-∞}^{∞} s(τ)·h(t − τ) dτ. LTI sistemlerin temel zaman alanı formülü.' },
+      { cat: 'lti', de: 'Faltung / Faltungsintegral (s * h)', tr: 'Konvolüsyon / Evrişim İntegrali', note: 'g(t) = ∫<sub>-∞</sub><sup>∞</sup> s(τ)·h(t − τ) dτ. LTI sistemlerin temel zaman alanı formülü.' },
       { cat: 'lti', de: 'Faltungsalgebra', tr: 'Konvolüsyon Cebiri', note: 'Komütatif (s*h=h*s), Asosyatif (f*s)*h=f*(s*h), Distribütif f*(s+h)=f*s+f*h.' },
       { cat: 'lti', de: 'Reihenschaltung (Kettenschaltung)', tr: 'Seri (Kaskat) Bağlantı', note: 'İki LTI sistem arka arkaya: h_ges = h₁ * h₂ ⇔ H_ges(p) = H₁(p)·H₂(p).' },
       { cat: 'lti', de: 'Parallelschaltung', tr: 'Paralel Bağlantı', note: 'Çıkışlar toplanır: h_ges = h₁ + h₂ (Distribütif yasa).' },
@@ -3349,33 +3356,33 @@
       // Dirac & Operatörler (14)
       { cat: 'dirac', de: 'Dirac-Impuls δ(t)', tr: 'Dirac Dürtü (İmpuls) Fonksiyonu', note: 'T₀ → 0 limitinde rect(t/T₀)/T₀; alanı 1\'dir, sadece Faltung integrali içinde tanımlıdır (V02 F.21).' },
       { cat: 'dirac', de: 'Impulsantwort h(t)', tr: 'Dürtü (İmpuls) Yanıtı', note: 'Sistemin s(t) = δ(t) girişine verdiği çıkış yanıtı: h(t) = Tr{δ(t)}.' },
-      { cat: 'dirac', de: 'Sprungantwort h_ε(t)', tr: 'Basamak Yanıtı', note: 'Sistemin s(t) = ε(t) girişine verdiği çıkış: h_ε(t) = ∫_{-∞}^t h(τ)dτ.' },
+      { cat: 'dirac', de: 'Sprungantwort h_ε(t)', tr: 'Basamak Yanıtı', note: 'Sistemin s(t) = ε(t) girişine verdiği çıkış: h_ε(t) = ∫<sub>-∞</sub>^t h(τ)dτ.' },
       { cat: 'dirac', de: 'Gewichteter Dirac-Impuls a·δ(t)', tr: 'Ağırlıklı Dirac Darbesi', note: 'Alanı a olan Dirac darbesi: [a·δ(t)] * s(t) = a·s(t).' },
       { cat: 'dirac', de: 'Gedehnter Dirac-Impuls δ(bt)', tr: 'Ölçeklenmiş Dirac Darbesi', note: 'δ(bt) = (1/|b|)·δ(t) (b ≠ 0). Ölçekleme alanı 1/|b| ile değiştirir!' },
       { cat: 'dirac', de: 'Verschobener Dirac-Impuls δ(t−t₀)', tr: 'Ötelenmiş Dirac Darbesi', note: 'δ(t−t₀) * s(t) = s(t−t₀) — sadece sinyali geciktirir.' },
       { cat: 'dirac', de: 'Ideales Laufzeitglied / Totzeitglied', tr: 'İdeal Gecikme / Ölü Zaman Elemanı', note: 'h(t) = δ(t − t₀) olan kayıpsız geciktirme sistemi (V02 F.24).' },
       { cat: 'dirac', de: 'Siebeigenschaft', tr: 'Eleme (Süzme) Özelliği', note: 's(t)·δ(t−T) = s(T)·δ(t−T) ve ∫ s(τ)δ(τ−T)dτ = s(T). Diğer tüm anlar sıfırlanır!' },
       { cat: 'dirac', de: 'Verallgemeinerte Differentiation', tr: 'Genelleştirilmiş Türev', note: 'Süreksiz fonksiyonların türevinde sıçrama büyüklüğü · δ(t) doğar: d/dt [a·ε(t)] = a·δ(t).' },
-      { cat: 'dirac', de: 'Integrator', tr: 'İntegral Alıcı Sistem', note: 'h(t) = ε(t) ⇒ g(t) = ∫_{-∞}^t s(τ)dτ. Kausal ama BIBO-instabildir!' },
+      { cat: 'dirac', de: 'Integrator', tr: 'İntegral Alıcı Sistem', note: 'h(t) = ε(t) ⇒ g(t) = ∫<sub>-∞</sub>^t s(τ)dτ. Kausal ama BIBO-instabildir!' },
       { cat: 'dirac', de: 'Differentiator', tr: 'Türev Alıcı Sistem', note: 'h(t) = δ\'(t) ⇒ g(t) = s\'(t). Kausal ama BIBO-instabildir!' },
-      { cat: 'dirac', de: 'Doppelimpuls δ\'(t)', tr: 'Çift Dürtü (Dirac Türevi)', note: 'lim_{T₀→0} (1/T₀)[δ(t+T₀/2) − δ(t−T₀/2)]; s(t) * δ\'(t) = s\'(t) (V03 F.14–15).' },
+      { cat: 'dirac', de: 'Doppelimpuls δ\'(t)', tr: 'Çift Dürtü (Dirac Türevi)', note: 'lim<sub>T₀→0</sub> (1/T₀)[δ(t+T₀/2) − δ(t−T₀/2)]; s(t) * δ\'(t) = s\'(t) (V03 F.14–15).' },
       { cat: 'dirac', de: 'Kausalität', tr: 'Nedensellik', note: 'Tüm t &lt; 0 için h(t) = 0 olması koşulu: sistem gelecekteki girişe önceden tepki vermez.' },
-      { cat: 'dirac', de: 'BIBO-Stabilität', tr: 'Sınırlı Giriş–Sınırlı Çıkış Kararlılığı', note: 'Bounded Input, Bounded Output: ∫_{-∞}^{∞} |h(τ)| dτ &lt; ∞ olmalıdır (V03 F.17).' },
+      { cat: 'dirac', de: 'BIBO-Stabilität', tr: 'Sınırlı Giriş–Sınırlı Çıkış Kararlılığı', note: 'Bounded Input, Bounded Output: ∫<sub>-∞</sub><sup>∞</sup> |h(τ)| dτ &lt; ∞ olmalıdır (V03 F.17).' },
 
       // Laplace & KB (13)
       { cat: 'laplace', de: 'Eigenfunktion e^(pt)', tr: 'Özfonksiyon', note: 'LTI sisteme girince şekli değişmeden sadece kompleks bir sayıyla çarpılıp çıkan sinyal: e^(pt) * h(t) = H(p)e^(pt).' },
       { cat: 'laplace', de: 'Komplexe Frequenz p = σ + j2πf', tr: 'Kompleks Frekans Değişkeni p', note: 'RWTH IENT\'de Laplace değişkeni p\'dir (σ reel sönüm/büyüme, 2πf = ω açısal frekans).' },
-      { cat: 'laplace', de: 'Laplace-Übertragungsfunktion H(p)', tr: 'Laplace Transfer Fonksiyonu', note: 'H(p) = ∫_{-∞}^{∞} h(t)e^(-pt) dt = G(p)/S(p).' },
-      { cat: 'laplace', de: 'Zweiseitige Laplace-Transformation ℒ₂', tr: 'İki Taraflı Laplace Dönüşümü', note: '∫_{-∞}^{∞} s(t)e^(-pt) dt. Kausal olmayan ve iki taraflı sinyalleri de kapsar; KB zorunludur!' },
-      { cat: 'laplace', de: 'Einseitige Laplace-Transformation ℒ₁', tr: 'Tek Taraflı Laplace Dönüşümü', note: '∫_{0}^{∞} s(t)e^(-pt) dt. Yalnızca kausal (t ≥ 0) sinyallere uygulanır.' },
+      { cat: 'laplace', de: 'Laplace-Übertragungsfunktion H(p)', tr: 'Laplace Transfer Fonksiyonu', note: 'H(p) = ∫<sub>-∞</sub><sup>∞</sup> h(t)e^(-pt) dt = G(p)/S(p).' },
+      { cat: 'laplace', de: 'Zweiseitige Laplace-Transformation ℒ₂', tr: 'İki Taraflı Laplace Dönüşümü', note: '∫<sub>-∞</sub><sup>∞</sup> s(t)e^(-pt) dt. Kausal olmayan ve iki taraflı sinyalleri de kapsar; KB zorunludur!' },
+      { cat: 'laplace', de: 'Einseitige Laplace-Transformation ℒ₁', tr: 'Tek Taraflı Laplace Dönüşümü', note: '∫₀<sup>∞</sup> s(t)e^(-pt) dt. Yalnızca kausal (t ≥ 0) sinyallere uygulanır.' },
       { cat: 'laplace', de: 'Konvergenzbereich (KB / ROC)', tr: 'Yakınsama Bölgesi', note: 'Laplace integralinin yakınsadığı (sonlu olduğu) p = σ + j2πf noktalarının kümesi. Sınırı daima dikeydir!' },
       { cat: 'laplace', de: 'Kausales / Rechtsseitiges Signal', tr: 'Nedensel / Sağ Taraflı Sinyal', note: 't &lt; 0 için sıfır (·ε(t)); KB en sağdaki kutbun sağındadır (Re{p} &gt; σ_max).' },
       { cat: 'laplace', de: 'Antikausales / Linksseitiges Signal', tr: 'Antinedensel / Sol Taraflı Sinyal', note: 't &gt; 0 için sıfır (·ε(−t)); KB en soldaki kutbun solundadır (Re{p} &lt; σ_min).' },
       { cat: 'laplace', de: 'Zweiseitiges Signal (Streifen-KB)', tr: 'İki Taraflı Sinyal (Şerit KB)', note: 'Hem t&lt;0 hem t&gt;0\'da var; KB iki kutup arasında dikey bir şerittir: σ₁ &lt; Re{p} &lt; σ₂.' },
       { cat: 'laplace', de: 'Eindeutigkeit', tr: 'Tekillik (Birebir Eşleme)', note: 'KB bilinmeden S(p)\'den tek bir s(t) bulunamaz! KB verilince ters dönüşüm tekildir (V04 F.19–23).' },
-      { cat: 'laplace', de: 'Inverse Laplace-Transformation', tr: 'Ters Laplace Dönüşümü', note: 's(t) = (1/(2πj)) ∫_{σ−j∞}^{σ+j∞} S(p)e^(pt) dp. Sınavda PBZ + eşleme tablosu kullanılır.' },
+      { cat: 'laplace', de: 'Inverse Laplace-Transformation', tr: 'Ters Laplace Dönüşümü', note: 's(t) = (1/(2πj)) ∫<sub>σ−j∞</sub><sup>σ+j∞</sup> S(p)e^(pt) dp. Sınavda PBZ + eşleme tablosu kullanılır.' },
       { cat: 'laplace', de: 'Differentiationstheorem', tr: 'Laplace Türev Teoremi', note: 'd^n s(t)/dt^n ↔ p^n · S(p); ayrıca δ\'(t) ↔ p (V04 F.24).' },
-      { cat: 'laplace', de: 'Integrationstheorem', tr: 'Laplace İntegral Teoremi', note: '∫_{-∞}^t s(τ)dτ = s(t)*ε(t) ↔ (1/p)·S(p), KB: Re{p} &gt; 0 ∩ KB_s.' },
+      { cat: 'laplace', de: 'Integrationstheorem', tr: 'Laplace İntegral Teoremi', note: '∫<sub>-∞</sub>^t s(τ)dτ = s(t)*ε(t) ↔ (1/p)·S(p), KB: Re{p} &gt; 0 ∩ KB_s.' },
 
       // RLC & PBZ (15)
       { cat: 'rlc', de: 'Polstelle p_P,r (Pol)', tr: 'Kutup Noktası', note: 'Payda polinomunun kökü: H(p) → ∞ olur. Zaman alanındaki e^(p_P t) davranışını belirler; asla KB içinde olamaz!' },
@@ -3383,8 +3390,8 @@
       { cat: 'rlc', de: 'Produktform H(p)', tr: 'Çarpım Formu', note: 'H(p) = H₀ · ∏(p − p_N,q) / ∏(p − p_P,r). Kutuplar, sıfırlar ve H₀ katsayısı ile tam gösterim (2.15).' },
       { cat: 'rlc', de: 'Konjugiert-komplexe Pole', tr: 'Eşlenik Kompleks Kutuplar', note: 'Reel katsayılı sistemlerde kompleks kutuplar daima −α ± jω₀ çifti halinde gelir (V05 F.32–33).' },
       { cat: 'rlc', de: 'Partialbruchzerlegung (PBZ)', tr: 'Basit Kesirlere Ayırma', note: 'H(p) = A₀ + ∑ A_i/(p − p_P,i) biçimine getirip kolayca ters Laplace alma yöntemi (V04–V05).' },
-      { cat: 'rlc', de: 'Zuhaltemethode', tr: 'Kapatma (Parmak) Yöntemi', note: 'A_i = lim_{p→p_P,i} [H(p)·(p − p_P,i)]. İlgili çarpanı kapatıp p = p_P,i koyarak A_i bulma!' },
-      { cat: 'rlc', de: 'Polstelle k-ten Grades', tr: 'k-Katlı (Tekrarlı) Kutup', note: '(p−p_P)^k için A_{i,j} = 1/(k−j)! · lim d^{k−j}/dp^{k−j}[H(p)(p−p_P)^k] ve t^{n−1}/(n−1)!·e^{-αt}ε(t) (V05 F.26–30).' },
+      { cat: 'rlc', de: 'Zuhaltemethode', tr: 'Kapatma (Parmak) Yöntemi', note: 'A_i = lim<sub>p→p_P,i</sub> [H(p)·(p − p_P,i)]. İlgili çarpanı kapatıp p = p_P,i koyarak A_i bulma!' },
+      { cat: 'rlc', de: 'Polstelle k-ten Grades', tr: 'k-Katlı (Tekrarlı) Kutup', note: '(p−p_P)^k için A<sub>i,j</sub> = 1/(k−j)! · lim d<sup>k−j</sup>/dp<sup>k−j</sup>[H(p)(p−p_P)^k] ve tⁿ⁻¹/(n−1)!·e<sup>-αt</sup>ε(t) (V05 F.26–30).' },
       { cat: 'rlc', de: 'Koeffizientenvergleich', tr: 'Katsayı Karşılaştırma Yöntemi', note: 'PBZ kesirlerini ortak paydada toplayıp p², p¹, p⁰ katsayılarını eşitleyerek A_i bulma (V05 F.31).' },
       { cat: 'rlc', de: 'Abklingkonstante a = R/(2L)', tr: 'Sönüm Sabiti a', note: 'RLC devresinde üstel sönüm hızını belirler: e^(-at).' },
       { cat: 'rlc', de: 'Eigenfrequenz ω₀ = 1/√(LC)', tr: 'Doğal (Rezonans) Açısal Frekans ω₀', note: 'Kayıpsız (R=0) salınım frekansı ve Polkreis yarıçapı.' },
@@ -3401,8 +3408,8 @@
       { cat: 'synth', de: 'Kaskadenform (Produktform)', tr: 'Kaskat (Seri) Gerçekleme', note: 'H(p) = H₁(p)·H₂(p)… çarpanlarının arka arkaya bağlanması (V05 F.43–44).' },
       { cat: 'synth', de: 'Parallelform', tr: 'Paralel Gerçekleme (PBZ)', note: 'H(p) = ∑ A_i/(p−p_P,i) basit kesirlerinin paralel toplanması (V05 F.43–44).' },
       { cat: 'synth', de: 'Elimination der Differentiatoren', tr: 'Türev Alıcıların Elenmesi', note: 's\'(t) sinyali zaten 1/p integratörünün girişinde mevcut olduğu için araya paralel çıkış dalları ekleme; Q &gt; P ise imkansız! (V06 F.19)' },
-      { cat: 'synth', de: 'P-, I-, D-, T-Glieder', tr: 'Oransal, İntegral, Türev &amp; Gecikme Elemanları', note: 'P: kazanç, I: 1/p, D: p, T (Laufzeitelement): h_T(t)=δ(t−T) ⇔ e^{-pT} (V06 F.20).' },
-      { cat: 'synth', de: 'Kurzzeit-Integrator', tr: 'Kısa Süreli İntegratör', note: 'h(t) = rect(t/T₀ − ½) = ε(t) − ε(t−T₀) ↔ H(p) = (1/p)(1−e^{-pT₀}). p=0\'da kutup-sıfır sadeleşir (BIBO-stabil! V06 F.21).' },
+      { cat: 'synth', de: 'P-, I-, D-, T-Glieder', tr: 'Oransal, İntegral, Türev &amp; Gecikme Elemanları', note: 'P: kazanç, I: 1/p, D: p, T (Laufzeitelement): h_T(t)=δ(t−T) ⇔ e<sup>-pT</sup> (V06 F.20).' },
+      { cat: 'synth', de: 'Kurzzeit-Integrator', tr: 'Kısa Süreli İntegratör', note: 'h(t) = rect(t/T₀ − ½) = ε(t) − ε(t−T₀) ↔ H(p) = (1/p)(1−e<sup>-pT₀</sup>). p=0\'da kutup-sıfır sadeleşir (BIBO-stabil! V06 F.21).' },
       { cat: 'synth', de: 'Komplexe Impedanzen (Z_R, Z_C, Z_L)', tr: 'Laplace Empedansları', note: 'Z_R = R, Z_C = 1/(pC), Z_L = pL (V06 F.22, Eq. 2.58–2.60).' },
       { cat: 'synth', de: 'Operationsverstärker (OpAmp / OPV)', tr: 'İşlemsel Yükselteç (OpAmp)', note: 'U₂ = v·U₁, idealde açık çevrim kazancı v → ∞, giriş akımları I₁⁻ = I₁⁺ = 0 (V06 F.23).' },
       { cat: 'synth', de: 'Leerlaufverstärkung (v → ∞)', tr: 'Açık Çevrim (Boşta) Kazancı', note: 'İdeal OpAmp\'ta v → ∞ olduğu için negatif geri beslemede U₁ = U₂/v → 0 (sanal kısa devre).' },
@@ -3412,54 +3419,54 @@
       { cat: 'synth', de: 'OpAmp-Integrator', tr: 'Aktif OpAmp İntegral Alıcı', note: 'Geri beslemede C, girişte R: H(p) ≈ −1/(pRC) ↔ h(t) = −(1/RC)ε(t) (V06 F.27).' },
       { cat: 'synth', de: 'OpAmp-Differentiator', tr: 'Aktif OpAmp Türev Alıcı', note: 'Girişte C, geri beslemede R: H(p) ≈ −pRC ↔ h(t) = −RC·δ\'(t) (V06 F.28).' },
       { cat: 'synth', de: 'Aktives Filter 2. Ordnung', tr: '2. Derece Aktif OpAmp Filtre', note: 'Bobinsiz (sadece R, C ve OpAmp ile!) 2 kutuplu filtre: H(p) ≈ −(1/(RC₁RC₂))/(p² + (3/(RC₁))p + 1/(RC₁RC₂)) (V06 F.29).' },
-      { cat: 'synth', de: 'Butterworth-Tiefpassfilter', tr: 'Kausale Butterworth Alçak Geçiren Filtre', note: 'Tüm sıfırlar ∞\'da, P adet kutup sol yarı çemberde (r = ω_g) 180°/P eşit açıyla dizilir; |H(jω)| = 1/√(1+(ω/ω_g)^{2P}) (V06 F.30–32).' },
+      { cat: 'synth', de: 'Butterworth-Tiefpassfilter', tr: 'Kausale Butterworth Alçak Geçiren Filtre', note: 'Tüm sıfırlar ∞\'da, P adet kutup sol yarı çemberde (r = ω_g) 180°/P eşit açıyla dizilir; |H(jω)| = 1/√(1+(ω/ω_g)<sup>2P</sup>) (V06 F.30–32).' },
       { cat: 'synth', de: 'Grenz-(Kreis-)frequenz ω_g', tr: 'Kesim Açısal Frekansı (−3 dB Noktası)', note: 'Butterworth filtrede |H(jω_g)| = 1/√2 ≈ 0.7071 olduğu Polkreis yarıçapı.' },
       { cat: 'synth', de: 'Butterworth P = 2 (R = √(2L/C))', tr: '2. Derece Butterworth RLC Şartı', note: 'Kutuplar ±45°: H(p) = ω_g²/(p² + √2·ω_g·p + ω_g²), ξ = 1/√2 ⇒ R = √(2L/C) (V06 F.31).' },
-      { cat: 'synth', de: 'Butterworth P = 3 (Eq. 5.74)', tr: '3. Derece Butterworth Polinomu', note: 'Kutuplar −ω_g, −ω_g·e^{±jπ/3} (60° aralık): H(p) = ω_g³/(p³ + 2ω_g p² + 2ω_g² p + ω_g³) (V06 F.32).' },
+      { cat: 'synth', de: 'Butterworth P = 3 (Eq. 5.74)', tr: '3. Derece Butterworth Polinomu', note: 'Kutuplar −ω_g, −ω_g·e<sup>±jπ/3</sup> (60° aralık): H(p) = ω_g³/(p³ + 2ω_g p² + 2ω_g² p + ω_g³) (V06 F.32).' },
       { cat: 'synth', de: 'Realisierbarkeit (Q ≤ P)', tr: 'Fiziksel Gerçeklenebilirlik Koşulu', note: 'Pay derecesi Q, payda derecesi P\'den büyükse (Q &gt; P) saf türev alıcı olmadan gerçeklenemez (A₀ → ∞).' },
 
       // Fourier Analizi (30 — V06 Teil 2 + V07 + V08)
-      { cat: 'fourier', de: 'Fourier-Reihe s_p(t)', tr: 'Fourier Serisi (Periyodik Sinyal Açılımı)', note: 's_p(t) = ∑_{k=-∞}^{∞} S_p(k) e^{j2πkFt}, burada temel frekans F = 1/T (V06 F.36).' },
+      { cat: 'fourier', de: 'Fourier-Reihe s_p(t)', tr: 'Fourier Serisi (Periyodik Sinyal Açılımı)', note: 's_p(t) = ∑<sub>k=-∞</sub><sup>∞</sup> S_p(k) e<sup>j2πkFt</sup>, burada temel frekans F = 1/T (V06 F.36).' },
       { cat: 'fourier', de: 'Grundfrequenz F = 1/T &amp; Harmonische', tr: 'Temel Frekans &amp; Harmonikler (f_k = kF)', note: 'Periyot T için ortak ana frekans F = 1/T ve tam katları k·F.' },
       { cat: 'fourier', de: 'Gleichanteil S_p(0)', tr: 'DC Bileşeni / Ortalama Değer', note: 'k = 0 katsayısı: S_p(0) = (1/T)∫₀ᵀ s_p(t)dt; zaman ortalaması (V06 F.38).' },
       { cat: 'fourier', de: 'Konjugierte Symmetrie S_p(−k) = S_p*(k)', tr: 'Eşlenik Simetri (Reel Periyodik Sinyal)', note: 's_p(t) reel ise S_p(−k) = S_p*(k), dolayısıyla a_k = 2·Re{S_p(k)} ve b_k = −2·Im{S_p(k)}!' },
-      { cat: 'fourier', de: 'Orthogonalität (e^{j2πkFt})', tr: 'Dikgenlik (Ortogonallik) Özelliği', note: '∫₀ᵀ e^{j2π(k−n)Ft} dt = T (k=n ise), 0 (k≠n ise) — S_p(k) formülünün kanıtı (V06 F.43–44).' },
-      { cat: 'fourier', de: 'Fourier-Reihenkoeffizient S_p(k)', tr: 'Kompleks Fourier Seri Katsayısı', note: 'S_p(k) = (1/T)∫_{t₁}^{t₁+T} s_p(t) e^{-j2πkFt} dt (Eq. 3.15–3.20).' },
-      { cat: 'fourier', de: 'Parseval-Theorem (L_s)', tr: 'Parseval Güç Teoremi', note: 'L_s = (1/T)∫₀ᵀ |s_p(t)|² dt = ∑_{k=-∞}^{∞} |S_p(k)|²; elektriksel güç = (1/R)∑|U_p(k)|² [VA] (Eq. 3.29).' },
-      { cat: 'fourier', de: 'Approximationsfehler L_{e,N}', tr: 'Kısmi Toplam Yaklaşım Hata Gücü', note: 'L_{e,N} = ∑_{k=N+1}^∞ [|S_p(k)|² + |S_p(−k)|²] → N→∞ iken L_s sonluysa 0\'a gider (Eq. 3.31–3.33).' },
+      { cat: 'fourier', de: 'Orthogonalität (e<sup>j2πkFt</sup>)', tr: 'Dikgenlik (Ortogonallik) Özelliği', note: '∫₀ᵀ e<sup>j2π(k−n)Ft</sup> dt = T (k=n ise), 0 (k≠n ise) — S_p(k) formülünün kanıtı (V06 F.43–44).' },
+      { cat: 'fourier', de: 'Fourier-Reihenkoeffizient S_p(k)', tr: 'Kompleks Fourier Seri Katsayısı', note: 'S_p(k) = (1/T)∫<sub>t₁</sub><sup>t₁+T</sup> s_p(t) e<sup>-j2πkFt</sup> dt (Eq. 3.15–3.20).' },
+      { cat: 'fourier', de: 'Parseval-Theorem (L_s)', tr: 'Parseval Güç Teoremi', note: 'L_s = (1/T)∫₀ᵀ |s_p(t)|² dt = ∑<sub>k=-∞</sub><sup>∞</sup> |S_p(k)|²; elektriksel güç = (1/R)∑|U_p(k)|² [VA] (Eq. 3.29).' },
+      { cat: 'fourier', de: 'Approximationsfehler L<sub>e,N</sub>', tr: 'Kısmi Toplam Yaklaşım Hata Gücü', note: 'L<sub>e,N</sub> = ∑<sub>k=N+1</sub>^∞ [|S_p(k)|² + |S_p(−k)|²] → N→∞ iken L_s sonluysa 0\'a gider (Eq. 3.31–3.33).' },
       { cat: 'fourier', de: 'Gibbs-Phänomen', tr: 'Gibbs Fenomeni (Sıçrama Aşımı)', note: 'Süreksizlik kenarlarında sonlu N toplamında oluşan ~%8.95 taşma; N→∞ olsa da genliği yok olmaz! (V06 F.52–55).' },
       { cat: 'fourier', de: 'Phaseneinfluss im LTI-System', tr: 'LTI Sistemde Faz Yanıtının Şekil Etkisi', note: '|H(f)|=1 olsa bile farklı φ(f) eğrileri periyodik çıkış dalga şeklini tamamen değiştirir (V07 F.25).' },
       { cat: 'fourier', de: 'Periodisches Äquivalent', tr: 'Periyodik Eşdeğer', note: 'Sonlu bir darbeyi T &gt; 2T₁ periyoduyla tekrarlayarak T→∞ limitiyle Fourier dönüşümüne geçme köprüsü (V07 F.27–29).' },
-      { cat: 'fourier', de: 'Fourier-Transformation ℱ{s(t)}', tr: 'Fourier Dönüşümü (Analiz)', note: 'S(f) = ∫_{-∞}^{∞} s(t) e^{-j2πft} dt; aperiodik enerji sinyallerinin sürekli tayfı (Eq. 3.39).' },
-      { cat: 'fourier', de: 'Inverse Fourier-Transformation ℱ⁻¹', tr: 'Ters Fourier Dönüşümü (Sentez)', note: 's(t) = ∫_{-∞}^{∞} S(f) e^{j2πft} df (Eq. 3.40).' },
-      { cat: 'fourier', de: 'Zeitsieb vs Frequenzsieb', tr: 'Zaman Süzgeci vs Frekans Süzgeci', note: 'Faltung s*δ (zaman dürtülerine bölme = Zeitsieb) vs Fourier dönüşümü (e^{j2πft} harmoniklere bölme = Frequenzsieb, V07 F.30).' },
+      { cat: 'fourier', de: 'Fourier-Transformation ℱ{s(t)}', tr: 'Fourier Dönüşümü (Analiz)', note: 'S(f) = ∫<sub>-∞</sub><sup>∞</sup> s(t) e<sup>-j2πft</sup> dt; aperiodik enerji sinyallerinin sürekli tayfı (Eq. 3.39).' },
+      { cat: 'fourier', de: 'Inverse Fourier-Transformation ℱ⁻¹', tr: 'Ters Fourier Dönüşümü (Sentez)', note: 's(t) = ∫<sub>-∞</sub><sup>∞</sup> S(f) e<sup>j2πft</sup> df (Eq. 3.40).' },
+      { cat: 'fourier', de: 'Zeitsieb vs Frequenzsieb', tr: 'Zaman Süzgeci vs Frekans Süzgeci', note: 'Faltung s*δ (zaman dürtülerine bölme = Zeitsieb) vs Fourier dönüşümü (e<sup>j2πft</sup> harmoniklere bölme = Frequenzsieb, V07 F.30).' },
       { cat: 'fourier', de: 'Korrespondenzsymbol (∘─● / ●─∘)', tr: 'Fourier Eşleme Sembolü', note: 's(t) ∘─● S(f) zaman→frekans dönüşümünü, S(f) ●─∘ s(t) ters dönüşümü gösterir (Eq. 3.42).' },
       { cat: 'fourier', de: 'Gerade / Ungerade Zerlegung', tr: 'Çift / Tek Bileşen Ayrışımı', note: 'Reel: s_g = ½[s(t)+s(−t)] ∘─● Re{S}, s_u = ½[s(t)−s(−t)] ∘─● jIm{S}. Kompleks: s*(−t) kullanılır (V07 F.34–41).' },
       { cat: 'fourier', de: 'Hermitische Symmetrie S(−f) = S*(f)', tr: 'Hermitik (Eşlenik-Çift) Spektrum', note: 'Her reel zaman sinyali s(t) için S(−f) = S*(f) geçerlidir (genlik çift, faz tek!) (Eq. 3.55).' },
       { cat: 'fourier', de: 'Ähnlichkeitstheorem (s(bt))', tr: 'Benzerlik / Zaman Ölçekleme Teoremi', note: 's(bt) ∘─● (1/|b|)·S(f/b) ve s(t/T) ∘─● |T|·S(Tf). Zamanda daralan spektrumda genişler! (Eq. 3.61–3.62).' },
-      { cat: 'fourier', de: 'Zeitverschiebungssatz (s(t−t₀))', tr: 'Zaman Öteleme Teoremi', note: 's(t−t₀) ∘─● e^{-j2πft₀}·S(f); genlik değişmez, doğrusal faz eğimi (−2πft₀) eklenir (Eq. 3.64).' },
+      { cat: 'fourier', de: 'Zeitverschiebungssatz (s(t−t₀))', tr: 'Zaman Öteleme Teoremi', note: 's(t−t₀) ∘─● e<sup>-j2πft₀</sup>·S(f); genlik değişmez, doğrusal faz eğimi (−2πft₀) eklenir (Eq. 3.64).' },
       { cat: 'fourier', de: 'Differentiationssatz (d^n/dt^n)', tr: 'Fourier Türev Teoremi', note: 'd^n s(t)/dt^n ∘─● (j2πf)^n·S(f); Differentiator H(f) = j2πf (Eq. 3.66–3.67).' },
       { cat: 'fourier', de: 'Multiplikationssatz (s₁·s₂)', tr: 'Çarpma ↔ Frekans Faltung Teoremi', note: 's₁(t)·s₂(t) ∘─● S₁(f) * S₂(f) ve tersi s₁*s₂ ∘─● S₁·S₂ (Eq. 3.75 / 3.44).' },
       { cat: 'fourier', de: 'Dualität / Symmetrietheorem', tr: 'Dualite (Simetri) Teoremi', note: 's(t) ∘─● S(f) ise S(t) ∘─● s(−f) (veya S(−t) ∘─● s(f)) (V07 F.49–50, Eq. 3.68–3.71).' },
-      { cat: 'fourier', de: 'Modulationssatz (s(t)·e^{j2πf₀t})', tr: 'Modülasyon (Frekans Öteleme) Teoremi', note: 's(t)·e^{j2πf₀t} ∘─● S(f − f₀) (Eq. 3.73).' },
-      { cat: 'fourier', de: 'si-Funktion si(x) = sin(x)/x', tr: 'Kardinal Sinüs (si) Fonksiyonu', note: 'rect(t) ∘─● si(πf) = sin(πf)/(πf); lim_{x→0} si(x)=1; rect(t/T) ∘─● |T|·si(πTf) sıfırları f = ±k/T (V08 F.24–25).' },
+      { cat: 'fourier', de: 'Modulationssatz (s(t)·e<sup>j2πf₀t</sup>)', tr: 'Modülasyon (Frekans Öteleme) Teoremi', note: 's(t)·e<sup>j2πf₀t</sup> ∘─● S(f − f₀) (Eq. 3.73).' },
+      { cat: 'fourier', de: 'si-Funktion si(x) = sin(x)/x', tr: 'Kardinal Sinüs (si) Fonksiyonu', note: 'rect(t) ∘─● si(πf) = sin(πf)/(πf); lim<sub>x→0</sub> si(x)=1; rect(t/T) ∘─● |T|·si(πTf) sıfırları f = ±k/T (V08 F.24–25).' },
       { cat: 'fourier', de: 'Idealer Tiefpass (H(f) = rect(f))', tr: 'İdeal Tuğla Duvar Alçak Geçiren', note: 'si(πt/T) ∘─● |T|·rect(Tf); h(t) tüm t&lt;0 için sıfırdan farklı olduğu için NEDENSEL DEĞİLDİR (V08 F.26)!' },
       { cat: 'fourier', de: 'Singuläre Funktionen (cos, sin, c)', tr: 'Tekil Fonksiyon Spektrumları', note: 'c ∘─● cδ(f); cos(2πFt) ∘─● ½[δ(f+F)+δ(f−F)]; sin(2πFt) ∘─● (j/2)[δ(f+F)−δ(f−F)] (V08 F.27–31).' },
-      { cat: 'fourier', de: 'Scha-Funktion Ш(t) (Dirac-Impulsfolge)', tr: 'Şa (Dirac Tarak) Fonksiyonu', note: 'Ш(t) = ∑_{n=-∞}^∞ δ(t−n) ∘─● Ш(f) = ∑ δ(f−n); T aralıklıysa ∑ δ(t−nT) ∘─● (1/T)∑ δ(f−k/T) (V08 F.33–36).' },
-      { cat: 'fourier', de: 'Spektrum eines periodischen Signals', tr: 'Periyodik Sinyalin Fourier Dönüşümü', note: 'S_p(f) = ∑_{k=-∞}^∞ S_p(k) δ(f − kF), burada S_p(k) = F·S(kF) (Eq. 3.90, V08 F.32/37).' },
+      { cat: 'fourier', de: 'Scha-Funktion Ш(t) (Dirac-Impulsfolge)', tr: 'Şa (Dirac Tarak) Fonksiyonu', note: 'Ш(t) = ∑<sub>n=-∞</sub>^∞ δ(t−n) ∘─● Ш(f) = ∑ δ(f−n); T aralıklıysa ∑ δ(t−nT) ∘─● (1/T)∑ δ(f−k/T) (V08 F.33–36).' },
+      { cat: 'fourier', de: 'Spektrum eines periodischen Signals', tr: 'Periyodik Sinyalin Fourier Dönüşümü', note: 'S_p(f) = ∑<sub>k=-∞</sub>^∞ S_p(k) δ(f − kF), burada S_p(k) = F·S(kF) (Eq. 3.90, V08 F.32/37).' },
       { cat: 'fourier', de: 'Fourier-Transformierte von ε(t)', tr: 'Birim Basamağın Fourier Dönüşümü', note: 'S_ε(f) = 1/(j2πf) + c·δ(f) (standart c = ½); türev alma DC bileşeni kaybettiği için +c·δ(f) şarttır (V08 F.39)!' },
       { cat: 'fourier', de: 'Bandbegrenzung / Zeit-Bandbreite', tr: 'Bant Sınırlama &amp; Süre-Bant Ödünleşimi', note: 'Zaman darbesi kısaldıkça (T↓) spektrumu genişler (1/T↑) ve ikisi aynı anda sonlu olamaz.' },
 
       // Hilbert, STFT, PN-Bode & Örnekleme (22 — V09 + V10)
       { cat: 'hilbert_samp', de: 'Sprungfunktion S_ε(f) = ½δ(f) − j/(2πf)', tr: 'Birim Basamağın Kesin Fourier Dönüşümü', note: 'ε_g(t) = ½ olduğundan c = ½ çıkar: Re{S_ε} = ½δ(f), Im{S_ε} = −1/(2πf) (Eq. 3.100, V09 F.16).' },
       { cat: 'hilbert_samp', de: 'Geschaltete Cosinus/Sinus ε(t)cos(2πFt)', tr: 'Anahtarlanmış (Başlatmalı) Sinüzoid', note: 'S(f) = ¼[δ(f−F)+δ(f+F)] − j/(4π)[1/(f−F)+1/(f+F)] (Eq. 3.101, V09 F.17–20).' },
-      { cat: 'hilbert_samp', de: 'Integrationstheorem der FT', tr: 'Fourier İntegrasyon Teoremi', note: '∫_{-∞}^t s(τ)dτ ∘─● S(f)/(j2πf) + ½S(0)δ(f); f=0 noktasında S(f)\'de Dirac olmamalıdır! (Eq. 3.102).' },
+      { cat: 'hilbert_samp', de: 'Integrationstheorem der FT', tr: 'Fourier İntegrasyon Teoremi', note: '∫<sub>-∞</sub>^t s(τ)dτ ∘─● S(f)/(j2πf) + ½S(0)δ(f); f=0 noktasında S(f)\'de Dirac olmamalıdır! (Eq. 3.102).' },
       { cat: 'hilbert_samp', de: 'Vorzeichenfunktion sgn(t) = 2ε(t)−1', tr: 'İşaret (Signum) Fonksiyonu', note: 't&lt;0 için −1, t=0 için 0, t&gt;0 için +1; sgn(t) ∘─● −j/(πf) (Eq. 3.103–3.104, V09 F.22).' },
       { cat: 'hilbert_samp', de: 'Hilbert-Transformation (Re ↔ Im)', tr: 'Hilbert Dönüşümü', note: 'Kausal sinyalde s_u = s_g·sgn(t) olduğu için Re{S} = Im{S}*(1/(πf)) ve Im{S} = −Re{S}*(1/(πf)) (Eq. 3.105).' },
       { cat: 'hilbert_samp', de: 'Analytisches Signal s₊(t)', tr: 'Analitik Sinyal (Sağ Yanlı Tayf)', note: 'S₊(f) = S(f)·ε(f) (f&lt;0 sıfır!) ●─∘ s₊(t) = ½s(t) + (j/2)s(t)*(1/(πt)); s(t) = 2·Re{s₊(t)} (Eq. 3.106–109).' },
       { cat: 'hilbert_samp', de: 'Komplementäre analytische Komponente s₋(t)', tr: 'Tamamlayıcı Sol Yanlı Analitik Bileşen', note: 'S₋(f) = S(f)ε(−f); reel sinyalde s₋(t) = s₊*(t) ve s(t) = s₊(t)+s₋(t) (Eq. 3.110–111).' },
       { cat: 'hilbert_samp', de: 'Hilbert-Operator / Allpass h(t) = 1/(πt)', tr: 'Hilbert 90° Faz Kaydırıcı (Allpass)', note: 'H(f) = −j·sgn(f) ⇒ |H|=1, φ=−(π/2)sgn(f); cos(2πFt) * 1/(πt) = sin(2πFt) (Eq. 3.112).' },
-      { cat: 'hilbert_samp', de: 'Signalzerlegung (Tab. 3.4)', tr: 'Sinyalin 4 Temel Ayrışımı', note: 'Çift/Tek, Reel/Sanal, Analitik (s₊/s₋) ve Nedensel/Antinedensel (s_{k+}/s_{k-}) ayrışımları (V09 F.37).' },
+      { cat: 'hilbert_samp', de: 'Signalzerlegung (Tab. 3.4)', tr: 'Sinyalin 4 Temel Ayrışımı', note: 'Çift/Tek, Reel/Sanal, Analitik (s₊/s₋) ve Nedensel/Antinedensel (sₖ₊/sₖ₋) ayrışımları (V09 F.37).' },
       { cat: 'hilbert_samp', de: 'Kurzzeit-Fourier-Transformation (STFT)', tr: 'Kısa Zamanlı Fourier Dönüşümü', note: 's_T(τ,t) = s(τ)w(τ−t) ∘─● S_T(f,t) = S(f)*[W(f)e^(-j2πft)] (Eq. 3.113–114, V09 F.38–40).' },
       { cat: 'hilbert_samp', de: 'Fensterfunktion w(τ) (Rechteck / Hann)', tr: 'Pencere Fonksiyonu &amp; Raised Cosine', note: 'Hann (3.115): ½(1+cos(2πτ/T₀))rect(τ/T₀); yan lobları bastırır ve ∑w(τ−nT)=c ile tam geri çatılır!' },
       { cat: 'hilbert_samp', de: 'Gabor-Transformation (Gauß-Fenster)', tr: 'Gabor (Gauss Pencereli) Dönüşüm', note: 'w(τ) = e^(-π(τ/T₀)²): yan lob ve sıfırı yok ama ∑w(τ−nT)=c sağlamadığı için tam geri çatılamaz (V09 F.42–43)!' },
@@ -3472,33 +3479,33 @@
       { cat: 'hilbert_samp', de: 'Aliasing (Fremdfrequenzen / Unterabtastung)', tr: 'Aliasing (Sahte Frekans Örtüşmesi)', note: 'F₁ &gt; R/2 iken [−R/2, R/2] içine F̃₁ = |kR − F₁| sahte frekansı katlanır; doğrusal olmayan bozulmadır (V10 F.32–41).' },
       { cat: 'hilbert_samp', de: 'Rekonstruktionsfilter H_TP(f) = T·rect(f/(2f_g))', tr: 'İdeal Geri Çatma Alçak Geçireni', note: 'si(π(t−nT)/T) interpolasyonu yapar; TP–Örnekleme–TP zinciri R ≥ 2f_g iken LTI\'dır ama örnekleme tek başına zeitvariant\'tır!' },
       { cat: 'hilbert_samp', de: 'Spektrumabtastung S_p(f)', tr: 'Frekans Alanı Örnekleme (Zaman Periyodikleşmesi)', note: 'S_p(f) = S(f)∑δ(f−kF) ●─∘ s_p(t) = (1/F)∑s(t−n/F); T=1/F zaman sınırlı sinyal S(kF) ile tam taşınır (Eq. 4.9–4.12).' },
-      { cat: 'hilbert_samp', de: 'Diskrete Faltung Herleitung (4.14–4.15)', tr: 'Ayrık Konvolüsyon Türetimi (si*si = T·si)', note: 'Bant sınırlı sinyallerde g(n) = ∑_{m=-∞}^∞ s(m)h(n−m) = s(n)*h(n) (V10 F.50–54).' },
+      { cat: 'hilbert_samp', de: 'Diskrete Faltung Herleitung (4.14–4.15)', tr: 'Ayrık Konvolüsyon Türetimi (si*si = T·si)', note: 'Bant sınırlı sinyallerde g(n) = ∑<sub>m=-∞</sub>^∞ s(m)h(n−m) = s(n)*h(n) (V10 F.50–54).' },
 
       // Zaman Ayrık, LSI, FIR/IIR, DTFT & DFT/FFT (24 — V11 + V12)
       { cat: 'discrete_dft', de: 'Zeitdiskretes Signal s(n)', tr: 'Zaman Ayrık Sinyal (Sayı Dizisi)', note: 'n ∈ ℤ tam sayı indisiyle tanımlı örnek dizisi s(n) (T=1 normalize edilmiş, V10 F.23 / V11 F.31).' },
       { cat: 'discrete_dft', de: 'Wertdiskret / Wertkontinuierlich', tr: 'Değer Ayrık (Kuantalanmış) / Değer Sürekli', note: 'Genlik ekseni sınıflandırması; dijital sistemlerde hem zaman hem değer ayrıktır (V10 F.23).' },
       { cat: 'discrete_dft', de: 'Einheitsimpuls / Kronecker-Delta δ(n)', tr: 'Birim Dürtü / Kronecker Deltası', note: 'n=0 için 1, n≠0 için 0; bir DAĞILIM DEĞİLDİR! Ayrık faltungun birim elemanı: s(n)*δ(n)=s(n) (Eq. 4.16–17).' },
-      { cat: 'discrete_dft', de: 'Einheitssprung ε(n) &amp; δ(n)=ε(n)−ε(n−1)', tr: 'Ayrık Birim Basamak &amp; İlk Fark', note: 'ε(n) = ∑_{-∞}^n δ(m); n≥0 için 1, n&lt;0 için 0 (Eq. 4.19, V11 F.32).' },
+      { cat: 'discrete_dft', de: 'Einheitssprung ε(n) &amp; δ(n)=ε(n)−ε(n−1)', tr: 'Ayrık Birim Basamak &amp; İlk Fark', note: 'ε(n) = ∑<sub>-∞</sub>^n δ(m); n≥0 için 1, n&lt;0 için 0 (Eq. 4.19, V11 F.32).' },
       { cat: 'discrete_dft', de: 'Diskrete Exponential- &amp; Rechteckfolge', tr: 'Ayrık Üstel (aⁿε(n)) &amp; Dikdörtgen Dizi', note: 'aⁿε(n) ve ε(n+M)−ε(n−M−1) (−M ≤ n ≤ M arası 1) (Eq. 4.20–4.21, V11 F.33).' },
       { cat: 'discrete_dft', de: 'Zeitdiskrete Periodizität (F/R ∈ ℚ)', tr: 'Zaman Ayrık Periyodiklik Koşulu', note: 'cos(2π(F/R)n) yalnız F/R = p/q ∈ ℚ ise N=q ile periyodiktir; cos(n) irrasyonel olduğundan PERİYODİK DEĞİLDİR (V11 F.34–36)!' },
       { cat: 'discrete_dft', de: 'Virtuelle Grundfrequenz', tr: 'Sanal Ayrık Temel Frekans', note: 'Örn. cos(3πn/5) için F/R=3/10 ⇒ N=10 örnekte tam tekrar için sanal temel frekans 1/10\'dur (V11 F.35).' },
       { cat: 'discrete_dft', de: 'LSI-System (Verschiebungsinvarianz)', tr: 'Doğrusal Öteleme Değişmez Sistem', note: 'Linear ve Tr{s(n−m)}=g(n−m); tamamen dürtü yanıtı h(n)=Tr{δ(n)} ile tanımlanır (Eq. 4.23–24).' },
-      { cat: 'discrete_dft', de: 'Differenzenbildung &amp; Akkumulation', tr: 'Fark Alma (Türev Benzeri) &amp; Biriktirme (İntegral Benzeri)', note: 'g(n)=s(n)−s(n−1) (4.27) ve ∑_{-∞}^n s(m) = s(n)*ε(n) (4.28); bant sınırlı olmadıklarından tam karşılık değillerdir!' },
-      { cat: 'discrete_dft', de: 'Differenzengleichung (4.30–4.31)', tr: 'Fark Denklemi (Ayrık Sistem Denklemi)', note: 'g(n) = ∑_{q=0}^Q a_q s(n−q) + ∑_{p=1}^P b_p g(n−p); ayrık a_q, b_p katsayıları sürekli DGL\'den farklıdır (V11 F.40–41).' },
+      { cat: 'discrete_dft', de: 'Differenzenbildung &amp; Akkumulation', tr: 'Fark Alma (Türev Benzeri) &amp; Biriktirme (İntegral Benzeri)', note: 'g(n)=s(n)−s(n−1) (4.27) ve ∑<sub>-∞</sub>^n s(m) = s(n)*ε(n) (4.28); bant sınırlı olmadıklarından tam karşılık değillerdir!' },
+      { cat: 'discrete_dft', de: 'Differenzengleichung (4.30–4.31)', tr: 'Fark Denklemi (Ayrık Sistem Denklemi)', note: 'g(n) = ∑<sub>q=0</sub>^Q a_q s(n−q) + ∑ₚ₌₁^P b_p g(n−p); ayrık a_q, b_p katsayıları sürekli DGL\'den farklıdır (V11 F.40–41).' },
       { cat: 'discrete_dft', de: 'FIR (Finite Impulse Response / Nicht-rekursiv)', tr: 'Sonlu Dürtü Yanıtlı (Özyinelemesiz) Filtre', note: 'P=0 (çıktı geri beslemesi yok); Q adet bellek kullanır, daima BIBO-stabildir (V11 F.42).' },
       { cat: 'discrete_dft', de: 'IIR (Infinite Impulse Response / Rekursiv)', tr: 'Sonsuz Dürtü Yanıtlı (Özyinelemeli) Filtre', note: 'P ≥ 1 çıktı geri beslemeli; Q+P bellek (V11 F.43–44). 1. derecede g(n)=s(n)+b·g(n−1) ⇒ h(n)=bⁿε(n)!' },
       { cat: 'discrete_dft', de: 'Abtastwert-Speicher (Verzögerungsglied)', tr: 'Örnek Belleği / Birim Gecikme Elemanı (T)', note: 'Donanım blok diyagramında bir örnek geciktiren (n → n−1) temel dijital bellek bloğu (V11 F.42–44).' },
-      { cat: 'discrete_dft', de: 'Diskrete Faltung IIR × Rechteck (4.34–4.35)', tr: '1. Derece IIR ile M\'li Dikdörtgen Faltungu', note: '0≤n&lt;M: (1−b^{n+1})/(1−b); n≥M: (b^{n−M+1}−b^{n+1})/(1−b) (V12 F.18–19).' },
-      { cat: 'discrete_dft', de: 'DTFT (Fourier-Transformation zeitdiskreter Signale)', tr: 'Zaman Ayrık Fourier Dönüşümü (Periyodik!)', note: 'T=1 normlu: S_a(f) = ∑ s(n)e^(-j2πfn) (periyot 1), ters dönüşüm ∫_{-1/2}^{1/2} S_a(f)e^{j2πfn} df (Eq. 4.36–4.39).' },
+      { cat: 'discrete_dft', de: 'Diskrete Faltung IIR × Rechteck (4.34–4.35)', tr: '1. Derece IIR ile M\'li Dikdörtgen Faltungu', note: '0≤n&lt;M: (1−bⁿ⁺¹)/(1−b); n≥M: (b<sup>n−M+1</sup>−bⁿ⁺¹)/(1−b) (V12 F.18–19).' },
+      { cat: 'discrete_dft', de: 'DTFT (Fourier-Transformation zeitdiskreter Signale)', tr: 'Zaman Ayrık Fourier Dönüşümü (Periyodik!)', note: 'T=1 normlu: S_a(f) = ∑ s(n)e^(-j2πfn) (periyot 1), ters dönüşüm ∫<sub>-1/2</sub><sup>1/2</sup> S_a(f)e<sup>j2πfn</sup> df (Eq. 4.36–4.39).' },
       { cat: 'discrete_dft', de: 'IIR 1. Ord. DTFT H_a(f) = 1/(1−b·e^(-j2πf))', tr: '1. Derece IIR Frekans Yanıtı (|b| &lt; 1)', note: '|H_a| = 1/√(1−2b cos(2πf)+b²); tepe 1/(1−|b|), dip 1/(1+|b|), faz ekstremleri cos(2πf)=b noktasında (V12 F.22–25)!' },
       { cat: 'discrete_dft', de: 'Diskreter Tiefpass vs. Hochpass ((−1)ⁿ Kayması)', tr: 'Ayrık Alçak Geçiren vs Yüksek Geçiren', note: '0&lt;b&lt;1 Tiefpass; −1&lt;b&lt;0 iken (−1)ⁿ çarpanı tayfı f=½ kadar kaydırıp Hochpass yapar (V12 F.26–27)!' },
       { cat: 'discrete_dft', de: 'DTFT Faltungssatz G_a(f) = S_a(f)·H_a(f)', tr: 'DTFT Konvolüsyon Teoremi', note: 'g(n) = s(n)*h(n) ⇔ periyodik tayfların çarpımı G_a(f) = S_a(f)·H_a(f) (Eq. 4.42, V12 F.29).' },
-      { cat: 'discrete_dft', de: 'Diskrete Fourier-Transformation (DFT)', tr: 'Ayrık Fourier Dönüşümü (M Örnek)', note: 'Zaman ve frekans hem ayrık hem M periyodik: S_d(k) = ∑_{n=0}^{M-1} s_d(n)e^(-j2πnk/M) (Eq. 4.44, V12 F.33–39).' },
+      { cat: 'discrete_dft', de: 'Diskrete Fourier-Transformation (DFT)', tr: 'Ayrık Fourier Dönüşümü (M Örnek)', note: 'Zaman ve frekans hem ayrık hem M periyodik: S_d(k) = ∑ₙ₌₀<sup>M-1</sup> s_d(n)e^(-j2πnk/M) (Eq. 4.44, V12 F.33–39).' },
       { cat: 'discrete_dft', de: 'Inverse DFT (IDFT) &amp; Skalierungen', tr: 'Ters DFT &amp; Genlik Ölçeklemeleri', note: 's_d(n) = (1/M)∑ S_d(k)e^(j2πnk/M) (4.45); alternatif simetrik ölçekleme her iki yönde 1/√M kullanır (V12 F.34).' },
       { cat: 'discrete_dft', de: 'DFT der periodischen Rechteckfunktion', tr: 'Periyodik Ayrık Dikdörtgen DFT Formülü', note: '2N₁+1 adet 1 için S_d(k) = sin(2πk(N₁+½)/M)/sin(kπ/M) ve S_d(0) = 2N₁+1 (V12 F.35–37).' },
       { cat: 'discrete_dft', de: 'Zero-Padding (Nullen-Ergänzung M ↑)', tr: 'Sıfır Ekleme (M=10, 20, 40 Spektrum Sıklaştırma)', note: 'Blok sonuna sıfır ekleyip M büyütmek sürekli zarfı değiştirmez, frekans ızgarasını sıklaştırır (V12 F.37).' },
-      { cat: 'discrete_dft', de: 'Fast Fourier Transform (FFT / Cooley-Tukey)', tr: 'Hızlı Fourier Dönüşümü (Radix-2)', note: 'M=2^L iken çift/tek Polyphasen ayrışımı ile S_d(k) = S_{d,1}(k)+W_M^k S_{d,2}(k); karmaşıklığı M² → M·lb(M)\'ye düşürür!' },
-      { cat: 'discrete_dft', de: 'Drehfaktor / Twiddle-Faktor W_M = e^(-j2π/M)', tr: 'DFT / FFT Döndürme Faktörü', note: 'W_M^{nk} = e^(-j2πnk/M) ve periyodiklik W_{M/2}^{nM/2} = 1 FFT simetrisini doğurur (Eq. 4.47–49, V12 F.40–41).' },
+      { cat: 'discrete_dft', de: 'Fast Fourier Transform (FFT / Cooley-Tukey)', tr: 'Hızlı Fourier Dönüşümü (Radix-2)', note: 'M=2^L iken çift/tek Polyphasen ayrışımı ile S_d(k) = S<sub>d,1</sub>(k)+W_M^k S<sub>d,2</sub>(k); karmaşıklığı M² → M·lb(M)\'ye düşürür!' },
+      { cat: 'discrete_dft', de: 'Drehfaktor / Twiddle-Faktor W_M = e^(-j2π/M)', tr: 'DFT / FFT Döndürme Faktörü', note: 'W_M<sup>nk</sup> = e^(-j2πnk/M) ve periyodiklik W<sub>M/2</sub><sup>nM/2</sup> = 1 FFT simetrisini doğurur (Eq. 4.47–49, V12 F.40–41).' },
     ];
 
     if (fcMount) {
@@ -3867,7 +3874,7 @@
           <ol>
             <li>S_p(0) = A·(2T₁/T) = <strong>${fmtNum(sp0, 4)}</strong>.</li>
             <li>S_p(k≠0) = A·sin(πk·2T₁/T)/(πk) ⇒ S_p(±1) = <strong>${fmtNum(sp1, 4)}</strong>, S_p(±2) = <strong>${fmtNum(sp2, 4)}</strong>.</li>
-            <li>Toplam güç L_s = A²·(2T₁/T) = <strong>${fmtNum(lsTot, 4)}</strong>; N=2 Parseval gücü L_{s,2} = S_p(0)² + 2|S_p(1)|² + 2|S_p(2)|² = <strong>${fmtNum(ls2, 4)} (%${fmtNum((ls2 / lsTot) * 100, 1)})</strong>.</li>
+            <li>Toplam güç L_s = A²·(2T₁/T) = <strong>${fmtNum(lsTot, 4)}</strong>; N=2 Parseval gücü L<sub>s,2</sub> = S_p(0)² + 2|S_p(1)|² + 2|S_p(2)|² = <strong>${fmtNum(ls2, 4)} (%${fmtNum((ls2 / lsTot) * 100, 1)})</strong>.</li>
           </ol>
         `,
       };
@@ -4082,7 +4089,7 @@
       },
       {
         tag: 'V02 F.23 • Dirac Ölçekleme',
-        q: '7. ∫_{-∞}^{∞} cos(πt) · δ(−2t + 2) dt integralinin sonucu nedir?',
+        q: '7. ∫<sub>-∞</sub><sup>∞</sup> cos(πt) · δ(−2t + 2) dt integralinin sonucu nedir?',
         opts: ['+1/2', '−1/2', '+1', '−1'],
         ans: 1,
         exp: 'δ(−2t+2) = δ(−2(t−1)) = (1/|−2|)·δ(t−1) = ½·δ(t−1). Eleme özelliğiyle t = 1 konur: ½·cos(π·1) = −1/2!',
@@ -4175,7 +4182,7 @@
       },
       {
         tag: 'V05 F.25 • PBZ A₀ &amp; Q&gt;P',
-        q: '16. Kausal bir sistemde H(p) = 3(p+1)(p+4) / ((p+2)(p+5)) verilmişse A₀ = lim_{p→∞} H(p) kaçtır ve h(t)\'de hangi terimi doğurur?',
+        q: '16. Kausal bir sistemde H(p) = 3(p+1)(p+4) / ((p+2)(p+5)) verilmişse A₀ = lim<sub>p→∞</sub> H(p) kaçtır ve h(t)\'de hangi terimi doğurur?',
         opts: ['A₀ = 0, saf üstel terimler', 'A₀ = 3, zaman alanında 3·δ(t) terimi doğar', 'A₀ = 12/10, 1.2·ε(t) terimi doğar', 'A₀ = ∞ (gerçeklenemez)'],
         ans: 1,
         exp: 'Q = P = 2 olduğunda A₀ = H₀ = 3 (baş katsayılar oranı) olur ve ters Laplace alındığında H(p) içindeki A₀ sabiti zaman alanında A₀·δ(t) = 3·δ(t) üretir (V05 F.25)!',
@@ -4201,15 +4208,15 @@
       },
       {
         tag: 'V06 F.19–21 • Sentez &amp; Kurzzeit-Integrator',
-        q: '19. Kurzzeit-Integrator h(t) = rect(t/T₀ − ½) ⇒ H(p) = (1/p)(1 − e^{-pT₀}) için p = 0 noktasındaki kutup hakkında hangisi doğrudur?',
+        q: '19. Kurzzeit-Integrator h(t) = rect(t/T₀ − ½) ⇒ H(p) = (1/p)(1 − e<sup>-pT₀</sup>) için p = 0 noktasındaki kutup hakkında hangisi doğrudur?',
         opts: [
           'p = 0 kutbu sistemi BIBO-instabil yapar',
-          '1 − e^{-pT₀} payında p = 0 aynı zamanda bir sıfır noktası olduğu için p=0 kutbunu sadeleştirir; sistem BIBO-stabildir!',
+          '1 − e<sup>-pT₀</sup> payında p = 0 aynı zamanda bir sıfır noktası olduğu için p=0 kutbunu sadeleştirir; sistem BIBO-stabildir!',
           'p = 0\'da çift kutup vardır',
           'Sistem antinedenseldir',
         ],
         ans: 1,
-        exp: 'V06 F.21: p = 0\'daki kutup ile 1 − e^{-pT₀}\'ın p = 0\'daki sıfırı birbirini iptal eder (lim_{p→0} H(p) = T₀ sonludur!). Zaten ∫₀^{T₀} |1| dt = T₀ &lt; ∞ olduğu için BIBO-stabildir!',
+        exp: 'V06 F.21: p = 0\'daki kutup ile 1 − e<sup>-pT₀</sup>\'ın p = 0\'daki sıfırı birbirini iptal eder (lim<sub>p→0</sub> H(p) = T₀ sonludur!). Zaten ∫₀<sup>T₀</sup> |1| dt = T₀ &lt; ∞ olduğu için BIBO-stabildir!',
       },
       {
         tag: 'V06 F.24–29 • OpAmp Devreleri',
@@ -4233,7 +4240,7 @@
           'R = 0, kutuplar ±90°\'tadır',
         ],
         ans: 0,
-        exp: 'V06 F.31: P = 2 için H(p) = ω_g² / (p² + √2·ω_g·p + ω_g²); R/L = √2·ω_g = √(2/(LC)) ⇒ R = √(2L/C) ve kutuplar −ω_g e^{±jπ/4} (±45°)!',
+        exp: 'V06 F.31: P = 2 için H(p) = ω_g² / (p² + √2·ω_g·p + ω_g²); R/L = √2·ω_g = √(2/(LC)) ⇒ R = √(2L/C) ve kutuplar −ω_g e<sup>±jπ/4</sup> (±45°)!',
       },
       {
         tag: 'V06 F.42 / V07 F.6 • Fourier-Reihen',
@@ -4251,13 +4258,13 @@
         tag: 'V06 F.49–55 • Parseval &amp; Gibbs',
         q: '23. Süreksizliği olan bir kare dalganın sonlu N harmonikli Fourier toplamında (N → ∞ iken) hangi durum gerçekleşir?',
         opts: [
-          'Hem hata gücü L_{e,N} hem de sıçrama kenarındaki Gibbs aşım genliği 0\'a gider',
-          'Hata gücü L_{e,N} → 0 olur ama sıçrama kenarındaki Gibbs aşım genliği (~%8.95) SABİT kalır!',
+          'Hem hata gücü L<sub>e,N</sub> hem de sıçrama kenarındaki Gibbs aşım genliği 0\'a gider',
+          'Hata gücü L<sub>e,N</sub> → 0 olur ama sıçrama kenarındaki Gibbs aşım genliği (~%8.95) SABİT kalır!',
           'Gibbs aşımı yok olur ama hata gücü sonsuza gider',
           'Parseval teoremi geçersizdir',
         ],
         ans: 1,
-        exp: 'V06 F.52–55: Gibbs fenomeni gereği kare enerji sınırlı olsa bile süreksizlikte yaklaşık %8.95 aşırı aşım genliği N büyüdükçe küçülmez, sadece kenara sıkışır; ancak toplam hata gücü L_{e,N} sıfıra yakınsar!',
+        exp: 'V06 F.52–55: Gibbs fenomeni gereği kare enerji sınırlı olsa bile süreksizlikte yaklaşık %8.95 aşırı aşım genliği N büyüdükçe küçülmez, sadece kenara sıkışır; ancak toplam hata gücü L<sub>e,N</sub> sıfıra yakınsar!',
       },
       {
         tag: 'V08 F.24–31 • rect↔si &amp; sin/cos',
@@ -4273,7 +4280,7 @@
       },
       {
         tag: 'V08 F.33–39 • Şa &amp; Basamak',
-        q: '25. T aralıklı Dirac tarağı ∑_{n=−∞}^∞ δ(t − nT) ve birim basamak ε(t) için doğru Fourier dönüşümleri hangileridir?',
+        q: '25. T aralıklı Dirac tarağı ∑<sub>n=−∞</sub>^∞ δ(t − nT) ve birim basamak ε(t) için doğru Fourier dönüşümleri hangileridir?',
         opts: [
           'T·∑ δ(f − kT) ve 1/(j2πf)',
           '(1/T)·∑ δ(f − k/T) ve 1/(j2πf) + ½·δ(f)',
@@ -4285,7 +4292,7 @@
       },
       {
         tag: 'V09 F.16, 21 • İntegrasyon Teoremi',
-        q: '26. Fourier İntegrasyon Teoremi (∫_{-∞}^t s(τ)dτ ∘─● S(f)/(j2πf) + ½S(0)δ(f)) hakkında hangi uyarı KRİTİKTİR? (V09 F.21)',
+        q: '26. Fourier İntegrasyon Teoremi (∫<sub>-∞</sub>^t s(τ)dτ ∘─● S(f)/(j2πf) + ½S(0)δ(f)) hakkında hangi uyarı KRİTİKTİR? (V09 F.21)',
         opts: [
           's(t) sadece kausal olmalıdır',
           'S(0) mutlaka 0 olmalıdır',
@@ -4377,7 +4384,7 @@
           'H_a(f) her b için tüm frekanslarda sabit 1 kalır',
         ],
         ans: 1,
-        exp: 'V12 F.25–27: h(n)=bⁿε(n) için H_a(f)=1/(1−be^(-j2πf)). 0&lt;b&lt;1 f=0\'da tepe (1/(1−b)) yapan Tiefpass; −1&lt;b&lt;0 ise e^{jπn}h(n) nedeniyle H_{HP}(f) = H_{TP}(f−½) olur ve f=±½\'de tepe yapan Hochpass\'a dönüşür!',
+        exp: 'V12 F.25–27: h(n)=bⁿε(n) için H_a(f)=1/(1−be^(-j2πf)). 0&lt;b&lt;1 f=0\'da tepe (1/(1−b)) yapan Tiefpass; −1&lt;b&lt;0 ise e<sup>jπn</sup>h(n) nedeniyle H<sub>HP</sub>(f) = H<sub>TP</sub>(f−½) olur ve f=±½\'de tepe yapan Hochpass\'a dönüşür!',
       },
       {
         tag: 'V12 F.35–38 • DFT &amp; Zero-Padding',
@@ -4395,7 +4402,7 @@
         tag: 'V12 F.40–43 • Radix-2 FFT Hızlanması',
         q: '35. M = 2^L blok uzunluğunda Cooley–Tukey Radix-2 FFT algoritması nasıl hız kazanır ve M = 4096 için çarpma tasarruf çarpanı nedir?',
         opts: [
-          'Çift/tek Polyphasen ayrışımı + W_{M/2} periyodikliği tekrarı ile M² → M·lb(M); M=4096 için ≈ 341,3× hızlıdır!',
+          'Çift/tek Polyphasen ayrışımı + W<sub>M/2</sub> periyodikliği tekrarı ile M² → M·lb(M); M=4096 için ≈ 341,3× hızlıdır!',
           'Frekans örneklerinin yarısını atarak M → M/2 yapar; hızlanma daima 2×\'tir',
           'Sadece M asal sayı iken çalışır; M=4096\'da M³ işlem yapar',
           'İntegral sınırlarını değiştirerek çarpma sayısını M·ln(M) yapar; hızlanma 12×\'tir',

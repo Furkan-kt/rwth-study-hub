@@ -8,6 +8,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
   <link rel="manifest" href="../manifest.webmanifest">
+  <script id="rwth-theme-init">(function(){try{var t=localStorage.getItem('rwth_hub_theme_v1');if(!t){var raw=localStorage.getItem('sinav_lsk_plan_v3');if(raw){var p=JSON.parse(raw);if(p&&p.theme)t=p.theme;}}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
   <style>
     /* ==========================================================================
        DESIGN TOKENS & THEMES (Slate Navy + Teal + Rose/Amber) — 100% Offline
@@ -312,7 +313,7 @@
       background: var(--bg-card);
       border-bottom: 1px solid var(--border-color);
       position: sticky;
-      top: 79px;
+      top: var(--planner-header-h, 79px);
       z-index: 30;
     }
 
@@ -1830,8 +1831,16 @@
 
     function extractCourseName(title) {
       if (!title) return 'Diğer';
-      const cleaned = title.split('—')[0].split('-')[0].split('(')[0].trim();
+      const cleaned = title.split('—')[0].split(' - ')[0].split('(')[0].trim();
       return cleaned || 'Diğer';
+    }
+
+    function isEt3Text(text) {
+      return /\bET\s*3\b/i.test(String(text || ''));
+    }
+
+    function isMmetText(text) {
+      return /\bMMET\b/i.test(String(text || ''));
     }
 
     function isHoma3Text(text) {
@@ -1848,11 +1857,12 @@
       return { ok: violations.length === 0, violations };
     }
 
-    function checkEt3MmetRule() {
+    function checkEt3MmetRule(blocks) {
+      const list = blocks || (state ? state.weeklyBlocks : []);
       const conflictDays = DAYS_ORDER.filter(day => {
-        const dayBlocks = state.weeklyBlocks.filter(b => b.gun === day && Number(b.sure) > 0);
-        const hasEt3 = dayBlocks.some(b => String(b.ders || '').toLocaleUpperCase('tr').includes('ET 3'));
-        const hasMmet = dayBlocks.some(b => String(b.ders || '').toLocaleUpperCase('tr').includes('MMET'));
+        const dayBlocks = list.filter(b => b.gun === day && Number(b.sure) > 0);
+        const hasEt3 = dayBlocks.some(b => isEt3Text(b.ders));
+        const hasMmet = dayBlocks.some(b => isMmetText(b.ders));
         return hasEt3 && hasMmet;
       });
       return { ok: conflictDays.length === 0, conflictDays };
@@ -2087,7 +2097,7 @@
       if (block.kategori === 'Alttan Ders') return true;
       if (block.kategori === 'LSK (Bonus Quiz)') {
         const c = extractCourseName(block.ders).toLocaleUpperCase('tr');
-        if (c.startsWith('ET 1') || c.startsWith('İNFO 1') || c.startsWith('INFO 1') || c.startsWith('MMET') || c.includes('PRAKTİKUM İNFO')) {
+        if (/^ET\s*1\b/.test(c) || c.startsWith('İNFO 1') || c.startsWith('INFO 1') || c.startsWith('MMET') || c.includes('PRAKTİKUM İNFO')) {
           return true;
         }
         const alttanSet = new Set(
@@ -2383,6 +2393,13 @@
 
         const viewEl = clone.querySelector('#tab-content');
         if (viewEl) viewEl.innerHTML = '';
+
+        clone.querySelectorAll('#main-tabs .tab-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === 'dailyPlan');
+        });
+
+        const backHubLink = clone.querySelector('a.btn-header-ghost[href="../index.html"]');
+        if (backHubLink) backHubLink.style.display = 'none';
 
         const navPill = clone.querySelector('#nav-timer-pill');
         if (navPill) navPill.style.display = 'none';
@@ -2776,6 +2793,11 @@
             : `<span class="rule-banner-warn">&#9888; Günlük Limit Aşıldı: ${limitInfo.normalCount} Ders${limitInfo.prakCount > 0 ? ` + ${limitInfo.prakCount} Pr.` : ''}</span>`
           );
 
+      const dayEt3MmetConflict = !checkEt3MmetRule(allDayBlocks).ok;
+      const et3MmetBadgeHtml = dayEt3MmetConflict
+        ? `<span class="rule-banner-warn">&#9888; ET 3 ≠ MMET Kural İhlali: ${selDay} gününde ikisi bir arada!</span>`
+        : '';
+
       const dayPillsHtml = DAYS_ORDER.map(d => {
         const hrs = stats.days[d] || 0;
         const cnt = stats.dayBlocksCount[d] || 0;
@@ -2894,6 +2916,7 @@
             </div>
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
               ${limitBadgeHtml}
+              ${et3MmetBadgeHtml}
               ${homaStatusHtml}
               <button type="button" class="btn btn-primary btn-sm" id="btn-dp-add-block">+ 2s Blok Ekle</button>
             </div>
@@ -3030,6 +3053,7 @@
             const hasLab = !!stats.dayLab[day];
             const isForbidden = isHoma3ForbiddenDay(day);
             const hasHomaViolation = dayBlocks.some(b => isHoma3Text(b.ders) && isForbidden);
+            const hasEt3MmetViolation = et3MmetCheck.conflictDays.includes(day);
             const dLimit = limitCheck.byDay[day];
 
             return `
@@ -3039,6 +3063,7 @@
                     <strong style="font-size:0.95rem;">${day}</strong>
                     ${hasLab ? '<span class="badge badge-lab">+2s Lab</span>' : ''}
                     ${dLimit && dLimit.totalCount > 0 ? `<span class="badge ${dLimit.ok ? 'badge-bos' : 'badge-alttan'}" style="font-size:0.67rem;">${dLimit.normalCount} ders${dLimit.prakCount > 0 ? ` + ${dLimit.prakCount} Pr.` : ''}</span>` : ''}
+                    ${hasEt3MmetViolation ? '<span class="badge badge-alttan">ET 3 ≠ MMET İHLAL</span>' : ''}
                     ${hasHomaViolation ? '<span class="badge badge-alttan">HÖMA 3 UYARI</span>' : (isForbidden ? '<span class="badge badge-bos" style="font-size:0.67rem;">HÖMA 3 Yok</span>' : '')}
                   </div>
                   <span class="badge ${hrs > 0 ? 'badge-done' : 'badge-bos'}">
@@ -3116,6 +3141,7 @@
                 Tamamlanan: <strong>${fmtNum(stats.completedHours, 1)} / ${fmtNum(stats.totalHours, 1)} s</strong> (${stats.completedBlocks}/${stats.totalBlocks} blok &bull; %${fmtNum(pct, 1)})
                 &bull; ${limitCheck.ok ? '<strong style="color:var(--badge-done-fg);">Günlük Limit: Maks. 2 Ders (+Pr. 3) &#10003;</strong>' : `<strong style="color:var(--badge-alttan-fg);">Günlük Limit İhlali: ${limitCheck.violations.length} gün!</strong>`}
                 &bull; ${homaCheck.ok ? '<strong style="color:var(--badge-done-fg);">HÖMA 3: Pzt–Çar &#10003;</strong>' : `<strong style="color:var(--badge-alttan-fg);">HÖMA 3 Uyarısı: ${homaCheck.violations.length} ihlal!</strong>`}
+                &bull; ${et3MmetCheck.ok ? '<strong style="color:var(--badge-done-fg);">ET 3 ≠ MMET &#10003;</strong>' : `<strong style="color:var(--badge-alttan-fg);">ET 3 + MMET Çakışması: ${et3MmetCheck.conflictDays.join(', ')}!</strong>`}
               </p>
             </div>
             <div class="toolbar-group">
@@ -3198,6 +3224,13 @@
       const isInitialNonStudy = b.kategori === 'Sabit Lab' || b.kategori === 'Boş / Tampon Gün';
 
       const checkWarningDisplay = (dersVal, gunVal) => (isHoma3Text(dersVal) && isHoma3ForbiddenDay(gunVal));
+      const checkEt3MmetModalConflict = (dersVal, gunVal, sureVal) => {
+        if ((parseFloat(sureVal) || 0) <= 0) return false;
+        const sim = state.weeklyBlocks
+          .filter(x => !isEdit || x.id !== existingBlock.id)
+          .concat([{ gun: gunVal, ders: dersVal, sure: parseFloat(sureVal) || 0 }]);
+        return !checkEt3MmetRule(sim).ok;
+      };
       const checkLimitCandidate = (gunVal, dersVal, katVal, sureVal) => {
         return wouldExceedDailyLimit(
           gunVal,
@@ -3206,6 +3239,7 @@
         );
       };
       const initLimitCheck = checkLimitCandidate(b.gun, b.ders || 'Ders', b.kategori, b.sure);
+      const initEt3MmetConflict = checkEt3MmetModalConflict(b.ders, b.gun, b.sure);
 
       openModal(
         isEdit ? '2 Saatlik Bloğu Düzenle' : 'Yeni 2 Saatlik Blok Ekle',
@@ -3228,6 +3262,9 @@
           </div>
           <div id="homa-rule-modal-warn" class="danger-box" style="display:${checkWarningDisplay(b.ders, b.gun) ? 'block' : 'none'};">
             &#9888; <strong>HÖMA 3 Kuralı Uyarısı:</strong> HÖMA 3 yalnızca <strong>Perşembe öncesi (Pazartesi, Salı, Çarşamba)</strong> çalışılmalıdır! Perşembe–Pazar günlerine HÖMA 3 eklemen önerilmez.
+          </div>
+          <div id="et3-mmet-modal-warn" class="danger-box" style="display:${initEt3MmetConflict ? 'block' : 'none'};">
+            &#9888; <strong>ET 3 ≠ MMET Kuralı Uyarısı:</strong> Seçili günde hem <strong>ET 3</strong> hem <strong>MMET</strong> bulunuyor. Bu iki dersin aynı günde olmaması önerilir.
           </div>
           <div id="daily-limit-modal-warn" class="danger-box" style="display:${initLimitCheck.exceeded ? 'block' : 'none'};">
             &#9888; <strong>Günlük Limit Kuralı:</strong> Her günde en fazla <strong>2 ders</strong> yer alabilir. Yalnızca o günde <strong>Praktikum</strong> varsa toplam en fazla <strong>3</strong> olabilir (normal ders yine 2'yi geçemez).
@@ -3325,11 +3362,13 @@
       const sureInp = document.getElementById('m-wb-sure');
       const metotSel = document.getElementById('m-wb-metot');
       const warnBox = document.getElementById('homa-rule-modal-warn');
+      const et3MmetWarnBox = document.getElementById('et3-mmet-modal-warn');
       const limitWarnBox = document.getElementById('daily-limit-modal-warn');
       const syncWarn = () => {
         if (warnBox) warnBox.style.display = checkWarningDisplay(dersInp.value, gunSel.value) ? 'block' : 'none';
         const katVal = katSel ? katSel.value : 'Alttan Ders';
         const sureVal = sureInp ? sureInp.value : 2;
+        if (et3MmetWarnBox) et3MmetWarnBox.style.display = checkEt3MmetModalConflict(dersInp.value, gunSel.value, sureVal) ? 'block' : 'none';
         if (metotSel) {
           metotSel.disabled = (katVal === 'Sabit Lab' || katVal === 'Boş / Tampon Gün');
         }
@@ -3533,7 +3572,11 @@
     function renderDashboard() {
       const stats = computeWeeklyStats();
       const homaCheck = checkHoma3Rule();
+      const et3MmetCheck = checkEt3MmetRule();
       const limitCheck = checkDailyLimitRule();
+      const homaBlocks = state.weeklyBlocks.filter(b => isHoma3Text(b.ders) && Number(b.sure) > 0);
+      const homaHours = homaBlocks.reduce((s, b) => s + (Number(b.sure) || 0), 0);
+      const allRulesOk = homaCheck.ok && limitCheck.ok && et3MmetCheck.ok;
       const alerts = findConsecutiveExamAlerts();
 
       const upcomingExams = state.exams
@@ -3693,15 +3736,15 @@
             <div class="kpi-foot">${top5.length ? `En yakın: <strong>${top5[0].pr.days === 0 ? 'BUGÜN!' : top5[0].pr.days + ' gün'}</strong> (${escapeHtml(top5[0].ex.ders)})` : 'Yaklaşan sınav yok'}</div>
           </div>
 
-          <div class="kpi-card" style="--kpi-accent:${homaCheck.ok && limitCheck.ok ? '#16A34A' : '#E11D48'};">
+          <div class="kpi-card" style="--kpi-accent:${allRulesOk ? '#16A34A' : '#E11D48'};">
             <div class="kpi-label">
               <span>Program Kuralları</span>
-              <span class="badge ${homaCheck.ok && limitCheck.ok ? 'badge-done' : 'badge-alttan'}">${homaCheck.ok && limitCheck.ok ? 'Uygun' : 'İhlal'}</span>
+              <span class="badge ${allRulesOk ? 'badge-done' : 'badge-alttan'}">${allRulesOk ? 'Uygun' : 'İhlal'}</span>
             </div>
             <div class="kpi-value-row">
-              <span class="kpi-value">${homaCheck.ok && limitCheck.ok ? 'Maks. 2 + Pr. ✓' : 'Kontrol Gerekli'}</span>
+              <span class="kpi-value">${allRulesOk ? 'Maks. 2 + Pr. ✓' : 'Kontrol Gerekli'}</span>
             </div>
-            <div class="kpi-foot">${homaCheck.ok ? 'HÖMA 3: Pzt–Çar (3 × 2s = 6s)' : `${homaCheck.violations.length} HÖMA 3 ihlali`} &bull; ${limitCheck.ok ? 'Tüm günler limit içinde' : `${limitCheck.violations.length} gün limit dışı`}</div>
+            <div class="kpi-foot">${homaCheck.ok ? `HÖMA 3: Pzt–Çar (${homaBlocks.length} blok · ${fmtNum(homaHours, 1)}s)` : `${homaCheck.violations.length} HÖMA 3 ihlali`} &bull; ${et3MmetCheck.ok ? 'ET 3 ≠ MMET ✓' : `ET3+MMET: ${et3MmetCheck.conflictDays.join(', ')}`} &bull; ${limitCheck.ok ? 'Limit ✓' : `${limitCheck.violations.length} gün limit dışı`}</div>
           </div>
         </section>
 
@@ -4358,6 +4401,7 @@
           osc.start(t0);
           osc.stop(t0 + 0.58);
         });
+        setTimeout(() => { try { ctx.close(); } catch (e) {} }, 1500);
       } catch (e) {
         console.warn('Audio chime skipped:', e);
       }
@@ -4401,7 +4445,10 @@
             if (activeTab === 'timer') renderActiveTab();
           } else {
             pauseTimer();
-            showToast('2 saatlik odak oturumu tamamlandı! Bugünkü Takibe İşle butonuna basabilirsin.', 'success');
+            const doneMsg = timer.presetMode === 'pomo25'
+              ? 'Pomodoro oturumu (25+5 dk) tamamlandı! Bugünkü Takibe İşle butonuna basabilirsin.'
+              : 'Odak oturumu tamamlandı! Bugünkü Takibe İşle butonuna basabilirsin.';
+            showToast(doneMsg, 'success');
           }
         }
       }
@@ -4485,7 +4532,9 @@
       }
       const dashOffset = (circ * (1 - Math.min(1, Math.max(0, ratio)))).toFixed(2);
       const elapsedHrs = Math.round((timer.elapsedStudySeconds / 3600) * 4) / 4;
-      const defaultSaveHrs = elapsedHrs >= 0.25 ? elapsedHrs : (selectedBlock ? Number(selectedBlock.sure) : 2.0);
+      const defaultSaveHrs = timer.elapsedStudySeconds > 0
+        ? Math.max(0.25, elapsedHrs)
+        : (selectedBlock ? Number(selectedBlock.sure) : 2.0);
       const recentSessions = (state.timerSessions || []).slice(0, 6);
 
       return `
@@ -4886,9 +4935,29 @@
       });
     }
 
+    function syncPlannerHeaderHeight() {
+      const hdr = document.querySelector('.app-header');
+      if (!hdr) return;
+      const h = Math.ceil(hdr.getBoundingClientRect().height);
+      if (h > 0) document.documentElement.style.setProperty('--planner-header-h', `${h}px`);
+    }
+
     function init() {
       loadState();
       applyTheme();
+      syncPlannerHeaderHeight();
+      window.addEventListener('resize', syncPlannerHeaderHeight);
+      if (window.ResizeObserver) {
+        const hdr = document.querySelector('.app-header');
+        if (hdr) new window.ResizeObserver(syncPlannerHeaderHeight).observe(hdr);
+      }
+      window.addEventListener('storage', (ev) => {
+        if (!ev) return;
+        if (ev.key === HUB_THEME_KEY && (ev.newValue === 'dark' || ev.newValue === 'light')) {
+          state.theme = ev.newValue;
+          applyTheme();
+        }
+      });
       bindGlobalEvents();
       initPwaSupport();
       renderActiveTab();

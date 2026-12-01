@@ -1110,7 +1110,7 @@ window.UEBUNG_SECTIONS['sec-u-kap1'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sabit zaman ötelemeleri (\(t \pm 2\)) zamanla değişmezliği ASLA bozmaz; yalnızca zamanı çarpan/ters çeviren (\(s(-t)\), \(s(t/3)\)) işlemler zamanla değişmezliği bozar!</div>
     </div>
 
-    <div class="step-item" data-step-title="Adım 8 — Şık h): g(t) = ∫_{-∞}^{t} s(τ) dτ (İntegralleyici)">
+    <div class="step-item" data-step-title="Adım 8 — Şık h): g(t) = ∫(-∞)^(t) s(τ) dτ (İntegralleyici)">
       <p><strong>Doğrusallık:</strong> İntegral doğrusal bir operatördür:</p>
       \[ \operatorname{Tr}\left\{\sum_{i} a_i s_i(t)\right\} = \int_{-\infty}^{t} \sum_{i} a_i s_i(\tau)\,d\tau = \sum_{i} a_i \int_{-\infty}^{t} s_i(\tau)\,d\tau = \sum_{i} a_i g_i(t) \implies \textbf{linear} \]
       <p><strong>Zamanla Değişmezlik (Değişken Değiştirme ile Kesin Kanıt!):</strong> Ötelenmiş giriş \(s(t - t_0)\) sisteme girince:</p>
@@ -1476,7 +1476,7 @@ window.UEBUNG_SECTIONS['sec-u-kap1'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İki birim dikdörtgenin konvolüsyonunun birim üçgen \(\Lambda(t)\) verdiğini sıfırdan kanıtladık; bu sonuç tüm ET3 dersi (ve Fourier dönüşümü) boyunca en temel yapı taşlarından biridir!</div>
     </div>
 
-    <div class="step-item" data-step-title="Adım 3 — Şık c): g(t) = [ε(t) e^{−t}] ∗ [ε(t) e^{−t}]">
+    <div class="step-item" data-step-title="Adım 3 — Şık c): g(t) = [ε(t) e^(−t)] ∗ [ε(t) e^(−t)]">
       <p>Tanımı eksiksiz yazalım:</p>
       \[ g(t) = \int_{-\infty}^{\infty} \varepsilon(\tau)\,e^{-\tau} \cdot \varepsilon(t - \tau)\,e^{-(t - \tau)}\,d\tau \]
       <p>Önce iki basamağın aynı anda \(1\) olduğu bölgeyi bulalım:</p>

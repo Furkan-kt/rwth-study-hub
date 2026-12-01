@@ -137,7 +137,7 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
 
   <!-- SVG 1: General Bandpass -> Analytic H_+ -> Equivalent Lowpass H_T Bridge -->
   <div class="diagram-box">
-    <svg id="k5-br-svg" viewBox="0 0 860 270" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bandpass sistemden analitik spektrum ve eşdeğer alçak geçiren sisteme 3 adımlı dönüşüm">
+    <svg id="k5-br-svg" viewBox="0 0 860 270" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bandpass sistemden analitik spektrum ve eşdeğer alçak geçiren sisteme 3 adımlı dönüşüm">
       <defs>
         <marker id="k5-br-arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -376,7 +376,7 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
 
   <!-- SVG 2: Echo Feedback Block Diagram + FIR Inverse Cancellation + Impulse Train -->
   <div class="diagram-box">
-    <svg id="k5-51-svg" viewBox="0 0 860 300" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 5.1 yankı geri besleme bloğu, FIR ters sistem blok şeması ve dürtü yanıtı">
+    <svg id="k5-51-svg" viewBox="0 0 860 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 5.1 yankı geri besleme bloğu, FIR ters sistem blok şeması ve dürtü yanıtı">
       <defs>
         <marker id="k5-51-arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--rwth-blue)"/>
@@ -751,7 +751,7 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
 
   <!-- SVG 3: Two Shifted Triangles and Their Sum h(t) for Aufgabe 5.3 -->
   <div class="diagram-box">
-    <svg id="k5-53-svg" viewBox="0 0 840 275" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 5.3 iki kaydırılmış üçgen ve toplam dürtü yanıtı h(t) grafiği">
+    <svg id="k5-53-svg" viewBox="0 0 840 275" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 5.3 iki kaydırılmış üçgen ve toplam dürtü yanıtı h(t) grafiği">
       <defs>
         <marker id="k5-53-arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -1048,7 +1048,7 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
 
   <!-- SVG 4: Ideal TP Spectrum & All 4 Inputs Overlay (Aufgabe 5.5) -->
   <div class="diagram-box">
-    <svg id="k5-55-svg" viewBox="0 0 860 272" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 5.5 ideal alçak geçiren filtre spektrumu ve 4 farklı girişin spektrum karşılaştırması">
+    <svg id="k5-55-svg" viewBox="0 0 860 272" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 5.5 ideal alçak geçiren filtre spektrumu ve 4 farklı girişin spektrum karşılaştırması">
       <defs>
         <marker id="k5-55-arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -1336,7 +1336,7 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
 
   <!-- SVG 5: Aufgabe 5.6 Bandpass H(f) -> Analytic H_+(f) -> Equivalent TP H_T(f) Visual Transformation -->
   <div class="diagram-box">
-    <svg id="k5-56-svg" viewBox="0 0 860 365" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 5.6 ideal bandpass H(f), Dirac tarağı 5 &lt; F &lt; 7 penceresi, H_+(f) ve H_T(f) dönüşüm diyagramı">
+    <svg id="k5-56-svg" viewBox="0 0 860 365" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 5.6 ideal bandpass H(f), Dirac tarağı 5 &lt; F &lt; 7 penceresi, H_+(f) ve H_T(f) dönüşüm diyagramı">
       <defs>
         <marker id="k5-56-arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>

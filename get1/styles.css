@@ -438,8 +438,9 @@ details.solution .sol-body {
 }
 .diagram-box svg { max-width: 100%; height: auto; display: inline-block; }
 .diagram-caption {
-  font-size: 12.5px; color: #4b5d78; margin-top: 8px; text-align: center; font-style: italic;
+  font-size: 12.5px; color: var(--text-muted); margin-top: 8px; text-align: center; font-style: italic;
 }
+.diagram-box .diagram-caption { color: #4b5d78; }
 
 .interactive-panel {
   background: var(--surface-alt);

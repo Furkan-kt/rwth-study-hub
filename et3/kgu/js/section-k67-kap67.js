@@ -159,7 +159,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
 
   <!-- ZİHİN HARİTASI SVG (BONUS SVG) -->
   <div class="diagram-box">
-    <svg id="k67-svg-bridge" viewBox="0 0 860 278" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kapitel 6 ve 7 Korrelation, Wiener-Lee ve Stochastik Görsel Zihin Haritası">
+    <svg id="k67-svg-bridge" viewBox="0 0 860 278" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kapitel 6 ve 7 Korrelation, Wiener-Lee ve Stochastik Görsel Zihin Haritası">
       <defs>
         <marker id="k67-b-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--rwth-blue)" />
@@ -488,7 +488,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
 
   <!-- SVG 1: Aufgabe 6.2 AKF & ESD -->
   <div class="diagram-box">
-    <svg id="k67-svg-6-2" viewBox="0 0 820 245" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 6.2 Çift Dirac darbesinin AKF ve ESD grafikleri">
+    <svg id="k67-svg-6-2" viewBox="0 0 820 245" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 6.2 Çift Dirac darbesinin AKF ve ESD grafikleri">
       <defs>
         <marker id="k67-62-arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)" />
@@ -830,7 +830,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(\Lambda(2x)\) argümanındaki \(2\) çarpanı üçgeni yatayda yarı yarıya sıkıştırdığı (taban \([-1,1]\)’den \([-0{,}5, 0{,}5]\)’e indiği) için, toplam alanın \(1\) kalması adına yüksekliğin iki katına (\(a = 2\)) çıkması gerektiğini hem integral hem üçgen alanıyla kanıtladık.</div>
     </div>
 
-    <div class="step-item" data-step-title="Adım 2 (b): Parçalı CDF P_s(x) = ∫_{-∞}^x p_s(ξ) dξ hesabını 4 bölgede yap">
+    <div class="step-item" data-step-title="Adım 2 (b): Parçalı CDF P_s(x) = ∫(-∞)^x p_s(ξ) dξ hesabını 4 bölgede yap">
       <p>Kümülatif dağılım fonksiyonu \(P_s(x) = \int_{-\infty}^{x} p_s(\xi)\,\mathrm{d}\xi\)’yi \(p_s\)’nin kırılma noktalarına göre 4 ayrı bölgede satır satır hesaplayalım (entegrasyon değişkenini üst sınır \(x\) ile karışmaması için \(\xi\) seçiyoruz):</p>
       <p><strong>Bölge 1 (\(-\infty < x \le -0{,}5\)):</strong> Bu aralıkta \(p_s(\xi) = 0\) olduğundan \(P_s(x) = 0\).</p>
       <p><strong>Bölge 2 (\(-0{,}5 < x \le 0\)):</strong></p>
@@ -904,7 +904,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
 
   <!-- SVG 2: Aufgabe 6.4 PDF & CDF -->
   <div class="diagram-box">
-    <svg id="k67-svg-6-4" viewBox="0 0 820 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 6.4 Üçgen PDF p_s(x) = 2Λ(2x) ve S-eğrisi CDF P_s(x)">
+    <svg id="k67-svg-6-4" viewBox="0 0 820 250" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 6.4 Üçgen PDF p_s(x) = 2Λ(2x) ve S-eğrisi CDF P_s(x)">
       <defs>
         <marker id="k67-64-arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)" />
@@ -1113,7 +1113,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
 
   <!-- SVG 3: Aufgabe 6.5 Uniform * Uniform = Trapezoid -->
   <div class="diagram-box">
-    <svg id="k67-svg-6-5" viewBox="0 0 820 338" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 6.5c İki düzgün PDF’nin konvolüsyonu ile oluşan yamuk p_f(x)">
+    <svg id="k67-svg-6-5" viewBox="0 0 820 338" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 6.5c İki düzgün PDF’nin konvolüsyonu ile oluşan yamuk p_f(x)">
       <defs>
         <marker id="k67-65-arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)" />
@@ -1284,7 +1284,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
 
   <!-- SVG 4: Aufgabe 6.6 NRZ waveform, CDF, Equal PDF, Biased PDF -->
   <div class="diagram-box">
-    <svg id="k67-svg-6-6" viewBox="0 0 820 356" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 6.6 NRZ gerçekleşme, basamaklı CDF, eşit ve yanlı Dirac PDF grafikleri">
+    <svg id="k67-svg-6-6" viewBox="0 0 820 356" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 6.6 NRZ gerçekleşme, basamaklı CDF, eşit ve yanlı Dirac PDF grafikleri">
       <defs>
         <marker id="k67-66-arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)" />
@@ -1540,7 +1540,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
 
   <!-- SVG 5: Aufgabe 6.7 Input AKF & Output 3-peak Gaussian Autocovariance -->
   <div class="diagram-box">
-    <svg id="k67-svg-6-7" viewBox="0 0 820 252" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 6.7 Giriş Gauss AKF ve yankı çıkışı 3-tepeli Gauss oto-kovaryansı">
+    <svg id="k67-svg-6-7" viewBox="0 0 820 252" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 6.7 Giriş Gauss AKF ve yankı çıkışı 3-tepeli Gauss oto-kovaryansı">
       <defs>
         <marker id="k67-67-arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)" />

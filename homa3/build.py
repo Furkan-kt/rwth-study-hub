@@ -3,7 +3,7 @@ import os
 import re
 import sys
 
-root = r'C:\Users\hp victus\.gemini\antigravity\scratch\rwth-study-hub\homa3'
+root = os.path.dirname(os.path.abspath(__file__))
 shared_math_css_path = os.path.normpath(os.path.join(root, '..', 'shared', 'math.css'))
 shared_study_ui_css_path = os.path.normpath(os.path.join(root, '..', 'shared', 'study-ui.css'))
 brand_icon_svg_path = os.path.normpath(os.path.join(root, '..', 'assets', 'icon.svg'))

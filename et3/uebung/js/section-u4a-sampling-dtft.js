@@ -110,7 +110,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
 
   <h3>4) Kapitel 4A Görsel Zihin Haritası (4 Soru Tipi Bağlantısı)</h3>
   <div class="diagram-box">
-    <svg id="u4a-svg-mindmap" viewBox="0 0 820 215" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kapitel 4A Zihin Haritası">
+    <svg id="u4a-svg-mindmap" viewBox="0 0 820 215" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kapitel 4A Zihin Haritası">
       <rect x="6" y="6" width="808" height="203" rx="12" fill="var(--surface-alt)" stroke="var(--border)" />
       <!-- Arrows between boxes -->
       <line x1="196" y1="106" x2="218" y2="106" stroke="var(--rwth-blue)" stroke-width="2.2" />
@@ -249,7 +249,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4a-svg-4-1" viewBox="0 0 760 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.1 Zamanla Değişkenlik İspatı">
+    <svg id="u4a-svg-4-1" viewBox="0 0 760 190" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.1 Zamanla Değişkenlik İspatı">
       <rect x="6" y="6" width="364" height="178" rx="10" fill="var(--surface-alt)" stroke="var(--border)" />
       <text x="188" y="26" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent-red)">Yol 1: s(t − 0.5)·m(t) — Tamamen SIFIR!</text>
       <line x1="26" y1="112" x2="352" y2="112" stroke="var(--text-muted)" stroke-width="1.3" />
@@ -380,7 +380,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
 
   <!-- 3 COLOR-CODED SPECTRUM SVGs FOR AUFGABE 4.2 -->
   <div class="diagram-box">
-    <svg id="u4a-svg-4-2" viewBox="0 0 780 450" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.2 Üç Örnekleme Hızı Spektrumları">
+    <svg id="u4a-svg-4-2" viewBox="0 0 780 450" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.2 Üç Örnekleme Hızı Spektrumları">
       <!-- Legend -->
       <rect x="8" y="6" width="764" height="30" rx="7" fill="var(--surface-alt)" stroke="var(--border)" />
       <circle cx="28" cy="21" r="5" fill="var(--rwth-blue)" /><text x="38" y="25" font-size="11" font-weight="700" fill="var(--rwth-blue)">n = 0 (özgün ±F)</text>
@@ -528,7 +528,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4a-svg-4-3" viewBox="0 0 780 265" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.3 Üçgen Spektrum ve Sonlu Eğimli Filtre">
+    <svg id="u4a-svg-4-3" viewBox="0 0 780 265" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.3 Üçgen Spektrum ve Sonlu Eğimli Filtre">
       <!-- Top Panel (a): Nyquist r_N = 2f_g -->
       <rect x="8" y="8" width="764" height="118" rx="9" fill="var(--surface-alt)" stroke="var(--border)" />
       <text x="22" y="26" font-size="12" font-weight="800" fill="var(--rwth-blue)">a) Nyquist Hızında Örnekleme: r_N = 2f_g = 8 kHz (Üçgenler uç uca değer, boşluk = 0)</text>
@@ -631,7 +631,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4a-svg-4-4" viewBox="0 0 780 280" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.4 Çift Nyquist Örneklemesi Spektrum ve Zaman İnterpolasyonu">
+    <svg id="u4a-svg-4-4" viewBox="0 0 780 280" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.4 Çift Nyquist Örneklemesi Spektrum ve Zaman İnterpolasyonu">
       <!-- Top Panel: Frequency Domain for 2r_N = 4f_g -->
       <rect x="8" y="8" width="764" height="122" rx="9" fill="var(--surface-alt)" stroke="var(--border)" />
       <text x="22" y="26" font-size="12" font-weight="800" fill="var(--rwth-blue)">b) Frekans Bölgesi (2r_N = 4f_g): Dikdörtgenler arası 2f_g boşluk ve H_Rek(f) = 1/(4f_g)</text>
@@ -762,7 +762,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4a-svg-4-5" viewBox="0 0 780 225" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.5 ZOH si Düşüşü ve Geri Besleme Denkleştirici Devresi">
+    <svg id="u4a-svg-4-5" viewBox="0 0 780 225" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.5 ZOH si Düşüşü ve Geri Besleme Denkleştirici Devresi">
       <!-- Left panel: si(pi f T) vs 1/si(pi f T) -->
       <rect x="8" y="8" width="350" height="208" rx="9" fill="var(--surface-alt)" stroke="var(--border)" />
       <text x="183" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--rwth-blue)">ZOH Düşüşü si(πfT) &amp; Denkleştirici 1/si(πfT)</text>
@@ -991,7 +991,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
 
   <!-- STEM PLOT SVG 1: Window + (a) through (e) -->
   <div class="diagram-box">
-    <svg id="u4a-svg-4-6-top" viewBox="0 0 780 315" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.6 Şıklar a–e Stem Grafikleri">
+    <svg id="u4a-svg-4-6-top" viewBox="0 0 780 315" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.6 Şıklar a–e Stem Grafikleri">
       <!-- Row 1: Panel 0 (window), Panel a, Panel b -->
       <!-- Panel 0: ε(n) & -ε(n-5) -->
       <rect x="8" y="8" width="248" height="144" rx="8" fill="var(--surface-alt)" stroke="var(--border)" />
@@ -1110,7 +1110,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
 
   <!-- STEM PLOT SVG 2: (f) through (j) -->
   <div class="diagram-box">
-    <svg id="u4a-svg-4-6-bot" viewBox="0 0 780 315" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.6 Şıklar f–j Stem Grafikleri">
+    <svg id="u4a-svg-4-6-bot" viewBox="0 0 780 315" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.6 Şıklar f–j Stem Grafikleri">
       <!-- Row 1: f, g, h -->
       <!-- Panel f: s(2n) -->
       <rect x="8" y="8" width="248" height="144" rx="8" fill="var(--surface-alt)" stroke="var(--border)" />
@@ -1272,7 +1272,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4a-svg-4-7" viewBox="0 0 780 285" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.7 İki Ayrık Dikdörtgenin Konvolüsyonu Yamuk">
+    <svg id="u4a-svg-4-7" viewBox="0 0 780 285" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.7 İki Ayrık Dikdörtgenin Konvolüsyonu Yamuk">
       <!-- Top Left: s1(m) M1=2 -->
       <rect x="8" y="8" width="290" height="106" rx="8" fill="var(--surface-alt)" stroke="var(--border)" />
       <text x="153" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--rwth-blue)">s₁(m) — M₁ = 2 (5 örnek: −2..+2)</text>
@@ -1411,7 +1411,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4a-svg-4-9" viewBox="0 0 740 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.9 g1(n) = g2(n) Stem Grafiği">
+    <svg id="u4a-svg-4-9" viewBox="0 0 740 190" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.9 g1(n) = g2(n) Stem Grafiği">
       <rect x="8" y="8" width="724" height="174" rx="9" fill="var(--surface-alt)" stroke="var(--border)" />
       <text x="370" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="var(--rwth-blue)">g₁(n) = g₂(n) = 2δ(n+3) + 4δ(n+2) + 2δ(n+1) + 2δ(n) − 2δ(n−2)</text>
       <line x1="70" y1="126" x2="670" y2="126" stroke="var(--text-muted)" stroke-width="1.4" />
@@ -1570,7 +1570,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4a-svg-4-8" viewBox="0 0 780 180" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.8 Gecikmeli Akümülatör Blok Şeması ve Cevapları">
+    <svg id="u4a-svg-4-8" viewBox="0 0 780 180" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.8 Gecikmeli Akümülatör Blok Şeması ve Cevapları">
       <!-- Panel 1: Block diagram -->
       <rect x="8" y="8" width="256" height="164" rx="8" fill="var(--surface-alt)" stroke="var(--border)" />
       <text x="136" y="26" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--rwth-blue)">Blok Şema: g(n) = s(n−1) + g(n−1)</text>
@@ -1705,7 +1705,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4a-svg-4-10" viewBox="0 0 780 185" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.10 Ters FIR Filtresi ve IIR Filtresi Blok Şemaları">
+    <svg id="u4a-svg-4-10" viewBox="0 0 780 185" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.10 Ters FIR Filtresi ve IIR Filtresi Blok Şemaları">
       <!-- Left: b) FIR inverse filter h1(n) -->
       <rect x="8" y="8" width="374" height="168" rx="9" fill="var(--surface-alt)" stroke="var(--border)" />
       <text x="195" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--accent-cyan)">b) Ters Filtre h₁(n) = δ(n) − (1/5)δ(n − 1) (FIR)</text>
@@ -1869,7 +1869,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4a-svg-4-12" viewBox="0 0 780 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.12 FIR+IIR Blok Şeması ve Kararsız İmpuls Cevabı">
+    <svg id="u4a-svg-4-12" viewBox="0 0 780 220" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.12 FIR+IIR Blok Şeması ve Kararsız İmpuls Cevabı">
       <!-- Left: FIR + IIR Cascade Block Diagram (matching PDF S. 59) -->
       <rect x="8" y="8" width="510" height="204" rx="9" fill="var(--surface-alt)" stroke="var(--border)" />
       <text x="263" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--rwth-blue)">a) Ayrık Filtre Yapısı: FIR Kısım (sol) + IIR Kısım (sağ)</text>
@@ -2141,7 +2141,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
 
   <!-- SVG FOR 4.13(e): a^|n| and its periodic DTFT -->
   <div class="diagram-box">
-    <svg id="u4a-svg-4-13e" viewBox="0 0 780 205" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.13e Çift Taraflı Üstel Dizi ve Periyodik DTFT Spektrumu">
+    <svg id="u4a-svg-4-13e" viewBox="0 0 780 205" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.13e Çift Taraflı Üstel Dizi ve Periyodik DTFT Spektrumu">
       <!-- Left: s(n) = (0.5)^|n| -->
       <rect x="8" y="8" width="350" height="188" rx="9" fill="var(--surface-alt)" stroke="var(--border)" />
       <text x="183" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--rwth-blue)">4.13(e) Zaman Bölgesi: s(n) = (0.5)^|n| (Çift &amp; Reel)</text>

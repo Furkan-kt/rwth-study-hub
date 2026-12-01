@@ -49,8 +49,10 @@
       btn.classList.toggle('done', doneSet.has(btn.dataset.sec));
     });
     document.querySelectorAll('.done-toggle[data-done]').forEach((btn) => {
+      if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent.replace(/^[☑☐✓]\s*/, '').trim() || 'Tamamlandı';
       const isDone = doneSet.has(btn.dataset.done);
       btn.classList.toggle('checked', isDone);
+      btn.textContent = (isDone ? '☑ ' : '☐ ') + btn.dataset.origLabel;
     });
   }
 
@@ -172,13 +174,27 @@
     if (navSearch) {
       navSearch.addEventListener('input', () => {
         const q = navSearch.value.trim().toLowerCase();
-        document.querySelectorAll('.nav-item[data-sec]').forEach((btn) => {
-          const secEl = document.getElementById(btn.dataset.sec);
-          const hay = (btn.textContent + ' ' + (secEl ? secEl.textContent : '')).toLowerCase();
-          btn.style.display = (!q || hay.includes(q)) ? '' : 'none';
+        document.querySelectorAll('.nav-group').forEach((grp) => {
+          let visible = 0;
+          grp.querySelectorAll('.nav-item[data-sec]').forEach((btn) => {
+            const secEl = document.getElementById(btn.dataset.sec);
+            const hay = (btn.textContent + ' ' + (secEl ? secEl.textContent : '')).toLowerCase();
+            const show = !q || hay.includes(q);
+            btn.style.display = show ? '' : 'none';
+            if (show) visible++;
+          });
+          grp.style.display = visible > 0 ? '' : 'none';
         });
       });
     }
+
+    window.addEventListener('storage', (ev) => {
+      if (!ev || ev.key !== THEME_KEY) return;
+      const nextDark = ev.newValue === 'dark';
+      document.documentElement.classList.toggle('dark', nextDark);
+      document.body.classList.toggle('dark', nextDark);
+      syncThemeBtn();
+    });
 
     const abbrFilter = document.getElementById('abbrFilter');
     if (abbrFilter) {
@@ -251,31 +267,50 @@
 
   /* ---------- 5. GERMAN TERM TOOLTIPS ---------- */
   function initDeTooltips() {
+    const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     let pop = null;
+    let activeEl = null;
+    let pinned = false;
     function closePop() {
       if (pop) { pop.remove(); pop = null; }
-      document.querySelectorAll('.de-term.active').forEach((el) => el.classList.remove('active'));
+      if (activeEl) { activeEl.classList.remove('active'); activeEl = null; }
+      pinned = false;
     }
+    function showPop(term, pin) {
+      const tr = term.dataset.tr;
+      if (!tr) return;
+      closePop();
+      activeEl = term;
+      pinned = !!pin;
+      term.classList.add('active');
+      pop = document.createElement('div');
+      pop.className = 'de-popover';
+      pop.innerHTML = `<strong>DE · ${esc(term.textContent.trim())}</strong><span>${esc(tr)}</span>`;
+      document.body.appendChild(pop);
+      const r = term.getBoundingClientRect();
+      const top = r.top - pop.offsetHeight - 8 < 68 ? Math.min(window.innerHeight - pop.offsetHeight - 12, r.bottom + 8) : r.top - pop.offsetHeight - 8;
+      const left = Math.max(10, Math.min(window.innerWidth - pop.offsetWidth - 12, r.left));
+      pop.style.top = `${Math.max(10, top)}px`;
+      pop.style.left = `${left}px`;
+    }
+    document.body.addEventListener('mouseover', (e) => {
+      const term = e.target.closest('.de-term[data-tr]');
+      if (term && !pinned) showPop(term, false);
+    });
+    document.body.addEventListener('mouseout', (e) => {
+      const term = e.target.closest('.de-term[data-tr]');
+      if (term && !pinned && (!pop || !pop.contains(e.relatedTarget))) closePop();
+    });
     document.addEventListener('click', (e) => {
       const term = e.target.closest('.de-term[data-tr]');
       if (!term) {
         if (pop && !e.target.closest('.de-popover')) closePop();
         return;
       }
-      const already = term.classList.contains('active');
-      closePop();
-      if (already) return;
-      term.classList.add('active');
-      pop = document.createElement('div');
-      pop.className = 'de-popover';
-      pop.innerHTML = `<strong>DE · ${term.textContent}</strong><span>${term.dataset.tr}</span>`;
-      document.body.appendChild(pop);
-      const r = term.getBoundingClientRect();
-      const top = Math.min(window.innerHeight - pop.offsetHeight - 12, r.bottom + 8);
-      const left = Math.max(10, Math.min(window.innerWidth - pop.offsetWidth - 12, r.left));
-      pop.style.top = `${Math.max(10, top)}px`;
-      pop.style.left = `${left}px`;
+      if (pinned && activeEl === term) { closePop(); return; }
+      showPop(term, true);
     });
+    window.addEventListener('scroll', () => { if (pop) closePop(); }, { passive: true });
   }
 
   /* ---------- 6. LAB K1: KGÜ 1.8 TRAPEZ & KGÜ 1.10 IMPULSKAMM*Λ ---------- */

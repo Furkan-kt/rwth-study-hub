@@ -105,9 +105,6 @@
       var qTopic = params.get('topic') || '';
       if (qTopic && topicMap[qTopic]) {
         state.topic = qTopic;
-        if (state.course === 'all') {
-          state.course = topicMap[qTopic].course;
-        }
       }
     } catch (e) {}
 
@@ -299,7 +296,30 @@
       if (nextCourse === state.course) return;
       state.course = nextCourse;
       state.topic = 'all';
-      renderAll();
+      function applyHashRecipe() {
+      var h = (window.location.hash || '').replace(/^#/, '');
+      if (!h) return;
+      var target = document.getElementById(h);
+      if (!target) {
+        var found = data.recipes.find(function (r) { return r.id === h; });
+        if (found) {
+          state.course = 'all';
+          state.topic = 'all';
+          renderAll();
+          target = document.getElementById(h);
+        }
+      }
+      if (target && target.tagName === 'DETAILS') {
+        target.open = true;
+        setTimeout(function () {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 40);
+      }
+    }
+
+    renderAll();
+    applyHashRecipe();
+    window.addEventListener('hashchange', applyHashRecipe);
     });
 
     selectEl.addEventListener('change', function () {
@@ -319,7 +339,30 @@
       syncUrl();
     });
 
+    function applyHashRecipe() {
+      var h = (window.location.hash || '').replace(/^#/, '');
+      if (!h) return;
+      var target = document.getElementById(h);
+      if (!target) {
+        var found = data.recipes.find(function (r) { return r.id === h; });
+        if (found) {
+          state.course = 'all';
+          state.topic = 'all';
+          renderAll();
+          target = document.getElementById(h);
+        }
+      }
+      if (target && target.tagName === 'DETAILS') {
+        target.open = true;
+        setTimeout(function () {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 40);
+      }
+    }
+
     renderAll();
+    applyHashRecipe();
+    window.addEventListener('hashchange', applyHashRecipe);
   }
 
   document.addEventListener('DOMContentLoaded', function () {

@@ -1794,6 +1794,10 @@ body {
   transition: none;
 }
 
+[id] {
+  scroll-margin-top: calc(var(--header-h, 60px) + 16px);
+}
+
 /* Crisp 1.5px stroke inline icons */
 .ui-icon {
   width: 15px;
@@ -2747,7 +2751,9 @@ html.notebook-mode .formula-box,
 html.notebook-mode .formula-card,
 html.notebook-mode .hint-panel,
 html.notebook-mode .practice-card,
-html.notebook-mode .recipe-body {
+html.notebook-mode .recipe-body,
+html.notebook-mode details.solution .sol-body,
+html.notebook-mode .step-card {
   background-color: var(--nb-paper) !important;
   background-image: radial-gradient(var(--nb-dot) 1.15px, transparent 1.15px);
   background-size: 22px 22px;
@@ -2790,6 +2796,10 @@ html.notebook-mode .plaus-box li,
 html.notebook-mode .plaus-tip,
 html.notebook-mode .intuition-box p,
 html.notebook-mode .intuition-box li,
+html.notebook-mode details.solution .sol-body p,
+html.notebook-mode details.solution .sol-body li,
+html.notebook-mode .step-card p,
+html.notebook-mode .step-card li,
 html.notebook-mode .recipe-body .cue-text,
 html.notebook-mode .recipe-body .step-content,
 html.notebook-mode .recipe-body .check-row {
@@ -4358,7 +4368,7 @@ window.UEBUNG_SECTIONS['sec-u-kap1'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sabit zaman ötelemeleri (<span class="m-inline">t ± 2</span>) zamanla değişmezliği ASLA bozmaz; yalnızca zamanı çarpan/ters çeviren (<span class="m-inline">s(−t)</span>, <span class="m-inline">s(t/3)</span>) işlemler zamanla değişmezliği bozar!</div>
     </div>
 
-    <div class="step-item" data-step-title="Adım 8 — Şık h): g(t) = ∫_{-∞}^{t} s(τ) dτ (İntegralleyici)">
+    <div class="step-item" data-step-title="Adım 8 — Şık h): g(t) = ∫(-∞)^(t) s(τ) dτ (İntegralleyici)">
       <p><strong>Doğrusallık:</strong> İntegral doğrusal bir operatördür:</p>
       <div class="m-disp"> <span class="m-op">Tr</span>{<span class="m-bigop-stack"><span class="m-lim-top m-lim-empty">&nbsp;</span><span class="m-bigop-sym">∑</span><span class="m-lim-bot">i</span></span> a<sub>i</sub> s<sub>i</sub>(t)} = <span class="m-int-wrap"><span class="m-int-sym">∫</span><span class="m-subsup"><span class="m-sup">t</span><span class="m-sub">−∞</span></span></span> <span class="m-bigop-stack"><span class="m-lim-top m-lim-empty">&nbsp;</span><span class="m-bigop-sym">∑</span><span class="m-lim-bot">i</span></span> a<sub>i</sub> s<sub>i</sub>(τ)<span class="m-thsp"></span>dτ = <span class="m-bigop-stack"><span class="m-lim-top m-lim-empty">&nbsp;</span><span class="m-bigop-sym">∑</span><span class="m-lim-bot">i</span></span> a<sub>i</sub> <span class="m-int-wrap"><span class="m-int-sym">∫</span><span class="m-subsup"><span class="m-sup">t</span><span class="m-sub">−∞</span></span></span> s<sub>i</sub>(τ)<span class="m-thsp"></span>dτ = <span class="m-bigop-stack"><span class="m-lim-top m-lim-empty">&nbsp;</span><span class="m-bigop-sym">∑</span><span class="m-lim-bot">i</span></span> a<sub>i</sub> g<sub>i</sub>(t) ⟹ <strong>linear</strong> </div>
       <p><strong>Zamanla Değişmezlik (Değişken Değiştirme ile Kesin Kanıt!):</strong> Ötelenmiş giriş <span class="m-inline">s(t − t<sub>0</sub>)</span> sisteme girince:</p>
@@ -4724,7 +4734,7 @@ window.UEBUNG_SECTIONS['sec-u-kap1'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İki birim dikdörtgenin konvolüsyonunun birim üçgen <span class="m-inline">Λ(t)</span> verdiğini sıfırdan kanıtladık; bu sonuç tüm ET3 dersi (ve Fourier dönüşümü) boyunca en temel yapı taşlarından biridir!</div>
     </div>
 
-    <div class="step-item" data-step-title="Adım 3 — Şık c): g(t) = [ε(t) e^{−t}] ∗ [ε(t) e^{−t}]">
+    <div class="step-item" data-step-title="Adım 3 — Şık c): g(t) = [ε(t) e^(−t)] ∗ [ε(t) e^(−t)]">
       <p>Tanımı eksiksiz yazalım:</p>
       <div class="m-disp"> g(t) = <span class="m-int-wrap"><span class="m-int-sym">∫</span><span class="m-subsup"><span class="m-sup">∞</span><span class="m-sub">−∞</span></span></span> ε(τ)<span class="m-thsp"></span>e<sup>−τ</sup> <span class="m-cdot">·</span> ε(t − τ)<span class="m-thsp"></span>e<sup>−(t − τ)</sup><span class="m-thsp"></span>dτ </div>
       <p>Önce iki basamağın aynı anda <span class="m-inline">1</span> olduğu bölgeyi bulalım:</p>
@@ -10258,7 +10268,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
 
   <h3>4) Kapitel 4A Görsel Zihin Haritası (4 Soru Tipi Bağlantısı)</h3>
   <div class="diagram-box">
-    <svg id="u4a-svg-mindmap" viewBox="0 0 820 215" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kapitel 4A Zihin Haritası">
+    <svg id="u4a-svg-mindmap" viewBox="0 0 820 215" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kapitel 4A Zihin Haritası">
       <rect x="6" y="6" width="808" height="203" rx="12" fill="var(--surface-alt)" stroke="var(--border)" />
       <!-- Arrows between boxes -->
       <line x1="196" y1="106" x2="218" y2="106" stroke="var(--rwth-blue)" stroke-width="2.2" />
@@ -10393,7 +10403,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4a-svg-4-1" viewBox="0 0 760 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.1 Zamanla Değişkenlik İspatı">
+    <svg id="u4a-svg-4-1" viewBox="0 0 760 190" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.1 Zamanla Değişkenlik İspatı">
       <rect x="6" y="6" width="364" height="178" rx="10" fill="var(--surface-alt)" stroke="var(--border)" />
       <text x="188" y="26" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent-red)">Yol 1: s(t − 0.5)·m(t) — Tamamen SIFIR!</text>
       <line x1="26" y1="112" x2="352" y2="112" stroke="var(--text-muted)" stroke-width="1.3" />
@@ -10521,7 +10531,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
 
   <!-- 3 COLOR-CODED SPECTRUM SVGs FOR AUFGABE 4.2 -->
   <div class="diagram-box">
-    <svg id="u4a-svg-4-2" viewBox="0 0 780 450" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.2 Üç Örnekleme Hızı Spektrumları">
+    <svg id="u4a-svg-4-2" viewBox="0 0 780 450" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.2 Üç Örnekleme Hızı Spektrumları">
       <!-- Legend -->
       <rect x="8" y="6" width="764" height="30" rx="7" fill="var(--surface-alt)" stroke="var(--border)" />
       <circle cx="28" cy="21" r="5" fill="var(--rwth-blue)" /><text x="38" y="25" font-size="11" font-weight="700" fill="var(--rwth-blue)">n = 0 (özgün ±F)</text>
@@ -10669,7 +10679,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4a-svg-4-3" viewBox="0 0 780 265" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.3 Üçgen Spektrum ve Sonlu Eğimli Filtre">
+    <svg id="u4a-svg-4-3" viewBox="0 0 780 265" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.3 Üçgen Spektrum ve Sonlu Eğimli Filtre">
       <!-- Top Panel (a): Nyquist r_N = 2f_g -->
       <rect x="8" y="8" width="764" height="118" rx="9" fill="var(--surface-alt)" stroke="var(--border)" />
       <text x="22" y="26" font-size="12" font-weight="800" fill="var(--rwth-blue)">a) Nyquist Hızında Örnekleme: r_N = 2f_g = 8 kHz (Üçgenler uç uca değer, boşluk = 0)</text>
@@ -10772,7 +10782,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4a-svg-4-4" viewBox="0 0 780 280" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.4 Çift Nyquist Örneklemesi Spektrum ve Zaman İnterpolasyonu">
+    <svg id="u4a-svg-4-4" viewBox="0 0 780 280" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.4 Çift Nyquist Örneklemesi Spektrum ve Zaman İnterpolasyonu">
       <!-- Top Panel: Frequency Domain for 2r_N = 4f_g -->
       <rect x="8" y="8" width="764" height="122" rx="9" fill="var(--surface-alt)" stroke="var(--border)" />
       <text x="22" y="26" font-size="12" font-weight="800" fill="var(--rwth-blue)">b) Frekans Bölgesi (2r_N = 4f_g): Dikdörtgenler arası 2f_g boşluk ve H_Rek(f) = 1/(4f_g)</text>
@@ -10899,7 +10909,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4a-svg-4-5" viewBox="0 0 780 225" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.5 ZOH si Düşüşü ve Geri Besleme Denkleştirici Devresi">
+    <svg id="u4a-svg-4-5" viewBox="0 0 780 225" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.5 ZOH si Düşüşü ve Geri Besleme Denkleştirici Devresi">
       <!-- Left panel: si(pi f T) vs 1/si(pi f T) -->
       <rect x="8" y="8" width="350" height="208" rx="9" fill="var(--surface-alt)" stroke="var(--border)" />
       <text x="183" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--rwth-blue)">ZOH Düşüşü si(πfT) &amp; Denkleştirici 1/si(πfT)</text>
@@ -11128,7 +11138,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
 
   <!-- STEM PLOT SVG 1: Window + (a) through (e) -->
   <div class="diagram-box">
-    <svg id="u4a-svg-4-6-top" viewBox="0 0 780 315" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.6 Şıklar a–e Stem Grafikleri">
+    <svg id="u4a-svg-4-6-top" viewBox="0 0 780 315" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.6 Şıklar a–e Stem Grafikleri">
       <!-- Row 1: Panel 0 (window), Panel a, Panel b -->
       <!-- Panel 0: ε(n) & -ε(n-5) -->
       <rect x="8" y="8" width="248" height="144" rx="8" fill="var(--surface-alt)" stroke="var(--border)" />
@@ -11247,7 +11257,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
 
   <!-- STEM PLOT SVG 2: (f) through (j) -->
   <div class="diagram-box">
-    <svg id="u4a-svg-4-6-bot" viewBox="0 0 780 315" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.6 Şıklar f–j Stem Grafikleri">
+    <svg id="u4a-svg-4-6-bot" viewBox="0 0 780 315" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.6 Şıklar f–j Stem Grafikleri">
       <!-- Row 1: f, g, h -->
       <!-- Panel f: s(2n) -->
       <rect x="8" y="8" width="248" height="144" rx="8" fill="var(--surface-alt)" stroke="var(--border)" />
@@ -11409,7 +11419,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4a-svg-4-7" viewBox="0 0 780 285" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.7 İki Ayrık Dikdörtgenin Konvolüsyonu Yamuk">
+    <svg id="u4a-svg-4-7" viewBox="0 0 780 285" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.7 İki Ayrık Dikdörtgenin Konvolüsyonu Yamuk">
       <!-- Top Left: s1(m) M1=2 -->
       <rect x="8" y="8" width="290" height="106" rx="8" fill="var(--surface-alt)" stroke="var(--border)" />
       <text x="153" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--rwth-blue)">s₁(m) — M₁ = 2 (5 örnek: −2..+2)</text>
@@ -11542,7 +11552,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4a-svg-4-9" viewBox="0 0 740 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.9 g1(n) = g2(n) Stem Grafiği">
+    <svg id="u4a-svg-4-9" viewBox="0 0 740 190" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.9 g1(n) = g2(n) Stem Grafiği">
       <rect x="8" y="8" width="724" height="174" rx="9" fill="var(--surface-alt)" stroke="var(--border)" />
       <text x="370" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="var(--rwth-blue)">g₁(n) = g₂(n) = 2δ(n+3) + 4δ(n+2) + 2δ(n+1) + 2δ(n) − 2δ(n−2)</text>
       <line x1="70" y1="126" x2="670" y2="126" stroke="var(--text-muted)" stroke-width="1.4" />
@@ -11697,7 +11707,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4a-svg-4-8" viewBox="0 0 780 180" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.8 Gecikmeli Akümülatör Blok Şeması ve Cevapları">
+    <svg id="u4a-svg-4-8" viewBox="0 0 780 180" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.8 Gecikmeli Akümülatör Blok Şeması ve Cevapları">
       <!-- Panel 1: Block diagram -->
       <rect x="8" y="8" width="256" height="164" rx="8" fill="var(--surface-alt)" stroke="var(--border)" />
       <text x="136" y="26" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--rwth-blue)">Blok Şema: g(n) = s(n−1) + g(n−1)</text>
@@ -11827,7 +11837,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4a-svg-4-10" viewBox="0 0 780 185" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.10 Ters FIR Filtresi ve IIR Filtresi Blok Şemaları">
+    <svg id="u4a-svg-4-10" viewBox="0 0 780 185" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.10 Ters FIR Filtresi ve IIR Filtresi Blok Şemaları">
       <!-- Left: b) FIR inverse filter h1(n) -->
       <rect x="8" y="8" width="374" height="168" rx="9" fill="var(--surface-alt)" stroke="var(--border)" />
       <text x="195" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--accent-cyan)">b) Ters Filtre h₁(n) = δ(n) − (1/5)δ(n − 1) (FIR)</text>
@@ -11985,7 +11995,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4a-svg-4-12" viewBox="0 0 780 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.12 FIR+IIR Blok Şeması ve Kararsız İmpuls Cevabı">
+    <svg id="u4a-svg-4-12" viewBox="0 0 780 220" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.12 FIR+IIR Blok Şeması ve Kararsız İmpuls Cevabı">
       <!-- Left: FIR + IIR Cascade Block Diagram (matching PDF S. 59) -->
       <rect x="8" y="8" width="510" height="204" rx="9" fill="var(--surface-alt)" stroke="var(--border)" />
       <text x="263" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--rwth-blue)">a) Ayrık Filtre Yapısı: FIR Kısım (sol) + IIR Kısım (sağ)</text>
@@ -12234,7 +12244,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
 
   <!-- SVG FOR 4.13(e): a^|n| and its periodic DTFT -->
   <div class="diagram-box">
-    <svg id="u4a-svg-4-13e" viewBox="0 0 780 205" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.13e Çift Taraflı Üstel Dizi ve Periyodik DTFT Spektrumu">
+    <svg id="u4a-svg-4-13e" viewBox="0 0 780 205" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.13e Çift Taraflı Üstel Dizi ve Periyodik DTFT Spektrumu">
       <!-- Left: s(n) = (0.5)^|n| -->
       <rect x="8" y="8" width="350" height="188" rx="9" fill="var(--surface-alt)" stroke="var(--border)" />
       <text x="183" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--rwth-blue)">4.13(e) Zaman Bölgesi: s(n) = (0.5)^|n| (Çift &amp; Reel)</text>
@@ -12722,7 +12732,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Diskriminant negatif (<span class="m-inline">−3</span>) çıktığı için kökler kompleks eşlenik oldu; genliklerini hesaplayarak ikisinin de <strong>tam birim çember (<span class="m-inline">|z| = 1</span>) üzerinde</strong> oturduğunu kanıtladık!</div>
     </div>
 
-    <div class="step-item" data-step-title="Adım 5 (c): S(z = e^{j2πf}) doğrulaması ve sıfırların geometrik karşılaştırması">
+    <div class="step-item" data-step-title="Adım 5 (c): S(z = e^(j2πf)) doğrulaması ve sıfırların geometrik karşılaştırması">
       <p>Birim çember <span class="m-inline">|z| = 1</span>, KB’nin (<span class="m-inline">z ≠ 0</span>) içinde yer aldığı için <span class="m-inline">z = e<sup>j2π f</sup></span> değerini doğrudan <span class="m-inline">S(z)</span> içine koyabiliriz:</p>
       <div class="m-disp">
       <span class="m-mat m-aligned"><table class="m-mat-tbl"><tr><td>S(z)<span class="m-delim">|</span><sub>z = e<sup>j2π f</sup></sub></td><td>= <span class="m-delim">(</span>e<sup>j2π f</sup><span class="m-delim">)</span> + 1 + <span class="m-delim">(</span>e<sup>j2π f</sup><span class="m-delim">)</span><sup>−1</sup></td></tr><tr><td></td><td>= e<sup>j2π f</sup> + 1 + e<sup>−j2π f</sup></td></tr><tr><td></td><td>= 1 + 2cos(2π f) = S<sub><span class="m-txt">a</span></sub>(f) &emsp; ✓</td></tr></table></span>
@@ -12736,7 +12746,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4b1-svg-4-14" viewBox="0 0 820 270" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.14 DTFT grafiği ve z-düzlemi kutup-sıfır diyagramı">
+    <svg id="u4b1-svg-4-14" viewBox="0 0 820 270" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.14 DTFT grafiği ve z-düzlemi kutup-sıfır diyagramı">
       <defs>
         <marker id="u4b1-arr-muted-14" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -12898,7 +12908,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4b1-svg-4-15" viewBox="0 0 780 265" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.15 z-düzlemi kutup-sıfır diyagramı ve KB |z| &gt; 1/2">
+    <svg id="u4b1-svg-4-15" viewBox="0 0 780 265" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.15 z-düzlemi kutup-sıfır diyagramı ve KB |z| &gt; 1/2">
       <defs>
         <marker id="u4b1-arr-muted-15" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -13043,7 +13053,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4b1-svg-4-16" viewBox="0 0 820 278" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.16 Kutup-sıfır diyagramı ve 3 olası dairesel yakınsama bölgesi">
+    <svg id="u4b1-svg-4-16" viewBox="0 0 820 278" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.16 Kutup-sıfır diyagramı ve 3 olası dairesel yakınsama bölgesi">
       <defs>
         <marker id="u4b1-arr-muted-16" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -13190,7 +13200,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4b1-svg-4-18" viewBox="0 0 760 205" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.18 ayrık zaman dizisi s(n) ve yakınsama bölgesi 0 &lt; |z| &lt; sonsuz">
+    <svg id="u4b1-svg-4-18" viewBox="0 0 760 205" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.18 ayrık zaman dizisi s(n) ve yakınsama bölgesi 0 &lt; |z| &lt; sonsuz">
       <defs>
         <marker id="u4b1-arr-muted-18" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -13462,7 +13472,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4b1-svg-4-17" viewBox="0 0 820 290" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.17d Paralel IIR blok şeması ve 3 KB özeti">
+    <svg id="u4b1-svg-4-17" viewBox="0 0 820 290" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.17d Paralel IIR blok şeması ve 3 KB özeti">
       <defs>
         <marker id="u4b1-arr-text-17" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text)"/>
@@ -13629,7 +13639,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4b1-svg-4-19" viewBox="0 0 780 264" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.19 z-düzlemi kutup-sıfır diyagramı ve kausal kararsızlık ispatı">
+    <svg id="u4b1-svg-4-19" viewBox="0 0 780 264" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.19 z-düzlemi kutup-sıfır diyagramı ve kausal kararsızlık ispatı">
       <defs>
         <marker id="u4b1-arr-muted-19" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -13762,7 +13772,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4b1-svg-4-20" viewBox="0 0 800 264" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.20 IIR blok şeması ve z-düzlemi PN diyagramı">
+    <svg id="u4b1-svg-4-20" viewBox="0 0 800 264" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.20 IIR blok şeması ve z-düzlemi PN diyagramı">
       <defs>
         <marker id="u4b1-arr-text-20" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text)"/>
@@ -13973,7 +13983,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4b1-svg-4-21" viewBox="0 0 820 282" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.21 iç içe 2-gecikmeli Fibonacci IIR blok şeması ve altın oran kutup-sıfır diyagramı">
+    <svg id="u4b1-svg-4-21" viewBox="0 0 820 282" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.21 iç içe 2-gecikmeli Fibonacci IIR blok şeması ve altın oran kutup-sıfır diyagramı">
       <defs>
         <marker id="u4b1-arr-text-21" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text)"/>
@@ -14215,7 +14225,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4b2-svg-4-22-stems" viewBox="0 0 800 205" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.22 h1(n), h3(n) ve bulunan h2(n) ayrık zaman grafikleri">
+    <svg id="u4b2-svg-4-22-stems" viewBox="0 0 800 205" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.22 h1(n), h3(n) ve bulunan h2(n) ayrık zaman grafikleri">
       <defs>
         <marker id="u4b2-arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -14350,7 +14360,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4b2-svg-4-22-pn" viewBox="0 0 680 265" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.22b H1(z) Pol-Nullstellen-Diagramm ve KB |z| > 0">
+    <svg id="u4b2-svg-4-22-pn" viewBox="0 0 680 265" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.22b H1(z) Pol-Nullstellen-Diagramm ve KB |z| > 0">
       <defs>
         <pattern id="u4b2-hatch-blue" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <line x1="0" y1="0" x2="0" y2="9" stroke="var(--rwth-blue)" stroke-width="1.3" opacity="0.24"/>
@@ -14514,7 +14524,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4b2-svg-4-23" viewBox="0 0 780 235" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.23 H1(z) PN-Diyagramı ve g_eps(n) ile h1(n) karşılaştırması">
+    <svg id="u4b2-svg-4-23" viewBox="0 0 780 235" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.23 H1(z) PN-Diyagramı ve g_eps(n) ile h1(n) karşılaştırması">
       <defs>
         <pattern id="u4b2-hatch-green" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
           <line x1="0" y1="0" x2="0" y2="9" stroke="var(--accent-green)" stroke-width="1.3" opacity="0.22"/>
@@ -14690,7 +14700,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="u4b2-svg-4-24-hw" viewBox="0 0 800 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.24 Kaskad ve H2(z) Donanım Blok Şeması">
+    <svg id="u4b2-svg-4-24-hw" viewBox="0 0 800 250" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.24 Kaskad ve H2(z) Donanım Blok Şeması">
       <defs>
         <marker id="u4b2-arr-txt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text)"/>
@@ -14977,7 +14987,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
 
   <!-- SVG 4.25a: Periodic Sawtooth H_a(f) -->
   <div class="diagram-box">
-    <svg id="u4b2-svg-4-25-a" viewBox="0 0 780 215" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.25a İdeal Ayrık Türevleyici Periyodik Testere Grafiği H_a(f)">
+    <svg id="u4b2-svg-4-25-a" viewBox="0 0 780 215" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.25a İdeal Ayrık Türevleyici Periyodik Testere Grafiği H_a(f)">
       <defs>
         <marker id="u4b2-arr-25a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -15027,7 +15037,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
 
   <!-- SVG 4.25c: 2-panel Magnitude |H0(f)| = 2|sin(2pi f)| AND PDF S.64 2j sin(2pi f) -->
   <div class="diagram-box">
-    <svg id="u4b2-svg-4-25-c" viewBox="0 0 780 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.25c Genlik |H0(f)| = 2|sin(2πf)| ve PDF S. 64 2j sin(2πf) grafikleri">
+    <svg id="u4b2-svg-4-25-c" viewBox="0 0 780 220" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.25c Genlik |H0(f)| = 2|sin(2πf)| ve PDF S. 64 2j sin(2πf) grafikleri">
       <defs>
         <marker id="u4b2-arr-25c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -15171,7 +15181,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
 
   <!-- 3-Panel Bandpass Sampling SVG + Reconstruction Block Diagram -->
   <div class="diagram-box">
-    <svg id="u4b2-svg-4-26" viewBox="0 0 780 410" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.26 Bandpass-Abtastung 3 panelli spektrum ve geri kazanım şeması">
+    <svg id="u4b2-svg-4-26" viewBox="0 0 780 410" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.26 Bandpass-Abtastung 3 panelli spektrum ve geri kazanım şeması">
       <defs>
         <marker id="u4b2-arr-26" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -15395,7 +15405,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
 
   <!-- SVG 4.27a: Both periodic stem plots (i) M=7 and (ii) M=6 -->
   <div class="diagram-box">
-    <svg id="u4b2-svg-4-27-a" viewBox="0 0 780 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.27a(i) M=7 ve 4.27a(ii) M=6 periyodik dizileri">
+    <svg id="u4b2-svg-4-27-a" viewBox="0 0 780 250" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.27a(i) M=7 ve 4.27a(ii) M=6 periyodik dizileri">
       <defs>
         <marker id="u4b2-arr-27a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -15659,7 +15669,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
 
   <!-- SVG 4.27b: Unit Circle 6th Roots (z, z*, -z, -z*) + Sparse 6-Periodic DFT Spectrum -->
   <div class="diagram-box">
-    <svg id="u4b2-svg-4-27-b" viewBox="0 0 780 235" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.27b z = 1/2 + j√3/2 birim çember kökleri ve 6-periyodik seyrek DFT spektrumu">
+    <svg id="u4b2-svg-4-27-b" viewBox="0 0 780 235" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.27b z = 1/2 + j√3/2 birim çember kökleri ve 6-periyodik seyrek DFT spektrumu">
       <defs>
         <marker id="u4b2-arr-27b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -15932,8 +15942,10 @@ window.UEBUNG_SECTIONS['sec-u-labs-quiz'] = String.raw`
       btn.classList.toggle('done', doneSet.has(btn.dataset.sec));
     });
     document.querySelectorAll('.done-toggle[data-done]').forEach((btn) => {
+      if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent.replace(/^[☑☐✓]\s*/, '').trim() || 'Tamamlandı';
       const isDone = doneSet.has(btn.dataset.done);
       btn.classList.toggle('checked', isDone);
+      btn.textContent = (isDone ? '☑ ' : '☐ ') + btn.dataset.origLabel;
     });
   }
 
@@ -16055,13 +16067,27 @@ window.UEBUNG_SECTIONS['sec-u-labs-quiz'] = String.raw`
     if (navSearch) {
       navSearch.addEventListener('input', () => {
         const q = navSearch.value.trim().toLowerCase();
-        document.querySelectorAll('.nav-item[data-sec]').forEach((btn) => {
-          const secEl = document.getElementById(btn.dataset.sec);
-          const hay = (btn.textContent + ' ' + (secEl ? secEl.textContent : '')).toLowerCase();
-          btn.style.display = (!q || hay.includes(q)) ? '' : 'none';
+        document.querySelectorAll('.nav-group').forEach((grp) => {
+          let visible = 0;
+          grp.querySelectorAll('.nav-item[data-sec]').forEach((btn) => {
+            const secEl = document.getElementById(btn.dataset.sec);
+            const hay = (btn.textContent + ' ' + (secEl ? secEl.textContent : '')).toLowerCase();
+            const show = !q || hay.includes(q);
+            btn.style.display = show ? '' : 'none';
+            if (show) visible++;
+          });
+          grp.style.display = visible > 0 ? '' : 'none';
         });
       });
     }
+
+    window.addEventListener('storage', (ev) => {
+      if (!ev || ev.key !== THEME_KEY) return;
+      const nextDark = ev.newValue === 'dark';
+      document.documentElement.classList.toggle('dark', nextDark);
+      document.body.classList.toggle('dark', nextDark);
+      syncThemeBtn();
+    });
 
     const abbrFilter = document.getElementById('abbrFilter');
     if (abbrFilter) {
@@ -16134,31 +16160,50 @@ window.UEBUNG_SECTIONS['sec-u-labs-quiz'] = String.raw`
 
   /* ---------- 5. GERMAN TERM POPOVER TOOLTIPS ---------- */
   function initDeTooltips() {
+    const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     let pop = null;
+    let activeEl = null;
+    let pinned = false;
     function closePop() {
       if (pop) { pop.remove(); pop = null; }
-      document.querySelectorAll('.de-term.active').forEach((el) => el.classList.remove('active'));
+      if (activeEl) { activeEl.classList.remove('active'); activeEl = null; }
+      pinned = false;
     }
+    function showPop(term, pin) {
+      const tr = term.dataset.tr;
+      if (!tr) return;
+      closePop();
+      activeEl = term;
+      pinned = !!pin;
+      term.classList.add('active');
+      pop = document.createElement('div');
+      pop.className = 'de-popover';
+      pop.innerHTML = `<strong>DE · ${esc(term.textContent.trim())}</strong><span>${esc(tr)}</span>`;
+      document.body.appendChild(pop);
+      const r = term.getBoundingClientRect();
+      const top = r.top - pop.offsetHeight - 8 < 68 ? Math.min(window.innerHeight - pop.offsetHeight - 12, r.bottom + 8) : r.top - pop.offsetHeight - 8;
+      const left = Math.max(10, Math.min(window.innerWidth - pop.offsetWidth - 12, r.left));
+      pop.style.top = `${Math.max(10, top)}px`;
+      pop.style.left = `${left}px`;
+    }
+    document.body.addEventListener('mouseover', (e) => {
+      const term = e.target.closest('.de-term[data-tr]');
+      if (term && !pinned) showPop(term, false);
+    });
+    document.body.addEventListener('mouseout', (e) => {
+      const term = e.target.closest('.de-term[data-tr]');
+      if (term && !pinned && (!pop || !pop.contains(e.relatedTarget))) closePop();
+    });
     document.addEventListener('click', (e) => {
       const term = e.target.closest('.de-term[data-tr]');
       if (!term) {
         if (pop && !e.target.closest('.de-popover')) closePop();
         return;
       }
-      const already = term.classList.contains('active');
-      closePop();
-      if (already) return;
-      term.classList.add('active');
-      pop = document.createElement('div');
-      pop.className = 'de-popover';
-      pop.innerHTML = `<strong>DE · ${term.textContent}</strong><span>${term.dataset.tr}</span>`;
-      document.body.appendChild(pop);
-      const r = term.getBoundingClientRect();
-      const top = Math.min(window.innerHeight - pop.offsetHeight - 12, r.bottom + 8);
-      const left = Math.max(10, Math.min(window.innerWidth - pop.offsetWidth - 12, r.left));
-      pop.style.top = `${Math.max(10, top)}px`;
-      pop.style.left = `${left}px`;
+      if (pinned && activeEl === term) { closePop(); return; }
+      showPop(term, true);
     });
+    window.addEventListener('scroll', () => { if (pop) closePop(); }, { passive: true });
   }
 
   /* ---------- 6. LAB U1: AUFGABE 2.4 PN-DIAGRAMM & ROC (16 CASES) ---------- */
@@ -16661,7 +16706,7 @@ window.UEBUNG_SECTIONS['sec-u-labs-quiz'] = String.raw`
         q: 'h(t) = (1/T)ε(t)e^(−t/T) (T > 0) dürtü yanıtlı RC sistemi neden BIBO (amplitudenstabil) kararlıdır?',
         opts: ['Çünkü h(0) = 1/T sonludur', 'Çünkü ∫₀^∞ |h(τ)| dτ = 1 < ∞ (mutlak integrallenebilir)', 'Çünkü t < 0 için 0’dır', 'Çünkü sadece sinüs girişinde sınırlıdır'],
         ans: 1,
-        why: 't < 0 için 0 olması Kausalität (nedensellik) şartıdır, kararlılık şartı değil! BIBO kararlılık şartı daima ∫_{-∞}^{∞} |h(τ)| dτ < ∞ olmasıdır (burada değer tam 1 çıkar).'
+        why: 't < 0 için 0 olması Kausalität (nedensellik) şartıdır, kararlılık şartı değil! BIBO kararlılık şartı daima ∫<sub>-∞</sub><sup>∞</sup> |h(τ)| dτ < ∞ olmasıdır (burada değer tam 1 çıkar).'
       },
       {
         tag: 'Kap. 2 • Aufgabe 2.3',
@@ -16693,10 +16738,10 @@ window.UEBUNG_SECTIONS['sec-u-labs-quiz'] = String.raw`
       },
       {
         tag: 'Kap. 3 • Aufgabe 3.2(c)',
-        q: 'Kompleks değerli s₃(t) = j·rect(t/T − 1/2) sinyalinin çift (gerade) bileşeni s_{3,g}(t) nasıl tanımlanır?',
+        q: 'Kompleks değerli s₃(t) = j·rect(t/T − 1/2) sinyalinin çift (gerade) bileşeni s<sub>3,g</sub>(t) nasıl tanımlanır?',
         opts: ['½[s₃(t) + s₃(−t)]', '½[s₃(t) + s₃*(−t)] (eşlenik şart!)', '½[s₃(t) − s₃*(−t)]', 'Kompleks sinyallerde tanımlanmaz'],
         ans: 1,
-        why: 'Kompleks sinyallerde Hermitsel simetri geçerlidir: s_g(t) = ½[s(t) + s*(−t)]. j* = −j olduğundan s₃*(−t) = −j·rect(−t/T − 1/2) olur ve s_{3,g}(t) grafikte tek gibi görünse de Hermitsel çifttir!'
+        why: 'Kompleks sinyallerde Hermitsel simetri geçerlidir: s_g(t) = ½[s(t) + s*(−t)]. j* = −j olduğundan s₃*(−t) = −j·rect(−t/T − 1/2) olur ve s<sub>3,g</sub>(t) grafikte tek gibi görünse de Hermitsel çifttir!'
       },
       {
         tag: 'Kap. 3 • Aufgabe 3.5',
@@ -16710,7 +16755,7 @@ window.UEBUNG_SECTIONS['sec-u-labs-quiz'] = String.raw`
         q: 'S(f) = (1/2)rect(f/2) spektrumuna karşılık gelen s(t) = si(2πt) sinyalinin toplam alanı ∫s(t)dt ve enerjisi E_s sırasıyla kaçtır?',
         opts: ['Alan = 1, Enerji = 1', 'Alan = 1/2, Enerji = 1/2', 'Alan = 2, Enerji = 1/4', 'Alan = 0, Enerji = 1/2'],
         ans: 1,
-        why: 'Alan = S(0) = 1/2! Enerji ise Parseval teoreminden E_s = ∫|S(f)|² df = ∫_{-1}^{1} (1/2)² df = 2 · (1/4) = 1/2! İkisini de tek satırda frekans alanından bulabilirsin.'
+        why: 'Alan = S(0) = 1/2! Enerji ise Parseval teoreminden E_s = ∫|S(f)|² df = ∫₋₁¹ (1/2)² df = 2 · (1/4) = 1/2! İkisini de tek satırda frekans alanından bulabilirsin.'
       },
       {
         tag: 'Kap. 3 • Aufgabe 3.15',

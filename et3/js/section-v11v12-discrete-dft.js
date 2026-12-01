@@ -88,7 +88,7 @@ window.SECTIONS['sec-et3-v11-lsi-firiir'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg viewBox="0 0 760 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ayrık zamanlı temel sinyaller">
+    <svg viewBox="0 0 760 220" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ayrık zamanlı temel sinyaller">
       <!-- Panel 1: delta(n) -->
       <rect x="10" y="10" width="175" height="195" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/>
       <text x="97" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">&#948;(n) Birim Darbe</text>
@@ -190,7 +190,7 @@ window.SECTIONS['sec-et3-v11-lsi-firiir'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg viewBox="0 0 760 265" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ayrık zamanlı kosinüs sinyallerinin frekans spektrumları">
+    <svg viewBox="0 0 760 265" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ayrık zamanlı kosinüs sinyallerinin frekans spektrumları">
       <rect x="12" y="10" width="736" height="72" rx="6" fill="var(--surface-alt)" stroke="var(--border)"/>
       <text x="24" y="30" font-size="12" font-weight="700" fill="var(--rwth-blue)">cos(&#960;n/4) &#8594; F = 1/8, R = 1, N = 8</text>
       <line x1="40" y1="68" x2="720" y2="68" stroke="var(--text-muted)" stroke-width="1.2"/>
@@ -325,7 +325,7 @@ window.SECTIONS['sec-et3-v11-lsi-firiir'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg viewBox="0 0 760 240" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FIR ve IIR blok diyagramları (Q + P bellek elemanı)">
+    <svg viewBox="0 0 760 240" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FIR ve IIR blok diyagramları (Q + P bellek elemanı)">
       <line x1="380" y1="15" x2="380" y2="225" stroke="var(--border)" stroke-dasharray="4,4"/>
 
       <!-- Left: FIR part -->
@@ -334,14 +334,14 @@ window.SECTIONS['sec-et3-v11-lsi-firiir'] = String.raw`
       <line x1="48" y1="56" x2="335" y2="56" stroke="var(--text)" stroke-width="1.6"/>
       <circle cx="80" cy="56" r="3" fill="var(--rwth-blue)"/>
       <line x1="80" y1="56" x2="80" y2="155" stroke="var(--rwth-blue)" stroke-width="1.4"/>
-      <rect x="64" y="96" width="32" height="22" rx="4" fill="var(--card)" stroke="var(--rwth-blue)"/>
+      <rect x="64" y="96" width="32" height="22" rx="4" fill="var(--surface)" stroke="var(--rwth-blue)"/>
       <text x="80" y="111" text-anchor="middle" font-size="10" font-weight="700" fill="var(--rwth-blue)">a&#8320;</text>
 
       <rect x="115" y="44" width="34" height="24" rx="4" fill="var(--surface-alt)" stroke="var(--accent-cyan)"/>
       <text x="132" y="60" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-cyan)">T</text>
       <circle cx="172" cy="56" r="3" fill="var(--rwth-blue)"/>
       <line x1="172" y1="56" x2="172" y2="155" stroke="var(--rwth-blue)" stroke-width="1.4"/>
-      <rect x="156" y="96" width="32" height="22" rx="4" fill="var(--card)" stroke="var(--rwth-blue)"/>
+      <rect x="156" y="96" width="32" height="22" rx="4" fill="var(--surface)" stroke="var(--rwth-blue)"/>
       <text x="172" y="111" text-anchor="middle" font-size="10" font-weight="700" fill="var(--rwth-blue)">a&#8321;</text>
 
       <rect x="205" y="44" width="34" height="24" rx="4" fill="var(--surface-alt)" stroke="var(--accent-cyan)"/>
@@ -351,11 +351,11 @@ window.SECTIONS['sec-et3-v11-lsi-firiir'] = String.raw`
       <text x="297" y="60" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-cyan)">T</text>
       <circle cx="335" cy="56" r="3" fill="var(--rwth-blue)"/>
       <line x1="335" y1="56" x2="335" y2="155" stroke="var(--rwth-blue)" stroke-width="1.4"/>
-      <rect x="319" y="96" width="32" height="22" rx="4" fill="var(--card)" stroke="var(--rwth-blue)"/>
+      <rect x="319" y="96" width="32" height="22" rx="4" fill="var(--surface)" stroke="var(--rwth-blue)"/>
       <text x="335" y="111" text-anchor="middle" font-size="10" font-weight="700" fill="var(--rwth-blue)">a&#8350;</text>
 
       <line x1="80" y1="155" x2="345" y2="155" stroke="var(--rwth-blue)" stroke-width="1.8"/>
-      <circle cx="355" cy="155" r="11" fill="var(--card)" stroke="var(--rwth-blue)" stroke-width="1.8"/>
+      <circle cx="355" cy="155" r="11" fill="var(--surface)" stroke="var(--rwth-blue)" stroke-width="1.8"/>
       <text x="355" y="159" text-anchor="middle" font-size="12" font-weight="700" fill="var(--rwth-blue)">+</text>
       <line x1="366" y1="155" x2="395" y2="155" stroke="var(--text)" stroke-width="1.6"/>
       <text x="210" y="196" text-anchor="middle" font-size="10" fill="var(--text-muted)">a&#8320;=..=a&#8350;&#8331;&#8321;=0, a&#8350;=1 &#8658; saf gecikme QT</text>
@@ -364,7 +364,7 @@ window.SECTIONS['sec-et3-v11-lsi-firiir'] = String.raw`
       <text x="570" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-amber)">IIR (Geri Beslemeli P Gecikme, b&#8320;=1)</text>
       <text x="404" y="60" font-size="11" font-weight="700" fill="var(--text)">f(n)</text>
       <line x1="428" y1="56" x2="465" y2="56" stroke="var(--text)" stroke-width="1.6"/>
-      <circle cx="477" cy="56" r="12" fill="var(--card)" stroke="var(--accent-amber)" stroke-width="1.8"/>
+      <circle cx="477" cy="56" r="12" fill="var(--surface)" stroke="var(--accent-amber)" stroke-width="1.8"/>
       <text x="477" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-amber)">+</text>
       <line x1="489" y1="56" x2="715" y2="56" stroke="var(--text)" stroke-width="1.8"/>
       <text x="724" y="60" font-size="11" font-weight="700" fill="var(--text)">g(n)</text>
@@ -374,13 +374,13 @@ window.SECTIONS['sec-et3-v11-lsi-firiir'] = String.raw`
       <rect x="513" y="108" width="34" height="24" rx="4" fill="var(--surface-alt)" stroke="var(--accent-cyan)"/>
       <text x="530" y="124" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-cyan)">T</text>
       <line x1="530" y1="132" x2="530" y2="165" stroke="var(--accent-amber)" stroke-width="1.6"/>
-      <rect x="512" y="140" width="36" height="20" rx="4" fill="var(--card)" stroke="var(--accent-amber)"/>
+      <rect x="512" y="140" width="36" height="20" rx="4" fill="var(--surface)" stroke="var(--accent-amber)"/>
       <text x="530" y="154" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-amber)">b&#8321;</text>
 
       <line x1="530" y1="120" x2="610" y2="120" stroke="var(--text-muted)" stroke-dasharray="2,2"/>
       <rect x="610" y="108" width="34" height="24" rx="4" fill="var(--surface-alt)" stroke="var(--accent-cyan)"/>
       <text x="627" y="124" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-cyan)">T</text>
-      <rect x="609" y="140" width="36" height="20" rx="4" fill="var(--card)" stroke="var(--accent-amber)"/>
+      <rect x="609" y="140" width="36" height="20" rx="4" fill="var(--surface)" stroke="var(--accent-amber)"/>
       <text x="627" y="154" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-amber)">b&#8346;</text>
 
       <line x1="627" y1="160" x2="627" y2="180" stroke="var(--accent-amber)" stroke-width="1.6"/>
@@ -486,7 +486,7 @@ g[1] = g_new;</code></pre>
   </div>
 
   <div class="diagram-box">
-    <svg viewBox="0 0 760 225" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="1. derece IIR dikdörtgen darbe cevabı">
+    <svg viewBox="0 0 760 225" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="1. derece IIR dikdörtgen darbe cevabı">
       <line x1="45" y1="185" x2="730" y2="185" stroke="var(--text-muted)" stroke-width="1.4"/>
       <line x1="115" y1="22" x2="115" y2="195" stroke="var(--border)" stroke-dasharray="3,3"/>
       <rect x="115" y="25" width="175" height="160" fill="var(--rwth-blue)" fill-opacity="0.06"/>
@@ -663,7 +663,7 @@ window.SECTIONS['sec-et3-v12-dtft-dft-fft'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg viewBox="0 0 760 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="1. derece IIR genlik ve faz eğrileri TP vs HP">
+    <svg viewBox="0 0 760 230" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="1. derece IIR genlik ve faz eğrileri TP vs HP">
       <!-- Left: |H_a(f)| -->
       <rect x="10" y="10" width="365" height="205" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/>
       <text x="192" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Genlik |H&#x2090;(f)| (b = +0.7 TP vs b = -0.7 HP)</text>
@@ -711,7 +711,7 @@ window.SECTIONS['sec-et3-v12-dtft-dft-fft'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg viewBox="0 0 760 225" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dört Fourier dönüşümü dualite matrisi">
+    <svg viewBox="0 0 760 225" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dört Fourier dönüşümü dualite matrisi">
       <rect x="175" y="10" width="275" height="32" rx="6" fill="var(--rwth-blue)" fill-opacity="0.12" stroke="var(--rwth-blue)"/>
       <text x="312" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="var(--rwth-blue)">Frekans: Sürekli &amp; Aperiyodik</text>
       <rect x="465" y="10" width="280" height="32" rx="6" fill="var(--accent-cyan)" fill-opacity="0.12" stroke="var(--accent-cyan)"/>
@@ -725,17 +725,17 @@ window.SECTIONS['sec-et3-v12-dtft-dft-fft'] = String.raw`
       <text x="87" y="170" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">Zaman: Ayrık</text>
       <text x="87" y="189" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">(Toplam &#8658; Spek. Periyodik!)</text>
 
-      <rect x="175" y="54" width="275" height="72" rx="8" fill="var(--card)" stroke="var(--border)"/>
+      <rect x="175" y="54" width="275" height="72" rx="8" fill="var(--surface)" stroke="var(--border)"/>
       <text x="312" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">1. Sürekli FT: s(t) &#8596; S(f)</text>
       <text x="312" y="99" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Zaman: Sürekli, Aperiyodik</text>
       <text x="312" y="114" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Frekans: Sürekli, Aperiyodik</text>
 
-      <rect x="465" y="54" width="280" height="72" rx="8" fill="var(--card)" stroke="var(--border)"/>
+      <rect x="465" y="54" width="280" height="72" rx="8" fill="var(--surface)" stroke="var(--border)"/>
       <text x="605" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">2. Fourier-Reihe: s&#8346;(t) &#8596; c&#8342;</text>
       <text x="605" y="99" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Zaman: Sürekli, T&#8320;-Periyodik</text>
       <text x="605" y="114" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Frekans: Ayrık (k/T&#8320;), Aperiyodik</text>
 
-      <rect x="175" y="138" width="275" height="74" rx="8" fill="var(--card)" stroke="var(--rwth-blue)" stroke-width="1.6"/>
+      <rect x="175" y="138" width="275" height="74" rx="8" fill="var(--surface)" stroke="var(--rwth-blue)" stroke-width="1.6"/>
       <text x="312" y="162" text-anchor="middle" font-size="13" font-weight="700" fill="var(--rwth-blue)">3. DTFT: s(nT) &#8596; S&#x2090;(f)</text>
       <text x="312" y="183" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Zaman: Ayrık, Aperiyodik</text>
       <text x="312" y="198" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Frekans: Sürekli, 1/T-Periyodik</text>
@@ -789,7 +789,7 @@ window.SECTIONS['sec-et3-v12-dtft-dft-fft'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg viewBox="0 0 760 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Periyodik ayrık dikdörtgen ve Zero-Padding M=10, 20, 40">
+    <svg viewBox="0 0 760 220" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Periyodik ayrık dikdörtgen ve Zero-Padding M=10, 20, 40">
       <rect x="10" y="10" width="238" height="195" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/>
       <text x="129" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--rwth-blue)">M = 10 (5 dolu, 5 sıfır)</text>
       <line x1="25" y1="145" x2="233" y2="145" stroke="var(--text-muted)" stroke-width="1.2"/>
@@ -883,7 +883,7 @@ window.SECTIONS['sec-et3-v12-dtft-dft-fft'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg viewBox="0 0 760 240" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Radix-2 FFT Butterfly birimi ve 8-noktalı akış grafiği">
+    <svg viewBox="0 0 760 240" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Radix-2 FFT Butterfly birimi ve 8-noktalı akış grafiği">
       <rect x="10" y="15" width="270" height="210" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/>
       <text x="145" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--rwth-blue)">Temel Kelebek (Butterfly)</text>
       <text x="26" y="88" font-size="11.5" font-weight="700" fill="var(--text)">S&#x2081;(k)</text>
@@ -892,9 +892,9 @@ window.SECTIONS['sec-et3-v12-dtft-dft-fft'] = String.raw`
       <line x1="68" y1="172" x2="205" y2="172" stroke="var(--accent-amber)" stroke-width="2"/>
       <line x1="115" y1="84" x2="175" y2="172" stroke="var(--rwth-blue)" stroke-width="1.8"/>
       <line x1="115" y1="172" x2="175" y2="84" stroke="var(--accent-amber)" stroke-width="1.8"/>
-      <rect x="74" y="159" width="38" height="24" rx="4" fill="var(--card)" stroke="var(--accent-amber)"/>
+      <rect x="74" y="159" width="38" height="24" rx="4" fill="var(--surface)" stroke="var(--accent-amber)"/>
       <text x="93" y="175" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-amber)">W&#8344;&#x1D4F;</text>
-      <circle cx="190" cy="172" r="9" fill="var(--card)" stroke="var(--accent-red)"/>
+      <circle cx="190" cy="172" r="9" fill="var(--surface)" stroke="var(--accent-red)"/>
       <text x="190" y="176" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-red)">-1</text>
       <text x="212" y="88" font-size="11" font-weight="700" fill="var(--rwth-blue)">S(k)</text>
       <text x="212" y="176" font-size="11" font-weight="700" fill="var(--accent-amber)">S(k+M/2)</text>

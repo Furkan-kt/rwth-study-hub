@@ -448,8 +448,9 @@ details.solution .sol-body {
 }
 .diagram-box svg { max-width: 100%; height: auto; display: inline-block; }
 .diagram-caption {
-  font-size: 12.5px; color: #4b5d78; margin-top: 8px; text-align: center; font-style: italic;
+  font-size: 12.5px; color: var(--text-muted); margin-top: 8px; text-align: center; font-style: italic;
 }
+.diagram-box .diagram-caption { color: #4b5d78; }
 
 .interactive-panel {
   background: var(--surface-alt);
@@ -1144,6 +1145,10 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: none;
+}
+
+[id] {
+  scroll-margin-top: calc(var(--header-h, 60px) + 16px);
 }
 
 /* Crisp 1.5px stroke inline icons */
@@ -2099,7 +2104,9 @@ html.notebook-mode .formula-box,
 html.notebook-mode .formula-card,
 html.notebook-mode .hint-panel,
 html.notebook-mode .practice-card,
-html.notebook-mode .recipe-body {
+html.notebook-mode .recipe-body,
+html.notebook-mode details.solution .sol-body,
+html.notebook-mode .step-card {
   background-color: var(--nb-paper) !important;
   background-image: radial-gradient(var(--nb-dot) 1.15px, transparent 1.15px);
   background-size: 22px 22px;
@@ -2142,6 +2149,10 @@ html.notebook-mode .plaus-box li,
 html.notebook-mode .plaus-tip,
 html.notebook-mode .intuition-box p,
 html.notebook-mode .intuition-box li,
+html.notebook-mode details.solution .sol-body p,
+html.notebook-mode details.solution .sol-body li,
+html.notebook-mode .step-card p,
+html.notebook-mode .step-card li,
 html.notebook-mode .recipe-body .cue-text,
 html.notebook-mode .recipe-body .step-content,
 html.notebook-mode .recipe-body .check-row {
@@ -6488,13 +6499,26 @@ window.QUIZ_DATA = [
     if (search) {
       search.addEventListener('input', () => {
         const q = search.value.trim().toLowerCase();
-        document.querySelectorAll('.nav-item[data-sec]').forEach((btn) => {
-          const secEl = document.getElementById(btn.dataset.sec);
-          const hay = (btn.textContent + ' ' + (secEl ? secEl.textContent : '')).toLowerCase();
-          btn.style.display = !q || hay.includes(q) ? '' : 'none';
+        document.querySelectorAll('.nav-group').forEach((grp) => {
+          let visible = 0;
+          grp.querySelectorAll('.nav-item[data-sec]').forEach((btn) => {
+            const secEl = document.getElementById(btn.dataset.sec);
+            const hay = (btn.textContent + ' ' + (secEl ? secEl.textContent : '')).toLowerCase();
+            const show = !q || hay.includes(q);
+            btn.style.display = show ? '' : 'none';
+            if (show) visible++;
+          });
+          grp.style.display = visible > 0 ? '' : 'none';
         });
       });
     }
+    window.addEventListener('storage', (ev) => {
+      if (!ev || ev.key !== STORAGE_THEME) return;
+      const nextDark = ev.newValue === 'dark';
+      document.documentElement.classList.toggle('dark', nextDark);
+      document.body.classList.toggle('dark', nextDark);
+      syncThemeBtn();
+    });
     updateProgressUI();
   }
 
@@ -6714,17 +6738,25 @@ window.QUIZ_DATA = [
     const toggleBtn = document.getElementById('phasorToggle');
     let running = true;
     let angle = 0;
+    let rafId = null;
+
+    function startLoop() {
+      if (rafId === null && running) rafId = requestAnimationFrame(frame);
+    }
 
     toggleBtn.addEventListener('click', () => {
       running = !running;
       toggleBtn.textContent = running ? 'Durdur / Başlat' : '▶ Devam Et';
+      if (running) startLoop();
+      else if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
     });
     phiSlider.addEventListener('input', () => {
       document.getElementById('phasorPhiVal').textContent = `${phiSlider.value}°`;
+      if (!running) drawFrame();
     });
+    chk3.addEventListener('change', () => { if (!running) drawFrame(); });
 
-    function frame() {
-      if (running) angle = (angle + 0.025) % (Math.PI * 2);
+    function drawFrame() {
       const W = canvas.width, H = canvas.height;
       ctx.clearRect(0, 0, W, H);
       const cx = 115, cy = H / 2, R = 74;
@@ -6771,10 +6803,19 @@ window.QUIZ_DATA = [
         ctx.stroke();
         ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(waveX0, py, 4.5, 0, Math.PI * 2); ctx.fill();
       });
-
-      requestAnimationFrame(frame);
     }
-    requestAnimationFrame(frame);
+
+    function frame() {
+      if (!running) { rafId = null; return; }
+      const sec = canvas.closest('.section-view');
+      if (!sec || sec.classList.contains('active')) {
+        angle = (angle + 0.025) % (Math.PI * 2);
+        drawFrame();
+      }
+      rafId = requestAnimationFrame(frame);
+    }
+    drawFrame();
+    startLoop();
   }
 
   /* ---------- 7. INTERACTIVE 16-STEP GAUSS-JORDAN VISUALIZER ---------- */

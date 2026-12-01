@@ -121,7 +121,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
 
   <h3>4) Kapitel 4 Görsel Zihin Haritası (KT-13 … KT-17 Bağlantısı)</h3>
   <div class="diagram-box">
-    <svg id="k4a-svg-mindmap" viewBox="0 0 860 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kapitel 4 Görsel Zihin Haritası">
+    <svg id="k4a-svg-mindmap" viewBox="0 0 860 220" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kapitel 4 Görsel Zihin Haritası">
       <rect x="6" y="6" width="848" height="208" rx="12" fill="var(--surface-alt)" stroke="var(--border)" />
       <!-- Connector arrows -->
       <line x1="176" y1="110" x2="196" y2="110" stroke="var(--rwth-blue)" stroke-width="2.2" />
@@ -319,7 +319,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="k4a-svg-4-1" viewBox="0 0 820 285" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.1 Bandpass Spektrum Kopyaları ve Geri Kazanım Filtresi">
+    <svg id="k4a-svg-4-1" viewBox="0 0 820 285" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.1 Bandpass Spektrum Kopyaları ve Geri Kazanım Filtresi">
       <rect x="6" y="6" width="808" height="273" rx="12" fill="var(--surface-alt)" stroke="var(--border)" />
       <!-- Top panel: Original S(f) -->
       <text x="26" y="28" font-size="12" font-weight="800" fill="var(--rwth-blue)">1) Orijinal Bandpass Spektrumu S(f): yalnızca f₀ &lt; |f| &lt; 2f₀ bölgesinde dolu</text>
@@ -502,7 +502,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="k4a-svg-4-2" viewBox="0 0 820 300" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.2 Zaman ve Frekans Grafikleri">
+    <svg id="k4a-svg-4-2" viewBox="0 0 820 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.2 Zaman ve Frekans Grafikleri">
       <rect x="6" y="6" width="808" height="288" rx="12" fill="var(--surface-alt)" stroke="var(--border)" />
       <!-- Left: Time domain s(t) & s_a(t) -->
       <text x="205" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="var(--rwth-blue)">Zaman Alanı: s(t) = si²(πt) &amp; s_a(t) (r = 2, T = 0,5)</text>
@@ -675,7 +675,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="k4a-svg-4-3" viewBox="0 0 820 310" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.3 Örneklenmiş Kosinüs Spektrumu ve Üçgen Aliasing Eğrisi">
+    <svg id="k4a-svg-4-3" viewBox="0 0 820 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.3 Örneklenmiş Kosinüs Spektrumu ve Üçgen Aliasing Eğrisi">
       <rect x="6" y="6" width="808" height="298" rx="12" fill="var(--surface-alt)" stroke="var(--border)" />
       <!-- Top panel: S_a(f) with rect(f) for example F=0.3 -->
       <text x="26" y="28" font-size="12" font-weight="800" fill="var(--rwth-blue)">1) Örneklenmiş Kosinüs Spektrumu S_a(f) (r = 1) ve Alçak Geçiren Pencere H(f) = rect(f)</text>
@@ -827,7 +827,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="k4a-svg-4-4" viewBox="0 0 820 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.4 Abb 4.1 Blok Diyagramı ve Spektrum Genişlemesi">
+    <svg id="k4a-svg-4-4" viewBox="0 0 820 230" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.4 Abb 4.1 Blok Diyagramı ve Spektrum Genişlemesi">
       <rect x="6" y="6" width="808" height="218" rx="12" fill="var(--surface-alt)" stroke="var(--border)" />
       <!-- Left: Abb. 4.1 Block diagram -->
       <text x="200" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="var(--rwth-blue)">Abb. 4.1: Çarpım ve Örnekleme Sistemi</text>
@@ -1235,7 +1235,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="k4a-svg-4-7" viewBox="0 0 820 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.7 Kaskad LSI Blokları ve Dürtü Yanıtı h(n)">
+    <svg id="k4a-svg-4-7" viewBox="0 0 820 220" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.7 Kaskad LSI Blokları ve Dürtü Yanıtı h(n)">
       <rect x="6" y="6" width="808" height="208" rx="12" fill="var(--surface-alt)" stroke="var(--border)" />
       <!-- Left: Cascade diagrams -->
       <text x="215" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="var(--rwth-blue)">Kaskad LSI Değişme Özelliği: L₁ → L₂ ≡ L₂ → L₁</text>
@@ -1564,7 +1564,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="k4a-svg-4-9" viewBox="0 0 820 235" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.9 Ayrık Konvolüsyon Stem Grafikleri g1 ve g2=g3">
+    <svg id="k4a-svg-4-9" viewBox="0 0 820 235" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.9 Ayrık Konvolüsyon Stem Grafikleri g1 ve g2=g3">
       <rect x="6" y="6" width="808" height="223" rx="12" fill="var(--surface-alt)" stroke="var(--border)" />
       <!-- Left: g1(n) -->
       <text x="205" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="var(--rwth-blue)">a) g₁(n) = s(n) * h(n)</text>
@@ -1731,7 +1731,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="diagram-box">
-    <svg id="k4a-svg-4-10" viewBox="0 0 820 355" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.10 Kaskad Sistemi ve Ayrık Stem Grafikleri">
+    <svg id="k4a-svg-4-10" viewBox="0 0 820 355" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.10 Kaskad Sistemi ve Ayrık Stem Grafikleri">
       <rect x="6" y="6" width="808" height="343" rx="12" fill="var(--surface-alt)" stroke="var(--border)" />
       <!-- Top banner: 3-block cascade Abb. 4.2(i) -->
       <text x="410" y="26" text-anchor="middle" font-size="12" font-weight="800" fill="var(--rwth-blue)">Abb. 4.2(i): 3'lü LSI Kaskad Zinciri (h = h₁ * h₂ * h₂)</text>
@@ -2278,7 +2278,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
 
   <!-- SVG #1: 4.12(g) Ring ROC 1/4 &lt; |z| &lt; 2 + Mini comparison of 4.12(d,e,f,h) -->
   <div class="diagram-box">
-    <svg id="k4b-svg-412g" viewBox="0 0 840 310" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.12g halka yakınsama bölgesi 1/4 &lt; |z| &lt; 2 ve PN diyagramı">
+    <svg id="k4b-svg-412g" viewBox="0 0 840 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.12g halka yakınsama bölgesi 1/4 &lt; |z| &lt; 2 ve PN diyagramı">
       <defs>
         <marker id="k4b-arr-m12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -2869,7 +2869,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
 
   <!-- SVG #2: 4.14(c) s(m) and g(n) stem plots -->
   <div class="diagram-box">
-    <svg id="k4b-svg-414c" viewBox="0 0 840 265" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.14c s(m) giriş dizisi ve g(n) konvolüsyon çıkışı stem grafiği">
+    <svg id="k4b-svg-414c" viewBox="0 0 840 265" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.14c s(m) giriş dizisi ve g(n) konvolüsyon çıkışı stem grafiği">
       <defs>
         <marker id="k4b-arr-m14" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -3049,7 +3049,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
 
   <!-- SVG #3: 4.15 z-plane PN diagram -->
   <div class="diagram-box">
-    <svg id="k4b-svg-415" viewBox="0 0 760 295" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.15 z-düzlemi kutup-sıfır diyagramı ve KB |z| > 1/2">
+    <svg id="k4b-svg-415" viewBox="0 0 760 295" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.15 z-düzlemi kutup-sıfır diyagramı ve KB |z| > 1/2">
       <defs>
         <marker id="k4b-arr-m15" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
@@ -3420,7 +3420,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
 
   <!-- SVG #4: 4.16 Cascade Block Diagrams (Top: 2 x P=2, Bottom: 4 x P=1) -->
   <div class="diagram-box">
-    <svg id="k4b-svg-416" viewBox="0 0 860 405" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.16 System 1 için P=2 ve P=1 IIR kaskad blok diyagramları">
+    <svg id="k4b-svg-416" viewBox="0 0 860 405" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.16 System 1 için P=2 ve P=1 IIR kaskad blok diyagramları">
       <defs>
         <marker id="k4b-arr-b16" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--rwth-blue)"/>
@@ -3901,7 +3901,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Resmi PDF çözümünün doğrudan yazdığı \(A\,\frac{z^{-1} - a}{1 - a z^{-1}}\) formunun \(C\,\frac{z - 1/a}{z - a}\) çarpımından nasıl çıktığını 3 satırda gösterdik; \(z\) çarpanı sadeleşip \(-\frac{C}{a}\) sabiti \(A\) adını aldı.</div>
     </div>
 
-    <div class="step-item" data-step-title="Adım 2: Yakınsama Bölgesi |z| >a ve Birim Çember (DTFT) Geçişi z = e^{j2πf}">
+    <div class="step-item" data-step-title="Adım 2: Yakınsama Bölgesi |z| >a ve Birim Çember (DTFT) Geçişi z = e^(j2πf)">
       <p>Kausal ve kararlı sistem için tek kutup \(z_{\text{P}} = a\) (\(0 < a < 1\)) olduğundan yakınsama bölgesi:</p>
       \[
       \text{KB: } |z| > a
@@ -3947,7 +3947,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
 
   <!-- SVG #5: 4.19 Discrete Allpass Unit-Circle Mirror Pole-Zero Diagram -->
   <div class="diagram-box">
-    <svg id="k4b-svg-419" viewBox="0 0 820 295" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.19 Ayrık Allpass birim çember ayna kutup-sıfır diyagramı">
+    <svg id="k4b-svg-419" viewBox="0 0 820 295" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.19 Ayrık Allpass birim çember ayna kutup-sıfır diyagramı">
       <defs>
         <marker id="k4b-arr-m19" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>

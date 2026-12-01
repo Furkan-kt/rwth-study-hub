@@ -117,7 +117,7 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
   </div>
 
   <div class="stepper">
-    <div class="step-item" data-step-title="Adım 1: cₖ ve c_{-k} Formüllerini Euler ile Türet">
+    <div class="step-item" data-step-title="Adım 1: cₖ ve c₋ₖ Formüllerini Euler ile Türet">
       <p>Tanımda \(e^{-ikx} = \cos(kx) - i\sin(kx)\) açılımını doğrudan yerine yazalım:</p>
       \[ c_k = \frac{1}{2\pi}\int_0^{2\pi} f(x)\bigl(\cos(kx) - i\sin(kx)\bigr)\,dx = \frac{1}{2}\underbrace{\left(\frac{1}{\pi}\int_0^{2\pi} f(x)\cos(kx)\,dx\right)}_{a_k} - \frac{i}{2}\underbrace{\left(\frac{1}{\pi}\int_0^{2\pi} f(x)\sin(kx)\,dx\right)}_{b_k} = \frac{1}{2}(a_k - i b_k). \]
       <p>Benzer biçimde \(e^{+ikx} = \cos(kx) + i\sin(kx)\) koyunca \(c_{-k} = \frac{1}{2}(a_k + i b_k)\) elde edilir.</p>
@@ -189,7 +189,7 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
     <h4>Lemma 8.6 — Tüm 5 Rechenregeln (İspat ve Örneklerle, Skript S. 62–63)</h4>
     <p>\(f : \mathbb{R} \to \mathbb{C}\), \(2\pi\)-periyodik ve \([0,2\pi]\)'de R-integre edilebilir olsun:</p>
     <div class="stepper">
-      <div class="step-item" data-step-title="(i) Gerçel Fonksiyon (reellwertig): aₖ, bₖ ∈ ℝ ve cₖ = c̄_{-k}">
+      <div class="step-item" data-step-title="(i) Gerçel Fonksiyon (reellwertig): aₖ, bₖ ∈ ℝ ve cₖ = c̄₋ₖ">
         <p>\(f(x) \in \mathbb{R}\) ise \(a_k, b_k\) integrallerinin tamamı gerçel sayılardan oluşur, dolayısıyla \(a_k, b_k \in \mathbb{R}\). Ayrıca \(c_{-k}\) ifadesinin karmaşık eşleniğini alalım (\(\overline{f(x)} = f(x)\) ve \(\overline{e^{ikx}} = e^{-ikx}\)):</p>
         \[ \overline{c_{-k}} = \overline{\frac{1}{2\pi}\int_0^{2\pi} f(x)\,e^{ikx}\,dx} = \frac{1}{2\pi}\int_0^{2\pi} \overline{f(x)}\,\overline{e^{ikx}}\,dx = \frac{1}{2\pi}\int_0^{2\pi} f(x)\,e^{-ikx}\,dx = c_k. \]
         <p><em>Örnek:</em> \(f(x) = \cos(x) = \frac{1}{2}e^{ix} + \frac{1}{2}e^{-ix} \implies c_1 = \frac{1}{2} = \overline{c_{-1}}\). \(f(x) = \sin(x) = \frac{1}{2i}e^{ix} - \frac{1}{2i}e^{-ix} \implies c_1 = -\frac{i}{2},\; c_{-1} = +\frac{i}{2} = \overline{c_1}\).</p>
@@ -207,7 +207,7 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
         <p><em>Örnek:</em> Aşağıdaki Sägezahn fonksiyonu \(f(x) = \frac{\pi-x}{2}\) (\((0,2\pi)\)) tek fonksiyondur (\(f(-x) = f(2\pi-x) = \frac{\pi-(2\pi-x)}{2} = -\frac{\pi-x}{2} = -f(x)\)), dolayısıyla tüm \(a_k = 0\)!</p>
         <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Tek fonksiyonlarda ortalama değer \(a_0/2\) dâhil tüm kosinüs katsayıları otomatik olarak sıfırlanır; yalnızca saf sinüs serisi kalır.</div>
       </div>
-      <div class="step-item" data-step-title="(iv) Kaydırma Kuralı (Verschiebung): f̃(x) := f(x + τ) ⇒ c̃ₖ = e^{iτk} cₖ">
+      <div class="step-item" data-step-title="(iv) Kaydırma Kuralı (Verschiebung): f̃(x) := f(x + τ) ⇒ c̃ₖ = e^(iτk) cₖ">
         <p>\(\tilde{c}_k = \frac{1}{2\pi}\int_0^{2\pi} f(x+\tau)\,e^{-ikx}\,dx\) integralinde \(y = x + \tau\) (\(x = y - \tau,\; dy = dx\)) değişken değiştirmesi yapalım:</p>
         \[ \tilde{c}_k = \frac{1}{2\pi}\int_{\tau}^{2\pi + \tau} f(y)\,e^{-ik(y - \tau)}\,dy = e^{i\tau k}\cdot \frac{1}{2\pi}\int_{\tau}^{2\pi + \tau} f(y)\,e^{-iky}\,dy = e^{i\tau k}\,c_k. \]
         <p>Son adımda Bemerkung 8.3 (\(2\pi\)-periyodik integrandin aralığını \([\tau, 2\pi+\tau]\)'dan \([0,2\pi]\)'ye kaydırma) kullandık! <em>Örnek:</em> \(f(x)\) yerine \(f(x+\pi)\) koyarsak \(\tilde{c}_k = e^{i\pi k} c_k = (-1)^k c_k\); yani tek harmonikler işaret değiştirir, \(|c_k|\) mutlak değeri hiç değişmez!</p>
@@ -531,7 +531,7 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
       \[ \frac{1}{4\pi}\int_{-\pi}^{\pi} u^2\,du = \frac{1}{4\pi}\left[\frac{u^3}{3}\right]_{-\pi}^{\pi} = \frac{1}{4\pi}\cdot \frac{\pi^3 - (-\pi^3)}{3} = \frac{2\pi^3}{12\pi} = \frac{\pi^2}{6} \implies \boxed{\sum_{k=1}^\infty \frac{1}{k^2} = \frac{\pi^2}{6}.} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Basel problemini (Euler'in ünlü toplamını) sadece testere dişinin basit bir polinom integralini alarak 2 satırda çıkardık!</div>
     </div>
-    <div class="step-item" data-step-title="Ünlü Toplam 2: Alterne Seri ∑ (−1)^{k+1}/k² = π²/12">
+    <div class="step-item" data-step-title="Ünlü Toplam 2: Alterne Seri ∑ (−1)^(k+1)/k² = π²/12">
       <p>Kap. 8.2 Lemma 8.9'dan tüm \(x \in [0, 2\pi]\) için şunu kanıtlamıştık:</p>
       \[ \frac{(\pi - x)^2}{4} = \sum_{k=1}^\infty \frac{\cos(kx)}{k^2} + \sum_{k=1}^\infty \frac{(-1)^{k+1}}{k^2}. \]
       <p>Bu eşitlikte \(x = 0\) yerleştirelim (\(\cos(0) = 1\)):</p>
