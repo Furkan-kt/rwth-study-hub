@@ -2,6 +2,7 @@
   'use strict';
 
   const THEME_KEY = 'rwth_hub_theme_v1';
+  const SIDEBAR_KEY = 'rwth_sidebar_collapsed_v1';
   const DONE_KEY = 'rwth_et3_kgu_done_v1';
   const TOTAL_SECS = 8;
 
@@ -77,24 +78,81 @@
 
   function initChrome() {
     const themeBtn = document.getElementById('themeBtn');
-    if (safeGet(THEME_KEY, 'light') === 'dark') document.body.classList.add('dark');
+    const ICON_SUN = '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line><line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line></svg>';
+    const ICON_MOON = '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+    const isDarkInit = document.documentElement.classList.contains('dark') || safeGet(THEME_KEY, 'light') === 'dark';
+    document.documentElement.classList.toggle('dark', isDarkInit);
+    document.body.classList.toggle('dark', isDarkInit);
     function syncThemeBtn() {
-      if (themeBtn) themeBtn.textContent = document.body.classList.contains('dark') ? '☀️ Gündüz Modu' : '🌙 Gece Modu';
+      if (!themeBtn) return;
+      const dark = document.documentElement.classList.contains('dark');
+      themeBtn.innerHTML = dark ? `${ICON_SUN}<span>Gündüz</span>` : `${ICON_MOON}<span>Gece</span>`;
+      themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
     }
     syncThemeBtn();
     if (themeBtn) {
       themeBtn.addEventListener('click', () => {
-        document.body.classList.toggle('dark');
-        safeSet(THEME_KEY, document.body.classList.contains('dark') ? 'dark' : 'light');
+        const nextDark = !document.documentElement.classList.contains('dark');
+        document.documentElement.classList.toggle('dark', nextDark);
+        document.body.classList.toggle('dark', nextDark);
+        safeSet(THEME_KEY, nextDark ? 'dark' : 'light');
         syncThemeBtn();
       });
     }
 
     const menuBtn = document.getElementById('menuBtn');
     const sidebar = document.getElementById('sidebar');
-    if (menuBtn && sidebar) {
-      menuBtn.addEventListener('click', () => sidebar.classList.toggle('open'));
+    const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
+    const sidebarCollapseBtn = document.getElementById('sidebarCollapseBtn');
+    function syncSidebarUI() {
+      const collapsed = document.documentElement.classList.contains('sidebar-collapsed');
+      if (sidebarToggleBtn) {
+        sidebarToggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        sidebarToggleBtn.setAttribute('title', collapsed ? 'Sol Paneli Göster' : 'Sol Paneli Gizle');
+      }
     }
+    function setSidebarCollapsed(next) {
+      document.documentElement.classList.toggle('sidebar-collapsed', next);
+      safeSet(SIDEBAR_KEY, next ? '1' : '0');
+      syncSidebarUI();
+    }
+    if (safeGet(SIDEBAR_KEY, '0') === '1') {
+      document.documentElement.classList.add('sidebar-collapsed');
+    }
+    syncSidebarUI();
+    if (sidebarToggleBtn) {
+      sidebarToggleBtn.addEventListener('click', () => {
+        setSidebarCollapsed(!document.documentElement.classList.contains('sidebar-collapsed'));
+      });
+    }
+    if (sidebarCollapseBtn) {
+      sidebarCollapseBtn.addEventListener('click', () => {
+        if (window.innerWidth <= 960) {
+          if (sidebar) sidebar.classList.remove('open');
+        } else {
+          setSidebarCollapsed(true);
+        }
+      });
+    }
+    if (menuBtn && sidebar) {
+      menuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sidebar.classList.toggle('open');
+      });
+      document.addEventListener('click', (e) => {
+        if (sidebar.classList.contains('open') && !sidebar.contains(e.target) && !menuBtn.contains(e.target)) {
+          sidebar.classList.remove('open');
+        }
+      });
+    }
+    const syncHeaderHeight = () => {
+      const tb = document.querySelector('.topbar');
+      if (!tb) return;
+      const h = Math.ceil(tb.getBoundingClientRect().height);
+      if (h > 0) document.documentElement.style.setProperty('--header-h', `${h}px`);
+    };
+    syncHeaderHeight();
+    window.addEventListener('resize', syncHeaderHeight);
 
     document.querySelectorAll('.nav-item[data-sec]').forEach((btn) => {
       btn.addEventListener('click', () => window.goKguSec(btn.dataset.sec));
@@ -210,7 +268,7 @@
       term.classList.add('active');
       pop = document.createElement('div');
       pop.className = 'de-popover';
-      pop.innerHTML = `<strong>🇩🇪 ${term.textContent}</strong><span>${term.dataset.tr}</span>`;
+      pop.innerHTML = `<strong>DE · ${term.textContent}</strong><span>${term.dataset.tr}</span>`;
       document.body.appendChild(pop);
       const r = term.getBoundingClientRect();
       const top = Math.min(window.innerHeight - pop.offsetHeight - 12, r.bottom + 8);
@@ -274,7 +332,7 @@
             <line x1="${cx - 6}" y1="${sy(alpha)}" x2="${cx + 6}" y2="${sy(alpha)}" stroke="var(--accent-red)" stroke-width="2" />
             <text x="${cx + 10}" y="${sy(alpha) + 4}" font-size="11.5" font-weight="800" fill="var(--accent-red)">Yükseklik = α = ${alpha.toFixed(2)}</text>
             ${ticks}
-            <text x="34" y="28" font-size="11.5" font-weight="800" fill="var(--rwth-blue)">Taban: [${t1.toFixed(2)}, ${t4.toFixed(2)}] (Genişlik 1+α)  |  Üst Düzlük: [${t2.toFixed(2)}, ${t3.toFixed(2)}] (Genişlik 1−α)</text>
+            <text x="34" y="28" font-size="11.5" font-weight="800" fill="var(--rwth-blue)">Taban: [${t1.toFixed(2)}, ${t4.toFixed(2)}] (Genişlik 1+α) | Üst Düzlük: [${t2.toFixed(2)}, ${t3.toFixed(2)}] (Genişlik 1−α)</text>
           </svg>
         `;
         document.getElementById('k1Info').innerHTML = `
@@ -311,7 +369,7 @@
             <text x="36" y="${sy(2) - 4}" font-size="10.5" fill="var(--text-muted)">2</text>
             <path d="${pathD}" fill="none" stroke="var(--accent-cyan)" stroke-width="2.8" />
             ${ticks}
-            <text x="36" y="26" font-size="11.5" font-weight="800" fill="var(--accent-cyan)">g(t) = ∑ Λ(t − n·${periodT})  |  Min = ${minV.toFixed(2)} , Maks = ${maxV.toFixed(2)}</text>
+            <text x="36" y="26" font-size="11.5" font-weight="800" fill="var(--accent-cyan)">g(t) = ∑ Λ(t − n·${periodT}) | Min = ${minV.toFixed(2)} , Maks = ${maxV.toFixed(2)}</text>
           </svg>
         `;
         const msg = periodT === 1 ? '★ T = 1: Komşu üçgenlerin eğimleri +1 ve −1 tam toplanıp SABİT g(t) = 1 verir!'
@@ -392,7 +450,7 @@
             <line x1="${sx(freqF)}" y1="182" x2="${sx(freqF)}" y2="${sy(fA)}" stroke="var(--accent-red)" stroke-dasharray="4,3" stroke-width="1.8" />
             <circle cx="${sx(freqF)}" cy="${sy(fA)}" r="6" fill="var(--accent-red)" />
             ${ticks}
-            <text x="68" y="34" font-size="11.5" font-weight="800" fill="var(--accent-red)">F = ${freqF.toFixed(2)} Hz → TP Çıkışı f_A = ${fA.toFixed(2)} Hz (${freqF <= 0.5 ? 'Aliasing YOK ✓' : 'KATLANMIŞ ALIAS! ⚠️'})</text>
+            <text x="68" y="34" font-size="11.5" font-weight="800" fill="var(--accent-red)">F = ${freqF.toFixed(2)} Hz → TP Çıkışı f_A = ${fA.toFixed(2)} Hz (${freqF <= 0.5 ? 'Aliasing YOK ✓' : 'KATLANMIŞ ALIAS! '})</text>
           </svg>
         `;
         document.getElementById('k2Info').innerHTML = `<strong>KGÜ 4.3 (r = 1, f_g = 0,5):</strong> Giriş cos(2π·${freqF.toFixed(2)}·t) örneklendiğinde çıkışta <strong>cos(2π·${fA.toFixed(2)}·t)</strong> görünür! F tam sayı (1, 2, …) olduğunda çıkış <strong>f_A = 0 (DC sabit)</strong> olur.`;
@@ -496,7 +554,7 @@
             <line x1="40" y1="${baseY}" x2="${W - 35}" y2="${baseY}" stroke="var(--text-muted)" stroke-width="1.5" />
             ${bars.join('')}
             <text x="44" y="26" font-size="11.5" font-weight="800" fill="${stable ? 'var(--accent-green)' : 'var(--accent-red)'}">
-              |α| = ${Math.abs(alpha).toFixed(2)} → ${stable ? '✅ BIBO-STABİL (∑|α|^k = ' + (1 / (1 - Math.abs(alpha))).toFixed(2) + ' < ∞)' : '❌ KARARSIZ! (Yankılar sonsuza büyür veya sönmez!)'}
+              |α| = ${Math.abs(alpha).toFixed(2)} → ${stable ? '✓ BIBO-STABİL (∑|α|^k = ' + (1 / (1 - Math.abs(alpha))).toFixed(2) + ' < ∞)' : '✗ KARARSIZ! (Yankılar sonsuza büyür veya sönmez!)'}
             </text>
           </svg>
         `;
@@ -522,11 +580,11 @@
             <text x="${sx(bpF)}" y="48" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-purple)">BP Penceresi: [${(bpF - 1).toFixed(2)}, ${(bpF + 1).toFixed(2)}] Hz</text>
             <line x1="35" y1="${baseY}" x2="${W - 30}" y2="${baseY}" stroke="var(--text-muted)" stroke-width="1.5" />
             ${harmSvg}
-            <text x="42" y="26" font-size="11.5" font-weight="800" fill="var(--rwth-blue)">Darbe katarı (T=1/3 ⇒ f = 0, 3, 6, 9 Hz) — Geçen harmonik: ${passed.length ? passed.join(', ') + ' Hz' : 'YOK (g=0)'}</text>
+            <text x="42" y="26" font-size="11.5" font-weight="800" fill="var(--rwth-blue)">Darbe katarı (T=1/3 ⇒ f = 0, 3, 6, 9 Hz) — Geçen harmonik: ${passed.length ? passed.join(', ') + 'Hz' : 'YOK (g=0)'}</text>
           </svg>
         `;
         const ok6 = passed.length === 1 && passed[0] === 6;
-        document.getElementById('k3Info').innerHTML = `<strong>KGÜ 5.6(b):</strong> Yalnızca F₁ = 6 Hz harmonik bileşeninin geçmesi için F − 1 &lt; 6 &lt; F + 1 ⇒ <strong>5 &lt; F &lt; 7</strong> şartı sağlanmalıdır. Şu an F = ${bpF.toFixed(2)} → <strong>${ok6 ? '✅ Yalnız 6 Hz geçiyor!' : '⚠️ Şart sağlanmıyor!'}</strong>`;
+        document.getElementById('k3Info').innerHTML = `<strong>KGÜ 5.6(b):</strong> Yalnızca F₁ = 6 Hz harmonik bileşeninin geçmesi için F − 1 &lt; 6 &lt; F + 1 ⇒ <strong>5 &lt; F &lt; 7</strong> şartı sağlanmalıdır. Şu an F = ${bpF.toFixed(2)} → <strong>${ok6 ? '✓ Yalnız 6 Hz geçiyor!' : 'Şart sağlanmıyor!'}</strong>`;
       }
     }
 
@@ -623,7 +681,7 @@
             <line x1="${cx}" y1="24" x2="${cx}" y2="${baseY + 10}" stroke="var(--text-muted)" stroke-width="1.4" />
             <path d="${pathD}" fill="none" stroke="var(--accent-purple)" stroke-width="2.8" />
             ${ticks}
-            <text x="48" y="30" font-size="11.5" font-weight="800" fill="var(--accent-purple)">μ_gg(τ) = 2a·e^(−πτ²) + a·e^(−π(τ−2)²) + a·e^(−π(τ+2)²)  (3 Gauss Tepesi!)</text>
+            <text x="48" y="30" font-size="11.5" font-weight="800" fill="var(--accent-purple)">μ_gg(τ) = 2a·e^(−πτ²) + a·e^(−π(τ−2)²) + a·e^(−π(τ+2)²) (3 Gauss Tepesi!)</text>
           </svg>
         `;
         document.getElementById('k4Info').innerHTML = `<strong>KGÜ 6.7(d) Wiener-Lee:</strong> h(t) = δ(t) + δ(t−2) ⇒ φ_hh(τ) = 2δ(τ) + δ(τ+2) + δ(τ−2). Kovaryans μ_gg = μ_ss * φ_hh olduğu için τ = 0’da <strong>2a</strong>, τ = ±2’de <strong>a</strong> yüksekliğinde 3 Gauss tepesi oluşur!`;
@@ -723,6 +781,18 @@
     renderQuiz();
   }
 
+  function applyHashRoute() {
+    const raw = (window.location.hash || '').replace(/^#/, '');
+    if (!raw) return;
+    const parts = raw.split('/');
+    const secId = decodeURIComponent(parts[0] || '');
+    const anchorId = parts[1] ? decodeURIComponent(parts[1]) : '';
+    const sec = document.getElementById(secId);
+    if (sec && sec.classList.contains('section-view')) {
+      window.goKguSec(secId, anchorId || undefined);
+    }
+  }
+
   /* ---------- BOOT ---------- */
   document.addEventListener('DOMContentLoaded', () => {
     mountSections();
@@ -735,5 +805,7 @@
     initKlabEchoBp();
     initKlabPdfAkf();
     initKguQuiz();
+    applyHashRoute();
+    window.addEventListener('hashchange', applyHashRoute);
   });
 })();

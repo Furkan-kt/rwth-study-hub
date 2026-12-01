@@ -7,9 +7,9 @@ window.SECTIONS = window.SECTIONS || {};
 window.SECTIONS['sec-et3-v01-signals'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">📡 V01 • Folie 13–22</span>
-    <span class="hero-tag">🧱 5 Elementarsignale &amp; Euler</span>
-    <span class="hero-tag">🧪 Lab 1: Sinyal Dönüşümü</span>
+    <span class="hero-tag">V01 • Folie 13–22</span>
+    <span class="hero-tag">5 Elementarsignale &amp; Euler</span>
+    <span class="hero-tag">Lab 1: Sinyal Dönüşümü</span>
   </div>
   <h1>V01A — Sinyaller, Sistemler, Euler &amp; Zaman Dönüşümleri</h1>
   <p>Sıfırdan sağlam temel: Sinyal ve sistem kavramı, 5 temel sinyal yapı taşı, Euler ile gerçel/sanal bileşen ayrımı ve sınavlarda en çok puan götüren zaman tersleme/kaydırma tuzağı (\(s_2(1-t)\)).</p>
@@ -25,7 +25,7 @@ window.SECTIONS['sec-et3-v01-signals'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p><span class="de-term" data-tr="Zaman veya uzaya bağlı olarak değişen ve matematiksel bir fonksiyonla modellenebilen fiziksel süreç (ör. gerilim, akım, ses basıncı).">Signal</span> (Sinyal), doğadaki bir bilginin — örneğin bir devredeki gerilimin veya mikrofondaki ses basıncının — zamana (\(t\)) bağlı bir fonksiyon olarak matematiksel özetidir. Fizikte gerçek dünyada ölçtüğümüz sinyaller <span class="de-term" data-tr="Gerçel değerli; sanal kısmı olmayan, gerçek eksende değer alan.">reellwertig</span> (gerçel değerli) olsa da, ET3 dersinde hesapları inanılmaz kolaylaştırdığı için <span class="de-term" data-tr="Karmaşık değerli; gerçel ve sanal bileşene sahip.">komplexwertig</span> (karmaşık değerli) üstel fonksiyonu yapı taşı olarak kullanırız!</p>
   </div>
 
@@ -53,7 +53,7 @@ window.SECTIONS['sec-et3-v01-signals'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Dikkat: Sinüs Formülündeki \(2j\) Tuzağı!</div>
+    <div class="trap-title">Dikkat: Sinüs Formülündeki \(2j\) Tuzağı!</div>
     <p>Öğrencilerin en sık yaptığı hata \(\sin(2\pi f t) = \frac{e^{j2\pi f t} - e^{-j2\pi f t}}{2}\) yazıp paydadaki \(j\)'yi unutmaktır! Hatırla: \(\operatorname{Im}\{u_1(t)\}\) <strong>gerçel</strong> bir sayıdır; paydaki \(2j\)'yi yok etmek için paydada mutlaka \(2j\) olmalıdır.</p>
   </div>
 </div>
@@ -68,7 +68,7 @@ window.SECTIONS['sec-et3-v01-signals'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Bir <span class="de-term" data-tr="Birden fazla sinyali birbirine bağlayan sürecin veya düzeneğin matematiksel soyutlaması.">System</span> (sistem), girişine verdiğin bir sinyali işleyip çıkışından başka bir sinyal üreten bir kara kutudur. Bir direnç-kondansatör devresi de sistemdir, cep telefonunun kamerası da sistemdir! Devre elemanlarından bağımsız genel teori kurabilmek için gerilim \(u_1(t), u_2(t)\) yerine boyutsuz (<span class="de-term" data-tr="Fiziksel birimi olmayan (ör. sadece sayısal genlik ve zaman).">dimensionslos</span>) \(s(t)\) ve \(g(t)\) kullanırız.</p>
   </div>
 
@@ -148,7 +148,7 @@ window.SECTIONS['sec-et3-v01-signals'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Karmaşık sinyalleri tanımlamanın yolu onları 5 temel "Lego parçasına" (<span class="de-term" data-tr="Temel sinyaller: diğer tüm karmaşık sinyalleri inşa ettiğimiz yapı taşları.">Elementarsignale</span>) ayırmaktır. <span class="de-term" data-tr="Zamanla istatistiksel/periyodik özellikleri değişmeyen sürekli uyarım.">Stationär</span> (kararlı) sinyalleri sinüsle, <span class="de-term" data-tr="Anahtarlama gibi anlık başlayan veya sonlu süren geçiş sinyalleri.">instationär</span> (geçici) sinyalleri ise basamak ve darbelerle ifade ederiz.</p>
   </div>
 
@@ -265,7 +265,7 @@ window.SECTIONS['sec-et3-v01-signals'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Zaman eksenindeki <span class="de-term" data-tr="Sinyalin zaman ekseninde sıkıştırılması veya genişletilmesi (t → t/T veya at).">Dehnung</span> (ölçekleme), <span class="de-term" data-tr="Sinyalin zamandaki ötelenmesi s(t - t₀).">Verschiebung</span> (kaydırma) ve <span class="de-term" data-tr="Negatif ölçekleme s(-t): dikey eksene göre simetri.">Zeitspiegelung</span> (zaman aynalaması) birleşince kafa karıştırabilir. Tek altın kural: <strong>Parantez içini \(\tau\) yap ve \(\tau\)'nun kritik noktalarını \(t\) için çöz!</strong></p>
   </div>
 
@@ -284,7 +284,7 @@ window.SECTIONS['sec-et3-v01-signals'] = String.raw`
 
   <h3>Zaman Kaydırma &amp; Zaman Aynalaması (F.20)</h3>
   <ul>
-    <li><strong>\(s(t - t_0)\):</strong> Eğer \(t_0 > 0\) ise sinyal <strong>SAĞA</strong> (gecikme / <span class="de-term" data-tr="Sinyalin zamandaki gecikmesi (t₀ > 0).">Verzögerung</span>) kayar. Eğer \(t_0 < 0\) ise (örneğin \(s(t + 2) = s(t - (-2))\)) sinyal <strong>SOLA</strong> kayar!</li>
+    <li><strong>\(s(t - t_0)\):</strong> Eğer \(t_0 > 0\) ise sinyal <strong>SAĞA</strong> (gecikme / <span class="de-term" data-tr="Sinyalin zamandaki gecikmesi (t₀ >0).">Verzögerung</span>) kayar. Eğer \(t_0 < 0\) ise (örneğin \(s(t + 2) = s(t - (-2))\)) sinyal <strong>SOLA</strong> kayar!</li>
     <li><strong>\(s_1(-t)\):</strong> Negatif ölçekleme = <span class="de-term" data-tr="t=0 dikey eksenine göre sinyalin ayna görüntüsünü alma.">Zeitspiegelung</span> (zaman aynalaması). \(t > 0\)'daki parça \(t < 0\)'a geçer ve tersi.</li>
   </ul>
 
@@ -323,7 +323,7 @@ window.SECTIONS['sec-et3-v01-signals'] = String.raw`
 
   <!-- F.21 CLASSIC TRAP -->
   <div class="trap-box">
-    <div class="trap-title">🚨 V01 Folie 21 — KLASİK SINAV TUZAĞI: \(s_2(-t+1) = s_2(1-t)\)</div>
+    <div class="trap-title">V01 Folie 21 — KLASİK SINAV TUZAĞI: \(s_2(-t+1) = s_2(1-t)\)</div>
     <p>Sınavda en sık yanlış yapılan soru tipi: \(s_2(t)\) yamuğu \([0,2]\) aralığında verilip \(s_2(1-t)\) sorulunca, çoğu öğrenci "önce aynala, sonra \(+1\) görünce sola kaydır" diyerek sinyali yanlışlıkla \([-2,0]\)'a atar! Aşağıdaki grafikle ve \(\tau = 1 - t\) yerine koyma yöntemiyle bu hatayı sıfıra indir.</p>
   </div>
 
@@ -385,7 +385,7 @@ window.SECTIONS['sec-et3-v01-signals'] = String.raw`
   </div>
 
   <details class="sol-box">
-    <summary>✍️ Mini Alıştırma: Aynı \(s_2(t)\) için \(s_2(2t - 2)\) sinyalinin aralığını ve formülünü bul!</summary>
+    <summary>Mini Alıştırma: Aynı \(s_2(t)\) için \(s_2(2t - 2)\) sinyalinin aralığını ve formülünü bul!</summary>
     <div class="sol-body">
       <p>\(\tau = 2t - 2\) yerine koy:</p>
       <ul>
@@ -410,7 +410,7 @@ window.SECTIONS['sec-et3-v01-signals'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Reel üstel fonksiyon \(e^{at}\varepsilon(t)\) büyüyen veya sönümlenen bir zarftır (ör. kondansatör boşalması). Karmaşık üstel fonksiyon \(e^{j2\pi Ft}\) ise karmaşık düzlemde yarıçapı \(1\) olan çember üzerinde sabit hızla dönen bir ok gibidir; zamanı \(t_0\) kadar kaydırmak bu okun başlangıç açısını \(\varphi = -2\pi F t_0\) kadar döndürür!</p>
   </div>
 
@@ -479,9 +479,9 @@ window.SECTIONS['sec-et3-v01-signals'] = String.raw`
 window.SECTIONS['sec-et3-v01-rc-lti'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">🔌 V01 • Folie 23–38</span>
-    <span class="hero-tag">📐 H(F), 4-Kadran Faz &amp; RC</span>
-    <span class="hero-tag">⚖️ LTI Testi &amp; Lab 2</span>
+    <span class="hero-tag">V01 • Folie 23–38</span>
+    <span class="hero-tag">H(F), 4-Kadran Faz &amp; RC</span>
+    <span class="hero-tag">LTI Testi &amp; Lab 2</span>
   </div>
   <h1>V01B — Frekans Yanıtı, RC Alçak Geçiren &amp; LTI Sistem Testi</h1>
   <p>Lineer devrelerin frekans yanıtı \(H(F)\), 4-kadran faz tuzağı, RC devresinin kararlı ve anahtarlamalı (geçici) tam çözümü, LTI doğrusal-zamanla değişmezlik testi ve F.37'deki tüm 10 karşılaştırma örneği.</p>
@@ -497,7 +497,7 @@ window.SECTIONS['sec-et3-v01-rc-lti'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Yalnızca lineer elemanlardan (\(R, L, C, G\)) oluşan bir devreye tek bir frekansta \(F\) sahip karmaşık sinüsoid \(u_1(t) = B e^{j2\pi F t}\) verirsen, çıkışta <strong>frekans asla değişmez</strong>! Sistem sadece sinyalin genliğini \(|H(F)|\) ile çarpar ve fazını \(\varphi(F)\) kadar kaydırır. Bu \(H(F)\) fonksiyonuna <span class="de-term" data-tr="Frekans yanıtı / Fourier transfer fonksiyonu: girişten çıkışa genlik ve faz değişimini belirleyen karmaşık fonksiyon.">Frequenzgang</span> (Frekans Yanıtı) denir.</p>
   </div>
 
@@ -570,7 +570,7 @@ window.SECTIONS['sec-et3-v01-rc-lti'] = String.raw`
   </div>
 
   <div class="casio-tip">
-    <div class="casio-title">🧮 Casio fx-991ES Plus 2nd Ed. — 4-Kadran Faz Hilesi</div>
+    <div class="casio-title">Casio fx-991ES Plus 2nd Ed. — 4-Kadran Faz Hilesi</div>
     <p><code>tan⁻¹(Im/Re)</code> asla II. ve III. kadranı ayırt edemez! Bunun yerine doğrudan <span class="key shift">SHIFT</span> <span class="key">+</span> (<code>Pol(</code>) tuşuna basıp <code>Pol(Re, Im)</code> yaz. Casio sana tek seferde hem \(r = |H|\) hem de 4-kadranlı doğru \(\theta\) açısını verir! (Veya <span class="key mode">MODE</span> <span class="key">2</span> CMPLX modunda <span class="key shift">SHIFT</span> <span class="key">2</span> <span class="key">3</span> ile <code>r∠θ</code> biçimine çevir).</p>
   </div>
 
@@ -592,7 +592,7 @@ window.SECTIONS['sec-et3-v01-rc-lti'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Kondansatörün empedansı \(Z_C = \frac{1}{j2\pi F C}\)'dir. Düşük frekansta (\(F \to 0\)) \(|Z_C| \to \infty\) olduğu için kondansatör açık devre gibidir ve giriş gerilimi doğrudan çıkışa geçer (\(|H| \to 1\)). Yüksek frekansta (\(F \to \infty\)) \(|Z_C| \to 0\) olur, yani kondansatör çıkışı toprağa kısa devre eder (\(|H| \to 0\))! İşte bu yüzden RC devresine <span class="de-term" data-tr="Alçak frekansları geçirip yüksek frekansları zayıflatan filtre.">Tiefpass</span> (alçak geçiren filtre) denir.</p>
   </div>
 
@@ -741,7 +741,7 @@ window.SECTIONS['sec-et3-v01-rc-lti'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Devreyi \(t=0\) anında \(B\) voltluk bir DC kaynağa bağlarsak (<span class="de-term" data-tr="Anahtarlama gibi anlık değişim içeren kararlı olmayan geçici süreç.">instationärer Vorgang</span>), kondansatör başlangıçtaki geriliminden \(u_2(0)\) başlayıp üstel olarak \(B\)'ye doğru dolar. Zaman sabiti \(\tau = RC\) büyüdükçe dolum yavaşlar!</p>
   </div>
 
@@ -846,7 +846,7 @@ window.SECTIONS['sec-et3-v01-rc-lti'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Bir sistem hem <span class="de-term" data-tr="Süperpozisyon (toplamsallık + homojenlik) ilkesini sağlayan sistem.">linear</span> (doğrusal) hem de <span class="de-term" data-tr="Girişi t₀ kaydırınca çıktının da birebir t₀ kaydığı, saatle değişmeyen sistem.">zeitinvariant</span> (zamanla değişmez) ise ona <strong>LTI-System</strong> (<em>Linear Time-Invariant</em>) denir! LTI özelliği bir süper güçtür: bir parçanın cevabını biliyorsan, diğer tüm kombinasyonları DGL çözmeden toplama-çıkarma ile kurarsın.</p>
   </div>
 
@@ -885,62 +885,62 @@ window.SECTIONS['sec-et3-v01-rc-lti'] = String.raw`
       <tbody>
         <tr>
           <td>\(g(t) = s^2(t)\)</td>
-          <td>❌ Hayır</td>
-          <td>✅ Evet</td>
+          <td>✗ Hayır</td>
+          <td>✓ Evet</td>
           <td>\(\operatorname{Tr}\{a s\} = a^2 s^2 \ne a s^2\) (homojenlik bozulur). \(\operatorname{Tr}\{s(t-t_0)\} = s^2(t-t_0) = g(t-t_0)\).</td>
         </tr>
         <tr>
           <td>\(g(t) = \log s(t)\)</td>
-          <td>❌ Hayır</td>
-          <td>✅ Evet</td>
+          <td>✗ Hayır</td>
+          <td>✓ Evet</td>
           <td>\(\log(s_1 + s_2) \ne \log s_1 + \log s_2\). Kaydırmada \(\log s(t-t_0) = g(t-t_0)\).</td>
         </tr>
         <tr>
           <td>\(g(t) = |s(t)|\)</td>
-          <td>❌ Hayır</td>
-          <td>✅ Evet</td>
+          <td>✗ Hayır</td>
+          <td>✓ Evet</td>
           <td>\(a = -1\) için \(|-s(t)| = |s(t)| \ne -|s(t)|\). Kaydırmada \(|s(t-t_0)| = g(t-t_0)\).</td>
         </tr>
         <tr>
           <td>\(g(t) = s(t) + 5\)</td>
-          <td>❌ Hayır</td>
-          <td>✅ Evet</td>
+          <td>✗ Hayır</td>
+          <td>✓ Evet</td>
           <td><strong>Klasik Tuzak!</strong> \(\operatorname{Tr}\{0\} = 5 \ne 0\) (sabit öteleme lineerliği bozar!). Kaydırmada \(s(t-t_0)+5 = g(t-t_0)\).</td>
         </tr>
         <tr>
           <td>\(g(t) = \max\{s(t), 15\}\)</td>
-          <td>❌ Hayır</td>
-          <td>✅ Evet</td>
+          <td>✗ Hayır</td>
+          <td>✓ Evet</td>
           <td>\(\operatorname{Tr}\{0\} = 15 \ne 0\) (ve ör. \(\max\{20,15\}=20\) iken \(-1\) ile çarpınca bozulur). Kaydırmada \(\max\{s(t-t_0),15\} = g(t-t_0)\).</td>
         </tr>
         <tr>
           <td>\(g(t) = \min\{s(t), s(t-1)\}\)</td>
-          <td>❌ Hayır</td>
-          <td>✅ Evet</td>
+          <td>✗ Hayır</td>
+          <td>✓ Evet</td>
           <td>\(a = -1\) al ve \(s(t)=1\) iken: \(\operatorname{Tr}\{-s\} = \min\{-1,-1\} = -1\); ama \(s_1 = \varepsilon(t), s_2 = -\varepsilon(t)\) için \(\min\{s_1+s_2,\dots\}=0 \ne \min(s_1)+\min(s_2) = -\varepsilon(t)\). Kaydırmada \(\min\{s(t-t_0), s(t-t_0-1)\} = g(t-t_0)\).</td>
         </tr>
         <tr>
           <td>\(g(t) = s(2t)\)</td>
-          <td>✅ Evet</td>
-          <td>❌ Hayır (TV)</td>
+          <td>✓ Evet</td>
+          <td>✗ Hayır (TV)</td>
           <td>Süperpozisyon sağlanır. Ama \(s_d(t)=s(t-t_0) \implies s_d(2t) = s(2t - t_0)\), oysa \(g(t-t_0) = s(2(t-t_0)) = s(2t - 2t_0) \ne s(2t - t_0)\)!</td>
         </tr>
         <tr>
           <td>\(g(t) = s(-t)\)</td>
-          <td>✅ Evet</td>
-          <td>❌ Hayır (TV)</td>
+          <td>✓ Evet</td>
+          <td>✗ Hayır (TV)</td>
           <td>Lineerdir. Ama \(s_d(t)=s(t-t_0) \implies s_d(-t) = s(-t - t_0)\), oysa \(g(t-t_0) = s(-(t-t_0)) = s(-t + t_0) \ne s(-t - t_0)\)!</td>
         </tr>
         <tr>
           <td>\(g(t) = t \cdot s(t)\)</td>
-          <td>✅ Evet</td>
-          <td>❌ Hayır (TV)</td>
+          <td>✓ Evet</td>
+          <td>✗ Hayır (TV)</td>
           <td>Lineerdir. Ama \(s_d(t)=s(t-t_0) \implies t\cdot s(t-t_0)\), oysa \(g(t-t_0) = (t-t_0)s(t-t_0) \ne t\,s(t-t_0)\)!</td>
         </tr>
         <tr>
           <td>\(g(t) = s(t)\cos(2\pi Ft)\)</td>
-          <td>✅ Evet</td>
-          <td>❌ Hayır (TV)</td>
+          <td>✓ Evet</td>
+          <td>✗ Hayır (TV)</td>
           <td>Modülasyon lineerdir. Ama \(s_d(t)=s(t-t_0) \implies s(t-t_0)\cos(2\pi Ft) \ne s(t-t_0)\cos(2\pi F(t-t_0)) = g(t-t_0)\)!</td>
         </tr>
       </tbody>
@@ -948,7 +948,7 @@ window.SECTIONS['sec-et3-v01-rc-lti'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">🚨 Zamanla Değişmezlik Hızlı Radar Kuralı</div>
+    <div class="trap-title">Zamanla Değişmezlik Hızlı Radar Kuralı</div>
     <p>Denklemde giriş sinyali \(s(\cdot)\)'in içinde \(t\)'nin katsayısı \(1\) değilse (ör. \(s(2t)\), \(s(-t)\)) YA DA \(s(t)\)'nin dışında açıkça zamana bağlı bir çarpan duruyorsa (ör. \(t\cdot s(t)\), \(\cos(2\pi Ft)\cdot s(t)\)), o sistem neredeyse kesin olarak <span class="de-term" data-tr="Zamanla değişen (Zeitinvariant olmayan) sistem.">zeitvariant</span> (TV)'dır! Öte yandan \(s(t) + 5\) gibi sabit sayı eklemek zamanla değişmezliği bozmaz ama <strong>Linearität</strong>'ı bozar.</p>
   </div>
 

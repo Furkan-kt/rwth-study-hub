@@ -3,9 +3,9 @@ window.SECTIONS = window.SECTIONS || {};
 window.SECTIONS['sec-casio'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">🧮 Casio fx-991ES Plus 2nd Edition</span>
-    <span class="hero-tag">✨ İnteraktif Tuş Simülatörü</span>
-    <span class="hero-tag">⚡ Sınav Hızlandırma Rehberi</span>
+    <span class="hero-tag">Casio fx-991ES Plus 2nd Edition</span>
+    <span class="hero-tag">İnteraktif Tuş Simülatörü</span>
+    <span class="hero-tag">Sınav Hızlandırma Rehberi</span>
   </div>
   <h1>Casio fx-991ES Plus 2nd Edition — Eksiksiz Sınav Kullanım Eğitmeni</h1>
   <p>Yarınki LSK'da hesap makinesini gözü kapalı kullanmak sana <strong>15–20 dakika</strong> kazandırır ve işaret/bölge hatalarını sıfırlar. Aşağıdaki interaktif simülatörde bir sınav senaryosu seç, <strong>Sonraki Adım</strong> veya <strong>Otomatik Oynat</strong> tuşuna bas; hangi tuşa basman gerektiği makine üzerinde parlasın ve LCD ekranı anlık izle!</p>
@@ -14,7 +14,7 @@ window.SECTIONS['sec-casio'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">🎮 İnteraktif Casio fx-991ES Plus 2nd Ed. Tuş Eğitmeni</div>
+      <div class="card-title">İnteraktif Casio fx-991ES Plus 2nd Ed. Tuş Eğitmeni</div>
       <div style="font-size:13px;color:var(--text-muted)">Bir sınav görevi seç ve tuş sırasını canlı olarak öğren (Gerçek makinenin birebir tuş konumları!)</div>
     </div>
     <button class="done-toggle" data-done="sec-casio">☐ Öğrendim</button>
@@ -144,7 +144,7 @@ window.SECTIONS['sec-casio'] = String.raw`
       </div>
 
       <div class="callout warn" style="margin-top:14px">
-        <div class="callout-title">⚠️ Casio fx-991ES Plus 2nd Edition Hakkında 5 Hayati Bilgi</div>
+        <div class="callout-title">Casio fx-991ES Plus 2nd Edition Hakkında 5 Hayati Bilgi</div>
         <ol style="margin-bottom:0">
           <li><strong><code>i</code> tuşu = <code>ENG</code>!</strong> <code>CMPLX</code> modundayken <code>SHIFT</code> basmadan doğrudan <span class="key">ENG</span> tuşuna basarsan ekrana <code>i</code> (Elektroteknikte \(j\)) yazılır.</li>
           <li><strong><code>∠</code> (Açı) tuşu = <span class="key shift">SHIFT</span> + <span class="key">(-)</span>!</strong> Polar sayı girmek için mesela <code>4 ∠ 45</code> yazılır.</li>
@@ -159,7 +159,7 @@ window.SECTIONS['sec-casio'] = String.raw`
 
 <div class="card">
   <div class="card-header">
-    <div class="card-title">📖 Tüm Sınav Modları & Menü Haritası (Hızlı Başvuru Tablosu)</div>
+    <div class="card-title">Tüm Sınav Modları & Menü Haritası (Hızlı Başvuru Tablosu)</div>
     <span class="slide-badge">MODE MENÜSÜ</span>
   </div>
   <div class="table-wrap">
@@ -319,8 +319,8 @@ window.CASIO_SCENARIOS = [
     desc: 'G1 M2 Folie 3’teki 3 bilinmeyenli devre matrisini (0·I₀ + 2·I₁ + 0·I₂ = 10, -6·I₀ + 6·I₁ + 10·I₂ = 0, 0·I₀ + 2·I₁ - 4·I₂ = 0) 10 saniyede çöz!',
     steps: [
       { k:'MODE', inds:['D','MATH'], expr:'1:COMP ... 5:EQN ...', res:'', title:'MODE Menüsünü Aç', text:'Denklem çözücüye geçmek için MODE bas.' },
-      { k:'5', inds:['D','MATH'], expr:'1:anX+bnY=cn  2:anX+bnY+cnZ=dn', res:'', title:'5: EQN Seç', text:'1 → 2×2 sistem, 2 → 3×3 sistem, 3 → 2. derece denklem, 4 → 3. derece denklem.' },
-      { k:'2', inds:['D','MATH'], expr:'a  b  c  d  [Matris Tablosu]', res:'0', title:'2: 3 Bilinmeyenli Sistem', text:'Ekranda 3 satır × 4 sütun (a, b, c, d) katsayı tablosu açılır. DİKKAT: Sabit d EŞİTTİRİN SAĞINDA olmalıdır!' },
+      { k:'5', inds:['D','MATH'], expr:'1:anX+bnY=cn 2:anX+bnY+cnZ=dn', res:'', title:'5: EQN Seç', text:'1 → 2×2 sistem, 2 → 3×3 sistem, 3 → 2. derece denklem, 4 → 3. derece denklem.' },
+      { k:'2', inds:['D','MATH'], expr:'a b c d [Matris Tablosu]', res:'0', title:'2: 3 Bilinmeyenli Sistem', text:'Ekranda 3 satır × 4 sütun (a, b, c, d) katsayı tablosu açılır. DİKKAT: Sabit d EŞİTTİRİN SAĞINDA olmalıdır!' },
       { k:'0', inds:['D','MATH'], expr:'Satır1: 0, 2, 0, 10', res:'Satır 1 OK', title:'1. Satırı Gir (her sayıdan sonra =)', text:'0 [=] 2 [=] 0 [=] 10 [=] girerek 0·I₀ + 2·I₁ + 0·I₂ = 10 satırını tamamla.' },
       { k:'6', inds:['D','MATH'], expr:'Satır2: -6, 6, 10, 0', res:'Satır 2 OK', title:'2. Satırı Gir (-6, 6, 10, 0)', text:'(-) 6 [=] 6 [=] 10 [=] 0 [=] gir.' },
       { k:'2', inds:['D','MATH'], expr:'Satır3: 0, 2, -4, 0', res:'Satır 3 OK', title:'3. Satırı Gir (0, 2, -4, 0)', text:'0 [=] 2 [=] (-) 4 [=] 0 [=] gir.' },
@@ -354,7 +354,7 @@ window.CASIO_SCENARIOS = [
     steps: [
       { k:'MODE', inds:['D','MATH'], expr:'... 8:VECTOR', res:'', title:'MODE Aç', text:'Vektör moduna giriyoruz.' },
       { k:'8', inds:['D','VCT','MATH'], expr:'Vector? 1:VctA 2:VctB 3:VctC', res:'', title:'8: VECTOR Seç', text:'Ekranda VCT yanar.' },
-      { k:'1', inds:['D','VCT','MATH'], expr:'VctA(m) 1:3  2:2', res:'', title:'1: VctA → 1: 3 Boyutlu', text:'1 (3D) seçip 1 [=] 2 [=] 2 [=] gir, sonra AC bas!' },
+      { k:'1', inds:['D','VCT','MATH'], expr:'VctA(m) 1:3 2:2', res:'', title:'1: VctA → 1: 3 Boyutlu', text:'1 (3D) seçip 1 [=] 2 [=] 2 [=] gir, sonra AC bas!' },
       { k:'SHIFT', inds:['S','D','VCT','MATH'], expr:'', res:'', title:'VctB Tanımla: SHIFT + 5 → 1:Dim', text:'SHIFT 5 (VECTOR menüsü) → 1:Dim → 2:VctB → 1:3D → 2 [=] 1 [=] 0 [=] → AC bas.' },
       { k:'5', inds:['D','VCT','MATH'], expr:'1:Dim 2:Data 3:VctA 4:VctB 7:Dot', res:'', title:'5 (VECTOR Menüsü)', text:'VctA ve VctB hazır! Şimdi çarpım yapalım.' },
       { k:'3', inds:['D','VCT','MATH'], expr:'VctA', res:'', title:'3: VctA Çağır', text:'Ekranda VctA.' },

@@ -3,10 +3,10 @@ window.KGU_SECTIONS = window.KGU_SECTIONS || {};
 window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">🎛️ Kapitel 5 • Aufgabe 5.1–5.6 (6 Tam Çözüm)</span>
-    <span class="hero-tag">🚀 Sıfırdan İdeal Filtreler, Bandpass &amp; ÄTP Köprüsü</span>
-    <span class="hero-tag">🎯 3 Soru Tipi (KT-18 … KT-20) • 3 Özgün Pratik (9 İpucu)</span>
-    <span class="hero-tag">📄 Kitap S. 16–17 &amp; Çözüm S. 52–53 (PDF s. 22–23 &amp; 58–59)</span>
+    <span class="hero-tag">Kapitel 5 • Aufgabe 5.1–5.6 (6 Tam Çözüm)</span>
+    <span class="hero-tag">Sıfırdan İdeal Filtreler, Bandpass &amp; ÄTP Köprüsü</span>
+    <span class="hero-tag">3 Soru Tipi (KT-18 … KT-20) • 3 Özgün Pratik (9 İpucu)</span>
+    <span class="hero-tag">Kitap S. 16–17 &amp; Çözüm S. 52–53 (PDF s. 22–23 &amp; 58–59)</span>
   </div>
   <h1>Kapitel 5 — Yankı &amp; Ters Sistemler, İdeal Alçak Geçiren Filtreler ve Bandpass / Eşdeğer Alçak Geçiren (\(h_{\text{T}}\))</h1>
   <p><strong>ET3</strong> (<em>Grundgebiete der Elektrotechnik 3 — Elektrik Mühendisliğinin Temelleri 3</em>) <strong>KGÜ</strong> (<em>Kleingruppenübung</em> — Küçük Grup Alıştırması) kitapçığının (<strong>IENT</strong> — <em>Institut für Nachrichtentechnik / İletişim Tekniği Enstitüsü</em>, Ausgabe 2025) <strong>Kapitel 5</strong> bölümündeki tüm 6 görevi (<strong>Aufgabe 5.1 – 5.6</strong>, Kitap S. 16–17; resmi doğrulama S. 52–53) sıfır ön bilgiyle, hiçbir cebirsel adımı atlamadan çözüyoruz. <strong>Vorlesung</strong> (ders anlatımı) V01–V12’de henüz yalnızca Kapitel 1–4 işlendiği için, sorulara geçmeden hemen önce <strong>İdeal Filtreler</strong>, <strong>Yankı / Ters Sistemler</strong> (<span class="de-term" data-tr="Ters sistem: Bir LTI sistemin bozduğu sinyali tam olarak eski hâline geri döndüren kaskad sistem">Inverses System</span>), <strong>Bant Geçiren Sistemler</strong> (<strong>BP</strong> — <em>Bandpass</em>) ve <strong>Eşdeğer Alçak Geçiren Sistem</strong> (<strong>ÄTP</strong> — <em>Äquivalentes Tiefpasssystem</em>, \(h_{\text{T}}(t)\)) kavramlarını sıfırdan inşa ederek <strong>LSK</strong> (<em>Lernstandskontrolle</em> — Ara Öğrenme Düzeyi Kontrolü) ve <strong>Klausur</strong> (dönem sonu sınavı) için kaya gibi sağlam bir temel kuracağız.</p>
@@ -14,20 +14,20 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
 
 <!-- QUICK SUB-JUMP BAR -->
 <nav class="sub-jump" aria-label="Kapitel 5 Hızlı Atlama">
-  <a href="#k5-bridge">🚀 Sıfırdan Köprü</a>
+  <a href="#k5-bridge">Sıfırdan Köprü</a>
   <a href="#kt-18">KT-18 Tarif</a>
   <a href="#k5-1">5.1 (a–c) Echo</a>
-  <a href="#kt18-pratik">✍️ Pratik 18</a>
+  <a href="#kt18-pratik">Pratik 18</a>
   <a href="#kt-19">KT-19 Tarif</a>
   <a href="#k5-2">5.2 İdeal TP</a>
   <a href="#k5-3">5.3 si²·cos</a>
   <a href="#k5-4">5.4 Giriş Bulma</a>
   <a href="#k5-5">5.5 (a–d) 4 Giriş</a>
-  <a href="#kt19-pratik">✍️ Pratik 19</a>
+  <a href="#kt19-pratik">Pratik 19</a>
   <a href="#kt-20">KT-20 Tarif</a>
   <a href="#k5-6">5.6 (a–c) Bandpass</a>
-  <a href="#kt20-pratik">✍️ Pratik 20</a>
-  <a href="#klab-echo-bp" onclick="goKguSec('sec-k-labs-quiz','klab-echo-bp');return false">🧪 Canlı Lab K3</a>
+  <a href="#kt20-pratik">Pratik 20</a>
+  <a href="#klab-echo-bp" onclick="goKguSec('sec-k-labs-quiz','klab-echo-bp');return false">Canlı Lab K3</a>
 </nav>
 
 <!-- ======================================================================
@@ -35,11 +35,11 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
      ====================================================================== -->
 <div id="k5-bridge" class="zbridge-hero">
   <div class="tag-row">
-    <span class="hero-tag">🧩 Vorlesung V01–V12 → Kapitel 5 Köprüsü</span>
-    <span class="hero-tag">🎛️ İdeal TP • Yankı &amp; Ters Sistem</span>
-    <span class="hero-tag">📡 Hilbert / Analitik H₊(f) → ÄTP H_T(f)</span>
+    <span class="hero-tag">Vorlesung V01–V12 → Kapitel 5 Köprüsü</span>
+    <span class="hero-tag">İdeal TP • Yankı &amp; Ters Sistem</span>
+    <span class="hero-tag">Hilbert / Analitik H₊(f) → ÄTP H_T(f)</span>
   </div>
-  <h2>🚀 Sıfırdan Hızlı Başlangıç Köprüsü: İdeal Filtreler, Bandpass &amp; Eşdeğer Alçak Geçiren (Äquivalentes Tiefpasssystem)</h2>
+  <h2>Sıfırdan Hızlı Başlangıç Köprüsü: İdeal Filtreler, Bandpass &amp; Eşdeğer Alçak Geçiren (Äquivalentes Tiefpasssystem)</h2>
   <p>Ders videolarında V01–V12 boyunca <strong>LTI</strong> (<em>Linear Time-Invariant</em> — Doğrusal ve Zamanla Değişmez) sistemleri, <strong>FT</strong> (<em>Fourier-Transformation</em> — Sürekli Fourier Dönüşümü) ve <strong>FR</strong> (<em>Fourier-Reihe</em> — Fourier Serisi) araçlarını gördün; ancak <strong>Kapitel 5</strong> (<em>Systeme und Filter / Bandpasssysteme</em> — Sistemler, Filtreler ve Bant Geçiren Sistemler) derste henüz anlatılmadı. Hiç merak etme: Kapitel 5’teki tüm 6 görev, aslında sadece <strong>3 sade fiziksel fikrin</strong> (1. Yankıyı iptal eden ters sistem, 2. İdeal alçak geçiren filtrenin dikdörtgen penceresi, 3. Bant geçiren sinyali taban banda indiren eşdeğer alçak geçiren model) adım adım uygulanmasından ibarettir. Şimdi bu 3 fikri en temel tuğlasından sıfırdan kuralım!</p>
 </div>
 
@@ -53,7 +53,7 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Günlük Hayattan Sezgi: Boş Bir Salonda Alkış ve Yankıyı Temizlemek</div>
+    <div class="intuition-title">Günlük Hayattan Sezgi: Boş Bir Salonda Alkış ve Yankıyı Temizlemek</div>
     <p>Büyük ve boş bir spor salonunda tek bir kez alkışladığını düşün (giriş sinyali \(s(t) = \delta(t)\)). Kulağına önce doğrudan alkışın kendisi gelir (\(t = 0\)). Ardından ses duvara çarpıp \(T\) saniye sonra biraz zayıflayarak (\(\alpha\) katı kadar, örneğin \(\alpha = 0{,}6\)) geri döner. Bu ilk yankı da tekrar karşı duvara çarpıp \(2T\) saniye sonra \(\alpha^2 = 0{,}36\) katı olarak döner; sonra \(3T\)’de \(\alpha^3\), \(4T\)’de \(\alpha^4\)… Yani <strong>geri besleme</strong> (<span class="de-term" data-tr="Geri besleme: Sistem çıkışının bir kısmının geciktirilerek yeniden girişe eklenmesi">Rückkopplung</span>) yüzünden tek bir alkıştan <strong>sonsuz tane yankı kopyası</strong> doğar!</p>
     <p>Peki mikrofonun kaydettiği bu yankılı ses \(g(t)\)’den temiz alkış \(s(t)\)’yi nasıl geri kurtarırız? Sistemin denklemi \(g(t) = s(t) + \alpha\,g(t - T)\) idi. Tek yapmamız gereken \(s(t)\)’yi eşitliğin bir tarafında yalnız bırakmaktır: \(\;s(t) = g(t) - \alpha\,g(t - T)\)! İnanılmaz olan şudur: Yankı <em>sonsuz</em> uzunlukta (<strong>IIR</strong> — <em>Infinite Impulse Response</em> / Sonsuz Dürtü Yanıtlı benzeri) olduğu hâlde, onu %100 silen <span class="de-term" data-tr="Ters sistem: Bozulmuş çıkışı yeniden orijinal girişe döndüren sistem">inverses System</span> (ters sistem) <strong>geri beslemesiz</strong>, sadece iki terimli (<strong>FIR</strong> — <em>Finite Impulse Response</em> / Sonlu Dürtü Yanıtlı benzeri) bir sistemdir!</p>
   </div>
@@ -76,7 +76,7 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Günlük Hayattan Sezgi: Kusursuz Frekans Gümrük Kapısı</div>
+    <div class="intuition-title">Günlük Hayattan Sezgi: Kusursuz Frekans Gümrük Kapısı</div>
     <p>Bir <span class="de-term" data-tr="İdeal alçak geçiren filtre: Belirli bir kesim frekansı f_g’ye kadar tüm frekansları sabit kazançla geçirip ötesini tamamen sıfırlayan filtre">ideales Tiefpass-Filter (TP)</span>, frekans ekseninde bir “gümrük kapısı” gibi çalışır: Mutlak frekansı <span class="de-term" data-tr="Kesim frekansı: Filtrenin geçiş bandı ile durdurma bandı arasındaki sınır frekansı">Grenzfrequenz</span> \(f_{\text{g}}\)’den küçük veya eşit olan (\(|f| \le f_{\text{g}}\)) tüm sinüs/kosinüs bileşenlerini tek bir sabit \(A\) kazancıyla geçirir; \(|f| > f_{\text{g}}\) olan her bileşeni ise tam \(0\) ile çarpıp tamamen yok eder. Eğer transfer fonksiyonunda faz terimi olarak \(e^{-j2\pi f t_0}\) varsa, bu da zaman alanında sinyal şeklini hiç bozmadan tüm sinyali tam \(t_0\) saniye sağa kaydırmak (geciktirmek) demektir!</p>
   </div>
 
@@ -86,14 +86,14 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
   </div>
 
   <div class="callout success">
-    <div class="callout-title">💎 Altın Kısayol (Bozulmasız Aktarım — Verzerrungsfreie Übertragung)</div>
+    <div class="callout-title">Altın Kısayol (Bozulmasız Aktarım — Verzerrungsfreie Übertragung)</div>
     <p>Bir giriş sinyali \(s(t)\)’nin tüm spektrumu \(S(f)\) (veya tüm periyodik harmonikleri \(k f_0\)) ideal TP filtrenin geçiş bandı \([-f_{\text{g}},\, +f_{\text{g}}]\) içinde kalıyorsa, çarpımda \(\operatorname{rect}\!\left(\frac{f}{2f_{\text{g}}}\right)\) her yerde \(1\) gibi davranır! Dolayısıyla:</p>
     \[ G(f) = S(f)\cdot A\,e^{-j2\pi f t_0} \quad \bullet\text{—}\circ \quad \boxed{g(t) = A\cdot s(t - t_0)} \]
     <p>Hiç uzun konvolüsyon integrali hesaplamadan sinyali sadece \(A\) ile çarpıp \(t_0\) saniye geciktirirsin! <em>Aufgabe 5.2</em> ve <em>Aufgabe 5.5 (c–d)</em> tam olarak bu altın kuralı test eder.</p>
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ RWTH Notasyon Uyarısı: \(\operatorname{si}(x)\) ile \(\operatorname{sinc}(x)\) Farkı!</div>
+    <div class="trap-title">RWTH Notasyon Uyarısı: \(\operatorname{si}(x)\) ile \(\operatorname{sinc}(x)\) Farkı!</div>
     <p>RWTH Aachen ET3’te her zaman <strong>\(\operatorname{si}(x) := \dfrac{\sin(x)}{x}\)</strong> (içinde \(\pi\) <em>olmayan</em> tanım; \(\operatorname{si}(0) = 1\)) kullanılır! Bazı yabancı kitaplarda \(\operatorname{sinc}(x) = \frac{\sin(\pi x)}{\pi x}\) yazılır — sınavda bunları asla karıştırma. Daima ilk adımda \(\frac{\sin(\text{arg})}{\text{arg}}\) pay-payda eşleştirmesini açıkça yap!</p>
   </div>
 </div>
@@ -108,7 +108,7 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Günlük Hayattan Sezgi: Yüksek Frekanslı Radyo Taşıyıcısını Söküp Sadece Zarfı İncelemek</div>
+    <div class="intuition-title">Günlük Hayattan Sezgi: Yüksek Frekanslı Radyo Taşıyıcısını Söküp Sadece Zarfı İncelemek</div>
     <p>Bir radyo istasyonu \(f_0 = 100\text{ MHz}\) frekansında yayın yaptığında, havadaki sinyal saniyede \(100\) milyon kez salınan bir kosinüs/sinüs taşıyıcısının içine gizlenmiş yavaş değişen bir müzik bilgisidir. Bu <span class="de-term" data-tr="Bant geçiren sistem: Yalnızca belirli bir merkez frekansı ±f₀ etrafındaki dar bir frekans bandını geçiren sistem">Bandpasssystem (BP)</span>’in frekans cevabı \(H(f)\), \(f = 0\) etrafında değil, biri pozitif tarafta (\(+f_0\) civarında), diğeri negatif tarafta (\(-f_0\) civarında) olmak üzere <strong>iki ayrı adacık</strong> hâlindedir. Reel bir sistemin dürtü yanıtı \(h(t) \in \mathbb{R}\) olduğu için negatif adacık, pozitif adacığın tam kompleks eşlenik aynasıdır (\(H(-f) = H^*(f)\)); yani negatif bant hiçbir <em>yeni</em> bilgi taşımaz!</p>
     <p>O hâlde mühendisler dâhiyane bir kısayol bulmuştur: <em>“Negatif adacığı atalım (bilgi kaybı yok!), pozitif adacığı \(2\) ile çarpıp \(f_0\) kadar sola çekerek \(f = 0\) civarına oturtalım!”</em> Böylece yüksek frekanslı taşıyıcıdan tamamen kurtulup tüm analizi yavaş değişen bir alçak geçiren model olan <span class="de-term" data-tr="Eşdeğer alçak geçiren sistem: Bir Bandpass sistemin pozitif bandını 2 katına çıkarıp f₀ kadar sola kaydırarak elde edilen kompleks taban bant modeli">äquivalentes Tiefpasssystem (ÄTP)</span> \(H_{\text{T}}(f) \;\bullet\text{—}\circ\; h_{\text{T}}(t)\) ile yaparız!</p>
   </div>
@@ -124,7 +124,7 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
   </div>
 
   <div class="callout success">
-    <div class="callout-title">🔬 Sıfırdan Cebirsel Kanıt: Neden \(H_+(f)\)’de \(2\) ile Çarpıp Sonda \(\operatorname{Re}\{\cdot\}\) Alıyoruz?</div>
+    <div class="callout-title">Sıfırdan Cebirsel Kanıt: Neden \(H_+(f)\)’de \(2\) ile Çarpıp Sonda \(\operatorname{Re}\{\cdot\}\) Alıyoruz?</div>
     <p>Herhangi bir kompleks sayı \(z\) için reel kısım özdeşliği \(\operatorname{Re}\{z\} = \frac{z + z^*}{2}\)’dir. Bunu \(z = h_{\text{T}}(t)\,e^{j2\pi f_0 t}\) ifadesine uygulayalım:</p>
     \[ \operatorname{Re}\!\left\{h_{\text{T}}(t)\,e^{j2\pi f_0 t}\right\} = \frac{1}{2}\,h_{\text{T}}(t)\,e^{j2\pi f_0 t} + \frac{1}{2}\,h_{\text{T}}^*(t)\,e^{-j2\pi f_0 t} \]
     <p>Şimdi her iki terimin Fourier dönüşümünü alalım (Modülasyon teoremi \(x(t)e^{j2\pi f_0 t} \leftrightarrow X(f - f_0)\) ve eşlenik teoremi \(x^*(t) \leftrightarrow X^*(-f)\)):</p>
@@ -213,7 +213,7 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
 
       <!-- Bottom Return Path Box -->
       <rect x="130" y="226" width="600" height="34" rx="9" fill="var(--accent-green-bg)" stroke="var(--accent-green)" stroke-width="1.6"/>
-      <text x="430" y="248" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent-green)">↩ Geri Dönüş (Altın Kontrol):  h(t) = Re{ h_T(t) · e^(j2πf₀t) }  ve  g(t) = Re{ g_T(t) · e^(j2πf₀t) }</text>
+      <text x="430" y="248" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent-green)">↩ Geri Dönüş (Altın Kontrol): h(t) = Re{ h_T(t) · e^(j2πf₀t) } ve g(t) = Re{ g_T(t) · e^(j2πf₀t) }</text>
     </svg>
     <div class="diagram-caption">Şekil 0.1: Herhangi bir reel Bandpass sistem \(H(f)\)’den 3 adımda Eşdeğer Alçak Geçiren Sistem (ÄTP) \(H_{\text{T}}(f)\)’ye geçiş. Dikkat: \(H_{\text{T}}(f)\) sıfır etrafında simetrik olmak zorunda değildir; bu nedenle zaman alanındaki \(h_{\text{T}}(t)\) genellikle <strong>kompleks değerli</strong> (\(\in \mathbb{C}\)) çıkar!</div>
   </div>
@@ -248,7 +248,7 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
      Aufgabe 5.1 (a–c) + Özgün Pratik Kartı KT-18
      ====================================================================== -->
 <div class="rezept-box" id="kt-18">
-  <div class="rezept-title">🧪 SORU TİPİ KT-18 (Aufgabe 5.1) — Çözüm Tarifi (Rezept): Yankı (Echo) Sistemi, BIBO Kararlılık Sınırı (\(|\alpha| &lt; 1\)) &amp; FIR Ters Sistem</div>
+  <div class="rezept-title">SORU TİPİ KT-18 (Aufgabe 5.1) — Çözüm Tarifi (Rezept): Yankı (Echo) Sistemi, BIBO Kararlılık Sınırı (\(|\alpha| &lt; 1\)) &amp; FIR Ters Sistem</div>
   <p><strong>Sınavda nasıl tanırsın?</strong> Çıkış \(g(t)\)’nin kendisinin gecikmiş hâlini geri besleme olarak içerdiği bir zaman denklemi (ör. \(g(t) = s(t) \pm \alpha g(t - T)\)) verilip: (a) dürtü yanıtı \(h(t)\), (b) kararlılık aralığı / kararsızlık kanıtı ve (c) yankıyı temizleyen <span class="de-term" data-tr="Ters sistem: Bozulmayı geri alan kaskad sistem">inverses System</span> istendiğinde şu 4 adımlı tarifi izle:</p>
   <ol>
     <li><strong>Dürtü Yanıtı \(h(t)\) (İki Yoldan Biriyle):</strong> Denklemde \(s(t) = \delta(t)\) ve \(g(t) = h(t)\) yaz; \(h(t - T)\) ifadesini denklemde art arda yerine koyarak (\(\text{özyineleme}\)) sonsuz dürtü trenini \(h(t) = \sum_{k=0}^{\infty} (\pm\alpha)^k\delta(t - kT)\) çıkar. <em>Kontrol için</em> Fourier dönüşümüyle \(H(f) = \frac{1}{1 \mp \alpha e^{-j2\pi f T}}\) yaz ve geometrik seri aç!</li>
@@ -421,7 +421,7 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
       <text x="171" y="121" text-anchor="middle" font-size="13" font-weight="800" fill="var(--accent-amber)">α</text>
       <!-- Return to summer -->
       <polyline points="157,116 124,116 124,81" fill="none" stroke="var(--rwth-blue)" stroke-width="2" marker-end="url(#k5-51-arr-b)"/>
-      <text x="215" y="145" text-anchor="middle" font-size="10" fill="var(--text-muted)">g(t) = s(t) + α·g(t − T)  ⇒  H(f) = 1 / (1 − α e^(−j2πfT))</text>
+      <text x="215" y="145" text-anchor="middle" font-size="10" fill="var(--text-muted)">g(t) = s(t) + α·g(t − T) ⇒ H(f) = 1 / (1 − α e^(−j2πfT))</text>
 
       <!-- Top Right: FIR Inverse System -->
       <rect x="438" y="8" width="414" height="142" rx="11" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5"/>
@@ -450,7 +450,7 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
       <line x1="759" y1="114" x2="812" y2="114" stroke="var(--accent-green)" stroke-width="2" marker-end="url(#k5-51-arr-g)"/>
       <circle cx="820" cy="114" r="3.5" fill="var(--surface)" stroke="var(--accent-green)" stroke-width="2"/>
       <text x="822" y="102" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--accent-green)">s(t)</text>
-      <text x="645" y="145" text-anchor="middle" font-size="10" fill="var(--text-muted)">h^I(t) = δ(t) − α·δ(t − T)  (Her sonlu α ∈ ℝ için kararlı!)</text>
+      <text x="645" y="145" text-anchor="middle" font-size="10" fill="var(--text-muted)">h^I(t) = δ(t) − α·δ(t − T) (Her sonlu α ∈ ℝ için kararlı!)</text>
 
       <!-- Bottom Full Panel: Impulse response comparison (stable alpha=0.6 vs unstable alpha=1.2) -->
       <rect x="8" y="162" width="844" height="130" rx="11" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5"/>
@@ -500,17 +500,17 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
       <text x="728" y="279" text-anchor="middle" font-size="10" fill="var(--text-muted)">4T</text>
       <text x="824" y="279" text-anchor="end" font-size="10.5" font-weight="800" fill="var(--text)">t</text>
     </svg>
-    <div class="diagram-caption">Şekil 5.1 (Aufgabe 5.1): Sol üstte geri beslemeli yankı sistemi \(h(t)\); sağ üstte sonsuz yankıyı tek adımda iptal eden geri beslemesiz ters sistem \(h^{\text{I}}(t) = \delta(t) - \alpha\delta(t-T)\); altta \(|\alpha| < 1\) (sönümleyen, kararlı) ile \(\alpha \ge 1\) (büyüyen, kararsız) dürtü yanıtları. <a href="#klab-echo-bp" onclick="goKguSec('sec-k-labs-quiz','klab-echo-bp');return false"><strong>🧪 Lab K3’te \(\alpha\) sürgüsüyle canlı dene →</strong></a></div>
+    <div class="diagram-caption">Şekil 5.1 (Aufgabe 5.1): Sol üstte geri beslemeli yankı sistemi \(h(t)\); sağ üstte sonsuz yankıyı tek adımda iptal eden geri beslemesiz ters sistem \(h^{\text{I}}(t) = \delta(t) - \alpha\delta(t-T)\); altta \(|\alpha| < 1\) (sönümleyen, kararlı) ile \(\alpha \ge 1\) (büyüyen, kararsız) dürtü yanıtları. <a href="#klab-echo-bp" onclick="goKguSec('sec-k-labs-quiz','klab-echo-bp');return false"><strong>Lab K3’te \(\alpha\) sürgüsüyle canlı dene →</strong></a></div>
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>1) \(\alpha = 0\) koyalım (hiç yankı yok!): \(h(t) = \delta(t)\), \(H(f) = 1\), \(\int |h(t)|\,\mathrm{d}t = \frac{1}{1-0} = 1 < \infty\) ve ters sistem \(h^{\text{I}}(t) = \delta(t)\). Mükemmel tutarlılık ✓!<br />
     2) Ters sistemin kendisi kararlı mı? \(\int_{-\infty}^{\infty} |h^{\text{I}}(t)|\,\mathrm{d}t = 1 + |\alpha| < \infty\) — her sonlu \(\alpha \in \mathbb{R}\) için (hatta orijinal sistemin kararsız olduğu \(\alpha = 2\) durumunda bile!) ters sistem daima <strong>BIBO kararlıdır</strong> ✓!</p>
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): \(\alpha = 1\) Sınırı Kararlı Değildir!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): \(\alpha = 1\) Sınırı Kararlı Değildir!</div>
     <p>Öğrenciler bazen “\(\alpha = 1\) iken darbeler büyümüyor, hep \(1\) kalıyor, o hâlde kararlıdır” yanılgısına düşer! Oysa BIBO kararlılık için dürtü yanıtının <strong>mutlak alanı (toplamı)</strong> sonlu olmalıdır: \(\sum_{k=0}^{\infty} 1 = \infty\). Nitekim girişe sınırlı bir basamak \(s(t) = \varepsilon(t)\) verirsen, çıkış her \(T\) saniyede \(+1\) artarak \(g(t) \to \infty\) şeklinde patlar! Yani \(\alpha = 1\) kesinlikle <strong>kararsızdır</strong>!</p>
   </div>
 </article>
@@ -518,7 +518,7 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
 <!-- ÖZGÜN PRATİK SORUSU KT-18 -->
 <div class="practice-card" id="kt18-pratik">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik Sorusu KT-18 (Aufgabe 5.1 — 1’e 1 Sınav Provası)</div>
+    <div class="practice-title">Özgün Pratik Sorusu KT-18 (Aufgabe 5.1 — 1’e 1 Sınav Provası)</div>
     <span class="badge purple">Ters Fazlı Yankı • BIBO Kararlılık • FIR Ters Sistem</span>
   </div>
   <p>Bir stüdyo akustik yansıma kanalı, her yansımada işaret tersleyen (faz çeviren) şu geri beslemeli denklemle modellensin (başlangıçta dinginlik hâli: \(t < 0\) için \(s(t) = 0 \implies g(t) = 0\)):</p>
@@ -528,16 +528,16 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
   <strong>c)</strong> Yankıyı tamamen gideren ters sistemin \(h^{\text{I}}(t)\) ve \(H^{\text{I}}(f)\) ifadelerini bulunuz; \(h(t) * h^{\text{I}}(t) = \delta(t)\) olduğunu açık konvolüsyonla doğrulayınız.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">📐 İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara Kontrol Değerleri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değerleri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">(a) Denklemde \(s(t) = \delta(t)\) koy ve \(h(t) = \delta(t) - \beta h(t - T_0)\) ifadesini 2–3 kez kendi içine yerleştir; her adımda \((-\beta)\) çarpanı geldiğine dikkat et! (b) Mutlak değer alırken \(|-\beta|^k = |\beta|^k\) olur, işaret kaybolur; ama \(H(0) = \int h(t)\,\mathrm{d}t\) hesabında işaretler kalır!</div>
   <div class="hint-panel" data-hint-panel="2">(a) \(\sum_{k=0}^{\infty} q^k = \frac{1}{1 - q}\) formülünde \(q = -\beta e^{-j2\pi f T_0}\) koyduğunda paydada \(1 - (-\beta e^{-j2\pi f T_0}) = 1 + \beta e^{-j2\pi f T_0}\) oluşur. (c) \(s(t) = g(t) + \beta g(t - T_0)\) eşitliğinden doğrudan \(h^{\text{I}}(t)\)’yi oku!</div>
   <div class="hint-panel" data-hint-panel="3">Kontrol değerleri: (a) \(h(t) = \sum_{k=0}^{\infty} (-\beta)^k \delta(t - k T_0)\), \(H(f) = \frac{1}{1 + \beta e^{-j2\pi f T_0}}\). (b) Kararlılık şartı \(|\beta| < 1\); \(\beta = 0{,}6\) için \(\int |h(t)|\,\mathrm{d}t = 2{,}5\), ancak \(H(0) = \frac{5}{8} = 0{,}625\). (c) \(h^{\text{I}}(t) = \delta(t) + \beta\delta(t - T_0)\).</div>
 
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster (Pratik KT-18)</summary>
+    <summary>Adım Adım Tam Çözümü Göster (Pratik KT-18)</summary>
     <div class="sol-body">
       <p><strong>a) Dürtü Yanıtı \(h(t)\) ve \(H(f)\):</strong> Girişe \(s(t) = \delta(t)\) verelim: \(h(t) = \delta(t) - \beta h(t - T_0)\). Özyinelemeli olarak yerine koyalım:</p>
       \[
@@ -575,7 +575,7 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
      Aufgabe 5.2, 5.3, 5.4, 5.5 (a–d) + Özgün Pratik Kartı KT-19
      ====================================================================== -->
 <div class="rezept-box" id="kt-19">
-  <div class="rezept-title">🧪 SORU TİPİ KT-19 (Aufgabe 5.2, 5.3, 5.4, 5.5) — Çözüm Tarifi (Rezept): İdeal Alçak Geçiren (TP) Filtreleme, \(\operatorname{si}^2\cos\) Sentezi &amp; Giriş Geri Bulma</div>
+  <div class="rezept-title">SORU TİPİ KT-19 (Aufgabe 5.2, 5.3, 5.4, 5.5) — Çözüm Tarifi (Rezept): İdeal Alçak Geçiren (TP) Filtreleme, \(\operatorname{si}^2\cos\) Sentezi &amp; Giriş Geri Bulma</div>
   <p><strong>Sınavda nasıl tanırsın?</strong> İdeal bir alçak geçiren (<strong>TP</strong> — <em>Tiefpass</em>) filtreden periyodik veya sürekli bir sinyal geçirildiğinde (5.2, 5.5), \(\frac{\sin^2(\cdot)\cos(\cdot)}{(\cdot)^2}\) gibi bir \(H(f)\)’nin ters FT’si istendiğinde (5.3) ya da bilinen \(H(f)\) ve çıkış \(g(t)\)’den giriş \(s(t)\) geri bulunduğunda (5.4) şu 4 altın adımı uygula:</p>
   <ol>
     <li><strong>Her Zaman Önce Frekans Alanına Geç (\(H(f)\) Çıkar!):</strong> Dürtü yanıtı \(h(t) = A\operatorname{si}[B(t - t_0)]\) verildiyse hemen \(2\pi f_{\text{g}} = B \implies f_{\text{g}} = \frac{B}{2\pi}\) kesim frekansını, kazanç katsayısını ve \(e^{-j2\pi f t_0}\) doğrusal faz (saf gecikme) çarpanını açıkça yaz!</li>
@@ -598,7 +598,7 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>Soru:</strong> İdeal bir alçak geçiren filtrenin (<span class="de-term" data-tr="İdeal alçak geçiren filtre: |f| ≤ f_g için 1, |f| > f_g için 0 olan filtre">ideales Tiefpass-Filter</span>) kesim frekansı \(f_{\text{g}} = 50\)’dir. Periyodu \(T = \dfrac{1}{6}\) olan periyodik bir \(s(t)\) sinyali bu sisteme uygulanmaktadır. Çıkışta \(g(t) = s(t)\) sinyali gözlenmektedir. Giriş sinyalinin hangi <strong>Fourier serisi katsayıları</strong> (<span class="de-term" data-tr="Fourier serisi katsayıları: Periyodik sinyalin k. harmoniğinin kompleks genliği S_p(k)">Fourier-Reihenkoeffizienten</span>) \(S_{\text{p}}(k)\) <strong>kesinlikle \(= 0\)</strong>’dır?</p>
+    <p><strong>Soru:</strong> İdeal bir alçak geçiren filtrenin (<span class="de-term" data-tr="İdeal alçak geçiren filtre: |f| ≤ f_g için 1, |f| >f_g için 0 olan filtre">ideales Tiefpass-Filter</span>) kesim frekansı \(f_{\text{g}} = 50\)’dir. Periyodu \(T = \dfrac{1}{6}\) olan periyodik bir \(s(t)\) sinyali bu sisteme uygulanmaktadır. Çıkışta \(g(t) = s(t)\) sinyali gözlenmektedir. Giriş sinyalinin hangi <strong>Fourier serisi katsayıları</strong> (<span class="de-term" data-tr="Fourier serisi katsayıları: Periyodik sinyalin k. harmoniğinin kompleks genliği S_p(k)">Fourier-Reihenkoeffizienten</span>) \(S_{\text{p}}(k)\) <strong>kesinlikle \(= 0\)</strong>’dır?</p>
   </div>
 
   <div class="stepper">
@@ -631,7 +631,7 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Filtre, durdurma bandındaki (\(|k f_0| > 50\)) herhangi bir harmoniği sıfırlardı; buna rağmen çıkışta sinyal eksiksiz aynen çıktığına göre girişte o frekanslarda baştan beri hiçbir bileşen yokmuş (\(S_{\text{p}}(k) = 0\))!</div>
     </div>
 
-    <div class="step-item" data-step-title="Adım 3: |k|·f₀ > f_g eşitsizliğini tam sayılar için çöz">
+    <div class="step-item" data-step-title="Adım 3: |k|·f₀ >f_g eşitsizliğini tam sayılar için çöz">
       <p>Durdurma bandı koşuluna \(f_0 = 6\) ve \(f_{\text{g}} = 50\) değerlerini yerleştirip \(|k|\)’yı yalnız bırakalım (iki tarafı pozitif \(6\) sayısına bölüyoruz, eşitsizlik yön değiştirmez):</p>
       \[
       \begin{aligned}
@@ -652,12 +652,12 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>Eğer girişte \(k = 9\) harmoniği (ör. \(\cos(2\pi \cdot 54 t)\)) bulunsaydı, \(54\text{ Hz} > 50\text{ Hz}\) olduğundan filtre bu bileşeni silecekti ve \(g(t) \neq s(t)\) olacaktı. Buna karşın \(k = 8\) (\(48\text{ Hz} \le 50\text{ Hz}\)) harmoniği geçiş bandında olduğundan \(s(t) = \cos(2\pi \cdot 48 t)\) seçilse bile \(g(t) = s(t)\) sağlanır; yani \(S_{\text{p}}(\pm 8) = 0\) olmak zorunda değildir ✓!</p>
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): “\(k > 8\)” Yazma — Mutlak Değeri (\(|k| > 8\)) Unutma!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): “\(k > 8\)” Yazma — Mutlak Değeri (\(|k| > 8\)) Unutma!</div>
     <p>Kompleks Fourier serisi \(k = -\infty\)’dan \(+\infty\)’a gider! Yalnızca \(k > 8\) yazarsan \(k = -9, -10, \dots\) negatif harmoniklerini atlamış olursun ve RWTH sınavında puan kırılır. Doğru yazım daima <strong>\(|k| > 8\)</strong> (veya \(|k| \ge 9\)) şeklindedir.</p>
   </div>
 </article>
@@ -816,9 +816,9 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
       <text x="420" y="69" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--accent-purple)">Düz plato: h(t) = 1,25</text>
       <rect x="44" y="52" width="218" height="62" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
       <line x1="56" y1="68" x2="82" y2="68" stroke="var(--rwth-blue)" stroke-width="2.2" stroke-dasharray="5,3"/>
-      <text x="89" y="72" font-size="10" font-weight="700" fill="var(--rwth-blue)">¾ Λ((t+1)/6)  [−7, +5]</text>
+      <text x="89" y="72" font-size="10" font-weight="700" fill="var(--rwth-blue)">¾ Λ((t+1)/6) [−7, +5]</text>
       <line x1="56" y1="86" x2="82" y2="86" stroke="var(--accent-cyan)" stroke-width="2.2" stroke-dasharray="5,3"/>
-      <text x="89" y="90" font-size="10" font-weight="700" fill="var(--accent-cyan)">¾ Λ((t−1)/6)  [−5, +7]</text>
+      <text x="89" y="90" font-size="10" font-weight="700" fill="var(--accent-cyan)">¾ Λ((t−1)/6) [−5, +7]</text>
       <line x1="56" y1="104" x2="82" y2="104" stroke="var(--accent-purple)" stroke-width="3.2"/>
       <text x="89" y="108" font-size="10" font-weight="800" fill="var(--accent-purple)">Toplam h(t) (Alan = 9 = H(0))</text>
 
@@ -828,14 +828,14 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung — DC Alan Sağlaması!)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung — DC Alan Sağlaması!)</div>
     <p>Fourier tanımı gereği \(\int_{-\infty}^{\infty} h(t)\,\mathrm{d}t = H(0)\) olmalıdır.<br />
     • <strong>Frekans tarafından:</strong> \(H(0) = \lim_{f \to 0} 9\,\operatorname{si}^2(6\pi f)\cos(2\pi f) = 9 \cdot 1^2 \cdot 1 = 9\).<br />
     • <strong>Zaman alanından:</strong> Her bir \(\Lambda\!\left(\frac{t \pm 1}{6}\right)\) üçgeninin tabanı \(12\) (\(-6\)’dan \(+6\)’ya) ve yüksekliği \(1\) olduğundan alanı \(\frac{12 \cdot 1}{2} = 6\)’dır. Toplam alan: \(\frac{3}{4}\cdot(6 + 6) = \frac{3}{4}\cdot 12 = 9 = H(0)\;\checkmark\)! (Ayrıca mor şeklin parça parça alanı: \(2\times\frac{2\cdot 0{,}25}{2} + 2\times\frac{0{,}25 + 1{,}25}{2}\cdot 4 + 2\cdot 1{,}25 = 0{,}5 + 6 + 2{,}5 = 9\;\checkmark\)!)</p>
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): Kare Katsayısını \(3\) Değil \(3^2 = 9\) Al!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): Kare Katsayısını \(3\) Değil \(3^2 = 9\) Al!</div>
     <p>\(\frac{\sin^2(6\pi f)}{(2\pi f)^2}\) dönüşümünde en sık yapılan hata öne \(3\) yazmaktır; oysa \(6\pi f = 3(2\pi f)\) ifadesinin <strong>karesi</strong> alındığından katsayı <strong>\(3^2 = 9\)</strong> olur! Ayrıca \(\Lambda\!\left(\frac{t}{6}\right)\)’yı \(\pm 1\) kaydırırken yalnızca \(t\)’yi \(t \pm 1\) yap (\(\frac{t\pm 1}{6}\)) — sakın \(\frac{t}{6} \pm 1\) yazma!</p>
   </div>
 </article>
@@ -913,7 +913,7 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>DC (\(f = 0\)) alan kontrolü: \(\int_0^\infty s(t)\,\mathrm{d}t = \frac{1}{4} = S(0)\), \(H(0) = \frac{1}{3}\) ve \(\int_0^\infty g(t)\,\mathrm{d}t = \frac{1}{3} - \frac{1}{4} = \frac{1}{12} = G(0)\). Gerçekten \(S(0)\cdot H(0) = \frac{1}{4}\cdot\frac{1}{3} = \frac{1}{12} = G(0)\;\checkmark\)!</p>
   </div>
 </article>
@@ -1067,7 +1067,7 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
       <!-- Axes: center f=0 at x=215, y=0 at y=205; 1/(pi) = 42px -> 2/pi = 84px (x=131..299), 3/(2pi)=63px, 3/pi=126px, 9/(2pi)=189px -->
       <!-- Passband shaded rect: x=131 to 299, height 120 (y=85 to 205) -->
       <rect x="131" y="85" width="168" height="120" fill="var(--rwth-blue)" opacity="0.14" stroke="var(--rwth-blue)" stroke-width="2.2"/>
-      <text x="215" y="76" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--rwth-blue)">Geçiş Bandı: |f| ≤ f_g = 2/π  (|H| = π)</text>
+      <text x="215" y="76" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--rwth-blue)">Geçiş Bandı: |f| ≤ f_g = 2/π (|H| = π)</text>
       <!-- Axes -->
       <line x1="22" y1="205" x2="406" y2="205" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#k5-55-arr-m)"/>
       <line x1="215" y1="224" x2="215" y2="48" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#k5-55-arr-m)"/>
@@ -1132,14 +1132,14 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>(d) şıkkında \(t = 1\) tepe değerini iki ayrı yoldan doğrulayalım:<br />
     • <strong>Zaman formülünden:</strong> \(s_4(0) = \left(\frac{2}{\pi}\right)^2 = \frac{4}{\pi^2} \implies g_4(1) = \pi\cdot\frac{4}{\pi^2} = \frac{4}{\pi}\).<br />
     • <strong>Spektrum alanından (\(g_4(1) = \int G_4(f)e^{j2\pi f\cdot 1}\mathrm{d}f\)):</strong> \(e^{-j2\pi f}\cdot e^{+j2\pi f} = 1\) olduğundan \(\int_{-2/\pi}^{2/\pi} 2\Lambda\!\left(\frac{\pi}{2}f\right)\mathrm{d}f = \frac{1}{2}\cdot(\text{taban }\tfrac{4}{\pi})\cdot(\text{yükseklik }2) = \frac{4}{\pi}\;\checkmark\)! İki yol tam eşleşti!</p>
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): Açısal Frekans \(\omega\) ile Normal Frekans \(f\)’yi Asla Karıştırma!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): Açısal Frekans \(\omega\) ile Normal Frekans \(f\)’yi Asla Karıştırma!</div>
     <p>\(\sin[4(t-1)]\) ifadesindeki \(4\) sayısı <em>frekans \(f_{\text{g}}\) değil</em>, <strong>açısal kesim frekansı \(\omega_{\text{g}} = 2\pi f_{\text{g}} = 4\)</strong>’tür! Dolayısıyla \(f_{\text{g}} = \frac{2}{\pi}\) olur. (a) şıkkındaki \(\cos(6t + \pi/2)\)’de de \(\omega_1 = 6 \implies f_1 = \frac{3}{\pi}\)’dir. İkisini aynı birimde (\(\omega\) ile \(\omega\) ya da \(f\) ile \(f\)) kıyasla ki \(\pi\) çarpanı yüzünden hata çıkmasın!</p>
   </div>
 </article>
@@ -1147,7 +1147,7 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
 <!-- ÖZGÜN PRATİK SORUSU KT-19 -->
 <div class="practice-card" id="kt19-pratik">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik Sorusu KT-19 (Aufgabe 5.2–5.5 — 1’e 1 Sınav Provası)</div>
+    <div class="practice-title">Özgün Pratik Sorusu KT-19 (Aufgabe 5.2–5.5 — 1’e 1 Sınav Provası)</div>
     <span class="badge purple">İdeal TP • si²·cos Sentezi • Çoklu Giriş Filtreleme</span>
   </div>
   <p>Aufgabe 5.2, 5.3, 5.4 ve 5.5 becerilerinin tamamını tek bir mini sınavda sına:<br />
@@ -1156,16 +1156,16 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
   <strong>c)</strong> Dürtü yanıtı \(h(t) = \dfrac{\sin\big[6(t - 2)\big]}{t - 2}\) olan LTI sistemin transfer fonksiyonu \(H(f)\)’yi çıkarınız ve girişe \(s(t) = 2\cos(4t) + 5\sin(8t)\) uygulandığında çıkış \(g(t)\)’yi bulunuz.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">📐 İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara Kontrol Değerleri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değerleri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">(a) Önce \(f_0 = 1/T = 8\text{ Hz}\) bul, sonra \(|k|\cdot 8 > 35\) eşitsizliğini çöz (mutlak değeri unutma!). (b) Paydada \((\pi f)^2\) var; sinüsün içi \(4\pi f = 4(\pi f)\) olduğundan pay ve paydayı \(4^2 = 16\) ile çarp! (c) \(h(t) = 6\operatorname{si}[6(t-2)]\) yazarak \(\omega_{\text{g}} = 6\), kazanç \(\pi\) ve gecikme \(t_0 = 2\text{ s}\) değerlerini oku!</div>
   <div class="hint-panel" data-hint-panel="2">(b) \(\operatorname{si}^2(4\pi f) \leftrightarrow \frac{1}{4}\Lambda\!\left(\frac{t}{4}\right)\) ve \(\cos(6\pi f) = \cos(2\pi f \cdot 3) \leftrightarrow \frac{1}{2}[\delta(t + 3) + \delta(t - 3)]\). (c) \(H(f) = \pi\operatorname{rect}\!\left(\frac{\pi f}{6}\right)e^{-j4\pi f}\); \(\omega \le 6\) olan terim \(\pi\) ile çarpılıp \(2\text{ s}\) gecikir, \(\omega > 6\) olan sıfırlanır!</div>
   <div class="hint-panel" data-hint-panel="3">Kontrol değerleri: (a) \(S_{\text{p}}(k) = 0\) für \(|k| > 4\). (b) \(h(t) = 2\left[\Lambda\!\left(\frac{t+3}{4}\right) + \Lambda\!\left(\frac{t-3}{4}\right)\right]\), alan \(= 2(4 + 4) = 16 = H(0)\). (c) \(g(t) = 2\pi\cos\big[4(t - 2)\big]\).</div>
 
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster (Pratik KT-19)</summary>
+    <summary>Adım Adım Tam Çözümü Göster (Pratik KT-19)</summary>
     <div class="sol-body">
       <p><strong>a)</strong> \(T = \frac{1}{8}\text{ s} \implies f_0 = \frac{1}{T} = 8\text{ Hz}\). Durdurma bandı koşulu:</p>
       \[ |k|\cdot f_0 > f_{\text{g}} \iff 8|k| > 35 \iff |k| > \frac{35}{8} = 4{,}375 \]
@@ -1194,7 +1194,7 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
      Aufgabe 5.6 (a–c) + Özgün Pratik Kartı KT-20
      ====================================================================== -->
 <div class="rezept-box" id="kt-20">
-  <div class="rezept-title">🧪 SORU TİPİ KT-20 (Aufgabe 5.6) — Çözüm Tarifi (Rezept): İdeal Bandpass Sistem &amp; Eşdeğer Alçak Geçiren (Äquivalentes Tiefpasssystem \(h_{\text{T}}(t)\))</div>
+  <div class="rezept-title">SORU TİPİ KT-20 (Aufgabe 5.6) — Çözüm Tarifi (Rezept): İdeal Bandpass Sistem &amp; Eşdeğer Alçak Geçiren (Äquivalentes Tiefpasssystem \(h_{\text{T}}(t)\))</div>
   <p><strong>Sınavda nasıl tanırsın?</strong> Bir alçak geçiren dürtü yanıtı \(h_1(t)\)’nin \(\sin(2\pi F t)\) veya \(\cos(2\pi F t)\) ile çarpılarak bant geçiren (<span class="de-term" data-tr="Bant geçiren filtre: Yalnızca belirli bir frekans aralığını geçiren filtre">Bandpass</span>) oluşturulduğu, Dirac tarağından tek bir sinüs/kosinüs ayıklama aralığı istendiği ve belirli bir referans orta frekansı \(f_0\) (<span class="de-term" data-tr="Orta / referans frekans: Eşdeğer alçak geçiren sistemin aşağı çekilirken referans aldığı frekans">Mittenfrequenz</span>) etrafında <strong>\(H_{\text{T}}(f)\) / \(h_{\text{T}}(t)\)</strong> sorulduğu her yerde bu 4 adımı izle:</p>
   <ol>
     <li><strong>Modülasyon ile \(H(f)\) Çıkar:</strong>
@@ -1354,7 +1354,7 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
 
       <!-- TOP WIDE PANEL: (a) H(f) + (b) Dirac Comb Window -->
       <rect x="8" y="8" width="844" height="162" rx="11" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5"/>
-      <text x="430" y="28" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--rwth-blue)">a &amp; b) Bandpass H(f) = j·rect((f+F)/2) − j·rect((f−F)/2)  ve  Dirac Tarağı (T = 1/3 ⇒ Δf = 3,  5 &lt; F &lt; 7)</text>
+      <text x="430" y="28" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--rwth-blue)">a &amp; b) Bandpass H(f) = j·rect((f+F)/2) − j·rect((f−F)/2) ve Dirac Tarağı (T = 1/3 ⇒ Δf = 3, 5 &lt; F &lt; 7)</text>
       <!-- Axes: origin f=0 at x=430, y=0 at y=98 -->
       <line x1="36" y1="98" x2="824" y2="98" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#k5-56-arr-m)"/>
       <line x1="430" y1="156" x2="430" y2="42" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#k5-56-arr-m)"/>
@@ -1430,7 +1430,7 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
 
       <!-- BOTTOM RIGHT PANEL: H_T(f) -->
       <rect x="452" y="198" width="400" height="158" rx="11" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5"/>
-      <text x="652" y="218" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent-purple)">c-2) Eşdeğer TP: H_T(f) = −2j·rect((f − 1)/2)  [0, 2]</text>
+      <text x="652" y="218" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent-purple)">c-2) Eşdeğer TP: H_T(f) = −2j·rect((f − 1)/2) [0, 2]</text>
       <!-- Axes: origin f=0 at x=600, y=0 at y=256 -->
       <line x1="472" y1="256" x2="836" y2="256" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#k5-56-arr-m)"/>
       <line x1="600" y1="342" x2="600" y2="230" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#k5-56-arr-m)"/>
@@ -1450,16 +1450,16 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
       <text x="774" y="322" text-anchor="middle" font-size="10" font-weight="800" fill="var(--accent-purple)">e^(+j2πt) gelir!</text>
       <text x="652" y="348" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--accent-green)">h_T(t) = −4j · si(2πt) · e^(j2πt)</text>
     </svg>
-    <div class="diagram-caption">Şekil 5.6 (Aufgabe 5.6): Üstte saf imajiner Bandpass \(H(f)\) ve \(5 < F < 7\) penceresinden yalnızca \(f = \pm 6\) çizgilerinin geçmesi; sol altta \(H_+(f) = 2H(f)\varepsilon(f)\); sağ altta \(f_0 = F - 1\) kadar sola kaydırılmış \([0, 2]\) tabanlı \(H_{\text{T}}(f)\). <a href="#klab-echo-bp" onclick="goKguSec('sec-k-labs-quiz','klab-echo-bp');return false"><strong>🧪 Lab K3’te \(F\) sürgüsüyle \(5 < F < 7\) penceresini canlı test et →</strong></a></div>
+    <div class="diagram-caption">Şekil 5.6 (Aufgabe 5.6): Üstte saf imajiner Bandpass \(H(f)\) ve \(5 < F < 7\) penceresinden yalnızca \(f = \pm 6\) çizgilerinin geçmesi; sol altta \(H_+(f) = 2H(f)\varepsilon(f)\); sağ altta \(f_0 = F - 1\) kadar sola kaydırılmış \([0, 2]\) tabanlı \(H_{\text{T}}(f)\). <a href="#klab-echo-bp" onclick="goKguSec('sec-k-labs-quiz','klab-echo-bp');return false"><strong>Lab K3’te \(F\) sürgüsüyle \(5 < F < 7\) penceresini canlı test et →</strong></a></div>
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung — Referans Frekansı \(F\) Seçilseydi Ne Olurdu?)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung — Referans Frekansı \(F\) Seçilseydi Ne Olurdu?)</div>
     <p>Karşılaştırma için referans frekansını \(f_0 = F - 1\) değil de bandın tam ortası \(f_0 = F\) seçseydik: \(H_{\text{T}}(f) = -2j\operatorname{rect}(f/2)\) ve \(h_{\text{T}}(t) = -4j\operatorname{si}(2\pi t)\) çıkacaktı. Referansı \(1\text{ Hz}\) aşağı (\(F - 1\)) çektiğimizde \(H_{\text{T}}(f)\) bandı \(+1\text{ Hz}\) sağa kaydı ve zaman alanında tam olarak \(e^{+j2\pi \cdot 1\cdot t}\) çarpanı ortaya çıktı — ki geri dönüşte \(e^{j2\pi(F-1)t}\) ile çarpılınca \(e^{j2\pi t}\cdot e^{j2\pi(F-1)t} = e^{j2\pi F t}\) tekrar tam \(F\) taşıyıcısını verdi ✓!</p>
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): Aufgabe 5.6’daki 3 Büyük Puan Kaybı Tuzağı!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): Aufgabe 5.6’daki 3 Büyük Puan Kaybı Tuzağı!</div>
     <p>1) <strong>\(\frac{1}{j} = -j\) İşaret Tuzağı:</strong> \(\sin(2\pi F t) \leftrightarrow \frac{1}{2j}[\delta(f-F)-\delta(f+F)]\) formülünde pozitif bant \(-j\), negatif bant \(+j\) alır! İşaretleri ters yazarsan \(h_{\text{T}}(t)\)’de \(+4j\) çıkar ve geri dönüşte \(-h(t)\) elde edersin!<br />
     2) <strong>\(H_+(f)\)’de \(2\) Çarpanını Unutmak:</strong> \(H_+(f) = 2 H(f)\varepsilon(f)\) formülündeki \(2\) çarpanı unutulursa \(h_{\text{T}}(t)\) yarı değerde (\(-2j\) yerine \(-4j\)) çıkar!<br />
     3) <strong>\(f_0 = F\) Ezberine Düşmek:</strong> Soruyu dikkatle oku — burada \(f_0 = F - 1\) verilmiş! Sola \(F - 1\) kaydırınca \(\operatorname{rect}\!\left(\frac{f - 1}{2}\right)\) kalır ve \(e^{+j2\pi t}\) çarpanı zorunludur!</p>
@@ -1469,7 +1469,7 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
 <!-- ÖZGÜN PRATİK SORUSU KT-20 -->
 <div class="practice-card" id="kt20-pratik">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik Sorusu KT-20 (Aufgabe 5.6 — 1’e 1 Sınav Provası)</div>
+    <div class="practice-title">Özgün Pratik Sorusu KT-20 (Aufgabe 5.6 — 1’e 1 Sınav Provası)</div>
     <span class="badge purple">Kosinüs Modülasyonlu Bandpass • Dirac Penceresi • Kayık Referanslı ÄTP</span>
   </div>
   <p>Aşağıdaki dürtü yanıtıyla verilen ideal bir bant geçiren sistem ele alınsın:</p>
@@ -1480,16 +1480,16 @@ window.KGU_SECTIONS['sec-k-kap5'] = String.raw`
   <strong>c)</strong> \(h(t)\) sisteminin, referans (orta) frekansı \(f_0 = F + 1\)’e göre eşdeğer alçak geçiren sistemini hem \(H_{\text{T}}(f)\) hem de \(h_{\text{T}}(t)\) olarak belirleyiniz ve \(h(t) = \operatorname{Re}\{h_{\text{T}}(t)\,e^{j2\pi f_0 t}\}\) geri dönüş kontrolünü yapınız!</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">📐 İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara Kontrol Değerleri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değerleri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">(a) \(\cos(2\pi F t) \leftrightarrow \frac{1}{2}[\delta(f-F) + \delta(f+F)]\) kullan; bu kez \(j\) yoktur, iki bant da reel ve pozitif (\(\frac{3}{2}\)) olur! (b) \(T = 1/10 \implies \Delta f = 10\text{ Hz}\); bant genişliği \(4 < 10\) olduğundan sadece \(F - 2 < 20 < F + 2\) yazman yeterlidir!</div>
   <div class="hint-panel" data-hint-panel="2">(c) Önce \(H_+(f) = 2H(f)\varepsilon(f) = 3\operatorname{rect}\!\left(\frac{f - F}{4}\right)\) bul. Ardından \(f_0 = F + 1\) koyarak \(H_{\text{T}}(f) = H_+(f + F + 1)\) hesapla! Dikdörtgen sola \(1\) kaydığı için (\(\operatorname{rect}\!\left(\frac{f + 1}{4}\right)\)), zaman alanında \(e^{-j2\pi t}\) (eksi üslü!) çarpanı gelecek!</div>
   <div class="hint-panel" data-hint-panel="3">Kontrol değerleri: (a) \(H(f) = \frac{3}{2}\operatorname{rect}\!\left(\frac{f-F}{4}\right) + \frac{3}{2}\operatorname{rect}\!\left(\frac{f+F}{4}\right)\), bantlar \([-F-2,-F+2]\) ve \([F-2,F+2]\). (b) \(18 < F < 22\). (c) \(H_{\text{T}}(f) = 3\operatorname{rect}\!\left(\frac{f+1}{4}\right)\) ve \(h_{\text{T}}(t) = 12\,\operatorname{si}(4\pi t)\,e^{-j2\pi t}\).</div>
 
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster (Pratik KT-20)</summary>
+    <summary>Adım Adım Tam Çözümü Göster (Pratik KT-20)</summary>
     <div class="sol-body">
       <p><strong>a)</strong> \(\cos(2\pi F t) \;\circ\text{—}\bullet\; \frac{1}{2}[\delta(f - F) + \delta(f + F)]\) olduğundan frekans alanında konvolüsyon:</p>
       \[ H(f) = H_1(f) * \frac{1}{2}\Big[\delta(f - F) + \delta(f + F)\Big] = \boxed{\frac{3}{2}\,\operatorname{rect}\!\left(\frac{f - F}{4}\right) + \frac{3}{2}\,\operatorname{rect}\!\left(\frac{f + F}{4}\right)} \]

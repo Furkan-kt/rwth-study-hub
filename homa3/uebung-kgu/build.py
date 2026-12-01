@@ -1,3 +1,4 @@
+import base64
 import importlib.util
 import os
 import re
@@ -6,6 +7,8 @@ import sys
 uk_root = r'C:\Users\hp victus\.gemini\antigravity\scratch\rwth-study-hub\homa3\uebung-kgu'
 homa3_root = os.path.normpath(os.path.join(uk_root, '..'))
 shared_math_css_path = os.path.normpath(os.path.join(homa3_root, '..', 'shared', 'math.css'))
+shared_study_ui_css_path = os.path.normpath(os.path.join(homa3_root, '..', 'shared', 'study-ui.css'))
+brand_icon_svg_path = os.path.normpath(os.path.join(homa3_root, '..', 'assets', 'icon.svg'))
 homa3_css_path = os.path.join(homa3_root, 'styles.css')
 uk_css_path = os.path.join(uk_root, 'uebung-kgu.css')
 homa3_build_path = os.path.join(homa3_root, 'build.py')
@@ -179,11 +182,14 @@ def main():
         fail(f'app.js must have ZERO raw LaTeX delimiters (found {accidental_math[:5]})')
 
     if banned_hits:
-        fail(f'Banned ders-anlatim-neon phrases detected: {banned_hits}')
+        fail(f'Banned didactic phrases detected: {banned_hits}')
 
+    if not os.path.isfile(shared_study_ui_css_path):
+        fail(f'Missing shared study UI CSS: {shared_study_ui_css_path}')
     math_css = open(shared_math_css_path, encoding='utf-8').read()
     homa3_css = open(homa3_css_path, encoding='utf-8').read()
     uk_css = open(uk_css_path, encoding='utf-8').read()
+    study_ui_css = open(shared_study_ui_css_path, encoding='utf-8').read()
 
     m_body = re.search(r'<body>(.*?)<!-- Modular content scripts', idx_html, re.S)
     if not m_body:
@@ -194,20 +200,32 @@ def main():
     for sec_id, content in rendered_sections.items():
         body_inner = inject_section_html(body_inner, sec_id, content)
 
+    if not os.path.isfile(brand_icon_svg_path):
+        fail(f'Missing brand icon SVG: {brand_icon_svg_path}')
+    icon_data_uri = 'data:image/svg+xml;base64,' + base64.b64encode(
+        open(brand_icon_svg_path, 'rb').read()
+    ).decode('ascii')
+
     # Rewrite relative links for standalone file residing in homa3/
     body_inner = body_inner.replace('href="../index.html"', 'href="HOMA3-Master.html"')
+    body_inner = body_inner.replace('href="../../strategies/index.html', 'href="../strategies/index.html')
     body_inner = body_inner.replace('href="../../index.html"', 'href="../index.html"')
+    body_inner = body_inner.replace('src="../../assets/icon.svg"', f'src="{icon_data_uri}"')
 
     final_html = f"""<!DOCTYPE html>
 <html lang="tr" data-build="homa3-uebung-kgu-master-v1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0F17" />
   <title>RWTH Aachen HÖMA 3 — Birleşik Übung &amp; KGÜ Portalı (Blatt 1–5 + Teil 1 Fragenkatalog)</title>
+  <link rel="icon" type="image/svg+xml" href="{icon_data_uri}" />
+  <script id="rwth-theme-init">(function(){{try{{var d=document.documentElement;if(localStorage.getItem('rwth_hub_theme_v1')==='dark')d.classList.add('dark');if(localStorage.getItem('rwth_sidebar_collapsed_v1')==='1')d.classList.add('sidebar-collapsed');}}catch(e){{}}}})();</script>
   <style>
 {math_css}
 {homa3_css}
 {uk_css}
+{study_ui_css}
   </style>
 </head>
 <body>
@@ -224,8 +242,8 @@ def main():
     ext_refs = re.findall(r'<(?:script|link)\b[^>]*(?:src|href)\s*=\s*["\']https?://', final_html, re.I)
     if ext_refs:
         fail(f'External http/https <script> or <link> detected: {ext_refs}')
-    if final_html.count('<script>') != 1 or final_html.count('</script>') != 1:
-        fail(f'Expected single bundled <script> tag, found {final_html.count("<script>")}/{final_html.count("</script>")}')
+    if final_html.count('<script>') != 1 or final_html.count('<script id="rwth-theme-init">') != 1 or final_html.count('</script>') != 2:
+        fail(f'Expected 1 head init script + 1 bundled <script> tag, found {final_html.count("<script")}/{final_html.count("</script>")}')
     if '<!-- artifact-status -->' not in final_html:
         fail('Missing <!-- artifact-status --> marker')
     if FORBIDDEN_CALC_WORD in final_html.lower():

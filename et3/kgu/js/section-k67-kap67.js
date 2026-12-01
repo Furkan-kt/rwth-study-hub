@@ -2,10 +2,10 @@ window.KGU_SECTIONS = window.KGU_SECTIONS || {};
 window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">🚀 Sıfırdan Korrelation &amp; Stochastik Köprüsü</span>
-    <span class="hero-tag">📗 Kapitel 6 &amp; 7 • Aufgabe 6.1–6.7 (7 Tam Çözüm)</span>
-    <span class="hero-tag">📄 Kitap S. 18–19 (PDF s. 24–25) • Çözüm S. 54–56 (PDF s. 60–62)</span>
-    <span class="hero-tag">🎯 4 Soru Tipi (KT-21…KT-24) • 4 Özgün Pratik (12 İpucu)</span>
+    <span class="hero-tag">Sıfırdan Korrelation &amp; Stochastik Köprüsü</span>
+    <span class="hero-tag">Kapitel 6 &amp; 7 • Aufgabe 6.1–6.7 (7 Tam Çözüm)</span>
+    <span class="hero-tag">Kitap S. 18–19 (PDF s. 24–25) • Çözüm S. 54–56 (PDF s. 60–62)</span>
+    <span class="hero-tag">4 Soru Tipi (KT-21…KT-24) • 4 Özgün Pratik (12 İpucu)</span>
   </div>
   <h1>Kapitel 6 &amp; 7 — Korrelation (AKF/KKF/LDS), Wiener-Lee &amp; Stochastische Signale (PDF/CDF/Momentler)</h1>
   <p>Bu bölümde <strong>RWTH Aachen ET3</strong> (<em>Grundgebiete der Elektrotechnik 3 — Elektrik Mühendisliğinin Temelleri 3: Sinyaller ve Sistemler</em>, <strong>IENT</strong> — <em>Institut für Nachrichtentechnik / İletişim Tekniği Enstitüsü</em>, Prof. A. Raake, C. Rohlfing &amp; J.-R. Ohm, Ausgabe 2025) <strong>KGÜ</strong> (<em>Kleingruppenübungen</em> — Küçük Grup Alıştırmaları) kitapçığının <strong>Sayfa 18–19</strong>’undaki tüm <strong>7 görevi (Aufgabe 6.1–6.7)</strong> tek bir cebirsel adım dahi atlamadan çözüyoruz. <strong>Vorlesung</strong> (ders anlatımı) V01–V12’de henüz yalnızca Kapitel 1–4 işlendiği için, <strong>Kapitel 6 (Korrelation)</strong> ve <strong>Kapitel 7 (Stochastische Prozesse)</strong> konularını hiç görmemiş olduğunu varsayıyor ve önce hemen aşağıdaki <strong>Sıfırdan Hızlı Başlangıç Köprüsü</strong> ile tüm yapıyı en temel tuğlasından itibaren kuruyoruz!</p>
@@ -13,7 +13,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
 
 <!-- HIZLI ATLAMA ÇUBUĞU -->
 <nav class="sub-jump" aria-label="Kapitel 6–7 Hızlı Atlama">
-  <a href="#k67-bridge">🚀 Sıfırdan Köprü</a>
+  <a href="#k67-bridge">Sıfırdan Köprü</a>
   <a href="#kt-21">KT-21</a>
   <a href="#k6-1">6.1 (a–b)</a>
   <a href="#k6-2">6.2</a>
@@ -29,7 +29,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
   <a href="#kt-24">KT-24</a>
   <a href="#k6-7">6.7 (a–d)</a>
   <a href="#kt24-pratik">Pratik 24</a>
-  <a href="#klab-pdf-akf" onclick="goKguSec('sec-k-labs-quiz','klab-pdf-akf');return false">🧪 Lab K4</a>
+  <a href="#klab-pdf-akf" onclick="goKguSec('sec-k-labs-quiz','klab-pdf-akf');return false">Lab K4</a>
 </nav>
 
 <!-- =========================================================================
@@ -37,12 +37,12 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
      ========================================================================= -->
 <div class="zbridge-hero" id="k67-bridge">
   <div class="tag-row">
-    <span class="hero-tag">🧩 Vorlesung V01–V12’de Henüz İşlenmedi — Sıfırdan Kurulum!</span>
-    <span class="hero-tag">📡 AKF / KKF / ESD / LDS</span>
-    <span class="hero-tag">⚙️ Wiener-Lee Teoremi</span>
-    <span class="hero-tag">🎲 PDF / CDF / Momentler / Beyaz Gürültü</span>
+    <span class="hero-tag">Vorlesung V01–V12’de Henüz İşlenmedi — Sıfırdan Kurulum!</span>
+    <span class="hero-tag">AKF / KKF / ESD / LDS</span>
+    <span class="hero-tag">Wiener-Lee Teoremi</span>
+    <span class="hero-tag">PDF / CDF / Momentler / Beyaz Gürültü</span>
   </div>
-  <h2>🚀 Sıfırdan Hızlı Başlangıç Köprüsü: Korrelation (AKF/LDS), Wiener-Lee &amp; Stochastik (PDF/CDF/Momentler)</h2>
+  <h2>Sıfırdan Hızlı Başlangıç Köprüsü: Korrelation (AKF/LDS), Wiener-Lee &amp; Stochastik (PDF/CDF/Momentler)</h2>
   <p>Şimdiye kadar ET3’te gördüğün tüm sinyaller (örneğin \(\cos(2\pi f_0 t)\) veya \(\operatorname{rect}(t)\)) <strong>deterministikti</strong> — yani her \(t\) anındaki değerini bir formülle kesin olarak önceden biliyorduk. Gerçek bir haberleşme kanalında ise müzik, konuşma, dijital bit akışı ve elektronik termal gürültü önceden tam bilinemez; bunlar <strong>rastgele (stokastik)</strong> sinyallerdir! Peki formülünü bilmediğimiz rastgele bir sinyali nasıl analiz eder ve bir <strong>LTI</strong> (<em>Linear Time-Invariant</em> — Doğrusal ve Zamanla Değişmez) filtreden nasıl geçiririz? Cevap, aşağıdaki <strong>5 temel fiziksel araçta</strong> gizlidir — şimdi her birini en baştan, günlük hayattan benzetmelerle öğrenelim.</p>
 </div>
 
@@ -57,7 +57,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
 
   <!-- 1) AKF & KKF -->
   <div class="intuition-box">
-    <div class="intuition-title">1️⃣ Korelasyon (Korrelation): "İki Sinyal Birbirine Ne Kadar Benziyor?"</div>
+    <div class="intuition-title">Korelasyon (Korrelation): "İki Sinyal Birbirine Ne Kadar Benziyor?"</div>
     <p>Elinde iki sinyal \(s_1(t)\) ve \(s_2(t)\) olduğunu düşün. İkinci sinyali zaman ekseninde \(\tau\) (tau — kaydırma gecikmesi) kadar kaydırıp birinci sinyalin eşleniğiyle çarpar ve tüm zaman boyunca toplarsan, aralarındaki <strong>benzerlik derecesini</strong> ölçersin! Bu ölçüme <strong>KKF</strong> (<span class="de-term" data-tr="Çapraz korelasyon fonksiyonu — iki farklı sinyalin τ zaman kaydırmasına göre benzerliğini ölçen fonksiyon">Kreuzkorrelationsfunktion</span>) \(\varphi_{12}(\tau)\) denir. Eğer bir sinyali <strong>kendi kaydırılmış kopyasıyla</strong> karşılaştırırsan (yani \(s_1 = s_2 = s\)), buna <strong>AKF</strong> (<span class="de-term" data-tr="Öz-korelasyon fonksiyonu — bir sinyalin kendisinin τ kadar kaydırılmış kopyasıyla benzerliğini ölçen fonksiyon">Autokorrelationsfunktion</span>) \(\varphi_{ss}(\tau)\) denir.</p>
     <p><strong>Gündelik Benzetme:</strong> Bir radyo sinyali havada yavaşça dalgalanıyorsa \(t\) anındaki değeri ile \(t + 1\text{ ms}\) anındaki değeri neredeyse aynıdır (\(\varphi_{ss}(\tau)\) geniştir). Çok hızlı ve kaotik titreyen bir gürültüde ise bir mikro saniye sonraki değer tamamen farklıdır (\(\varphi_{ss}(\tau)\) yalnızca \(\tau = 0\)’da sivri bir iğnedir)!</p>
   </div>
@@ -91,7 +91,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
 
   <!-- 2) ALTIN AKF OKUMA KURALLARI -->
   <div class="callout success">
-    <div class="callout-title">2️⃣ Altın AKF Okuma Kuralları: Tek Bir \(\varphi_{ss}(\tau)\) Formülünden 3 Büyüklüğü Anında Okuma!</div>
+    <div class="callout-title">Altın AKF Okuma Kuralları: Tek Bir \(\varphi_{ss}(\tau)\) Formülünden 3 Büyüklüğü Anında Okuma!</div>
     <p>Durağan (<span class="de-term" data-tr="Durağan süreç — ortalama ve AKF gibi istatistiksel özellikleri zaman ekseninde kaydırmayla değişmeyen rastgele süreç">stationär</span>), gerçel ve periyodik bileşen içermeyen bir \(s(t)\) sürecinin AKF’si verildiğinde şu <strong>dört eşitlik</strong> sınavda her soruyu saniyeler içinde açar:</p>
     <div class="formula-box">
       \[
@@ -108,7 +108,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
 
   <!-- 3) WIENER-LEE -->
   <div class="intuition-box">
-    <div class="intuition-title">3️⃣ Wiener-Lee Teoremi: Rastgele Bir Süreç LTI Filtreden Geçince Çıkışın AKF ve LDS’si Ne Olur?</div>
+    <div class="intuition-title">Wiener-Lee Teoremi: Rastgele Bir Süreç LTI Filtreden Geçince Çıkışın AKF ve LDS’si Ne Olur?</div>
     <p>Giriş sinyali \(s(t)\) rastgele olduğu için onun Fourier dönüşümü \(S(f)\) klasik anlamda mevcut değildir — yani deterministikteki \(G(f) = H(f)\cdot S(f)\) formülünü doğrudan yazamayız! Ancak <strong>AKF</strong> ve <strong>LDS</strong> tamamen deterministik fonksiyonlardır. Bir \(s(t)\) süreci, dürtü yanıtı \(h(t)\) ve transfer fonksiyonu \(H(f) = \mathcal{F}\{h(t)\}\) olan bir <strong>LTI</strong> sistemden geçip \(g(t) = s(t) * h(t)\) çıkışını ürettiğinde <strong>Wiener-Lee Teoremi</strong> devreye girer:</p>
   </div>
 
@@ -124,7 +124,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
 
   <!-- 4) STOKASTİK: PDF, CDF, MOMENTLER, BEYAZ GÜRÜLTÜ & BAĞIMSIZ TOPLAM -->
   <div class="intuition-box">
-    <div class="intuition-title">4️⃣ Stokastik Genlik İstatistiği: PDF \(p_s(x)\), CDF \(P_s(x)\), Momentler, Beyaz Gürültü &amp; Bağımsız Toplam</div>
+    <div class="intuition-title">Stokastik Genlik İstatistiği: PDF \(p_s(x)\), CDF \(P_s(x)\), Momentler, Beyaz Gürültü &amp; Bağımsız Toplam</div>
     <p>Korelasyon sinyalin <em>zaman ekseninde</em> ne kadar hızlı değiştiğini anlatırken, <strong>PDF</strong> (<span class="de-term" data-tr="Olasılık yoğunluk fonksiyonu — Almanca Wahrscheinlichkeitsdichtefunktion (WDF) veya Verteilungsdichtefunktion; eğri altındaki alan olasılığı verir">Wahrscheinlichkeitsdichtefunktion</span>) \(p_s(x)\) ve <strong>CDF</strong> (<span class="de-term" data-tr="Kümülatif dağılım fonksiyonu — Almanca Verteilungsfunktion; sinyalin x değerinin altında veya ona eşit olma olasılığı P(s ≤ x)">Verteilungsfunktion</span>) \(P_s(x)\) sinyalin <em>genlik ekseninde</em> hangi değerleri ne sıklıkla aldığını anlatır!</p>
   </div>
 
@@ -203,7 +203,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
       <text x="736" y="39" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--accent-purple)">Wiener-Lee Çıkışı g(t)</text>
       <text x="736" y="60" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--text)">Φ_gg(f) = |H(f)|² · Φ_ss(f)</text>
       <text x="736" y="79" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--text)">φ_gg(τ) = φ_ss(τ) * φ^E_hh(τ)</text>
-      <text x="736" y="98" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">m_g = m_s · H(0),  μ_gg = μ_ss * φ^E_hh</text>
+      <text x="736" y="98" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">m_g = m_s · H(0), μ_gg = μ_ss * φ^E_hh</text>
       <text x="736" y="114" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-purple)">(Aufgabe 6.3, 6.7d)</text>
 
       <!-- Vertical bridge between AKF and PDF -->
@@ -213,16 +213,16 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
       <!-- Box 4: Amplitude Statistics PDF & CDF -->
       <rect x="14" y="160" width="420" height="104" rx="12" fill="var(--accent-green-bg)" stroke="var(--accent-green)" stroke-width="2" />
       <text x="224" y="183" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--accent-green)">Genlik İstatistiği: PDF p_s(x) &amp; CDF P_s(x)</text>
-      <text x="224" y="203" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--text)">P_s(x) = ∫_{-∞}^x p_s(ξ) dξ   ↔   p_s(x) = dP_s(x)/dx</text>
-      <text x="224" y="223" text-anchor="middle" font-size="10.8" fill="var(--text-muted)">∫p_s(x) dx = 1  •  P(x₁ &lt; s ≤ x₂) = P_s(x₂) − P_s(x₁)</text>
-      <text x="224" y="241" text-anchor="middle" font-size="10.8" fill="var(--text-muted)">m_s = ∫x p_s dx  •  L_s = ∫x² p_s dx  •  σ_s² = L_s − m_s²</text>
+      <text x="224" y="203" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--text)">P_s(x) = ∫_{-∞}^x p_s(ξ) dξ ↔ p_s(x) = dP_s(x)/dx</text>
+      <text x="224" y="223" text-anchor="middle" font-size="10.8" fill="var(--text-muted)">∫p_s(x) dx = 1 • P(x₁ &lt; s ≤ x₂) = P_s(x₂) − P_s(x₁)</text>
+      <text x="224" y="241" text-anchor="middle" font-size="10.8" fill="var(--text-muted)">m_s = ∫x p_s dx • L_s = ∫x² p_s dx • σ_s² = L_s − m_s²</text>
       <text x="224" y="257" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-green)">(Aufgabe 6.4 Üçgen, 6.5 Düzgün, 6.6 Ayrık Dirac, 6.7 Gauss)</text>
 
       <!-- Box 5: Independent Sum -->
       <rect x="458" y="160" width="388" height="104" rx="12" fill="var(--accent-amber-bg)" stroke="var(--accent-amber)" stroke-width="2" />
       <text x="652" y="183" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--accent-amber)">Bağımsız İki Sürecin Toplamı: f(t) = s(t) + n(t)</text>
-      <text x="652" y="205" text-anchor="middle" font-size="11.8" font-weight="800" fill="var(--text)">p_f(x) = p_s(x) * p_n(x)  (PDF Konvolüsyonu!)</text>
-      <text x="652" y="225" text-anchor="middle" font-size="10.8" fill="var(--text-muted)">m_f = m_s + m_n   •   σ_f² = σ_s² + σ_n²</text>
+      <text x="652" y="205" text-anchor="middle" font-size="11.8" font-weight="800" fill="var(--text)">p_f(x) = p_s(x) * p_n(x) (PDF Konvolüsyonu!)</text>
+      <text x="652" y="225" text-anchor="middle" font-size="10.8" fill="var(--text-muted)">m_f = m_s + m_n • σ_f² = σ_s² + σ_n²</text>
       <text x="652" y="243" text-anchor="middle" font-size="10.8" fill="var(--text-muted)">Düzgün [−1,3] * Düzgün [−3,3] → Yamuk [−4,6], üst [0,2]</text>
       <text x="652" y="257" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-amber)">(Aufgabe 6.5c • Skript Kapitel 7.4)</text>
     </svg>
@@ -231,7 +231,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
 
   <!-- TERMİNOLOJİ VE NOTASYON UYARISI -->
   <div class="trap-box">
-    <div class="trap-title">🚨 RWTH IENT Sınav Sözlüğü &amp; İki Kritik Notasyon Uyarısı!</div>
+    <div class="trap-title">RWTH IENT Sınav Sözlüğü &amp; İki Kritik Notasyon Uyarısı!</div>
     <ul>
       <li><strong>“Streuung” = Varyans \(\sigma_s^2\) (RWTH ET3 Standardı!):</strong> Bazı genel matematik kitaplarında <em>Streuung</em> standart sapma (\(\sigma_s\)) anlamında kullanılsa da, RWTH Aachen IENT ET3 kitapçığında <strong>Streuung</strong> kelimesi <strong>Varyans \(\sigma_s^2\)</strong> için kullanılır (bkz. Çözüm 6.4c: \(\sigma^2 = \frac{1}{24}\) ve Çözüm 6.7b: \(\sigma_s^2 = a\))! Karekökü olan \(\sigma_s\) için ise daima <strong>Standardabweichung</strong> (standart sapma) denir (bkz. Çözüm 6.6c: \(\sigma_s = \frac{1}{2}\)).</li>
       <li><strong>\(\Phi_{ss}(f)\) vs. \(\phi_{ss}(f)\) ve \({}^k s(t)\) Notasyonu:</strong> KGÜ kitapçığı LDS için zaman zaman küçük italik \(\phi_{ss}(f)\) yazmaktadır; zaman alanındaki \(\varphi_{ss}(\tau)\) ile görsel karışıklığı tamamen önlemek için bu rehberde standart mühendislik gösterimi olan büyük <strong>\(\Phi_{ss}(f)\)</strong> sembolünü kullanıyoruz (ikisi birebir aynı büyüklüktür). Sol üst indisteki <strong>\({}^k s(t)\)</strong> ise tüm rastgele süreç \(s(t)\)’nin \(k\) numaralı tekil zaman kaydını (<span class="de-term" data-tr="Gerçekleşme / örnek dalga formu — rastgele bir deneyi bir kez çalıştırdığında osiloskopta gördüğün somut tek zaman sinyali">Realisierung / Musterfunktion</span>) gösterir!</li>
@@ -269,7 +269,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
      Aufgabe 6.1, 6.2 + Özgün Pratik KT-21
      ========================================================================= -->
 <div class="rezept-box" id="kt-21">
-  <div class="rezept-title">🧭 SORU TİPİ KT-21 (Aufgabe 6.1 &amp; 6.2) — Çözüm Tarifi (Rezept): Toplam Sinyalin Enerjisi/Gücü (KKF) &amp; Çift-Dirac AKF/ESD</div>
+  <div class="rezept-title">SORU TİPİ KT-21 (Aufgabe 6.1 &amp; 6.2) — Çözüm Tarifi (Rezept): Toplam Sinyalin Enerjisi/Gücü (KKF) &amp; Çift-Dirac AKF/ESD</div>
   <p><strong>Sınavda nereden tanırsın?</strong> Sana iki sinyalin toplamının enerjisi \(E\) veya gücü \(L\) soruluyorsa (ör. \(s = s_1 + s_2\)) ya da birkaç Dirac darbesinden oluşan bir sinyalin <strong>AKF</strong> (<span class="de-term" data-tr="Öz-korelasyon fonksiyonu">Autokorrelationsfunktion</span>) \(\varphi^E_{ss}(\tau)\) ve <strong>ESD</strong> (<span class="de-term" data-tr="Enerji yoğunluk spektrumu">Energiedichtespektrum</span>) \(|S(f)|^2\) ifadeleri isteniyorsa şu 4 adımlı tarifi uygula:</p>
   <ol>
     <li><strong>Kompleks Mutlak Kareyi Doğru Aç:</strong> Sinyaller karmaşık olabileceğinden \(|s_1 + s_2|^2\) ifadesini asla \((s_1 + s_2)^2\) diye yazma! Daima \(|z|^2 = z\cdot z^*\) tanımıyla \((s_1 + s_2)(s_1^* + s_2^*) = |s_1|^2 + |s_2|^2 + s_1^* s_2 + (s_1^* s_2)^*\) biçiminde aç.</li>
@@ -287,16 +287,16 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong><br />
+    <p><strong>DE · Orijinal Metin:</strong><br />
     <strong>a)</strong> <em>Berechnen Sie die Energie der Summe zweier Energiesignale.</em><br />
     <strong>b)</strong> <em>Berechnen Sie die Leistung der Summe zweier Leistungssignale.</em></p>
-    <p><strong>🇹🇷 Türkçe:</strong><br />
+    <p><strong>Türkçe:</strong><br />
     <strong>a)</strong> İki enerji sinyalinin (<span class="de-term" data-tr="Enerji sinyali — toplam enerjisi sonlu (0 < E < ∞) olan, genelde zamanla sönümlenen sinyal">Energiesignal</span>) toplamının enerjisini hesaplayınız.<br />
     <strong>b)</strong> İki güç sinyalinin (<span class="de-term" data-tr="Güç sinyali — toplam enerjisi sonsuz fakat ortalama gücü sonlu (0 < L < ∞) olan sürekli/periyodik sinyal">Leistungssignal</span>) toplamının ortalama gücünü hesaplayınız.</p>
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: İki Dalganın Toplam Enerjisi Neden Her Zaman \(E_1 + E_2\) Değildir?</div>
+    <div class="intuition-title">Sıfırdan Sezgi: İki Dalganın Toplam Enerjisi Neden Her Zaman \(E_1 + E_2\) Değildir?</div>
     <p>Elinde her biri \(1\text{ J}\) enerjili iki özdeş ses dalgası olsun. İkisini tam aynı fazda üst üste bindirirsen (\(s_2 = s_1\)), genlik iki katına çıkar (\(2 s_1\)). Enerji genliğin <strong>karesiyle</strong> orantılı olduğu için toplam enerji \(1 + 1 = 2\text{ J}\) değil, \(2^2 = 4\text{ J}\) olur! Tam tersine ikinci dalgayı ters çevirip eklersen (\(s_2 = -s_1\), gürültü önleyici kulaklık mantığı!) dalgalar birbirini yok eder ve toplam enerji \(0\text{ J}\) olur! İşte \(E_1 + E_2\)’nin yanına gelen fazladan <strong>girişim (interferans) terimi</strong> tam olarak iki sinyalin \(\tau = 0\) anındaki çapraz korelasyonudur: \(2\operatorname{Re}\{\varphi_{12}(0)\}\)!</p>
   </div>
 
@@ -373,7 +373,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık ve Özel Durum Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık ve Özel Durum Kontrolü (Plausibilitätsprüfung)</div>
     <ul>
       <li><strong>Aynı Sinyal (\(s_2 = s_1\)):</strong> \(\varphi^E_{12}(0) = E_1\) (reel) \(\implies E = E_1 + E_1 + 2E_1 = 4E_1\). Gerçekten \(|2s_1|^2 = 4|s_1|^2\)! ✓</li>
       <li><strong>Zıt Sinyal (\(s_2 = -s_1\)):</strong> \(\varphi^E_{12}(0) = -E_1 \implies E = E_1 + E_1 - 2E_1 = 0\). Gerçekten \(s_1 - s_1 = 0\)! ✓</li>
@@ -390,12 +390,12 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong> <em>Wie lauten Autokorrelationsfunktion und Energiedichtespektrum des doppelten Diracimpulses \(s(t) = \delta(t) + \delta(t - T)\)?</em></p>
-    <p><strong>🇹🇷 Türkçe:</strong> \(s(t) = \delta(t) + \delta(t - T)\) çift Dirac darbesinin (<span class="de-term" data-tr="Çift Dirac darbesi — t=0 ve t=T anlarında yer alan iki birim dürtünün toplamı">doppelter Diracimpuls</span>) öz-korelasyon fonksiyonu (AKF) \(\varphi^E_{ss}(\tau)\) ve enerji yoğunluk spektrumu (ESD) \(|S(f)|^2\) nedir?</p>
+    <p><strong>DE · Orijinal Metin:</strong> <em>Wie lauten Autokorrelationsfunktion und Energiedichtespektrum des doppelten Diracimpulses \(s(t) = \delta(t) + \delta(t - T)\)?</em></p>
+    <p><strong>Türkçe:</strong> \(s(t) = \delta(t) + \delta(t - T)\) çift Dirac darbesinin (<span class="de-term" data-tr="Çift Dirac darbesi — t=0 ve t=T anlarında yer alan iki birim dürtünün toplamı">doppelter Diracimpuls</span>) öz-korelasyon fonksiyonu (AKF) \(\varphi^E_{ss}(\tau)\) ve enerji yoğunluk spektrumu (ESD) \(|S(f)|^2\) nedir?</p>
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: İki İğneyi Birbiri Üzerinden Kaydırırsan Kaç Kez Çarpışırlar?</div>
+    <div class="intuition-title">Sıfırdan Sezgi: İki İğneyi Birbiri Üzerinden Kaydırırsan Kaç Kez Çarpışırlar?</div>
     <p>Masada iki çivi hayal et: biri \(0\) noktasında, diğeri \(T\) noktasında. Bu iki çivinin şeffaf bir kopyasını alıp üzerinden kaydırıyoruz (\(\tau\) kadar):</p>
     <ul>
       <li><strong>\(\tau = 0\) (hiç kaydırma yok):</strong> İki çivi de aynı anda üst üste biner \(\implies\) <strong>\(2\) çarpışma</strong> (\(2\delta(\tau)\))!</li>
@@ -547,7 +547,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>1) Gerçel sinyalin AKF’si daima çifttir: \(\varphi^E_{ss}(-\tau) = 2\delta(-\tau) + \delta(-\tau+T) + \delta(-\tau-T) = 2\delta(\tau) + \delta(\tau-T) + \delta(\tau+T) = \varphi^E_{ss}(\tau)\) ✓.<br />
     2) AKF’nin en büyük değeri daima \(\tau = 0\)’dadır (ağırlık \(2 &gt; 1\)) ✓.<br />
     3) ESD her frekansta gerçel, çift ve negatif değildir (\(0 \le 2 + 2\cos(2\pi f T) \le 4\)) ✓.</p>
@@ -557,23 +557,23 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
 <!-- ÖZGÜN PRATİK KT-21 -->
 <div class="practice-card" id="kt21-pratik">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik Sorusu KT-21 (Soru Tipi KT-21 — 1’e 1 Sınav Provası)</div>
+    <div class="practice-title">Özgün Pratik Sorusu KT-21 (Soru Tipi KT-21 — 1’e 1 Sınav Provası)</div>
     <span class="badge purple">KKF ile Toplam Güç • Ağırlıklı Çift-Dirac AKF &amp; ESD</span>
   </div>
   <p><strong>a)</strong> Ağırlıklı çift Dirac darbesi \(s(t) = 3\delta(t) - \delta(t - 2T)\) için enerji öz-korelasyon fonksiyonu \(\varphi^E_{ss}(\tau)\) ve enerji yoğunluk spektrumu \(\Phi^E_{ss}(f) = |S(f)|^2\) ifadelerini hesaplayınız.<br />
   <strong>b)</strong> İki gerçel güç sinyali \(s_1(t) = 4\cos(2\pi f_0 t)\) ve \(s_2(t) = 6\cos\!\left(2\pi f_0 t + \frac{\pi}{3}\right)\) (\(f_0 &gt; 0\)) toplanarak \(s(t) = s_1(t) + s_2(t)\) elde ediliyor. Aufgabe 6.1(b) formülünü kullanarak \(L_1\), \(L_2\), \(\varphi^L_{12}(0)\) ve toplam ortalama güç \(L\)’yi hesaplayınız.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">📐 İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara Kontrol Değerleri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değerleri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">(a) Önce \(s^*(-\tau) = 3\delta(-\tau) - \delta(-\tau - 2T) = 3\delta(\tau) - \delta(\tau + 2T)\) yaz, ardından 4 terimli konvolüsyonu aç (eksi işaretlere dikkat!). (b) Bir kosinüsün gücü \(\frac{\hat{A}^2}{2}\)’dir; çapraz terim için \(\cos\alpha\cos\beta = \frac{1}{2}[\cos(\alpha - \beta) + \cos(\alpha + \beta)]\) çarpım-toplam özdeşliğini kullan!</div>
   <div class="hint-panel" data-hint-panel="2">(a) \(\varphi^E_{ss}(\tau) = s^*(-\tau) * s(\tau)\) ve \(\delta(\tau - a) * \delta(\tau - b) = \delta(\tau - (a+b))\). ESD için \(\mathcal{F}\{\varphi^E_{ss}(\tau)\}\) al. (b) \(L = L_1 + L_2 + 2\operatorname{Re}\{\varphi^L_{12}(0)\}\), burada \(\varphi^L_{12}(0) = \frac{1}{T_0}\int_{0}^{T_0} s_1(t)s_2(t)\,\mathrm{d}t\).</div>
   <div class="hint-panel" data-hint-panel="3">Kontrol değerleri: (a) Merkez Dirac ağırlığı \(3^2 + (-1)^2 = 10\), yan Dirac ağırlıkları \(-3\)’tür; ESD’nin minimum değeri \(4\) ve maksimum değeri \(16\)’dır! (b) \(L_1 = 8\), \(L_2 = 18\), \(\varphi^L_{12}(0) = 6 \implies L = 38\).</div>
 
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster (Pratik KT-21)</summary>
+    <summary>Adım Adım Tam Çözümü Göster (Pratik KT-21)</summary>
     <div class="sol-body">
       <p><strong>a) Ağırlıklı Çift-Dirac AKF &amp; ESD:</strong></p>
       <p>1. Adım: \(s(t) = 3\delta(t) - \delta(t - 2T)\) gerçeldir. \(t \to -\tau\) koyup \(\delta(-u) = \delta(u)\) uygularsak:</p>
@@ -616,7 +616,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
      Aufgabe 6.3 + Özgün Pratik KT-22
      ========================================================================= -->
 <div class="rezept-box" id="kt-22">
-  <div class="rezept-title">🧭 SORU TİPİ KT-22 (Aufgabe 6.3) — Çözüm Tarifi (Rezept): Beyaz Gürültünün LTI Sistemden / İntegratörden Geçişi &amp; Çıkış Gücü \(\mathcal{E}\{g^2(T)\}\)</div>
+  <div class="rezept-title">SORU TİPİ KT-22 (Aufgabe 6.3) — Çözüm Tarifi (Rezept): Beyaz Gürültünün LTI Sistemden / İntegratörden Geçişi &amp; Çıkış Gücü \(\mathcal{E}\{g^2(T)\}\)</div>
   <p><strong>Sınavda nereden tanırsın?</strong> Girişte <strong>beyaz gürültü</strong> (<span class="de-term" data-tr="Beyaz gürültü — Φ_ss(f) = N₀ ve φ_ss(τ) = N₀δ(τ)">weißes Rauschen</span>, güç yoğunluğu \(N_0\)) verilir, sistem olarak \(t = 0\)’da açılan bir <strong>ideal integratör</strong> (veya bilinen bir \(h(t)\) dürtü yanıtlı LTI filtre) verilir ve çıkış anlık gücü / karesel ortalaması \(\mathcal{E}\{g^2(T)\}\) sorulur. Çözüm şablonu 4 adımdır:</p>
   <ol>
     <li><strong>Sonlu İntegrali Sabit An İçin LTI Konvolüsyonuna Çevir:</strong> \(g(T) = \int_0^T s(\tau)\,\mathrm{d}\tau\) işlemini, \(t = T\) anında değerlendirilen \(g(t) = [s(t) * h(t)]_{t=T}\) konvolüsyonu olarak yaz; burada pencere dürtü yanıtı \(h(t) = \operatorname{rect}\!\left(\frac{t}{T} - \frac{1}{2}\right)\) (\([0, T]\) üzerinde \(1\)) olur.</li>
@@ -635,14 +635,14 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong> <em>Zur Zeit \(t = 0\) wird weißes Rauschen \(s(t)\) der Leistungsdichte \(N_0\) auf den Eingang eines idealen Integrators geschaltet. Wie groß ist die Augenblicksleistung \(\mathcal{E}\{g^2(t)\}\) der Zufallsgröße am Ausgang zum Zeitpunkt \(T\)?</em><br />
+    <p><strong>DE · Orijinal Metin:</strong> <em>Zur Zeit \(t = 0\) wird weißes Rauschen \(s(t)\) der Leistungsdichte \(N_0\) auf den Eingang eines idealen Integrators geschaltet. Wie groß ist die Augenblicksleistung \(\mathcal{E}\{g^2(t)\}\) der Zufallsgröße am Ausgang zum Zeitpunkt \(T\)?</em><br />
     <em>Hinweis: Beschreiben Sie die Transformation von \(s(t)\) durch den idealen Integrator mit der Faltungsoperation \({}^k g(t) = \big[{}^k s(t) * h(t)\big]_{t=T}\) mit \(h(t) = \operatorname{rect}\!\left(\frac{t}{T} - \frac{1}{2}\right)\).</em></p>
-    <p><strong>🇹🇷 Türkçe:</strong> \(t = 0\) anında güç yoğunluğu \(N_0\) olan (sıfır ortalamalı) beyaz gürültü \(s(t)\), bir ideal integratörün girişine bağlanmaktadır. Çıkıştaki rastgele değişkenin \(t = T\) anındaki anlık ortalama gücü (<span class="de-term" data-tr="Anlık güç / karesel beklenen değer — belirli bir t anında E{g²(t)}">Augenblicksleistung</span>) \(\mathcal{E}\{g^2(T)\}\) kaçtır?<br />
+    <p><strong>Türkçe:</strong> \(t = 0\) anında güç yoğunluğu \(N_0\) olan (sıfır ortalamalı) beyaz gürültü \(s(t)\), bir ideal integratörün girişine bağlanmaktadır. Çıkıştaki rastgele değişkenin \(t = T\) anındaki anlık ortalama gücü (<span class="de-term" data-tr="Anlık güç / karesel beklenen değer — belirli bir t anında E{g²(t)}">Augenblicksleistung</span>) \(\mathcal{E}\{g^2(T)\}\) kaçtır?<br />
     <em>İpucu:</em> İdeal integratörün \(s(t)\) üzerindeki dönüşümünü \(h(t) = \operatorname{rect}\!\left(\frac{t}{T} - \frac{1}{2}\right)\) ile \({}^k g(T) = \big[{}^k s(t) * h(t)\big]_{t=T}\) konvolüsyon işlemiyle tanımlayınız.</p>
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: Sarhoş Yürüyüşü (Brownian Hareket) ve Neden \(N_0 T^2\) Değil de \(N_0 T\)?</div>
+    <div class="intuition-title">Sıfırdan Sezgi: Sarhoş Yürüyüşü (Brownian Hareket) ve Neden \(N_0 T^2\) Değil de \(N_0 T\)?</div>
     <p>Bir ideal integratör, \(t = 0\)’dan \(t = T\)’ye kadar girişine gelen her değeri biriktirir (toplar): \({}^k g(T) = \int_0^T {}^k s(t)\,\mathrm{d}t\). Eğer girişte sabit \(+1\text{ V}\) olsaydı, biriken toplam \(T\) ile doğru orantılı olur, karesi de \(T^2\) ile büyürdü. Ama <strong>beyaz gürültü</strong> her an rastgele pozitif ve negatif sıçrar — tıpkı bir adım ileri, bir adım geri rastgele yürüyen biri gibi! Rastgele adımlar kısmen birbirini iptal ettiği için ortalama kare uzaklık \(T^2\) ile değil, yalnızca <strong>\(T\) ile doğrusal</strong> büyür: \(\mathcal{E}\{g^2(T)\} = N_0\cdot T\)! Fizikte buna <em>Wiener süreci / Brownian hareket</em> denir.</p>
   </div>
 
@@ -709,7 +709,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">🚨 Klausur-Tipp (Birim &amp; Üs Tuzağı!): Neden \(N_0 T\) (ve \(N_0 T^2\) Değil)?</div>
+    <div class="trap-title">Klausur-Tipp (Birim &amp; Üs Tuzağı!): Neden \(N_0 T\) (ve \(N_0 T^2\) Değil)?</div>
     <p>Birim (<strong>SI</strong> — <em>Système International d’Unités</em>) kontrolü yapalım: \(s(t)\) birimi \(\text{V}\) olsun. O zaman \(\Phi_{ss}(f) = N_0\)’ın birimi \(\text{V}^2/\text{Hz} = \text{V}^2\cdot\text{s}\) olur. İntegratör çıkışı \(g(T) = \int_0^T s(t)\,\mathrm{d}t\)’nin birimi \(\text{V}\cdot\text{s}\), dolayısıyla karesi \(\mathcal{E}\{g^2(T)\}\)’nin birimi \(\text{V}^2\cdot\text{s}^2\) olmalıdır! Şimdi çarpalım: \([N_0 \cdot T] = (\text{V}^2\cdot\text{s})\cdot \text{s} = \text{V}^2\cdot\text{s}^2\) ✓! Eğer yanlışlıkla \(N_0 T^2\) bulsaydın birimi \(\text{V}^2\cdot\text{s}^3\) olur ve anında hata yaptığını yakalardın!</p>
   </div>
 </article>
@@ -717,7 +717,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
 <!-- ÖZGÜN PRATİK KT-22 -->
 <div class="practice-card" id="kt22-pratik">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik Sorusu KT-22 (Soru Tipi KT-22 — 1’e 1 Sınav Provası)</div>
+    <div class="practice-title">Özgün Pratik Sorusu KT-22 (Soru Tipi KT-22 — 1’e 1 Sınav Provası)</div>
     <span class="badge purple">Beyaz Gürültü + RC Alçak Geçiren &amp; Kazançlı İntegratör</span>
   </div>
   <p>Sıfır ortalamalı, güç yoğunluğu \(\Phi_{ss}(f) = N_0\) olan beyaz gürültü \(s(t)\) iki farklı sisteme ayrı ayrı uygulanmaktadır:<br />
@@ -725,16 +725,16 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
   <strong>b)</strong> \(t = 0\) anında açılan kazançlı integratör \(g_2(T) = 3\int_{0}^{T} s(t)\,\mathrm{d}t\) için \(N_0 = 2\text{ V}^2/\text{Hz}\) ve \(T = 4\text{ s}\) değerlerinde \(\mathcal{E}\{g_2^2(T)\}\) değerini (SI birimiyle!) bulunuz.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">📐 İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara Kontrol Değerleri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değerleri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">(a) Beyaz gürültü girişinde \(\varphi_{g_1 g_1}(0) = N_0\,\varphi^E_{h_1 h_1}(0) = N_0 \int_{-\infty}^{\infty} |h_1(t)|^2\,\mathrm{d}t\)! (b) Kazanç katsayısı \(K = 3\), dürtü yanıtına \(h_2(t) = 3\operatorname{rect}(\frac{t}{T}-\frac{1}{2})\) olarak girer — karesini almayı asla unutma!</div>
   <div class="hint-panel" data-hint-panel="2">(a) Frekans kontrolünde \(H_1(f) = \frac{A}{\alpha + j2\pi f}\) ve \(\int_{-\infty}^{\infty} \frac{\mathrm{d}u}{1 + u^2} = \pi\) integralini kullan. (b) \(\varphi^E_{h_2 h_2}(\tau) = K^2 T\,\Lambda(\tau/T)\).</div>
   <div class="hint-panel" data-hint-panel="3">Kontrol değerleri: (a) \(\mathcal{E}\{g_1^2(t)\} = \frac{N_0 A^2}{2\alpha}\). (b) Kazanç karesi \(3^2 = 9\) gelir \(\implies \mathcal{E}\{g_2^2(4)\} = 72\text{ V}^2\cdot\text{s}^2\).</div>
 
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster (Pratik KT-22)</summary>
+    <summary>Adım Adım Tam Çözümü Göster (Pratik KT-22)</summary>
     <div class="sol-body">
       <p><strong>a) RC Alçak Geçiren Çıkış Gücü (2 Bağımsız Yöntem):</strong></p>
       <p><em>Zaman Alanı:</em> \(\varphi_{ss}(\tau) = N_0\delta(\tau)\) olduğu için Wiener-Lee ile \(\varphi_{g_1 g_1}(\tau) = N_0\,\varphi^E_{h_1 h_1}(\tau)\) olur. \(\tau = 0\) koyalım:</p>
@@ -763,7 +763,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
      Aufgabe 6.4, 6.5, 6.6 + Özgün Pratik KT-23
      ========================================================================= -->
 <div class="rezept-box" id="kt-23">
-  <div class="rezept-title">🧭 SORU TİPİ KT-23 (Aufgabe 6.4, 6.5 &amp; 6.6) — Çözüm Tarifi (Rezept): PDF \(p_s(x)\), CDF \(P_s(x)\), Momentler (\(m_s, L_s, \sigma_s^2\)) &amp; Bağımsız Toplam PDF Konvolüsyonu</div>
+  <div class="rezept-title">SORU TİPİ KT-23 (Aufgabe 6.4, 6.5 &amp; 6.6) — Çözüm Tarifi (Rezept): PDF \(p_s(x)\), CDF \(P_s(x)\), Momentler (\(m_s, L_s, \sigma_s^2\)) &amp; Bağımsız Toplam PDF Konvolüsyonu</div>
   <p><strong>Sınavda nereden tanırsın?</strong> Sana bir <strong>PDF</strong> \(p_s(x)\) (üçgen, dikdörtgen veya Dirac iğneleri), bir dağılım aralığı (ör. düzgün \([x_1, x_2]\)), bir ikili/ayrık <strong>NRZ</strong> dizisi ya da bağımsız iki sürecin toplamı \(f(t) = s(t) + n(t)\) verilir; normalizasyon sabiti \(a\), <strong>CDF</strong> \(P_s(x)\), momentler \(m_s, L_s, \sigma_s^2\), aralık olasılığı veya toplam PDF \(p_f(x)\) sorulur. 5 adımlı şablon:</p>
   <ol>
     <li><strong>Bilinmeyen Sabiti Alan = 1 ile Bul:</strong> \(\int_{-\infty}^{\infty} p_s(x)\,\mathrm{d}x = 1\) (üçgen/dikdörtgende alan formülü + integral kontrolü; ayrık Dirac toplamında ağırlıklar toplamı \(= 1\)).</li>
@@ -782,12 +782,12 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong> <em>Gegeben ist eine Verteilungsdichtefunktion \(p_s(x) = a\Lambda(2x)\).</em><br />
+    <p><strong>DE · Orijinal Metin:</strong> <em>Gegeben ist eine Verteilungsdichtefunktion \(p_s(x) = a\Lambda(2x)\).</em><br />
     <strong>a)</strong> <em>Wie groß ist \(a\)?</em><br />
     <strong>b)</strong> <em>Bestimmen Sie die zugehörige Verteilungsfunktion \(P_s(x)\).</em><br />
     <strong>c)</strong> <em>Wie groß sind Mittelwert, quadratischer Mittelwert und Streuung?</em><br />
     <strong>d)</strong> <em>Mit welcher Wahrscheinlichkeit liegt die Zufallsgröße \(s(t_1)\) im Bereich \(0 &lt; s(t_1) \le 0{,}3\)?</em></p>
-    <p><strong>🇹🇷 Türkçe:</strong> \(p_s(x) = a\Lambda(2x)\) olasılık yoğunluk fonksiyonu (PDF) verilmektedir.<br />
+    <p><strong>Türkçe:</strong> \(p_s(x) = a\Lambda(2x)\) olasılık yoğunluk fonksiyonu (PDF) verilmektedir.<br />
     <strong>a)</strong> \(a\) sabiti kaçtır?<br />
     <strong>b)</strong> Buna karşılık gelen kümülatif dağılım fonksiyonunu (CDF) \(P_s(x)\) belirleyiniz.<br />
     <strong>c)</strong> Ortalama değer (<span class="de-term" data-tr="Ortalama değer / beklenen değer m_s = E{s}">Mittelwert</span>), karesel ortalama (<span class="de-term" data-tr="Karesel ortalama / toplam güç L_s = E{s²}">quadratischer Mittelwert</span>) ve varyans (<span class="de-term" data-tr="RWTH ET3 standardında varyans σ_s²">Streuung</span>) kaçtır?<br />
@@ -913,7 +913,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
 
       <!-- Left Panel: PDF 2Λ(2x), center x=205, scale 220px/unit => -0.5=95, 0=205, 0.3=271, +0.5=315; baseY=195, h=2 -> y=65 (65px/unit) -->
       <rect x="10" y="10" width="390" height="230" rx="12" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5" />
-      <text x="205" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="var(--rwth-blue)">PDF: p_s(x) = 2 Λ(2x)  (Alan = 1)</text>
+      <text x="205" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="var(--rwth-blue)">PDF: p_s(x) = 2 Λ(2x) (Alan = 1)</text>
       <!-- Shaded probability area (0, 0.3]: (205,195) -> (205,65) -> (271,143) -> (271,195) -->
       <polygon points="205,195 205,65 271,143 271,195" fill="var(--accent-green)" fill-opacity="0.30" />
       <!-- Axes -->
@@ -971,7 +971,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ İki Bağımsız Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ İki Bağımsız Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <ul>
       <li><strong>Varyans Kontrolü:</strong> \([-0{,}5, +0{,}5]\) üçgen dağılımı, aslında \([-0{,}25, +0{,}25]\) aralığındaki iki bağımsız düzgün dağılımın toplamıdır! Her birinin genişliği \(\Delta = 0{,}5\) ve varyansı \(\frac{0{,}5^2}{12} = \frac{1}{48}\) olduğundan, toplam varyans \(\frac{1}{48} + \frac{1}{48} = \frac{1}{24}\) çıkar! ✓</li>
       <li><strong>Olasılık Kontrolü:</strong> Şekil 6.4’teki yeşil yamuğun sol kenarı \(p_s(0) = 2\), sağ kenarı \(p_s(0{,}3) = 2 - 4(0{,}3) = 0{,}8\), genişliği \(0{,}3\). Yamuk alanı \(= \frac{2 + 0{,}8}{2}\cdot 0{,}3 = 1{,}4\cdot 0{,}3 = 0{,}42\) ✓!</li>
@@ -987,12 +987,12 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong> <em>Ein Nutzprozess \(s(t)\) ist gleichverteilt mit \(-1 \le s(t) \le 3\) und \(\mu_{ss}(\tau) = b\cdot\operatorname{si}(2\pi\tau)\).</em><br />
+    <p><strong>DE · Orijinal Metin:</strong> <em>Ein Nutzprozess \(s(t)\) ist gleichverteilt mit \(-1 \le s(t) \le 3\) und \(\mu_{ss}(\tau) = b\cdot\operatorname{si}(2\pi\tau)\).</em><br />
     <strong>a)</strong> <em>Geben Sie \(p_s(x)\), \(m_s\) und \(L_s\) an und bestimmen Sie \(b\).</em><br />
     <strong>b)</strong> <em>Bestimmen Sie \(\Phi_{ss}(f)\).</em> (Kitapta \(\phi_{ss}(f)\))<br />
     <em>Der Nutzprozess \(s(t)\) wird nun additiv von einem gleichverteilten Rauschen \(n(t)\) mit \(\Phi_{nn}(f) = \frac{3}{4}\operatorname{rect}\!\left(\frac{f}{4}\right)\) überlagert. \(s(t)\) und \(n(t)\) sind statistisch unabhängig.</em><br />
     <strong>c)</strong> <em>Skizzieren Sie die Verteilungsdichtefunktion des Summenprozesses \(f(t) = s(t) + n(t)\).</em></p>
-    <p><strong>🇹🇷 Türkçe:</strong> Bir yararlı süreç \(s(t)\), \(-1 \le s(t) \le 3\) aralığında düzgün dağılımlıdır ve oto-kovaryansı \(\mu_{ss}(\tau) = b\cdot\operatorname{si}(2\pi\tau)\)’dir.<br />
+    <p><strong>Türkçe:</strong> Bir yararlı süreç \(s(t)\), \(-1 \le s(t) \le 3\) aralığında düzgün dağılımlıdır ve oto-kovaryansı \(\mu_{ss}(\tau) = b\cdot\operatorname{si}(2\pi\tau)\)’dir.<br />
     <strong>a)</strong> \(p_s(x)\), \(m_s\) ve \(L_s\)’yi belirtiniz ve \(b\) katsayısını bulunuz.<br />
     <strong>b)</strong> Güç yoğunluk spektrumu (LDS) \(\Phi_{ss}(f)\)’yi hesaplayınız.<br />
     Yararlı sürece istatistiksel olarak bağımsız ve düzgün dağılımlı, \(\Phi_{nn}(f) = \frac{3}{4}\operatorname{rect}\!\left(\frac{f}{4}\right)\) güç spektrumlu bir \(n(t)\) gürültüsü eklenmektedir.<br />
@@ -1122,7 +1122,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
 
       <!-- TOP LEFT: p_s(x) on [-1, 3], height 1/4 -->
       <rect x="10" y="10" width="365" height="114" rx="10" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.4" />
-      <text x="192" y="29" text-anchor="middle" font-size="12" font-weight="800" fill="var(--rwth-blue)">p_s(x) = ¼ rect((x−1)/4)  •  Destek [−1, 3]</text>
+      <text x="192" y="29" text-anchor="middle" font-size="12" font-weight="800" fill="var(--rwth-blue)">p_s(x) = ¼ rect((x−1)/4) • Destek [−1, 3]</text>
       <!-- origin x=145, scale 35px/u => -1=110, 0=145, 1=180, 3=250; baseY=98, h=1/4 -> y=52 -->
       <rect x="110" y="52" width="140" height="46" fill="var(--rwth-blue)" fill-opacity="0.20" stroke="var(--rwth-blue)" stroke-width="2.4" />
       <line x1="36" y1="98" x2="355" y2="98" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#k67-65-arr-muted)" />
@@ -1139,7 +1139,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
 
       <!-- TOP RIGHT: p_n(x) on [-3, 3], height 1/6 -->
       <rect x="445" y="10" width="365" height="114" rx="10" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.4" />
-      <text x="627" y="29" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent-cyan)">p_n(x) = ⅙ rect(x/6)  •  Destek [−3, 3]</text>
+      <text x="627" y="29" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent-cyan)">p_n(x) = ⅙ rect(x/6) • Destek [−3, 3]</text>
       <!-- origin x=627, scale 35px/u => -3=522, 0=627, +3=732; baseY=98, h=1/6 -> y=67 -->
       <rect x="522" y="67" width="210" height="31" fill="var(--accent-cyan)" fill-opacity="0.22" stroke="var(--accent-cyan)" stroke-width="2.4" />
       <line x1="468" y1="98" x2="792" y2="98" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#k67-65-arr-muted)" />
@@ -1152,7 +1152,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
       <!-- BOTTOM FULL PANEL: Trapezoid p_f(x) = p_s * p_n -->
       <!-- x scale: origin (x=0) at 340, 56px per unit => -4=116, 0=340, 1=396, 2=452, 6=676; baseY=292, height 1/6 -> y=184 -->
       <rect x="10" y="138" width="800" height="190" rx="12" fill="var(--surface-alt)" stroke="var(--accent-amber)" stroke-width="1.8" />
-      <text x="410" y="160" text-anchor="middle" font-size="13" font-weight="800" fill="var(--accent-amber)">Sonuç Yamuğu: p_f(x) = (p_s * p_n)(x)  •  Destek [−4, 6]  •  Üst Düzlük [0, 2]  •  Yükseklik 1/6</text>
+      <text x="410" y="160" text-anchor="middle" font-size="13" font-weight="800" fill="var(--accent-amber)">Sonuç Yamuğu: p_f(x) = (p_s * p_n)(x) • Destek [−4, 6] • Üst Düzlük [0, 2] • Yükseklik 1/6</text>
       <!-- Plateau highlight band [0, 2] -->
       <rect x="340" y="184" width="112" height="108" fill="var(--accent-green)" fill-opacity="0.12" />
       <!-- Trapezoid polygon -->
@@ -1186,7 +1186,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">🔍 Resmi PDF (S. 55) Grafiğini Okuma Uyarısı — Üst Düzlük [1, 2] Değil, [0, 2]’dir!</div>
+    <div class="trap-title">Resmi PDF (S. 55) Grafiğini Okuma Uyarısı — Üst Düzlük [1, 2] Değil, [0, 2]’dir!</div>
     <p>Resmi çözüm kitapçığındaki (S. 55) küçük çizimde dikey \(p_f(x)\) ekseni tam \(x = 0\)’dan geçer ve yamuğun sol üst köşesi <strong>tam dikey eksenin üzerinde (\(x = 0\))</strong> oturur; ancak orijine ayrıca <code>0</code> rakamı basılmayıp yalnızca <code>−4, 1, 2, 6</code> yazılmıştır! Buradaki <code>1</code> işareti üst düzlüğün başlangıcı değil, yamuğun <strong>simetri merkezi \(m_f = 1\)</strong>’dir. Yukarıdaki cebirsel örtüşme ispatı (\([-1,3] * [-3,3]\)) ve alan hesabı \(\frac{10 + 2}{2}\cdot\frac{1}{6} = 1\) (eğer üst düzlük \([1, 2]\) olsaydı alan \(\frac{10+1}{2}\cdot\frac{1}{6} = \frac{11}{12} \neq 1\) olurdu!) üst düzlüğün kesinlikle <strong>\([0, 2]\)</strong> olduğunu kanıtlar!</p>
   </div>
 </article>
@@ -1199,13 +1199,13 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong> <em>Eine binäre Folge \(a_n \in \{0, 1\}\) soll übertragen werden. Als Übertragungssignal wird \({}^k s(t) = \sum_{n=-\infty}^{\infty} a_n\,s_1(t - nT)\) mit \(s_1(t) = \operatorname{rect}\!\left(\frac{t - T/2}{T}\right)\) gewählt. Der Prozess \(s(t)\) ist ergodisch. Zunächst sei \(\operatorname{Prob}\{a_n = 0\} = \operatorname{Prob}\{a_n = 1\} = \frac{1}{2}\).</em><br />
+    <p><strong>DE · Orijinal Metin:</strong> <em>Eine binäre Folge \(a_n \in \{0, 1\}\) soll übertragen werden. Als Übertragungssignal wird \({}^k s(t) = \sum_{n=-\infty}^{\infty} a_n\,s_1(t - nT)\) mit \(s_1(t) = \operatorname{rect}\!\left(\frac{t - T/2}{T}\right)\) gewählt. Der Prozess \(s(t)\) ist ergodisch. Zunächst sei \(\operatorname{Prob}\{a_n = 0\} = \operatorname{Prob}\{a_n = 1\} = \frac{1}{2}\).</em><br />
     <strong>a)</strong> <em>Skizzieren Sie eine Realisierung \({}^k s(t)\).</em><br />
     <strong>b)</strong> <em>Bestimmen Sie die Verteilungsfunktion \(P_s(x)\) sowie die Verteilungsdichtefunktion \(p_s(x)\).</em><br />
     <strong>c)</strong> <em>Bestimmen Sie Mittelwert \(m_s\) und Varianz \(\sigma_s^2\).</em><br />
     <em>Nun tritt der Fall ein, dass \(\operatorname{Prob}\{a_n = 0\} = 0{,}9\) und \(\operatorname{Prob}\{a_n = 1\} = 0{,}1\).</em><br />
     <strong>d)</strong> <em>Skizzieren Sie \(p_s(x)\) für diesen Fall und geben Sie \(m_s\) und \(\sigma_s^2\) an.</em></p>
-    <p><strong>🇹🇷 Türkçe:</strong> İkili bir \(a_n \in \{0, 1\}\) bit dizisi, \(s_1(t) = \operatorname{rect}\!\left(\frac{t - T/2}{T}\right)\) temel darbesiyle \({}^k s(t) = \sum_{n=-\infty}^{\infty} a_n s_1(t - nT)\) şeklinde iletilmektedir. Süreç <strong>ergodiktir</strong> (<span class="de-term" data-tr="Ergodik süreç — tek bir sonsuz uzunluktaki gerçekleşmenin zaman ortalaması, tüm topluluğun istatistiksel ortalamasına eşittir">ergodisch</span>). Başlangıçta bitler eşit olasılıklıdır: \(\operatorname{Prob}\{a_n = 0\} = \operatorname{Prob}\{a_n = 1\} = \frac{1}{2}\).<br />
+    <p><strong>Türkçe:</strong> İkili bir \(a_n \in \{0, 1\}\) bit dizisi, \(s_1(t) = \operatorname{rect}\!\left(\frac{t - T/2}{T}\right)\) temel darbesiyle \({}^k s(t) = \sum_{n=-\infty}^{\infty} a_n s_1(t - nT)\) şeklinde iletilmektedir. Süreç <strong>ergodiktir</strong> (<span class="de-term" data-tr="Ergodik süreç — tek bir sonsuz uzunluktaki gerçekleşmenin zaman ortalaması, tüm topluluğun istatistiksel ortalamasına eşittir">ergodisch</span>). Başlangıçta bitler eşit olasılıklıdır: \(\operatorname{Prob}\{a_n = 0\} = \operatorname{Prob}\{a_n = 1\} = \frac{1}{2}\).<br />
     <strong>a)</strong> Örnek bir \({}^k s(t)\) gerçekleşmesini çiziniz.<br />
     <strong>b)</strong> \(P_s(x)\) (CDF) ve \(p_s(x)\) (PDF) fonksiyonlarını belirleyiniz.<br />
     <strong>c)</strong> Ortalama \(m_s\) ve varyans \(\sigma_s^2\) (ve standart sapma \(\sigma_s\)) değerlerini bulunuz.<br />
@@ -1213,7 +1213,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: Ayrık Değerler Alan Bir Sinyalin PDF’si Neden Dirac İğnelerinden Oluşur?</div>
+    <div class="intuition-title">Sıfırdan Sezgi: Ayrık Değerler Alan Bir Sinyalin PDF’si Neden Dirac İğnelerinden Oluşur?</div>
     <p>Şimdiye kadar 6.4 ve 6.5’te sinyal sürekli bir aralıktaki her gerçel değeri alabiliyordu. Burada ise <strong>NRZ</strong> (<em>Non-Return-to-Zero</em> — Sıfıra Dönmeyen İkili Kodlama) sinyali herhangi bir \(t\) anında <strong>yalnızca \(0\) veya \(1\)</strong> değerini alabilir — örneğin \(0{,}37\) değerini <em>asla</em> almaz! Dolayısıyla kümülatif olasılık \(P_s(x) = \operatorname{Prob}\{s \le x\}\), \(x = 0\)’da aniden \(0{,}5\) yukarı zıplar, \(0 \le x &lt; 1\) arasında tamamen yatay kalır ve \(x = 1\)’de aniden \(1\)’e zıplar! Birim basamağın (\(\varepsilon\)) türevi Dirac darbesi (\(\delta\)) olduğu için, bu basamaklı CDF’nin türevi olan \(p_s(x)\) tam \(x = 0\) ve \(x = 1\) noktalarına oturmuş iki <strong>Dirac iğnesi</strong> olur!</p>
   </div>
 
@@ -1374,23 +1374,23 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
 <!-- ÖZGÜN PRATİK KT-23 -->
 <div class="practice-card" id="kt23-pratik">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik Sorusu KT-23 (Soru Tipi KT-23 — 1’e 1 Sınav Provası)</div>
+    <div class="practice-title">Özgün Pratik Sorusu KT-23 (Soru Tipi KT-23 — 1’e 1 Sınav Provası)</div>
     <span class="badge purple">Bağımsız Düzgün Toplam (Yamuk PDF) • 3-Seviyeli Ayrık Süreç</span>
   </div>
   <p><strong>a)</strong> İki istatistiksel bağımsız rastgele süreç: \(s(t)\) aralığı \([0,\; 2]\) üzerinde, \(n(t)\) ise \([-2,\; +2]\) üzerinde düzgün dağılımlıdır. \(f(t) = s(t) + n(t)\) toplam sürecinin yamuk olasılık yoğunluğu \(p_f(x) = (p_s * p_n)(x)\)’in alt desteğini, üst düzlük aralığını, tepe yüksekliğini ve \(\operatorname{Prob}\{0 &lt; f(t) \le 2\}\) olasılığını hesaplayınız.<br />
   <strong>b)</strong> Üç seviyeli ayrık bir süreç, \(x \in \{-1,\; 0,\; +2\}\) genliklerini sırasıyla \(0{,}2\), \(0{,}5\) ve \(0{,}3\) olasılıklarıyla almaktadır. \(p_s(x)\), \(P_s(x)\), \(m_s\), \(L_s\) ve \(\sigma_s^2\) değerlerini bulunuz.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">📐 İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara Kontrol Değerleri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değerleri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">(a) \(p_s(x)\) genişlik \(2\), yükseklik \(\frac{1}{2}\); \(p_n(x)\) genişlik \(4\), yükseklik \(\frac{1}{4}\). Örtüşme aralığı \([\max(0, x-2),\; \min(2, x+2)]\)’yi incele! (b) Her ayrık değer \(x_i\) için PDF’de \(P_i\,\delta(x - x_i)\) terimi yaz.</div>
   <div class="hint-panel" data-hint-panel="2">(a) Üst düzlük, kısa aralık \([0, 2]\)’nin \([x-2, x+2]\) içine tam girdiği aralıktır (\(x - 2 \le 0\) ve \(x + 2 \ge 2\)). Tepe yüksekliği \(= h_s\cdot h_n\cdot\min(w_s, w_n)\). (b) \(m_s = \sum x_i P_i\), \(L_s = \sum x_i^2 P_i\), \(\sigma_s^2 = L_s - m_s^2\).</div>
   <div class="hint-panel" data-hint-panel="3">Kontrol değerleri: (a) Alt destek \([-2,\; 4]\), üst düzlük \([0,\; 2]\), tepe yüksekliği \(\frac{1}{4}\), \(\operatorname{Prob}\{0 &lt; f \le 2\} = 0{,}50\). (b) \(m_s = 0{,}4\), \(L_s = 1{,}4\), \(\sigma_s^2 = 1{,}24\).</div>
 
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster (Pratik KT-23)</summary>
+    <summary>Adım Adım Tam Çözümü Göster (Pratik KT-23)</summary>
     <div class="sol-body">
       <p><strong>a) Bağımsız Düzgün Toplam \([0, 2] * [-2, 2]\):</strong></p>
       <ul>
@@ -1421,7 +1421,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
      Aufgabe 6.7 + Özgün Pratik KT-24
      ========================================================================= -->
 <div class="rezept-box" id="kt-24">
-  <div class="rezept-title">🧭 SORU TİPİ KT-24 (Aufgabe 6.7) — Çözüm Tarifi (Rezept): Gauss Süreci AKF/LDS Analizi, \(m_s = \pm\sqrt{c}\) &amp; Wiener-Lee Yankı Çıkışı \(\mu_{gg}(\tau)\)</div>
+  <div class="rezept-title">SORU TİPİ KT-24 (Aufgabe 6.7) — Çözüm Tarifi (Rezept): Gauss Süreci AKF/LDS Analizi, \(m_s = \pm\sqrt{c}\) &amp; Wiener-Lee Yankı Çıkışı \(\mu_{gg}(\tau)\)</div>
   <p><strong>Sınavda nereden tanırsın?</strong> Sana durağan, gerçel bir <strong>Gauss sürecinin</strong> (<span class="de-term" data-tr="Gauss dağılımlı süreç — her t anındaki genliği normal (çan eğrisi) dağılıma uyan ve istatistiği yalnızca m_s ile φ_ss(τ) tarafından tamamen belirlenen süreç">Gauß-verteilter Prozess</span>) AKF’si (genellikle \(a e^{-\pi\tau^2} + b\delta(\tau) + c\) formunda) verilir; beyaz gürültü koşulu, \(L_s, \sigma_s^2, m_s\), LDS \(\Phi_{ss}(f)\), Gauss PDF \(p_s(x)\) ve bir LTI filtreden geçtikten sonraki çıkış oto-kovaryansı \(\mu_{gg}(\tau)\) sorulur. 4 adımlı şablon:</p>
   <ol>
     <li><strong>Beyaz Gürültü Testi:</strong> \(\varphi_{ss}(\tau) = N_0\delta(\tau)\) (\(N_0 &gt; 0\)) olmalı \(\implies\) Dirac dışındaki tüm terimler (\(a, c\)) sıfırlanır, Dirac katsayısı kesin pozitif (\(b &gt; 0\)) olmalıdır.</li>
@@ -1439,13 +1439,13 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong> <em>Die Autokorrelationsfunktion eines stationären, reellwertigen Gauß-verteilten Prozesses \(s(t)\) hat die Form \(\varphi_{ss}(\tau) = a\cdot e^{-\pi\tau^2} + b\cdot\delta(\tau) + c\) mit \(a, b, c \ge 0\).</em><br />
+    <p><strong>DE · Orijinal Metin:</strong> <em>Die Autokorrelationsfunktion eines stationären, reellwertigen Gauß-verteilten Prozesses \(s(t)\) hat die Form \(\varphi_{ss}(\tau) = a\cdot e^{-\pi\tau^2} + b\cdot\delta(\tau) + c\) mit \(a, b, c \ge 0\).</em><br />
     <strong>a)</strong> <em>Was muss für die Parameter \(a, b, c\) gelten, damit es sich bei \(s(t)\) um weißes Rauschen handelt?</em><br />
     <em>Im Folgenden sei \(b = 0\).</em><br />
     <strong>b)</strong> <em>Bestimmen Sie die Leistung \(L_s\), die Streuung \(\sigma_s^2\) und den Mittelwert \(m_s\).</em><br />
     <strong>c)</strong> <em>Bestimmen Sie das Leistungsdichtespektrum \(\Phi_{ss}(f)\) und die Verteilungsdichtefunktion \(p_s(x)\) von \(s(t)\).</em><br />
     <strong>d)</strong> <em>Der Prozess \(s(t)\) werde nun über ein LTI-System mit \(h(t) = \delta(t) + \delta(t - 2)\) übertragen. Bestimmen Sie die Autokovarianzfunktion \(\mu_{gg}(\tau)\) des Ausgangssignals \(g(t)\).</em></p>
-    <p><strong>🇹🇷 Türkçe:</strong> Durağan, gerçel değerli, Gauss dağılımlı bir \(s(t)\) sürecinin AKF’si \(\varphi_{ss}(\tau) = a e^{-\pi\tau^2} + b\delta(\tau) + c\) (\(a, b, c \ge 0\)) şeklindedir.<br />
+    <p><strong>Türkçe:</strong> Durağan, gerçel değerli, Gauss dağılımlı bir \(s(t)\) sürecinin AKF’si \(\varphi_{ss}(\tau) = a e^{-\pi\tau^2} + b\delta(\tau) + c\) (\(a, b, c \ge 0\)) şeklindedir.<br />
     <strong>a)</strong> \(s(t)\)’nin beyaz gürültü olması için \(a, b, c\) parametreleri ne olmalıdır?<br />
     Bundan sonra \(b = 0\) alınsın.<br />
     <strong>b)</strong> Güç \(L_s\), varyans (<em>Streuung</em>) \(\sigma_s^2\) ve ortalama \(m_s\)’yi belirleyiniz.<br />
@@ -1461,7 +1461,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
       <button type="button" class="step-btn" data-step-action="all">Tüm Adımları Göster</button>
     </div>
 
-    <div class="step-item" data-step-title="Adım 1 (a): Beyaz gürültü şartı — a = c = 0 ve b > 0">
+    <div class="step-item" data-step-title="Adım 1 (a): Beyaz gürültü şartı — a = c = 0 ve b >0">
       <p>Beyaz gürültü, tüm frekans ekseninde sabit ve pozitif bir güç yoğunluk spektrumuna (\(\Phi_{ss}(f) = N_0 &gt; 0\)) sahip süreçtir. Bunun zaman alanındaki AKF karşılığı yalnızca orijinde tek bir Dirac dürtüsüdür: \(\varphi_{ss}(\tau) = N_0\,\delta(\tau)\) (\(N_0 &gt; 0\)).</p>
       <p>Verilen \(\varphi_{ss}(\tau) = a e^{-\pi\tau^2} + b\delta(\tau) + c\) ifadesinin Fourier dönüşümünü (LDS) göz önüne alalım:</p>
       \[ \Phi_{ss}(f) = a\,e^{-\pi f^2} + b + c\,\delta(f) \]
@@ -1600,7 +1600,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Fiziksel Yorum ve Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Fiziksel Yorum ve Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>Çıkış sinyali \(g(t) = s(t) + s(t - 2)\), orijinal süreç ile onun \(2\text{ s}\) gecikmiş kopyasının toplamıdır. \(2\text{ s}\) gecikmede \(e^{-4\pi} \approx 3{,}5 \times 10^{-6}\) neredeyse sıfır olduğu için \(s(t)\) ile \(s(t - 2)\) neredeyse ilişkisizdir; dolayısıyla iki kopyanın toplam varyansı \(\sigma_g^2 = \mu_{gg}(0) = 2a + 2a e^{-4\pi} \approx 2a\) (yaklaşık \(2\) kat!), \(\tau = \pm 2\) gecikmesinde ise yankının orijinalle çakışmasından kaynaklanan yüksekliği \(a\) olan iki yan tepe oluşur! ✓</p>
   </div>
 </article>
@@ -1608,7 +1608,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
 <!-- ÖZGÜN PRATİK KT-24 -->
 <div class="practice-card" id="kt24-pratik">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik Sorusu KT-24 (Soru Tipi KT-24 — 1’e 1 Sınav Provası)</div>
+    <div class="practice-title">Özgün Pratik Sorusu KT-24 (Soru Tipi KT-24 — 1’e 1 Sınav Provası)</div>
     <span class="badge purple">Ölçekli Gauss AKF/LDS • Fark Filtresi h(t) = δ(t) − δ(t − 3)</span>
   </div>
   <p>Durağan, gerçel, Gauss dağılımlı bir \(s(t)\) sürecinin AKF’si \(\varphi_{ss}(\tau) = 4\,e^{-\pi(\tau/2)^2} + 9\) olarak veriliyor.<br />
@@ -1617,16 +1617,16 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
   <strong>c)</strong> Bu süreç, dürtü yanıtı \(h(t) = \delta(t) - \delta(t - 3)\) (fark filtresi!) olan bir LTI sisteminden geçiriliyor. Çıkış ortalaması \(m_g\), çıkış AKF’si \(\varphi_{gg}(\tau)\) ve çıkış oto-kovaryansı \(\mu_{gg}(\tau)\)’yu bulunuz.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">📐 İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara Kontrol Değerleri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değerleri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">(a) \(\tau = 0\) ve \(\tau \to \infty\) koy; \(m_s = \pm\sqrt{9} = \pm 3\)! (b) Fourier ölçekleme kuralı: \(g(\tau/T) \fcorr |T|\,G(fT)\). Burada \(T = 2\)! (c) \(H(0) = 1 - 1 = 0\) olduğuna dikkat et — fark filtresi tüm DC bileşenini tamamen yok eder!</div>
   <div class="hint-panel" data-hint-panel="2">(b) \(e^{-\pi\tau^2} \fcorr e^{-\pi f^2} \implies e^{-\pi(\tau/2)^2} \fcorr 2\,e^{-\pi(2f)^2} = 2\,e^{-4\pi f^2}\). (c) \(\varphi^E_{hh}(\tau) = [\delta(\tau) - \delta(\tau+3)] * [\delta(\tau) - \delta(\tau-3)] = 2\delta(\tau) - \delta(\tau-3) - \delta(\tau+3)\).</div>
   <div class="hint-panel" data-hint-panel="3">Kontrol değerleri: (a) \(L_s = 13,\; m_s = \pm 3,\; \sigma_s^2 = 4\). (b) \(\Phi_{ss}(f) = 8 e^{-4\pi f^2} + 9\delta(f)\). (c) \(m_g = 0\), sabit \(9\) terimi \(9(2 - 1 - 1) = 0\) ile tamamen silinir \(\implies \varphi_{gg}(\tau) = \mu_{gg}(\tau)\)!</div>
 
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster (Pratik KT-24)</summary>
+    <summary>Adım Adım Tam Çözümü Göster (Pratik KT-24)</summary>
     <div class="sol-body">
       <p><strong>a) Momentler &amp; Gauss PDF:</strong></p>
       <ul>
@@ -1652,7 +1652,7 @@ window.KGU_SECTIONS['sec-k-kap67'] = String.raw`
 </div>
 
 <div class="callout">
-  <div class="callout-title">🧪 Canlı Etkileşimli Keşif: Lab K4 ile Grafikleri Kendin Oyna!</div>
+  <div class="callout-title">Canlı Etkileşimli Keşif: Lab K4 ile Grafikleri Kendin Oyna!</div>
   <p>Bu bölümdeki en görsel üç problemi — <strong>KGÜ 6.4</strong> üçgen PDF olasılık alanı sürgüsünü, <strong>KGÜ 6.5</strong> yamuk konvolüsyonunu ve <strong>KGÜ 6.7(d)</strong> 3-tepeli Gauss yankı kovaryansını — canlı olarak incelemek için <a href="#klab-pdf-akf" onclick="goKguSec('sec-k-labs-quiz','klab-pdf-akf');return false"><strong>Lab K4’e buradan geçebilirsin ▶</strong></a></p>
 </div>
 

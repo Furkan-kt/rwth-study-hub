@@ -6,8 +6,8 @@ window.SECTIONS = window.SECTIONS || {};
 window.SECTIONS['sec-glossary'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">📖 Almanca ↔ Türkçe Tam Sözlük</span>
-    <span class="hero-tag">🔤 Tüm Kısaltmalar & Açılımları</span>
+    <span class="hero-tag">Almanca ↔ Türkçe Tam Sözlük</span>
+    <span class="hero-tag">Tüm Kısaltmalar & Açılımları</span>
     <span class="hero-tag">🃏 İnteraktif Ezber Kartları (Flashcards)</span>
   </div>
   <h1>Almanca Terimler, Kısaltma Açılımları & Türkçe Karşılıkları</h1>
@@ -37,15 +37,15 @@ window.SECTIONS['sec-glossary'] = String.raw`
   <div id="fcCard" class="fc-box" tabindex="0" title="Çevirmek için tıkla">
     <div class="fc-badge" id="fcBadge">Kısaltma</div>
     <div class="fc-front" id="fcFront">VZS</div>
-    <div class="fc-hint" id="fcHint">👆 Açılımını, Türkçesini ve formülünü görmek için karta tıkla</div>
+    <div class="fc-hint" id="fcHint">Açılımını, Türkçesini ve formülünü görmek için karta tıkla</div>
     <div class="fc-back" id="fcBack" style="display:none"></div>
   </div>
 
   <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px">
     <button class="btn" id="fcPrev">◀ Önceki Kart</button>
-    <button class="btn primary" id="fcFlip">🔄 Kartı Çevir</button>
+    <button class="btn primary" id="fcFlip">Kartı Çevir</button>
     <button class="btn" id="fcNext">Sonraki Kart ▶</button>
-    <button class="btn" id="fcShuffle">🔀 Karıştır</button>
+    <button class="btn" id="fcShuffle">Karıştır</button>
   </div>
 </div>
 
@@ -53,13 +53,13 @@ window.SECTIONS['sec-glossary'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">📚 Eksiksiz Kısaltmalar & Fachbegriffe Tablosu (60+ Sınav Terimi)</div>
+      <div class="card-title">Eksiksiz Kısaltmalar & Fachbegriffe Tablosu (60+ Sınav Terimi)</div>
     </div>
     <span class="slide-badge">FİLTRELENEBİLİR</span>
   </div>
 
   <div class="controls-row">
-    <input type="search" id="glossSearch" class="sidebar-search" style="margin:0;max-width:340px" placeholder="🔍 Terim, kısaltma veya Türkçe anlam ara (örn. VZS, Eşlenik, Baum)..." />
+    <input type="search" id="glossSearch" class="sidebar-search" style="margin:0;max-width:340px" placeholder="Terim, kısaltma veya Türkçe anlam ara (örn. VZS, Eşlenik, Baum)..." />
     <div style="display:flex;gap:6px;flex-wrap:wrap" id="glossFilterBtns">
       <button class="scenario-btn active" data-gcat="all">Hepsi</button>
       <button class="scenario-btn" data-gcat="abbr">Kısaltmalar</button>
@@ -116,7 +116,7 @@ window.GLOSSARY_ITEMS = [
   { cat:'math', term:'Phase / Argument (α, φ)', de:'Phasenwinkel / Argument einer komplexen Zahl', tr:'Faz Açısı / Argüman', note:'Pozitif reel eksenden saat yönünün tersine ölçülen açı. Q2 (+180°) ve Q3 (−180°) kuralını unutma!' },
   { cat:'math', term:'Kartesische Form', de:'Kartesische / Algebraische Darstellung (x + jy)', tr:'Kartezyen (Dik) Gösterim', note:'Toplama ve çıkarma için en uygun formdur.' },
   { cat:'math', term:'Polarform / Exponentialform', de:'Polare Darstellung: r·e^(jα) = r·(cos α + j·sin α)', tr:'Kutupsal (Üstel) Gösterim', note:'Çarpma, bölme ve üs alma için en hızlı formdur! Euler formülüyle kartezyene bağlanır.' },
-  { cat:'math', term:'Eulersche Formel / Identität', de:'e^(jα) = cos(α) + j·sin(α)  |  e^(jπ) = −1', tr:'Euler Formülü / Özdeşliği', note:'Kosinüs ve sinüsü üstel fonksiyonlarla birleştirir; AC devrelerin temelidir.' },
+  { cat:'math', term:'Eulersche Formel / Identität', de:'e^(jα) = cos(α) + j·sin(α) | e^(jπ) = −1', tr:'Euler Formülü / Özdeşliği', note:'Kosinüs ve sinüsü üstel fonksiyonlarla birleştirir; AC devrelerin temelidir.' },
   { cat:'math', term:'Quadrant (1–4)', de:'Quadrant der komplexen Ebene', tr:'Koordinat Bölgesi (1., 2., 3., 4. Bölge)', note:'x<0 ise tan⁻¹(y/x) tek başına YANLIŞ açı verir! Q2: +180°, Q3: −180° ekle!' },
   { cat:'math', term:'Erweitern (mit z₂*)', de:'Erweitern eines Bruchs mit dem konjugiert Komplexen des Nenners', tr:'Paydanın Eşleniği ile Kesri Genişletme', note:'z₁/z₂ = (z₁·z₂*)/(z₂·z₂*) = (z₁·z₂*)/|z₂|² → payda tamamen reel olur.' },
   { cat:'math', term:'Zeiger (Drehender Zeiger)', de:'Komplexer Zeiger (Phasor)', tr:'Dönen Fazör (Vektör)', note:'G1 M1 Folie 27: Sabit hızla dönen kompleks vektörün izdüşümü sinüs dalgası üretir.' },

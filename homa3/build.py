@@ -1,9 +1,12 @@
+import base64
 import os
 import re
 import sys
 
 root = r'C:\Users\hp victus\.gemini\antigravity\scratch\rwth-study-hub\homa3'
 shared_math_css_path = os.path.normpath(os.path.join(root, '..', 'shared', 'math.css'))
+shared_study_ui_css_path = os.path.normpath(os.path.join(root, '..', 'shared', 'study-ui.css'))
+brand_icon_svg_path = os.path.normpath(os.path.join(root, '..', 'assets', 'icon.svg'))
 artifact_path = r'C:\Users\hp victus\.gemini\antigravity\brain\3ce554c1-5672-4e91-acd7-6046b3dc8333\homa3-master.html'
 standalone_path = os.path.join(root, 'HOMA3-Master.html')
 
@@ -651,12 +654,21 @@ def main():
     )
     assert not leftover_cmds, f'Leftover raw \\command after convert_all_math: {sorted(leftover_cmds)}'
 
+    assert os.path.isfile(brand_icon_svg_path), f'Missing brand icon SVG: {brand_icon_svg_path}'
+    icon_data_uri = 'data:image/svg+xml;base64,' + base64.b64encode(
+        open(brand_icon_svg_path, 'rb').read()
+    ).decode('ascii')
+
+    assert os.path.isfile(shared_study_ui_css_path), f'Missing shared study UI CSS: {shared_study_ui_css_path}'
     math_css = open(shared_math_css_path, encoding='utf-8').read()
     css = open(css_path, encoding='utf-8').read()
+    study_ui_css = open(shared_study_ui_css_path, encoding='utf-8').read()
     m_body = re.search(r'<body>(.*?)<!-- Modular content scripts', idx_html, re.S)
     assert m_body, 'Could not locate "<!-- Modular content scripts" marker in homa3/index.html'
-    body_inner = m_body.group(1).replace(
-        'href="uebung-kgu/index.html"', 'href="HOMA3-Uebung-KGU-Master.html"'
+    body_inner = (
+        m_body.group(1)
+        .replace('href="uebung-kgu/index.html"', 'href="HOMA3-Uebung-KGU-Master.html"')
+        .replace('src="../assets/icon.svg"', f'src="{icon_data_uri}"')
     )
 
     final_html = f"""<!DOCTYPE html>
@@ -664,10 +676,14 @@ def main():
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0F17" />
   <title>RWTH Aachen HÖMA 3 — Höhere Mathematik III Master Çalışma Platformu (Kap. 1–4, 7–9)</title>
+  <link rel="icon" type="image/svg+xml" href="{icon_data_uri}" />
+  <script id="rwth-theme-init">(function(){{try{{var d=document.documentElement;if(localStorage.getItem('rwth_hub_theme_v1')==='dark')d.classList.add('dark');if(localStorage.getItem('rwth_sidebar_collapsed_v1')==='1')d.classList.add('sidebar-collapsed');}}catch(e){{}}}})();</script>
   <style>
 {math_css}
 {css}
+{study_ui_css}
   </style>
 </head>
 <body>
@@ -682,7 +698,7 @@ def main():
 
     ext_refs = re.findall(r'<(?:script|link)\b[^>]*(?:src|href)\s*=\s*["\']https?://', final_html, re.I)
     assert not ext_refs, f'External http/https <script> or <link> detected: {ext_refs}'
-    assert final_html.count('<script>') == 1 and final_html.count('</script>') == 1, 'Expected single bundled <script> tag'
+    assert final_html.count('<script>') == 1 and final_html.count('<script id="rwth-theme-init">') == 1 and final_html.count('</script>') == 2, 'Expected 1 head init script + 1 bundled <script> tag'
     assert '<!-- artifact-status -->' in final_html, 'Missing <!-- artifact-status --> marker'
     assert FORBIDDEN_CALC_WORD not in final_html.lower(), f'Forbidden calculator reference detected in {standalone_path}'
 

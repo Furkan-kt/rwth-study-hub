@@ -7,9 +7,9 @@ window.SECTIONS = window.SECTIONS || {};
 window.SECTIONS['sec-et3-v06v07-fourier-series'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">〰️ V06 F.33–55 &amp; V07 F.2–26</span>
-    <span class="hero-tag">📊 Fourier-Reihen &amp; Parseval</span>
-    <span class="hero-tag">🧪 Lab 7: Gibbs-Phänomen</span>
+    <span class="hero-tag">V06 F.33–55 &amp; V07 F.2–26</span>
+    <span class="hero-tag">Fourier-Reihen &amp; Parseval</span>
+    <span class="hero-tag">Lab 7: Gibbs-Phänomen</span>
   </div>
   <h1>V06B–V07A — Fourier-Reihen, Ortogonalite, Parseval &amp; Gibbs Fenomeni</h1>
   <p>Periyodik sinyallerin frekans spektrumu: LTI özfonksiyonları olarak harmonik kompleks üsteller, gerçel sinyallerin 3 eşdeğer yazımı, ortogonalite ispatı, dikdörtgen dalga spektrumu, Parseval güç teoremi, Gibbs taşması ve RC filtresinde faz etkisi.</p>
@@ -25,7 +25,7 @@ window.SECTIONS['sec-et3-v06v07-fourier-series'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Laplace değişkeni \(p = \sigma + j2\pi f\) üzerinde sönümleme kısmını \(\sigma = 0\) seçersek, zamanda sonsuza dek dönen saf <span class="de-term" data-tr="Periyodik özfonksiyon: LTI sistemden frekansı değişmeden yalnızca genlik ve fazı ölçeklenerek çıkan e^(j2πft) dalgası.">periodische Eigenfunktion</span> (periyodik özfonksiyon) \(s_E(t) = e^{j2\pi f t}\) elde edilir! \(T\) periyoduna sahip her sinyal, temel frekans \(F = 1/T\)'nin tam sayı katları \(f_k = kF = k/T\) olan harmonik özfonksiyonların toplamıdır.</p>
   </div>
 
@@ -100,7 +100,7 @@ window.SECTIONS['sec-et3-v06v07-fourier-series'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Sinyalimiz gerçel ise (\(s_p(t) = s_p^*(t)\)), karmaşık düzlemde \(+k\) ve \(-k\) harmonik vektörleri birbirinin eşleniği olmalıdır (<span class="de-term" data-tr="Gerçel sinyallerde negatif ve pozitif frekans katsayılarının eşlenik olması: S_p(-k) = S_p*(k).">konjugiert-komplexe Symmetrie</span>). Böylece sanal kısımlar her zaman sıfırlanır ve toplam 3 biçimde yazılabilir: kompleks toplam, genlik-fazlı kosinüs ve \(a_k, b_k\) reel serisi!</p>
   </div>
 
@@ -124,14 +124,14 @@ window.SECTIONS['sec-et3-v06v07-fourier-series'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Klasik Tuzak: \(b_k = -2\operatorname{Im}\{S_p(k)\}\) Eksi İşareti!</div>
+    <div class="trap-title">Klasik Tuzak: \(b_k = -2\operatorname{Im}\{S_p(k)\}\) Eksi İşareti!</div>
     <p>Reel Fourier serisi \(s_p(t) = \frac{a_0}{2} + \sum_{k=1}^{\infty}[a_k\cos(2\pi kFt) + b_k\sin(2\pi kFt)]\) ile karşılaştırınca \(a_k = 2\operatorname{Re}\{S_p(k)\}\) iken, <strong>\(b_k = -2\operatorname{Im}\{S_p(k)\}\)</strong> (eksi işaretli!) çıkar. Örneğin \(S_p(+1) = -j/2\) ise \(\operatorname{Im}\{S_p(1)\} = -1/2\), dolayısıyla \(b_1 = -2(-1/2) = +1\), yani \(+\sin(2\pi Ft)\) elde edilir!</p>
   </div>
 
   <div class="casio-tip">
-    <div class="casio-title">🧮 Casio fx-991ES Plus 2nd Ed. — Karmaşık \(S_p(k)\) Genlik &amp; 4-Kadran Faz</div>
+    <div class="casio-title">Casio fx-991ES Plus 2nd Ed. — Karmaşık \(S_p(k)\) Genlik &amp; 4-Kadran Faz</div>
     <p>\(\operatorname{Re}\{S_p(k)\} < 0\) olduğunda düz <code>atan(Im/Re)</code> seni II./III. kadranda \(180^\circ\) (\(\pi\)) yanıltır! Casio'da doğrudan <code>Pol(Re, Im)</code> (<span class="key shift">SHIFT</span> <span class="key">+</span>) veya CMPLX <code>r∠θ</code> dönüşümünü kullan!
-    <button class="btn-mini" type="button" onclick="openCasioScenario(1)">🧮 Casio'da Canlı Gör</button></p>
+    <button class="btn-mini" type="button" onclick="openCasioScenario(1)">Casio'da Canlı Gör</button></p>
   </div>
 </div>
 
@@ -246,7 +246,7 @@ window.SECTIONS['sec-et3-v06v07-fourier-series'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p><span class="de-term" data-tr="Sinyalin zamandaki ortalama gücü ile tüm harmonik katsayılarının karesel toplamının eşitliği.">Parseval-Theorem</span>, enerjinin korunumunun frekans karşılığıdır: Bir direnç üzerindeki ortalama elektrik gücünü ister zamandan \(\int |u_p(t)|^2 dt\) ile hesapla, ister her frekans bileşeninin gücünü \(\sum |U_p(k)|^2\) diye topla — ikisi birebir aynı çıkar! Dikdörtgen gibi keskin sıçramalı bir sinyali sonlu harmonikle yaklaştırdığında sıçrama kenarlarında <span class="de-term" data-tr="Süreksizlik noktalarında harmonik sayısı N→∞ gitse bile sönmeyen ~%9'luk taşma kulakçığı.">Gibbs-Phänomen</span> oluşur: hata <em>gücü</em> sıfıra iner ama taşma <em>genliği</em> sabit kalır!</p>
   </div>
 
@@ -266,9 +266,9 @@ window.SECTIONS['sec-et3-v06v07-fourier-series'] = String.raw`
   </div>
 
   <div class="casio-tip">
-    <div class="casio-title">🧮 Casio fx-991ES Plus 2nd Ed. — Fourier İntegrali &amp; Parseval Kontrolü</div>
+    <div class="casio-title">Casio fx-991ES Plus 2nd Ed. — Fourier İntegrali &amp; Parseval Kontrolü</div>
     <p>Sınavda bulduğun \(S_p(k)\) katsayılarını veya güç integralini \(\frac{1}{T}\int_0^T |s_p(t)|^2 dt\) Casio'nun sayısal integral tuşu (<span class="key">∫dx</span>) ile saniyeler içinde doğrulayabilirsin!
-    <button class="btn-mini" type="button" onclick="openCasioScenario(5)">🧮 Casio'da Canlı Gör</button></p>
+    <button class="btn-mini" type="button" onclick="openCasioScenario(5)">Casio'da Canlı Gör</button></p>
   </div>
 
   <!-- REQUIRED LAB 7 MOUNT -->
@@ -307,7 +307,7 @@ window.SECTIONS['sec-et3-v06v07-fourier-series'] = String.raw`
       <line x1="165" y1="30" x2="165" y2="148" stroke="var(--text-muted)" stroke-width="1.2" />
       <path d="M 40 42 C 55 42, 65 138, 80 138 C 95 138, 105 98, 120 98 C 135 98, 148 140, 165 42 C 182 140, 195 98, 210 98 C 225 98, 235 138, 250 138 C 265 138, 275 42, 290 42" fill="none" stroke="var(--text-muted)" stroke-width="1.6" stroke-dasharray="4,3" />
       <path d="M 40 72 C 62 64, 85 118, 108 118 C 132 118, 148 78, 172 72 C 196 66, 218 118, 242 118 C 264 118, 278 78, 295 72" fill="none" stroke="var(--accent-cyan)" stroke-width="2.8" />
-      <text x="165" y="160" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Kesikli: Giriş s_p(t)  |  Mavi: Süzülmüş &amp; Gecikmiş g_p(t)</text>
+      <text x="165" y="160" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Kesikli: Giriş s_p(t) | Mavi: Süzülmüş &amp; Gecikmiş g_p(t)</text>
 
       <!-- Divider -->
       <line x1="340" y1="14" x2="340" y2="162" stroke="var(--border)" />
@@ -320,7 +320,7 @@ window.SECTIONS['sec-et3-v06v07-fourier-series'] = String.raw`
       <path d="M 375 56 C 390 120, 408 118, 425 56 C 442 120, 460 118, 477 56 C 494 120, 502 56, 510 56 C 518 56, 526 120, 543 56 C 560 118, 578 120, 595 56 C 612 118, 630 120, 647 56" fill="none" stroke="var(--rwth-blue)" stroke-width="2" />
       <!-- Case (d) shifted phases -->
       <path d="M 375 118 C 392 42, 415 84, 436 96 C 458 108, 476 44, 496 44 C 514 44, 528 115, 550 115 C 572 115, 588 44, 608 44 C 628 44, 638 115, 650 115" fill="none" stroke="var(--accent-red)" stroke-width="2.2" />
-      <text x="510" y="160" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Mavi: φ=0 rad  |  Kırmızı: φ=(1.2, 4.1, -7.02) rad</text>
+      <text x="510" y="160" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Mavi: φ=0 rad | Kırmızı: φ=(1.2, 4.1, -7.02) rad</text>
     </svg>
   </div>
   <p><strong>V07 F.25 Faz Duyarlılığı:</strong> \(|H(f)| = 1\) aynı kalsa bile üç farklı faz fonksiyonu — (a) \(\varphi = (0, 0, 0)\text{ rad}\), (c) \(\varphi = (6, -2{,}7, 0{,}93)\text{ rad}\), (d) \(\varphi = (1{,}2, 4{,}1, -7{,}02)\text{ rad}\) — çıkış dalga şeklini tamamen değiştirir!</p>
@@ -345,9 +345,9 @@ window.SECTIONS['sec-et3-v06v07-fourier-series'] = String.raw`
 window.SECTIONS['sec-et3-v07v08-fourier-trans'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">📡 V07 F.27–51 &amp; V08 F.2–39</span>
-    <span class="hero-tag">🔄 rect ↔ si, Dualität &amp; Ш(t)</span>
-    <span class="hero-tag">🧪 Lab 8: rect ↔ si Lab</span>
+    <span class="hero-tag">V07 F.27–51 &amp; V08 F.2–39</span>
+    <span class="hero-tag">rect ↔ si, Dualität &amp; Ш(t)</span>
+    <span class="hero-tag">Lab 8: rect ↔ si Lab</span>
   </div>
   <h1>V07B–V08 — Fourier Dönüşümü, Tüm Teoremler, <code>si</code> Fonksiyonu &amp; \(\Sha(t)\)</h1>
   <p>Aperiodik enerji sinyallerinden singüler darbe dizilerine: \(T\to\infty\) sınır geçişi, gerçel/karmaşık simetri kuralları, 7 Fourier teoremi, <code>rect ↔ si</code> çifti ve ideal alçak geçiren filtre, Dirac darbe dizisi \(\Sha(t)\) için 3 ayrı ispat ve basamak fonksiyonu \(\varepsilon(t)\)'nin spektrumu.</p>
@@ -363,7 +363,7 @@ window.SECTIONS['sec-et3-v07v08-fourier-trans'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Sonlu süreli aperiodik bir \(s(t)\) sinyalini \(T > 2T_1\) periyoduyla kopyalayıp periyodikleştirirsek \(S_p(k) = \frac{1}{T}S(kF) = F\cdot S(kF)\) olur! Şimdi \(T \to \infty\) yaptığımızda kopyalar sonsuza kaçar (yalnızca tek \(s(t)\) kalır), frekans adımı \(F = 1/T \to df\) sonsuz küçülür, ayrık \(kF\) noktaları sürekli \(f\) eksenini doldurur ve Riemann toplamı integrale dönüşür!</p>
   </div>
 
@@ -400,16 +400,16 @@ window.SECTIONS['sec-et3-v07v08-fourier-trans'] = String.raw`
       <rect x="360" y="34" width="300" height="116" rx="10" fill="var(--surface-alt)" stroke="var(--border)" />
       <text x="372" y="55" font-size="11" font-weight="700" fill="var(--text)">• Zeitsieb (Faltung): s(t) = ∫ s(τ)δ(t−τ) dτ</text>
       <text x="372" y="75" font-size="11" font-weight="700" fill="var(--text)">• Frequenzsieb (Fourier): s(t) = ∫ S(f)e^(j2πft) df</text>
-      <text x="372" y="98" font-size="11.5" font-weight="800" fill="var(--rwth-blue)">• s(t) ∘─● S(f)   ⇔   S(f) ●─∘ s(t)   (3.42)</text>
+      <text x="372" y="98" font-size="11.5" font-weight="800" fill="var(--rwth-blue)">• s(t) ∘─● S(f) ⇔ S(f) ●─∘ s(t) (3.42)</text>
       <text x="372" y="118" font-size="11.5" font-weight="800" fill="var(--accent-green)">• g(t) = s(t)*h(t) ∘─● G(f) = S(f)·H(f) (3.44)</text>
-      <text x="372" y="138" font-size="11.5" font-weight="800" fill="var(--accent-amber)">• δ(t) ∘─● 1  (Faltung birimi ↔ Çarpım birimi, 3.45)</text>
+      <text x="372" y="138" font-size="11.5" font-weight="800" fill="var(--accent-amber)">• δ(t) ∘─● 1 (Faltung birimi ↔ Çarpım birimi, 3.45)</text>
     </svg>
   </div>
 
   <div class="casio-tip">
-    <div class="casio-title">🧮 Casio fx-991ES Plus 2nd Ed. — \(H(f)\) Karmaşık Hesaplama</div>
+    <div class="casio-title">Casio fx-991ES Plus 2nd Ed. — \(H(f)\) Karmaşık Hesaplama</div>
     <p>Laplace'tan Fourier'ye geçişte \(p = j2\pi f\) yazman yeter! Casio'nun <span class="key mode">MODE</span> <span class="key">2</span> CMPLX modu \(H(f)\) genlik ve fazını anında hesaplar.
-    <button class="btn-mini" type="button" onclick="openCasioScenario(0)">🧮 Casio'da Canlı Gör</button></p>
+    <button class="btn-mini" type="button" onclick="openCasioScenario(0)">Casio'da Canlı Gör</button></p>
   </div>
 </div>
 
@@ -423,7 +423,7 @@ window.SECTIONS['sec-et3-v07v08-fourier-trans'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Her sinyal bir <span class="de-term" data-tr="Zaman terslemesine göre simetrik bileşen: gerçelde s_g(t)=s_g(-t), karmaşıkta s_g(t)=s_g*(-t).">gerade</span> (çift) ve bir <span class="de-term" data-tr="Zaman terslemesine göre antisimetrik bileşen: gerçelde s_u(t)=-s_u(-t), karmaşıkta s_u(t)=-s_u*(-t).">ungerade</span> (tek) parçanın toplamıdır! Karmaşık sinyallerde "çift" olmak <strong>gerçel kısmı çift, sanal kısmı tek</strong> (\(s_g(t) = s_g^*(-t)\)) demektir; çünkü ancak o zaman Fourier dönüşümü saf gerçel \(\operatorname{Re}\{S(f)\}\) çıkar!</p>
   </div>
 
@@ -616,9 +616,9 @@ window.SECTIONS['sec-et3-v07v08-fourier-trans'] = String.raw`
   </div>
 
   <div class="casio-tip">
-    <div class="casio-title">🧮 Casio fx-991ES Plus 2nd Ed. — Radyan (RAD) Modu Uyarısı!</div>
+    <div class="casio-title">Casio fx-991ES Plus 2nd Ed. — Radyan (RAD) Modu Uyarısı!</div>
     <p>\(\operatorname{si}(\pi T f) = \frac{\sin(\pi T f)}{\pi T f}\) ve \(\varphi(f) = -2\pi f t_0\) hesaplarında Casio mutlaka <strong>RAD</strong> (<span class="key shift">SHIFT</span> <span class="key mode">MODE</span> <span class="key">4</span>) modunda olmalıdır; <code>DEG</code> modunda kalırsa tüm \(\sin(\pi f)\) ve faz değerleri hatalı çıkar!
-    <button class="btn-mini" type="button" onclick="openCasioScenario(6)">🧮 Casio'da Canlı Gör</button></p>
+    <button class="btn-mini" type="button" onclick="openCasioScenario(6)">Casio'da Canlı Gör</button></p>
   </div>
 
   <!-- REQUIRED LAB 8 MOUNT -->
@@ -635,7 +635,7 @@ window.SECTIONS['sec-et3-v07v08-fourier-trans'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Sonsuz süren \(\cos(2\pi Ft)\), \(\sin(2\pi Ft)\), sabit \(c\) veya \(\varepsilon(t)\) gibi sinyallerin klasik enerjisi sonsuz olduğu için normal integral yakınsamaz — ama Dirac darbesi ve Siebeigenschaft sayesinde keskin çizgili spektrumlar elde ederiz! En çarpıcı sonuç: eşit aralıklı sonsuz Dirac tarak fonksiyonu (<span class="de-term" data-tr="Birim aralıklı sonsuz Dirac darbe dizisi Ш(t) = ∑ δ(t-n).">Scha-Funktion</span>) \(\Sha(t)\)'nin Fourier dönüşümü yine kendisi \(\Sha(f)\)'dir!</p>
   </div>
 
@@ -739,7 +739,7 @@ window.SECTIONS['sec-et3-v07v08-fourier-trans'] = String.raw`
 
   <h3>V08 F.39 (3.99) — Sprungfunktion \(\varepsilon(t)\)'nin Fourier Dönüşümü!</h3>
   <div class="trap-box">
-    <div class="trap-title">🚨 KRİTİK SINAV TUZAĞI: \(\frac{d}{dt}\varepsilon(t) = \delta(t)\) ile \(S_\varepsilon(f) = \frac{1}{j2\pi f}\) YAZMAK EKSİKTİR!</div>
+    <div class="trap-title">KRİTİK SINAV TUZAĞI: \(\frac{d}{dt}\varepsilon(t) = \delta(t)\) ile \(S_\varepsilon(f) = \frac{1}{j2\pi f}\) YAZMAK EKSİKTİR!</div>
     <p>Türev teoreminden \(j2\pi f \cdot S_\varepsilon(f) = 1 \implies S_\varepsilon(f) = \frac{1}{j2\pi f}\) yazarsak İKİ sorun çıkar:</p>
     <ol>
       <li><strong>Sıfır frekansı (\(f=0\)) tanımsızdır!</strong></li>

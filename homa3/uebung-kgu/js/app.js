@@ -3,6 +3,7 @@
 
   /* ---------- 1. SAFE STORAGE & MATH HELPERS ---------- */
   const STORAGE_THEME = 'rwth_hub_theme_v1';
+  const STORAGE_SIDEBAR = 'rwth_sidebar_collapsed_v1';
   const STORAGE_DONE = 'rwth_hm3_uk_done_v1';
 
   function safeGet(k, fb) {
@@ -155,30 +156,69 @@
 
     const menuBtn = document.getElementById('menuBtn');
     const sidebar = document.getElementById('sidebar');
+    const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
+    const sidebarCollapseBtn = document.getElementById('sidebarCollapseBtn');
+    function syncSidebarUI() {
+      const collapsed = document.documentElement.classList.contains('sidebar-collapsed');
+      if (sidebarToggleBtn) {
+        sidebarToggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        sidebarToggleBtn.setAttribute('title', collapsed ? 'Sol Paneli Göster' : 'Sol Paneli Gizle');
+      }
+    }
+    function setSidebarCollapsed(next) {
+      document.documentElement.classList.toggle('sidebar-collapsed', next);
+      safeSet(STORAGE_SIDEBAR, next ? '1' : '0');
+      syncSidebarUI();
+    }
+    if (safeGet(STORAGE_SIDEBAR, '0') === '1') {
+      document.documentElement.classList.add('sidebar-collapsed');
+    }
+    syncSidebarUI();
+    if (sidebarToggleBtn) {
+      sidebarToggleBtn.addEventListener('click', () => {
+        setSidebarCollapsed(!document.documentElement.classList.contains('sidebar-collapsed'));
+      });
+    }
+    if (sidebarCollapseBtn) {
+      sidebarCollapseBtn.addEventListener('click', () => {
+        if (window.innerWidth <= 960) {
+          if (sidebar) sidebar.classList.remove('open');
+        } else {
+          setSidebarCollapsed(true);
+        }
+      });
+    }
     if (menuBtn && sidebar) {
       menuBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         sidebar.classList.toggle('open');
       });
       document.addEventListener('click', (e) => {
-        if (sidebar.classList.contains('open') && !sidebar.contains(e.target) && e.target !== menuBtn) {
+        if (sidebar.classList.contains('open') && !sidebar.contains(e.target) && !menuBtn.contains(e.target)) {
           sidebar.classList.remove('open');
         }
       });
     }
 
     const themeBtn = document.getElementById('themeBtn');
-    if (safeGet(STORAGE_THEME, 'light') === 'dark') document.body.classList.add('dark');
+    const ICON_SUN = '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line><line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line></svg>';
+    const ICON_MOON = '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+    const isDarkInit = document.documentElement.classList.contains('dark') || safeGet(STORAGE_THEME, 'light') === 'dark';
+    document.documentElement.classList.toggle('dark', isDarkInit);
+    document.body.classList.toggle('dark', isDarkInit);
     function syncThemeBtn() {
-      if (themeBtn) {
-        themeBtn.textContent = document.body.classList.contains('dark') ? '☀️ Gündüz Modu' : '🌙 Gece Modu';
-      }
+      if (!themeBtn) return;
+      const dark = document.documentElement.classList.contains('dark');
+      themeBtn.innerHTML = dark ? `${ICON_SUN}<span>Gündüz</span>` : `${ICON_MOON}<span>Gece</span>`;
+      themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
     }
     syncThemeBtn();
     if (themeBtn) {
       themeBtn.addEventListener('click', () => {
-        document.body.classList.toggle('dark');
-        safeSet(STORAGE_THEME, document.body.classList.contains('dark') ? 'dark' : 'light');
+        const nextDark = !document.documentElement.classList.contains('dark');
+        document.documentElement.classList.toggle('dark', nextDark);
+        document.body.classList.toggle('dark', nextDark);
+        safeSet(STORAGE_THEME, nextDark ? 'dark' : 'light');
         syncThemeBtn();
       });
     }
@@ -397,8 +437,8 @@
             ? 'Doğru cevap! Kavramı net biçimde yakaladın.'
             : 'Dikkat — yeşil ile işaretlenen doğru seçeneği ve ilgili çözümü incele.';
         }
-        const hasIcon = /^[✅❌✓✗]/.test(msg.trim());
-        fb.innerHTML = hasIcon ? msg : `${isRight ? '✅ Doğru! ' : '❌ Yanlış! '}${msg}`;
+        const hasIcon = /^[✓✗✓✗]/.test(msg.trim());
+        fb.innerHTML = hasIcon ? msg : `${isRight ? '✓ Doğru! ' : '✗ Yanlış! '}${msg}`;
         fb.classList.remove('correct', 'wrong');
         fb.classList.add(isRight ? 'correct' : 'wrong', 'show');
         fb.style.display = 'block';
@@ -438,7 +478,7 @@
       activeEl = el;
       pinned = !!pin;
       el.classList.add('active');
-      pop.innerHTML = `<strong>🇩🇪 ${escHtml(el.textContent.trim())}</strong><span>🇹🇷 ${escHtml(tr)}</span>`;
+      pop.innerHTML = `<strong>DE · ${escHtml(el.textContent.trim())}</strong><span>TR · ${escHtml(tr)}</span>`;
       positionPopover(el);
     }
 
@@ -537,7 +577,7 @@
       <div class="lab-card">
         <div class="card-header" style="margin-bottom:10px;padding-bottom:8px">
           <div>
-            <div class="card-title" style="font-size:16px">🔬 Canlı Lab 1: Blatt 3 B5 Kurvengeometrie &amp; Blatt 5 B10d Offenes 27-Eck Homotopie</div>
+            <div class="card-title" style="font-size:16px">Canlı Lab 1: Blatt 3 B5 Kurvengeometrie &amp; Blatt 5 B10d Offenes 27-Eck Homotopie</div>
             <div style="font-size:12.5px;color:var(--text-muted)">Sekme A: γ₁..γ₄ teğet hızı &amp; sivri uç (cusp) testi • Sekme B: 26 kirişin 52π/27 çember yayına radyal homotopisi</div>
           </div>
           <span class="slide-badge">LAB 1</span>
@@ -569,7 +609,7 @@
             <span>Parametre t = <code id="hukCTVal">0.00</code></span>
             <input type="range" id="hukCT" min="0" max="1" step="0.01" value="${uParam}" />
           </label>
-          ${curveId === 'g3' ? '<button type="button" class="btn" id="hukCSnap0">🎯 t = 0 (Cusp!)</button>' : ''}
+          ${curveId === 'g3' ? '<button type="button" class="btn" id="hukCSnap0">t = 0 (Cusp!)</button>' : ''}
         `;
         ctrlEl.querySelectorAll('[data-cid]').forEach((b) => {
           b.addEventListener('click', () => {
@@ -667,7 +707,7 @@
             <text x="405" y="42" font-size="12" font-weight="800" fill="var(--text)">Anlık Hız |γ′(t)|</text>
             <rect x="405" y="52" width="175" height="22" rx="6" fill="var(--surface-alt)" stroke="var(--border)"/>
             <rect x="405" y="52" width="${(175 * gaugeFrac).toFixed(1)}" height="22" rx="6" fill="${gaugeCol}"/>
-            <text x="492" y="92" text-anchor="middle" font-size="13" font-weight="800" fill="${gaugeCol}">|γ′(${fmtNum(t, 2)})| = ${fmtNum(spd, 3)} ${isZeroSpd ? '⚠ SIFIR!' : ''}</text>
+            <text x="492" y="92" text-anchor="middle" font-size="13" font-weight="800" fill="${gaugeCol}">|γ′(${fmtNum(t, 2)})| = ${fmtNum(spd, 3)} ${isZeroSpd ? 'SIFIR!' : ''}</text>
 
             ${mkBadge(c.einfach, 'Einfach (Basit)', 118)}
             ${mkBadge(c.geschlossen, 'Geschlossen (Kapalı)', 158)}
@@ -796,7 +836,7 @@
         btn: 'A13 G₁ (Kesikli Halka ✓)',
         title: 'Blatt 4 A13(a) G₁ = {1 < r < 3} ∖ {x ≤ 0, y = 0}',
         ok: true,
-        verdict: '✅ Einfach zusammenhängend (EVET!) — Büzülebilir ✓',
+        verdict: '✓ Einfach zusammenhängend (EVET!) — Büzülebilir ✓',
         intTxt: '∮ F_vort·dx = 0 (her kapalı eğri tek noktaya büzülür)',
         note: 'Sol kesik iç deliği dış sınıra bağlar: (r, φ) ∈ (1,3)×(−π,π) açık dikdörtgene homeomorftur; hiçbir eğri orijini saramaz!',
         loop: (ss, th) => {
@@ -810,7 +850,7 @@
         btn: 'A13 G₂ (Yarım Kesik ✗)',
         title: 'Blatt 4 A13(a) G₂ = {r < 3} ∖ ({r ≤ 1} ∪ [2,3]×{0})',
         ok: false,
-        verdict: '❌ Einfach zusammenhängend DEĞİL! (r ≤ 1 deliği kapalı kaldı)',
+        verdict: '✗ Einfach zusammenhängend DEĞİL! (r ≤ 1 deliği kapalı kaldı)',
         intTxt: '∮_{r=1.5} F_vort·dx = +2π ≈ +6.283 ≠ 0',
         note: 'Kesik x=2\'de durduğu için r = 1.5 çemberi içteki r ≤ 1 deliğini tamamen sarar; noktaya küçültülürken deliğe ÇARPAR!',
         loop: (ss, th) => {
@@ -823,7 +863,7 @@
         btn: 'B7 G₁ (Baklava Delik ✗)',
         title: 'Blatt 4 B7(a) G₁ = B₂(0) ∖ {|x| + |y| ≤ 1}',
         ok: false,
-        verdict: '❌ Einfach zusammenhängend DEĞİL! (Sınırlı baklava deliği)',
+        verdict: '✗ Einfach zusammenhängend DEĞİL! (Sınırlı baklava deliği)',
         intTxt: '∮_{r=1.45} F_vort·dx = +2π ≈ +6.283 ≠ 0',
         note: 'Sınırlı |x|+|y| ≤ 1 baklavası bölge içinde kapalı delik bırakır (A14); etrafından geçen çember küçülürken deliğe çarpar!',
         loop: (ss, th) => {
@@ -836,7 +876,7 @@
         btn: 'B7 G₂ (x>0 ∖ B₁ ✓)',
         title: 'Blatt 4 B7(a) G₂ = {x > 0} ∖ B̄₁(0)',
         ok: true,
-        verdict: '✅ Einfach zusammenhängend (EVET!) — Sınırsız tümleyen ✓',
+        verdict: '✓ Einfach zusammenhängend (EVET!) — Sınırsız tümleyen ✓',
         intTxt: '∮ F_vort·dx = 0 (tüm kapalı eğriler G₂ içinde büzülür)',
         note: 'B̄₁(0) diski x ≤ 0 duvarına yapışıktır; polar (r > 1, φ ∈ (−π/2, π/2)) açık yarı şeride eşdeğerdir, delik yoktur!',
         loop: (ss, th) => {
@@ -849,8 +889,8 @@
         btn: 'A15(a) (2 Delik: Homotopik ✗)',
         title: 'Blatt 4 A15(a) Ω₁ = ℝ² ∖ {(0,0), (3,0)}: γ₀ vs γ₁',
         ok: false,
-        verdict: '❌ HOMOTOPİK DEĞİL! (γ₀ (0,0)\'ı, γ₁ (3,0)\'ı sarıyor)',
-        intTxt: 'F₀ = (−y,x)/(x²+y²): ∮_{γ₀} = +2π  ≠  0 = ∮_{γ₁}',
+        verdict: '✗ HOMOTOPİK DEĞİL! (γ₀ (0,0)\'ı, γ₁ (3,0)\'ı sarıyor)',
+        intTxt: 'F₀ = (−y,x)/(x²+y²): ∮_{γ₀} = +2π ≠ 0 = ∮_{γ₁}',
         note: 'γ₀ = (2 cos θ, sin θ) ve γ₁ = (3+cos θ, sin θ) doğrusal kaydırılırsa her iki delikten de geçmek zorunda kalır!',
         loop: (ss, th) => [3 * ss + (2 - ss) * Math.cos(th), Math.sin(th)],
         hitsHole: (ss) => Math.abs(ss - 0.5) < 0.16,
@@ -859,7 +899,7 @@
         btn: 'B8(b) (r=1 → r=2 ✓)',
         title: 'Blatt 4 B8(b) Ω = ℝ² ∖ {0}: r = 1 → r = 2 (CCW)',
         ok: true,
-        verdict: '✅ HOMOTOPİK! H(s,t) = ((1+s)cos 2πt, (1+s)sin 2πt)',
+        verdict: '✓ HOMOTOPİK! H(s,t) = ((1+s)cos 2πt, (1+s)sin 2πt)',
         intTxt: 'Her s ∈ [0, 1] için ∮_{H(s,·)} F_vort·dx = +2π (SABİT ✓)',
         note: 'Yarıçap r(s) = 1 + s ≥ 1 > 0 olduğundan eğri hiçbir an orijine (0,0) değmeden büyür; integral +2π korunur!',
         loop: (ss, th) => [(1 + ss) * Math.cos(th), (1 + ss) * Math.sin(th)],
@@ -869,8 +909,8 @@
         btn: 'B8(c) (CCW vs CW ✗)',
         title: 'Blatt 4 B8(c) Ω = ℝ² ∖ {0}: CCW vs CW Birim Çember',
         ok: false,
-        verdict: '❌ HOMOTOPİK DEĞİL! (Ters yönelim: +2π ≠ −2π)',
-        intTxt: '∮_{γ₀} F_vort·dx = +2π  ≠  −2π = ∮_{γ₁} F_vort·dx',
+        verdict: '✗ HOMOTOPİK DEĞİL! (Ters yönelim: +2π ≠ −2π)',
+        intTxt: '∮_{γ₀} F_vort·dx = +2π ≠ −2π = ∮_{γ₁} F_vort·dx',
         note: 'Doğrusal deformasyon H(s,t) = (cos 2πt, (1−2s)sin 2πt) tam s = 0.5 anında y = 0 eksenine çöker ve (0,0) deliğine ÇARPAR!',
         loop: (ss, th) => [Math.cos(th), (1 - 2 * ss) * Math.sin(th)],
         hitsHole: (ss) => Math.abs(ss - 0.5) < 0.08,
@@ -881,7 +921,7 @@
       <div class="lab-card">
         <div class="card-header" style="margin-bottom:10px;padding-bottom:8px">
           <div>
-            <div class="card-title" style="font-size:16px">🔬 Canlı Lab 2: Blatt 4 Einfacher Zusammenhang &amp; Homotopie Gezgini (A13, A15, B7, B8)</div>
+            <div class="card-title" style="font-size:16px">Canlı Lab 2: Blatt 4 Einfacher Zusammenhang &amp; Homotopie Gezgini (A13, A15, B7, B8)</div>
             <div style="font-size:12.5px;color:var(--text-muted)">Homotopi sürgüsü s ∈ [0, 1] ile kapalı eğriyi deforme et — yasak delik çarpışmasını ve ∮ F·dx değerini canlı gör!</div>
           </div>
           <span class="slide-badge">LAB 2</span>
@@ -1007,7 +1047,7 @@
           <polyline points="${pts1}" fill="none" stroke="var(--accent-amber)" stroke-width="1.8" stroke-dasharray="2,3" stroke-opacity="0.8"/>
           <polyline points="${ptsCur}" fill="none" stroke="${loopCol}" stroke-width="3.4"/>
           ${dirArrow}
-          ${collided ? `<rect x="${W / 2 - 125}" y="22" width="250" height="28" rx="8" fill="var(--accent-red)"/><text x="${W / 2}" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">⚠ DELİKLE ÇARPIŞMA! (Ω dışına çıktı)</text>` : ''}
+          ${collided ? `<rect x="${W / 2 - 125}" y="22" width="250" height="28" rx="8" fill="var(--accent-red)"/><text x="${W / 2}" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#fff"> DELİKLE ÇARPIŞMA! (Ω dışına çıktı)</text>` : ''}
         </svg>
       `;
 
@@ -1047,7 +1087,7 @@
       <div class="lab-card">
         <div class="card-header" style="margin-bottom:10px;padding-bottom:8px">
           <div>
-            <div class="card-title" style="font-size:16px">🔬 Canlı Lab 3: Blatt 5 A19 Süreksiz Φ(s) &amp; Blatt 2/5 Gauß-Fourier I(β)</div>
+            <div class="card-title" style="font-size:16px">Canlı Lab 3: Blatt 5 A19 Süreksiz Φ(s) &amp; Blatt 2/5 Gauß-Fourier I(β)</div>
             <div style="font-size:12.5px;color:var(--text-muted)">Panel A: Kaydırılmış birim çember γ_s &amp; sıçrama Φ(1)=π • Panel B: e^(−αx²)cos(βx) &amp; I(β) = ½√(π/α)·e^(−β²/(4α))</div>
           </div>
           <span class="slide-badge">LAB 3</span>
@@ -1130,7 +1170,7 @@
           <text x="${ox}" y="${oy + 3.5}" text-anchor="middle" font-size="10" font-weight="800" fill="var(--accent-red)">×</text>
           <text x="${ox - 6}" y="${oy + 20}" text-anchor="end" font-size="10" font-weight="800" fill="var(--accent-red)">(0,0)</text>
           <text x="22" y="28" font-size="11" font-weight="800" fill="${circCol}">γ_${fmtNum(s, 2)}(θ) = (${fmtNum(s, 2)} + cos θ, sin θ)</text>
-          ${isSing ? `<text x="158" y="214" text-anchor="middle" font-size="10.8" font-weight="800" fill="var(--accent-red)">⚠ θ = π noktasında (0,0) deliğine DEĞİYOR!</text>` : ''}
+          ${isSing ? `<text x="158" y="214" text-anchor="middle" font-size="10.8" font-weight="800" fill="var(--accent-red)"> θ = π noktasında (0,0) deliğine DEĞİYOR!</text>` : ''}
 
           <!-- Right: Step Function Phi(s) -->
           <rect x="318" y="12" width="290" height="214" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/>
@@ -1557,7 +1597,7 @@
     mount.innerHTML = `
       <div class="controls-row" style="justify-content:space-between;background:var(--surface-alt);padding:12px 15px;border-radius:10px;border:1px solid var(--border)">
         <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-          <span style="font-family:var(--font-mono);font-size:18px;font-weight:800;color:var(--rwth-blue)" id="hqTimer">⏱️ 25:00</span>
+          <span style="font-family:var(--font-mono);font-size:18px;font-weight:800;color:var(--rwth-blue)" id="hqTimer">25:00</span>
           <button type="button" class="btn primary" id="hqTimerBtn">▶ Süreyi Başlat</button>
           <span style="font-weight:800;font-size:15px" id="hqScore">Puan: 0 / 20 (Cevaplanan: 0)</span>
         </div>
@@ -1580,7 +1620,7 @@
     const listEl = document.getElementById('hqList');
 
     function updateTimerUI() {
-      timerEl.textContent = `⏱️ ${fmtClock(secLeft)}`;
+      timerEl.textContent = ` ${fmtClock(secLeft)}`;
       timerEl.style.color = secLeft <= 120 ? 'var(--accent-red)' : 'var(--rwth-blue)';
     }
 
@@ -1591,7 +1631,7 @@
         timerBtn.textContent = '▶ Devam Et';
         return;
       }
-      timerBtn.textContent = '⏸ Duraklat';
+      timerBtn.textContent = 'Duraklat';
       timerId = setInterval(() => {
         if (secLeft > 0) {
           secLeft--;
@@ -1599,7 +1639,7 @@
         } else {
           clearInterval(timerId);
           timerId = null;
-          timerBtn.textContent = '⏰ Süre Doldu';
+          timerBtn.textContent = 'Süre Doldu';
         }
       }, 1000);
     });
@@ -1667,7 +1707,7 @@
             }).join('')}
             ${isAns ? `
               <div class="quiz-feedback" style="background:${chosen === item.ans ? 'var(--accent-green-bg)' : 'var(--accent-red-bg)'};border-left:4px solid ${chosen === item.ans ? 'var(--accent-green)' : 'var(--accent-red)'}">
-                <strong>${chosen === item.ans ? '✅ Doğru!' : '❌ Dikkat (Tuzak!):'}</strong> ${item.exp}
+                <strong>${chosen === item.ans ? '✓ Doğru!' : '✗ Dikkat (Tuzak!):'}</strong> ${item.exp}
               </div>
             ` : ''}
           </div>
@@ -1698,6 +1738,18 @@
     }
   }
 
+  function applyHashRoute() {
+    const raw = (window.location.hash || '').replace(/^#/, '');
+    if (!raw) return;
+    const parts = raw.split('/');
+    const secId = decodeURIComponent(parts[0] || '');
+    const anchorId = parts[1] ? decodeURIComponent(parts[1]) : '';
+    const sec = document.getElementById(secId);
+    if (sec && sec.classList.contains('section-view')) {
+      window.goHukSec(secId, anchorId || undefined);
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     safeInit('mountSections', mountSections);
     safeInit('initChrome', initChrome);
@@ -1709,5 +1761,7 @@
     safeInit('initLabHukTopology', initLabHukTopology);
     safeInit('initLabHukParamGauss', initLabHukParamGauss);
     safeInit('initHukQuiz', initHukQuiz);
+    safeInit('applyHashRoute', applyHashRoute);
+    window.addEventListener('hashchange', applyHashRoute);
   });
 })();

@@ -3,11 +3,11 @@ window.SECTIONS = window.SECTIONS || {};
 window.SECTIONS['sec-et3-v11-lsi-firiir'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">📌 V11 F.31–48 · V12 F.17–19</span>
-    <span class="hero-tag">📐 Gln. (4.14)–(4.35)</span>
-    <span class="hero-tag">🔁 Periyodiklik F = R/N</span>
-    <span class="hero-tag">⚙️ FIR &amp; IIR (Q + P bellek)</span>
-    <span class="hero-tag">🧮 Casio Scenario 9</span>
+    <span class="hero-tag">V11 F.31–48 · V12 F.17–19</span>
+    <span class="hero-tag">Gln. (4.14)–(4.35)</span>
+    <span class="hero-tag">Periyodiklik F = R/N</span>
+    <span class="hero-tag">FIR &amp; IIR (Q + P bellek)</span>
+    <span class="hero-tag">Casio Scenario 9</span>
   </div>
   <h1>V11–V12A — Zeitdiskrete Signale, Periodizität, LSI &amp; FIR/IIR</h1>
   <p>Sürekli zamandan örneklenmiş dizilere geçişi sıfırdan kuruyoruz: ayrık temel sinyaller, <em>virtuelle Grundfrequenz</em> (sanal temel frekans) ile neden bazı kosinüs dizilerinin periyodik olmadığı, <span class="de-term" data-tr="Doğrusal ve kaymaya değişmez">LSI</span> fark denklemleri, FIR/IIR devreleri ve 1. derece IIR filtresinin dikdörtgen darbe cevabı.</p>
@@ -17,7 +17,7 @@ window.SECTIONS['sec-et3-v11-lsi-firiir'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">🔗 Kısa Köprü: Örneklemeden Diziye Nasıl Geldik?</div>
+      <div class="card-title">Kısa Köprü: Örneklemeden Diziye Nasıl Geldik?</div>
       <div style="font-size:13px;color:var(--text-muted)">V11 F.2–30 Hatırlatma Özeti · T → 1 Normalizasyonu</div>
     </div>
     <span class="slide-badge">V11 F.2–30 Özeti</span>
@@ -49,7 +49,7 @@ window.SECTIONS['sec-et3-v11-lsi-firiir'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi: Ayrık Dirac Artık Sonsuz Değil!</div>
+    <div class="intuition-title">10 Saniyede Sezgi: Ayrık Dirac Artık Sonsuz Değil!</div>
     <p>Sürekli zamanda \(\delta(t)\) sonsuz yükseklikte, genişliği sıfır ve alanı \(1\) olan soyut bir dağılımdı (birimi \(1/\text{s}\)). Ayrık zamanda ise zaman adımları arasında boşluk vardır! Bu yüzden <span class="de-term" data-tr="Ayrık birim darbe (Kronecker deltası)">zeitdiskreter Einheitsimpuls</span> \(\delta(n)\) sonlu ve sıradan bir sayıdır: \(n=0\) noktasında değeri tam \(1\), diğer her yerde \(0\)!</p>
   </div>
 
@@ -165,7 +165,7 @@ window.SECTIONS['sec-et3-v11-lsi-firiir'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi: Tam Sayı Adımlarla Aynı Faza Denk Gelmek!</div>
+    <div class="intuition-title">10 Saniyede Sezgi: Tam Sayı Adımlarla Aynı Faza Denk Gelmek!</div>
     <p>Sürekli zamanda \(\cos(\omega t)\) her frekans için periyodiktir çünkü zaman \(t\) kesintisiz akar ve tam \(2\pi\) faz farkını veren bir reel \(T_0 = 2\pi/\omega\) daima bulunur. Ancak ayrık zamanda \(n\) sadece <strong>tam sayı</strong> olabilir! \(N \in \mathbb{N}\) adım sonra örneğin tam başa dönmesi için \(2\pi F N = 2\pi R\) (\(R \in \mathbb{N}\)), yani \(F = \frac{R}{N} \in \mathbb{Q}\) olmalıdır. Frekans \(F\) rasyonel değilse, örnekler dalga tepesine bir daha asla aynı noktadan basmaz!</p>
   </div>
 
@@ -234,7 +234,7 @@ window.SECTIONS['sec-et3-v11-lsi-firiir'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı: 2π Çarpanını Unutma!</div>
+    <div class="trap-title">Sınav Tuzağı: 2π Çarpanını Unutma!</div>
     <p>\(\cos(0.4 n)\) veya \(\cos(n)\) verildiğinde \(F = 0.4\) değil, \(\Omega = 2\pi F \implies F = \frac{0.4}{2\pi}\)'dir! İrrasyonel \(\pi\) sadeleşmiyorsa dizi kesinlikle periyodik değildir. Rasyonel kalması için argümanda \(\pi\) çarpanının bulunup \(2\pi\) ile sadeleşmesi gerekir.</p>
   </div>
 </div>
@@ -250,7 +250,7 @@ window.SECTIONS['sec-et3-v11-lsi-firiir'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi: LTI'ın Ayrık Zamanlı İkizi — LSI</div>
+    <div class="intuition-title">10 Saniyede Sezgi: LTI'ın Ayrık Zamanlı İkizi — LSI</div>
     <p>Sürekli zamanda \(t - t_0\) kaydırmasına "zamanla değişmezlik" (<span class="de-term" data-tr="Zamanla değişmez">Zeitinvarianz</span>) diyorduk. Ayrık zamanda ise giriş indeksini tam sayı kadar kaydırırız: \(s(n - n_0) \mapsto g(n - n_0)\). Buna <span class="de-term" data-tr="Kaymaya değişmezlik">Schiebeinvarianz</span> denir; doğrusallıkla birleşince sistem <strong>LSI</strong> (<span class="de-term" data-tr="Doğrusal ve kaymaya değişmez">Linear und schiebeinvariant</span>) adını alır.</p>
   </div>
 
@@ -290,7 +290,7 @@ window.SECTIONS['sec-et3-v11-lsi-firiir'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Dikkat: Ayrık Fark Filtresi İdeal Türev Alıcı Değildir!</div>
+    <div class="trap-title">Dikkat: Ayrık Fark Filtresi İdeal Türev Alıcı Değildir!</div>
     <p>\(h_1(n) = \delta(n) - \delta(n-1)\) sisteminin frekans cevabı \(H_a(F) = 1 - e^{-j2\pi F} = 2j\sin(\pi F)e^{-j\pi F}\)'dir. Yalnızca çok düşük frekanslarda (\(2\pi F \ll 1\)) genlik \(2\pi F\)'ye benzer; \(F = 1/2\)'de ise türev gibi büyümek yerine maksimumda (\(2\)) düzleşir.</p>
   </div>
 </div>
@@ -306,7 +306,7 @@ window.SECTIONS['sec-et3-v11-lsi-firiir'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi: FIR vs IIR Arasındaki Tek Fark — Geri Besleme!</div>
+    <div class="intuition-title">10 Saniyede Sezgi: FIR vs IIR Arasındaki Tek Fark — Geri Besleme!</div>
     <p><span class="de-term" data-tr="Sonlu darbe cevaplı">FIR</span> filtre çıkışı hesaplarken <strong>yalnızca</strong> girişin geçmiş örneklerine (\(s(n), s(n-1), \dots, s(n-Q)\)) bakar; giriş bitince çıkış da \(Q\) adım sonra kesin olarak sıfırlanır. <span class="de-term" data-tr="Sonsuz darbe cevaplı">IIR</span> filtre ise kendi geçmiş çıkışlarını (\(g(n-1), \dots, g(n-P)\)) geri besler; yankılı bir koridor gibi tek bir darbeyle sonsuza dek çınlayabilir.</p>
   </div>
 
@@ -317,7 +317,7 @@ window.SECTIONS['sec-et3-v11-lsi-firiir'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Slayt Hatası &amp; Sürekli Katsayı Tuzağı (V11 F.40–41)!</div>
+    <div class="trap-title">Slayt Hatası &amp; Sürekli Katsayı Tuzağı (V11 F.40–41)!</div>
     <ul>
       <li><strong>V11 F.41 Baskı Hatası:</strong> Slaytta (4.31) formülünün iç toplamında yanlışlıkla \(\sum_{q=0}^{Q} a_p s(n-q)\) yazılmıştır — doğrusu indis eşleşmesi gereği <strong>\(a_q\)</strong> olmalıdır!</li>
       <li><strong>Sürekli DGL ile Aynı Katsayılar Değildir:</strong> Bu denklemdeki \(a_q, b_p\) katsayıları sürekli zamanlı diferansiyel denklem katsayılarıyla (\(a_k, b_k\)) doğrudan aynı sayılar <em>değildir</em>; örnekleme eşlemesi farklıdır.</li>
@@ -452,7 +452,7 @@ g[1] = g_new;</code></pre>
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Büyük Kafa Karışıklığı Uyarısı (V12 F.17): Ayrık b ile Sürekli b Aynı Şey Değil!</div>
+    <div class="trap-title">Büyük Kafa Karışıklığı Uyarısı (V12 F.17): Ayrık b ile Sürekli b Aynı Şey Değil!</div>
     <p>Sürekli RC filtresinde \(h(t) \sim e^{-bt}\varepsilon(t)\) yazdığımızda \(b = \frac{1}{RC} > 0\)'dı ve üstte eksi işareti vardı. Ayrık IIR filtresinde ise \(h(n) = b^n\varepsilon(n)\) (bazı V12 slaytlarında \(a^n\varepsilon(n)\)) yazılır: sönümlenme için \(|b| < 1\) olmalıdır! Üstelik \(b\) negatif (\(-1 < b < 0\)) bile seçilebilir — bu da yüksek geçiren filtre üretir!</p>
   </div>
 
@@ -521,14 +521,14 @@ g[1] = g_new;</code></pre>
   </div>
 
   <div class="casio-tip">
-    <div class="casio-title">🧮 Casio fx-991ES Plus 2nd Ed. İpucu: Tekrarlamalı IIR &amp; Sonlu Seri Kontrolü</div>
+    <div class="casio-title">Casio fx-991ES Plus 2nd Ed. İpucu: Tekrarlamalı IIR &amp; Sonlu Seri Kontrolü</div>
     <p><strong>Yöntem 1 (Özyineleme):</strong> <code>0</code> <span class="key">=</span> diyerek <code>Ans</code> değerini sıfırlayın. Girişin \(1\) olduğu adımlar için <code>1 + 0.5 × Ans</code> yazıp \(M\) kez <span class="key">=</span> tuşuna basın — her basışta (4.34) değerini sırayla okursunuz! Dikdörtgen bittiğinde <code>0.5 × Ans</code> yazıp <span class="key">=</span> ile (4.35) sönümlenmesini takip edin.</p>
     <p><strong>Yöntem 2 (\(\sum\) tuşu):</strong> <span class="key">SHIFT</span> <span class="key">log</span> (\(\sum\)) ile kapalı formülü test edin: örneğin \(n=3\) için \(\sum_{X=0}^{3} 0.5^{3-X}\) sonucunun \(\frac{1-0.5^4}{1-0.5} = 1.875\) ile aynı olduğunu saniyeler içinde doğrulayın.</p>
-    <button class="btn-mini" type="button" onclick="openCasioScenario(9)">🧮 Casio'da Canlı Gör</button>
+    <button class="btn-mini" type="button" onclick="openCasioScenario(9)">Casio'da Canlı Gör</button>
   </div>
 
   <details class="sol-box">
-    <summary>📝 Çözümlü Alıştırma: b = 0.5, M = 4 için g(3) ve g(6) Hesabı</summary>
+    <summary>Çözümlü Alıştırma: b = 0.5, M = 4 için g(3) ve g(6) Hesabı</summary>
     <div class="sol-body">
       <p><strong>1. Özyineleme \(g(n) = s(n) + 0.5\,g(n-1)\) ile:</strong></p>
       <ul>
@@ -553,12 +553,12 @@ g[1] = g_new;</code></pre>
 window.SECTIONS['sec-et3-v12-dtft-dft-fft'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">📌 V12 F.20–43</span>
-    <span class="hero-tag">📐 Gln. (4.36)–(4.49)</span>
-    <span class="hero-tag">🎛️ DTFT TP ↔ HP (f - 1/2)</span>
-    <span class="hero-tag">🔢 DFT &amp; S_d(k)</span>
-    <span class="hero-tag">🦋 Radix-2 FFT</span>
-    <span class="hero-tag">🧪 Lab 11: IIR · DTFT · DFT/FFT</span>
+    <span class="hero-tag">V12 F.20–43</span>
+    <span class="hero-tag">Gln. (4.36)–(4.49)</span>
+    <span class="hero-tag">DTFT TP ↔ HP (f - 1/2)</span>
+    <span class="hero-tag">DFT &amp; S_d(k)</span>
+    <span class="hero-tag">Radix-2 FFT</span>
+    <span class="hero-tag">Lab 11: IIR · DTFT · DFT/FFT</span>
   </div>
   <h1>V12 — DTFT, 4'lü Dualite, DFT &amp; Cooley–Tukey FFT</h1>
   <p>Ayrık dizilerin sürekli periyodik spektrumu (<span class="de-term" data-tr="Ayrık zamanlı Fourier dönüşümü">DTFT</span>), 1. derece IIR filtresinin genlik/faz eğrileri ile alçak-yüksek geçiren dönüşümü, zaman-frekans dualitesi tablosu, sonlu <span class="de-term" data-tr="Ayrık Fourier dönüşümü">DFT</span> diklik özelliği, <em>Zero-Padding</em> yanılgısı ve karmaşıklığı \(M^2\)'den \(M\operatorname{lb}M\)'ye düşüren FFT kelebek yapısı.</p>
@@ -568,7 +568,7 @@ window.SECTIONS['sec-et3-v12-dtft-dft-fft'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">🔗 Kısa Köprü: Ayrık IIR'den Frekans Domenine Geçiş</div>
+      <div class="card-title">Kısa Köprü: Ayrık IIR'den Frekans Domenine Geçiş</div>
       <div style="font-size:13px;color:var(--text-muted)">V12 F.2–16 Tekrar Özeti</div>
     </div>
     <span class="slide-badge">V12 F.2–16</span>
@@ -587,7 +587,7 @@ window.SECTIONS['sec-et3-v12-dtft-dft-fft'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi: Zaman Ayrıklaşınca Frekans Periyodikleşir!</div>
+    <div class="intuition-title">10 Saniyede Sezgi: Zaman Ayrıklaşınca Frekans Periyodikleşir!</div>
     <p>Zaman ekseninde sadece \(nT\) noktalarına baktığımızda, \(f\) ile \(f + \frac{1}{T}\) frekanslarındaki kompleks eksponansiyeller aynı örnek değerlerini üretir: \(e^{j2\pi(f+1/T)nT} = e^{j2\pi f n T}\cdot 1\). Bu yüzden ayrık zamanlı sinyallerin spektrumu zorunlu olarak \(f_a = 1/T\) periyotlu (veya \(T=1\) iken \(1\) periyotlu) <strong>sürekli bir fonksiyon</strong> olur.</p>
   </div>
 
@@ -706,7 +706,7 @@ window.SECTIONS['sec-et3-v12-dtft-dft-fft'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi: Bir Tarafta Örnekleme = Öbür Tarafta Kopyalama!</div>
+    <div class="intuition-title">10 Saniyede Sezgi: Bir Tarafta Örnekleme = Öbür Tarafta Kopyalama!</div>
     <p>Fourier dünyasının değiştirilemez tek bir altın kuralı vardır: <strong>Bir eksende ayrıklaşma (örnekleme), karşı eksende periyodiklik doğurur; bir eksende periyodiklik, karşı eksende ayrıklaşma doğurur.</strong> Bilgisayarda her iki taraf da sonlu sayıda bellek hücresi tutmak zorunda olduğu için, hem zaman hem frekans aynı anda ayrık ve periyodik olmak zorundadır — işte bu <strong>DFT</strong>'dir!</p>
   </div>
 
@@ -842,9 +842,9 @@ window.SECTIONS['sec-et3-v12-dtft-dft-fft'] = String.raw`
   </div>
 
   <div class="casio-tip">
-    <div class="casio-title">🧮 Casio fx-991ES Plus 2nd Ed.: IIR |Hₐ(f)| &amp; DFT W_Mⁿᵏ Kontrolü</div>
+    <div class="casio-title">Casio fx-991ES Plus 2nd Ed.: IIR |Hₐ(f)| &amp; DFT W_Mⁿᵏ Kontrolü</div>
     <p><span class="key">MODE</span> <span class="key">2</span> (<code>CMPLX</code>) moduna geçip radyan (<code>R</code>) seçin: IIR frekans cevabı \(1 \div (1 - 0.5\angle(-2\pi\cdot\frac{1}{6}))\) için <code>Abs</code> ve <code>arg</code> ile anında \(1.1547\angle -0.5236\text{ rad}\) okuyabilirsiniz. DFT/FFT için ise \(W_4 = -j\) veya \(W_8^3 = 1\angle(-3\pi/4)\) katsayılarını <span class="key">Pol(</span> veya <code>∠</code> operatörüyle (<span class="key">SHIFT</span> <span class="key">(-)</span>) tek satırda hesaplayabilirsiniz.</p>
-    <button class="btn-mini" type="button" onclick="openCasioScenario(9)">🧮 Casio'da Canlı Gör</button>
+    <button class="btn-mini" type="button" onclick="openCasioScenario(9)">Casio'da Canlı Gör</button>
   </div>
 </div>
 
@@ -859,7 +859,7 @@ window.SECTIONS['sec-et3-v12-dtft-dft-fft'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi: Çift ve Tek İndisleri Böl, Çarpımı Yarıya İndir!</div>
+    <div class="intuition-title">10 Saniyede Sezgi: Çift ve Tek İndisleri Böl, Çarpımı Yarıya İndir!</div>
     <p>Doğrudan DFT (4.44), \(M\) çıkışın her biri için \(M\) karmaşık çarpma yapar — toplam \(M^2\) çarpma! \(M = 4096\) için bu neredeyse \(17\) milyon çarpma demektir. Cooley ve Tukey, \(W_M = e^{-j2\pi/M}\) birim köklerinin simetrisi sayesinde diziyi <strong>çift</strong> ve <strong>tek</strong> indisli iki yarıya bölersek her iki yarının da ilk ve ikinci \(M/2\) frekansta <em>birebir aynı</em> sonucu verdiğini, tek farkın bir \(\pm\) işareti olduğunu fark etti!</p>
   </div>
 
@@ -983,7 +983,7 @@ window.SECTIONS['sec-et3-v12-dtft-dft-fft'] = String.raw`
   <div id="lab-iir-dft-fft" class="lab-mount"></div>
 
   <details class="sol-box">
-    <summary>📝 El Hesabı Sınav Sorusu: M = 4 Noktalı DFT ve IDFT Kontrolü</summary>
+    <summary>El Hesabı Sınav Sorusu: M = 4 Noktalı DFT ve IDFT Kontrolü</summary>
     <div class="sol-body">
       <p><strong>Soru:</strong> \(s_d = [1,\, 1,\, 1,\, 0]\) dizisinin \(M=4\) noktalı DFT'sini el ile bulunuz ve \(S_d(1)\) ile ters dönüşümü kontrol ediniz.</p>
       <p><strong>Çözüm:</strong> \(M = 4\) için \(W_4 = e^{-j\pi/2} = -j\). İndeksler \(n = 0,1,2,3\):</p>

@@ -8,10 +8,10 @@ window.KGU_SECTIONS = window.KGU_SECTIONS || {};
 window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">🌊 Kapitel 3 KGÜ • Aufgabe 3.1 – 3.14 (14 Tam Çözüm)</span>
-    <span class="hero-tag">📄 Kitap S. 7–10 (PDF s. 13–16) • Çözüm S. 32–39 (PDF s. 38–45)</span>
-    <span class="hero-tag">🎯 Soru Tipleri KT-9, KT-10, KT-11, KT-12</span>
-    <span class="hero-tag">✍️ 4 Özgün Pratik Kartı • 12 Kademeli İpucu • 6 SVG Şema</span>
+    <span class="hero-tag">Kapitel 3 KGÜ • Aufgabe 3.1 – 3.14 (14 Tam Çözüm)</span>
+    <span class="hero-tag">Kitap S. 7–10 (PDF s. 13–16) • Çözüm S. 32–39 (PDF s. 38–45)</span>
+    <span class="hero-tag">Soru Tipleri KT-9, KT-10, KT-11, KT-12</span>
+    <span class="hero-tag">4 Özgün Pratik Kartı • 12 Kademeli İpucu • 6 SVG Şema</span>
   </div>
   <h1>Kapitel 3 KGÜ — Fourier Serisi (FR), Periyodik Sistemler &amp; Fourier Dönüşümü (FT)</h1>
   <p>Bu bölümde RWTH Aachen <strong>ET3</strong> (<em>Grundgebiete der Elektrotechnik 3 — Elektrik Mühendisliğinin Temelleri 3</em>) <strong>KGÜ</strong> (<em>Kleingruppenübung — Küçük Grup Alıştırması</em>) kitapçığının 3. bölümündeki <strong>tüm 14 görevi (3.1–3.14)</strong> hiçbir cebirsel adım atlamadan, her kısaltmayı açarak sıfırdan öğreniyoruz. Önce sinyallerin çift/tek ayrıştırması ve <span class="de-term" data-tr="Fourier Serisi: T periyotlu bir sinyali F = 1/T temel frekansının tam sayı katları kF cinsinden ayrık harmoniklerin toplamı olarak yazan açılım.">Fourier-Reihe</span> spektrumundan zaman sinyali sentezini (<strong>KT-9: 3.1–3.4</strong>), sonra 7 farklı periyodik dalga formunun katsayı hesabı ve özellik teoremlerini (<strong>KT-10: 3.5, 3.7, 3.8</strong>), ardından periyodik girişlerin <strong>LTI</strong> filtreden geçişi ile iki aperiyodik sinyalin konvolüsyonundan periyodik çıkış üretme mucizesini (<strong>KT-11: 3.6, 3.12</strong>) ve son olarak <span class="de-term" data-tr="Fourier Dönüşümü: Periyodik olmayan (ve Dirac dağılımlarıyla periyodik) sinyallerin sürekli frekans spektrumunu S(f) veren integral dönüşümü.">Fourier-Transformation</span> türev/integral teoremleri ile 10 klasik dönüşümü (<strong>KT-12: 3.9–3.11, 3.13, 3.14</strong>) tek tek çözüyoruz.</p>
@@ -43,14 +43,14 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">🧱 Başlamadan Önce: Kapitel 3 Sıfır Ön Bilgi Sözlüğü, Semboller ve RWTH IENT Kuralları</div>
+      <div class="card-title">Başlamadan Önce: Kapitel 3 Sıfır Ön Bilgi Sözlüğü, Semboller ve RWTH IENT Kuralları</div>
       <div style="font-size:13px;color:var(--text-muted)">Bu bölümde karşına çıkacak her kısaltmanın açılımı, her sembolün birimi ve sınavda puan kurtaran kurallar</div>
     </div>
     <span class="slide-badge">SIFIR ÖN BİLGİ</span>
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Fourier Analizi Gerçekte Ne Yapar? (Gündelik Müzik Benzetmesi)</div>
+    <div class="intuition-title">Fourier Analizi Gerçekte Ne Yapar? (Gündelik Müzik Benzetmesi)</div>
     <p>Bir piyano akorunu mikrofona kaydettiğini düşün: ekranda gördüğün karmaşık dalga <span class="de-term" data-tr="Zaman alanı: Sinyali t zamanına göre çizdiğimiz ve incelediğimiz görünüm.">Zeitbereich</span> (zaman alanı) sinyalidir \(s(t)\). Kulağın ise bu karmaşık dalgayı tek tek notalara (Do, Mi, Sol — yani saf frekanslara) ayırır! İşte <strong>Fourier Analizi</strong> matematiksel bir kulaktır: eğer sinyal kendini her \(T\) saniyede bir tıpatıp tekrarlıyorsa (<span class="de-term" data-tr="Periyodik sinyal: s_p(t + T) = s_p(t) eşitliğini sağlayan, sonsuza dek kendini tekrarlayan dalga.">periodisches Signal</span>), yalnızca temel frekans \(F = \frac{1}{T}\) ve tam sayı katları \(kF\) notaları gerekir — buna <strong>FR</strong> (<em>Fourier-Reihe — Fourier Serisi</em>) denir. Sinyal kendini tekrarlamıyorsa (<span class="de-term" data-tr="Aperiyodik sinyal: Kendini sabit bir T periyoduyla tekrarlamayan, genellikle tek seferlik darbe veya oransız frekans karışımı sinyal.">aperiodisches Signal</span>), sürekli tüm \(f \in \mathbb{R}\) frekans notaları gerekir — buna <strong>FT</strong> (<em>Fourier-Transformation — Fourier Dönüşümü</em>) denir.</p>
   </div>
 
@@ -91,7 +91,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınavda En Çok Puan Kurtaran 3 Altın Köprü (FR ↔ FT &amp; Euler &amp; Dirac Tarağı)</div>
+    <div class="trap-title">Sınavda En Çok Puan Kurtaran 3 Altın Köprü (FR ↔ FT &amp; Euler &amp; Dirac Tarağı)</div>
     <ul>
       <li><strong>1) Euler Özdeşlikleri (Sıfırdan Referans):</strong> Karmaşık üstel fonksiyon \(e^{j\theta} = \cos\theta + j\sin\theta\) ve eşleniği \(e^{-j\theta} = \cos\theta - j\sin\theta\) toplanıp çıkarılınca:
         \[ \cos\theta = \frac{e^{j\theta} + e^{-j\theta}}{2}, \qquad \sin\theta = \frac{e^{j\theta} - e^{-j\theta}}{2j}, \qquad \frac{1}{j} = -j, \qquad e^{\pm j\pi k} = (-1)^k \;\;(k \in \mathbb{Z}) \]
@@ -110,7 +110,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
      Aufgabe 3.1, 3.2, 3.3, 3.4
      ========================================================================== -->
 <div class="rezept-box" id="kt-9">
-  <div class="rezept-title">🧪 SORU TİPİ KT-9 (Aufgabe 3.1, 3.2, 3.3, 3.4) — Çift/Tek Ayrıştırma &amp; Fourier Serisi (FR) Spektrumundan Zaman Sinyali Tarifi (Rezept)</div>
+  <div class="rezept-title">SORU TİPİ KT-9 (Aufgabe 3.1, 3.2, 3.3, 3.4) — Çift/Tek Ayrıştırma &amp; Fourier Serisi (FR) Spektrumundan Zaman Sinyali Tarifi (Rezept)</div>
   <p><strong>Sınavda Nasıl Tanırsın?</strong> (i) Bir \(s(t)\) grafiği verilip <em>“gerade und ungerade Komponente skizzieren”</em> deniyorsa; (ii) yalnızca birkaç tane \(S_p(k)\) katsayısı veya simetri + ortalama güç (\(\frac{1}{T}\int s_p^2 dt\)) koşulları verilip zaman sinyali \(s_p(t)\) soruluyorsa; ya da (iii) \(s_{p1}(1-t) + s_{p1}(t-1)\) gibi zaman aynalamalı/kaydırmalı bir periyodik sinyalin temel frekansı ve katsayıları soruluyorsa bu tarif uygulanır!</p>
   <ol>
     <li><strong>Çift/Tek Ayrıştırma (Gerçel Sinyal):</strong> Önce \(s(-t)\)’yi (grafiği dikey \(s\)-eksenine göre ayna simetriği alarak) zihninde veya kağıtta çiz. Sonra her aralıkta ayrı ayrı ortalama ve yarı-fark al:
@@ -140,7 +140,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: \(s(-t)\) Aynalaması Nasıl Düşünülür?</div>
+    <div class="intuition-title">Sıfırdan Sezgi: \(s(-t)\) Aynalaması Nasıl Düşünülür?</div>
     <p>Grafiğin şeffaf bir kağıda çizildiğini ve kağıdı tam dikey eksen (\(t=0\)) boyunca katlayıp ters çevirdiğini hayal et! Sağda \(t = +1\) noktasında ne varsa şimdi solda \(t = -1\)’e taşınır — bu yeni grafik \(s(-t)\)’dir. Herhangi bir \(t\) anında iki grafiğin <strong>tam orta noktası</strong> (aritmetik ortalaması) çift bileşeni \(s_g(t) = \frac{s(t)+s(-t)}{2}\), aralarındaki <strong>farkın yarısı</strong> ise tek bileşeni \(s_u(t) = \frac{s(t)-s(-t)}{2}\) verir.</p>
   </div>
 
@@ -322,7 +322,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (Mantık &amp; Nokta Toplam Kontrolü)</div>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (Mantık &amp; Nokta Toplam Kontrolü)</div>
     <p>Her şıkta kritik bir noktayı test edelim: <strong>(a)</strong> \(t = -1\)’de \(s_g(-1)+s_u(-1) = 0{,}5 + (-0{,}5) = 0 = s(-1)\) ✓. <strong>(b)</strong> \(t = 3\)’te \(s_g(3)+s_u(3) = 0{,}5 + 0{,}5 = 1 = s(3)\) ve \(t = -3\)’te \(0{,}5 + (-0{,}5) = 0 = s(-3)\) ✓. <strong>(c)</strong> \(t = -2\)’de \(s_g(-2)+s_u(-2) = 3 + 1 = 4 = -2(-2) = s(-2)\) ve \(t = +2\)’de \(3 + (-1) = 2 = s(+2)\) ✓!</p>
   </div>
 </article>
@@ -382,7 +382,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (Doğrudan Euler Sağlaması &amp; \(t=0\) Testi)</div>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (Doğrudan Euler Sağlaması &amp; \(t=0\) Testi)</div>
     <p>Kompleks toplamdan doğrudan test edelim: \(s_p(t) = 2(e^{j\frac{\pi}{4}t} + e^{-j\frac{\pi}{4}t}) + 4j(e^{j\frac{3\pi}{4}t} - e^{-j\frac{3\pi}{4}t}) = 2(2\cos\frac{\pi}{4}t) + 4j(2j\sin\frac{3\pi}{4}t) = 4\cos\frac{\pi}{4}t - 8\sin\frac{3\pi}{4}t\). \(t=0\)’da her iki biçim de \(4\cos(0) + 8\cos(\pi/2) = 4 + 0 = 4\) verir ve \(t \to t+8\) için \(\frac{\pi}{4}(t+8) = \frac{\pi}{4}t + 2\pi\), \(\frac{3\pi}{4}(t+8) = \frac{3\pi}{4}t + 6\pi\) olduğundan \(T=8\) periyodikliği sağlanır! ✓</p>
   </div>
 </article>
@@ -399,7 +399,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: \(1-t\) ile \(t-1\) Arasındaki Gizli İlişki</div>
+    <div class="intuition-title">Sıfırdan Sezgi: \(1-t\) ile \(t-1\) Arasındaki Gizli İlişki</div>
     <p>\(u = t - 1\) dersek, \(1 - t = -(t - 1) = -u\) olur! Yani \(s_{p2}(t) = s_{p1}(-u) + s_{p1}(u) = 2\,s_{p1,g}(t - 1)\)’dir! Başka bir deyişle \(s_{p2}(t)\), önce \(s_{p1}\)’in çift bileşenini iki katına çıkarıp sonra tamamını \(1\) birim sağa kaydırır. Çift bileşen almak spektrumun gerçel kısmını \(2\Re\{S_{p1}(k)\}\) bırakır, \(1\) birim sağa kaydırmak da \(e^{-j2\pi k f_1}\) faz çarpanı ekler! Şimdi bunu adım adım resmi cebirle kanıtlayalım.</p>
   </div>
 
@@ -443,7 +443,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (Somut Sinyal Testi)</div>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (Somut Sinyal Testi)</div>
     <p>Özel bir test sinyali seçelim: \(s_{p1}(t) = \cos(2\pi f_1 t)\) (çift, \(S_{p1}(\pm 1) = \frac{1}{2}\) gerçel). O zaman \(s_{p2}(t) = \cos(2\pi f_1(1-t)) + \cos(2\pi f_1(t-1)) = 2\cos(2\pi f_1(t-1))\) olur; katsayısı \(2\cdot\frac{1}{2}e^{-j2\pi f_1} = e^{-j2\pi f_1}\). Formülümüz: \(2\Re\{\frac{1}{2}\}e^{-j2\pi f_1} = e^{-j2\pi f_1}\) ✓! Şimdi tek bir sinyal test edelim: \(s_{p1}(t) = \sin(2\pi f_1 t)\) (\(S_{p1}(1) = \frac{1}{2j}\), \(\Re = 0\)). Zaman alanında \(\sin(2\pi f_1(1-t)) + \sin(2\pi f_1(t-1)) = -\sin(2\pi f_1(t-1)) + \sin(2\pi f_1(t-1)) = 0\). Formülümüz: \(2\cdot 0 \cdot e^{-j2\pi f_1} = 0\) ✓!</p>
   </div>
 </article>
@@ -493,7 +493,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Hem gerçel hem tek olma koşulları birlikte çalışarak \(S_p(0)\)’ı sıfırladı ve \(S_p(1)\)’in yalnızca tek bir gerçel bilinmeyene (\(\Im\{S_p(1)\}\)) indirgenmesini sağladı!</div>
     </div>
 
-    <div class="step-item" data-step-title="Adım 3: Bant Sınırı (|k| > 1 için 0) ile Zaman Sinyalinin Formu">
+    <div class="step-item" data-step-title="Adım 3: Bant Sınırı (|k| >1 için 0) ile Zaman Sinyalinin Formu">
       <p>\(|k| &gt; 1\) için \(S_p(k) = 0\) ve \(S_p(0) = 0\) olduğundan seride yalnızca \(k = +1\) ve \(k = -1\) kalır! \(F = \frac{1}{T} = \frac{1}{2}\) olduğundan \(2\pi F t = \pi t\) olur. Ayrıca \(S_p(-1) = -S_p(1)\) kullanarak:</p>
       \[ s_p(t) = S_p(1) e^{j\pi t} + S_p(-1) e^{-j\pi t} = S_p(1)\bigl(e^{j\pi t} - e^{-j\pi t}\bigr) = S_p(1)\cdot\bigl(2j\sin(\pi t)\bigr) \]
       <p>\(S_p(1) = j\Im\{S_p(1)\}\) yerine konduğunda (\(j\cdot j = -1\)):</p>
@@ -516,7 +516,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (4 Koşulun Birebir Kontrolü)</div>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (4 Koşulun Birebir Kontrolü)</div>
     <p>\(s_p(t) = \pm\sqrt{2}\sin(\pi t)\) için: (1) Gerçel ✓. (2) \(\sin(-\pi t) = -\sin(\pi t)\), tek ✓. (3) Periyot \(T = \frac{2\pi}{\pi} = 2\), yalnız \(k=\pm 1\) mevcut ✓. (4) \(\sin^2(\pi t)\)’nin bir periyottaki ortalaması \(\frac{1}{2}\) olduğundan \((\pm\sqrt{2})^2 \cdot \frac{1}{2} = 2\cdot\frac{1}{2} = 1\) ✓!</p>
   </div>
 </article>
@@ -524,16 +524,16 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
 <!-- ==================== ÖZGÜN PRATİK KARTI KT-9 ==================== -->
 <div class="practice-card" id="pk3-9">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik Sorusu KT-9 (Soru Tipi KT-9 — 1’e 1 Pratik)</div>
+    <div class="practice-title">Özgün Pratik Sorusu KT-9 (Soru Tipi KT-9 — 1’e 1 Pratik)</div>
     <span class="badge purple">Kendi Başına Dene • 3 Kademeli İpucu</span>
   </div>
   <p><strong>Bölüm A:</strong> Gerçel değerli ve \(T = 6\) periyotlu bir \(s_p(t)\) sinyalinin tüm Fourier serisi katsayıları \(0\)’dır; yalnızca \(S_p(0) = 3\), \(S_p(1) = S_p^*(-1) = -1 + j\sqrt{3}\) ve \(S_p(2) = S_p^*(-2) = -2j\) sıfırdan farklıdır. (i) \(s_p(t)\)’yi kosinüs süperpozisyonu (Form 3.13) olarak yazınız. (ii) Parseval teoremiyle sinyalin ortalama gücünü \(L_s = \frac{1}{6}\int_{-3}^{3} s_p^2(t)\,dt\) hesaplayınız.<br />
   <strong>Bölüm B:</strong> Gerçel değerli, <strong>çift</strong>, \(T = 4\) periyotlu, \(S_p(0) = 0\), \(|k| &gt; 1\) için \(S_p(k) = 0\) ve \(\frac{1}{4}\int_{-2}^{2} s_p^2(t)\,dt = 8\) koşullarını sağlayan <strong>tüm</strong> sinyalleri bulunuz.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">🔧 İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara Kontrol Değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">Bölüm A’da önce \(F = \frac{1}{6}\) değerini yaz ve \(-1+j\sqrt{3}\) karmaşık sayısının <strong>II. kadranda</strong> (\(\Re &lt; 0, \Im &gt; 0\)) olduğuna dikkat et! Bölüm B’de “gerçel + çift” koşulunun \(S_p(k)\) üzerine hangi kısıtı getirdiğini (sanal kısmın sıfırlanması!) çıkar.</div>
   <div class="hint-panel" data-hint-panel="2">Bölüm A’da \(s_p(t) = S_p(0) + \sum_{k=1}^{2} 2|S_p(k)|\cos(2\pi k F t + \varphi_k)\) ve Parseval \(L_s = |S_p(0)|^2 + 2|S_p(1)|^2 + 2|S_p(2)|^2\) kullan. Bölüm B’de gerçel ve çift sinyalde \(S_p(1) = S_p(-1) \in \mathbb{R}\), dolayısıyla \(s_p(t) = 2S_p(1)\cos(\frac{\pi}{2}t)\) ve \(2S_p(1)^2 = 8\) çöz!</div>
@@ -567,7 +567,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
      Aufgabe 3.5 (a–g), Aufgabe 3.7 (a–e), Aufgabe 3.8
      ========================================================================== -->
 <div class="rezept-box" id="kt-10">
-  <div class="rezept-title">🧪 SORU TİPİ KT-10 (Aufgabe 3.5, 3.7, 3.8) — Periyodik Sinyallerin FR Katsayıları &amp; Özellik/Periyot Dönüşümleri Tarifi (Rezept)</div>
+  <div class="rezept-title">SORU TİPİ KT-10 (Aufgabe 3.5, 3.7, 3.8) — Periyodik Sinyallerin FR Katsayıları &amp; Özellik/Periyot Dönüşümleri Tarifi (Rezept)</div>
   <p><strong>Sınavda Nasıl Tanırsın?</strong> Periyodik bir dalga şeklinin grafiği (testere dişi, yamuk, asimetrik üçgen, Dirac dürtü dizisi, merdiven dikdörtgenler) ya da bir periyottaki formülü verilip \(S_p(k)\) soruluyorsa; veya bilinen \(s_p(t) \leftrightarrow S_p(k)\) sinyalinden kaydırma, aynalama, türev, zaman sıkıştırma veya yapay periyot \(T = N\) ile yeni \(G_p(k)\) isteniyorsa bu tarif kullanılır!</p>
   <ol>
     <li><strong>Adım 1 — Önce Periyodu \(T\) ve Temel Frekansı \(F = \frac{1}{T}\) Oku:</strong> Grafikte birbirini tekrar eden iki özdeş nokta arasındaki mesafeyi ölç. \(S_p(0) = \frac{1}{T}\int_T s_p(t)\,dt\) (bir periyottaki net alan bölü \(T\)) değerini baştan kenara yaz — bu hem \(k=0\) cevabı hem de tüm \(S_p(k)\) formülünün \(k\to 0\) sağlamasıdır!</li>
@@ -824,7 +824,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (7 Şıkkın Hepsinde \(k=0\) DC ve Simetri Kontrolü)</div>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (7 Şıkkın Hepsinde \(k=0\) DC ve Simetri Kontrolü)</div>
     <p><strong>a)</strong> Tek \(\to\) saf sanal, \(S_p(0)=0\) ✓. <strong>b)</strong> Çift \(\to\) gerçel, \(S_p(0)=\frac{1}{2}\) ✓. <strong>c)</strong> \(S_p(0)=1\) ✓. <strong>d)</strong> \(k=0\): \(\frac{1}{2}-1 = -\frac{1}{2} = \frac{1+(-2)}{2}\) (bir periyottaki net dürtü alanı bölü \(T=2\)) ✓! <strong>e)</strong> Tek \(\to\) saf sanal, \(S_p(0)=0\) ✓. <strong>f)</strong> \(S_p(0)=1\) ✓. <strong>g)</strong> \(S_p(0) = \frac{e-e^{-1}}{2} = \sinh(1) \approx 1{,}175\) (\(\frac{1}{2}\int_{-1}^1 e^{-t}dt = \frac{e - e^{-1}}{2}\)) ✓!</p>
   </div>
 </article>
@@ -904,7 +904,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (Birim ve Özel Değer Testi)</div>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (Birim ve Özel Değer Testi)</div>
     <p><strong>a)</strong> \(t_0 = 0 \implies G_p(k) = 2\cos(0)S_p(k) = 2S_p(k)\) ve \(g_p(t)=2s_p(t)\) ✓. <strong>d)</strong> \(s_p(t) = \cos(2\pi f_0 t)\) için \(s_p''(t) = -(2\pi f_0)^2\cos(2\pi f_0 t)\), \(k=\pm 1\) katsayısı \(-(2\pi f_0)^2 S_p(\pm 1)\) ✓. <strong>e)</strong> \(s_p(t) = \cos(2\pi f_0 t)\) için \(s_p(3t-1) = \cos(6\pi f_0 t - 2\pi f_0)\): frekans \(3f_0\), faz \(-2\pi f_0\) ✓!</p>
   </div>
 </article>
@@ -921,7 +921,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: Fiziksel Frekans Değişmez, Yalnızca Cetvelin Bölüntüsü İncelir!</div>
+    <div class="intuition-title">Sıfırdan Sezgi: Fiziksel Frekans Değişmez, Yalnızca Cetvelin Bölüntüsü İncelir!</div>
     <p>\(\cos(2\pi t)\) sinyalinin fiziksel enerjisi her zaman tam olarak \(f = +1\,\text{Hz}\) ve \(f = -1\,\text{Hz}\) frekanslarındadır. Periyodu \(T=1\) seçtiğimizde frekans cetvelimiz \(1\,\text{Hz}\) adımlarla gider (\(k = \pm 1\) noktası \(f = \pm 1\,\text{Hz}\)’e denk gelir). Periyodu \(T = N\) seçtiğimizde cetvelimiz artık \(F_N = \frac{1}{N}\,\text{Hz}\) gibi daha ince adımlarla gider; dolayısıyla aynı fiziksel frekansa (\(f = \pm 1\,\text{Hz}\)) ulaşmak için artık \(\tilde{k} = \pm N\) adım atmak gerekir ve aradaki tüm \(\tilde{k}\) adımları sıfır kalır!</p>
   </div>
 
@@ -960,7 +960,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (Parseval Güç Korunumu)</div>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (Parseval Güç Korunumu)</div>
     <p>Sinyalin ortalama gücü periyodu kaç seçtiğimize bağlı olamaz! \(T=1\) için \(\sum|S_p(k)|^2 = (\frac{1}{2})^2 + (\frac{1}{2})^2 = \frac{1}{2}\). \(T=N\) için \(\sum|\tilde{S}_p(\tilde{k})|^2 = |\tilde{S}_p(N)|^2 + |\tilde{S}_p(-N)|^2 = (\frac{1}{2})^2 + (\frac{1}{2})^2 = \frac{1}{2}\) — güç tam olarak korundu ✓!</p>
   </div>
 </article>
@@ -968,16 +968,16 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
 <!-- ==================== ÖZGÜN PRATİK KARTI KT-10 ==================== -->
 <div class="practice-card" id="pk3-10">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik Sorusu KT-10 (Soru Tipi KT-10 — 1’e 1 Pratik)</div>
+    <div class="practice-title">Özgün Pratik Sorusu KT-10 (Soru Tipi KT-10 — 1’e 1 Pratik)</div>
     <span class="badge purple">Kendi Başına Dene • 3 Kademeli İpucu</span>
   </div>
   <p><strong>Bölüm A:</strong> \(T = 4\) periyotlu bir \(s_p(t)\) sinyali, \([0, 4)\) temel periyodunda şu şekilde tanımlıdır: \(0 \le t &lt; 1\) için \(s_p(t) = 3\), \(2 \le t &lt; 3\) için \(s_p(t) = -1\), ve \([0,4)\) aralığının geri kalanında \(s_p(t) = 0\). Dirac tarağı + konvolüsyon yöntemiyle \(S_p(k)\) katsayılarını bulunuz.<br />
   <strong>Bölüm B:</strong> Bu sinyalden \(g_p(t) = \frac{d}{dt}\bigl[s_p\!\left(2t + \frac{1}{2}\right)\bigr]\) sinyali üretiliyor. \(g_p(t)\)’nin yeni periyodu \(T_1\), yeni temel frekansı \(F_1\) ve Fourier serisi katsayıları \(G_p(k)\) (\(S_p(k)\) cinsinden) nedir?</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">🔧 İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara Kontrol Değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">Bölüm A’da iki dikdörtgenin de genişliği \(1\): birincisinin merkezi \(t = \frac{1}{2}\) (yükseklik \(+3\)), ikincisinin merkezi \(t = \frac{5}{2}\) (yükseklik \(-1\)). Önce \(s_p(t) = \operatorname{rect}(t) * [3\delta(t-\frac{1}{2}) - \delta(t-\frac{5}{2})] * \sum_n \delta(t-4n)\) biçiminde yaz!</div>
   <div class="hint-panel" data-hint-panel="2">Bölüm A’da \(\operatorname{rect}(t)\fcorr\operatorname{si}(\pi f)\) ve \(\sum_n\delta(t-4n)\fcorr\frac{1}{4}\sum_k\delta(f-\frac{k}{4})\) kullan. Bölüm B’de \(s_p(2t+\frac{1}{2}) = \sum_k S_p(k) e^{j2\pi k F(2t+1/2)}\) yazıp \(t\)’ye göre türev al (türev yeni frekans olan \(2F\)’yi aşağı indirir: \(j2\pi k(2F)\)!).</div>
@@ -1008,7 +1008,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
      Aufgabe 3.6 (a–c), Aufgabe 3.12 (a–c)
      ========================================================================== -->
 <div class="rezept-box" id="kt-11">
-  <div class="rezept-title">🧪 SORU TİPİ KT-11 (Aufgabe 3.6, 3.12) — Periyodik Sinyallerin LTI Filtrelenmesi &amp; Spektral Çizgi İptali Tarifi (Rezept)</div>
+  <div class="rezept-title">SORU TİPİ KT-11 (Aufgabe 3.6, 3.12) — Periyodik Sinyallerin LTI Filtrelenmesi &amp; Spektral Çizgi İptali Tarifi (Rezept)</div>
   <p><strong>Sınavda Nasıl Tanırsın?</strong> Bir LTI sistemin dürtü yanıtı \(h(t)\) (örneğin \(e^{-4|t|}\) veya dikdörtgen pencere \(\varepsilon(t)-\varepsilon(t-2)\)) verilip, girişteki bir Dirac tarağı veya çizgi spektrumlu sinyalin çıkışındaki \(G_p(k)\) katsayıları ya da çıkışın <strong>periyodik olup olmadığı</strong> soruluyorsa bu tarif uygulanır!</p>
   <ol>
     <li><strong>Adım 1 — Önce Sistemin Transfer Fonksiyonunu \(H(f) = \mathcal{F}\{h(t)\}\) Bul:</strong>
@@ -1097,7 +1097,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (DC Kazanç Kontrolü: \(G_p(0) = S_p(0)\cdot H(0)\))</div>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (DC Kazanç Kontrolü: \(G_p(0) = S_p(0)\cdot H(0)\))</div>
     <p>\(H(0) = \frac{1}{2}\). <strong>a)</strong> \(S_p(0) = 1 \implies G_p(0) = 1\cdot\frac{1}{2} = \frac{1}{2}\); formül: \(\frac{2}{4+0} = \frac{1}{2}\) ✓. <strong>b)</strong> \(S_p(0) = 0 \implies G_p(0) = 0\) ✓. <strong>c)</strong> \(S_p(0) = \frac{1}{2}\) (yarı dolu kare dalga) \(\implies G_p(0) = \frac{1}{2}\cdot\frac{1}{2} = \frac{1}{4}\); formül: \(\frac{1}{4+0}\cdot\operatorname{si}(0) = \frac{1}{4}\) ✓!</p>
   </div>
 </article>
@@ -1119,7 +1119,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: İki Uyumsuz Saatten Birini Susturan Filtre!</div>
+    <div class="intuition-title">Sıfırdan Sezgi: İki Uyumsuz Saatten Birini Susturan Filtre!</div>
     <p>\(s(t) = e^{j2\pi\sqrt{3}t} + e^{j2\pi\cdot 5t}\), saniyede \(\sqrt{3} \approx 1{,}732\) tur dönen bir akrep ile saniyede \(5\) tur dönen ikinci bir akrebin toplamıdır. \(\sqrt{3}\) irrasyonel olduğu için bu iki akrep \(t=0\)’dan sonra <strong>asla</strong> aynı anda başlangıç konumuna dönemez — yani \(s(t)\) periyodik değildir! Ancak \(2\) saniye genişliğindeki dikdörtgen filtre \(h(t)\) öyle bir “çentik” oluşturur ki \(f = 5\,\text{Hz}\) bileşenini tam olarak sıfırlar (susturur)! Geriye tek başına dönen \(\sqrt{3}\,\text{Hz}\)’lik akrep kalır — o ise tek başına her \(T = \frac{1}{\sqrt{3}}\) saniyede bir mükemmel şekilde tekrarlanır!</p>
   </div>
 
@@ -1238,7 +1238,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
       <line x1="36" y1="256" x2="770" y2="256" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#k3-arr-312)" />
       <line x1="80" y1="268" x2="80" y2="208" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#k3-arr-312)" />
       <line x1="279.2" y1="256" x2="279.2" y2="216" stroke="var(--accent-green)" stroke-width="2.8" marker-end="url(#k3-arr-green)" />
-      <text x="290" y="226" font-size="10.5" font-weight="800" fill="var(--accent-green)">c·δ(f − √3)  (|c| ≈ 0,1804)</text>
+      <text x="290" y="226" font-size="10.5" font-weight="800" fill="var(--accent-green)">c·δ(f − √3) (|c| ≈ 0,1804)</text>
       <text x="279.2" y="269" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent-green)">√3</text>
       <text x="655" y="246" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">0 (f = 5 tamamen silindi!)</text>
       <text x="655" y="269" text-anchor="middle" font-size="9" fill="var(--text-muted)">5</text>
@@ -1247,7 +1247,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (Zaman Alanında Doğrudan İntegral Kontrolü)</div>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (Zaman Alanında Doğrudan İntegral Kontrolü)</div>
     <p>Zaman alanında da doğrulayalım: \(e^{j2\pi\cdot 5t} * h(t) = \int_0^2 e^{j10\pi(t-\tau)}\,d\tau = e^{j10\pi t}\int_0^2 e^{-j10\pi\tau}\,d\tau\). Üstel fonksiyon \([0,2]\) aralığında tam \(10\) tam periyot salındığı için integrali tam <strong>\(0\)</strong> çıkar! Buna karşılık \(e^{j2\pi\sqrt{3}t} * h(t)\) tam periyot sayısına denk gelmediğinden sıfır dışı bir sabit çarpanla \(c\,e^{j2\pi\sqrt{3}t}\) olarak çıkar ✓!</p>
   </div>
 </article>
@@ -1255,16 +1255,16 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
 <!-- ==================== ÖZGÜN PRATİK KARTI KT-11 ==================== -->
 <div class="practice-card" id="pk3-11">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik Sorusu KT-11 (Soru Tipi KT-11 — 1’e 1 Pratik)</div>
+    <div class="practice-title">Özgün Pratik Sorusu KT-11 (Soru Tipi KT-11 — 1’e 1 Pratik)</div>
     <span class="badge purple">Kendi Başına Dene • 3 Kademeli İpucu</span>
   </div>
   <p><strong>Bölüm A:</strong> Dürtü yanıtı \(h(t) = e^{-2|t|}\) olan bir LTI sisteme \(s_p(t) = \sum_{n=-\infty}^{\infty}\delta(t - 2n)\) periyodik Dirac tarağı uygulanıyor. Çıkış sinyalinin Fourier serisi katsayılarını \(G_p(k)\) ve temel frekansını \(F\) bulunuz.<br />
   <strong>Bölüm B:</strong> Fourier dönüşümü \(S(f) = \delta(f - \sqrt{2}) + \delta(f - 3)\) olan aperiyodik \(s(t)\) sinyali, dürtü yanıtı \(h(t) = \varepsilon(t) - \varepsilon(t - 1)\) olan LTI filtreden geçiriliyor. Çıkış \(g(t) = s(t) * h(t)\) periyodik midir? Periyodikse temel periyodunu \(T\) ve kapalı \(g(t)\) ifadesini yazınız.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">🔧 İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara Kontrol Değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">Bölüm A’da önce \(h(t)=e^{-2|t|}\)’nin FT’sini ve \(T=2\) periyotlu tarağın FT’sini ayrı ayrı yaz. Bölüm B’de \(h(t)=\operatorname{rect}(t - \frac{1}{2})\) olduğunu gör ve sıfır geçişlerinin \(f = \pm 1, \pm 2, \pm 3, \ldots\) tam sayılarında oluştuğuna dikkat et!</div>
   <div class="hint-panel" data-hint-panel="2">Bölüm A: \(e^{-a|t|} \fcorr \frac{2a}{a^2+(2\pi f)^2}\) ve \(\sum\delta(t-2n)\fcorr \frac{1}{2}\sum\delta(f-\frac{k}{2})\). Bölüm B: \(H(f) = \operatorname{si}(\pi f)e^{-j\pi f}\) yazıp \(f=3\) ve \(f=\sqrt{2}\) noktalarında ayrı ayrı değerlendir.</div>
@@ -1292,7 +1292,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
      Aufgabe 3.9, 3.10, 3.11, 3.13, 3.14 (a–j)
      ========================================================================== -->
 <div class="rezept-box" id="kt-12">
-  <div class="rezept-title">🧪 SORU TİPİ KT-12 (Aufgabe 3.9, 3.10, 3.11, 3.13, 3.14) — Fourier Dönüşümü (FT): Türev/İntegral Teoremi, Kausal Gerçel Kısım &amp; 10 Klasik FT Tarifi (Rezept)</div>
+  <div class="rezept-title">SORU TİPİ KT-12 (Aufgabe 3.9, 3.10, 3.11, 3.13, 3.14) — Fourier Dönüşümü (FT): Türev/İntegral Teoremi, Kausal Gerçel Kısım &amp; 10 Klasik FT Tarifi (Rezept)</div>
   <p><strong>Sınavda Nasıl Tanırsın?</strong> Aperiyodik veya parçalı tanımlı bir \(s(t)\) sinyalinin \(S(f)\) spektrumu (doğrudan integral, türev/integral özelliği veya dönüşüm tablosuyla) isteniyorsa; ya da gerçel + kausal bir sinyalin yalnızca \(\Re\{S(f)\}\) bilgisi verilip \(s(t)\) soruluyorsa bu 4 adımlı tarif uygulanır!</p>
   <ol>
     <li><strong>Araç 1 — Doğrudan İntegral &amp; Dirac Eleme:</strong> \(\delta(t - t_0) \fcorr e^{-j2\pi f t_0}\). Basamak türevi alırken işarete dikkat: \(\frac{d}{dt}\varepsilon(t - a) = +\delta(t - a)\), ancak \(\frac{d}{dt}\varepsilon(-a - t) = \mathbf{-\delta(t + a)}\) (zincir kuralındaki \(-1\) çarpanı!).</li>
@@ -1360,7 +1360,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (\(f = 0\) Net Alan Testi)</div>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (\(f = 0\) Net Alan Testi)</div>
     <p>\(S(0) = \int_{-\infty}^{\infty} s(t)\,dt\) olmalıdır. <strong>a)</strong> İki \(+1\) dürtüsünün toplam alanı \(1 + 1 = 2\); formül: \(2\cos(0) = 2\) ✓. <strong>b)</strong> \(-1\) ve \(+1\) dürtülerinin toplam alanı \(-1 + 1 = 0\); formül: \(-2j\sin(0) = 0\) ✓!</p>
   </div>
 </article>
@@ -1494,7 +1494,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (4 Farklı Yöntemin Örtüşmesi &amp; Birim Basamak Limiti)</div>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (4 Farklı Yöntemin Örtüşmesi &amp; Birim Basamak Limiti)</div>
     <p>Rampa genişliği \(T_0 \to 0\) limitinde \(\operatorname{si}(\pi T_0 f) \to 1\) olur ve \(S(f) \to \frac{1}{j2\pi f} + \frac{1}{2}\delta(f) = \mathcal{F}\{\varepsilon(t)\}\), \(G(f) \to \frac{1}{j2\pi f} = \mathcal{F}\{\frac{1}{2}\operatorname{sgn}(t)\}\) birim basamak ve işaret fonksiyonu dönüşümlerine kusursuzca indirgenir ✓!</p>
   </div>
 </article>
@@ -1567,7 +1567,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (\(f \to 0\) Alan ve Limit Kontrolü)</div>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (\(f \to 0\) Alan ve Limit Kontrolü)</div>
     <p>\(s(t)\) bir dik yamuktur: taban genişliği \(1\), kenar yükseklikleri \(\frac{1}{4}\) ve \(\frac{3}{4}\), dolayısıyla alanı \(S(0) = \frac{1/4 + 3/4}{2}\cdot 1 = \frac{1}{2}\). Formülümüzde \(f \to 0\) iken \(\frac{1}{2}\operatorname{si}(0) = \frac{1}{2}\); sanal kısımda ise Taylor açılımıyla \(\cos(x) - \frac{\sin x}{x} \approx (1 - \frac{x^2}{2}) - (1 - \frac{x^2}{6}) = -\frac{x^2}{3}\) olduğundan \(\frac{-x^2/3}{4x} = -\frac{x}{12} \to 0\)! Yani \(S(0) = \frac{1}{2} + j0\) tam tuttu ✓!</p>
   </div>
 </article>
@@ -1590,7 +1590,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: Kausal Sinyalde Çift Bileşen Neden Sinyalin Tamamını Ele Verir?</div>
+    <div class="intuition-title">Sıfırdan Sezgi: Kausal Sinyalde Çift Bileşen Neden Sinyalin Tamamını Ele Verir?</div>
     <p>Normalde bir sinyalin yalnızca çift bileşenini \(s_g(t) = \frac{s(t)+s(-t)}{2}\) bilmek \(s(t)\)’yi tek başına belirlemeye yetmez (tek bileşen bilinmiyordur). <strong>AMA</strong> sinyal kausalsa (\(t &lt; 0\) için \(s(t) = 0\)), herhangi bir pozitif \(t &gt; 0\) anında \(-t &lt; 0\) olduğundan \(s(-t) = 0\)’dır! Yani pozitif zamanda \(s_g(t) = \frac{s(t)+0}{2} = \frac{1}{2}s(t)\) olur — çift bileşeni \(2\) ile çarpıp negatif zamanı \(\varepsilon(t)\) ile kırptığında orijinal \(s(t)\)’nin tamamı ortaya çıkar!</p>
   </div>
 
@@ -1630,7 +1630,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (Geriye Doğru Çift Bileşen ve Spektrum Kontrolü)</div>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (Geriye Doğru Çift Bileşen ve Spektrum Kontrolü)</div>
     <p>\(s(t) = 2te^{-t}\varepsilon(t)\) için çift bileşen: \(t &gt; 0\)’da \(\frac{2te^{-t}+0}{2} = te^{-t}\); \(t &lt; 0\)’da \(\frac{0 + 2(-t)e^{-(-t)}}{2} = (-t)e^{t} = |t|e^{-|t|}\). Tüm \(t\) için \(s_g(t) = |t|e^{-|t|}\)! Ayrıca \(S(f) = \frac{2}{(1+j2\pi f)^2} = \frac{2[(1-4\pi^2 f^2) - j4\pi f]}{(1+4\pi^2 f^2)^2}\) olup gerçel kısmı \(\frac{2(1-4\pi^2 f^2)}{(1+4\pi^2 f^2)^2}\) gerçekten \(|t|e^{-|t|}\)’nin FT’sidir ✓!</p>
   </div>
 </article>
@@ -1745,7 +1745,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
       <span class="step-counter">Adım 1 / 10</span>
     </div>
 
-    <div class="step-item revealed" data-step-title="Adım 1 — Şık (a): s(t) = [e^(−at) cos(2πf₀t)] ε(t), a > 0">
+    <div class="step-item revealed" data-step-title="Adım 1 — Şık (a): s(t) = [e^(−at) cos(2πf₀t)] ε(t), a >0">
       <p>Sinyali iki bilinen fonksiyonun çarpımı olarak yazalım: \(s_1(t) = e^{-at}\varepsilon(t)\) ve \(s_2(t) = \cos(2\pi f_0 t)\). Tablo dönüşümleri:</p>
       \[ e^{-at}\varepsilon(t) \;\fcorr\; \frac{1}{a + j2\pi f}, \qquad \cos(2\pi f_0 t) \;\fcorr\; \frac{1}{2}\delta(f - f_0) + \frac{1}{2}\delta(f + f_0) \]
       <p>Zaman alanında çarpma \(\fcorr\) frekans alanında konvolüsyon (<span class="de-term" data-tr="Modülasyon teoremi: Zaman sinyalini kosinüsle çarpmak spektrumunu ±f₀ frekanslarına yarı genlikle kopyalar.">Modulationssatz</span>)! Dirac ile konvolüsyon fonksiyonu doğrudan kaydırır:</p>
@@ -1937,7 +1937,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (10 Dönüşümde Hızlı Değer &amp; Simetri Doğrulaması)</div>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (10 Dönüşümde Hızlı Değer &amp; Simetri Doğrulaması)</div>
     <p><strong>a)</strong> \(f_0 = 0 \implies S(f) = \frac{1}{a+j2\pi f}\) ✓. <strong>b)</strong> Tek &amp; gerçel \(\to\) saf sanal ve tek, \(S(0)=0\) ✓. <strong>c)</strong> \(S(0) = \operatorname{si}(-\pi) + 2\operatorname{si}(0) + \operatorname{si}(\pi) = 0 + 2 + 0 = 2 = \int_{-1}^{1}(1+\cos\pi t)\,dt\) ✓. <strong>d)</strong> \(f=0 \implies S(0) = \frac{1}{1-b} = \sum_{k=0}^\infty b^k\) ✓. <strong>f)</strong> \(f=\pm 1 \implies 1 + e^{\mp j2\pi} = 2\), \(|S(\pm 1)| = \frac{1}{\pi}\); \(f=\pm\frac{1}{2}\) ve \(f=\pm\frac{3}{2}\) sınırlarında \(1 + e^{\mp j\pi} = 0\) (sürekli!) ✓. <strong>i)</strong> \(f\to 0\) limitinde \(\int_0^1 (1-t^2)\,dt = \frac{2}{3}\) ✓. <strong>j)</strong> \(k=0\) ağırlığı \(1 = \frac{1}{2}\int_{-\infty}^\infty e^{-|t|}dt\) ✓!</p>
   </div>
 </article>
@@ -1945,7 +1945,7 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
 <!-- ==================== ÖZGÜN PRATİK KARTI KT-12 ==================== -->
 <div class="practice-card" id="pk3-12">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik Sorusu KT-12 (Soru Tipi KT-12 — 1’e 1 Pratik)</div>
+    <div class="practice-title">Özgün Pratik Sorusu KT-12 (Soru Tipi KT-12 — 1’e 1 Pratik)</div>
     <span class="badge purple">Kendi Başına Dene • 3 Kademeli İpucu</span>
   </div>
   <p><strong>Bölüm A (Türev Teoremiyle FT):</strong> Aşağıdaki kausal üçgen rampa darbesinin Fourier dönüşümünü \(S(f)\) türev özelliğini kullanarak bulunuz ve \(f \to 0\) limitiyle alan sağlamasını yapınız:
@@ -1953,9 +1953,9 @@ window.KGU_SECTIONS['sec-k-kap3'] = String.raw`
   <strong>Bölüm B (Gerçel &amp; Kausal Sinyal Kurtarma):</strong> Gerçel değerli ve kausal (\(t &lt; 0\) için \(0\)) bir \(x(t)\) sinyali için \(\int_{-\infty}^{\infty} \Re\{X(f)\}\,e^{j2\pi f t}\,df = 3\,e^{-2|t|}\) olduğu biliniyor. \(x(t)\) sinyalini tüm \(t \in \mathbb{R}\) için yazınız.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">🔧 İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara Kontrol Değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">Bölüm A’da grafiği soldan sağa tara: \(t=0\)’da sıçrama <strong>yok</strong> (\(0\to 0\)), \((0,2)\)’de eğim \(+1\), \(t=2\)’de ise \(+2\)’den \(0\)’a ani düşüş (\(-2\delta(t-2)\)) var! Bölüm B’de verilen integralin doğrudan \(x_g(t)\) çift bileşeni olduğunu gör.</div>
   <div class="hint-panel" data-hint-panel="2">Bölüm A’da \(\frac{d}{dt}s(t) = \operatorname{rect}\bigl(\frac{t-1}{2}\bigr) - 2\delta(t-2)\) yaz, FT al (\(j2\pi f\,S(f)\)) ve sonlu destekli olduğu için \(\delta(f)\) olmadan \(j2\pi f\)’ye böl! Bölüm B’de kausal &amp; gerçel sinyal için \(x(t) = 2x_g(t)\varepsilon(t)\) kuralını uygula.</div>

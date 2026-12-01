@@ -6,17 +6,17 @@ window.SECTIONS = window.SECTIONS || {};
 window.SECTIONS['sec-et3-v09-hilbert-stft'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">📘 V09 F.16–45 (Tam Kapsam)</span>
-    <span class="hero-tag">⚡ Sprung \(\varepsilon(t)\), Geschalteter Cos/Sin &amp; Signum</span>
-    <span class="hero-tag">🔀 Hilbert-Transformation &amp; Analytisches Signal</span>
-    <span class="hero-tag">🪟 STFT / Gabor &amp; Lab 9</span>
+    <span class="hero-tag">V09 F.16–45 (Tam Kapsam)</span>
+    <span class="hero-tag">Sprung \(\varepsilon(t)\), Geschalteter Cos/Sin &amp; Signum</span>
+    <span class="hero-tag">Hilbert-Transformation &amp; Analytisches Signal</span>
+    <span class="hero-tag">STFT / Gabor &amp; Lab 9</span>
   </div>
   <h1>V09: Basamak Spektrumu, Hilbert-Dönüşümü, Analitik Sinyal &amp; STFT</h1>
   <p>V08'de <span class="de-term" data-tr="Birim basamak fonksiyonu">Sprungfunktion</span> \(\varepsilon(t)\)'nin türevini alarak spektrumundaki DC terimini kaybettiğimizi görmüştük! Bu bölümde sıfırdan başlayarak \(\varepsilon(t)\)'nin eksiksiz Fourier dönüşümünü, anlık açılan sinüzoidlerin (<span class="de-term" data-tr="t=0'da anahtarlanan (başlatılan) kosinüs/sinüs">geschaltete Cosinus-/Sinusfunktionen</span>) spektrumlarını, nedensel sistemlerde gerçel ve sanal kısmı birbirine bağlayan <span class="de-term" data-tr="Nedensel sinyallerde spektrumun veya analitik sinyalin gerçel ve sanal kısımlarını 90° faz kaymasıyla bağlayan dönüşüm">Hilbert-Transformation</span>'ı, <span class="de-term" data-tr="Yalnızca pozitif frekans bileşenlerini taşıyan karmaşık analitik sinyal">Analytisches Signal</span> \(s_+(t)\)'yi ve zamanla değişen sinyaller için <span class="de-term" data-tr="Kısa Zamanlı Fourier Dönüşümü (Short-Time Fourier Transform)">Kurzzeit-Fourier-Transformation (STFT)</span> pencereleme yöntemlerini öğreneceğiz.</p>
 </div>
 
 <div class="callout">
-  <div class="callout-title">🌉 V07/V08 → V09 Hızlı Tekrar Köprüsü (V09 F.2–15 Özeti)</div>
+  <div class="callout-title">V07/V08 → V09 Hızlı Tekrar Köprüsü (V09 F.2–15 Özeti)</div>
   <p>V09'un ilk 15 slaytı bir önceki dersin temel yapı taşlarını özetler: (1) Karmaşık sinyallerde <span class="de-term" data-tr="Hermitik çift/tek ayrıştırma">gerade/ungerade Komponenten</span> \(s_{\text{g}}(t) = \frac{1}{2}[s(t)+s^*(-t)] \fcorr \operatorname{Re}\{S(f)\}\) ve \(s_{\text{u}}(t) = \frac{1}{2}[s(t)-s^*(-t)] \fcorr j\operatorname{Im}\{S(f)\}\); (2) Simetri/İkilik (Symmetrietheorem) \((3.68)–(3.70)\): \(s(t) \fcorr S(f) \implies S(t) \fcorr s(-f)\); (3) Zaman çarpımı \(\leftrightarrow\) frekans konvolüsyonu \((3.75)\); (4) \(\operatorname{rect}(t/T) \fcorr |T|\operatorname{si}(\pi T f)\), \(\cos(2\pi F t) \fcorr \frac{1}{2}[\delta(f+F)+\delta(f-F)]\), \(\sin(2\pi F t) \fcorr \frac{j}{2}[\delta(f+F)-\delta(f-F)]\); (5) Dirac tarağı \(\Sha(t) = \sum \delta(t-kT) \fcorr \frac{1}{|T|}\sum\delta(f-kF)\) ve türev hilesiyle \(\varepsilon(t) \fcorr \frac{1}{j2\pi f} + c\,\delta(f)\) \((3.99)\) — şimdi o gizemli \(c\) sabitini bulmakla başlıyoruz!</p>
 </div>
 
@@ -30,7 +30,7 @@ window.SECTIONS['sec-et3-v09-hilbert-stft'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <strong>🧠 10 Saniyede Sezgi — \(\varepsilon(t)\)'nin İçindeki Gizli \(1/2\) Sabiti Nereden Geliyor?:</strong> Türev almak (\(\frac{d}{dt}\varepsilon(t) = \delta(t)\)) bir sinyalin sabit (<span class="de-term" data-tr="Doğru akım / ortalama değer bileşeni">Gleichanteil</span>) yüksekliğini siler; çünkü \(\varepsilon(t) + b\)'nin türevi de \(\delta(t)\)'dir! Bunu kurtarmak için \(\varepsilon(t)\)'yi <strong>çift</strong> ve <strong>tek</strong> parçalara böleriz: \(t > 0\)'da \(1\), \(t < 0\)'da \(0\) olan bir basamağın ortalaması (çift parçası) her yerde <strong>\(\frac{1}{2}\)</strong>'dir! Sabit \(\frac{1}{2}\)'nin Fourier dönüşümü de tam \(\frac{1}{2}\delta(f)\)'dir!
+    <strong>10 Saniyede Sezgi — \(\varepsilon(t)\)'nin İçindeki Gizli \(1/2\) Sabiti Nereden Geliyor?:</strong> Türev almak (\(\frac{d}{dt}\varepsilon(t) = \delta(t)\)) bir sinyalin sabit (<span class="de-term" data-tr="Doğru akım / ortalama değer bileşeni">Gleichanteil</span>) yüksekliğini siler; çünkü \(\varepsilon(t) + b\)'nin türevi de \(\delta(t)\)'dir! Bunu kurtarmak için \(\varepsilon(t)\)'yi <strong>çift</strong> ve <strong>tek</strong> parçalara böleriz: \(t > 0\)'da \(1\), \(t < 0\)'da \(0\) olan bir basamağın ortalaması (çift parçası) her yerde <strong>\(\frac{1}{2}\)</strong>'dir! Sabit \(\frac{1}{2}\)'nin Fourier dönüşümü de tam \(\frac{1}{2}\delta(f)\)'dir!
   </div>
 
   <div class="stepper">
@@ -130,7 +130,7 @@ window.SECTIONS['sec-et3-v09-hilbert-stft'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <strong>🧠 10 Saniyede Sezgi:</strong> Basamak fonksiyonunun spektrumu \(S_\varepsilon(f) = \frac{1}{2}\delta(f) + \frac{1}{j2\pi f}\) artık elimizde olduğuna göre, herhangi bir sinyali \(-\infty\)'dan \(t\)'ye integre etmek \(\varepsilon(t)\) ile katlamak (konvolüsyon) demektir! Peki işaretleme (<span class="de-term" data-tr="İşaret fonksiyonu: negatifte -1, pozitifte +1">Signum-Funktion</span>) \(\operatorname{sgn}(t)\) neden \(\varepsilon(t)\)'den daha temiz bir spektruma sahiptir? Çünkü \(\operatorname{sgn}(t) = 2\varepsilon(t) - 1\) yaptığımızda, \(+1\)'lik DC yüksekliği \(\varepsilon(t)\)'deki \(\frac{1}{2}\cdot 2 = 1\) DC yüksekliğini <strong>tamamen sıfırlar</strong> ve geriye sadece tekil \(-j\frac{1}{\pi f}\) kalır!
+    <strong>10 Saniyede Sezgi:</strong> Basamak fonksiyonunun spektrumu \(S_\varepsilon(f) = \frac{1}{2}\delta(f) + \frac{1}{j2\pi f}\) artık elimizde olduğuna göre, herhangi bir sinyali \(-\infty\)'dan \(t\)'ye integre etmek \(\varepsilon(t)\) ile katlamak (konvolüsyon) demektir! Peki işaretleme (<span class="de-term" data-tr="İşaret fonksiyonu: negatifte -1, pozitifte +1">Signum-Funktion</span>) \(\operatorname{sgn}(t)\) neden \(\varepsilon(t)\)'den daha temiz bir spektruma sahiptir? Çünkü \(\operatorname{sgn}(t) = 2\varepsilon(t) - 1\) yaptığımızda, \(+1\)'lik DC yüksekliği \(\varepsilon(t)\)'deki \(\frac{1}{2}\cdot 2 = 1\) DC yüksekliğini <strong>tamamen sıfırlar</strong> ve geriye sadece tekil \(-j\frac{1}{\pi f}\) kalır!
   </div>
 
   <div class="formula-card">
@@ -144,7 +144,7 @@ window.SECTIONS['sec-et3-v09-hilbert-stft'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <strong>🚨 V09 F.21 Profesör El Yazısı Uyarısı — "Kein Diracimpuls bei \(f = 0\) in \(S(f)\) erlaubt!"</strong>
+    <strong>V09 F.21 Profesör El Yazısı Uyarısı — "Kein Diracimpuls bei \(f = 0\) in \(S(f)\) erlaubt!"</strong>
     İntegral teoremi \((3.102)\)'yi kullanırken dikkat et: <strong>\(S(f)\) içinde \(f = 0\) noktasında bir Dirac dürtüsü olmamalıdır!</strong> Neden? Eğer \(s(t)\) içinde sabit (DC) bir terim \(c \fcorr c\delta(f)\) varsa, formüldeki \(S(0)\cdot\delta(f)\) çarpımı \(\delta(0)\cdot\delta(f)\) gibi matematiksel olarak tanımsız bir Dirac karesi üretir ve zaman alanında \(\int c\,dt = c\cdot t\) sonsuza ıraksadığı için klasik Fourier integrali mevcut değildir! (Sınavda her zaman \(s(t)\)'nin DC bileşensiz olup olmadığını kontrol et!)
   </div>
 </div>
@@ -159,7 +159,7 @@ window.SECTIONS['sec-et3-v09-hilbert-stft'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <strong>🧠 10 Saniyede Sezgi — Nedensellik Neden \(\operatorname{Re}\{S(f)\}\) ve \(\operatorname{Im}\{S(f)\}\)'yi Birbirine Kilitler?:</strong> Eğer bir \(s(t)\) sinyali veya dürtü yanıtı \(h(t)\) <strong>nedensel (kausal)</strong> ise (\(t < 0\)'da sıfır), onun çift parçası \(s_{\text{g}}(t) = \frac{1}{2}[s(t)+s(-t)]\) ile tek parçası \(s_{\text{u}}(t) = \frac{1}{2}[s(t)-s(-t)]\), \(t>0\)'da tamamen aynı, \(t<0\)'da ise birebir zıt işaretlidir! Yani iki parça arasında tek fark bir \(\operatorname{sgn}(t)\) çarpanıdır! Frekansa geçince zaman çarpımı olan \(\operatorname{sgn}(t)\), frekansta \(-j\frac{1}{\pi f}\) ile katlamaya (Hilbert dönüşümüne) dönüşür. Bu yüzden nedensel bir sistemin tek başına sadece gerçel kısmını biliyorsan, sanal kısmını (ve dolayısıyla fazını) sıfırdan hesaplayabilirsin!
+    <strong>10 Saniyede Sezgi — Nedensellik Neden \(\operatorname{Re}\{S(f)\}\) ve \(\operatorname{Im}\{S(f)\}\)'yi Birbirine Kilitler?:</strong> Eğer bir \(s(t)\) sinyali veya dürtü yanıtı \(h(t)\) <strong>nedensel (kausal)</strong> ise (\(t < 0\)'da sıfır), onun çift parçası \(s_{\text{g}}(t) = \frac{1}{2}[s(t)+s(-t)]\) ile tek parçası \(s_{\text{u}}(t) = \frac{1}{2}[s(t)-s(-t)]\), \(t>0\)'da tamamen aynı, \(t<0\)'da ise birebir zıt işaretlidir! Yani iki parça arasında tek fark bir \(\operatorname{sgn}(t)\) çarpanıdır! Frekansa geçince zaman çarpımı olan \(\operatorname{sgn}(t)\), frekansta \(-j\frac{1}{\pi f}\) ile katlamaya (Hilbert dönüşümüne) dönüşür. Bu yüzden nedensel bir sistemin tek başına sadece gerçel kısmını biliyorsan, sanal kısmını (ve dolayısıyla fazını) sıfırdan hesaplayabilirsin!
   </div>
 
   <div class="formula-card">
@@ -205,7 +205,7 @@ window.SECTIONS['sec-et3-v09-hilbert-stft'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <strong>🧠 10 Saniyede Sezgi — Analytisches Signal \(s_+(t)\) Neden Gereklidir?:</strong> Gerçel bir sinyalin spektrumunun negatif frekansları (\(f < 0\)), pozitif frekansların ayna kopyasından (\(S(-f)=S^*(f)\)) ibarettir; yani fazladan bilgi taşımaz! Negatif frekansları bıçak gibi kesip atmak için frekansta \(\varepsilon(f)\) ile çarparız: \(S_+(f) = S(f)\cdot\varepsilon(f)\). Zamanda ise bu işlem sinyale kendisinin \(90^\circ\) faz kaydırılmış hali olan Hilbert dönüşümünü sanal kısım olarak eklemekle aynıdır (\(s_+(t) = \frac{1}{2}s(t) + \frac{j}{2}s(t)*\frac{1}{\pi t}\))! Bu sayede anlık genlik (zarf) ve anlık frekansı kolayca çıkarır, haberleşmede tek yan bant (SSB) modülasyonu yaparız!
+    <strong>10 Saniyede Sezgi — Analytisches Signal \(s_+(t)\) Neden Gereklidir?:</strong> Gerçel bir sinyalin spektrumunun negatif frekansları (\(f < 0\)), pozitif frekansların ayna kopyasından (\(S(-f)=S^*(f)\)) ibarettir; yani fazladan bilgi taşımaz! Negatif frekansları bıçak gibi kesip atmak için frekansta \(\varepsilon(f)\) ile çarparız: \(S_+(f) = S(f)\cdot\varepsilon(f)\). Zamanda ise bu işlem sinyale kendisinin \(90^\circ\) faz kaydırılmış hali olan Hilbert dönüşümünü sanal kısım olarak eklemekle aynıdır (\(s_+(t) = \frac{1}{2}s(t) + \frac{j}{2}s(t)*\frac{1}{\pi t}\))! Bu sayede anlık genlik (zarf) ve anlık frekansı kolayca çıkarır, haberleşmede tek yan bant (SSB) modülasyonu yaparız!
   </div>
 
   <div class="formula-card">
@@ -294,7 +294,7 @@ window.SECTIONS['sec-et3-v09-hilbert-stft'] = String.raw`
     <div class="diagram-caption">V09 F.32 &amp; F.34: rect(t)'nin analitik sinyalinde t=±½ noktalarındaki logaritmik sonsuzluklar (sol) ve Hilbert transformatörünün sabit |H(f)|=1, φ(f)=−(π/2)sgn(f) Allpass karakteristiği (sağ).</div>
   </div>
 
-  <h3>📋 V09 F.37 — Tab. 3.4: Die 4 Arten der Signalzerlegung (4 Temel Sinyal Ayrıştırma Biçimi)</h3>
+  <h3>V09 F.37 — Tab. 3.4: Die 4 Arten der Signalzerlegung (4 Temel Sinyal Ayrıştırma Biçimi)</h3>
   <div class="table-wrap">
     <table class="compare-table">
       <thead>
@@ -350,7 +350,7 @@ window.SECTIONS['sec-et3-v09-hilbert-stft'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <strong>🧠 10 Saniyede Sezgi — Konuşma Sinyali Gibi Değişen Sinyallerde Tek Bir FT Yetmez!:</strong> Klasik Fourier dönüşümü tüm zamanı \((-\infty, +\infty)\) tek bir tencerede eritir; 2. saniyede hangi notanın çaldığını veya bir konuşmada <em>"a"</em>'dan <em>"s"</em> harfine geçildiğini göstermez (üstelik sonsuza dek süren sinyallerde integrali ıraksayabilir!). Çözüm: Sinyalin önüne zamanla kayan sonlu bir <strong>pencere fonksiyonu</strong> (<span class="de-term" data-tr="Pencere fonksiyonu (dikdörtgen, Hann, Gauss)">Fensterfunktion</span>) \(w(\tau - t)\) koyar, her \(t\) anındaki kısa dilimin spektrumunu alırız! Ancak fiziksel bir bedel öderiz: <strong>Zaman-Frekans Belirsizliği</strong> — pencere uzadıkça frekans keskinleşir ama zamandaki ani değişimler bulanıklaşır!
+    <strong>10 Saniyede Sezgi — Konuşma Sinyali Gibi Değişen Sinyallerde Tek Bir FT Yetmez!:</strong> Klasik Fourier dönüşümü tüm zamanı \((-\infty, +\infty)\) tek bir tencerede eritir; 2. saniyede hangi notanın çaldığını veya bir konuşmada <em>"a"</em>'dan <em>"s"</em> harfine geçildiğini göstermez (üstelik sonsuza dek süren sinyallerde integrali ıraksayabilir!). Çözüm: Sinyalin önüne zamanla kayan sonlu bir <strong>pencere fonksiyonu</strong> (<span class="de-term" data-tr="Pencere fonksiyonu (dikdörtgen, Hann, Gauss)">Fensterfunktion</span>) \(w(\tau - t)\) koyar, her \(t\) anındaki kısa dilimin spektrumunu alırız! Ancak fiziksel bir bedel öderiz: <strong>Zaman-Frekans Belirsizliği</strong> — pencere uzadıkça frekans keskinleşir ama zamandaki ani değişimler bulanıklaşır!
   </div>
 
   <div class="formula-card">
@@ -372,7 +372,7 @@ window.SECTIONS['sec-et3-v09-hilbert-stft'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <strong>🚨 V09 F.43 Kritik Sınav Tuzağı — Tam Geri Çatım (<span class="de-term" data-tr="Ayrık pencere dizisinden sinyali geri oluşturma">Rekonstruktion</span>) &amp; Gauß Yasağı!</strong>
+    <strong>V09 F.43 Kritik Sınav Tuzağı — Tam Geri Çatım (<span class="de-term" data-tr="Ayrık pencere dizisinden sinyali geri oluşturma">Rekonstruktion</span>) &amp; Gauß Yasağı!</strong>
     Ayrık zaman kaydırmaları \(t = nT\) ile tam geri çatım şu sabit toplam (<span class="de-term" data-tr="Sabit üst üste ekleme koşulu (COLA)">konstante Überlappung</span>) koşulunu gerektirir:
     \[ \sum_{n=-\infty}^{\infty} w(\tau - nT) = c \quad\Longrightarrow\quad s(\tau) = \frac{1}{c}\sum_{n=-\infty}^{\infty} s^{\text{T}}(\tau, nT), \qquad S(f) = \frac{1}{c}\sum_{n=-\infty}^{\infty} S^{\text{T}}(f, nT) \qquad (3.116)–(3.118) \]
     <ul>
@@ -382,7 +382,7 @@ window.SECTIONS['sec-et3-v09-hilbert-stft'] = String.raw`
     </ul>
   </div>
 
-  <h3>🧪 Lab 9: İnteraktif STFT Pencereleme &amp; Hilbert Dönüşümü Laboratuvarı</h3>
+  <h3>Lab 9: İnteraktif STFT Pencereleme &amp; Hilbert Dönüşümü Laboratuvarı</h3>
   <p>Aşağıdaki laboratuvarda Pencere Türü (<code>Rect</code>, <code>Hann</code>, <code>Gauß</code>) ile pencere genişliği \(T_0\)'ı değiştirerek ana lob / yan kulakçık ödünleşimini gör veya Hilbert moduna geçip <code>cos ↔ sin</code> ve <code>rect(t) → s₊(t)</code> davranışını canlı incele:</p>
   <div id="lab-stft-hilbert" class="lab-mount"></div>
 
@@ -398,17 +398,17 @@ window.SECTIONS['sec-et3-v09-hilbert-stft'] = String.raw`
 window.SECTIONS['sec-et3-v10-pn-sampling'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">📘 V10 F.2, F.12–54 (Tam Kapsam)</span>
-    <span class="hero-tag">📐 PN-Diagramm → Fourier Bode &amp; Allpass</span>
-    <span class="hero-tag">📡 Abtasttheorem, Aliasing &amp; \(F_1 = R/2\)</span>
-    <span class="hero-tag">🧪 Lab 10 İnteraktif Örnekleme &amp; Aliasing</span>
+    <span class="hero-tag">V10 F.2, F.12–54 (Tam Kapsam)</span>
+    <span class="hero-tag">PN-Diagramm → Fourier Bode &amp; Allpass</span>
+    <span class="hero-tag">Abtasttheorem, Aliasing &amp; \(F_1 = R/2\)</span>
+    <span class="hero-tag">Lab 10 İnteraktif Örnekleme &amp; Aliasing</span>
   </div>
   <h1>V10: PN-Bode Çizimi, Örnekleme Teoremi, Aliasing &amp; Ayrık Konvolüsyon</h1>
   <p>Bu derste sürekli zaman ile dijital dünya arasındaki en büyük köprüyü kuruyoruz! İlk yarıda Laplace <span class="de-term" data-tr="Kutup-sıfır diyagramı">Pol-Nullstellen-Diagramm (PN-Diagramm)</span> üzerindeki kutup ve sıfırlardan doğrudan vektör boyu ve açısıyla genlik/faz (<span class="de-term" data-tr="Bode diyagramı: logaritmik genlik ve faz eğrisi">Bode-Diagramm</span>) grafiği okumayı öğreniyoruz. İkinci yarıda (<span class="de-term" data-tr="Bölüm 4: Ayrık zamanlı sinyaller ve sistemler">Kapitel 4</span>) bir analog sinyali bilgi kaybetmeden nasıl örnekleyeceğimizi (<span class="de-term" data-tr="Shannon/Nyquist örnekleme teoremi">Abtasttheorem</span>), hız yetersiz kaldığında oluşan hayalet frekansları (<span class="de-term" data-tr="Frekansta örtüşme / sahte frekans oluşumu">Aliasing</span>) ve band sınırlı sistemlerde konvolüsyonun neden basit toplamaya dönüştüğünü adım adım ispatlıyoruz.</p>
 </div>
 
 <div class="trap-box" style="border-left-color:var(--rwth-blue);background:var(--rwth-blue-light)">
-  <strong>🏛️ V10 F.2 Resmi LSK (Übungsklausur) Sınav Bilgileri — 14.01.2027:</strong>
+  <strong>V10 F.2 Resmi LSK (Übungsklausur) Sınav Bilgileri — 14.01.2027:</strong>
   <ul>
     <li><strong>Format &amp; Tarih:</strong> Yüz yüze <strong>Dynexite Präsenz</strong> ara sınavı — <strong>Perşembe (Donnerstag), 14.01.2027</strong> (Kayıt: 12.11.2026 – 13.12.2026 RWTHonline üzerinden).</li>
     <li><strong>Kapsam:</strong> Ders ve alıştırmalardaki <strong>Kapitel 1–4</strong> konuları (= <strong>V01–V12</strong>, bu platformdaki 22 modülün tamamı %100 kapsar!).</li>
@@ -417,7 +417,7 @@ window.SECTIONS['sec-et3-v10-pn-sampling'] = String.raw`
 </div>
 
 <div class="callout">
-  <div class="callout-title">🌉 V09 → V10 Hızlı Tekrar Köprüsü (V10 F.3–11 Özeti)</div>
+  <div class="callout-title">V09 → V10 Hızlı Tekrar Köprüsü (V10 F.3–11 Özeti)</div>
   <p>V10'un F.3–11 slaytları doğrudan V09'da işlediğimiz 4 Sinyal Ayrıştırma Tablosunu (Tab. 3.4) ve STFT (Rechteck, Raised-Cosine/Hann, Gauß-Gabor pencereleri, \((3.113)–(3.118)\) ve konuşma spektrogramı) özetler. Şimdi V10'un tüm yeni konusu olan <strong>Laplace ↔ Fourier ilişkisi (F.12)</strong> ile başlıyoruz!</p>
 </div>
 
@@ -431,7 +431,7 @@ window.SECTIONS['sec-et3-v10-pn-sampling'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <strong>🧠 10 Saniyede Sezgi — Laplace Aslında Sadece Sönümlenmiş Bir Fourier Dönüşümüdür!:</strong> \(e^{2t}\varepsilon(t)\) gibi sonsuza patlayan bir sinyalin klasik Fourier dönüşümünü almaya çalışırsan integral patlar! Laplace'ın dahiyane fikri şudur: \(s(t)\)'yi önce \(e^{-\sigma t}\) üstel ağırlığıyla çarpıp bastır, <em>sonra</em> bildiğin Fourier dönüşümünü al! \(\sigma > 0\) seçersen sinyalin sağ tarafı (\(t \ge 0\)) bastırılır; \(\sigma < 0\) seçersen sol tarafı (\(t \le 0\)) bastırılır. Eğer \(\sigma = 0\) yani \(j2\pi f\)-ekseni zaten <span class="de-term" data-tr="Yakınsaklık bölgesi">Konvergenzbereich (KB)</span> içindeyse, Laplace ve Fourier dönüşümleri birebir aynı şeye dönüşür!
+    <strong>10 Saniyede Sezgi — Laplace Aslında Sadece Sönümlenmiş Bir Fourier Dönüşümüdür!:</strong> \(e^{2t}\varepsilon(t)\) gibi sonsuza patlayan bir sinyalin klasik Fourier dönüşümünü almaya çalışırsan integral patlar! Laplace'ın dahiyane fikri şudur: \(s(t)\)'yi önce \(e^{-\sigma t}\) üstel ağırlığıyla çarpıp bastır, <em>sonra</em> bildiğin Fourier dönüşümünü al! \(\sigma > 0\) seçersen sinyalin sağ tarafı (\(t \ge 0\)) bastırılır; \(\sigma < 0\) seçersen sol tarafı (\(t \le 0\)) bastırılır. Eğer \(\sigma = 0\) yani \(j2\pi f\)-ekseni zaten <span class="de-term" data-tr="Yakınsaklık bölgesi">Konvergenzbereich (KB)</span> içindeyse, Laplace ve Fourier dönüşümleri birebir aynı şeye dönüşür!
   </div>
 
   <div class="stepper">
@@ -464,7 +464,7 @@ window.SECTIONS['sec-et3-v10-pn-sampling'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <strong>🧠 10 Saniyede Sezgi — Vektör Uzunluğu Genliği, Vektör Açısı Fazı Belirler!:</strong> Kararlı bir sistemde \(p = j2\pi f\) doğrusu üzerinde yürüyen bir gözlemci düşün! Her sıfır noktasından \(p_{\text{N},q}\) ve her kutup noktasından \(p_{\text{P},r}\) gözlemciye birer ok (karmaşık vektör \(j2\pi f - p_{\text{N/P}}\)) çiz. Sadece cetvel ve açıölçerle: <strong>Genlik</strong> = sıfır oklarının boyları çarpımı / kutup oklarının boyları çarpımı! Eğer bir kutup \(j2\pi f\)-eksenine çok yakınsa, payda küçüleceği için o frekansta genlikte keskin bir <strong>rezonans tepesi</strong> fırlar; eksene yakın bir sıfır varsa o frekansta <strong>çentik (sıfırlama)</strong> oluşur!
+    <strong>10 Saniyede Sezgi — Vektör Uzunluğu Genliği, Vektör Açısı Fazı Belirler!:</strong> Kararlı bir sistemde \(p = j2\pi f\) doğrusu üzerinde yürüyen bir gözlemci düşün! Her sıfır noktasından \(p_{\text{N},q}\) ve her kutup noktasından \(p_{\text{P},r}\) gözlemciye birer ok (karmaşık vektör \(j2\pi f - p_{\text{N/P}}\)) çiz. Sadece cetvel ve açıölçerle: <strong>Genlik</strong> = sıfır oklarının boyları çarpımı / kutup oklarının boyları çarpımı! Eğer bir kutup \(j2\pi f\)-eksenine çok yakınsa, payda küçüleceği için o frekansta genlikte keskin bir <strong>rezonans tepesi</strong> fırlar; eksene yakın bir sıfır varsa o frekansta <strong>çentik (sıfırlama)</strong> oluşur!
   </div>
 
   <div class="formula-card">
@@ -490,7 +490,7 @@ window.SECTIONS['sec-et3-v10-pn-sampling'] = String.raw`
       <p>\(H(p) = \frac{\omega_0^2}{p^2 + 2\xi\omega_0 p + \omega_0^2}\), \(\omega_0 = \frac{1}{\sqrt{LC}}\), \(\xi = \frac{R}{2}\sqrt{\frac{C}{L}}\). \(\xi < 1\) için kutuplar \(\omega_0\) yarıçaplı çember üzerinde \(p_{\text{P},1/2} = -\xi\omega_0 \pm j\omega_0\sqrt{1-\xi^2}\) noktalarındadır.</p>
       <p>Sanal eksen \(2\pi f\), üst kutup olan \(+\omega_0\sqrt{1-\xi^2}\) yüksekliğinden geçerken kutup vektörünün boyu minimuma (yaklaşık \(\xi\omega_0\)) iner! Bu yüzden sönüm küçükken (\(\xi = 0{,}1,\; 0{,}2\)) genlikte çok büyük bir <strong>rezonans piki</strong> oluşur (\(\xi = 0{,}4\)'te pik daha yumuşaktır); faz ise kutup hizasında dikleşerek \(0 \to -\pi\) basamağı yapar (not: F.19–20 grafiklerinde Amerikan kaynaklardan alınan <code>s-plane</code> ve <code>ζ</code> = \(\xi\) gösterimi kullanılmıştır).</p>
       <div class="trap-box">
-        <strong>🚨 V10 F.18–20 Slayt Yazım Hatası Uyarısı:</strong>
+        <strong>V10 F.18–20 Slayt Yazım Hatası Uyarısı:</strong>
         Slayt F.18–20'de \(p = j2\pi f\) yerine koyulurken payda yanlışlıkla \((2\pi f)^2 + j2\xi\omega_0 2\pi f - \omega_0^2\) olarak yazılmıştır (tüm paydada eksik bir <code>−</code> işareti var!). Doğru yerine koyma \(p^2 = (j2\pi f)^2 = -(2\pi f)^2\) olduğundan:
         \[ H_{\text{doğru}}(f) = \frac{\omega_0^2}{-(2\pi f)^2 + j2\xi\omega_0(2\pi f) + \omega_0^2} \]
         Gerçek devrede DC frekansta (\(f=0\)) kondansatör açık devre olduğundan çıkış girişe eşittir: \(H(0) = \frac{\omega_0^2}{+\omega_0^2} = +1\) (slayt formülü hatalı şekilde \(-1\) verirdi!). Sınavda mutlaka <code>−(2πf)² + ω₀²</code> kullan!
@@ -587,9 +587,9 @@ window.SECTIONS['sec-et3-v10-pn-sampling'] = String.raw`
   </div>
 
   <div class="casio-tip">
-    <strong>🧮 Casio fx-991ES Plus ile Bode dB &amp; PN Açısı Hesabı:</strong>
+    <strong>Casio fx-991ES Plus ile Bode dB &amp; PN Açısı Hesabı:</strong>
     Sınavda <code>|H| = 1/√2</code> için <code>20 × log(1 ÷ √2)</code> tuşlayarak anında <code>-3.0103 dB</code> değerini, veya <code>MODE 2 (CMPLX)</code> içinde kutup/sıfır vektörü <code>-a + 2πf i</code> için <code>SHIFT 2 → 3 (r∠θ)</code> ile hem uzunluğu hem açıyı hatasız bulabilirsin!
-    <div style="margin-top:8px"><button class="btn-mini" type="button" onclick="openCasioScenario(8)">🧮 Casio'da Canlı Gör (#8: Bode dB &amp; PN Açıları)</button></div>
+    <div style="margin-top:8px"><button class="btn-mini" type="button" onclick="openCasioScenario(8)">Casio'da Canlı Gör (#8: Bode dB &amp; PN Açıları)</button></div>
   </div>
 </div>
 
@@ -603,10 +603,10 @@ window.SECTIONS['sec-et3-v10-pn-sampling'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <strong>🧠 10 Saniyede Sezgi — Örnekleme Neden Frekansta Kopyalar Doğurur?:</strong> Zamanda bir sinyali düzenli aralıklarla (\(nT\) noktalarında) kesip almak (<span class="de-term" data-tr="Zamanda ayrıklaştırma / örnekleme">Abtastung</span>), matematiksel olarak sinyali bir Dirac tarağı \(\sum \delta(t - nT)\) ile çarpmaktır. Zaman çarpımı = frekansta konvolüsyon olduğuna göre, orijinal spektrum \(S(f)\) her \(R = 1/T\) Hz aralıkta bir <strong>kopyalanır</strong>! Eğer \(R\) yeterince büyükse (\(R \ge 2f_{\text{g}}\)), kopyalar birbirine değmez ve ortadaki orijinal kopyayı ideal bir alçak geçiren filtreyle (<span class="de-term" data-tr="Alçak geçiren yeniden kurulum filtresi">Rekonstruktions-Tiefpass</span>) kesip orijinal analog sinyali <strong>%100 sıfır kayıpla</strong> geri alırsın!
+    <strong>10 Saniyede Sezgi — Örnekleme Neden Frekansta Kopyalar Doğurur?:</strong> Zamanda bir sinyali düzenli aralıklarla (\(nT\) noktalarında) kesip almak (<span class="de-term" data-tr="Zamanda ayrıklaştırma / örnekleme">Abtastung</span>), matematiksel olarak sinyali bir Dirac tarağı \(\sum \delta(t - nT)\) ile çarpmaktır. Zaman çarpımı = frekansta konvolüsyon olduğuna göre, orijinal spektrum \(S(f)\) her \(R = 1/T\) Hz aralıkta bir <strong>kopyalanır</strong>! Eğer \(R\) yeterince büyükse (\(R \ge 2f_{\text{g}}\)), kopyalar birbirine değmez ve ortadaki orijinal kopyayı ideal bir alçak geçiren filtreyle (<span class="de-term" data-tr="Alçak geçiren yeniden kurulum filtresi">Rekonstruktions-Tiefpass</span>) kesip orijinal analog sinyali <strong>%100 sıfır kayıpla</strong> geri alırsın!
   </div>
 
-  <h3>📊 V10 F.23 — 2×2 Sinyal Sınıflandırması (Analog → Dijital Dönüşüm Zinciri)</h3>
+  <h3>V10 F.23 — 2×2 Sinyal Sınıflandırması (Analog → Dijital Dönüşüm Zinciri)</h3>
   <div class="table-wrap">
     <table class="compare-table">
       <thead>
@@ -722,12 +722,12 @@ window.SECTIONS['sec-et3-v10-pn-sampling'] = String.raw`
 
     <div class="step-item" data-step-title="Kritik Tuzak (V10 F.40) &amp; LTI Davranışı (F.42–43)">
       <div class="trap-box">
-        <strong>🚨 1. Kritik Örnekleme Tuzağı — Tam \(F_1 = \frac{R}{2}\) (V10 F.40):</strong>
+        <strong>1. Kritik Örnekleme Tuzağı — Tam \(F_1 = \frac{R}{2}\) (V10 F.40):</strong>
         Bir kosinüsü <em>tam</em> yarım örnekleme hızında (\(F_1 = R/2\), yani periyot başına sadece 2 örnek!) ve keyfi bir \(\varphi\) fazıyla örnekleyelim: \(s(t) = \cos\left(2\pi\frac{R}{2}t + \varphi\right) \implies s(nT) = \cos(\pi n + \varphi) = (-1)^n \cos(\varphi)\).
         Sonuç: Hem faz kaybolur (geriye sadece \(\cos(\pi n)\) kalır) hem genlik \(|\cos\varphi|\) kadar küçülür! Hatta eğer \(\varphi = \pi/2\) yani \(\sin(\pi R t)\) ise <strong>\(s(nT) = 0\) (tüm örnekler SIFIR, sinyal tamamen yok olur!)</strong> — bu yüzden pratikte mutlaka keskin <strong>\(F_1 < R/2\)</strong> istenir!
       </div>
       <div class="trap-box">
-        <strong>🚨 2. Çok Sorulan Kavram Tuzağı — İdeal Örnekleme LTI mıdır? (V10 F.42–43):</strong>
+        <strong>2. Çok Sorulan Kavram Tuzağı — İdeal Örnekleme LTI mıdır? (V10 F.42–43):</strong>
         <ul>
           <li><strong>Tek başına ideal örnekleme:</strong> <em>"Operation der idealen Abtastung allein: <strong>Linear, aber ZEITVARIANT!</strong>"</em> (Girişi \(T/2\) kaydırırsan, örnekler tamamen başka yerlere düşer — çıkış sadece kaymaz!)</li>
           <li><strong>Alias'sız zincir (Tiefpass – Abtastung – id. Tiefpass · T):</strong> Eğer giriş öncesinde anti-aliasing filtresi \(f_{\text{g}} \le R/2\) konursa, tüm bu 3'lü zincir dışarıdan bakıldığında tek bir ideal alçak geçiren filtre gibi davranır = <strong>LTI-Verhalten!</strong></li>
@@ -755,7 +755,7 @@ window.SECTIONS['sec-et3-v10-pn-sampling'] = String.raw`
   </div>
 
   <details class="sol-box">
-    <summary>📝 V10 Sınav Pratiği: \(s(t) = \cos(2\pi\cdot 700t) + \sin(2\pi\cdot 500t)\) Sinyali \(R = 1000\,\text{Hz}\) ile Örneklenirse Çıkış Nedir?</summary>
+    <summary>V10 Sınav Pratiği: \(s(t) = \cos(2\pi\cdot 700t) + \sin(2\pi\cdot 500t)\) Sinyali \(R = 1000\,\text{Hz}\) ile Örneklenirse Çıkış Nedir?</summary>
     <div class="sol-body">
       <ol>
         <li><strong>Bileşen 1 (\(F_1 = 700\,\text{Hz} > R/2 = 500\,\text{Hz}\)):</strong> En yakın kopya \(k = 1\): \(\tilde{F}_1 = |1000 - 700| = 300\,\text{Hz}\). Kosinüs çift simetrik olduğundan \(\cos(2\pi\cdot 700 n / 1000) = \cos(1{,}4\pi n) = \cos(0{,}6\pi n) = \cos(2\pi\cdot 300 n / 1000) \implies\) yeniden kurulan terim <strong>\(\cos(2\pi\cdot 300 t)\)</strong>!</li>
@@ -765,7 +765,7 @@ window.SECTIONS['sec-et3-v10-pn-sampling'] = String.raw`
     </div>
   </details>
 
-  <h3>🧪 Lab 10: İnteraktif Örnekleme Teoremi &amp; Aliasing Simülatörü</h3>
+  <h3>Lab 10: İnteraktif Örnekleme Teoremi &amp; Aliasing Simülatörü</h3>
   <p>Aşağıdaki simülatörde sinyal frekansı \(F_1\)'i, örnekleme hızı \(R\)'yi ve başlangıç fazı \(\varphi\)'yi sürükle (veya <code>3R/4</code> / <code>R/2</code> hazır ayarlarına tıkla) — zaman alanında örneklerden geçen sahte hayalet dalgayı (\(\tilde{F}_1\)) ve frekans alanında \([-R/2, R/2]\) temel bandına sızan kopyaları anlık izle:</p>
   <div id="lab-sampling-aliasing" class="lab-mount"></div>
 

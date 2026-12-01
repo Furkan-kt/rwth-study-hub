@@ -3,10 +3,10 @@ window.UEBUNG_SECTIONS = window.UEBUNG_SECTIONS || {};
 window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">🚀 Sıfırdan z-Transformation Köprüsü</span>
-    <span class="hero-tag">📘 Kapitel 4B • Aufgabe 4.14 – 4.27 (14 Tam Çözüm)</span>
-    <span class="hero-tag">🎯 5 Soru Tipi (ST 21–25) • 5 Özgün Pratik</span>
-    <span class="hero-tag">📄 Kitap S. 17–21 &amp; S. 60–66 (PDF s. 23–27 &amp; 66–72)</span>
+    <span class="hero-tag">Sıfırdan z-Transformation Köprüsü</span>
+    <span class="hero-tag">Kapitel 4B • Aufgabe 4.14 – 4.27 (14 Tam Çözüm)</span>
+    <span class="hero-tag">5 Soru Tipi (ST 21–25) • 5 Özgün Pratik</span>
+    <span class="hero-tag">Kitap S. 17–21 &amp; S. 60–66 (PDF s. 23–27 &amp; 66–72)</span>
   </div>
   <h1>Kapitel 4B — Sıfırdan z-Transformation, Ayrık Türevleyici, Bandpass Örnekleme &amp; DFT</h1>
   <p><strong>ET3</strong> (<em>Grundgebiete der Elektrotechnik 3 — Elektrik Mühendisliğinin Temelleri 3</em>) alıştırma kitabının (<strong>IENT</strong> — <em>Institut für Nachrichtentechnik / İletişim Tekniği Enstitüsü</em>, Ausgabe 2025) son 14 sorusunu (<strong>Aufgabe 4.14 – 4.27</strong>) sıfır ön bilgiyle, hiçbir cebirsel adımı atlamadan çözüyoruz. <strong>Vorlesung</strong> (ders anlatımı) V01–V12’de henüz <strong>z-Transformation</strong> görmemiş olsan bile, hemen aşağıdaki <em>Hızlı Başlangıç Rehberi</em> sayesinde <strong>DTFT</strong> (<em>Discrete-Time Fourier Transform / Zeitdiskrete Fourier-Transformation</em> — Ayrık Zamanlı Fourier Dönüşümü), <strong>KB / ROC</strong> (<em>Konvergenzbereich / Region of Convergence</em> — Yakınsama Bölgesi), <strong>PBZ</strong> (<em>Partialbruchzerlegung</em> — Basit Kesirlere Ayırma), <strong>IIR</strong> (<em>Infinite Impulse Response</em> — Sonsuz Dürtü Yanıtlı Filtre), <strong>FIR</strong> (<em>Finite Impulse Response</em> — Sonlu Dürtü Yanıtlı Filtre), <strong>LSI</strong> (<em>Linear Shift-Invariant / Linear Verschiebungsinvariant</em> — Doğrusal ve Kaydırmayla Değişmeyen Sistem), <strong>BP</strong> (<em>Bandpass</em> — Bant Geçiren Filtre) ve <strong>DFT</strong> (<em>Diskrete Fourier-Transformation</em> — Ayrık Fourier Dönüşümü) kavramlarını en baştan inşa ederek <strong>LSK</strong> (<em>Lernstandskontrolle</em> — Ara Öğrenme Düzeyi Kontrolü) ve <strong>Klausur</strong> (dönem sonu sınavı) için tam hâkimiyet kazanacaksın.</p>
@@ -14,7 +14,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
 
 <!-- QUICK SUB-JUMP BAR -->
 <nav class="sub-jump" aria-label="Kapitel 4B Hızlı Atlama">
-  <a href="#z-bridge">🚀 z-Transf. Başlangıç</a>
+  <a href="#z-bridge">z-Transf. Başlangıç</a>
   <a href="#st-21">ST 21</a>
   <a href="#a4-14">4.14</a>
   <a href="#a4-15">4.15</a>
@@ -41,11 +41,11 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
      ====================================================================== -->
 <div id="z-bridge" class="zbridge-hero">
   <div class="tag-row">
-    <span class="hero-tag">🧩 Vorlesung V01–V12 → Übung 4.14–4.24 Köprüsü</span>
-    <span class="hero-tag">📚 RWTH IENT Tabelle 4.3 Referansı</span>
-    <span class="hero-tag">⭕ Birim Çember |z| = 1 = DTFT!</span>
+    <span class="hero-tag">Vorlesung V01–V12 → Übung 4.14–4.24 Köprüsü</span>
+    <span class="hero-tag">RWTH IENT Tabelle 4.3 Referansı</span>
+    <span class="hero-tag">Birim Çember |z| = 1 = DTFT!</span>
   </div>
-  <h2>🚀 Sıfırdan z-Transformation Hızlı Başlangıç Rehberi</h2>
+  <h2>Sıfırdan z-Transformation Hızlı Başlangıç Rehberi</h2>
   <p>Ders videolarında V01–V12 boyunca sürekli zamanda <strong>Laplace-Transformation</strong>’ı (\(p = \sigma + j2\pi f\)) ve ayrık zamanda <strong>DTFT</strong>’yi (\(S_a(f) = \sum s(n)e^{-j2\pi f n}\)) gördün; ancak <strong>Aufgabe 4.14–4.24</strong> doğrudan <strong>z-Transformation</strong> kullanıyor. Hiç endişelenme: <em>z-Transformation</em>, sürekli zamandaki Laplace dönüşümünün ayrık zamandaki birebir ikizidir! Şimdi tüm yapıyı sıfırdan, en küçük tuğlasına kadar kuruyoruz.</p>
 </div>
 
@@ -59,7 +59,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Günlük Hayattan Sezgi: Büyüyen Bir Diziyi Frenlemek!</div>
+    <div class="intuition-title">Günlük Hayattan Sezgi: Büyüyen Bir Diziyi Frenlemek!</div>
     <p>Elinde her adımda ikiye katlanan bir dizi olsun: \(s(n) = 2^n\varepsilon(n) = \{1, 2, 4, 8, 16, \dots\}\). Bu dizinin <strong>DTFT</strong> (<em>Zeitdiskrete Fourier-Transformation</em> — Ayrık Zamanlı Fourier Dönüşümü) toplamını yazmaya kalkarsan \(\sum_{n=0}^{\infty} 2^n e^{-j2\pi f n}\) elde edersin. Burada \(|e^{-j2\pi f n}| = 1\) olduğundan terimler küçülmez, aksine \(2^n \to \infty\) şeklinde patlar ve toplam sonsuza gider!</p>
     <p>Peki ne yapabiliriz? Tıpkı sürekli zamanda <strong>Fourier</strong>’den <strong>Laplace</strong>’a geçerken sinyali sönümlemek için \(e^{-\sigma t}\) ile çarptığımız gibi, burada da diziyi pozitif bir reel sayının kuvvetiyle, yani <strong>\(r^{-n}\)</strong> (\(r > 0\)) ile çarpıp frenleyelim! Örneğin \(r = 3\) seçersek \((2/3)^n\) hızla sıfıra iner ve toplam sonlu bir sayıya yakınsar! İşte \(r^{-n}\) ile \(e^{-j2\pi f n}\) çarpanlarını tek bir kompleks sayıda birleştirdiğimizde karşımıza <strong>\(z\)</strong> değişkeni çıkar:</p>
   </div>
@@ -70,7 +70,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="callout success">
-    <div class="callout-title">💎 Altın Bağlantı: Birim Çember (\(|z| = 1\)) Üzerinde z-Transformation = DTFT!</div>
+    <div class="callout-title">Altın Bağlantı: Birim Çember (\(|z| = 1\)) Üzerinde z-Transformation = DTFT!</div>
     <p>Yukarıdaki tanımda \(r = 1\) seçersek, yani kompleks \(z\)-düzleminde yarıçapı \(1\) olan <span class="de-term" data-tr="Birim çember: Kompleks z-düzleminde orijine uzaklığı tam 1 olan çember (|z| = 1)">Einheitskreis</span> (birim çember) üzerinde gezersek \(z = 1 \cdot e^{j2\pi f} = e^{j2\pi f}\) olur. Bunu \(S(z)\) formülüne yerleştirdiğimizde:</p>
     \[ \left.S(z)\right|_{z = e^{j2\pi f}} = \sum_{n=-\infty}^{\infty} s(n)\,\left(e^{j2\pi f}\right)^{-n} = \sum_{n=-\infty}^{\infty} s(n)\,e^{-j2\pi f n} = S_a(f) \quad (\text{DTFT!}) \]
     <p>Aynı ilişki sürekli Laplace değişkeni \(p = \sigma + j2\pi f\) ile de kurulur: \(T = 1\) normalize örnekleme aralığında \(z = e^{p} = e^{\sigma}\cdot e^{j2\pi f}\), yani <strong>\(r = e^{\sigma}\)</strong>! Dolayısıyla:</p>
@@ -201,7 +201,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">🚨 KRİTİK KLAUSUR-TİPP: Aynı \(S(z)\), Farklı KB → Tamamen Farklı Zaman Dizisi!</div>
+    <div class="trap-title">KRİTİK KLAUSUR-TİPP: Aynı \(S(z)\), Farklı KB → Tamamen Farklı Zaman Dizisi!</div>
     <p>Yukarıdaki iki kutuya dikkatle bak: <strong>\(\frac{1}{1 - a z^{-1}}\)</strong> ifadesi tek başına belirsizdir! Eğer yanında <strong>\(|z| > |a|\)</strong> yazıyorsa zaman dizisi sağ yanlı <strong>\(+a^n\varepsilon(n)\)</strong>; eğer yanında <strong>\(|z| < |a|\)</strong> yazıyorsa zaman dizisi sol yanlı <strong>\(-a^n\varepsilon(-n-1)\)</strong> olur (başındaki <strong>eksi işaretini</strong> ve <strong>\(\varepsilon(-n-1)\)</strong> kaymasını asla unutma!). İşte <em>Aufgabe 4.16</em> ve <em>Aufgabe 4.17</em> tamamen bu ilke üzerine kuruludur.</p>
   </div>
 
@@ -226,7 +226,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
 
   <h3>0.4 Dairesel KB (Konvergenzbereich) İçin 5 Altın Kural + Kausalite &amp; Kararlılık</h3>
   <div class="rezept-box">
-    <div class="rezept-title">📌 RWTH IENT 5 Dairesel KB Kuralı (Aufgabe 4.16b’de Birebir Sorulur!)</div>
+    <div class="rezept-title">RWTH IENT 5 Dairesel KB Kuralı (Aufgabe 4.16b’de Birebir Sorulur!)</div>
     <ol>
       <li><strong>KB asla kutup içermez:</strong> Yakınsama bölgesi daima orijin (\(z = 0\)) merkezli daire, halka veya dış çember bölgesidir ve sınırları yalnızca kutup çemberleri (veya \(0, \infty\)) olabilir; sıfırlar KB’yi sınırlamaz.</li>
       <li><strong>Sonlu süreli (<em>zeitbegrenzt</em>) dizi:</strong> \(s(n)\) yalnızca sonlu sayıda \(n\)’de sıfırdan farklıysa, KB tüm \(z\)-düzlemidir — en fazla \(z = 0\) (negatif \(z\) üsleri varsa) ve/veya \(z = \infty\) (pozitif \(z\) üsleri varsa) hariç tutulur.</li>
@@ -247,7 +247,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
      Aufgabe 4.14, 4.15, 4.16, 4.18 + Özgün Pratik Kartı 21
      ====================================================================== -->
 <div class="rezept-box" id="st-21">
-  <div class="rezept-title">🧪 SORU TİPİ 21 (Aufgabe 4.14, 4.15, 4.16, 4.18) — Çözüm Tarifi (Rezept): z-Dönüşümü, Kutup-Sıfır Diyagramı (PN), Dairesel KB/ROC &amp; DTFT Varlığı</div>
+  <div class="rezept-title">SORU TİPİ 21 (Aufgabe 4.14, 4.15, 4.16, 4.18) — Çözüm Tarifi (Rezept): z-Dönüşümü, Kutup-Sıfır Diyagramı (PN), Dairesel KB/ROC &amp; DTFT Varlığı</div>
   <p><strong>Sınavda nasıl tanırsın?</strong> Soruda bir zaman-ayrık dizinin (<span class="de-term" data-tr="Zaman-ayrık sinyal: Yalnızca tam sayı n adımlarında tanımlı değerler dizisi">zeitdiskretes Signal</span>) \(S(z)\) <strong>z-Dönüşümü</strong> (<span class="de-term" data-tr="z-Dönüşümü: Ayrık zaman dizisini kompleks z-düzlemine taşıyan güç serisi dönüşümü">z-Transformation</span>), kompleks \(z\)-düzleminde <strong>PN</strong> (<em>Pol-Nullstellen-Diagramm</em> — Kutup-Sıfır Diyagramı) çizimi, dairesel <strong>KB</strong> (<em>Konvergenzbereich</em> — Yakınsama Bölgesi) / <strong>ROC</strong> (<em>Region of Convergence</em> — Yakınsama Bölgesi) tespiti veya <strong>DTFT</strong> (<em>Discrete-Time Fourier Transform / Zeitdiskrete Fourier-Transformation</em> — Ayrık Zamanlı Fourier Dönüşümü) varlığı soruluyorsa şu 5 adımlı şablonu uygula:</p>
   <ol>
     <li><strong>Tanımı veya Tablo 4.3 Çiftlerini Uygula:</strong> Sonlu sayıda \(\delta(n - k)\) darbesi varsa doğrudan \(S(z) = \sum_{n=-\infty}^{\infty} s(n)\,z^{-n}\) tanımını aç (her \(\delta(n - k)\) terimi doğrudan \(z^{-k}\) olur!). Üstel terimler \(a^n \varepsilon(n)\) varsa doğrusallıkla her terimi \(\frac{1}{1 - a z^{-1}}\) (\(|z| > |a|\)) biçiminde yaz ve ayrı KB’lerin <strong>kesişimini</strong> (\(\cap\)) al.</li>
@@ -261,7 +261,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">📋 Soru Tipi 21 Sembol ve Terim Tablosu (Aufgabe 4.14, 4.15, 4.16, 4.18)</div>
+      <div class="card-title">Soru Tipi 21 Sembol ve Terim Tablosu (Aufgabe 4.14, 4.15, 4.16, 4.18)</div>
       <div style="font-size:13px;color:var(--text-muted)">Bu gruptaki her formülde geçen sembollerin orijinal Almanca/İngilizce adları, Türkçe anlamları ve SI (Système International d’Unités — Uluslararası Birim Sistemi) birimleri</div>
     </div>
     <span class="page-ref">Sıfır Ön Bilgi • Semboller</span>
@@ -303,7 +303,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: 3 Eşit Adımlı Ortalama Alıcı ve Birim Çemberin "Sıfır" Durakları</div>
+    <div class="intuition-title">Sıfırdan Sezgi: 3 Eşit Adımlı Ortalama Alıcı ve Birim Çemberin "Sıfır"Durakları</div>
     <p>Bu dizi sadece üç noktada \(1\) değerini alır: \(n = -1\), \(n = 0\) ve \(n = +1\) (diğer tüm tam sayılarda \(0\)). Yani \(s(n) = \{\dots, 0, \mathbf{1}, \mathbf{1}, \mathbf{1}, 0, \dots\}\). Bir sinyale \(f = \frac{1}{3}\) frekanslı bir dalga uyguladığında, ardışık üç örnek birim çember etrafında tam \(120^\circ\) (\(2\pi/3\)) arayla dizilmiş üç eşit vektör oluşturur — tıpkı bir Mercedes yıldızının üç kolu gibi! Bu üç vektörü topladığında birbirlerini <strong>tamamen yok edip \(0\)</strong> verirler. İşte \(f_{\text{N1}} = \frac{1}{3}\) ve \(f_{\text{N2}} = \frac{2}{3}\) sıfırlarının fiziksel nedeni budur!</p>
   </div>
 
@@ -485,12 +485,12 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p><strong>DC</strong> (<em>Direct Current / Gleichanteil</em> — sıfır frekans, \(f = 0\), yani \(z = e^{j0} = 1\)) noktasında spektrum değeri, dizinin tüm elemanlarının toplamına eşit olmalıdır: \(\sum s(n) = 1 + 1 + 1 = 3\). Hem \(S_{\text{a}}(0) = 1 + 2\cos(0) = 3\) hem de \(S(1) = \frac{1^2 + 1 + 1}{1} = 3\) tam tutuyor ✓! Nyquist frekansında (\(f = \frac{1}{2}\), yani \(z = e^{j\pi} = -1\)) ise almaşık toplam \(1 - 1 + 1\) değil, \(s(-1)(-1)^{-1} + s(0)(1) + s(1)(-1)^1 = -1 + 1 - 1 = -1\) olur; \(S(-1) = \frac{1 - 1 + 1}{-1} = -1\) ve \(S_{\text{a}}(1/2) = 1 - 2 = -1\) ✓!</p>
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): \(z = 0\) Kutbunu Unutma ve Açı–Frekans Dönüşümüne Dikkat!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): \(z = 0\) Kutbunu Unutma ve Açı–Frekans Dönüşümüne Dikkat!</div>
     <p>1) \(S(z) = z + 1 + z^{-1}\) yazıp bırakırsan \(z_{\text{P}} = 0\) kutbunu görmeyebilirsin! Mutlaka \(\frac{z^2 + z + 1}{z}\) ortak kesrine çevir.<br />
     2) \(z\)-düzlemindeki açı \(\varphi = \frac{2\pi}{3}\) <em>radyan</em> cinsindendir; normalize frekans \(f\) ise \(\varphi = 2\pi f \implies f = \frac{\varphi}{2\pi} = \frac{1}{3}\) olur — sınavda \(2\pi\)’ye bölmeyi unutma!</p>
   </div>
@@ -513,7 +513,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: İki Ayrı Fren Sınırından Hangisi Daha Katı?</div>
+    <div class="intuition-title">Sıfırdan Sezgi: İki Ayrı Fren Sınırından Hangisi Daha Katı?</div>
     <p>Elinde iki sönümlenen dizinin farkı var: biri her adımda \(\frac{1}{3}\)’üne, diğeri \(\frac{1}{2}\)’sine düşüyor. Toplamın sonlu kalabilmesi için <strong>her iki</strong> geometrik seri aynı anda yakınsamalıdır! Birinci seri \(|z| > \frac{1}{3}\) ister, ikinci seri \(|z| > \frac{1}{2}\) ister. Örneğin \(|z| = 0{,}4\) seçersen birinci seri yakınsar ama ikinci seri patlar! İkisinin de aynı anda mutlu olduğu bölge, daha büyük yarıçapın dışı olan <strong>kesişim bölgesi \(|z| > \frac{1}{2}\)</strong> olur.</p>
   </div>
 
@@ -621,9 +621,9 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
       <text x="638" y="66" text-anchor="middle" font-size="12" font-weight="800" fill="var(--rwth-blue)">Özet Kontrol Paneli</text>
       <line x1="532" y1="75" x2="744" y2="75" stroke="var(--border)" stroke-width="1"/>
       <text x="534" y="98" font-size="11" font-weight="700" fill="var(--accent-red)">× Kutuplar (Pole):</text>
-      <text x="544" y="115" font-size="11" fill="var(--text)">z_P1 = 1/3,   z_P2 = 1/2</text>
+      <text x="544" y="115" font-size="11" fill="var(--text)">z_P1 = 1/3, z_P2 = 1/2</text>
       <text x="534" y="140" font-size="11" font-weight="700" fill="var(--rwth-blue)">○ Sıfırlar (Nullstellen):</text>
-      <text x="544" y="157" font-size="11" fill="var(--text)">z_N1 = 0,   z_N2 = 3/2</text>
+      <text x="544" y="157" font-size="11" fill="var(--text)">z_N1 = 0, z_N2 = 3/2</text>
       <text x="534" y="182" font-size="11" font-weight="700" fill="var(--accent-green)">● Yakınsama Bölgesi:</text>
       <text x="544" y="199" font-size="11" font-weight="800" fill="var(--accent-green)">KB: |z| &gt; 1/2 (Sağ yanlı)</text>
       <text x="534" y="224" font-size="10" fill="var(--text-muted)">Not: z_N2 = 3/2 KB içinde</text>
@@ -633,13 +633,13 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung) — Başlangıç Değeri &amp; DC Toplamı!</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung) — Başlangıç Değeri &amp; DC Toplamı!</div>
     <p>1) <strong>Başlangıç Değer Teoremi (<span class="de-term" data-tr="Başlangıç değer teoremi: Kausal dizide n=0 değeri z sonsuza giderken S(z) limitine eşittir">Anfangswertsatz</span>):</strong> Kausal dizi için \(s(0) = \lim_{z \to \infty} S(z)\). Doğrudan diziden: \(s(0) = 7\cdot 1 - 6\cdot 1 = 1\). Formülden: \(\lim_{z\to\infty}\frac{z(z - 3/2)}{(z - 1/3)(z - 1/2)} = \frac{1}{1} = 1\) ✓!<br />
     2) <strong>\(z = 1\) (DC toplamı) kontrolü:</strong> \(|z|=1\) KB içinde olduğundan \(S(1) = \sum_{n=0}^\infty s(n)\) olmalıdır. Doğrudan iki geometrik seri: \(\frac{7}{1 - 1/3} - \frac{6}{1 - 1/2} = \frac{7}{2/3} - \frac{6}{1/2} = \frac{21}{2} - 12 = -\frac{3}{2}\). Formülden: \(S(1) = \frac{1\cdot(1 - 3/2)}{(1 - 1/3)(1 - 1/2)} = \frac{-1/2}{(2/3)(1/2)} = -\frac{3}{2}\) ✓!</p>
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): Paydaki Ortak \(z\) Sıfırını ve KB Kesişimini Kaçırma!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): Paydaki Ortak \(z\) Sıfırını ve KB Kesişimini Kaçırma!</div>
     <p>1) \(S(z) = \frac{7}{1 - \frac{1}{3}z^{-1}} - \frac{6}{1 - \frac{1}{2}z^{-1}}\) ifadesini \(z^{-1}\) cinsinden ortak paydada toplarsan \(S(z) = \frac{1 - \frac{3}{2}z^{-1}}{(1-\frac{1}{3}z^{-1})(1-\frac{1}{2}z^{-1})}\) çıkar; buradan yalnızca \(z_{\text{N2}} = \frac{3}{2}\) görünür ve <strong>\(z_{\text{N1}} = 0\) sıfırı unutulur</strong>! Pay ve paydayı \(z^2\) ile çarpmak zorunlu!<br />
     2) İki KB’nin birleşimini (\(|z| > \frac{1}{3}\)) değil, her zaman <strong>kesişimini</strong> (\(|z| > \frac{1}{2}\)) al!</p>
   </div>
@@ -663,7 +663,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: İki Kutup Çemberi Kompleks Düzlemi Bir Hedef Tahtası Gibi 3 Bölgeye Böler!</div>
+    <div class="intuition-title">Sıfırdan Sezgi: İki Kutup Çemberi Kompleks Düzlemi Bir Hedef Tahtası Gibi 3 Bölgeye Böler!</div>
     <p>Orijin merkezli bir hedef tahtası düşün: biri \(r_1 = \frac{1}{3}\) yarıçapında küçük bir çember (kutup 1), diğeri \(r_2 = 2\) yarıçapında büyük bir çember (kutup 2). Yakınsama bölgesi kutup çemberlerinden asla geçemeyeceği için düzlem tam <strong>3 yasaksız alana</strong> bölünür: (1) Büyük çemberin dışı (\(|z| > 2\)), (2) Küçük çemberin içi (\(|z| < \frac{1}{3}\)), (3) İki çemberin arasındaki halka (\(\frac{1}{3} < |z| < 2\)). Peki birim çember (\(|z| = 1\)) bu üç alanın hangisinin içine düşer? \(1\) sayısı \(\frac{1}{3}\) ile \(2\) arasında olduğu için yalnızca <strong>ortadaki halkada</strong>!</p>
   </div>
 
@@ -801,12 +801,12 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>Zaman bölgesinden düşünelim: \(S(z)\)'nin iki kutbu \(\frac{1}{3}\) ve \(2\)’dir. \(\left(\frac{1}{3}\right)^n\) yalnızca sağa (\(n \ge 0\)) doğru sönümlenir; \(2^n\) ise yalnızca sola (\(n \le -1\), yani \(2^{-1}=\frac{1}{2}, 2^{-2}=\frac{1}{4},\dots\)) doğru sönümlenir! Dolayısıyla her iki yönde de sönümlenerek toplamı sonlu kalan (yani DTFT’si var olan) <strong>tek</strong> kombinasyon: \(\frac{1}{3}\) kutbunun sağ yanlı, \(2\) kutbunun sol yanlı olduğu çift yanlı \(s_3(n)\) dizisidir — tam da \(\frac{1}{3} < |z| < 2\) halkası ✓!</p>
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): Sıfır Katlılığını ve KB Sınır İşaretlerini (&lt; vs ≤) Atma!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): Sıfır Katlılığını ve KB Sınır İşaretlerini (&lt; vs ≤) Atma!</div>
     <p>1) Orijindeki sıfırın yanına <code>(2)</code> yazmazsan tek katlı sıfır çizmiş sayılır ve puan kaybedersin!<br />
     2) Yakınsama bölgesi daima <strong>açık</strong> eşitsizliklerle yazılır (\(\frac{1}{3} < |z| < 2\)); kutup çemberlerinin kendisi (\( |z| = \frac{1}{3}\) veya \(|z| = 2\)) asla KB’ye dâhil edilmez çünkü kutupta \(S(z) = \infty\) olur!</p>
   </div>
@@ -828,7 +828,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: Polinomun Her Terimi Zaman Eksenindeki Tek Bir Adresin Etiketidir!</div>
+    <div class="intuition-title">Sıfırdan Sezgi: Polinomun Her Terimi Zaman Eksenindeki Tek Bir Adresin Etiketidir!</div>
     <p>Karmaşık bir formüle ya da basit kesirlere ayırmaya hiç gerek yok! \(S(z) = \sum_{n=-\infty}^{\infty} s(n)\,z^{-n}\) tanımı sana şunu söyler: <em>"\(z^{-n}\) kuvvetinin önündeki katsayı, tam olarak \(n\) anındaki örnek değeridir!"</em> Yani \(z\)’nin üssündeki işareti <strong>ters çevirdiğinde</strong> doğrudan zaman indeksini (\(n\)) bulursun: \(z^{+2}\) demek \(n = -2\), \(z^0\) demek \(n = 0\), \(z^{-1}\) demek \(n = +1\) demektir!</p>
   </div>
 
@@ -928,12 +928,12 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>Bulduğumuz \(s(n) = 4\delta(n+2) + 2\delta(n) + 3\delta(n-1)\) dizisini tekrar ileri \(z\)-dönüşümüne sokalım: \(4 z^{-(-2)} + 2 z^{0} + 3 z^{-1} = 4z^2 + 2 + 3z^{-1}\) ✓! Ayrıca \(z = 1\) koyduğumuzda \(S(1) = 4 + 2 + 3 = 9\), ki bu da tüm darbe yüksekliklerinin toplamıdır (\(4 + 2 + 3 = 9\)) ✓!</p>
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): \(z^{+2}\) Terimini \(\delta(n - 2)\) Sanma!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): \(z^{+2}\) Terimini \(\delta(n - 2)\) Sanma!</div>
     <p>En sık yapılan işaret hatası \(4z^2 \to 4\delta(n - 2)\) yazmaktır — <strong>YANLIŞ!</strong> \(z\)-dönüşümündeki kuvvet \(z^{-n}\) olduğu için <strong>pozitif</strong> \(z\) üssü (\(z^{+k}\)) zaman ekseninde <strong>negatif</strong> \(n = -k\) anına, yani \(\delta(n + k)\) ifadesine karşılık gelir (gelecekten örnek alma = antikausal bileşen).</p>
   </div>
 </article>
@@ -941,7 +941,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
 <!-- ÖZGÜN PRATİK SORUSU 21 -->
 <div class="practice-card" id="st21-pratik">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik Sorusu 21 (Soru Tipi 21 — 1’e 1 Sınav Provası)</div>
+    <div class="practice-title">Özgün Pratik Sorusu 21 (Soru Tipi 21 — 1’e 1 Sınav Provası)</div>
     <span class="badge purple">z-Transformation • PN Diyagramı • 3 KB &amp; DTFT</span>
   </div>
   <p>Aufgabe 4.14, 4.15, 4.16 ve 4.18 becerilerinin tamamını tek bir mini sınavda test et:<br />
@@ -950,16 +950,16 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   <strong>c)</strong> \(Y(z) = 2z^3 - 5 + 7z^{-2}\) (\(0 < |z| < \infty\)) dönüşümüne karşılık gelen \(y(n)\) dizisini bulunuz.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">📐 İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara Kontrol Değerleri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değerleri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">(a) Önce iki terimi ayrı ayrı \(\frac{1}{1 - a z^{-1}}\) çiftiyle dönüştür, ayrı KB’lerin kesişimini al, sonra her iki kesri \(z\) ile genişletip ortak paydada topla! (b) Pay ve paydayı \(z^2\) ile çarpmayı unutma! (c) Her \(z^m\) kuvvetinde \(n = -m\) olduğunu yaz.</div>
   <div class="hint-panel" data-hint-panel="2">(a) \(a^n\varepsilon(n) \leftrightarrow \frac{z}{z - a}\) (\(|z| > |a|\)). (b) Birim çember \(|z| = 1\), KB’nin kesin içindeyse DTFT vardır! (c) \(\delta(n - k) \leftrightarrow z^{-k}\) (yani \(z^{+3} = z^{-(-3)} \leftrightarrow \delta(n + 3)\)).</div>
   <div class="hint-panel" data-hint-panel="3">Kontrol değerleri: (a) \(S(z) = \frac{z(z - 5/4)}{(z - 1/4)(z - 1/2)}\), KB: \(|z| > \frac{1}{2}\), başlangıç değeri \(s(0) = 4 - 3 = 1 = \lim_{z\to\infty} S(z)\). (b) 2-katlı sıfır \(z_{\text{N1,2}} = 0\); DTFT yalnızca \(\frac{1}{5} < |z| < 3\) için var. (c) \(y(-3) = 2,\, y(0) = -5,\, y(2) = 7\).</div>
 
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster (Pratik 21)</summary>
+    <summary>Adım Adım Tam Çözümü Göster (Pratik 21)</summary>
     <div class="sol-body">
       <p><strong>a)</strong> İki kausal üstel terimi ayrı ayrı dönüştürelim:</p>
       \[ S(z) = \underbrace{\frac{4}{1 - \frac{1}{4}z^{-1}}}_{|z| > \frac{1}{4}} - \underbrace{\frac{3}{1 - \frac{1}{2}z^{-1}}}_{|z| > \frac{1}{2}} \]
@@ -994,7 +994,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
      Aufgabe 4.17, 4.19, 4.20, 4.21 + Özgün Pratik Kartı 22
      ====================================================================== -->
 <div class="rezept-box" id="st-22">
-  <div class="rezept-title">🧪 SORU TİPİ 22 (Aufgabe 4.17, 4.19, 4.20, 4.21) — Çözüm Tarifi (Rezept): Ters z-Dönüşümü (PBZ — 3 Farklı KB) &amp; Fark Denklemi / IIR Blok Şemaları</div>
+  <div class="rezept-title">SORU TİPİ 22 (Aufgabe 4.17, 4.19, 4.20, 4.21) — Çözüm Tarifi (Rezept): Ters z-Dönüşümü (PBZ — 3 Farklı KB) &amp; Fark Denklemi / IIR Blok Şemaları</div>
   <p><strong>Sınavda nasıl tanırsın?</strong> Soruda rasyonel bir \(S(z)\) veya \(H(z)\)’den <strong>PBZ</strong> (<em>Partialbruchzerlegung</em> — Basit Kesirlere Ayırma) ile \(s(n)\)/\(h(n)\) bulma, aynı kesir için farklı <strong>KB</strong> (<em>Konvergenzbereich</em> — Yakınsama Bölgesi) aralıklarında ters dönüşüm yapma, paralel filtre devresi çizme, bir <strong>fark denkleminden</strong> (<span class="de-term" data-tr="Fark denklemi: Çıkış g(n) ile giriş s(n) ve gecikmeli değerleri arasındaki cebirsel bağıntı">Differenzengleichung</span>) veya <strong>IIR</strong> (<em>Infinite Impulse Response</em> — Sonsuz Dürtü Yanıtlı Filtre) blok şemasından \(H(z) = \frac{G(z)}{S(z)}\) türetip kausalite ve <strong>BIBO</strong> (<em>Bounded-Input Bounded-Output</em> — Sınırlı Girişe Sınırlı Çıkış) kararlılığı yargılama isteniyorsa bu 5 adımlı şablonu izle:</p>
   <ol>
     <li><strong>Fark Denkleminden veya Bloktan \(H(z)\) Çıkar:</strong>
@@ -1023,7 +1023,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">📋 Soru Tipi 22 Sembol ve Blok Elemanı Tablosu (Aufgabe 4.17, 4.19, 4.20, 4.21)</div>
+      <div class="card-title">Soru Tipi 22 Sembol ve Blok Elemanı Tablosu (Aufgabe 4.17, 4.19, 4.20, 4.21)</div>
       <div style="font-size:13px;color:var(--text-muted)">Fark denklemleri, IIR blok şemaları ve PBZ katsayılarında geçen tüm sembollerin tam tanımları</div>
     </div>
     <span class="page-ref">Sıfır Ön Bilgi • IIR &amp; PBZ</span>
@@ -1065,7 +1065,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: İki Ayrı Musluk (Kutup) — Her Biri Ya İleri Akar Ya Geri Akar!</div>
+    <div class="intuition-title">Sıfırdan Sezgi: İki Ayrı Musluk (Kutup) — Her Biri Ya İleri Akar Ya Geri Akar!</div>
     <p>PBZ yaptıktan sonra \(S(z)\) iki bağımsız basit kesre ayrılır: biri \(\frac{1}{4}\) kutuplu, diğeri \(\frac{1}{3}\) kutuplu. Her kutbun kendisine ait bir "yarıçap kapısı" vardır. Verilen KB halkası o kutbun <strong>dışındaysa</strong> ilgili parça geleceğe doğru (sağ yanlı: \(+a^n\varepsilon(n)\)) akar; KB halkası o kutbun <strong>içindeyse</strong> ilgili parça geçmişe doğru (sol yanlı: \(-a^n\varepsilon(-n-1)\)) akar! Yani (a), (b) ve (c) şıklarında PBZ’yi <strong>sadece 1 kez</strong> yapıp her iki musluğun yönünü KB’ye göre açıp kapatıyoruz!</p>
   </div>
 
@@ -1104,7 +1104,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İkinci dereceden paydayı iki tane birinci derece basit kesre (\(S_1(z)\) ve \(S_2(z)\)) ayırdık çünkü Tablo 4.3 yalnızca tek kutuplu \(\frac{1}{1 - a z^{-1}}\) yapılarını doğrudan zaman dizisine çevirir.</div>
     </div>
 
-    <div class="step-item" data-step-title="Adım 2 (a devam): KB = |z| > 1/3 için ters z-dönüşümü (Her iki parça sağ yanlı!)">
+    <div class="step-item" data-step-title="Adım 2 (a devam): KB = |z| >1/3 için ters z-dönüşümü (Her iki parça sağ yanlı!)">
       <p>Verilen KB: \(|z| > \frac{1}{3}\). İki kutbu bu bölgeyle tek tek karşılaştıralım:</p>
       <ul>
         <li>\(S_1(z)\) (kutup \(z_{\text{P1}} = \frac{1}{4}\)): \(|z| > \frac{1}{3} \implies |z| > \frac{1}{4}\) (kutbun <strong>dışı</strong>) \(\implies\) sağ yanlı: \(\;s_1(n) = \left(\frac{1}{4}\right)^n \varepsilon(n)\).</li>
@@ -1140,7 +1140,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Her iki kutup çemberinin de içinde kaldığımız için iki parça da negatif zaman tarafında (\(\varepsilon(-n - 1)\)) ve eksi işaretiyle ters dönüştürüldü.</div>
     </div>
 
-    <div class="step-item" data-step-title="Adım 5 (d): |z| > 1/3 için δ(n) girişinden s(n) üreten paralel IIR devresini kur">
+    <div class="step-item" data-step-title="Adım 5 (d): |z| >1/3 için δ(n) girişinden s(n) üreten paralel IIR devresini kur">
       <p>Girişe \(\delta(n)\) verdiğimizde çıkışta \(s(n) = h(n)\) elde etmek demek, transfer fonksiyonu \(H(z) = S(z)\) olan bir <strong>LSI</strong> filtre tasarlamak demektir! PBZ toplamı bize doğrudan <strong>paralel bağlı iki 1. derece IIR kolu</strong> verir:</p>
       \[ H(z) = \underbrace{\frac{1}{1 - \frac{1}{4}z^{-1}}}_{H_1(z) \;\to\; s_1(n)} + \underbrace{2 \cdot \frac{1}{1 - \frac{1}{3}z^{-1}}}_{H_2(z) \;\to\; s_2(n)} \]
       <ul>
@@ -1226,7 +1226,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
       <!-- Right Panel: 3 ROC Flip Summary -->
       <rect x="558" y="8" width="254" height="274" rx="11" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5"/>
       <text x="685" y="29" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent-purple)">a–c) KB Değişince Yönler Nasıl Döner?</text>
-      <text x="685" y="48" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Kutuplar: z_P1 = 1/4   &lt;   z_P2 = 1/3</text>
+      <text x="685" y="48" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Kutuplar: z_P1 = 1/4 &lt; z_P2 = 1/3</text>
 
       <rect x="572" y="60" width="226" height="62" rx="8" fill="var(--accent-green-bg)" stroke="var(--accent-green)" stroke-width="1.5"/>
       <text x="582" y="79" font-size="11" font-weight="800" fill="var(--accent-green)">a) |z| &gt; 1/3 (Kausal • Sağ Yanlı)</text>
@@ -1236,24 +1236,24 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
       <rect x="572" y="132" width="226" height="62" rx="8" fill="var(--accent-amber-bg)" stroke="var(--accent-amber)" stroke-width="1.5"/>
       <text x="582" y="151" font-size="11" font-weight="800" fill="var(--accent-amber)">b) 1/4 &lt; |z| &lt; 1/3 (Çift Yanlı)</text>
       <text x="582" y="168" font-size="10.5" fill="var(--text)">• z_P1=1/4 dışı → +(1/4)ⁿ ε(n)</text>
-      <text x="582" y="184" font-size="10.5" font-weight="700" fill="var(--accent-red)">• z_P2=1/3 içi  → −2(1/3)ⁿ ε(−n−1)</text>
+      <text x="582" y="184" font-size="10.5" font-weight="700" fill="var(--accent-red)">• z_P2=1/3 içi → −2(1/3)ⁿ ε(−n−1)</text>
 
       <rect x="572" y="204" width="226" height="64" rx="8" fill="var(--accent-red-bg)" stroke="var(--accent-red)" stroke-width="1.5"/>
       <text x="582" y="223" font-size="11" font-weight="800" fill="var(--accent-red)">c) |z| &lt; 1/4 (Antikausal • Sol Yanlı)</text>
-      <text x="582" y="240" font-size="10.5" font-weight="700" fill="var(--accent-red)">• z_P1=1/4 içi  → −(1/4)ⁿ ε(−n−1)</text>
-      <text x="582" y="256" font-size="10.5" font-weight="700" fill="var(--accent-red)">• z_P2=1/3 içi  → −2(1/3)ⁿ ε(−n−1)</text>
+      <text x="582" y="240" font-size="10.5" font-weight="700" fill="var(--accent-red)">• z_P1=1/4 içi → −(1/4)ⁿ ε(−n−1)</text>
+      <text x="582" y="256" font-size="10.5" font-weight="700" fill="var(--accent-red)">• z_P2=1/3 içi → −2(1/3)ⁿ ε(−n−1)</text>
     </svg>
     <div class="diagram-caption">Şekil 5 (Aufgabe 4.17): Solda \(|z| > \frac{1}{3}\) için paralel bağlı 2 adet 1. derece IIR döngüsünden oluşan üreteç devresi (Kitap S. 61); sağda aynı PBZ’nin 3 farklı KB’de ürettiği 3 zaman dizisi.</div>
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung) — İlk Değer &amp; Kararlılık</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung) — İlk Değer &amp; Kararlılık</div>
     <p>1) <strong>(a) şıkkı için \(n = 0\) ve \(n = 1\) kontrolü:</strong> \(s(0) = 1 + 2 = 3\) ve \(s(1) = \frac{1}{4} + \frac{2}{3} = \frac{3 + 8}{12} = \frac{11}{12}\). Şimdi \(S(z)\)’yi uzun bölmeyle veya \(z \to \infty\) limiti ile kontrol edelim: \(\lim_{z\to\infty} S(z) = \frac{3}{1\cdot 1} = 3 = s(0)\) ✓! İkinci terim kontrolü: \(S(z) = \frac{3 - \frac{5}{6}z^{-1}}{1 - \frac{7}{12}z^{-1} + \frac{1}{12}z^{-2}} = 3 + \left(3\cdot\frac{7}{12} - \frac{5}{6}\right)z^{-1} + \dots = 3 + \left(\frac{21}{12} - \frac{10}{12}\right)z^{-1} = 3 + \frac{11}{12}z^{-1} + \dots \implies s(1) = \frac{11}{12}\) ✓!<br />
     2) <strong>Hangisinde DTFT vardır?</strong> Birim çember \(|z| = 1\) yalnızca (a) şıkkındaki \(|z| > \frac{1}{3}\) bölgesinin içindedir; (b) ve (c)’de \(n \to -\infty\) giderken \(3^{|n|}\) ve \(4^{|n|}\) sonsuza patladığı için DTFT yoktur!</p>
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): Sol Yanlı Dönüşümde 2 Ölümcül Hata!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): Sol Yanlı Dönüşümde 2 Ölümcül Hata!</div>
     <p>1) Sol yanlı dönüşümde \(\varepsilon(-n)\) değil <strong>\(\varepsilon(-n - 1)\)</strong> yazılır! Çünkü \(n = 0\) noktası sağ yanlı seriye aittir; sol yanlı seri \(n = -1, -2, -3, \dots\) üzerinden gider.<br />
     2) Başındaki <strong>eksi işaretini (\(-\))</strong> unutma! \(\frac{2}{1 - \frac{1}{3}z^{-1}}\) (\(|z| < \frac{1}{3}\)) ifadesinin tersi \(+2\left(\frac{1}{3}\right)^n \varepsilon(-n-1)\) değil, <strong>\(-2\left(\frac{1}{3}\right)^n \varepsilon(-n-1)\)</strong> olur!<br />
     3) (d) şıkkında alt koldaki \(2\) kazanç bloğunu geri besleme döngüsünün <em>içine</em> koyma! Geri besleme kolu \(2\) bloğundan <strong>önce</strong> alınmalıdır, yoksa kutup \(\frac{1}{3}\) değil \(\frac{2}{3}\) olur!</p>
@@ -1277,7 +1277,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: Bir Önceki Çıkışı Sürekli 2 ile Çarpan Bir Geri Besleme Patlar mı?</div>
+    <div class="intuition-title">Sıfırdan Sezgi: Bir Önceki Çıkışı Sürekli 2 ile Çarpan Bir Geri Besleme Patlar mı?</div>
     <p>Fark denklemini \(g(n) = 2\,g(n - 1) + s(n) + 2\,s(n - 2)\) biçiminde oku! Girişe sadece tek bir \(1\) darbesi verip sonra girişi kapatsan bile çıkış her saat vuruşunda önceki değerini <strong>2 ile çarpıyor</strong>: \(1 \to 2 \to 6 \to 12 \to 24 \to 48 \to \dots \to \infty\)! İşte bu fiziksel patlamanın \(z\)-düzlemindeki fotoğrafı, birim çemberin dışına taşan <strong>\(z_{\text{P2}} = 2\)</strong> kutbudur!</p>
   </div>
 
@@ -1379,12 +1379,12 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung) — Aufgabe 4.12 ile Birebir Bağlantı!</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung) — Aufgabe 4.12 ile Birebir Bağlantı!</div>
     <p>Kapitel 4A’da (Aufgabe 4.12) bu aynı fark denkleminin kausal dürtü yanıtını \(h(n) = 2^n\varepsilon(n) + 2\cdot 2^{n-2}\varepsilon(n - 2)\) bulmuştuk (\(h(0)=1, h(1)=2, h(2)=6, h(3)=12, h(4)=24, \dots\)). Bunu \(z\)-dönüşümüne sokarsak: \(\frac{1}{1 - 2z^{-1}} + \frac{2z^{-2}}{1 - 2z^{-1}} = \frac{1 + 2z^{-2}}{1 - 2z^{-1}} = \frac{z^2 + 2}{z(z - 2)}\) (\(|z| > 2\))! Hem \(h(n) \to \infty\) patlaması hem de \(H(z)\) formülü %100 uyuşuyor ✓!</p>
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): "Sıfırlar Birim Çemberin Dışında, O Yüzden Kararsız!" Deme!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): "Sıfırlar Birim Çemberin Dışında, O Yüzden Kararsız!"Deme!</div>
     <p>Sıfırların (\(z_{\text{N1,2}} = \pm j\sqrt{2}\)) birim çember dışında olması sistemin <strong>kararlılığını bozmaz</strong> (yalnızca ters filtresinin kararlılığını etkiler!). Kararlılığı belirleyen tek şey <strong>kutupların</strong> (ve birim çemberin KB içindeki) konumudur! (Bonus not: Eğer kausal olmayan bir sistem kabul edilseydi \(0 < |z| < 2\) halkası birim çemberi içerdiğinden kararlı ama <em>kausal olmayan</em> bir çözüm olurdu — kausal sistemde ise hem kausal hem kararlı olması imkânsızdır.)</p>
   </div>
 </article>
@@ -1406,7 +1406,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: Çarpıcı 2 Hem Girişi Hem Geri Beslemeyi 2’ye Katlıyor!</div>
+    <div class="intuition-title">Sıfırdan Sezgi: Çarpıcı 2 Hem Girişi Hem Geri Beslemeyi 2’ye Katlıyor!</div>
     <p>Şekle dikkatle bak: <code>2</code> kazanç bloğu toplayıcıdan <strong>sonra</strong> duruyor! Yani giriş \(s(n)\) ile gecikmiş çıkış \(g(n - 1)\) önce toplanıyor, sonra <strong>ikisi birden</strong> 2 ile çarpılarak yeni çıkış \(g(n)\) oluyor! Girişe \(n = 0\) anında \(1\) verdiğinde hemen \(2\) çıkar; bir sonraki adımda bu \(2\) geri dönüp tekrar \(2\) ile çarpılır ve \(4\) olur, sonra \(8, 16, 32, \dots\)! Çarpıcının yerini dikkatle okumak hem \(H_0 = 2\) kazancını hem de \(2^{n+1}\) sonucunu doğrudan açıklar.</p>
   </div>
 
@@ -1506,7 +1506,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
 
       <!-- Formula box inside left panel -->
       <rect x="26" y="206" width="336" height="36" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
-      <text x="194" y="229" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--rwth-blue)">[S(z) + G(z)z⁻¹] · 2 = G(z)  ⇒  H(z) = 2z / (z − 2)</text>
+      <text x="194" y="229" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--rwth-blue)">[S(z) + G(z)z⁻¹] · 2 = G(z) ⇒ H(z) = 2z / (z − 2)</text>
 
       <!-- Right Panel: z-plane PN & ROC (matching PDF p. 62) -->
       <rect x="392" y="8" width="400" height="248" rx="11" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5"/>
@@ -1540,7 +1540,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung) — Adım Adım Rekürsiyon Doğrulaması!</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung) — Adım Adım Rekürsiyon Doğrulaması!</div>
     <p>Fark denklemi \(g(n) = 2\big[s(n) + g(n - 1)\big]\). Girişe \(s(n) = \delta(n)\) verip başlangıçta sistemin boş olduğunu (\(h(n) = 0,\, n < 0\)) kullanarak ilk 4 örneği elle hesaplayalım:<br />
     • \(n = 0\): \(h(0) = 2\cdot[\delta(0) + h(-1)] = 2\cdot[1 + 0] = 2 = 2^{0+1}\) ✓<br />
     • \(n = 1\): \(h(1) = 2\cdot[0 + h(0)] = 2\cdot 2 = 4 = 2^{1+1}\) ✓<br />
@@ -1549,7 +1549,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): \(h(0) = 1\) Değil \(h(0) = 2\)!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): \(h(0) = 1\) Değil \(h(0) = 2\)!</div>
     <p>Çarpıcı \(2\) bloğu ileri kolda durduğu için \(n = 0\) anında giriş darbesi bile \(2\) ile çarpılır! Dolayısıyla cevap \(2^n\varepsilon(n)\) değil, <strong>\(2 \cdot 2^n\varepsilon(n) = 2^{n+1}\varepsilon(n)\)</strong> olur. Her zaman \(n = 0\) değerini blok şemasından doğrudan test et!</p>
   </div>
 </article>
@@ -1571,7 +1571,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: Sayısal Devrenin İçinde Gizlenen Fibonacci Dizisi ve Altın Oran (\(\varphi \approx 1{,}618\))!</div>
+    <div class="intuition-title">Sıfırdan Sezgi: Sayısal Devrenin İçinde Gizlenen Fibonacci Dizisi ve Altın Oran (\(\varphi \approx 1{,}618\))!</div>
     <p>Bu devre, RWTH ET3 Übung kitabının en zarif sorularından biridir! İki tane \(z^{-1}\) bellek hücresi ve iki toplayıcıyla kurulan bu küçük iç içe döngü, girişine tek bir \(\delta(n)\) darbesi verildiğinde çıkışta sırasıyla <strong>\(1,\; 0,\; 1,\; 1,\; 2,\; 3,\; 5,\; 8,\; 13, \dots\)</strong> — yani ünlü <strong>Fibonacci sayıları</strong>nı üretir! Her Fibonacci sayısı önceki ikisinin toplamı olduğu için büyüme oranı tam olarak <strong>Altın Oran</strong> (<span class="de-term" data-tr="Altın oran: φ = (1 + √5)/2 ≈ 1.6180 sayısı; Fibonacci dizisinin ardışık terimlerinin limit oranı">Goldener Schnitt</span>) \(\varphi = \frac{1 + \sqrt{5}}{2} \approx 1{,}618\) olur — işte \(z_{\text{P1}} \approx 1{,}618\) kutbu tam olarak bu büyüme çarpanıdır!</p>
   </div>
 
@@ -1803,7 +1803,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung) — Vieta Özdeşlikleri &amp; Doğrudan Blok Simülasyonu!</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung) — Vieta Özdeşlikleri &amp; Doğrudan Blok Simülasyonu!</div>
     <p>1) <strong>Vieta kontrolü:</strong> \(z_{\text{P1}} + z_{\text{P2}} = 1\) ve \(z_{\text{P1}}\cdot z_{\text{P2}} = -1\). Katsayı toplamımız \(a_1 + a_2 = \frac{(z_{\text{P1}} - 1) + (1 - z_{\text{P2}})}{z_{\text{P1}} - z_{\text{P2}}} = \frac{z_{\text{P1}} - z_{\text{P2}}}{z_{\text{P1}} - z_{\text{P2}}} = 1 = h(0)\) ✓!<br />
     2) <strong>\(n = 1\) sıfır kontrolü:</strong> \(a_1 z_{\text{P1}} + a_2 z_{\text{P2}} = \frac{z_{\text{P1}}^2 - z_{\text{P1}} + z_{\text{P2}} - z_{\text{P2}}^2}{z_{\text{P1}} - z_{\text{P2}}}\). Her iki kutup da \(z^2 - z = 1\) denklemini sağladığı için \(z_{\text{P1}}^2 - z_{\text{P1}} = 1\) ve \(z_{\text{P2}} - z_{\text{P2}}^2 = -1 \implies \frac{1 + (-1)}{\sqrt{5}} = 0 = h(1)\) ✓!<br />
     3) <strong>Blok şemasında zaman adımı testi:</strong> \(w(n) = g(n - 1) + w(n - 1)\) ve \(g(n) = \delta(n) + w(n - 1)\):<br />
@@ -1811,7 +1811,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): \(H(z)\)’ye Doğrudan PBZ Yapmaya Kalkma, Önce \(H(z)/z\) Yaz!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): \(H(z)\)’ye Doğrudan PBZ Yapmaya Kalkma, Önce \(H(z)/z\) Yaz!</div>
     <p>Eğer \(\frac{z(z - 1)}{(z - z_{\text{P1}})(z - z_{\text{P2}})}\) ifadesini \(z\)’ye bölmeden doğrudan \(\frac{A}{z - z_{\text{P1}}} + \frac{B}{z - z_{\text{P2}}}\) diye ayırmaya kalkarsan pay derecesi (\(2\)) payda derecesine (\(2\)) eşit olduğu için polinom bölmesi (\(1 + \dots\)) yapman gerekir ve \(1 \leftrightarrow \delta(n)\) ile ek \(\frac{1}{z - z_{\text{P}}} \leftrightarrow z_{\text{P}}^{n-1}\varepsilon(n - 1)\) kaydırmalarıyla uğraşırsın! Oysa <strong>\(H(z)/z\)</strong> yöntemiyle ayırıp sonra \(z\) ile çarptığında tek hamlede Tablo 4.3 formatı \(\frac{a_1}{1 - z_{\text{P1}}z^{-1}} + \frac{a_2}{1 - z_{\text{P2}}z^{-1}}\) doğrudan karşına çıkar!</p>
   </div>
 </article>
@@ -1819,7 +1819,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
 <!-- ÖZGÜN PRATİK SORUSU 22 -->
 <div class="practice-card" id="st22-pratik">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik Sorusu 22 (Soru Tipi 22 — 1’e 1 Sınav Provası)</div>
+    <div class="practice-title">Özgün Pratik Sorusu 22 (Soru Tipi 22 — 1’e 1 Sınav Provası)</div>
     <span class="badge purple">PBZ (3 KB) • IIR Blok Şeması • Kararlılık &amp; h(n)</span>
   </div>
   <p>Aufgabe 4.17, 4.19, 4.20 ve 4.21’deki tüm çözüm tekniklerini yepyeni sayılarla kendi başına dene:<br />
@@ -1832,16 +1832,16 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   &emsp;3) Dürtü yanıtı \(h(n)\)’i bulup ilk 3 değeri (\(h(0), h(1), h(2)\)) rekürsiyonla doğrulayınız.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">📐 İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara Kontrol Değerleri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değerleri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">(a) \(w = z^{-1}\) yaz, \(\frac{A}{1 - \frac{1}{2}w} + \frac{B}{1 - \frac{1}{4}w}\) kur; \(A\) için \(w = 2\), \(B\) için \(w = 4\) koy! (b) Verilen blok denkleminde parantezi aç, \(G(z)\) terimlerini sağ tarafa topla ve \(\frac{G(z)}{S(z)}\) oranını çek.</div>
   <div class="hint-panel" data-hint-panel="2">(a) Kutup dışındaki KB \(\to +a^n\varepsilon(n)\); kutup içindeki KB \(\to -a^n\varepsilon(-n - 1)\). (b) Kausal IIR filtrenin kararlı olması için \(|z_{\text{P}}| < 1\) (tüm kutuplar birim çemberin içinde) şartı aranır!</div>
   <div class="hint-panel" data-hint-panel="3">Kontrol değerleri: (a) PBZ katsayıları \(A = 2\) (kutup \(\frac{1}{2}\)), \(B = 3\) (kutup \(\frac{1}{4}\)); kontrol \(A + B = 5\). (b) \(H(z) = \frac{3z}{z - 3/2}\), kutup \(z_{\text{P}} = \frac{3}{2} = 1{,}5 > 1 \implies\) kararsız; \(h(0) = 3,\, h(1) = 4{,}5,\, h(2) = 6{,}75\).</div>
 
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster (Pratik 22)</summary>
+    <summary>Adım Adım Tam Çözümü Göster (Pratik 22)</summary>
     <div class="sol-body">
       <p><strong>a) PBZ (\(w = z^{-1}\)):</strong></p>
       \[ \frac{5 - 2w}{\left(1 - \frac{1}{2}w\right)\left(1 - \frac{1}{4}w\right)} = \frac{A}{1 - \frac{1}{2}w} + \frac{B}{1 - \frac{1}{4}w} \implies 5 - 2w = A\left(1 - \frac{1}{4}w\right) + B\left(1 - \frac{1}{2}w\right) \]
@@ -1886,7 +1886,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
      z-Alanında Dekonvolüsyon, Basamak -> Dürtü Yanıtı & Kausal Ters Filtre
      ====================================================================== -->
 <div class="rezept-box" id="st-23">
-  <div class="rezept-title">🧪 SORU TİPİ 23 (Aufgabe 4.22, 4.23, 4.24) — Çözüm Tarifi (Rezept): z-Alanında Dekonvolüsyon, Basamak→Dürtü Yanıtı &amp; Kausal Ters Filtre</div>
+  <div class="rezept-title">SORU TİPİ 23 (Aufgabe 4.22, 4.23, 4.24) — Çözüm Tarifi (Rezept): z-Alanında Dekonvolüsyon, Basamak→Dürtü Yanıtı &amp; Kausal Ters Filtre</div>
   <p><strong>Sınavda nasıl tanırsın?</strong> Soruda iki ayrık sistemin seri bağlantısı (<span class="de-term" data-tr="Kaskad / seri bağlantı — bir sistemin çıkışının doğrudan ikinci sistemin girişine verildiği düzenek">Kettenschaltung</span>) verilir ve bilinmeyen ikinci blok \(h_2(n)\) sorulur (\(h_3(n) = h_1(n) * h_2(n)\)); <em>veya</em> sistemin <span class="de-term" data-tr="Basamak yanıtı — girişe birim basamak ε(n) verildiğinde sistemin ürettiği çıkış dizisi">Sprungantwort</span> \(g_{\varepsilon}(n)\) dizisi verilip <span class="de-term" data-tr="Dürtü yanıtı — girişe birim darbe δ(n) verildiğinde sistemin ürettiği çıkış dizisi">Impulsantwort</span> \(h_1(n)\) istenir; <em>veya</em> bir bozucu sistemi telafi eden <span class="de-term" data-tr="Ters sistem / eşitleyici — H₁(z)·H₂(z) = z^(−n₀) şartıyla girişi yalnızca saf gecikmeyle geri kurtaran filtre">inverses System</span> \(H_2(z)\) ve fiziksel gerçeklenebilirlik (<span class="de-term" data-tr="Nedensellik — sistemin gelecekteki giriş değerlerine ihtiyaç duymaması, yani n &lt; 0 için h(n) = 0 şartı">Kausalität</span>) için en küçük gecikme \(n_0\) sorulur.</p>
   <ol>
     <li><strong>Konvolüsyonu Çarpmaya Çevir (Faltungssatz):</strong> Zaman bölgesindeki zorlu ters konvolüsyon (<span class="de-term" data-tr="Dekonvolüsyon / ters konvolüsyon — bilinen çıktı ve bir bloktan diğer bilinmeyen bloğu bulma işlemi">Entfaltung</span>) yerine derhal <strong>z-Transformation</strong> uygula: \(h_3(n) = h_1(n)*h_2(n) \iff H_3(z) = H_1(z)\cdot H_2(z) \implies H_2(z) = \dfrac{H_3(z)}{H_1(z)}\).</li>
@@ -1936,7 +1936,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: Çarpım Sonucundan Kayıp Çarpanı Bulmak!</div>
+    <div class="intuition-title">Sıfırdan Sezgi: Çarpım Sonucundan Kayıp Çarpanı Bulmak!</div>
     <p>Elinde iki sayı var: \(3 \times ? = 15\). Kayıp sayıyı bulmak için \(15 / 3 = 5\) diye bölersin. Zaman bölgesinde \(h_1(n) * h_2(n) = h_3(n)\) denklemi bir "konvolüsyon çarpımı"dır ama zaman bölgesinde doğrudan "konvolüsyon bölmesi" yapmak zahmetlidir. <strong>z-Transformation</strong> bu iki diziyi sıradan polinomlara çevirir! Böylece karmaşık konvolüsyon işlemi, okulda öğrendiğimiz <strong>polinom bölmesine</strong> dönüşür: \(H_2(z) = H_3(z) / H_1(z)\). Ayrıca \(h_1(n)\) üç adet \(1\)’den oluşan bir "düz kutu" ve \(h_3(n)\) bir "üçgen çatı" \((1, 2, 3, 2, 1)\) olduğu için, iki özdeş kutunun konvolüsyonunun üçgen ürettiğini sezebiliriz — üstelik \(h_3(n)\) \(n = 1\)’de başladığına göre ikinci kutunun \(1\) adım sağa kaymış olması gerekir!</p>
   </div>
 
@@ -2142,14 +2142,14 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık &amp; Konvolüsyon Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık &amp; Konvolüsyon Kontrolü (Plausibilitätsprüfung)</div>
     <p><strong>1) Toplam Kuralı (Summensatz):</strong> \(\sum h_1(n) = 1+1+1 = 3\), \(\sum h_2(n) = 1+1+1 = 3\) ve \(\sum h_3(n) = 1+2+3+2+1 = 9 = 3 \times 3\) ✓!<br />
     <strong>2) Geri Çarpma Kontrolü:</strong> \(H_1(z)\cdot H_2(z) = (1 + z^{-1} + z^{-2})(z^{-1} + z^{-2} + z^{-3}) = z^{-1} + (1+1)z^{-2} + (1+1+1)z^{-3} + (1+1)z^{-4} + z^{-5} = H_3(z)\) ✓!<br />
     <strong>3) Uzunluk ve Başlangıç Kontrolü:</strong> \(h_1\) başlangıç \(0\) (uzunluk \(3\)), \(h_2\) başlangıç \(1\) (uzunluk \(3\)) \(\implies h_3\) başlangıç \(0+1=1\) ve uzunluk \(3+3-1=5\) (\(n=1,\dots,5\)) ✓!</p>
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): Resmi Çözüm PDF S. 69 (Kitap S. 63) Baskı Hatası!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): Resmi Çözüm PDF S. 69 (Kitap S. 63) Baskı Hatası!</div>
     <p>Resmi çözüm kitapçığının <strong>a)</strong> şıkkının ilk satırında baskı hatasıyla <code>h₁(z) = δ(n) + δ(n−1) + δ(n−2)</code> yazılmıştır. Sağ taraf zaman indisi \(n\)’ye bağlı olduğu için sol taraf elbette <strong>\(h_1(n)\)</strong> olmalıdır! Sınavda zaman dizisini küçük harf \(h_1(n)\), \(z\)-dönüşümünü ise büyük harf \(H_1(z)\) olarak titizlikle ayır. Ayrıca <strong>c)</strong> şıkkında sorulan <em>"\(H_2(z)\)’nin yakınsama bölgesi nedir?"</em> alt sorusuna yanıt vermeyi (<strong>\(|z| > 0\)</strong>) sakın unutma!</p>
   </div>
 </article>
@@ -2172,7 +2172,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: Biriken Su Miktarından Anlık Musluk Akışını Bulmak</div>
+    <div class="intuition-title">Sıfırdan Sezgi: Biriken Su Miktarından Anlık Musluk Akışını Bulmak</div>
     <p>Birim basamak \(\varepsilon(n) = \{1, 1, 1, 1, \dots\}\), \(n=0\) anında musluğu sonsuza kadar açık bırakmak gibidir; çıkış \(g_{\varepsilon}(n)\) ise her adımda biriken toplam tepkidir: \(g_{\varepsilon}(n) = \sum_{k=0}^{n} h_1(k)\). Peki biriken toplam diziden her adımda eklenen tekil miktarı (\(h_1(n)\)) nasıl geri çıkarırsın? Çok yalın: <strong>bugünkü toplamdan dünkü toplamı çıkararak!</strong> Yani \(h_1(n) = g_{\varepsilon}(n) - g_{\varepsilon}(n - 1)\). İşte \(z\)-bölgesinde \((1 - z^{-1})\) ile çarpmak tam olarak bu "bugün eksi dün" işlemidir!</p>
   </div>
 
@@ -2335,7 +2335,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>\(n \to \infty\) iken \(g_{\varepsilon}(n) = \frac{n}{2^n} \to 0\) (üstel payda doğrusal payı yener!). Bu, toplam birikim \(\sum_{n=0}^{\infty} h_1(n) = 0\) demektir. Gerçekten de \(H_1(z)\)’de \(z = 1\) (DC, \(f = 0\)) koyduğumuzda \(H_1(1) = \frac{\frac{1}{2}(1 - 1)}{(1 - 1/2)^2} = 0\) çıkar! Yani \(h_1(1) = +\frac{1}{2}\) pozitif sıçraması, \(n \ge 3\)’teki tüm negatif kuyruğun toplamı (\(-\frac{1}{8} - \frac{1}{8} - \frac{3}{32} - \dots = -\frac{1}{2}\)) tarafından tam sıfırlanır ✓!</p>
   </div>
 </article>
@@ -2358,7 +2358,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: 1 Adım Geciken Sistemi Geleceği Görmeden Nasıl Geri Sararsın?</div>
+    <div class="intuition-title">Sıfırdan Sezgi: 1 Adım Geciken Sistemi Geleceği Görmeden Nasıl Geri Sararsın?</div>
     <p>Aufgabe 4.23’te gördük ki \(h_1(0) = 0\) ve sistemin ilk tepkisi \(h_1(1) = \frac{1}{2}\) anında, yani <strong>1 adım gecikerek</strong> ortaya çıkıyor! Yani \(H_1(z)\) giriş sinyalini her zaman en az 1 örnek geç duyuruyor. Eğer \(H_2(z)\)’den çıkışı hiç gecikmesiz (\(n_0 = 0\)) kurtarmasını istersen, \(H_2(z)\) henüz \(H_1\)’den çıkmamış olan 1 adım sonraki veriyi tahmin etmek (<strong>geleceğe bakmak</strong>, yani \(z^{+1} \rcorr \delta(n+1)\)) zorunda kalır — bu fiziksel olarak imkânsızdır! Ama çıkışta sadece <strong>1 adım gecikmeye (\(n_0 = 1\))</strong> razı olursak, geleceğe bakma ihtiyacı tamamen yok olur ve devre anında kausal hâle gelir!</p>
   </div>
 
@@ -2460,11 +2460,11 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
       <text x="376" y="39" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--accent-green)">H₂(z)</text>
       <line x1="418" y1="35" x2="478" y2="35" stroke="var(--text)" stroke-width="1.8" marker-end="url(#u4b2-arr-txt)"/>
       <circle cx="486" cy="35" r="3.5" fill="var(--surface)" stroke="var(--text)" stroke-width="1.6"/>
-      <text x="498" y="39" font-size="12" font-weight="800" fill="var(--accent-green)">s(n − n₀)  [min. n₀ = 1]</text>
+      <text x="498" y="39" font-size="12" font-weight="800" fill="var(--accent-green)">s(n − n₀) [min. n₀ = 1]</text>
 
       <!-- Main block diagram: Hardware Realization of H2(z) (matching PDF S. 64 / 4.24d) -->
       <rect x="10" y="72" width="780" height="170" rx="10" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.4"/>
-      <text x="24" y="92" font-size="12" font-weight="800" fill="var(--accent-purple)">d) H₂(z) Donanım Gerçeklemesi: h₂(n) = 2δ(n) + ½ε(n − 2)  ↔  H₂(z) = 2 + ½z⁻² / (1 − z⁻¹)</text>
+      <text x="24" y="92" font-size="12" font-weight="800" fill="var(--accent-purple)">d) H₂(z) Donanım Gerçeklemesi: h₂(n) = 2δ(n) + ½ε(n − 2) ↔ H₂(z) = 2 + ½z⁻² / (1 − z⁻¹)</text>
 
       <!-- Input node -->
       <text x="58" y="128" text-anchor="end" font-size="12" font-weight="800" fill="var(--rwth-blue)">δ(n)</text>
@@ -2519,7 +2519,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Zaman Alanında Birebir Konvolüsyon Doğrulaması: \((h_1 * h_2)(n) \stackrel{?}{=} \delta(n - 1)\)</div>
+    <div class="plaus-title">✓ Zaman Alanında Birebir Konvolüsyon Doğrulaması: \((h_1 * h_2)(n) \stackrel{?}{=} \delta(n - 1)\)</div>
     <p>Aufgabe 4.23’ten \(h_1 = \{0,\, \frac{1}{2},\, 0,\, -\frac{1}{8},\, -\frac{1}{8},\, \dots\}\) ve 4.24’ten \(h_2 = \{2,\, 0,\, \frac{1}{2},\, \frac{1}{2},\, \frac{1}{2},\, \dots\}\). İlk 5 adımı doğrudan çarpıp toplayalım:</p>
     <ul>
       <li>\(n = 0\): \(h_1(0)h_2(0) = 0\cdot 2 = \mathbf{0}\) ✓</li>
@@ -2532,7 +2532,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): Kausal Olmak, BIBO-Kararlı Olmak Demek Değildir!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): Kausal Olmak, BIBO-Kararlı Olmak Demek Değildir!</div>
     <p>\(H_2(z)\) için \(n_0 = 1\) seçtiğimizde sistem <strong>kausal (gerçeklenebilir)</strong> oldu, ancak paydada \(z_{\mathrm{P}} = 1\) kutbu (birim çember üzerinde!) bulunduğundan \(\sum |h_2(n)| = 2 + \frac{1}{2} + \frac{1}{2} + \dots = \infty\) olur; yani \(H_2(z)\) <strong>BIBO-kararlı değildir</strong> (sınırda kararlı bir akümülatördür)! Sebebi: \(H_1(z)\) DC bileşeni (\(z=1\)) tamamen sıfırladığı için ters filtre \(H_2(z)\)’nin DC’de sonsuz kazanca ihtiyaç duymasıdır.</p>
   </div>
 </article>
@@ -2540,7 +2540,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
 <!-- ÖZGÜN PRATİK SORUSU 23 -->
 <div class="practice-card" id="st23-pratik">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik Sorusu 23 (Soru Tipi 23 — 1'e 1 Sınav Provası)</div>
+    <div class="practice-title">Özgün Pratik Sorusu 23 (Soru Tipi 23 — 1'e 1 Sınav Provası)</div>
     <span class="badge purple">Dekonvolüsyon • Basamak→Dürtü • Kausal Ters Filtre</span>
   </div>
   <p><strong>a)</strong> Bir kaskad devrede \(h_1(n) = \delta(n) + 2\delta(n - 1) + 2\delta(n - 2)\) ve \(h_3(n) = h_1(n)*h_2(n) = \delta(n - 1) + 3\delta(n - 2) + 4\delta(n - 3) + 2\delta(n - 4)\) verilmektedir. \(H_1(z)\)’nin kutup ve sıfırlarını, \(h_2(n)\) dizisini ve \(H_2(z)\)’nin yakınsama bölgesini (KB) belirleyiniz.<br />
@@ -2548,16 +2548,16 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   <strong>c)</strong> b) şıkkındaki \(H_1(z)\) sisteminin ardına \(H_1(z)\cdot H_2(z) = z^{-n_0}\) şartını sağlayan bir \(H_2(z)\) ters filtresi bağlanacaktır. \(H_2(z)\)’nin kausal olabilmesi için en küçük tam sayı \(n_0\) kaçtır? Bu \(n_0\) için sadeleştirilmiş \(h_2(n)\) dürtü yanıtını bulunuz.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">📐 İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara Kontrol Değerleri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değerleri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">(a) \(w = z^{-1}\) yazıp \(H_3(z)\) polinomunu \(H_1(z)\) polinomuna uzun bölme ile böl. (b) Önce \(n a^n \varepsilon(n)\) dönüşümünde \(a = 1/3\) koy, sonra \(H_1(z) = G_{\varepsilon}(z)(1 - z^{-1})\) kullan. (c) \(H_2(z) = z^{-n_0}/H_1(z)\) ifadesinde \((1 - \frac{1}{3}z^{-1})^2\) karesini açıp paydadaki \(\frac{1}{3}z^{-1}\)’i yukarı \(3z\) olarak çıkar!</div>
   <div class="hint-panel" data-hint-panel="2">(a) \(H_2(z) = H_3(z)/H_1(z)\); sıfırlar için \(z^2 + 2z + 2 = 0\). (b) \(h_1(n) = g_{\varepsilon}(n) - g_{\varepsilon}(n-1)\) ve \(\left(\frac{1}{3}\right)^{n-1} = 3\left(\frac{1}{3}\right)^n\). (c) \(\varepsilon(n+1) = \delta(n+1) + \delta(n) + \varepsilon(n-1)\) ve \(\varepsilon(n) = \delta(n) + \varepsilon(n-1)\) özdeşliklerini kullan!</div>
   <div class="hint-panel" data-hint-panel="3">Ara kontrol: (a) \(H_1(z)\) sıfırları \(z_{\mathrm{N}1,2} = -1 \pm j\), \(h_2(n) = \delta(n-1) + \delta(n-2)\). (b) \(h_1(n) = (3 - 2n)\left(\frac{1}{3}\right)^n \varepsilon(n-1)\) (\(\text{KB}: |z| > \frac{1}{3}\)). (c) Minimum \(n_0 = 1\) ve \(h_2(n) = 3\delta(n) + \delta(n-1) + \frac{4}{3}\varepsilon(n-2)\)!</div>
 
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster (Pratik 23)</summary>
+    <summary>Adım Adım Tam Çözümü Göster (Pratik 23)</summary>
     <div class="sol-body">
       <p><strong>a) Dekonvolüsyon &amp; PN Analizi:</strong></p>
       <ul>
@@ -2600,7 +2600,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
      İdeal Ayrık Türevleyici & Bandpass-Abtastung (Bant Geçiren Örnekleme)
      ====================================================================== -->
 <div class="rezept-box" id="st-24">
-  <div class="rezept-title">🧪 SORU TİPİ 24 (Aufgabe 4.25, 4.26) — Çözüm Tarifi (Rezept): İdeal Ayrık Türevleyici &amp; Bandpass-Abtastung (Bant Geçiren Örnekleme)</div>
+  <div class="rezept-title">SORU TİPİ 24 (Aufgabe 4.25, 4.26) — Çözüm Tarifi (Rezept): İdeal Ayrık Türevleyici &amp; Bandpass-Abtastung (Bant Geçiren Örnekleme)</div>
   <p><strong>Sınavda nasıl tanırsın?</strong> Soruda sürekli bir ideal filtrenin (örneğin <span class="de-term" data-tr="İdeal türevleyici — çıkışta giriş sinyalinin zaman türevini veren, frekansta j2πf ile çarpan sistem">idealer Differentiator</span> \(H(f) = j2\pi f\)) zaman-ayrık alanda \(|f| \le \frac{1}{2}\) içinde taklit edilmesi ve kausal yaklaşımının <strong>DTFT</strong> (<em>Discrete-Time Fourier Transform / Zeitdiskrete Fourier-Transformation</em> — Ayrık Zamanlı Fourier Dönüşümü) genlik çizimi isteniyorsa; <em>veya</em> yalnızca \(f_1 < |f| < f_2\) aralığında sıfırdan farklı bir <span class="de-term" data-tr="Bant geçiren sinyal — spektrumu sıfır frekansının çevresinde değil, belirli bir alt ve üst kesim frekansı arasında toplanan sinyal">Bandpass-Signal</span>, en yüksek frekansın 2 katından <strong>daha düşük</strong> bir hızla örneklenip (<span class="de-term" data-tr="Bant geçiren örnekleme / alt-örnekleme — aradaki boş frekans bandını kullanarak Nyquist 2·f_max sınırının altında örtüşmesiz örnekleme">Bandpass-Abtastung / Unterabtastung</span>) geri kazanılmak isteniyorsa bu tarif uygulanır:</p>
   <ol>
     <li><strong>Ayrık İdeal Filtre Tasarımı (1-Periyotluk Şartı!):</strong> Her ayrık zamanlı filtrenin DTFT spektrumu \(H_{\mathrm{a}}(f)\) zorunlu olarak <strong>1-periyodik</strong> olmalıdır! Sürekli hedef \(H(f)\) fonksiyonunu önce \(\operatorname{rect}(f)\) ile \(|f| \le \frac{1}{2}\) aralığına kes, sonra Dirac tarağıyla konvolüsyona sokup her tam sayıya kopyala: \(H_{\mathrm{a}}(f) = [H(f)\cdot\operatorname{rect}(f)] * \sum_{n=-\infty}^{\infty} \delta(f - n)\).</li>
@@ -2645,7 +2645,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: Sayısal Bir Dizinin "Eğimini" Nasıl Ölçersin?</div>
+    <div class="intuition-title">Sıfırdan Sezgi: Sayısal Bir Dizinin "Eğimini"Nasıl Ölçersin?</div>
     <p>Sürekli dünyada türev almak, bir eğrinin anlık eğimini bulmaktır ve Fourier dünyasında frekansı \(j2\pi f\) ile çarpmak demektir (yüksek frekanslar hızlı değiştiği için daha büyük türev verir!). Ayrık zamanda ise frekans ekseni \([-1/2,\, +1/2]\) aralığı dışına çıktığında kendisini tekrar eder (1-periyodiklik!). Bu yüzden \(j2\pi f\) doğrusu her \(1\) birimlik frekans penceresinde baştan başlayıp bir <strong>testere dişi (Sägezahn)</strong> oluşturur! Bu keskin uçurumlar yüzünden ideal ayrık türevleyicinin dürtü yanıtı \(h(n) = (-1)^n / n\) sonsuz uzunlukta ve nedensel olmayan (geleceğe de bakan) bir dizidir. Gerçek bir işlemcide kullanmak için onu sadece merkezindeki \(n = -1, 0, +1\) noktalarından kesip (\(h(-1)=+1,\, h(0)=0,\, h(+1)=-1\)) 1 adım sağa kaydırarak kausal hâle getirdiğimizde tam olarak <strong>\(h_0(n) = \delta(n) - \delta(n - 2)\)</strong> (merkezi fark filtresi!) elde ederiz!</p>
   </div>
 
@@ -2735,7 +2735,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
         </marker>
       </defs>
       <rect x="8" y="8" width="764" height="198" rx="10" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.4"/>
-      <text x="24" y="28" font-size="12" font-weight="800" fill="var(--rwth-blue)">a) İdeal Ayrık Türevleyici: H_a(f) = [j2πf · rect(f)] * ∑ δ(f − n)  (1-Periyodik Saf Sanal Testere)</text>
+      <text x="24" y="28" font-size="12" font-weight="800" fill="var(--rwth-blue)">a) İdeal Ayrık Türevleyici: H_a(f) = [j2πf · rect(f)] * ∑ δ(f − n) (1-Periyodik Saf Sanal Testere)</text>
       <!-- Axes: center x=390, y=116; 1 unit in f = 130px => 0.5 = 65px; +j*pi at y=54, -j*pi at y=178 -->
       <line x1="36" y1="116" x2="744" y2="116" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#u4b2-arr-25a)"/>
       <line x1="390" y1="194" x2="390" y2="38" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#u4b2-arr-25a)"/>
@@ -2832,13 +2832,13 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p><strong>1) Sabit sinyal (DC) testi:</strong> Sabit bir dizinin türevi sıfırdır! Hem ideal türevleyicide \(H_{\mathrm{a}}(0) = 0\) hem de kausal yaklaşımda \(H_0(0) = 1 - 1 = 0\) (\(\sum h_0(n) = 1 - 1 = 0\)) çıkar ✓!<br />
     <strong>2) Hızlı değişim (Nyquist) testi:</strong> En yüksek ayrık frekans \(f = \frac{1}{2}\) alternatif dizidir: \(s(n) = (-1)^n = \{+1, -1, +1, -1, \dots\}\). \(h_0(n) = \delta(n) - \delta(n-2)\) bu diziye uygulanınca \(s(n) - s(n-2) = (-1)^n - (-1)^{n-2} = 0\) verir! Bu yüzden \(H_0(\frac{1}{2}) = 0\) çıkması tamamen mantıklıdır ✓!</p>
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): İdeal Türevleyici Neden Gerçeklenemez + PDF S. 64 Grafiği!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): İdeal Türevleyici Neden Gerçeklenemez + PDF S. 64 Grafiği!</div>
     <p>İdeal ayrık türevleyici \(h(n) = (-1)^n/n\) iki sebeple fiziksel olarak doğrudan kurulamaz: (1) \(n < 0\) için sıfır değildir (<strong>kausal değil</strong>), (2) \(\sum_{n\neq 0} |h(n)| = 2\sum_{n=1}^{\infty}\frac{1}{n} = \infty\) harmonik serisi ıraksar (<strong>BIBO-kararlı bile değil!</strong>). Ayrıca <strong>c)</strong> şıkkında soru <em>Betrag</em> (genlik) sorduğu için sınavda mutlaka \(|H_0(f)| = 2|\sin(2\pi f)| \ge 0\) grafiğini çiz (resmi PDF’te \(e^{-j2\pi f}\) atılıp \(2j\sin(2\pi f)\) çizilmiş; ikisinin farkını bilmek seni güvenceye alır!).</p>
   </div>
 </article>
@@ -2857,7 +2857,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: Park Yerindeki Boşluğu Değerlendirmek! (Nyquist’in Sürpriz İstisnası)</div>
+    <div class="intuition-title">Sıfırdan Sezgi: Park Yerindeki Boşluğu Değerlendirmek! (Nyquist’in Sürpriz İstisnası)</div>
     <p>Klasik alçak geçiren örnekleme teoremini gören bir öğrenci ilk bakışta panikleyebilir: "Bu sinyalin en yüksek frekansı \(f_{\max} = 2f_0\), o zaman Nyquist hızı \(2 f_{\max} = 4f_0\) olmalıydı! \(r = 2f_0\) hızıyla örneklersek kesin <em>Aliasing</em> (örtüşme) olur!" <strong>HAYIR — tam tersi!</strong> Çünkü bu sinyalin \((-f_0, +f_0)\) arasındaki koca orta bölgesi <strong>tamamen boştur!</strong> Sinyalin gerçek tek-yanlı bant genişliği yalnızca \(B = 2f_0 - f_0 = f_0\) kadardır. Spektrumu \(2f_0\) aralıklarla kopyaladığımızda, kopyalar birbirinin üstüne binmek yerine <strong>tam olarak bu boş otopark yerlerine</strong> (\([-f_0, 0]\) ve \([0, +f_0]\)) yapboz parçaları gibi cuk diye oturur! Sonra sadece özgün \((-2f_0, -f_0)\) ve \((+f_0, +2f_0)\) pencerelerini bir ideal <strong>Bandpass</strong> ile kesip alarak \(s(t)\)’yi %100 kayıpsız geri kazanırız!</p>
   </div>
 
@@ -2931,7 +2931,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text)"/>
         </marker>
       </defs>
-      <!-- Common vertical dashed alignment guides at -2f0 (220), -f0 (305), 0 (390), +f0 (475), +2f0 (560)  [1 f0 = 85px] -->
+      <!-- Common vertical dashed alignment guides at -2f0 (220), -f0 (305), 0 (390), +f0 (475), +2f0 (560) [1 f0 = 85px] -->
       <!-- PANEL 1: Original S(f) -->
       <rect x="8" y="8" width="764" height="104" rx="9" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.3"/>
       <text x="22" y="26" font-size="11.5" font-weight="800" fill="var(--rwth-blue)">1) Özgün Bant Geçiren Spektrum S(f): Yalnızca f₀ &lt; |f| &lt; 2f₀ aralığında sıfırdan farklı (B = f₀)</text>
@@ -3027,18 +3027,18 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
       <circle cx="412" cy="370" r="3.5" fill="var(--surface)" stroke="var(--text)" stroke-width="1.6"/>
       <text x="424" y="374" font-size="12.5" font-weight="800" fill="var(--accent-green)">s(t)</text>
       <text x="488" y="365" font-size="11" font-weight="800" fill="var(--text)">Mittenfrequenz: f_m = (3/2)f₀</text>
-      <text x="488" y="384" font-size="11" font-weight="800" fill="var(--text)">Bandbreite: B = f₀   |   Kazanç: 1/(2f₀)</text>
+      <text x="488" y="384" font-size="11" font-weight="800" fill="var(--text)">Bandbreite: B = f₀ | Kazanç: 1/(2f₀)</text>
     </svg>
     <div class="diagram-caption">Şekil 24.3 (Aufgabe 4.26): Renk kodlu Bandpass-Abtastung spektrumu — \(L_0\) (turuncu) ve \(R_0\) (mavi) kopyaları boşluklara çakışmadan oturur; ideal BP (yeşil) yalnızca özgün \(k=0\) bantlarını seçerek \(s(t)\)’yi kayıpsız geri kazandırır.</div>
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>Genel bant geçiren örnekleme teoremi: \(B = f_{\max} - f_{\min}\) bant genişliği için tam sayı \(m = \text{tam kısım}(f_{\max}/B)\) olmak üzere izin verilen en düşük hız \(r_{\min} = \frac{2f_{\max}}{m}\)’dir! Burada \(f_{\max} = 2f_0\), \(B = f_0 \implies m = 2\) ve \(r_{\min} = \frac{2\cdot 2f_0}{2} = 2f_0 = 2B\)! Görüldüğü gibi örnekleme hızı toplam bant genişliğinin iki katı (\(2B\)) kadardır; \(2f_{\max} = 4f_0\) hızının yarısıyla %50 veri tasarrufu yapılmıştır ✓!</p>
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): Neden Alçak Geçiren (TP) Filtre Kullanamayız?</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): Neden Alçak Geçiren (TP) Filtre Kullanamayız?</div>
     <p>Bazı öğrenciler Panel 2’de \((-f_0, +f_0)\) aralığında iki temiz kopya görüp <em>"alçak geçiren filtre kullansam olmaz mı?"</em> diye sorar. <strong>OLMAZ!</strong> İki büyük sebebi vardır: (1) Alçak geçiren filtre \(s(t)\)’yi değil, taban banda indirilmiş düşük frekanslı bir sinyali çıkarır; (2) Üstelik Panel 2’deki renklere dikkatle bak: pozitif \((0, +f_0)\) aralığına <strong>negatif kanat \(L_0\)</strong> gelmiş, negatif \((-f_0, 0)\) aralığına ise <strong>pozitif kanat \(R_0\)</strong> gelmiştir! Yani taban banttaki spektrum <strong>frekans-terslenmiştir (<span class="de-term" data-tr="Ters spektral konum — yüksek ve düşük frekansların ayna gibi yer değiştirmiş hâli">Kehrlage</span>)</strong>. Özgün \(s(t)\)’yi doğrudan geri almak için mutlaka ideal <strong>Bandpass</strong> şarttır!</p>
   </div>
 </article>
@@ -3046,23 +3046,23 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
 <!-- ÖZGÜN PRATİK SORUSU 24 -->
 <div class="practice-card" id="st24-pratik">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik Sorusu 24 (Soru Tipi 24 — 1'e 1 Sınav Provası)</div>
+    <div class="practice-title">Özgün Pratik Sorusu 24 (Soru Tipi 24 — 1'e 1 Sınav Provası)</div>
     <span class="badge purple">Ayrık Türevleyici • Bandpass-Abtastung</span>
   </div>
   <p><strong>a)</strong> İdeal ayrık türevleyiciye 1. dereceden kausal geri-fark yaklaşımı \(h_{\mathrm{d}}(n) = \delta(n) - \delta(n - 1)\) önerilmektedir. DTFT transfer fonksiyonu \(H_{\mathrm{d}}(f)\)’yi kapalı \(2j\sin(\cdot)e^{-j\cdot}\) biçiminde ve genlik yanıtı \(|H_{\mathrm{d}}(f)|\)’yi türetiniz. Küçük \(|f| \ll 1\) frekanslarındaki eğimini ve Nyquist kenarı \(f = \frac{1}{2}\)’deki genliğini Aufgabe 4.25(c)’deki \(h_0(n) = \delta(n) - \delta(n - 2)\) ile karşılaştırınız.<br />
   <strong>b)</strong> Fourier spektrumu \(S(f)\) yalnızca \(2f_0 < |f| < 3f_0\) aralığında sıfırdan farklı olan bir sinyal, yine \(r = 2f_0\) hızıyla ideal olarak örneklenmektedir. \(k = 0, \pm 1, \pm 2\) kopyalarının hangi aralıklara düştüğünü hesaplayarak örtüşme (Aliasing) olup olmadığını kanıtlayınız ve \(s(t)\)’yi hatasız geri kazandıracak ideal Bandpass filtresinin 3 parametresini (\(f_{\mathrm{m}}, B, K\)) yazınız.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">📐 İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara Kontrol Değerleri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değerleri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">(a) \(H_{\mathrm{d}}(f) = 1 - e^{-j2\pi f}\) ifadesinde yarım faz \(e^{-j\pi f}\)’yi parantez dışına al! (b) Özgün kanatları \(L_0 = (-3f_0, -2f_0)\) ve \(R_0 = (+2f_0, +3f_0)\) olarak yazıp her \(k\) için \(+2k f_0\) ekle.</div>
   <div class="hint-panel" data-hint-panel="2">(a) \(e^{+j\pi f} - e^{-j\pi f} = 2j\sin(\pi f)\) ve \(|e^{-j\pi f}| = 1\). Küçük \(x\) için \(\sin(x) \approx x\). (b) Merkez frekansı \(f_{\mathrm{m}} = (f_1 + f_2)/2\), bant genişliği \(B = f_2 - f_1\), kazanç \(K = 1/r\).</div>
   <div class="hint-panel" data-hint-panel="3">Kontrol: (a) \(H_{\mathrm{d}}(f) = 2j\sin(\pi f)e^{-j\pi f}\), \(|H_{\mathrm{d}}(f)| = 2|\sin(\pi f)|\); küçük \(f\)’te eğim tam \(j2\pi f\) ve \(|H_{\mathrm{d}}(1/2)| = 2\) (sıfıra çökmez!). (b) Örtüşme YOK! İdeal BP: \(f_{\mathrm{m}} = \frac{5}{2}f_0\), \(B = f_0\), \(K = \frac{1}{2f_0}\).</div>
 
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster (Pratik 24)</summary>
+    <summary>Adım Adım Tam Çözümü Göster (Pratik 24)</summary>
     <div class="sol-body">
       <p><strong>a) 1. Derece Kausal Geri-Fark Türevleyicisi:</strong></p>
       \[ H_{\mathrm{d}}(f) = 1 - e^{-j2\pi f} = e^{-j\pi f}\left(e^{+j\pi f} - e^{-j\pi f}\right) = \mathbf{2j\sin(\pi f)\,e^{-j\pi f}} \]
@@ -3090,7 +3090,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
      Diskrete Fourier-Transformation (DFT) & Geometrik Seri
      ====================================================================== -->
 <div class="rezept-box" id="st-25">
-  <div class="rezept-title">🧪 SORU TİPİ 25 (Aufgabe 4.27 a–d) — Çözüm Tarifi (Rezept): Diskrete Fourier-Transformation (DFT) &amp; Geometrik Seri</div>
+  <div class="rezept-title">SORU TİPİ 25 (Aufgabe 4.27 a–d) — Çözüm Tarifi (Rezept): Diskrete Fourier-Transformation (DFT) &amp; Geometrik Seri</div>
   <p><strong>Sınavda nasıl tanırsın?</strong> Periyodu \(M\) olan (veya grafikten/formülden en küçük periyodu \(M\) bulunması gereken) zaman-ayrık periyodik bir \(s(n)\) dizisi verilip <span class="de-term" data-tr="Ayrık Fourier Dönüşümü — M uzunluklu bir periyodun M adet ayrık frekans katsayısını hesaplayan bilgisayar dostu dönüşüm">Diskrete Fourier-Transformation (DFT)</span> katsayıları \(S_{\mathrm{d}}(k)\) (\(k = 0, 1, \dots, M-1\)) soruluyorsa şu 5 adımlık şablonu uygula:</p>
   <ol>
     <li><strong>Temel Periyot \(M\)’yi Belirle:</strong> Grafikte şeklin tekrar ettiği adım sayısını say. İki trigonometrik fonksiyon çarpımı/toplamı varsa her birinin temel periyodunu bul ve en küçük ortak katını (<span class="de-term" data-tr="En küçük ortak kat — iki periyodun aynı anda başa döndüğü en küçük pozitif tam sayı">kgV — kleinstes gemeinsames Vielfaches</span>) al! (Sonra yarı periyotta erken tekrar olup olmadığını kontrol et!)</li>
@@ -3140,7 +3140,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: DFT = Birim Çemberdeki Saat İbrelerinin Ağırlıklı Toplamı!</div>
+    <div class="intuition-title">Sıfırdan Sezgi: DFT = Birim Çemberdeki Saat İbrelerinin Ağırlıklı Toplamı!</div>
     <p><strong>DTFT</strong>’de frekans \(f\) sürekli bir sayıydı ve sonsuz sayıda noktada hesaplanıyordu; oysa bir bilgisayar yalnızca sonlu sayıda frekans tutabilir! İşte <strong>DFT</strong>, bir periyodu \(M\) örnekten oluşan sinyali alır ve birim çemberi tam \(M\) eşit dilime bölen saat ibreleriyle (\(e^{-j\frac{2\pi}{M} n k}\)) çarpıp toplar! Bir dikdörtgen darbe dizisi (a şıkkı) geometrik seriyle tek bir kapalı sinüs oranına sıkışır; saf sinüs/kosinüs çarpımı (b şıkkı) sadece çok az frekans kutusunda dev çubuklar üretip diğer her yerde sıfır olur; bir sinüsü kendi doğal periyodu \(8\)’den farklı bir \(M = 4\) veya \(M = 12\) penceresinde kesmek (c ve d şıkları) ise enerjiyi tüm frekans kutularına yayar!</p>
   </div>
 
@@ -3504,7 +3504,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ 2 Satırlık Süper Hızlı Trigonometrik Doğrulama (4.27b &amp; 4.27c)!</div>
+    <div class="plaus-title">✓ 2 Satırlık Süper Hızlı Trigonometrik Doğrulama (4.27b &amp; 4.27c)!</div>
     <p><strong>4.27(b) Çarpım-Toplam Kontrolü:</strong> \(\sin(A)\cos(B) = \frac{1}{2}[\sin(A+B) + \sin(A-B)]\) formülüyle:
     \[ s(n) = \sin\!\left(\frac{2\pi}{3}n\right)\cos\!\left(\frac{\pi}{2}n\right) = \frac{1}{2}\left[\sin\!\left(\frac{7\pi}{6}n\right) + \sin\!\left(\frac{\pi}{6}n\right)\right] = \frac{1}{2}\left[\sin\!\left(\frac{2\pi}{12}\cdot 7n\right) + \sin\!\left(\frac{2\pi}{12}\cdot 1n\right)\right] \]
     \(M = 12\) uzunluklu DFT’de bir saf sinüs \(\sin\!\left(\frac{2\pi}{12} m n\right) = \frac{1}{2j}\left(e^{j\frac{2\pi}{12}mn} - e^{-j\frac{2\pi}{12}mn}\right)\), yalnızca \(k = m\)’de \(\frac{M}{2j} = -j6\) ve \(k = 12 - m\)’de \(+j6\) verir! Baştaki \(\frac{1}{2}\) ile çarpılınca: \(m = 1 \implies S_{\mathrm{d}}(1) = -j3,\, S_{\mathrm{d}}(11) = +j3\) ve \(m = 7 \implies S_{\mathrm{d}}(7) = -j3,\, S_{\mathrm{d}}(5) = +j3\); diğer her \(k\) sıfır! Birebir doğrulandı ✓!<br />
@@ -3512,7 +3512,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">🚨 KRİTİK KLAUSUR-TİPP: Resmi PDF S. 71–72 (Kitap S. 65–66) Çift Baskı Hatası!</div>
+    <div class="trap-title">KRİTİK KLAUSUR-TİPP: Resmi PDF S. 71–72 (Kitap S. 65–66) Çift Baskı Hatası!</div>
     <p>Resmi çözüm kitapçığından çalışırken aklını karıştırabilecek <strong>iki baskı hatasına</strong> özellikle dikkat et:</p>
     <ol>
       <li><strong>PDF S. 71 (Kitap S. 65) en alt satır:</strong> \(\sin\!\left(\frac{\pi k}{3}\right) + \sin\!\left(\frac{2\pi k}{3}\right)\) ifadesi sadeleştirilirken yanlışlıkla <code>−j√3 sin(πk/3)·[1 + cos(πk/3)]</code> yazılmış ve <strong>\(2\) çarpanı unutulmuştur!</strong> İki kat açı kuralı \(\sin(2\alpha) = \mathbf{2}\sin(\alpha)\cos(\alpha)\) olduğu için doğru formül <strong>\(-j\sqrt{3}\sin\!\left(\frac{\pi k}{3}\right)\cdot\big[1 + 2\cos\!\left(\frac{\pi k}{3}\right)\big]\)</strong>’dir! Zaten bir sonraki sayfa olan <strong>PDF S. 72 (Kitap S. 66)</strong> tablosunun ikinci satırında doğru olan <code>1 + 2 cos(πk/3)</code> formülü kullanılmıştır! (Eğer \(2\) olmasaydı \(k=2\) için \(1 + \cos(2\pi/3) = 1 - 1/2 = 1/2 \neq 0\) çıkıp yanlış sonuç verirdi!)</li>
@@ -3524,23 +3524,23 @@ window.UEBUNG_SECTIONS['sec-u-kap4b'] = String.raw`
 <!-- ÖZGÜN PRATİK SORUSU 25 -->
 <div class="practice-card" id="st25-pratik">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik Sorusu 25 (Soru Tipi 25 — 1'e 1 Sınav Provası)</div>
+    <div class="practice-title">Özgün Pratik Sorusu 25 (Soru Tipi 25 — 1'e 1 Sınav Provası)</div>
     <span class="badge purple">DFT • Sonlu Geometrik Seri • Euler Ortogonalliği</span>
   </div>
   <p><strong>a)</strong> Periyodu \(M = 8\) olan periyodik bir dizinin bir periyodu \(s(0) = s(1) = s(2) = 1\) ve \(s(3) = s(4) = s(5) = s(6) = s(7) = 0\) olarak veriliyor. DFT katsayıları \(S_{\mathrm{d}}(k)\)’yi \(k = 0\) ve \(1 \le k \le 7\) için kapalı sinüs oranı formunda türetiniz; ayrıca \(k = 4\) değerini hem kapalı formülünüzden hem de doğrudan DFT toplamından hesaplayıp karşılaştırınız.<br />
   <strong>b)</strong> Periyodu \(M = 6\) olan \(s(n) = 2 + 3\cos\!\left(\dfrac{\pi}{3}n\right)\) dizisinin bir periyottaki \(s(0),\dots,s(5)\) değerlerini yazınız ve tüm \(S_{\mathrm{d}}(k)\) (\(k = 0,\dots,5\)) DFT katsayılarını hem Euler açılımıyla hem doğrudan toplamla doğrulayarak belirleyiniz.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">📐 İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara Kontrol Değerleri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değerleri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">(a) \(k = 0\) için doğrudan \(3\) tane biri topla. \(1 \le k \le 7\) için \(q = e^{-j\frac{2\pi}{8}k} = e^{-j\frac{\pi}{4}k}\) ile 3 terimli geometrik seri \(\frac{1 - q^3}{1 - q}\) yaz. (b) Kosinüsü \(\cos(\alpha) = \frac{1}{2}(e^{j\alpha} + e^{-j\alpha})\) ile aç ve \(e^{-j\frac{\pi}{3}n} = e^{+j\frac{2\pi}{6}\cdot 5n}\) olduğunu kullan!</div>
   <div class="hint-panel" data-hint-panel="2">(a) Paydan \(e^{-j\frac{3\pi}{8}k}\), paydadan \(e^{-j\frac{\pi}{8}k}\) ortak paranteze al. (b) Ayrık ortogonallik kuralı: \(\sum_{n=0}^{M-1} e^{j\frac{2\pi}{M}(m - k)n} = M\) (eğer \(m \equiv k (\bmod M)\)), aksi hâlde \(0\)!</div>
   <div class="hint-panel" data-hint-panel="3">Ara kontrol: (a) \(S_{\mathrm{d}}(0) = 3\), \(S_{\mathrm{d}}(k) = e^{-j\frac{\pi}{4}k}\cdot\frac{\sin(3\pi k/8)}{\sin(\pi k/8)}\) ve \(S_{\mathrm{d}}(4) = +1\). (b) \(S_{\mathrm{d}}(0) = 12\), \(S_{\mathrm{d}}(1) = S_{\mathrm{d}}(5) = 9\), \(S_{\mathrm{d}}(2) = S_{\mathrm{d}}(3) = S_{\mathrm{d}}(4) = 0\)!</div>
 
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster (Pratik 25)</summary>
+    <summary>Adım Adım Tam Çözümü Göster (Pratik 25)</summary>
     <div class="sol-body">
       <p><strong>a) \(M = 8\) Dikdörtgen Darbe Dizisi (\(L = 3\) adet bir):</strong></p>
       <ul>

@@ -7,9 +7,9 @@ window.SECTIONS = window.SECTIONS || {};
 window.SECTIONS['sec-hm3-k3-param'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">📘 Kap. 3.1 – 3.2 • Skript S. 21–24</span>
-    <span class="hero-tag">🎛️ Parameterintegrale &amp; Leibnizregel</span>
-    <span class="hero-tag">♾️ Majorantenkriterium (Fourier, Gamma, Laplace)</span>
+    <span class="hero-tag">Kap. 3.1 – 3.2 • Skript S. 21–24</span>
+    <span class="hero-tag">Parameterintegrale &amp; Leibnizregel</span>
+    <span class="hero-tag">Majorantenkriterium (Fourier, Gamma, Laplace)</span>
   </div>
   <h1>Kap. 3.1–3.2 — Parametre İntegralleri, Leibniz Kuralı &amp; Genelleştirilmiş İntegraller</h1>
   <p>Türevi ne zaman integral işaretinin içine çekebilirsin, integralin sınırları da parametreye bağlıysa neler eklenir ve \([a, \infty)\) gibi sonsuz aralıklarda hangi gizli tuzak sürekliliği bozar? Skript S. 21–24'teki tüm teoremler, ispatlar ve Fourier, Gamma ile Laplace dönüşümleri sıfır adım atlamadan burada.</p>
@@ -18,7 +18,7 @@ window.SECTIONS['sec-hm3-k3-param'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">📖 Kısaltmalar &amp; Temel Semboller (Sıfırdan Sözlük)</div>
+      <div class="card-title">Kısaltmalar &amp; Temel Semboller (Sıfırdan Sözlük)</div>
     </div>
     <span class="badge cyan">Skript S. 21–24</span>
   </div>
@@ -43,7 +43,7 @@ window.SECTIONS['sec-hm3-k3-param'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Bir <span class="de-term" data-tr="İçindeki fonksiyon hem integrasyon değişkeni t'ye hem de dışarıdan ayarlanan bir x parametresine bağlı olan integral: F(x) = ∫ f(x,t) dt.">Parameterintegral</span>, ayar düğmeli bir alan ölçüm makinesidir. Makinenin içinde \(t \in [a, b]\) değişkeni üzerinden integral alınarak alan toplanır ve \(t\) sonuçta kaybolur; ancak dışarıdaki \(\mathbf{x}\) düğmesini çevirdikçe eğrinin şekli değişir, dolayısıyla çıkan toplam alan \(F(\mathbf{x})\) de değişir. Temel sorumuz şudur: <em>Düğmeyi (\(\mathbf{x}\)) yumuşakça oynattığımda çıktı \(F(\mathbf{x})\) de sıçrama yapmadan sürekli mi değişir? Ve \(F(\mathbf{x})\)'in değişim hızını (türevini) bulmak için türevi doğrudan integralin içine çekebilir miyim?</em> Sonlu ve kapalı bir \([a,b]\) aralığında cevap <strong>evettir</strong>!</p>
   </div>
 
@@ -111,7 +111,7 @@ window.SECTIONS['sec-hm3-k3-param'] = String.raw`
   </div>
 
   <div class="callout">
-    <div class="callout-title">📌 Bemerkung 3.2 — Kapalı Parametre Aralığı \([c, d]\) (Skript S. 22)</div>
+    <div class="callout-title">Bemerkung 3.2 — Kapalı Parametre Aralığı \([c, d]\) (Skript S. 22)</div>
     <p>Satz 3.1 açık \(U\) kümesi yerine kapalı bir \([c, d]\) parametre aralığında da aynen geçerlidir: \(f : [a, b] \times [c, d] \to \mathbb{R}\) sürekli ise \(F(y) = \int_a^b f(x, y)\,dx\) fonksiyonu \([c, d]\)'de süreklidir. Ayrıca \(\frac{\partial f}{\partial y}\) tüm \([a, b] \times [c, d]\)'de var ve sürekli ise \(F\), \([c, d]\) üzerinde sürekli türevlenebilirdir.</p>
     <p><em>Küçük not:</em> Uç noktalarda aralık dışına çıkamayacağımız için, sol uç \(y = c\)'de <strong>sağdan</strong> (\(h \searrow 0\)) ve sağ uç \(y = d\)'de <strong>soldan</strong> (\(h \nearrow 0\)) tek taraflı türevler kastedilir. (Skript S. 22'de kelimelerin sırası <em>links- bzw. rechtsseitig</em> şeklinde ters dizilmiştir; fiziksel yön daima aralığın içine doğrudur!)</p>
   </div>
@@ -127,7 +127,7 @@ window.SECTIONS['sec-hm3-k3-param'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Şimdi hem eğrinin yüksekliği \(f(x, y)\) hem de integrali aldığımız aralığın sol ucu \(\alpha(y)\) ve sağ ucu \(\beta(y)\), parametre \(y\)'ye bağlı olarak hareket etsin! Parametreyi \(y\)'den \(y + \Delta y\)'ye çok az kaydırdığımızda, eğrinin altındaki alan <strong>üç farklı kaynaktan</strong> değişir: (1) eğrinin tavanı içeride yükselir veya alçalır, (2) sağ duvar \(\beta(y)\) sağa kayarsa yeni alan <strong>eklenir</strong> (\(+f(\beta(y), y)\beta'(y)\)), (3) sol duvar \(\alpha(y)\) sağa kayarsa soldan alan <strong>kesilir/eksilir</strong> (\(-f(\alpha(y), y)\alpha'(y)\)). İşte bu üç etkinin toplamı <span class="de-term" data-tr="Leibniz kuralı — hem integrandı hem de alt/üst sınırları parametreye bağlı bir integralin türev formülü.">Leibnizregel</span>'dir!</p>
   </div>
 
@@ -226,7 +226,7 @@ window.SECTIONS['sec-hm3-k3-param'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Klausur Tuzağı: Leibniz Kuralındaki İki Ölümcül Hata!</div>
+    <div class="trap-title">Klausur Tuzağı: Leibniz Kuralındaki İki Ölümcül Hata!</div>
     <ol>
       <li><strong>Alt sınırın eksi işaretini ve iç türevleri unutmak:</strong> \(F(y) = \int_{y}^{y^2} f(x, y)\,dx\) türevinde sınır terimleri \(+f(y^2, y)\cdot \mathbf{2y} - f(y, y)\cdot \mathbf{1}\) şeklindedir. Hem alt sınırdaki <strong>eksi işaretini</strong> hem de zincir kuralından gelen \(\beta'(y)\) ve \(\alpha'(y)\) çarpanlarını mutlaka yaz!</li>
       <li><strong>İçerideki \(x\) yerine sınırı yazarken \(y\)'ye dokunmak:</strong> \(f(\beta(y), y)\) yazarken yalnızca <em>integrasyon değişkeni</em> \(x\) yerine \(\beta(y)\) koyulur; parametre \(y\) olduğu gibi kalır!</li>
@@ -244,7 +244,7 @@ window.SECTIONS['sec-hm3-k3-param'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>İntegral aralığı \([a, \infty)\) gibi <strong>sonsuz</strong> (veya ucunda tekillik bulunan) bir aralık olduğunda, yani bir <span class="de-term" data-tr="Genelleştirilmiş (has olmayan) parametre integrali — sınırlarından en az biri ±∞ olan veya sınırda tekillik barındıran parametre integrali.">uneigentliches Parameterintegral</span> \(F(x) = \int_a^\infty f(x, t)\,dt\) ile karşılaştığımızda, Satz 3.1'in büyüsü tek başına <strong>yetmez</strong>! Her \(x\) için integral yakınsasa ve \(f(x, t)\) kusursuz derecede sürekli olsa bile \(F(x)\) aniden <em>sıçrama</em> yapabilir. Bunu engellemek için tüm \(x\) değerlerini aynı anda tepeden bastıran, \(x\)'ten bağımsız ve alanı sonlu bir "çatı fonksiyonu" (<span class="de-term" data-tr="Majorant (üst baskılayan fonksiyon) — tüm parametreler için |f(x,t)| ≤ g(t) sağlayan ve integrali sonlu olan x'ten bağımsız fonksiyon g(t).">Majorante</span>) kurarız!</p>
   </div>
 
@@ -333,7 +333,7 @@ window.SECTIONS['sec-hm3-k3-param'] = String.raw`
   </div>
 
   <div class="callout warn">
-    <div class="callout-title">💡 Altın Yerelleştirme İlkesi (Lokale Majorante, Skript S. 24)</div>
+    <div class="callout-title">Altın Yerelleştirme İlkesi (Lokale Majorante, Skript S. 24)</div>
     <p>Çoğu zaman tüm \(U\) kümesi boyunca tek bir \(g(t)\) majorantı bulmak <strong>imkânsızdır</strong> (örneğin Gamma ve Laplace dönüşümlerinde \(x \to 0^+\) yaklaşırken üs kötüleşir). Ama <strong>süreklilik ve türevlenebilirlik yerel (noktasal) özelliklerdir!</strong> Bu yüzden her \(x_0 \in U\) noktası için yalnızca \(x_0\)'ı kapsayan küçük bir açık komşuluk \(V(x_0) \subset U\) üzerinde çalışan bir majorant bulmak tüm \(U\)'yu kanıtlamak için %100 yeterlidir!</p>
   </div>
 
@@ -363,7 +363,7 @@ window.SECTIONS['sec-hm3-k3-param'] = String.raw`
   </div>
 
   <h4>Beispiel 3.8 — Laplace-Transformation \(\mathcal{L}f(x)\) ve Yerel Majorant Kurulumu (Skript S. 24)</h4>
-  <p>\(f : [0, \infty) \to \mathbb{R}\) sürekli ve \(t \to \infty\) için <strong>en fazla polinom büyümesine</strong> (<span class="de-term" data-tr="En fazla polinom büyümesi — |f(t)| ≤ C(1 + t^m) eşitsizliğini sağlayan bir C > 0 ve m ≥ 0 bulunması.">höchstens polynomiales Wachstum</span>) sahip olsun. O hâlde gerçel Laplace dönüşümü:</p>
+  <p>\(f : [0, \infty) \to \mathbb{R}\) sürekli ve \(t \to \infty\) için <strong>en fazla polinom büyümesine</strong> (<span class="de-term" data-tr="En fazla polinom büyümesi — |f(t)| ≤ C(1 + t^m) eşitsizliğini sağlayan bir C >0 ve m ≥ 0 bulunması.">höchstens polynomiales Wachstum</span>) sahip olsun. O hâlde gerçel Laplace dönüşümü:</p>
   <div class="formula-card">
     \[ F(x) = (\mathcal{L}f)(x) = \int_0^\infty f(t)\,e^{-xt}\,dt \qquad (x \in (0, \infty)) \]
     <p>iyi tanımlıdır, \((0, \infty)\) üzerinde sonsuz kez türevlenebilir (\(C^\infty\)) ve her \(k \in \mathbb{N}_0\) için:</p>
@@ -400,7 +400,7 @@ window.SECTIONS['sec-hm3-k3-param'] = String.raw`
 
 <!-- 4. REZEPT + 1-TO-1 PRACTICE CARDS -->
 <div class="rezept-box">
-  <div class="rezept-title">🧭 Soru Tipi 1 (Kap. 3.1): Değişken Sınırlı Parametre İntegralinin Türevi (Leibnizregel) — Çözüm Tarifi</div>
+  <div class="rezept-title">Soru Tipi 1 (Kap. 3.1): Değişken Sınırlı Parametre İntegralinin Türevi (Leibnizregel) — Çözüm Tarifi</div>
   <p><strong>Sınavda nereden tanırsın?</strong> \(F(y) = \int_{\alpha(y)}^{\beta(y)} f(x, y)\,dx\) biçiminde, hem integrandı hem de en az bir sınırı \(y\)'ye bağlı bir fonksiyonun türevi \(F'(y)\) veya belirli bir \(y_0\)'daki \(F'(y_0)\) değeri sorulur.</p>
   <ol>
     <li><strong>Bileşenleri Listele:</strong> \(\alpha(y)\), \(\beta(y)\) sınırlarını ve bunların türevleri \(\alpha'(y)\), \(\beta'(y)\)'yi ayrı ayrı yaz.</li>
@@ -412,16 +412,16 @@ window.SECTIONS['sec-hm3-k3-param'] = String.raw`
 
 <div class="practice-card">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik 3.1 — Leibniz Kuralı ile Değişken Sınırlı İntegral Türevi</div>
+    <div class="practice-title">Özgün Pratik 3.1 — Leibniz Kuralı ile Değişken Sınırlı İntegral Türevi</div>
     <span class="badge purple">1'e 1 Uygulama • Kap. 3.1</span>
   </div>
   <p>\(y > 0\) için \(F(y) := \int_{y}^{y^2} e^{-xy}\,dx\) fonksiyonu veriliyor.</p>
   <p><strong>a)</strong> Satz 3.3 (Leibnizregel) kullanarak \(F'(y)\)'nin integral içeren ifadesini yazınız ve \(F'(1)\) değerini hesaplayınız.<br>
   <strong>b)</strong> <em>El ile sağlama (Plausibilitätsprüfung):</em> \(F(y)\) integralini doğrudan \(x\)'e göre hesaplayıp ardından türevini alarak \(F'(1)\) sonucunuzu doğrulayınız.</p>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">🧭 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">Alt sınır \(\alpha(y) = y\) (\(\alpha'(y) = 1\)), üst sınır \(\beta(y) = y^2\) (\(\beta'(y) = 2y\)) ve integrand \(f(x, y) = e^{-xy}\) olarak belirlenir.</div>
   <div class="hint-panel" data-hint-panel="2">\(\frac{\partial f}{\partial y}(x, y) = -x e^{-xy}\) olur. Leibniz formülünde \(f(\beta(y), y) = e^{-y^2 \cdot y} = e^{-y^3}\) ve \(f(\alpha(y), y) = e^{-y \cdot y} = e^{-y^2}\) yazılır.</div>
@@ -448,7 +448,7 @@ window.SECTIONS['sec-hm3-k3-param'] = String.raw`
 </div>
 
 <div class="rezept-box">
-  <div class="rezept-title">🧭 Soru Tipi 2 (Kap. 3.2): Genelleştirilmiş Parametre İntegralinde Süreklilik &amp; Türev (Majorantenkriterium) — Çözüm Tarifi</div>
+  <div class="rezept-title">Soru Tipi 2 (Kap. 3.2): Genelleştirilmiş Parametre İntegralinde Süreklilik &amp; Türev (Majorantenkriterium) — Çözüm Tarifi</div>
   <p><strong>Sınavda nereden tanırsın?</strong> \(F(x) = \int_a^\infty f(x, t)\,dt\) (veya \((a, b)\) üzerinde tekil) bir fonksiyonun bir \(U\) aralığında sürekli / \(C^1\) olduğunu kanıtlaman ve \(F'(x)\)'i yazman istenir.</p>
   <ol>
     <li><strong>İntegrandın Sürekliliğini Yaz:</strong> \(f(x, t)\) ve \(\frac{\partial f}{\partial x}(x, t)\)'nin \(U \times (a, b)\)'de sürekli olduğunu kısaca belirt.</li>
@@ -460,14 +460,14 @@ window.SECTIONS['sec-hm3-k3-param'] = String.raw`
 
 <div class="practice-card">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik 3.2 — Global Majorant Yetmediğinde Yerel Majorant Kurma</div>
+    <div class="practice-title">Özgün Pratik 3.2 — Global Majorant Yetmediğinde Yerel Majorant Kurma</div>
     <span class="badge purple">1'e 1 Uygulama • Kap. 3.2</span>
   </div>
   <p>\(x \in (0, \infty)\) için \(F(x) := \int_0^\infty \frac{e^{-xt}}{1 + t^2}\,dt\) fonksiyonu tanımlanıyor. Satz 3.5 (Majorantenkriterium) kullanarak \(F\)'nin \((0, \infty)\) üzerinde sürekli türevlenebilir olduğunu gösteriniz ve \(F'(x)\) formülünü yazınız.</p>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">🧭 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">Önce \(F\)'nin kendisi için global majorant çalışır: \(x > 0, t \ge 0 \implies e^{-xt} \le 1\), yani \(|f(x,t)| \le \frac{1}{1+t^2}\). Ama türev \(\frac{\partial f}{\partial x} = \frac{-t e^{-xt}}{1+t^2}\) için \(e^{-xt} \le 1\) yaparsan \(\int_0^\infty \frac{t}{1+t^2}\,dt = \infty\) ıraksar!</div>
   <div class="hint-panel" data-hint-panel="2">Türev için yerelleştir: keyfi \(x_0 > 0\) sabitle, \(V(x_0) = (x_0/2, \infty)\) al. Paydada \(1 + t^2 \ge 1\) olduğundan \(\frac{1}{1+t^2} \le 1\), dolayısıyla \(\left|\frac{\partial f}{\partial x}(x,t)\right| \le t\,e^{-\frac{x_0}{2}t} =: G(t)\) yaz!</div>
@@ -494,7 +494,7 @@ window.SECTIONS['sec-hm3-k3-param'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">✅ Anlama Kontrolü — Mini Quiz (Kap. 3.1–3.2)</div>
+      <div class="card-title">✓ Anlama Kontrolü — Mini Quiz (Kap. 3.1–3.2)</div>
     </div>
     <span class="badge success">Anında Geri Bildirim</span>
   </div>
@@ -531,9 +531,9 @@ window.SECTIONS['sec-hm3-k3-param'] = String.raw`
 window.SECTIONS['sec-hm3-k3-mehrfach'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">📘 Kap. 3.3 – 3.5 • Skript S. 24–30</span>
-    <span class="hero-tag">🧊 Fubini, Cavalieri &amp; Normalbereiche</span>
-    <span class="hero-tag">🧪 Canlı Lab: Normalbereich Dilimleyici</span>
+    <span class="hero-tag">Kap. 3.3 – 3.5 • Skript S. 24–30</span>
+    <span class="hero-tag">Fubini, Cavalieri &amp; Normalbereiche</span>
+    <span class="hero-tag">Canlı Lab: Normalbereich Dilimleyici</span>
   </div>
   <h1>Kap. 3.3–3.5 — Çok Katlı İntegraller, Fubini, Cavalieri &amp; Normal Bölgeler</h1>
   <p>Dikdörtgen ve kutu üzerindeki integrallerde sıra değiştirme (Fubini), Poisson denkleminin tekil integrali, Cavalieri dilimleme ilkesi, 2D Tip I / Tip II normal bölgeler ve iki silindirin kesişiminde satır satır \(I = \frac{22}{45}\) hesabı!</p>
@@ -542,7 +542,7 @@ window.SECTIONS['sec-hm3-k3-mehrfach'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">📖 Kısaltmalar &amp; Temel Kavramlar</div>
+      <div class="card-title">Kısaltmalar &amp; Temel Kavramlar</div>
     </div>
     <span class="badge cyan">Skript S. 24–30</span>
   </div>
@@ -566,7 +566,7 @@ window.SECTIONS['sec-hm3-k3-mehrfach'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Bir somun ekmeğin hacmini bulmak istiyorsun. Ekmeği ister <strong>önce boydan dilimleyip</strong> her dilimin alanını topla, ister <strong>önce enden dilimleyip</strong> o dilimleri topla: ekmek aynı ekmektir, toplam hacim değişmez! Matematikte bir \(n\)-boyutlu kutu (<span class="de-term" data-tr="n-boyutlu dikdörtgenler prizması (kutu): Q = [a₁,b₁] × ... × [aₙ,bₙ].">Quader</span>) üzerinde sürekli bir fonksiyonu tek tek eksenler boyunca art arda integre etmeye (<span class="de-term" data-tr="İterasyonlu (ardışık) integral — değişkenleri tek tek içten dışa doğru integre etme.">iteriertes Integral</span>) izin veren ve <strong>sıranın sonucu değiştirmediğini</strong> garantileyen teorem <strong>Fubini Teoremi</strong>'dir!</p>
   </div>
 
@@ -704,7 +704,7 @@ window.SECTIONS['sec-hm3-k3-mehrfach'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Gerçek dünyadaki şekiller (daire, koni, silindir kesişimi) dikdörtgen kutu değildir! Teoride herhangi bir kapalı ve sınırlı \(M \subset \mathbb{R}^n\) kümesini içine alan dev bir \(Q \supset M\) kutusuna yerleştirip, \(M\)'nin dışında fonksiyonu sıfır yapan <span class="de-term" data-tr="Sıfırla genişletme — f fonksiyonunu M dışında 0 yaparak büyük Q kutusunda tanımlama.">Nullfortsetzung</span> (\(\bar{f}\)) kullanırız. Pratikte ise \(M\)'yi ince dilimlere ayırarak hesaplarız — bunun 3D'deki en zarif hâli <strong>Cavalieri İlkesi</strong>'dir!</p>
   </div>
 
@@ -747,7 +747,7 @@ window.SECTIONS['sec-hm3-k3-mehrfach'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Eğri kenarlı bir 2D bölgeyi integre etmenin sırrı, onu paralel şeritlerle taramaktır! Eğer bölgeyi <strong>yatay şeritlerle</strong> (\(y\) sabitken \(x\), sol eğri \(\alpha(y)\)'den sağ eğri \(\beta(y)\)'ye gider) tarıyorsan buna <strong>Normalbereich Typ I</strong>; <strong>dikey şeritlerle</strong> (\(x\) sabitken \(y\), alt eğri \(\gamma(x)\)'ten üst eğri \(\delta(x)\)'e gider) tarıyorsan buna <strong>Normalbereich Typ II</strong> denir. Dış integralin sınırları <strong>her zaman sabit sayı</strong>, iç integralin sınırları ise <strong>dış değişkenin fonksiyonlarıdır</strong>!</p>
   </div>
 
@@ -778,7 +778,7 @@ window.SECTIONS['sec-hm3-k3-mehrfach'] = String.raw`
       <text x="108" y="95" text-anchor="end" fill="var(--rwth-blue)" font-size="11.5" font-weight="700">x=α(y)</text>
       <text x="275" y="95" fill="var(--rwth-blue)" font-size="11.5" font-weight="700">x=β(y)</text>
       <text x="190" y="113" text-anchor="middle" fill="var(--accent-cyan)" font-size="10.5" font-weight="800">ℓ(y) = β(y)−α(y)</text>
-      <text x="180" y="214" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">α(y) ≤ x ≤ β(y),  c ≤ y ≤ d</text>
+      <text x="180" y="214" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">α(y) ≤ x ≤ β(y), c ≤ y ≤ d</text>
 
       <!-- Divider -->
       <line x1="358" y1="14" x2="358" y2="215" stroke="var(--border)" stroke-dasharray="5,5" />
@@ -802,7 +802,7 @@ window.SECTIONS['sec-hm3-k3-mehrfach'] = String.raw`
       <text x="543" y="203" text-anchor="middle" fill="var(--rwth-blue)" font-size="11.5" font-weight="800">x</text>
       <text x="556" y="54" fill="var(--accent-cyan)" font-size="11.5" font-weight="700">y = δ(x)</text>
       <text x="556" y="168" fill="var(--accent-cyan)" font-size="11.5" font-weight="700">y = γ(x)</text>
-      <text x="542" y="218" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">γ(x) ≤ y ≤ δ(x),  a ≤ x ≤ b</text>
+      <text x="542" y="218" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">γ(x) ≤ y ≤ δ(x), a ≤ x ≤ b</text>
     </svg>
     <div class="diagram-caption">Definition 3.17: Typ I yatay dilimler (\(\int_c^d\int_{\alpha(y)}^{\beta(y)} f\,dx\,dy\)) ve Typ II dikey dilimler (\(\int_a^b\int_{\gamma(x)}^{\delta(x)} f\,dy\,dx\)).</div>
   </div>
@@ -828,7 +828,7 @@ window.SECTIONS['sec-hm3-k3-mehrfach'] = String.raw`
   </div>
 
   <div class="callout warn">
-    <div class="callout-title">🔍 Beispiel 3.21 (Kreisscheibe) &amp; Skript S. 29 Baskı Hatası Düzeltmesi</div>
+    <div class="callout-title">Beispiel 3.21 (Kreisscheibe) &amp; Skript S. 29 Baskı Hatası Düzeltmesi</div>
     <p>Kapalı birim daire \(D = \{(x, y) \in \mathbb{R}^2 : x^2 + y^2 \le 1\}\) bir Typ I Normalbereich olarak yazılır (\(y \in [-1, 1]\)):</p>
     \[ \alpha(y) = -\sqrt{1 - y^2} \;\le\; x \;\le\; +\sqrt{1 - y^2} = \beta(y). \]
     <p><strong>Nazik Skript S. 29 Düzeltme Notu:</strong> Skript S. 29'da \(\alpha(y) = \sqrt{1-y^2}\) ve \(\beta(y) = -\sqrt{1-y^2}\) şeklinde eksi işareti yanlışlıkla ters yazılmıştır; \(\alpha(y) \le x \le \beta(y)\) olabilmesi için sol/alt sınır \(\alpha(y) = -\sqrt{1-y^2}\), sağ/üst sınır \(\beta(y) = +\sqrt{1-y^2}\) olmalıdır!</p>
@@ -884,12 +884,12 @@ window.SECTIONS['sec-hm3-k3-mehrfach'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">🧠 El İle Sağlama (Plausibilitätsprüfung) — I = 22/45 Mantıklı mı?</div>
+    <div class="plaus-title">El İle Sağlama (Plausibilitätsprüfung) — I = 22/45 Mantıklı mı?</div>
     <p>Önce \(M\)'nin hacmini hesaplayalım (\(f \equiv 1\)): \(\operatorname{vol}(M) = \int_0^1 s^2\,dx = \int_0^1 (1 - x^2)\,dx = 1 - \frac{1}{3} = \frac{2}{3}\). Bölge içinde \(x^2 + y^2 \le 1\) ve \(z^2 \le 1\) olduğundan \(0 \le x^2 + y^2 + z^2 \le 2\) sağlanır. Lemma 3.12 tahminiyle \(0 < I \le \frac{2}{3}\cdot 2 = \frac{4}{3} \approx 1{,}33\) olmalıdır; bulduğumuz \(22/45 \approx 0{,}489\) bu aralığın tam ortasında ve son derece tutarlıdır!</p>
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Kap. 3.3–3.5'in 3 Klasik Klausur Tuzağı</div>
+    <div class="trap-title">Kap. 3.3–3.5'in 3 Klasik Klausur Tuzağı</div>
     <ol>
       <li><strong>Değişken sınırlarda Fubini'yi körü körüne yer değiştirme!</strong> Kutu \(Q = [a, b] \times [c, d]\) üzerinde iki integralin yerini sınırları değiştirmeden takas edebilirsin; ama Normalbereich'te \(\int_0^1\int_x^1 f\,dy\,dx \neq \int_x^1\int_0^1 f\,dx\,dy\)! Dış integralin sınırları <strong>her zaman sabit sayı</strong> olmalıdır — mutlaka bölgeyi çizip yeni sınırları oku!</li>
       <li><strong>\(\cos(4\pi^2)\) tuzağı (Beispiel 3.10):</strong> \(4\pi^2 \approx 39{,}48\), tam sayı katı \(2\pi\) değildir! \(\cos(4\pi^2) = 1\) yazıp cevabı \(0\) bulma!</li>
@@ -900,7 +900,7 @@ window.SECTIONS['sec-hm3-k3-mehrfach'] = String.raw`
 
 <!-- 5. REZEPT + 1-TO-1 PRACTICE CARDS -->
 <div class="rezept-box">
-  <div class="rezept-title">🧭 Soru Tipi 3 (Kap. 3.5): Normalbereich Sınır Çevirme (Typ II ↔ Typ I) — Çözüm Tarifi</div>
+  <div class="rezept-title">Soru Tipi 3 (Kap. 3.5): Normalbereich Sınır Çevirme (Typ II ↔ Typ I) — Çözüm Tarifi</div>
   <p><strong>Sınavda nereden tanırsın?</strong> \(\int_0^1 \int_x^1 e^{y^2}\,dy\,dx\) gibi iç integralinin ilkel fonksiyonu elemanter olmayan bir çift integral verilir. Bu, "sırayı ters çevir!" sinyalidir.</p>
   <ol>
     <li><strong>Bölgeyi Eşitsizlik Olarak Yaz:</strong> Dış sınır sabitlerini ve iç sınır fonksiyonlarını listele.</li>
@@ -912,15 +912,15 @@ window.SECTIONS['sec-hm3-k3-mehrfach'] = String.raw`
 
 <div class="practice-card">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik 3.3 — İmkânsız Görünen İntegrali Sıra Değiştirerek Çözme</div>
+    <div class="practice-title">Özgün Pratik 3.3 — İmkânsız Görünen İntegrali Sıra Değiştirerek Çözme</div>
     <span class="badge purple">1'e 1 Uygulama • Kap. 3.5</span>
   </div>
   <p>Aşağıdaki çift integrali, bölgeyi Typ II'den Typ I'e dönüştürerek hesaplayınız:</p>
   \[ I = \int_0^1 \left(\int_x^1 e^{y^2}\,dy\right)dx. \]
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">🧭 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">Bölge \(D = \{(x, y) : 0 \le x \le 1,\; x \le y \le 1\}\), köşeleri \((0,0)\), \((0,1)\) ve \((1,1)\) olan bir dik üçgendir (köşegen \(y = x\)'in üst yarısı).</div>
   <div class="hint-panel" data-hint-panel="2">Yatay şeritlerle (Typ I) tararsan: \(y\) değeri \(0\)'dan \(1\)'e giderken, her sabit \(y\) için \(x\) soldaki \(x = 0\) ekseninden sağdaki \(x = y\) doğrusuna kadar uzanır: \(0 \le x \le y\).</div>
@@ -940,7 +940,7 @@ window.SECTIONS['sec-hm3-k3-mehrfach'] = String.raw`
 </div>
 
 <div class="rezept-box">
-  <div class="rezept-title">🧭 Soru Tipi 4 (Kap. 3.5): 3D Normalbereich Hacim İntegrali — Çözüm Tarifi</div>
+  <div class="rezept-title">Soru Tipi 4 (Kap. 3.5): 3D Normalbereich Hacim İntegrali — Çözüm Tarifi</div>
   <p><strong>Sınavda nereden tanırsın?</strong> Üç eşitsizlikle verilen bir 3D cisim (tetraeder, silindir kesişimi, paraboloid altı) üzerinde \(\iiint_M f(x, y, z)\,dx\,dy\,dz\) sorulur.</p>
   <ol>
     <li><strong>En Kolay Tavan–Taban Değişkenini Seç:</strong> Hangi değişken (genellikle \(z\)) diğer ikisi cinsinden temizce sıkıştırılabiliyorsa onu en içe al (\(\varphi(x,y) \le z \le \psi(x,y)\)).</li>
@@ -951,14 +951,14 @@ window.SECTIONS['sec-hm3-k3-mehrfach'] = String.raw`
 
 <div class="practice-card">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik 3.4 — Birim Tetraeder Üzerinde 3D İntegral</div>
+    <div class="practice-title">Özgün Pratik 3.4 — Birim Tetraeder Üzerinde 3D İntegral</div>
     <span class="badge purple">1'e 1 Uygulama • 3D Normalbereich</span>
   </div>
   <p>\(T = \{(x, y, z) \in \mathbb{R}^3 : x \ge 0,\; y \ge 0,\; z \ge 0,\; x + y + z \le 1\}\) tetraederi üzerinde \(\iiint_T z\,dx\,dy\,dz\) integralini hesaplayınız.</p>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">🧭 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">\(z\)'yi en içe al: \(0 \le z \le 1 - x - y\). Taban izdüşümü \(z = 0\) düzleminde \(x \ge 0,\; y \ge 0,\; x + y \le 1\) üçgenidir.</div>
   <div class="hint-panel" data-hint-panel="2">Sınırlar: \(0 \le x \le 1\), \(0 \le y \le 1 - x\), \(0 \le z \le 1 - x - y\). İç integral \(\frac{1}{2}(1 - x - y)^2\) verir.</div>
@@ -982,7 +982,7 @@ window.SECTIONS['sec-hm3-k3-mehrfach'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">✅ Anlama Kontrolü — Mini Quiz (Kap. 3.3–3.5)</div>
+      <div class="card-title">✓ Anlama Kontrolü — Mini Quiz (Kap. 3.3–3.5)</div>
     </div>
     <span class="badge success">Anında Geri Bildirim</span>
   </div>

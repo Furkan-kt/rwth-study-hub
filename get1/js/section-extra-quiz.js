@@ -6,9 +6,9 @@ window.SECTIONS = window.SECTIONS || {};
 window.SECTIONS['sec-extra-math'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">🎯 Pekiştirme • RWTH LSK Tarzı</span>
-    <span class="hero-tag">📐 Komplexe Zahlen + Lineare Algebra</span>
-    <span class="hero-tag">🧮 Elle Çözüm + Casio Doğrulama</span>
+    <span class="hero-tag">Pekiştirme • RWTH LSK Tarzı</span>
+    <span class="hero-tag">Komplexe Zahlen + Lineare Algebra</span>
+    <span class="hero-tag">Elle Çözüm + Casio Doğrulama</span>
   </div>
   <h1>Ekstra Matematik LSK Pekiştirme Soruları (Sıfır Atlamalı Çözümler)</h1>
   <p>Slaytlardaki konuları sınav formatında pekiştirmek için seçilmiş <strong>8 yüksek verimli RWTH LSK tarzı soru</strong>! Önce kendi kendine kalem-kağıt ve Casio ile çözmeye çalış, sonra <em>Çözümü Göster</em>'e tıkla!</p>
@@ -16,7 +16,7 @@ window.SECTIONS['sec-extra-math'] = String.raw`
 
 <div class="card">
   <div class="card-header">
-    <div><div class="card-title">🔵 Komplexe Zahlen — Pekiştirme Soruları (1–4)</div></div>
+    <div><div class="card-title">Komplexe Zahlen — Pekiştirme Soruları (1–4)</div></div>
     <div style="display:flex;gap:8px;align-items:center">
       <span class="slide-badge">4 Sınav Sorusu</span>
       <button class="done-toggle" data-done="sec-extra-math">☐ Tamamlandı</button>
@@ -86,7 +86,7 @@ window.SECTIONS['sec-extra-math'] = String.raw`
 
 <div class="card">
   <div class="card-header">
-    <div><div class="card-title">🟢 Lineare Algebra — Pekiştirme Soruları (5–8)</div></div>
+    <div><div class="card-title">Lineare Algebra — Pekiştirme Soruları (5–8)</div></div>
     <span class="slide-badge">4 Sınav Sorusu</span>
   </div>
 
@@ -147,9 +147,9 @@ window.SECTIONS['sec-extra-math'] = String.raw`
 window.SECTIONS['sec-quiz'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">🏆 Son Gece Simülasyonu</span>
-    <span class="hero-tag">⏱️ 12 Karma LSK Sorusu</span>
-    <span class="hero-tag">✅ Anlık Puan & Açıklamalı Geri Bildirim</span>
+    <span class="hero-tag">Son Gece Simülasyonu</span>
+    <span class="hero-tag">12 Karma LSK Sorusu</span>
+    <span class="hero-tag">✓ Anlık Puan & Açıklamalı Geri Bildirim</span>
   </div>
   <h1>İnteraktif LSK Mini Sınavı — Kendini Test Et!</h1>
   <p>Casio tuşları, Komplexe Zahlen, Lineare Algebra, SI-Einheiten, Potential, Kondensatoren, VZS/EZS, Widerstände ve Spannungsteiler konularından seçilmiş 12 tuzak dolu RWTH tarzı soru!</p>
@@ -158,7 +158,7 @@ window.SECTIONS['sec-quiz'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">📊 Sınav Puanın: <span id="quizScore">0 / 12</span></div>
+      <div class="card-title">Sınav Puanın: <span id="quizScore">0 / 12</span></div>
     </div>
     <div style="display:flex;gap:8px;align-items:center">
       <button class="btn" id="quizResetBtn">↺ Sınavı Sıfırla</button>
@@ -178,7 +178,7 @@ window.QUIZ_DATA = [
   },
   {
     q: '2. [Casio fx-991ES Plus 2nd Ed.] CMPLX modunda polar açı sembolü (∠) ve sanal birim (i) hangi tuşlarla yazılır?',
-    opts: ['∠ = SHIFT + (-),  i = ENG', '∠ = ALPHA + (-),  i = SHIFT + ENG', '∠ = SHIFT + hyp,  i = MODE', '∠ = SHIFT + 2,  i = x⁻¹'],
+    opts: ['∠ = SHIFT + (-), i = ENG', '∠ = ALPHA + (-), i = SHIFT + ENG', '∠ = SHIFT + hyp, i = MODE', '∠ = SHIFT + 2, i = x⁻¹'],
     ans: 0,
     exp: 'CMPLX (MODE 2) modunda ∠ = SHIFT + (-), sanal birim i ise doğrudan ENG tuşudur! (SHIFT + hyp ise Abs yani Betrag verir.)'
   },

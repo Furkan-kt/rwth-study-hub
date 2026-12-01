@@ -2,6 +2,7 @@
   'use strict';
 
   const THEME_KEY = 'rwth_hub_theme_v1';
+  const SIDEBAR_KEY = 'rwth_sidebar_collapsed_v1';
   const DONE_KEY = 'rwth_et3_uebung_done_v1';
   const TOTAL_SECS = 7;
 
@@ -77,24 +78,81 @@
 
   function initChrome() {
     const themeBtn = document.getElementById('themeBtn');
-    if (safeGet(THEME_KEY, 'light') === 'dark') document.body.classList.add('dark');
+    const ICON_SUN = '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line><line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line></svg>';
+    const ICON_MOON = '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+    const isDarkInit = document.documentElement.classList.contains('dark') || safeGet(THEME_KEY, 'light') === 'dark';
+    document.documentElement.classList.toggle('dark', isDarkInit);
+    document.body.classList.toggle('dark', isDarkInit);
     function syncThemeBtn() {
-      if (themeBtn) themeBtn.textContent = document.body.classList.contains('dark') ? '☀️ Gündüz Modu' : '🌙 Gece Modu';
+      if (!themeBtn) return;
+      const dark = document.documentElement.classList.contains('dark');
+      themeBtn.innerHTML = dark ? `${ICON_SUN}<span>Gündüz</span>` : `${ICON_MOON}<span>Gece</span>`;
+      themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
     }
     syncThemeBtn();
     if (themeBtn) {
       themeBtn.addEventListener('click', () => {
-        document.body.classList.toggle('dark');
-        safeSet(THEME_KEY, document.body.classList.contains('dark') ? 'dark' : 'light');
+        const nextDark = !document.documentElement.classList.contains('dark');
+        document.documentElement.classList.toggle('dark', nextDark);
+        document.body.classList.toggle('dark', nextDark);
+        safeSet(THEME_KEY, nextDark ? 'dark' : 'light');
         syncThemeBtn();
       });
     }
 
     const menuBtn = document.getElementById('menuBtn');
     const sidebar = document.getElementById('sidebar');
-    if (menuBtn && sidebar) {
-      menuBtn.addEventListener('click', () => sidebar.classList.toggle('open'));
+    const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
+    const sidebarCollapseBtn = document.getElementById('sidebarCollapseBtn');
+    function syncSidebarUI() {
+      const collapsed = document.documentElement.classList.contains('sidebar-collapsed');
+      if (sidebarToggleBtn) {
+        sidebarToggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        sidebarToggleBtn.setAttribute('title', collapsed ? 'Sol Paneli Göster' : 'Sol Paneli Gizle');
+      }
     }
+    function setSidebarCollapsed(next) {
+      document.documentElement.classList.toggle('sidebar-collapsed', next);
+      safeSet(SIDEBAR_KEY, next ? '1' : '0');
+      syncSidebarUI();
+    }
+    if (safeGet(SIDEBAR_KEY, '0') === '1') {
+      document.documentElement.classList.add('sidebar-collapsed');
+    }
+    syncSidebarUI();
+    if (sidebarToggleBtn) {
+      sidebarToggleBtn.addEventListener('click', () => {
+        setSidebarCollapsed(!document.documentElement.classList.contains('sidebar-collapsed'));
+      });
+    }
+    if (sidebarCollapseBtn) {
+      sidebarCollapseBtn.addEventListener('click', () => {
+        if (window.innerWidth <= 960) {
+          if (sidebar) sidebar.classList.remove('open');
+        } else {
+          setSidebarCollapsed(true);
+        }
+      });
+    }
+    if (menuBtn && sidebar) {
+      menuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sidebar.classList.toggle('open');
+      });
+      document.addEventListener('click', (e) => {
+        if (sidebar.classList.contains('open') && !sidebar.contains(e.target) && !menuBtn.contains(e.target)) {
+          sidebar.classList.remove('open');
+        }
+      });
+    }
+    const syncHeaderHeight = () => {
+      const tb = document.querySelector('.topbar');
+      if (!tb) return;
+      const h = Math.ceil(tb.getBoundingClientRect().height);
+      if (h > 0) document.documentElement.style.setProperty('--header-h', `${h}px`);
+    };
+    syncHeaderHeight();
+    window.addEventListener('resize', syncHeaderHeight);
 
     document.querySelectorAll('.nav-item[data-sec]').forEach((btn) => {
       btn.addEventListener('click', () => window.goUebungSec(btn.dataset.sec));
@@ -210,7 +268,7 @@
       term.classList.add('active');
       pop = document.createElement('div');
       pop.className = 'de-popover';
-      pop.innerHTML = `<strong>🇩🇪 ${term.textContent}</strong><span>${term.dataset.tr}</span>`;
+      pop.innerHTML = `<strong>DE · ${term.textContent}</strong><span>${term.dataset.tr}</span>`;
       document.body.appendChild(pop);
       const r = term.getBoundingClientRect();
       const top = Math.min(window.innerHeight - pop.offsetHeight - 12, r.bottom + 8);
@@ -240,7 +298,7 @@
       { id: 'l', ok: false, stab: 'Tanımsız (Sıfırla sınırlanmış!)', side: '—', roc: '−2 < Re{p} < 0 (HATALI)', poles: [[0, 2], [0, -2], [0, 0]], zeros: [[-2, 0]], strips: [[-2, 0]], hp: '—', ht: '—', reason: 'YANLIŞ! Sol sınır p_N = −2 bir sıfır noktasıdır; KB sıfırla sınırlanamaz.' },
       { id: 'm', ok: true, stab: 'Kararsız (p=0’da 3-katlı kutup)', side: 'Sağ yanlı (kausal)', roc: 'Re{p} > 0', poles: [[0, 0, '(3)']], zeros: [[2, 0], [-2, 2], [-2, -2]], strips: [[0, 3.6]], hp: '1 + 2/p − 16/p³', ht: 'δ(t) + 2ε(t) − 8t²ε(t)', reason: '3 kutup (p=0) ve 3 sıfır (eşlenik çift + reel); geçerli kausal sistem, t² büyüdüğü için kararsız!' },
       { id: 'n', ok: false, stab: 'Tanımsız (Parçalı KB!)', side: '—', roc: 'Re<−2 ∪ Re>2 (HATALI)', poles: [[-2, 0], [2, 0]], zeros: [], strips: [[-4, -2], [2, 3.6]], hp: '—', ht: '—', reason: 'YANLIŞ! İki ayrık parçalı KB olamaz (bkz. g şıkkı).' },
-      { id: 'o', ok: true, stab: '✅ STABİL! (jω ekseni KB içinde!)', side: 'Çift yanlı (zweiseitig)', roc: '−2 < Re{p} < 2', poles: [[2, 2], [2, -2], [-2, 1], [-2, -1]], zeros: [[0, 0, '(2)']], strips: [[-2, 2]], hp: 'p² / [((p−2)²+4)((p+2)²+1)]', ht: '(1/425)[−ε(−t)e^(2t)(52cos2t+64sin2t) + ε(t)e^(−2t)(−52cost+89sint)]', reason: 'Aufgabe 2.4’teki TEK STABİL SİSTEM! jω ekseni (σ=0) −2 < Re{p} < 2 şeridinin tam ortasında yer alır; t→+∞’da e^(−2t)→0, t→−∞’da e^(2t)→0!' },
+      { id: 'o', ok: true, stab: '✓ STABİL! (jω ekseni KB içinde!)', side: 'Çift yanlı (zweiseitig)', roc: '−2 < Re{p} < 2', poles: [[2, 2], [2, -2], [-2, 1], [-2, -1]], zeros: [[0, 0, '(2)']], strips: [[-2, 2]], hp: 'p² / [((p−2)²+4)((p+2)²+1)]', ht: '(1/425)[−ε(−t)e^(2t)(52cos2t+64sin2t) + ε(t)e^(−2t)(−52cost+89sint)]', reason: 'Aufgabe 2.4’teki TEK STABİL SİSTEM! jω ekseni (σ=0) −2 < Re{p} < 2 şeridinin tam ortasında yer alır; t→+∞’da e^(−2t)→0, t→−∞’da e^(2t)→0!' },
       { id: 'p', ok: false, stab: 'Tanımsız (Kutup içeriyor & sıfır sınırı!)', side: '—', roc: '−2 < Re{p} < 2 (HATALI)', poles: [[0, 0, '(4)']], zeros: [[-2, 2], [-2, -2], [2, 2], [2, -2]], strips: [[-2, 2]], hp: '—', ht: '—', reason: 'YANLIŞ! Hem p=0 dört katlı kutbu KB içinde hem de sınırlar ±2 sıfırlarında!' }
     ];
 
@@ -397,7 +455,7 @@
             <line x1="25" y1="${baseY}" x2="${W - 25}" y2="${baseY}" stroke="var(--text-muted)" stroke-width="1.5" />
             <line x1="${cx}" y1="22" x2="${cx}" y2="${baseY + 10}" stroke="var(--text-muted)" stroke-width="1.4" />
             ${ticks}${impulsesSvg}
-            <text x="30" y="28" font-size="11.5" font-weight="800" fill="var(--rwth-blue)">Mavi = Orijinal ±F  |  Kırmızı = TP içine giren Alias bileşeni</text>
+            <text x="30" y="28" font-size="11.5" font-weight="800" fill="var(--rwth-blue)">Mavi = Orijinal ±F | Kırmızı = TP içine giren Alias bileşeni</text>
           </svg>
         `;
 
@@ -405,7 +463,7 @@
         const clean = rateRatio > 2.2;
         document.getElementById('ulab2Info').innerHTML = `
           <div><strong>r = ${rateRatio.toFixed(2)}·F</strong> &nbsp;|&nbsp; İlk Alias konumu: |r − F| = ${Math.abs(rateRatio - 1).toFixed(2)}·F &nbsp;|&nbsp; TP Sınırı: f_g = 1,20·F</div>
-          <div style="margin-top:5px"><strong>TP çıkışındaki pozitif frekanslar:</strong> ${freqs.map((f) => `${f.toFixed(2)}F`).join(' , ')} → <strong>${clean ? '✅ HATASIZ REKONSTRÜKSİYON (r > 2,2F!)' : '⚠️ ALIASING! Ek hayalet kosinüs(ler) geçti.'}</strong></div>
+          <div style="margin-top:5px"><strong>TP çıkışındaki pozitif frekanslar:</strong> ${freqs.map((f) => `${f.toFixed(2)}F`).join(' , ')} → <strong>${clean ? '✓ HATASIZ REKONSTRÜKSİYON (r > 2,2F!)' : 'ALIASING! Ek hayalet kosinüs(ler) geçti.'}</strong></div>
         `;
       } else {
         // Aufgabe 4.26 Bandpass sampling: S(f) on (-2f0,-f0) and (f0,2f0), sampled at r = 2f0
@@ -554,7 +612,7 @@
           : `${rMin.toFixed(2)} < |z| < ${rMax.toFixed(2)} (Çift yanlı)`);
       document.getElementById('ulab3Info').innerHTML = `
         <div><strong>KB (ROC):</strong> ${rocStr}</div>
-        <div style="margin-top:5px"><strong>Birim Çember |z|=1 KB içinde mi?</strong> ${inUnit ? '✅ EVET → Sistem BIBO-STABİL ve DTFT (z = e^(j2πf)) VARDIR!' : '❌ HAYIR → Sistem KARARSIZ ve DTFT yakınsamaz!'}</div>
+        <div style="margin-top:5px"><strong>Birim Çember |z|=1 KB içinde mi?</strong> ${inUnit ? '✓ EVET → Sistem BIBO-STABİL ve DTFT (z = e^(j2πf)) VARDIR!' : '✗ HAYIR → Sistem KARARSIZ ve DTFT yakınsamaz!'}</div>
       `;
     }
 
@@ -674,7 +732,7 @@
         </svg>
       `;
 
-      const rows = dft.map((d) => `k=${d.k}: ${d.re.toFixed(2)}${d.im >= 0 ? '+' : '−'}j${Math.abs(d.im).toFixed(2)} (|S|=${d.mag.toFixed(2)})`).join('  •  ');
+      const rows = dft.map((d) => `k=${d.k}: ${d.re.toFixed(2)}${d.im >= 0 ? '+' : '−'}j${Math.abs(d.im).toFixed(2)} (|S|=${d.mag.toFixed(2)})`).join(' • ');
       document.getElementById('ulab4Info').innerHTML = `<strong>${sig.name}</strong><div style="margin-top:5px;line-height:1.5">${rows}</div>`;
     }
 
@@ -865,7 +923,7 @@
               }).join('')}
               ${done ? `
                 <div class="quiz-feedback" style="background:${ch === item.ans ? 'var(--accent-green-bg)' : 'var(--accent-red-bg)'};border-left:4px solid ${ch === item.ans ? 'var(--accent-green)' : 'var(--accent-red)'}">
-                  <strong>${ch === item.ans ? '✅ Harika! Neden doğru?' : '❌ Neden yanlış & doğru mantık:'}</strong> ${item.why}
+                  <strong>${ch === item.ans ? '✓ Harika! Neden doğru?' : '✗ Neden yanlış & doğru mantık:'}</strong> ${item.why}
                 </div>
               ` : ''}
             </div>
@@ -896,6 +954,18 @@
     try { fn(); } catch (e) { console.error(`[ET3-Uebung] ${name} init error:`, e); }
   }
 
+  function applyHashRoute() {
+    const raw = (window.location.hash || '').replace(/^#/, '');
+    if (!raw) return;
+    const parts = raw.split('/');
+    const secId = decodeURIComponent(parts[0] || '');
+    const anchorId = parts[1] ? decodeURIComponent(parts[1]) : '';
+    const sec = document.getElementById(secId);
+    if (sec && sec.classList.contains('section-view')) {
+      window.goUebungSec(secId, anchorId || undefined);
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     safeInit('mountSections', mountSections);
     safeInit('initChrome', initChrome);
@@ -907,5 +977,7 @@
     safeInit('initUlabZplane', initUlabZplane);
     safeInit('initUlabDft427', initUlabDft427);
     safeInit('initUebungQuiz', initUebungQuiz);
+    safeInit('applyHashRoute', applyHashRoute);
+    window.addEventListener('hashchange', applyHashRoute);
   });
 })();

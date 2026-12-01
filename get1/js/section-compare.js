@@ -6,9 +6,9 @@ window.SECTIONS = window.SECTIONS || {};
 window.SECTIONS['sec-compare'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">⚖️ Gegenüberstellung (Karşılaştırma)</span>
-    <span class="hero-tag">🧠 Zıt & Karıştırılan Kavramlar</span>
-    <span class="hero-tag">🧭 Sınav Anı Karar Ağacı & Son 15 Dk Kontrolü</span>
+    <span class="hero-tag">Gegenüberstellung (Karşılaştırma)</span>
+    <span class="hero-tag">Zıt & Karıştırılan Kavramlar</span>
+    <span class="hero-tag">Sınav Anı Karar Ağacı & Son 15 Dk Kontrolü</span>
   </div>
   <h1>Zıt & İlişkili Kavramlar Karşılaştırma Tabloları + Sınav Karar Rehberi</h1>
   <p>İnsan beyni kavramları tek tek ezberlemek yerine <strong>zıddıyla yan yana</strong> görünce 3 kat daha kalıcı öğrenir! İşte RWTH GET1 LSK'da birbirine en çok karıştırılan <strong>12 kavram çiftinin</strong> eksiksiz karşılaştırma matrisi ve sınav anında soruyu görür görmez ne yapacağını söyleyen karar rehberi.</p>
@@ -208,7 +208,7 @@ window.SECTIONS['sec-compare'] = String.raw`
 <!-- 5. SINAV ANI KARAR REHBERİ & SON 15 DK KONTROL LİSTESİ -->
 <div class="card">
   <div class="card-header">
-    <div class="card-title">🧭 Sınav Anı Karar Rehberi ("Bunu Görürsen → Hemen Şunu Yap!")</div>
+    <div class="card-title">Sınav Anı Karar Rehberi ("Bunu Görürsen → Hemen Şunu Yap!")</div>
     <span class="slide-badge">REFLEKS HARİTASI</span>
   </div>
   <div class="table-wrap">
@@ -231,7 +231,7 @@ window.SECTIONS['sec-compare'] = String.raw`
   </div>
 
   <div class="callout success" style="margin-bottom:0">
-    <div class="callout-title">⏱️ Yarın Sabah Sınavdan 15 Dakika Önce 5 Maddelik Son Kontrol</div>
+    <div class="callout-title">Yarın Sabah Sınavdan 15 Dakika Önce 5 Maddelik Son Kontrol</div>
     <ol style="margin-bottom:0">
       <li><strong>Casio Reset & Ayar:</strong> <span class="key shift">SHIFT</span> <span class="key">9</span> <span class="key">3</span> <span class="key eq">=</span> <span class="key ac">AC</span> → Üst ekranda mutlaka <strong><code>D</code></strong> ve <strong><code>Math</code></strong> yansın!</li>
       <li><strong>Mod Hızlı Test:</strong> <span class="key mode">MODE</span> <span class="key">2</span> (<code>CMPLX</code>) → <code>ENG</code> = <code>i</code>, <code>SHIFT (-)</code> = <code>∠</code>, <code>SHIFT 2</code> = <code>arg/Conjg/▶r∠θ/▶a+bi</code>.</li>

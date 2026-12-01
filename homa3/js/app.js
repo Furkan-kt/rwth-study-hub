@@ -125,6 +125,7 @@
   /* ---------- 2. SECTION MOUNTING & CHROME ---------- */
   const STORAGE_DONE = 'rwth_hm3_done_v1';
   const STORAGE_THEME = 'rwth_hub_theme_v1';
+  const STORAGE_SIDEBAR = 'rwth_sidebar_collapsed_v1';
   let doneSet = new Set(safeJsonParse(safeGet(STORAGE_DONE, '[]'), []));
 
   function mountSections() {
@@ -210,31 +211,71 @@
 
     const menuBtn = document.getElementById('menuBtn');
     const sidebar = document.getElementById('sidebar');
+    const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
+    const sidebarCollapseBtn = document.getElementById('sidebarCollapseBtn');
+
+    const syncSidebarUI = () => {
+      const collapsed = document.documentElement.classList.contains('sidebar-collapsed');
+      if (sidebarToggleBtn) {
+        sidebarToggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        sidebarToggleBtn.setAttribute('title', collapsed ? 'Sol Paneli Göster' : 'Sol Paneli Gizle');
+      }
+    };
+    const setSidebarCollapsed = (next) => {
+      document.documentElement.classList.toggle('sidebar-collapsed', next);
+      safeSet(STORAGE_SIDEBAR, next ? '1' : '0');
+      syncSidebarUI();
+    };
+    if (safeGet(STORAGE_SIDEBAR, '0') === '1') {
+      document.documentElement.classList.add('sidebar-collapsed');
+    }
+    syncSidebarUI();
+
+    if (sidebarToggleBtn) {
+      sidebarToggleBtn.addEventListener('click', () => {
+        setSidebarCollapsed(!document.documentElement.classList.contains('sidebar-collapsed'));
+      });
+    }
+    if (sidebarCollapseBtn) {
+      sidebarCollapseBtn.addEventListener('click', () => {
+        if (window.innerWidth <= 960) {
+          if (sidebar) sidebar.classList.remove('open');
+        } else {
+          setSidebarCollapsed(true);
+        }
+      });
+    }
     if (menuBtn && sidebar) {
       menuBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         sidebar.classList.toggle('open');
       });
       document.addEventListener('click', (e) => {
-        if (sidebar.classList.contains('open') && !sidebar.contains(e.target) && e.target !== menuBtn) {
+        if (sidebar.classList.contains('open') && !sidebar.contains(e.target) && !menuBtn.contains(e.target)) {
           sidebar.classList.remove('open');
         }
       });
     }
 
     const themeBtn = document.getElementById('themeBtn');
-    const savedTheme = safeGet(STORAGE_THEME, 'light');
-    if (savedTheme === 'dark') document.body.classList.add('dark');
+    const ICON_SUN = '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line><line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line></svg>';
+    const ICON_MOON = '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+    const isDarkInit = document.documentElement.classList.contains('dark') || safeGet(STORAGE_THEME, 'light') === 'dark';
+    document.documentElement.classList.toggle('dark', isDarkInit);
+    document.body.classList.toggle('dark', isDarkInit);
     const syncThemeBtn = () => {
-      if (themeBtn) {
-        themeBtn.textContent = document.body.classList.contains('dark') ? '☀️ Gündüz Modu' : '🌙 Gece Modu';
-      }
+      if (!themeBtn) return;
+      const dark = document.documentElement.classList.contains('dark');
+      themeBtn.innerHTML = dark ? `${ICON_SUN}<span>Gündüz</span>` : `${ICON_MOON}<span>Gece</span>`;
+      themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
     };
     syncThemeBtn();
     if (themeBtn) {
       themeBtn.addEventListener('click', () => {
-        document.body.classList.toggle('dark');
-        safeSet(STORAGE_THEME, document.body.classList.contains('dark') ? 'dark' : 'light');
+        const nextDark = !document.documentElement.classList.contains('dark');
+        document.documentElement.classList.toggle('dark', nextDark);
+        document.body.classList.toggle('dark', nextDark);
+        safeSet(STORAGE_THEME, nextDark ? 'dark' : 'light');
         syncThemeBtn();
       });
     }
@@ -406,8 +447,8 @@
         const msg = isRight
           ? (fb.dataset.fbCorrect || 'Doğru seçim!')
           : (fb.dataset.fbWrong || 'Tekrar kontrol et: doğru seçenek yeşil ile işaretlendi.');
-        const hasIcon = /^[✅❌✓✗]/.test(msg.trim());
-        fb.innerHTML = hasIcon ? msg : `${isRight ? '✅ ' : '❌ '}${msg}`;
+        const hasIcon = /^[✓✗✓✗]/.test(msg.trim());
+        fb.innerHTML = hasIcon ? msg : `${isRight ? '✓ ' : '✗ '}${msg}`;
         fb.classList.remove('correct', 'wrong');
         fb.classList.add(isRight ? 'correct' : 'wrong', 'show');
         fb.style.display = 'block';
@@ -447,7 +488,7 @@
       activeEl = el;
       pinned = !!pin;
       el.classList.add('active');
-      pop.innerHTML = `<strong>🇩🇪 ${escHtml(el.textContent.trim())}</strong><span>🇹🇷 ${escHtml(tr)}</span>`;
+      pop.innerHTML = `<strong>DE · ${escHtml(el.textContent.trim())}</strong><span>TR · ${escHtml(tr)}</span>`;
       positionPopover(el);
     }
 
@@ -776,7 +817,7 @@
 
     mount.innerHTML = `
       <div class="detector-filter">
-        <input type="search" id="detSearch" class="sidebar-search" style="margin:0;max-width:340px" placeholder="🔍 Anahtar kelime ara (ör. Leibniz, Parseval, Sterngebiet, Bayes)..." />
+        <input type="search" id="detSearch" class="sidebar-search" style="margin:0;max-width:340px" placeholder="Anahtar kelime ara (ör. Leibniz, Parseval, Sterngebiet, Bayes)..." />
         <div style="display:flex;gap:6px;flex-wrap:wrap" id="detCatBtns">
           ${Object.keys(CATS).map((k) => `<button type="button" class="scenario-btn ${k === 'all' ? 'active' : ''}" data-dcat="${k}">${CATS[k]}</button>`).join('')}
         </div>
@@ -807,10 +848,10 @@
           <div>
             <div class="detector-badge">${it.badge}</div>
             <h4 style="margin:8px 0 6px;font-size:15.5px">${it.title}</h4>
-            <p style="font-size:13px;margin-bottom:6px"><strong>👀 İşaret:</strong> ${it.cue}</p>
-            <p style="font-size:13px;margin-bottom:6px"><strong>⚡ Refleks Reçetesi:</strong> ${it.recipe}</p>
-            <div class="trap-box" style="margin:8px 0;padding:8px 11px;font-size:12.6px"><strong>⚠️ Tuzak:</strong> ${it.trap}</div>
-            <div class="plaus-tip" style="margin:6px 0 0;padding:8px 11px;font-size:12.5px"><strong>🧠 El İle Sağlama:</strong> ${it.check}</div>
+            <p style="font-size:13px;margin-bottom:6px"><strong>İşaret:</strong> ${it.cue}</p>
+            <p style="font-size:13px;margin-bottom:6px"><strong>Refleks Reçetesi:</strong> ${it.recipe}</p>
+            <div class="trap-box" style="margin:8px 0;padding:8px 11px;font-size:12.6px"><strong>Tuzak:</strong> ${it.trap}</div>
+            <div class="plaus-tip" style="margin:6px 0 0;padding:8px 11px;font-size:12.5px"><strong>El İle Sağlama:</strong> ${it.check}</div>
           </div>
           <div style="margin-top:8px">
             <button type="button" class="btn primary" data-jump="${it.sec}">Konuya Git →</button>
@@ -1036,7 +1077,7 @@
               <div class="flashcard-front">
                 <div class="fc-badge" id="fcBadge"></div>
                 <div class="fc-front" id="fcFront"></div>
-                <div class="fc-hint">👆 Çevirmek için karta tıkla (veya Space / Enter tuşuna bas)</div>
+                <div class="fc-hint">Çevirmek için karta tıkla (veya Space / Enter tuşuna bas)</div>
               </div>
               <div class="flashcard-back" id="fcBack"></div>
             </div>
@@ -1044,9 +1085,9 @@
         </div>
         <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px">
           <button type="button" class="btn" id="fcPrev">◀ Önceki</button>
-          <button type="button" class="btn primary" id="fcFlip">🔄 Çevir</button>
+          <button type="button" class="btn primary" id="fcFlip">Çevir</button>
           <button type="button" class="btn" id="fcNext">Sonraki ▶</button>
-          <button type="button" class="btn" id="fcShuffle">🔀 Karıştır</button>
+          <button type="button" class="btn" id="fcShuffle">Karıştır</button>
           <button type="button" class="btn" id="fcKnow" style="border-color:var(--accent-green);color:var(--accent-green)">Bildim ✓</button>
           <button type="button" class="btn" id="fcRetry" style="border-color:var(--accent-amber);color:var(--accent-amber)">Tekrar Et ↻</button>
         </div>
@@ -1066,8 +1107,8 @@
         frontEl.innerHTML = it.de;
         backEl.innerHTML = `
           <div class="fc-badge">${CATS[it.cat] || it.cat}</div>
-          <div style="font-size:17px;font-weight:800;color:var(--rwth-blue);margin-top:4px">🇩🇪 ${it.de}</div>
-          <div style="font-size:17px;font-weight:800;color:var(--accent-green)">🇹🇷 ${it.tr}</div>
+          <div style="font-size:17px;font-weight:800;color:var(--rwth-blue);margin-top:4px">DE · ${it.de}</div>
+          <div style="font-size:17px;font-weight:800;color:var(--accent-green)">TR · ${it.tr}</div>
           <div style="font-size:13.8px;color:var(--text);line-height:1.5">${it.note}</div>
         `;
         statsEl.textContent = `Kart ${idx + 1}/${deck.length} • ✓ Bildim: ${known.size} • ↻ Tekrar: ${review.size}`;
@@ -1131,7 +1172,7 @@
     if (glMount) {
       glMount.innerHTML = `
         <div class="controls-row">
-          <input type="search" id="glossSearch" class="sidebar-search" style="margin:0;max-width:340px" placeholder="🔍 Almanca veya Türkçe terim ara..." />
+          <input type="search" id="glossSearch" class="sidebar-search" style="margin:0;max-width:340px" placeholder="Almanca veya Türkçe terim ara..." />
           <div style="display:flex;gap:6px;flex-wrap:wrap" id="glossCatBtns">
             <button type="button" class="scenario-btn active" data-gcat="all">Tümü (${TERMS.length})</button>
             ${Object.keys(CATS).map((k) => `<button type="button" class="scenario-btn" data-gcat="${k}">${CATS[k]}</button>`).join('')}
@@ -1207,7 +1248,7 @@
         div: () => 2,
         rot: () => 0,
         cons: true,
-        consText: '✅ Konservativ (φ = ½(x² + y²), ℝ² basit bağlantılı)',
+        consText: '✓ Konservativ (φ = ½(x² + y²), ℝ² basit bağlantılı)',
         note: 'Her noktada dışa doğru akış: div F = 2 > 0 (sabit kaynak), rot F = 0 (girdap yok).',
       },
       vortex: {
@@ -1216,7 +1257,7 @@
         div: () => 0,
         rot: () => 2,
         cons: false,
-        consText: '❌ Konservativ DEĞİL (rot F = 2 ≠ 0)',
+        consText: '✗ Konservativ DEĞİL (rot F = 2 ≠ 0)',
         note: 'Sıkıştırılamaz saf dönme: div F = 0, rot F = 2 > 0 (her yerde saat yönü tersine girdap).',
       },
       coulomb: {
@@ -1234,7 +1275,7 @@
         },
         rot: () => 0,
         cons: true,
-        consText: '✅ Konservativ (Satz 1.10: φ(x) = −1/r on ℝⁿ∖{0})',
+        consText: '✓ Konservativ (Satz 1.10: φ(x) = −1/r on ℝⁿ∖{0})',
         note: '3B uzayda (n=3, Bsp 1.14) div₃D(r⁻²ê_r) = 0 harmoniktir; 2B kesitte (n=2) div₂D = −1/r³ olur, rot = 0 kalır!',
       },
       bsp212: {
@@ -1247,7 +1288,7 @@
         div: () => 0,
         rot: () => 0,
         cons: false,
-        consText: '⚠️ TUZAK! rot F = 0 ama ℝ²∖{0}\'da Konservativ DEĞİL (∮ = 2π)!',
+        consText: 'TUZAK! rot F = 0 ama ℝ²∖{0}\'da Konservativ DEĞİL (∮ = 2π)!',
         note: 'Orijin hariç her yerde div F = 0 ve rot F = 0 olmasına karşın (0,0) deliği yüzünden global potansiyel yoktur!',
       },
     };
@@ -1256,7 +1297,7 @@
       <div class="lab-card">
         <div class="card-header" style="margin-bottom:10px;padding-bottom:8px">
           <div>
-            <div class="card-title" style="font-size:16px">🔬 Canlı Lab 1: 2D Vektör Alanı, Diverjans &amp; Rotasyon Gezgini (Kap 1–2)</div>
+            <div class="card-title" style="font-size:16px">Canlı Lab 1: 2D Vektör Alanı, Diverjans &amp; Rotasyon Gezgini (Kap 1–2)</div>
             <div style="font-size:12.5px;color:var(--text-muted)">4 temel HÖMA 3 alanı • Prob noktası (x₀, y₀) üzerinde anlık div, rot ve konservatiflik testi</div>
           </div>
           <span class="slide-badge">LAB 1</span>
@@ -1403,7 +1444,7 @@
       <div class="lab-card">
         <div class="card-header" style="margin-bottom:10px;padding-bottom:8px">
           <div>
-            <div class="card-title" style="font-size:16px">🔬 Canlı Lab 2: Kurvenintegral, Yol Bağımsızlığı &amp; Bsp 2.12 Delik Etkisi</div>
+            <div class="card-title" style="font-size:16px">Canlı Lab 2: Kurvenintegral, Yol Bağımsızlığı &amp; Bsp 2.12 Delik Etkisi</div>
             <div style="font-size:12.5px;color:var(--text-muted)">Konservatif ∇(x²y + y²) vs delikli düzlem Bsp 2.12 (−y, x)/(x²+y²) karşılaştırması</div>
           </div>
           <span class="slide-badge">LAB 2</span>
@@ -1640,7 +1681,7 @@
       <div class="lab-card">
         <div class="card-header" style="margin-bottom:10px;padding-bottom:8px">
           <div>
-            <div class="card-title" style="font-size:16px">🔬 Canlı Lab 3: 2D Normalbereich (Typ II dy dx ↔ Typ I dx dy) Dilimleyici (Kap 3.5)</div>
+            <div class="card-title" style="font-size:16px">Canlı Lab 3: 2D Normalbereich (Typ II dy dx ↔ Typ I dx dy) Dilimleyici (Kap 3.5)</div>
             <div style="font-size:12.5px;color:var(--text-muted)">Dilim sürgüsünü oynat; giriş–çıkış eğrilerinin Fubini sınırlarını nasıl kurduğunu anlık gör</div>
           </div>
           <span class="slide-badge">LAB 3</span>
@@ -1782,7 +1823,7 @@
       <div class="lab-card">
         <div class="card-header" style="margin-bottom:10px;padding-bottom:8px">
           <div>
-            <div class="card-title" style="font-size:16px">🔬 Canlı Lab 4: Düzlemde Stokes (Green), Gauß &amp; Planimeter Yönelim Laboratuvarı (Kap 4)</div>
+            <div class="card-title" style="font-size:16px">Canlı Lab 4: Düzlemde Stokes (Green), Gauß &amp; Planimeter Yönelim Laboratuvarı (Kap 4)</div>
             <div style="font-size:12.5px;color:var(--text-muted)">Pozitif sınır ∂D (iç bölge solda!), dış birim normal ν, teğet τ = ν⊥ ve Planimeter |E| = πab</div>
           </div>
           <span class="slide-badge">LAB 4</span>
@@ -2028,7 +2069,7 @@
       <div class="lab-card">
         <div class="card-header" style="margin-bottom:10px;padding-bottom:8px">
           <div>
-            <div class="card-title" style="font-size:16px">🔬 Canlı Lab 5: Fonksiyon Dizileri, ε-Tüpü &amp; Düzgün Yakınsaklık Testi (Kap 7.1–7.2)</div>
+            <div class="card-title" style="font-size:16px">Canlı Lab 5: Fonksiyon Dizileri, ε-Tüpü &amp; Düzgün Yakınsaklık Testi (Kap 7.1–7.2)</div>
             <div style="font-size:12.5px;color:var(--text-muted)">Gölgeli ε-tüpü f(x) ± ε • Kırmızı/yeşil dikey çubuk: sup |f_n − f| • Canlı ∫₀¹ f_n vs ∫₀¹ f</div>
           </div>
           <span class="slide-badge">LAB 5</span>
@@ -2120,8 +2161,8 @@
       `;
 
       const badge = inside
-        ? `<strong style="color:var(--accent-green)">✅ Şu an ε-tüpünün İÇİNDE (${fmtNum(supV, 3)} &lt; ${fmtNum(eps, 2)})</strong>`
-        : `<strong style="color:var(--accent-red)">❌ ε-tüpünün DIŞINDA (${fmtNum(supV, 3)} ≥ ${fmtNum(eps, 2)})</strong>`;
+        ? `<strong style="color:var(--accent-green)">✓ Şu an ε-tüpünün İÇİNDE (${fmtNum(supV, 3)} &lt; ${fmtNum(eps, 2)})</strong>`
+        : `<strong style="color:var(--accent-red)">✗ ε-tüpünün DIŞINDA (${fmtNum(supV, 3)} ≥ ${fmtNum(eps, 2)})</strong>`;
       const globalVerdict = s.uniform
         ? '<span class="badge success">Gleichmäßig ✓</span>'
         : '<span class="badge danger">Sadece Punktweise ✗</span>';
@@ -2158,7 +2199,7 @@
       <div class="lab-card">
         <div class="card-header" style="margin-bottom:10px;padding-bottom:8px">
           <div>
-            <div class="card-title" style="font-size:16px">🔬 Canlı Lab 6: Fourier Polinomu T_N f(x), Dirichlet-Kern D_N(x) &amp; Parseval (Kap 8)</div>
+            <div class="card-title" style="font-size:16px">Canlı Lab 6: Fourier Polinomu T_N f(x), Dirichlet-Kern D_N(x) &amp; Parseval (Kap 8)</div>
             <div style="font-size:12.5px;color:var(--text-muted)">Sıçrama orta noktası ½(f(x⁺)+f(x⁻)), Gibbs taşması, Dirichlet çekirdeği ve ∑ 1/k² → π²/6 yakınsaması</div>
           </div>
           <span class="slide-badge">LAB 6</span>
@@ -2375,7 +2416,7 @@
       <div class="lab-card">
         <div class="card-header" style="margin-bottom:10px;padding-bottom:8px">
           <div>
-            <div class="card-title" style="font-size:16px">🔬 Canlı Lab 7: 4 Urnenmodelle &amp; Binom / Poisson / Normal Dağılım Karşılaştırıcısı (Kap 9.1–9.3)</div>
+            <div class="card-title" style="font-size:16px">Canlı Lab 7: 4 Urnenmodelle &amp; Binom / Poisson / Normal Dağılım Karşılaştırıcısı (Kap 9.1–9.3)</div>
             <div style="font-size:12.5px;color:var(--text-muted)">Sekme A: 4 torba modeli tam sayım • Sekme B: b_{n,p} çubukları vs P_λ (λ=np) noktaları + N(μ, σ²) çan eğrisi</div>
           </div>
           <span class="slide-badge">LAB 7</span>
@@ -2475,7 +2516,7 @@
             <text x="245" y="${H - 8}" font-size="10.5" fill="var(--text-muted)">Çubuk genişliği log₁₀ ölçeğindedir (büyük kombinasyonları aynı grafikte kıyaslamak için)</text>
           </svg>
         `;
-        const warn = uk > un ? ' ⚠️ k &gt; n olduğu için geri koymasız (ii) ve (iii) modelleri 0 durum verir!' : '';
+        const warn = uk > un ? ' k &gt; n olduğu için geri koymasız (ii) ve (iii) modelleri 0 durum verir!' : '';
         roEl.innerHTML = `
           <div><strong>n = ${un}, k = ${uk}:</strong> n<sup>k</sup> = <strong>${m1.toLocaleString('en-US')}</strong> | (n)<sub>k</sub> = <strong>${m2.toLocaleString('en-US')}</strong> | C(n,k) = <strong>${m3.toLocaleString('en-US')}</strong> | C(n+k−1, k) = <strong>${m4.toLocaleString('en-US')}</strong></div>
           <div style="margin-top:4px;font-family:var(--font-sans);color:var(--text-muted)">Biyeksiyon hatırlatması (Fall iv): ω̃ᵢ = ωᵢ + i − 1 dönüşümü tekrarlı seçimi {1,…,n+k−1} içinden k farklı sayı seçmeye indirger.${warn}</div>
@@ -2585,7 +2626,7 @@
       <div class="lab-card">
         <div class="card-header" style="margin-bottom:10px;padding-bottom:8px">
           <div>
-            <div class="card-title" style="font-size:16px">🔬 Canlı Lab 8: Tschebyschew Kuyruk Sınırı &amp; Bsp 9.48 Korelasyonlu 2B Normal (Kap 9.4–9.5)</div>
+            <div class="card-title" style="font-size:16px">Canlı Lab 8: Tschebyschew Kuyruk Sınırı &amp; Bsp 9.48 Korelasyonlu 2B Normal (Kap 9.4–9.5)</div>
             <div style="font-size:12.5px;color:var(--text-muted)">Sekme A: N(0, σ²) kesin kuyruk vs σ²/λ² • Sekme B: ρ değiştikçe dönen yoğunluk elipsleri ve sabit N(0,1) Randdichte</div>
           </div>
           <span class="slide-badge">LAB 8</span>
@@ -2690,7 +2731,7 @@
         `;
 
         const trivNote = chebRaw >= 1
-          ? '<strong style="color:var(--accent-amber)">⚠️ Bem 9.38: λ ≤ σ olduğundan σ²/λ² ≥ 1 (önemsiz/trivial üst sınır!)</strong>'
+          ? '<strong style="color:var(--accent-amber)">Bem 9.38: λ ≤ σ olduğundan σ²/λ² ≥ 1 (önemsiz/trivial üst sınır!)</strong>'
           : `<strong style="color:var(--accent-green)">Sınır anlamlı:</strong> ℙ(|X| ≥ λ) = ${fmtNum(exactTail, 4)} ≤ ${fmtNum(chebRaw, 4)} (Tschebyschew yaklaşık ${fmtNum(chebClamped / Math.max(exactTail, 1e-6), 1)}× daha muhafazakâr)`;
 
         roEl.innerHTML = `
@@ -3014,7 +3055,7 @@
     }
 
     const GENS = [
-      { id: 'all', label: '🎲 Karışık (10 Kalıp)', fn: () => pick([genK1Radial, genK1Rot, genK2Pot, genK3Leibniz, genK3Normal, genK4Stokes, genK7Power, genK8Fourier, genK9Bayes, genK9Cheb])() },
+      { id: 'all', label: 'Karışık (10 Kalıp)', fn: () => pick([genK1Radial, genK1Rot, genK2Pot, genK3Leibniz, genK3Normal, genK4Stokes, genK7Power, genK8Fourier, genK9Bayes, genK9Cheb])() },
       { id: 'k1rad', label: 'Kap 1 Radyal', fn: genK1Radial },
       { id: 'k1rot', label: 'Kap 1 rot=0', fn: genK1Rot },
       { id: 'k2pot', label: 'Kap 2 Potansiyel', fn: genK2Pot },
@@ -3035,7 +3076,7 @@
           <div style="display:flex;gap:6px;flex-wrap:wrap" id="genTabs">
             ${GENS.map((g) => `<button type="button" class="scenario-btn ${g.id === 'all' ? 'active' : ''}" data-gid="${g.id}">${g.label}</button>`).join('')}
           </div>
-          <button type="button" class="btn primary" id="genNewBtn">🎲 Yeni Sayılar Üret</button>
+          <button type="button" class="btn primary" id="genNewBtn">Yeni Sayılar Üret</button>
         </div>
         <div id="genBody"></div>
       </div>
@@ -3565,7 +3606,7 @@
     mount.innerHTML = `
       <div class="controls-row" style="justify-content:space-between;background:var(--surface-alt);padding:12px 15px;border-radius:10px;border:1px solid var(--border)">
         <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-          <span style="font-family:var(--font-mono);font-size:18px;font-weight:800;color:var(--rwth-blue)" id="qTimer">⏱️ 60:00</span>
+          <span style="font-family:var(--font-mono);font-size:18px;font-weight:800;color:var(--rwth-blue)" id="qTimer">60:00</span>
           <button type="button" class="btn primary" id="qTimerBtn">▶ Süreyi Başlat</button>
           <span style="font-weight:800;font-size:15px" id="qScore">Puan: 0 / 35 (Cevaplanan: 0)</span>
         </div>
@@ -3588,7 +3629,7 @@
     const listEl = document.getElementById('qList');
 
     function updateTimerUI() {
-      timerEl.textContent = `⏱️ ${fmtClock(secLeft)}`;
+      timerEl.textContent = ` ${fmtClock(secLeft)}`;
       timerEl.style.color = secLeft <= 180 ? 'var(--accent-red)' : 'var(--rwth-blue)';
     }
 
@@ -3599,7 +3640,7 @@
         timerBtn.textContent = '▶ Devam Et';
         return;
       }
-      timerBtn.textContent = '⏸ Duraklat';
+      timerBtn.textContent = 'Duraklat';
       timerId = setInterval(() => {
         if (secLeft > 0) {
           secLeft--;
@@ -3607,7 +3648,7 @@
         } else {
           clearInterval(timerId);
           timerId = null;
-          timerBtn.textContent = '⏰ Süre Doldu';
+          timerBtn.textContent = 'Süre Doldu';
         }
       }, 1000);
     });
@@ -3675,7 +3716,7 @@
             }).join('')}
             ${isAns ? `
               <div class="quiz-feedback" style="background:${chosen === item.ans ? 'var(--accent-green-bg)' : 'var(--accent-red-bg)'};border-left:4px solid ${chosen === item.ans ? 'var(--accent-green)' : 'var(--accent-red)'}">
-                <strong>${chosen === item.ans ? '✅ Doğru!' : '❌ Dikkat (Tuzak!):'}</strong> ${item.exp}
+                <strong>${chosen === item.ans ? '✓ Doğru!' : '✗ Dikkat (Tuzak!):'}</strong> ${item.exp}
               </div>
             ` : ''}
           </div>
@@ -3706,6 +3747,18 @@
     }
   }
 
+  function applyHashRoute() {
+    const raw = (window.location.hash || '').replace(/^#/, '');
+    if (!raw) return;
+    const parts = raw.split('/');
+    const secId = decodeURIComponent(parts[0] || '');
+    const anchorId = parts[1] ? decodeURIComponent(parts[1]) : '';
+    const sec = document.getElementById(secId);
+    if (sec && sec.classList.contains('section-view')) {
+      window.goSec(secId, anchorId || undefined);
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     safeInit('mountSections', mountSections);
     safeInit('initChrome', initChrome);
@@ -3725,5 +3778,7 @@
     safeInit('initLabCheb2DNorm', initLabCheb2DNorm);
     safeInit('initPracticeGenerator', initPracticeGenerator);
     safeInit('initQuiz', initQuiz);
+    safeInit('applyHashRoute', applyHashRoute);
+    window.addEventListener('hashchange', applyHashRoute);
   });
 })();

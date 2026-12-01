@@ -6,16 +6,16 @@ window.SECTIONS = window.SECTIONS || {};
 window.SECTIONS['sec-et3-glossary'] = String.raw`
 <div class="section-hero hero">
   <div class="tag-row">
-    <span class="hero-tag">📖 165+ Almanca ↔ Türkçe ET3 Terimi (V01–V12)</span>
+    <span class="hero-tag">165+ Almanca ↔ Türkçe ET3 Terimi (V01–V12)</span>
     <span class="hero-tag">🃏 3D Çevirmeli Flashcard (Bildim / Tekrar Et)</span>
-    <span class="hero-tag">🔍 9 Konu Kategorisi &amp; Canlı Arama</span>
+    <span class="hero-tag">9 Konu Kategorisi &amp; Canlı Arama</span>
   </div>
   <h1>Almanca–Türkçe ET3 Sözlük &amp; İnteraktif Ezber Kartları</h1>
   <p>Almanca mühendislik sorusunu anladığın an yarısını zaten çözmüş sayılırsın! RWTH IENT sunumlarında (<span class="de-term" data-tr="1–12. Ders Sunumları">V01–V12</span>) geçen tüm teknik terimlerin — Hilbert, STFT, PN-Bode, Örnekleme/Aliasing, zaman ayrık LSI/FIR/IIR, DTFT, DFT ve FFT kavramları dahil — Türkçe karşılığı burada.</p>
 </div>
 
 <div class="intuition-box">
-  <strong>🧠 Çalışma İpucu:</strong> Özellikle <span class="de-term" data-tr="Zamanla Değişmezlik">Zeitinvarianz</span>, <span class="de-term" data-tr="Yakınsama Bölgesi">Konvergenzbereich</span>, <span class="de-term" data-tr="Analitik Sinyal">Analytisches Signal</span>, <span class="de-term" data-tr="Örnekleme Hızı / Nyquist">Abtastrate</span>, <span class="de-term" data-tr="Spektral Örtüşme">Aliasing</span>, <span class="de-term" data-tr="Öteleme Değişmezliği">Verschiebungsinvarianz</span>, <span class="de-term" data-tr="Özyinelemeli IIR">Rekursiv (IIR)</span> ve <span class="de-term" data-tr="Çok Fazlı Ayrışım">Polyphasen-Zerlegung</span> kelimeleri sınav sorularının tam göbeğinde geçer!
+  <strong>Çalışma İpucu:</strong> Özellikle <span class="de-term" data-tr="Zamanla Değişmezlik">Zeitinvarianz</span>, <span class="de-term" data-tr="Yakınsama Bölgesi">Konvergenzbereich</span>, <span class="de-term" data-tr="Analitik Sinyal">Analytisches Signal</span>, <span class="de-term" data-tr="Örnekleme Hızı / Nyquist">Abtastrate</span>, <span class="de-term" data-tr="Spektral Örtüşme">Aliasing</span>, <span class="de-term" data-tr="Öteleme Değişmezliği">Verschiebungsinvarianz</span>, <span class="de-term" data-tr="Özyinelemeli IIR">Rekursiv (IIR)</span> ve <span class="de-term" data-tr="Çok Fazlı Ayrışım">Polyphasen-Zerlegung</span> kelimeleri sınav sorularının tam göbeğinde geçer!
 </div>
 
 <div class="card">
@@ -32,7 +32,7 @@ window.SECTIONS['sec-et3-glossary'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">📚 Eksiksiz ET3 Terimler &amp; Kısaltmalar Sözlüğü (165+ Terim)</div>
+      <div class="card-title">Eksiksiz ET3 Terimler &amp; Kısaltmalar Sözlüğü (165+ Terim)</div>
       <div style="font-size:13px;color:var(--text-muted)">Kategori sekmeleriyle veya kelime yazarak anında filtrele (V01–V12 Tam Kapsam)</div>
     </div>
     <span class="slide-badge">V01–V12 SÖZLÜK</span>
@@ -51,9 +51,9 @@ window.SECTIONS['sec-et3-glossary'] = String.raw`
 window.SECTIONS['sec-et3-compare'] = String.raw`
 <div class="section-hero hero">
   <div class="tag-row">
-    <span class="hero-tag">⚖️ 24 Kritik Karşılaştırma Matrisi</span>
-    <span class="hero-tag">🧠 Zıtlarıyla Öğren, Asla Karıştırma</span>
-    <span class="hero-tag">📐 V01–V12 (Kap. 1–4) Tam Kapsam</span>
+    <span class="hero-tag">24 Kritik Karşılaştırma Matrisi</span>
+    <span class="hero-tag">Zıtlarıyla Öğren, Asla Karıştırma</span>
+    <span class="hero-tag">V01–V12 (Kap. 1–4) Tam Kapsam</span>
   </div>
   <h1>Zıt Kavramlar &amp; 24 ET3 Karar Matrisi</h1>
   <p>ET3'te hata yapılmasının %80 sebebi birbirine benzeyen iki kavramı karıştırmaktır (örneğin \(s(1-t)\) vs \(s(t-t_0)\), Allpass vs Tiefpass, <span class="de-term" data-tr="Aşırı Örnekleme">Überabtastung</span> vs <span class="de-term" data-tr="Eksik Örnekleme">Unterabtastung</span>, <code>FIR</code> vs <code>IIR</code>, <code>FT</code> vs <code>FS</code> vs <code>DTFT</code> vs <code>DFT</code>). Aşağıdaki <strong>24 matris</strong> tüm karar sınırlarını tek bakışta netleştirir.</p>

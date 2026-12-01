@@ -3,9 +3,9 @@ window.UEBUNG_SECTIONS = window.UEBUNG_SECTIONS || {};
 window.UEBUNG_SECTIONS['sec-u-labs-quiz'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">🧪 4 Canlı Übung SVG Laboratuvarı</span>
-    <span class="hero-tag">🎯 20 Soruluk Anlama Kontrolü</span>
-    <span class="hero-tag">💡 Her Yanlışta “Neden Yanlış?” Geri Bildirimi</span>
+    <span class="hero-tag">4 Canlı Übung SVG Laboratuvarı</span>
+    <span class="hero-tag">20 Soruluk Anlama Kontrolü</span>
+    <span class="hero-tag">Her Yanlışta “Neden Yanlış?” Geri Bildirimi</span>
   </div>
   <h1>ET3 Übung Canlı Laboratuvarları &amp; 20 Soruluk Anlama Kontrolü</h1>
   <p>Übung föyünün en kritik 4 görsel problemini (<strong>Aufgabe 2.4</strong> 16 PN-ROC durumu, <strong>Aufgabe 4.2 &amp; 4.26</strong> Aliasing ve Bant Geçiren Örnekleme, <strong>Aufgabe 4.14–4.21</strong> z-Düzlemi &amp; Birim Çember, <strong>Aufgabe 4.27</strong> DFT Kökler ve Spektrum) canlı sürgülerle deneyip hemen altında 20 soruluk anlama testiyle kendini sınayabilirsin!</p>
@@ -15,7 +15,7 @@ window.UEBUNG_SECTIONS['sec-u-labs-quiz'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">🧪 Lab U1 — Aufgabe 2.4: 16 PN-Diyagramı, KB/ROC Geçerlilik &amp; Stabilite Denetçisi</div>
+      <div class="card-title">Lab U1 — Aufgabe 2.4: 16 PN-Diyagramı, KB/ROC Geçerlilik &amp; Stabilite Denetçisi</div>
       <div style="font-size:13px;color:var(--text-muted)">Aufgabe 2.4 (a)–(p) şıklarından herhangi birini seç: neden geçerli/geçersiz, stabil mi, hangi taraf (sağ/sol/çift) anında gör!</div>
     </div>
     <span class="slide-badge">KAPİTEL 2 • AUFGABE 2.4</span>
@@ -27,7 +27,7 @@ window.UEBUNG_SECTIONS['sec-u-labs-quiz'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">🧪 Lab U2 — Aufgabe 4.2 &amp; 4.26: Aliasing (3 Hız) &amp; Bandpass Örnekleme Simülatörü</div>
+      <div class="card-title">Lab U2 — Aufgabe 4.2 &amp; 4.26: Aliasing (3 Hız) &amp; Bandpass Örnekleme Simülatörü</div>
       <div style="font-size:13px;color:var(--text-muted)">r₁=¾F, r₂=5/4 F, r₃=9/4 F ile f_g=1,2F çıkışını ve Aufgabe 4.26’daki f₀&lt;|f|&lt;2f₀ bant geçiren örneklemesini canlı gözlemle</div>
     </div>
     <span class="slide-badge">KAPİTEL 4 • AUFGABE 4.2 &amp; 4.26</span>
@@ -39,7 +39,7 @@ window.UEBUNG_SECTIONS['sec-u-labs-quiz'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">🧪 Lab U3 — Aufgabe 4.14–4.21: z-Düzlemi, Dairesel KB/ROC &amp; Birim Çember |z|=1 Laboratuvarı</div>
+      <div class="card-title">Lab U3 — Aufgabe 4.14–4.21: z-Düzlemi, Dairesel KB/ROC &amp; Birim Çember |z|=1 Laboratuvarı</div>
       <div style="font-size:13px;color:var(--text-muted)">Kutup yarıçaplarını ve KB modunu (dış halka / iç disk / halka) değiştirerek kausalite, BIBO kararlılık ve DTFT varlığını anlık gör</div>
     </div>
     <span class="slide-badge">KAPİTEL 4B • Z-TRANSFORMATION</span>
@@ -51,7 +51,7 @@ window.UEBUNG_SECTIONS['sec-u-labs-quiz'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">🧪 Lab U4 — Aufgabe 4.27: 5 Periyodik Ayrık Sinyalin Canlı DFT Hesaplayıcısı</div>
+      <div class="card-title">Lab U4 — Aufgabe 4.27: 5 Periyodik Ayrık Sinyalin Canlı DFT Hesaplayıcısı</div>
       <div style="font-size:13px;color:var(--text-muted)">a(i) M=7, a(ii) M=6, b M=12, c M=4 ve d M=12 için zaman dizisi s(n) ile kompleks DFT genlik/faz tablosunu canlı incele</div>
     </div>
     <span class="slide-badge">KAPİTEL 4B • AUFGABE 4.27</span>
@@ -63,7 +63,7 @@ window.UEBUNG_SECTIONS['sec-u-labs-quiz'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">🏆 20 Soruluk ET3 Übung Anlama Kontrolü (Kapitel 1–4)</div>
+      <div class="card-title">20 Soruluk ET3 Übung Anlama Kontrolü (Kapitel 1–4)</div>
       <div style="font-size:13px;color:var(--text-muted)">Her şık için anında doğru/yanlış geri bildirimi ve yanlış seçildiğinde “Neden yanlış?” açıklaması</div>
     </div>
     <span class="slide-badge">20 SORU • ANINDA GERİ BİLDİRİM</span>

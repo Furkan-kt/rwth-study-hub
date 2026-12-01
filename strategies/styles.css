@@ -1,0 +1,709 @@
+/* ============================================================================
+   RWTH STUDY HUB — SORU TARZLARI & ÇÖZÜM REÇETELERİ (strategies/styles.css)
+   Calm single-column accordion built on shared/study-ui.css design tokens.
+   Zero neon glow • Crisp 1px hairlines • Light & Dark Mode
+   ============================================================================ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  font-size: 15px;
+  min-height: 100vh;
+}
+
+/* ---------- STICKY TOPBAR ---------- */
+.strat-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.strat-topbar-inner {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.strat-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.strat-brand-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.strat-brand-title {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.strat-brand-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+.strat-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---------- MAIN SINGLE-COLUMN CONTAINER ---------- */
+.strat-container {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 26px 20px 72px;
+}
+
+/* ---------- CALM PAGE INTRO ---------- */
+.strat-intro {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--rwth-blue);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.strat-eyebrow {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--rwth-blue);
+  margin-bottom: 6px;
+}
+
+.strat-intro h1 {
+  font-size: clamp(20px, 2.5vw, 25px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.28;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.strat-intro p {
+  font-size: 14px;
+  color: var(--text-muted);
+  max-width: 72ch;
+}
+
+/* ---------- FILTER BAR (ONLY COURSE TABS + TOPIC FILTER) ---------- */
+.filter-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.filter-primary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.course-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  flex-wrap: wrap;
+}
+
+.course-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.course-tab:hover {
+  color: var(--text);
+}
+
+.course-tab.is-active {
+  background: var(--surface);
+  color: var(--rwth-blue);
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+  font-weight: 700;
+}
+
+.course-tab:focus-visible,
+.topic-pill:focus-visible,
+.topic-select:focus-visible,
+.recipe-summary:focus-visible,
+.module-link:focus-visible {
+  outline: 2px solid var(--rwth-blue);
+  outline-offset: 2px;
+}
+
+.tab-count {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11.2px;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.course-tab.is-active .tab-count {
+  background: var(--rwth-blue-light);
+  color: var(--rwth-blue);
+}
+
+.topic-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.topic-select-label {
+  font-size: 12.2px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.topic-select {
+  min-height: 36px;
+  max-width: 310px;
+  padding: 6px 28px 6px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.topic-select:hover {
+  border-color: var(--border-strong);
+}
+
+.topic-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.topic-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 31px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 12.3px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.topic-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+  background: var(--surface);
+}
+
+.topic-pill.is-active {
+  background: var(--rwth-blue-light);
+  border-color: var(--rwth-blue);
+  color: var(--rwth-blue);
+  font-weight: 600;
+}
+
+.topic-pill-count {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* ---------- SINGLE-COLUMN ACCORDION LIST ---------- */
+.recipe-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.group-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 4px 6px;
+  border-bottom: 1px solid var(--border);
+  margin-top: 6px;
+}
+
+.group-heading:first-child {
+  margin-top: 0;
+  padding-top: 2px;
+}
+
+.group-heading h2 {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.group-heading span {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11.8px;
+  color: var(--text-muted);
+}
+
+.recipe-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 150ms ease;
+}
+
+.recipe-card:hover {
+  border-color: var(--border-strong);
+}
+
+.recipe-card[open] {
+  border-color: var(--rwth-blue);
+}
+
+.recipe-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 15px 18px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  user-select: none;
+}
+
+.recipe-summary::-webkit-details-marker {
+  display: none;
+}
+
+.recipe-summary-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.recipe-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 6px;
+}
+
+.course-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border: 1px solid var(--border);
+}
+
+.course-chip.course-et3 {
+  background: var(--rwth-blue-light);
+  color: var(--rwth-blue);
+}
+
+.course-chip.course-homa3 {
+  background: var(--accent-purple-bg);
+  color: var(--accent-purple);
+}
+
+.course-chip.course-get1 {
+  background: var(--accent-teal-bg);
+  color: var(--accent-teal);
+}
+
+.recipe-topic-tag {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.recipe-code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11.2px;
+  color: var(--text-muted);
+  margin-left: auto;
+}
+
+.recipe-title {
+  font-size: 15.6px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.38;
+  margin-bottom: 4px;
+}
+
+.recipe-teaser {
+  font-size: 13.3px;
+  color: var(--text-muted);
+  line-height: 1.48;
+}
+
+.recipe-chevron {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: transform 170ms var(--ease-ui), border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.recipe-card[open] .recipe-chevron {
+  transform: rotate(180deg);
+  border-color: var(--rwth-blue);
+  background: var(--rwth-blue-light);
+  color: var(--rwth-blue);
+}
+
+/* ---------- 4 STRUCTURED BLOCKS INSIDE OPENED ACCORDION ---------- */
+.recipe-body {
+  padding: 0 18px 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 16px;
+}
+
+.recipe-block {
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  border-left-width: 3px;
+  padding: 13px 16px;
+}
+
+.recipe-block-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  margin-bottom: 8px;
+}
+
+/* Block 1: Soru Kalıbı */
+.block-cue {
+  background: var(--surface-alt);
+  border-left-color: var(--rwth-blue);
+}
+
+.block-cue .recipe-block-label {
+  color: var(--rwth-blue);
+}
+
+.cue-text {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.cue-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.kw-chip {
+  font-family: var(--font-mono);
+  font-size: 11.8px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+/* Block 2: İzlenecek Yol */
+.block-steps {
+  background: var(--surface);
+  border-left-color: var(--accent-teal);
+}
+
+.block-steps .recipe-block-label {
+  color: var(--accent-teal);
+}
+
+.step-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.step-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14.2px;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--accent-teal-bg);
+  border: 1px solid var(--border);
+  color: var(--accent-teal);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.step-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.formula-strip {
+  margin-top: 11px;
+  padding: 10px 14px;
+  border-radius: 7px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+}
+
+.formula-strip .m-disp {
+  margin: 4px 0;
+}
+
+/* Block 3: Hızlı Kontrol / Tuzak Uyarısı */
+.block-check {
+  background: var(--accent-amber-bg);
+  border-left-color: var(--accent-amber);
+}
+
+.block-check .recipe-block-label {
+  color: var(--accent-amber);
+}
+
+.check-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.check-row {
+  font-size: 13.8px;
+  color: var(--text);
+  line-height: 1.58;
+}
+
+.check-tag {
+  display: inline-block;
+  font-size: 11.4px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+
+.check-tag.tag-trap {
+  background: var(--accent-red-bg);
+  color: var(--accent-red);
+  border: 1px solid var(--border);
+}
+
+.check-tag.tag-verify {
+  background: var(--accent-green-bg);
+  color: var(--accent-green);
+  border: 1px solid var(--border);
+}
+
+/* Block 4: İlgili Modül Linki */
+.block-links {
+  background: var(--surface-alt);
+  border-left-color: var(--border-strong);
+  padding: 11px 15px;
+}
+
+.block-links .recipe-block-label {
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.module-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.module-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12.6px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.module-link:hover {
+  border-color: var(--rwth-blue);
+  color: var(--rwth-blue);
+  background: var(--rwth-blue-light);
+}
+
+.module-link-kind {
+  font-family: var(--font-mono);
+  font-size: 10.8px;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--surface-alt);
+}
+
+.module-link:hover .module-link-kind {
+  color: var(--rwth-blue);
+}
+
+/* ---------- FOOTER ---------- */
+.strat-footer {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 680px) {
+  .strat-topbar-inner {
+    padding: 10px 14px;
+  }
+  .strat-container {
+    padding: 18px 14px 56px;
+  }
+  .strat-intro {
+    padding: 16px 16px;
+  }
+  .filter-primary-row {
+    align-items: stretch;
+  }
+  .topic-select-wrap {
+    width: 100%;
+  }
+  .topic-select {
+    flex: 1;
+    max-width: none;
+  }
+  .recipe-summary {
+    padding: 13px 14px;
+  }
+  .recipe-body {
+    padding: 14px 14px 15px;
+  }
+  .recipe-code {
+    margin-left: 0;
+  }
+}

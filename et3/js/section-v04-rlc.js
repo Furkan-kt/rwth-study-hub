@@ -6,10 +6,10 @@ window.SECTIONS = window.SECTIONS || {};
 window.SECTIONS['sec-et3-v04-rlc'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">📘 V04 F.25–44 (Tam Kapsam)</span>
-    <span class="hero-tag">⚡ RLC-Schwingkreis (Kriech / Grenz / Schwing)</span>
-    <span class="hero-tag">🔵 Polkreis &amp; Partialbruchzerlegung (PBZ)</span>
-    <span class="hero-tag">🧪 Lab 5 İnteraktif RLC Simülatörü</span>
+    <span class="hero-tag">V04 F.25–44 (Tam Kapsam)</span>
+    <span class="hero-tag">RLC-Schwingkreis (Kriech / Grenz / Schwing)</span>
+    <span class="hero-tag">Polkreis &amp; Partialbruchzerlegung (PBZ)</span>
+    <span class="hero-tag">Lab 5 İnteraktif RLC Simülatörü</span>
   </div>
   <h1>V04C: RLC-Schwingkreis, DGL → \(H(p)\), Polkreis &amp; Partialbruchzerlegung</h1>
   <p>Aynı seri RLC devresini önce <strong>zaman alanında</strong> diferansiyel denklem (DGL) + L'Hôpital ile, ardından <strong>Laplace alanında</strong> sadece cebir + <span class="de-term" data-tr="Kısmi kesirlere ayırma (Zuhaltemethode / Kapatma yöntemi)">Partialbruchzerlegung (PBZ)</span> ile çözüyoruz. Sonunda \(\omega_0\), <span class="de-term" data-tr="Sönümleme faktörü ξ: Salınım ile sönüm arasındaki oranı belirler">Dämpfungsfaktor \(\xi\)</span> ve \(i(t) = C\,\dot u_2(t) = C\cdot B\cdot h(t)\) altın bağlantısını üç durumda da doğruluyoruz!</p>
@@ -25,7 +25,7 @@ window.SECTIONS['sec-et3-v04-rlc'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <strong>🧠 10 Saniyede Sezgi — Anahtar \(t=0\)'da Kapandığında Ne Olur?:</strong> Başlangıçta bobin akımı \(i(0)=0\) ve kondansatör gerilimi \(u_2(0)=0\)'dır. \(t=0\) anında \(B\) sabit gerilim kaynağını devreye bağladığımızda bobin akımın aniden sıçramasına, kondansatör de gerilimin aniden sıçramasına izin vermez! Bu yüzden \(t=0^+\) anında kaynak gerilimi \(B\)'nin tamamı bobin üzerine düşer (\(L\,\dot i(0) = B\)). Ardından direnç \(R\)'nin sürtünmesi ile \(LC\) salınım enerjisi yarışır: \(R\) çok büyükse sistem ağır ağır süzülür (<strong>Kriechfall</strong>), tam sınırdaysa salınımsız en hızlı şekilde hedefe varır (<strong>Grenzfall</strong>), \(R\) küçükse hedefi aşıp titreşerek oturur (<strong>Schwingfall</strong>)!
+    <strong>10 Saniyede Sezgi — Anahtar \(t=0\)'da Kapandığında Ne Olur?:</strong> Başlangıçta bobin akımı \(i(0)=0\) ve kondansatör gerilimi \(u_2(0)=0\)'dır. \(t=0\) anında \(B\) sabit gerilim kaynağını devreye bağladığımızda bobin akımın aniden sıçramasına, kondansatör de gerilimin aniden sıçramasına izin vermez! Bu yüzden \(t=0^+\) anında kaynak gerilimi \(B\)'nin tamamı bobin üzerine düşer (\(L\,\dot i(0) = B\)). Ardından direnç \(R\)'nin sürtünmesi ile \(LC\) salınım enerjisi yarışır: \(R\) çok büyükse sistem ağır ağır süzülür (<strong>Kriechfall</strong>), tam sınırdaysa salınımsız en hızlı şekilde hedefe varır (<strong>Grenzfall</strong>), \(R\) küçükse hedefi aşıp titreşerek oturur (<strong>Schwingfall</strong>)!
   </div>
 
   <!-- Inline SVG: V04 F.25 & F.33 RLC Series Circuit -->
@@ -202,7 +202,7 @@ window.SECTIONS['sec-et3-v04-rlc'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <strong>🧠 10 Saniyede Sezgi:</strong> Zaman alanında integralli, başlangıç koşullu uzun denklemleri çözmek yerine türev teoremini (\(\frac{d^n}{dt^n} \leftrightarrow p^n\)) kullanırsak, her doğrusal diferansiyel denklem <strong>tek satırda rasyonel bir \(H(p)\) kesrine</strong> dönüşür! Üstelik bu \(H(p)\)'nin kutuplarını \(p\)-düzlemine çizdiğimizde \(R\) değiştikçe kutuplar yarıçapı \(\omega_0 = 1/\sqrt{LC}\) olan bir çember (<span class="de-term" data-tr="Kutup çemberi: sönüm oranı ξ değişirken karmaşık kutupların üzerinde gezdiği yarıçapı ω₀ olan daire">Polkreis</span>) üzerinde dans eder!
+    <strong>10 Saniyede Sezgi:</strong> Zaman alanında integralli, başlangıç koşullu uzun denklemleri çözmek yerine türev teoremini (\(\frac{d^n}{dt^n} \leftrightarrow p^n\)) kullanırsak, her doğrusal diferansiyel denklem <strong>tek satırda rasyonel bir \(H(p)\) kesrine</strong> dönüşür! Üstelik bu \(H(p)\)'nin kutuplarını \(p\)-düzlemine çizdiğimizde \(R\) değiştikçe kutuplar yarıçapı \(\omega_0 = 1/\sqrt{LC}\) olan bir çember (<span class="de-term" data-tr="Kutup çemberi: sönüm oranı ξ değişirken karmaşık kutupların üzerinde gezdiği yarıçapı ω₀ olan daire">Polkreis</span>) üzerinde dans eder!
   </div>
 
   <div class="formula-card">
@@ -294,7 +294,7 @@ window.SECTIONS['sec-et3-v04-rlc'] = String.raw`
     <div class="diagram-caption">V04 F.35–36: 0 ≤ ξ ≤ 1 için kutuplar ω₀ yarıçaplı sol yarı çember (Polkreis) üzerinde yürür; ξ = 1'de −ω₀'da birleşip ξ &gt; 1 için gerçel eksene ayrılır.</div>
   </div>
 
-  <h3>🧪 Lab 5: İnteraktif RLC-Schwingkreis \(\xi\) &amp; Polkreis Simülatörü</h3>
+  <h3>Lab 5: İnteraktif RLC-Schwingkreis \(\xi\) &amp; Polkreis Simülatörü</h3>
   <p>\(R\), \(L\), \(C\) sürgülerini veya hazır mod düğmelerini kullanarak <strong>Kriechfall (\(\xi>1\))</strong>, <strong>Grenzfall (\(\xi=1\))</strong>, <strong>Schwingfall (\(\xi<1\))</strong> ve <strong>Oszillator (\(R=0\))</strong> geçişlerini Polkreis ve zaman eğrilerinde canlı gözlemle:</p>
   <div id="lab-rlc-sim" class="lab-mount"></div>
 </div>
@@ -309,7 +309,7 @@ window.SECTIONS['sec-et3-v04-rlc'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <strong>🧠 10 Saniyede Sezgi — Zuhaltemethode (El ile Kapatma Yöntemi):</strong> Yüksek dereceli bir \(H(p)\) polinomunu doğrudan ters Laplace tablosunda bulamayız; ama onu \(\frac{A_i}{p - p_{\text{P},i}}\) parçalarına ayırırsak her parça anında \(A_i e^{p_{\text{P},i}t}\varepsilon(t)\) olur! \(A_i\)'yi bulmanın hilesi çok basittir: \(H(p)\)'nin paydasındaki \((p - p_{\text{P},i})\) çarpanını elinle kapat (yani onunla çarp), kalan ifadede \(p = p_{\text{P},i}\) yaz — diğer tüm terimler sıfırla çarpılıp yok olur ve elinde tek başına \(A_i\) kalır!
+    <strong>10 Saniyede Sezgi — Zuhaltemethode (El ile Kapatma Yöntemi):</strong> Yüksek dereceli bir \(H(p)\) polinomunu doğrudan ters Laplace tablosunda bulamayız; ama onu \(\frac{A_i}{p - p_{\text{P},i}}\) parçalarına ayırırsak her parça anında \(A_i e^{p_{\text{P},i}t}\varepsilon(t)\) olur! \(A_i\)'yi bulmanın hilesi çok basittir: \(H(p)\)'nin paydasındaki \((p - p_{\text{P},i})\) çarpanını elinle kapat (yani onunla çarp), kalan ifadede \(p = p_{\text{P},i}\) yaz — diğer tüm terimler sıfırla çarpılıp yok olur ve elinde tek başına \(A_i\) kalır!
   </div>
 
   <div class="formula-card">
@@ -396,7 +396,7 @@ window.SECTIONS['sec-et3-v04-rlc'] = String.raw`
   </div>
 
   <div class="casio-tip">
-    <strong>🧮 Casio fx-991ES Plus 2nd Edition ile RLC Kutup &amp; PBZ Kontrolü (<code>MODE 5 → 3</code>):</strong>
+    <strong>Casio fx-991ES Plus 2nd Edition ile RLC Kutup &amp; PBZ Kontrolü (<code>MODE 5 → 3</code>):</strong>
     <ol>
       <li><code>MODE</code> \(\to\) <code>5</code> (EQN) \(\to\) <code>3</code> seçip \(1\cdot p^2 + (R/L)\cdot p + 1/(LC) = 0\) katsayılarını gir (<code>a=1</code>, <code>b=R/L</code>, <code>c=1/(LC)</code>).</li>
       <li><strong>Ekrana bak, durumu anında tanı:</strong>
@@ -411,7 +411,7 @@ window.SECTIONS['sec-et3-v04-rlc'] = String.raw`
   </div>
 
   <details class="sol-box">
-    <summary>📝 Sayısal Sınav Örneği: R = 200 Ω, L = 100 mH, C = 1 µF İçin Durum Tespiti, Kutuplar ve h(t)</summary>
+    <summary>Sayısal Sınav Örneği: R = 200 Ω, L = 100 mH, C = 1 µF İçin Durum Tespiti, Kutuplar ve h(t)</summary>
     <div class="sol-body">
       <p><strong>Verilenler:</strong> \(R = 200\,\Omega\), \(L = 0{,}1\,\text{H}\), \(C = 10^{-6}\,\text{F}\).</p>
       <ol>

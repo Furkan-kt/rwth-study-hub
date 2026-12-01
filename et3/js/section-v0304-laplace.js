@@ -6,10 +6,10 @@ window.SECTIONS = window.SECTIONS || {};
 window.SECTIONS['sec-et3-v03v04-laplace'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">📘 V03 F.19–36 &amp; V04 F.2–18</span>
-    <span class="hero-tag">🔁 Laplace-Transformation &amp; KB (ROC)</span>
-    <span class="hero-tag">🎯 Pol-/Nullstellen, Produktform &amp; BIBO</span>
-    <span class="hero-tag">🧪 Lab 4 İnteraktif p-Düzlemi</span>
+    <span class="hero-tag">V03 F.19–36 &amp; V04 F.2–18</span>
+    <span class="hero-tag">Laplace-Transformation &amp; KB (ROC)</span>
+    <span class="hero-tag">Pol-/Nullstellen, Produktform &amp; BIBO</span>
+    <span class="hero-tag">Lab 4 İnteraktif p-Düzlemi</span>
   </div>
   <h1>V03B–V04A: Laplace-Transformation, Konvergenzbereich &amp; Pol-Nullstellen</h1>
   <p>Fourier neden her sinyali çözemez, RWTH neden <code>s</code> yerine <strong>\(p\)</strong> yazar, katlı integraldeki <span class="de-term" data-tr="Yakınsama Bölgesi (Region of Convergence): Laplace integralinin sonlu bir değere yakınsadığı kompleks p bölgesi">Konvergenzbereich (KB)</span> neden bir sinyalin hayatını kurtarır ve kutup/sıfırlar bize devrenin karakterini nasıl fısıldar? Sıfırdan, adım atlamadan hepsini kuruyoruz.</p>
@@ -25,11 +25,11 @@ window.SECTIONS['sec-et3-v03v04-laplace'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <strong>🧠 10 Saniyede Sezgi:</strong> Bir LTI sisteme \(s_{\text{E}}(t) = e^{pt}\) sinyalini verdiğinizde, sistem sinyalin şeklini <em>asla bozmaz</em> — çıkışta yine aynı \(e^{pt}\) çıkar, sadece kompleks bir sayı \(H(p)\) ile çarpılmış olur! Fourier analizindeki \(e^{j2\pi f t}\) sadece hiç sönmeyen saf sinüsleri (\(\sigma = 0\)) kapsıyordu; bu yüzden \(\varepsilon(t)\) veya artan/azalan üssel sinyallerde integrali patlayabiliyordu. Üsse bir <strong>gerçel sönüm/büyüme katsayısı \(\sigma\)</strong> ekleyip \(p = \sigma + j2\pi f\) yazdığımızda, hem genliği değişen sinyalleri hem de kararsız sistemleri tek çatı altında analiz edebiliriz!
+    <strong>10 Saniyede Sezgi:</strong> Bir LTI sisteme \(s_{\text{E}}(t) = e^{pt}\) sinyalini verdiğinizde, sistem sinyalin şeklini <em>asla bozmaz</em> — çıkışta yine aynı \(e^{pt}\) çıkar, sadece kompleks bir sayı \(H(p)\) ile çarpılmış olur! Fourier analizindeki \(e^{j2\pi f t}\) sadece hiç sönmeyen saf sinüsleri (\(\sigma = 0\)) kapsıyordu; bu yüzden \(\varepsilon(t)\) veya artan/azalan üssel sinyallerde integrali patlayabiliyordu. Üsse bir <strong>gerçel sönüm/büyüme katsayısı \(\sigma\)</strong> ekleyip \(p = \sigma + j2\pi f\) yazdığımızda, hem genliği değişen sinyalleri hem de kararsız sistemleri tek çatı altında analiz edebiliriz!
   </div>
 
   <div class="trap-box">
-    <strong>🚨 RWTH IENT Altın Notasyon Kuralı — Neden \(s\) değil \(p\)?</strong>
+    <strong>RWTH IENT Altın Notasyon Kuralı — Neden \(s\) değil \(p\)?</strong>
     Uluslararası kitapların çoğu Laplace değişkenini \(s = \sigma + j\omega\) diye yazar. <strong>RWTH Aachen IENT (Prof. Raake / Prof. Ohm) derslerinde bu KESİNLİKLE yasaktır!</strong> Çünkü RWTH sistem teorisinde:
     <ul>
       <li>\(s(t)\) her zaman <span class="de-term" data-tr="Gönderilen sinyal / Sistem giriş sinyali">Sendesignal / Eingangssignal (Giriş sinyali)</span> anlamına gelir,</li>
@@ -151,7 +151,7 @@ window.SECTIONS['sec-et3-v03v04-laplace'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <strong>🧠 10 Saniyede Sezgi — İntegral Neden Yakınsamalı?:</strong> \(e^{-pt} = e^{-\sigma t}e^{-j2\pi f t}\) çekirdeğinde salınım kısmının mutlak değeri <strong>daima \(1\)'dir</strong> (\(|e^{-j2\pi f t}| = 1\)). İntegralin sonsuzda patlayıp patlamayacağını <em>yalnızca</em> \(\sigma = \operatorname{Re}\{p\}\) ile sinyalin büyüme hızı arasındaki çekişme belirler!
+    <strong>10 Saniyede Sezgi — İntegral Neden Yakınsamalı?:</strong> \(e^{-pt} = e^{-\sigma t}e^{-j2\pi f t}\) çekirdeğinde salınım kısmının mutlak değeri <strong>daima \(1\)'dir</strong> (\(|e^{-j2\pi f t}| = 1\)). İntegralin sonsuzda patlayıp patlamayacağını <em>yalnızca</em> \(\sigma = \operatorname{Re}\{p\}\) ile sinyalin büyüme hızı arasındaki çekişme belirler!
   </div>
 
   <div class="grid-2">
@@ -199,7 +199,7 @@ window.SECTIONS['sec-et3-v03v04-laplace'] = String.raw`
       <p><strong>Toplam KB = Kesişim (<span class="de-term" data-tr="İki kümenin ortak kesişim bölgesi">Schnittmenge</span>):</strong> Hem \(S_1(p)\) hem de \(S_2(p)\) aynı anda yakınsamalıdır:</p>
       \[ \left(\operatorname{Re}\{p\} > -b\right) \;\text{ve}\; \left(\operatorname{Re}\{p\} < b\right) \;\Longrightarrow\; -b < \operatorname{Re}\{p\} < b \quad (\text{YALNIZCA } b > 0 \text{ için!}) \]
       <div class="trap-box">
-        <strong>🚨 \(b \le 0\) Durumu (V04 F.9–10 Tuzak!):</strong>
+        <strong>\(b \le 0\) Durumu (V04 F.9–10 Tuzak!):</strong>
         <ul>
           <li>\(b > 0\) ise: \(s(t) = e^{-b|t|}\) her iki yönde sıfıra söner, kutuplar \(-b < 0 < +b\) şeklinde ayrılır ve arada <strong>dikey bir şerit KB</strong> (\(-b < \sigma < b\)) doğar.</li>
           <li>\(b < 0\) (veya \(b = 0\)) ise: \(e^{-b|t|} = e^{|b||t|}\) her iki yönde \(+\infty\)'a patlar! \(\sigma > -b\) (sağda) ve \(\sigma < b\) (solda) bölgelerinin kesişimi <strong>boş kümedir (\(\emptyset\))</strong> — yani <strong>kein Konvergenzbereich (yakınsama bölgesi YOKTUR)!</strong></li>
@@ -284,7 +284,7 @@ window.SECTIONS['sec-et3-v03v04-laplace'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <strong>🧠 10 Saniyede Sezgi — Kutuplar ve Sıfırlar Nedir?:</strong> Kesirli bir transfer fonksiyonunda <strong>paydayı sıfırlayan \(p\) değerleri (<span class="de-term" data-tr="Kutup noktaları: S(p) veya H(p)'yi sonsuza götüren payda kökleri">Polstellen</span>, ×)</strong> sistemin/sinyalin içinde <em>gerçekten var olan</em> doğal üstel/salınımlı özfonksiyon modlarını belirler! <strong>Payı sıfırlayan \(p\) değerleri (<span class="de-term" data-tr="Sıfır noktaları: H(p)'yi sıfıra götüren pay kökleri">Nullstellen</span>, ○)</strong> ise o modların yalnızca ağırlıklarını (genlik ve fazlarını) ayarlar — \(e^{p_{\text{N}} t}\) modunun sinyal içinde var olduğu anlamına gelmez!
+    <strong>10 Saniyede Sezgi — Kutuplar ve Sıfırlar Nedir?:</strong> Kesirli bir transfer fonksiyonunda <strong>paydayı sıfırlayan \(p\) değerleri (<span class="de-term" data-tr="Kutup noktaları: S(p) veya H(p)'yi sonsuza götüren payda kökleri">Polstellen</span>, ×)</strong> sistemin/sinyalin içinde <em>gerçekten var olan</em> doğal üstel/salınımlı özfonksiyon modlarını belirler! <strong>Payı sıfırlayan \(p\) değerleri (<span class="de-term" data-tr="Sıfır noktaları: H(p)'yi sıfıra götüren pay kökleri">Nullstellen</span>, ○)</strong> ise o modların yalnızca ağırlıklarını (genlik ve fazlarını) ayarlar — \(e^{p_{\text{N}} t}\) modunun sinyal içinde var olduğu anlamına gelmez!
   </div>
 
   <div class="stepper">
@@ -321,7 +321,7 @@ window.SECTIONS['sec-et3-v03v04-laplace'] = String.raw`
   </div>
 
   <div class="casio-tip">
-    <strong>🧮 Casio fx-991ES Plus 2nd Edition Kısayolu (Örnek 4 Sıfır &amp; Kutup Bulma):</strong>
+    <strong>Casio fx-991ES Plus 2nd Edition Kısayolu (Örnek 4 Sıfır &amp; Kutup Bulma):</strong>
     <code>MODE</code> \(\to\) <code>5</code> (EQN) \(\to\) <code>3</code> (\(aX^2 + bX + c = 0\)):<br>
     • Pay \(2p^2 + 5p + 12 = 0\) için \(a=2,\; b=5,\; c=12\) gir \(\to\) Ekranda direkt \(X_1 = -\frac{5}{4} + \frac{\sqrt{71}}{4}i\) ve \(X_2 = -\frac{5}{4} - \frac{\sqrt{71}}{4}i\) çıkar!<br>
     • Payda \(p^2 + 2p + 10 = 0\) için \(a=1,\; b=2,\; c=10\) gir \(\to\) \(X_1 = -1 + 3i,\; X_2 = -1 - 3i\). Sınav kâğıdına yazarken Casio'daki <code>i</code> yerine mutlaka <strong>\(j\)</strong> yaz!
@@ -385,7 +385,7 @@ window.SECTIONS['sec-et3-v03v04-laplace'] = String.raw`
   </div>
 
   <div class="callout success">
-    <div class="callout-title">✅ \(p\)-Düzleminde BIBO-Stabilität (Kararlılık) Kriteri (V04 F.17)</div>
+    <div class="callout-title">✓ \(p\)-Düzleminde BIBO-Stabilität (Kararlılık) Kriteri (V04 F.17)</div>
     <ul>
       <li><strong>Genel LTI Sistemler İçin:</strong> Bir sistemin <strong>BIBO-stabil</strong> olması için gerek ve yeter koşul, <strong>Konvergenzbereich (KB)'in sanal ekseni (\(\operatorname{Re}\{p\} = \sigma = 0\), yani \(j2\pi f\)-eksenini) İÇERMESİDİR!</strong> (Çünkü ancak \(\sigma = 0\) KB içinde ise sağ/sol sinyaller \(t \to \pm\infty\) giderken sıfıra söner ve Fourier frekans yanıtı \(H(j2\pi f)\) mevcuttur.)</li>
       <li><strong>Kausal (Nedensel) LTI Sistemler İçin:</strong> KB en sağdaki kutbun sağında olduğundan, \(\sigma = 0\)'ın KB içinde kalması için <strong>TÜM kutuplar kesinlikle açık sol yarı düzlemde (\(\operatorname{Re}\{p_{\text{P},r}\} < 0\)) olmalıdır!</strong></li>
@@ -393,12 +393,12 @@ window.SECTIONS['sec-et3-v03v04-laplace'] = String.raw`
     </ul>
   </div>
 
-  <h3>🧪 Lab 4: İnteraktif Laplace \(p\)-Düzlemi &amp; Konvergenzbereich Laboratuvarı</h3>
+  <h3>Lab 4: İnteraktif Laplace \(p\)-Düzlemi &amp; Konvergenzbereich Laboratuvarı</h3>
   <p>Aşağıdaki canlı laboratuvarda Eindeutigkeit'in 4 durumunu, Örnek 1'i ve Örnek 4'ü seçerek \(p\)-düzlemindeki kutup/sıfır yerleşimini, KB şeridini, sanal eksen (\(\sigma = 0\)) kararlılık testini ve zaman sinyalini canlı incele:</p>
   <div id="lab-laplace-roc" class="lab-mount"></div>
 
   <details class="sol-box">
-    <summary>📝 Hızlı Sınav Alıştırması: \(s(t) = 3e^{-4t}\varepsilon(t) - e^{+2t}\varepsilon(-t)\) İçin \(S(p)\), KB ve BIBO Kontrolü</summary>
+    <summary>Hızlı Sınav Alıştırması: \(s(t) = 3e^{-4t}\varepsilon(t) - e^{+2t}\varepsilon(-t)\) İçin \(S(p)\), KB ve BIBO Kontrolü</summary>
     <div class="sol-body">
       <ol>
         <li>1. terim (sağ yanlı, \(b_1 = 4\)): \(\dfrac{3}{p+4}\), &nbsp; KB\(_1\): \(\operatorname{Re}\{p\} > -4\).</li>
@@ -422,9 +422,9 @@ window.SECTIONS['sec-et3-v03v04-laplace'] = String.raw`
 window.SECTIONS['sec-et3-v04-eindeutig'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">📘 V03 F.37–42 &amp; V04 F.19–24</span>
-    <span class="hero-tag">⚖️ Eindeutigkeit (4 Durum)</span>
-    <span class="hero-tag">🔄 Rücktransformation &amp; Kısmi İntegrasyon</span>
+    <span class="hero-tag">V03 F.37–42 &amp; V04 F.19–24</span>
+    <span class="hero-tag">Eindeutigkeit (4 Durum)</span>
+    <span class="hero-tag">Rücktransformation &amp; Kısmi İntegrasyon</span>
   </div>
   <h1>V04B: Eindeutigkeit (Tekillik — 4 Durum) &amp; Türev/İntegral Teoremleri</h1>
   <p>Aynı \(S(p)\) formülünden <strong>3 tamamen farklı zaman sinyali</strong> çıkabileceğini (ve 4. ihtimalde sinyalin hiç var olmadığını!) gösteren efsanevi sınav konusu <span class="de-term" data-tr="Tekillik: Bir Laplace dönüşümünün tek bir zaman sinyaline karşılık gelip gelmemesi">Eindeutigkeit</span>, ters dönüşüm integrali ve türev/integral teoremlerinin adım adım ispatları.</p>
@@ -440,7 +440,7 @@ window.SECTIONS['sec-et3-v04-eindeutig'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <strong>🧠 10 Saniyede Sezgi:</strong> Tek bir kutba sahip \(\frac{1}{p+b}\) ifadesine bakın:
+    <strong>10 Saniyede Sezgi:</strong> Tek bir kutba sahip \(\frac{1}{p+b}\) ifadesine bakın:
     <ul>
       <li>\(e^{-bt}\varepsilon(t) \leftrightarrow +\frac{1}{p+b}\) (KB: <strong>Sağda</strong>, \(\sigma > -b\))</li>
       <li>\(-e^{-bt}\varepsilon(-t) \leftrightarrow +\frac{1}{p+b}\) (KB: <strong>Solda</strong>, \(\sigma < -b\)) — yani \(+\frac{1}{p+b} \leftrightarrow -e^{-bt}\varepsilon(-t)\)!</li>
@@ -652,12 +652,12 @@ window.SECTIONS['sec-et3-v04-eindeutig'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <strong>🚨 Sınav Tuzağı: İntegral Almak KB'yi Daraltır!</strong>
+    <strong>Sınav Tuzağı: İntegral Almak KB'yi Daraltır!</strong>
     Örneğin \(s(t) = e^{-2t}\varepsilon(t)\) için KB \(\sigma > -2\) iken, bu sinyalin integralini aldığınızda ortaya \(p=0\)'da yeni bir kutup çıkar (\(S_{\text{int}}(p) = \frac{1}{p(p+2)}\)). Yeni KB iki bölgenin kesişimi olur: \((\sigma > -2)\) ve \((\sigma > 0)\) \(\Longrightarrow\; \mathbf{\sigma > 0}\)! Artık \(\sigma = 0\) ekseni KB dışında kaldığından sistem BIBO-instabile döner!
   </div>
 
   <details class="sol-box">
-    <summary>📝 Hızlı Sınav Alıştırması: \(H(p) = \frac{p+1}{(p-1)(p+3)}\) İçin Tüm Olası KB'ler ve BIBO-Stabil Sistem Hangisi?</summary>
+    <summary>Hızlı Sınav Alıştırması: \(H(p) = \frac{p+1}{(p-1)(p+3)}\) İçin Tüm Olası KB'ler ve BIBO-Stabil Sistem Hangisi?</summary>
     <div class="sol-body">
       <ol>
         <li><strong>PBZ (Zuhaltemethode):</strong> Kutuplar \(p_{\text{P},1} = +1\), \(p_{\text{P},2} = -3\):

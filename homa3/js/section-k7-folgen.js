@@ -7,9 +7,9 @@ window.SECTIONS = window.SECTIONS || {};
 window.SECTIONS['sec-hm3-k7-konv'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">📈 Kap. 7.1–7.2 • Skript S. 53–55</span>
-    <span class="hero-tag">🔢 WS 2026/27 Kap. 7.1–7.2 = Eski Nr. 6.1–6.2</span>
-    <span class="hero-tag">🧪 Lab 5: Fonksiyon Dizisi &amp; ε-Tüpü</span>
+    <span class="hero-tag">Kap. 7.1–7.2 • Skript S. 53–55</span>
+    <span class="hero-tag">WS 2026/27 Kap. 7.1–7.2 = Eski Nr. 6.1–6.2</span>
+    <span class="hero-tag">Lab 5: Fonksiyon Dizisi &amp; ε-Tüpü</span>
   </div>
   <h1>Kap. 7.1–7.2 — Noktasal &amp; Düzgün Yakınsaklık, Limit Değişimi</h1>
   <p>Bir sayı dizisinin tek bir yakınsaklık anlamı vardır; ama bir <strong>fonksiyon dizisi</strong> \((f_n)_{n\in\mathbb{N}}\) söz konusu olduğunda işin rengi tamamen değişir! Bu bölümde <span class="de-term" data-tr="Noktasal yakınsaklık: Her sabit x için fₙ(x) sayı dizisinin f(x) değerine yaklaşması; yaklaşma hızı x'ten x'e değişebilir.">punktweise Konvergenz</span> ile <span class="de-term" data-tr="Düzgün yakınsaklık: Tüm [a,b] aralığındaki en büyük hata sup |fₙ(x)−f(x)| değerinin sıfıra gitmesi; tüm x'ler aynı anda yaklaşır.">gleichmäßige Konvergenz</span> arasındaki hayati farkı sıfırdan kuracak; limit ile <strong>süreklilik, integral ve türev</strong> işlemlerinin ne zaman yer değiştirebileceğini (ve ne zaman patlayacağını!) tüm ispatlarıyla öğreneceksin.</p>
@@ -19,7 +19,7 @@ window.SECTIONS['sec-hm3-k7-konv'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">📖 Kısaltmalar &amp; Numaralandırma Rehberi (Sıfırdan Başlangıç)</div>
+      <div class="card-title">Kısaltmalar &amp; Numaralandırma Rehberi (Sıfırdan Başlangıç)</div>
     </div>
     <span class="slide-badge">WS 2026/27 Skript S. 53–55</span>
   </div>
@@ -46,7 +46,7 @@ window.SECTIONS['sec-hm3-k7-konv'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Bir stadyumda 1000 koşucuyu (her bir \(x \in [a,b]\) noktası bir koşucu olsun) bitiş çizgisine (\(f(x)\)) koşturduğunu düşün. <strong>Noktasal yakınsaklık</strong> (<em>punktweise Konvergenz</em>), "her koşucu eninde sonunda bitiş çizgisine varır" der — ama 1. koşucu 5 saniyede varırken 999. koşucu 10 yıl sonra varabilir! <strong>Düzgün yakınsaklık</strong> (<em>gleichmäßige Konvergenz</em>) ise çok daha sıkı bir disiplindir: "Verilen herhangi bir \(\varepsilon\) mesafesi için öyle tek bir ortak an \(N(\varepsilon)\) vardır ki, o andan sonra <strong>en yavaş koşucu bile</strong> (\(\sup_{x\in[a,b]} |f_n(x)-f(x)|\)) bitiş çizgisine \(\varepsilon\)'dan yakındır!"</p>
   </div>
 
@@ -182,7 +182,7 @@ window.SECTIONS['sec-hm3-k7-konv'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Çoğu zaman bir fonksiyon dizisinin (veya serisinin) nereye yakınsadığını, yani \(f(x)\) formülünü önceden bilmeyiz! <span class="de-term" data-tr="Cauchy kriteri: Limit fonksiyonunu bilmeden sadece dizinin kendi terimleri arasındaki farka bakarak yakınsaklığı kanıtlayan teorem.">Cauchy-Kriterium</span>, hedefi (\(f\)) görmeden yakınsaklığı kanıtlama aracıdır: Dizinin ileri terimleri \(f_m\) ve \(f_n\) tüm aralık boyunca birbirine yapışıyorsa, mutlaka tek bir limit fonksiyonu vardır ve dizi ona düzgün yakınsar!</p>
   </div>
 
@@ -227,7 +227,7 @@ window.SECTIONS['sec-hm3-k7-konv'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Bsp 7.2'de sürekli \(f_n(x)=x^n\) fonksiyonlarının noktasal limiti \(x=1\)'de koparak <strong>süreksiz</strong> çıkmıştı! Peki sürekli fonksiyonların limiti ne zaman kesinlikle sürekli kalır? Cevap: <strong>Düzgün yakınsaklık</strong> varsa! Çünkü \(f\)'yi \(f_{n_0}\) adlı sürekli bir "köprü fonksiyona" her yerde \(\varepsilon/3\)'ten daha yakın yapıştırabilirsen, \(f(x)\) ile \(f(y)\) arasındaki sıçrama da üç küçük \(\varepsilon/3\) adımıyla kontrol altında kalır.</p>
   </div>
 
@@ -258,7 +258,7 @@ window.SECTIONS['sec-hm3-k7-konv'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚡ Klausur Hızlı Eleme Kuralı (Satz 7.4'ün Karşıt-Tersi!)</div>
+    <div class="trap-title">Klausur Hızlı Eleme Kuralı (Satz 7.4'ün Karşıt-Tersi!)</div>
     <p>Sınavda sana sürekli \(f_n\) fonksiyonları verilip "düzgün yakınsar mı?" diye sorulduğunda <strong>ilk iş noktasal limit \(f(x)\)'in sürekli olup olmadığına bak!</strong> Eğer tüm \(f_n\)'ler sürekli olduğu hâlde limit fonksiyonu \(f(x)\) bir noktada sıçrama (süreksizlik) yapıyorsa, Satz 7.4 gereği yakınsaklık <strong>kesinlikle düzgün olamaz</strong> — supremum hesabı yapmadan bile tek cümleyle kanıtlamış olursun! <em>(Dikkat: Tersi geçerli değildir; limit \(f\) sürekli çıksa bile yakınsaklık yine de düzgün olmayabilir! Aşağıdaki Satz 7.6 karşı-örneğine bak!)</em></p>
   </div>
 </div>
@@ -273,7 +273,7 @@ window.SECTIONS['sec-hm3-k7-konv'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>\(f_n(x)\) eğrisi tüm \([a,b]\) aralığında \(f(x)\)'e en fazla \(\varepsilon\) mesafede sıkıştıysa, iki eğrinin arasında kalan dikdörtgen şeridin alanı en fazla <strong>taban \(\times\) yükseklik \(= (b-a)\cdot\varepsilon\)</strong> kadardır! \(\varepsilon \to 0\) oldukça bu alan sıfıra çöker — yani limit ile integral güvenle yer değiştirir.</p>
   </div>
 
@@ -293,7 +293,7 @@ window.SECTIONS['sec-hm3-k7-konv'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">🚨 Karşı-Örnek Uyarısı: Sadece Noktasal Yakınsaklıkta İntegral Neden Patlar?</div>
+    <div class="trap-title">Karşı-Örnek Uyarısı: Sadece Noktasal Yakınsaklıkta İntegral Neden Patlar?</div>
     <p>\([0, 1]\) aralığında pürüzsüz \(f_n(x) = 2n^2 x\,e^{-n^2 x^2}\) dizisini inceleyelim:</p>
     <ul>
       <li><strong>Noktasal Limit:</strong> \(x=0\) için \(f_n(0) = 0 \to 0\). Her sabit \(x \in (0, 1]\) için \(t = n^2 x^2 \to \infty\) dersek \(f_n(x) = \frac{2}{x} \cdot \frac{t}{e^t} \to 0\) (üstel büyüme polinoma baskın gelir). Yani limit fonksiyonu her yerde \(f(x) \equiv 0\) ve <strong>süreklidir</strong>! Dolayısıyla \(\int_0^1 f(x)\,dx = 0\).</li>
@@ -344,7 +344,7 @@ window.SECTIONS['sec-hm3-k7-konv'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Türev almak, eğrinin <strong>eğimini</strong> ölçer ve yüksek frekanslı minik titremelere karşı aşırı hassastır! Örneğin \(f_n(x) = \frac{\sin(nx)}{n}\) dalgası, genliği \(\frac{1}{n} \to 0\) olduğu için \(f(x) \equiv 0\) doğrusuna <strong>düzgün</strong> yakınsar (tüm grafik sıfıra yapışır). Ama türevi \(f_n'(x) = \cos(nx)\) sürekli \(-1\) ile \(+1\) arasında çılgınca salınır ve \(f'(x) = 0\)'a yakınsamaz (hatta \(x=0\)'da \(f_n'(0)=1 \neq 0\))! Bu yüzden türev ile limiti yer değiştirmek için \(f_n\)'nin düzgün yakınsaması <strong>yetmez</strong>; asıl <strong>türev dizisi \((f_n')\)</strong> düzgün yakınsamalıdır!</p>
   </div>
 
@@ -388,7 +388,7 @@ window.SECTIONS['sec-hm3-k7-konv'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">🧪 İnteraktif Lab 5 — Fonksiyon Dizisi, \(\varepsilon\)-Tüpü &amp; Supremum Hatası</div>
+      <div class="card-title">İnteraktif Lab 5 — Fonksiyon Dizisi, \(\varepsilon\)-Tüpü &amp; Supremum Hatası</div>
     </div>
     <span class="slide-badge">Canlı SVG Laboratuvarı</span>
   </div>
@@ -398,7 +398,7 @@ window.SECTIONS['sec-hm3-k7-konv'] = String.raw`
 
 <!-- REZEPT + 1'E 1 PRATİK (SORU TİPİ 1) -->
 <div class="rezept-box">
-  <div class="rezept-title">🧭 Soru Tipi 1 (Kap. 7.1–7.2): Noktasal vs. Düzgün Yakınsaklık &amp; Limit-İntegral/Türev Testi — Çözüm Tarifi (Rezept)</div>
+  <div class="rezept-title">Soru Tipi 1 (Kap. 7.1–7.2): Noktasal vs. Düzgün Yakınsaklık &amp; Limit-İntegral/Türev Testi — Çözüm Tarifi (Rezept)</div>
   <p><strong>Sınavda nereden tanırsın?</strong> Sana bir \((f_n(x))\) fonksiyon dizisi ve bir \(I\) aralığı verilip <em>"Untersuchen Sie auf punktweise und gleichmäßige Konvergenz"</em> (noktasal ve düzgün yakınsaklığı inceleyin) veya \(\lim_{n\to\infty} \int_a^b f_n(x)\,dx\) sorulur.</p>
   <ol>
     <li><strong>Adım 1 — Noktasal Limit \(f(x)\):</strong> \(x\)'i sabit bir sayı gibi düşün ve \(n\to\infty\) limitini hesapla. Kritik sınır noktalarını (\(x=0\), \(x=1\), vb.) mutlaka ayrı vaka olarak incele!</li>
@@ -410,7 +410,7 @@ window.SECTIONS['sec-hm3-k7-konv'] = String.raw`
 
 <div class="practice-card">
   <div class="practice-head">
-    <div class="practice-title">✍️ Sana Özel Özgün Alıştırma (Soru Tipi 1 — Tepe Gezen Fonksiyon Dizisi)</div>
+    <div class="practice-title">Sana Özel Özgün Alıştırma (Soru Tipi 1 — Tepe Gezen Fonksiyon Dizisi)</div>
     <span class="badge purple">1'e 1 Pratik</span>
   </div>
   <p>Aşağıdaki fonksiyon dizisini inceleyiniz:</p>
@@ -421,9 +421,9 @@ window.SECTIONS['sec-hm3-k7-konv'] = String.raw`
     <li>Sabit bir \(\delta \in (0, 1)\) için aralığı \(I_2 = [\delta, 1]\) olarak kısıtlarsak, \((f_n)\) dizisi \(I_2\) üzerinde düzgün yakınsar mı?</li>
   </ol>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">
     <p>\(x = 0\) için \(f_n(0)\) değerini doğrudan yaz; \(x &gt; 0\) için pay ve paydayı \(n^2\) ile bölerek \(n\to\infty\) limitini al. (Dikkat: \(f(x)\) her yerde sürekli çıksa bile hemen düzgün yakınsar deme!)</p>
@@ -435,7 +435,7 @@ window.SECTIONS['sec-hm3-k7-konv'] = String.raw`
     <p>Ara kontrol: Kritik nokta \(x_n = \frac{1}{n} \in [0, 1]\) çıkar ve bu noktada \(f_n(1/n) = \frac{1}{2}\) elde edersin! \(I_2 = [\delta, 1]\) üzerinde ise \(x \ge \delta\) olduğundan \(f_n(x) \le \frac{nx}{n^2 x^2} = \frac{1}{nx} \le \frac{1}{n\delta}\).</p>
   </div>
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster</summary>
+    <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
       <p><strong>1. Noktasal Limit \(f(x)\):</strong></p>
       <ul>
@@ -459,7 +459,7 @@ window.SECTIONS['sec-hm3-k7-konv'] = String.raw`
       <p>Sağ taraf \(x\)'ten bağımsız olduğundan \(\sup_{x\in[\delta, 1]} |f_n(x) - 0| \le \frac{1}{n\delta} \xrightarrow{n\to\infty} 0\) çıkar! Dolayısıyla \(I_2 = [\delta, 1]\) üzerinde yakınsaklık <strong>düzgündür!</strong></p>
 
       <div class="plaus-box">
-        <div class="plaus-title">✅ Plausibilitätsprüfung (El İle Sağlama)</div>
+        <div class="plaus-title">✓ Plausibilitätsprüfung (El İle Sağlama)</div>
         <p>Neden \([\delta, 1]\)'de düzgün oldu da \([0, 1]\)'de olmadı? Çünkü yükseklik \(\frac{1}{2}\) olan tepe \(x_n = \frac{1}{n}\) noktasında duruyor; \(n &gt; \frac{1}{\delta}\) olduğunda bu tepe artık \([\delta, 1]\) aralığının <em>dışında</em> (solunda) kalır! Aralığın içinde yalnızca tepenin alçalan kuyruğu kalır ve o kuyruk tümüyle sıfıra çöker.</p>
       </div>
     </div>
@@ -468,12 +468,12 @@ window.SECTIONS['sec-hm3-k7-konv'] = String.raw`
 
 <!-- MINI QUIZ -->
 <div class="mini-quiz" data-ans="2">
-  <div class="mq-q"><strong>🧪 Anlama Kontrolü (Kap. 7.1–7.2):</strong> \((f_n)_{n\in\mathbb{N}}\), \([a,b]\) üzerinde sürekli türevlenebilir (\(C^1\)) fonksiyonların dizisi olsun. Limit ile türevin yer değiştirebilmesi — yani \(f'(x) = \lim_{n\to\infty} f_n'(x)\) — için <strong>Satz 7.8</strong>'e göre hangi koşul <em>yeterlidir</em>?</div>
+  <div class="mq-q"><strong>Anlama Kontrolü (Kap. 7.1–7.2):</strong> \((f_n)_{n\in\mathbb{N}}\), \([a,b]\) üzerinde sürekli türevlenebilir (\(C^1\)) fonksiyonların dizisi olsun. Limit ile türevin yer değiştirebilmesi — yani \(f'(x) = \lim_{n\to\infty} f_n'(x)\) — için <strong>Satz 7.8</strong>'e göre hangi koşul <em>yeterlidir</em>?</div>
   <button type="button" class="mq-opt" data-idx="0">A) Yalnızca \(f_n \to f\) düzgün yakınsaması yeterlidir.</button>
   <button type="button" class="mq-opt" data-idx="1">B) \(f_n \to f\) düzgün yakınsaması ve \(f_n'\) dizisinin noktasal yakınsaması yeterlidir.</button>
   <button type="button" class="mq-opt" data-idx="2">C) \(f_n \to f\) noktasal yakınsaması ve türev dizisi \((f_n')\) için düzgün yakınsaklık yeterlidir.</button>
   <button type="button" class="mq-opt" data-idx="3">D) \(f\) limit fonksiyonunun sürekli olması yeterlidir.</button>
-  <div class="mq-fb" data-fb-correct="✅ Doğru! Satz 7.8 gereği fₙ noktasal (hatta tek noktada) yakınsar ve türev dizisi (fₙ') [a,b] üzerinde düzgün yakınsarsa, f ∈ C¹ olur ve f' = lim fₙ' sağlanır." data-fb-wrong="❌ Yanlış! fₙ(x) = sin(nx)/n karşı-örneğini anımsa: fₙ → 0 düzgün yakınsadığı ve limit f ≡ 0 sürekli olduğu hâlde fₙ'(x) = cos(nx) yakınsamaz! Satz 7.8'in ana şartı türev dizisi (fₙ')'nün düzgün yakınsamasıdır (C şıkkı)."></div>
+  <div class="mq-fb" data-fb-correct="✓ Doğru! Satz 7.8 gereği fₙ noktasal (hatta tek noktada) yakınsar ve türev dizisi (fₙ') [a,b] üzerinde düzgün yakınsarsa, f ∈ C¹ olur ve f' = lim fₙ' sağlanır." data-fb-wrong="✗ Yanlış! fₙ(x) = sin(nx)/n karşı-örneğini anımsa: fₙ → 0 düzgün yakınsadığı ve limit f ≡ 0 sürekli olduğu hâlde fₙ'(x) = cos(nx) yakınsamaz! Satz 7.8'in ana şartı türev dizisi (fₙ')'nün düzgün yakınsamasıdır (C şıkkı)."></div>
 </div>
 
 <div style="text-align:right;margin-top:16px"><button class="done-toggle" data-done="sec-hm3-k7-konv" type="button">☐ Tamamlandı İşaretle</button></div>
@@ -487,9 +487,9 @@ window.SECTIONS['sec-hm3-k7-konv'] = String.raw`
 window.SECTIONS['sec-hm3-k7-reihen'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">📐 Kap. 7.3–7.4 • Skript S. 56–58</span>
-    <span class="hero-tag">🔢 WS 2026/27 Kap. 7.3–7.4 = Eski Nr. 6.3–6.4</span>
-    <span class="hero-tag">🌉 + Kap. 7.5 L² Köprüsü (S. 58–60)</span>
+    <span class="hero-tag">Kap. 7.3–7.4 • Skript S. 56–58</span>
+    <span class="hero-tag">WS 2026/27 Kap. 7.3–7.4 = Eski Nr. 6.3–6.4</span>
+    <span class="hero-tag">+ Kap. 7.5 L² Köprüsü (S. 58–60)</span>
   </div>
   <h1>Kap. 7.3–7.4 — Fonksiyon Serileri, M-Test, Kuvvet Serileri &amp; Banach Uzayları</h1>
   <p>Sonsuz fonksiyon toplamları (\(\sum_{k=0}^\infty g_k(x)\)) ne zaman düzgün yakınsar, ne zaman terim terim türevlenip integre edilebilir? Bu modülde <strong>Weierstraß M-Testi</strong>ni, <strong>Cauchy-Hadamard</strong> yakınsaklık yarıçapını, <strong>Supremum normu</strong> ile tam normlu uzayları (\(C^0, C^k\)) ve Kap. 8 Fourier serilerine doğrudan kapı açan <strong>\(L^2\) (karesel ortalama) yakınsaklık köprüsünü</strong> eksiksiz öğreneceksin.</p>
@@ -499,7 +499,7 @@ window.SECTIONS['sec-hm3-k7-reihen'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">📖 Kısaltmalar &amp; Numaralandırma Notu</div>
+      <div class="card-title">Kısaltmalar &amp; Numaralandırma Notu</div>
     </div>
     <span class="slide-badge">WS 2026/27 Skript S. 56–60</span>
   </div>
@@ -526,7 +526,7 @@ window.SECTIONS['sec-hm3-k7-reihen'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Bir fonksiyon serisi \(f(x) = \sum_{k=0}^\infty g_k(x)\), aslında kısmi toplamlarının oluşturduğu \(f_n(x) = \sum_{k=0}^n g_k(x)\) fonksiyon dizisinden başka bir şey değildir! Peki \(x\)'in her değerinde bu toplamın düzgün yakınsadığını nasıl zahmetsizce kanıtlarız? Her bir \(|g_k(x)|\) teriminin üzerine \(x\)'ten <strong>tamamen bağımsız</strong> bir "çatı sayısı" \(M_k\) koy! Eğer bu çatı sayılarının toplamı \(\sum M_k\) sonluysa, altındaki fonksiyonlar hangi \(x\)'te ne kadar kıvrılırsa kıvrılsın serimiz <strong>düzgün yakınsamak zorundadır!</strong></p>
   </div>
 
@@ -568,12 +568,12 @@ window.SECTIONS['sec-hm3-k7-reihen'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Bir <span class="de-term" data-tr="Kuvvet serisi: Merkez x₀ (veya z₀) etrafında (x−x₀)ᵏ kuvvetlerinin ağırlıklı toplamı.">Potenzreihe</span> (kuvvet serisi) \(\sum_{k=0}^\infty a_k (x - x_0)^k\), karmaşık düzlemde \(z_0\) merkezli bir radar dairesi çizer! Yarıçapı \(R\) olan bu <span class="de-term" data-tr="Yakınsaklık çemberi/diski: |z−z₀| < R iç bölgesi, serinin mutlak yakınsadığı alan.">Konvergenzkreis</span> (yakınsaklık diski) içinde seri taş gibi sağlamdır: içeriye en ufak bir güvenlik payı bıraktığın her \(|z-z_0| \le r &lt; R\) diskinde <strong>düzgün yakınsar</strong>, sonsuz kez türevlenebilir (\(C^\infty\)) ve terim terim türev/integral alınabilir! Dışında (\(|z-z_0| &gt; R\)) kesinlikle ıraksar. Tam sınır çemberi (\(|z-z_0| = R\)) ise mayın tarlasıdır — orada genel kural yoktur, tek tek elle test edilir!</p>
   </div>
 
   <div class="formula-card">
-    <h4>Yakınsaklık Yarıçapı (<span class="de-term" data-tr="Yakınsaklık yarıçapı R: |z−z₀| < R içinde yakınsaklık, |z−z₀| > R dışında ıraksaklık sınırı.">Konvergenzradius</span>) &amp; Cauchy-Hadamard Formülü (Skript S. 56–57)</h4>
+    <h4>Yakınsaklık Yarıçapı (<span class="de-term" data-tr="Yakınsaklık yarıçapı R: |z−z₀| < R içinde yakınsaklık, |z−z₀| >R dışında ıraksaklık sınırı.">Konvergenzradius</span>) &amp; Cauchy-Hadamard Formülü (Skript S. 56–57)</h4>
     <p>\(\sum_{k=0}^\infty a_k (x-x_0)^k\) (veya karmaşık hâlde \(\sum_{k=0}^\infty c_k (z-z_0)^k\)) kuvvet serisinin yakınsaklık yarıçapı:</p>
     \[ R := \sup\left\{|y| : \sum_{k=0}^\infty a_k y^k \text{ konvergent}\right\} = \sup\left\{r &gt; 0 : \sum_{k=0}^\infty |a_k| r^k &lt; \infty\right\}. \]
     <p><strong>Formel von Cauchy-Hadamard (Her zaman geçerli kesin formül):</strong></p>
@@ -661,7 +661,7 @@ window.SECTIONS['sec-hm3-k7-reihen'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınır Noktası \(|x - x_0| = R\) Tuzağı (3 Ünlü Örnek!)</div>
+    <div class="trap-title">Sınır Noktası \(|x - x_0| = R\) Tuzağı (3 Ünlü Örnek!)</div>
     <p>Aşağıdaki üç kuvvet serisinin hepsinin yakınsaklık yarıçapı \(R = 1\)'dir, ama sınırda (\(x = \pm 1\)) tamamen farklı davranırlar:</p>
     <ul>
       <li>\(\sum_{k=0}^\infty x^k\): \(x = +1\) ve \(x = -1\) için terimler \(0\)'a gitmez \(\implies\) <strong>her iki uçta ıraksak</strong>.</li>
@@ -681,7 +681,7 @@ window.SECTIONS['sec-hm3-k7-reihen'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Lineer cebirde \(\mathbb{R}^n\) vektörlerinin uzunluğunu Öklid normu \(\|\mathbf{v}\|\) ile ölçüyorduk. Şimdi <strong>fonksiyonları birer vektör</strong> gibi görelim! İki fonksiyon toplandığında yine fonksiyon olur, bir skaler \(\lambda\) ile çarpıldığında yine fonksiyon olur. Peki bir \(f : [a,b]\to\mathbb{C}\) fonksiyonunun "uzunluğunu" nasıl ölçeriz? En büyük tepe yüksekliğiyle! İşte <span class="de-term" data-tr="Supremum normu: Bir fonksiyonun [a,b] aralığındaki en büyük mutlak değeri ‖f‖_sup = sup |f(x)|.">Supremumsnorm</span> \(\|f\|_{\sup}\) sayesinde "düzgün yakınsaklık" bir anda bildiğimiz vektör mesafesi \(\|f_n - f\|_{\sup} \to 0\) hâline gelir!</p>
   </div>
 
@@ -719,7 +719,7 @@ window.SECTIONS['sec-hm3-k7-reihen'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi — Neden Supremum Normu Fourier Serilerine Yetmez?</div>
+    <div class="intuition-title">10 Saniyede Sezgi — Neden Supremum Normu Fourier Serilerine Yetmez?</div>
     <p>Supremum normu (\(\|\cdot\|_{\sup}\)) tek bir noktadaki sıçramaya bile tahammül edemez: sürekli kosinüs/sinüs toplamları (Fourier polinomları) kare dalga veya testere dişi gibi sıçramalı bir sinyale <strong>asla</strong> düzgün yakınsayamaz (Satz 7.4 engel olur!). Mühendislikte sinyal hatasını tek bir noktadaki sivri uçla değil, toplam <strong>hata enerjisiyle</strong> (integral \(\int |f_n-f|^2\,dx\)) ölçeriz. İşte bu enerji yaklaşımı <span class="de-term" data-tr="Karesel ortalamada yakınsaklık (L²-yakınsaklık): Hata karesinin integrali sıfıra gider; sıçramalı fonksiyonları da kapsar.">Konvergenz im quadratischen Mittel</span> (\(L^2\)-yakınsaklık) adını alır ve Kap. 8'in kalbidir!</p>
   </div>
 
@@ -754,7 +754,7 @@ window.SECTIONS['sec-hm3-k7-reihen'] = String.raw`
 
 <!-- REZEPT + 1'E 1 PRATİK (SORU TİPİ 2) -->
 <div class="rezept-box">
-  <div class="rezept-title">🧭 Soru Tipi 2 (Kap. 7.3–7.4): M-Testi, Yakınsaklık Yarıçapı \(R\) ve Terim Terim Türev — Çözüm Tarifi (Rezept)</div>
+  <div class="rezept-title">Soru Tipi 2 (Kap. 7.3–7.4): M-Testi, Yakınsaklık Yarıçapı \(R\) ve Terim Terim Türev — Çözüm Tarifi (Rezept)</div>
   <p><strong>Sınavda nereden tanırsın?</strong> Sana bir \(\sum g_k(x)\) fonksiyon serisi veya \(\sum a_k(x-x_0)^k\) kuvvet serisi verilip düzgün yakınsaklık, süreklilik, yakınsaklık yarıçapı \(R\), sınır noktaları veya türevlenebilirlik sorulur.</p>
   <ol>
     <li><strong>Trigonometrik / Genel Seri \(\sum g_k(x)\) ise:</strong> \(|\sin(\dots)| \le 1\), \(|\cos(\dots)| \le 1\), \(|e^{ikx}| = 1\) sınırlarını kullanarak \(|g_k(x)| \le M_k\) bul. \(\sum M_k &lt; \infty\) (ör. \(p\)-serisi \(\sum \frac{1}{k^p}\) için \(p &gt; 1\) veya geometrik seri \(q^k\) için \(|q|&lt;1\)) ise <strong>Satz 7.9 (M-Testi)</strong> \(\implies\) düzgün yakınsaklık!</li>
@@ -767,7 +767,7 @@ window.SECTIONS['sec-hm3-k7-reihen'] = String.raw`
 
 <div class="practice-card">
   <div class="practice-head">
-    <div class="practice-title">✍️ Sana Özel Özgün Alıştırma (Soru Tipi 2 — Kuvvet Serisi \(R\) &amp; Trigonometrik M-Testi)</div>
+    <div class="practice-title">Sana Özel Özgün Alıştırma (Soru Tipi 2 — Kuvvet Serisi \(R\) &amp; Trigonometrik M-Testi)</div>
     <span class="badge purple">1'e 1 Pratik</span>
   </div>
   <ol>
@@ -775,9 +775,9 @@ window.SECTIONS['sec-hm3-k7-reihen'] = String.raw`
     <li><strong>Trigonometrik Seri:</strong> \(h(x) = \sum_{k=1}^\infty \frac{\cos(kx)}{k^3}\) serisinin \(\mathbb{R}\) üzerinde sürekli türevlenebilir (\(C^1(\mathbb{R})\)) olduğunu Satz 7.9 (M-Testi) ve Satz 7.8 kullanarak kanıtlayınız.</li>
   </ol>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">
     <p>1. şıkta merkez \(x_0 = 2\) ve katsayı \(a_k = \frac{1}{k \cdot 3^k}\)'dır. \(R\)'yi bulduktan sonra sınır noktaları \(x = 2 - R\) ve \(x = 2 + R\)'yi tek tek seriye koy. 2. şıkta hem serinin kendisi hem de terim terim türevi için ayrı ayrı M-Testi uygulamalısın!</p>
@@ -789,7 +789,7 @@ window.SECTIONS['sec-hm3-k7-reihen'] = String.raw`
     <p>Ara kontrol: \(R = 3\), yakınsaklık aralığı \([-1, 5)\) (solda yakınsak, sağda ıraksak!) ve \((-1, 5)\) içinde \(f'(x) = \frac{1}{5 - x}\) çıkmalıdır!</p>
   </div>
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster</summary>
+    <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
       <p><strong>1. Kuvvet Serisi \(f(x) = \sum_{k=1}^\infty \frac{(x-2)^k}{k \cdot 3^k}\):</strong></p>
       <ul>
@@ -822,7 +822,7 @@ window.SECTIONS['sec-hm3-k7-reihen'] = String.raw`
       </ul>
 
       <div class="plaus-box">
-        <div class="plaus-title">✅ Plausibilitätsprüfung (El İle Sağlama)</div>
+        <div class="plaus-title">✓ Plausibilitätsprüfung (El İle Sağlama)</div>
         <p>1. şıkta \(f'(x) = \frac{1}{5-x}\) ifadesini integre edersek \(f(x) = -\ln(5-x) + C\). \(x=2\)'de serimiz \(f(2)=0\) verdiğinden \(0 = -\ln(3) + C \implies C = \ln 3\), yani \(f(x) = -\ln\!\left(1 - \frac{x-2}{3}\right)\) çıkar! \(x=5\)'te \(\ln(0)\) patladığı için sağ uç ıraksak, \(x=-1\)'de \(-\ln(2)\) sonlu olduğu için sol uç yakınsak — her şey kusursuz örtüşüyor!</p>
       </div>
     </div>
@@ -831,12 +831,12 @@ window.SECTIONS['sec-hm3-k7-reihen'] = String.raw`
 
 <!-- MINI QUIZ -->
 <div class="mini-quiz" data-ans="1">
-  <div class="mq-q"><strong>🧪 Anlama Kontrolü (Kap. 7.3–7.5):</strong> Aşağıdaki ifadelerden hangisi Skript Kap. 7.3–7.5'e göre <strong>KESİNLİKLE DOĞRUDUR</strong>?</div>
+  <div class="mq-q"><strong>Anlama Kontrolü (Kap. 7.3–7.5):</strong> Aşağıdaki ifadelerden hangisi Skript Kap. 7.3–7.5'e göre <strong>KESİNLİKLE DOĞRUDUR</strong>?</div>
   <button type="button" class="mq-opt" data-idx="0">A) Bir kuvvet serisi yakınsaklık yarıçapı \(R\) için daima \(|x - x_0| \le R\) kapalı bölgesinde düzgün yakınsar.</button>
   <button type="button" class="mq-opt" data-idx="1">B) \(\mathcal{R}([a,b];\mathbb{C})\) üzerinde \(\|f\|_2 = \left(\frac{1}{b-a}\int_a^b |f(x)|^2\,dx\right)^{1/2}\) yalnızca bir yarı normdur (<em>Halbnorm</em>), çünkü \(\|f\|_2 = 0\) olması tüm noktalarda \(f(x)=0\) olmasını gerektirmez.</button>
   <button type="button" class="mq-opt" data-idx="2">C) Bir fonksiyon dizisinin \(L^2\)-yakınsak olması, onun mutlaka düzgün yakınsak olmasını gerektirir.</button>
   <button type="button" class="mq-opt" data-idx="3">D) \(C^0([a,b];\mathbb{C})\) uzayı supremum normu \(\|\cdot\|_{\sup}\) ile tam değildir.</button>
-  <div class="mq-fb" data-fb-correct="✅ Doğru! Bemerkung 7.14 gereği sonlu sayıda noktada sıfırdan farklı bir fonksiyonun L² integrali sıfır çıktığı için ‖·‖₂ Riemann-integre edilebilir fonksiyonlar üzerinde tam norm değil, yarı normdur (Halbnorm)." data-fb-wrong="❌ Yanlış! A yanlıştır çünkü düzgün yakınsaklık r < R için |x−x₀| ≤ r üzerinde garantidir (sınırda patlayabilir). C tersidir (düzgün ⇒ L²). D yanlıştır çünkü Satz 7.11 gereği C⁰([a,b];ℂ) supremum normuyla tamdır (Banach uzayı). Doğru cevap B'dir."></div>
+  <div class="mq-fb" data-fb-correct="✓ Doğru! Bemerkung 7.14 gereği sonlu sayıda noktada sıfırdan farklı bir fonksiyonun L² integrali sıfır çıktığı için ‖·‖₂ Riemann-integre edilebilir fonksiyonlar üzerinde tam norm değil, yarı normdur (Halbnorm)." data-fb-wrong="✗ Yanlış! A yanlıştır çünkü düzgün yakınsaklık r < R için |x−x₀| ≤ r üzerinde garantidir (sınırda patlayabilir). C tersidir (düzgün ⇒ L²). D yanlıştır çünkü Satz 7.11 gereği C⁰([a,b];ℂ) supremum normuyla tamdır (Banach uzayı). Doğru cevap B'dir."></div>
 </div>
 
 <div style="text-align:right;margin-top:16px"><button class="done-toggle" data-done="sec-hm3-k7-reihen" type="button">☐ Tamamlandı İşaretle</button></div>

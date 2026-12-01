@@ -43,7 +43,8 @@
 
   /* ---------- 2. SECTION MOUNTING & CHROME ---------- */
   const STORAGE_DONE = 'rwth_et3_done_v1';
-  const STORAGE_THEME = 'rwth_et3_theme_v1';
+  const STORAGE_THEME = 'rwth_hub_theme_v1';
+  const STORAGE_SIDEBAR = 'rwth_sidebar_collapsed_v1';
   let doneSet = new Set(safeJsonParse(safeGet(STORAGE_DONE, '[]'), []));
 
   function mountSections() {
@@ -81,7 +82,7 @@
 
   let hidePopoverFn = null;
 
-  window.goSec = function (id) {
+  window.goSec = function (id, anchorId) {
     document.querySelectorAll('.section-view').forEach((s) => s.classList.remove('active'));
     document.querySelectorAll('.nav-item[data-sec]').forEach((n) => n.classList.remove('active'));
     const sec = document.getElementById(id);
@@ -91,12 +92,31 @@
     const sb = document.getElementById('sidebar');
     if (sb) sb.classList.remove('open');
     if (hidePopoverFn) hidePopoverFn();
+    if (anchorId) {
+      setTimeout(() => {
+        const anchor = document.getElementById(anchorId);
+        if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 40);
+      return;
+    }
     try {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (e) {
       window.scrollTo(0, 0);
     }
   };
+
+  function applyHashRoute() {
+    const raw = (window.location.hash || '').replace(/^#/, '');
+    if (!raw) return;
+    const parts = raw.split('/');
+    const secId = decodeURIComponent(parts[0] || '');
+    const anchorId = parts[1] ? decodeURIComponent(parts[1]) : '';
+    const sec = document.getElementById(secId);
+    if (sec && sec.classList.contains('section-view')) {
+      window.goSec(secId, anchorId || undefined);
+    }
+  }
 
   function initChrome() {
     document.querySelectorAll('.nav-item[data-sec]').forEach((btn) => {
@@ -115,31 +135,80 @@
 
     const menuBtn = document.getElementById('menuBtn');
     const sidebar = document.getElementById('sidebar');
+    const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
+    const sidebarCollapseBtn = document.getElementById('sidebarCollapseBtn');
+
+    const syncSidebarUI = () => {
+      const collapsed = document.documentElement.classList.contains('sidebar-collapsed');
+      if (sidebarToggleBtn) {
+        sidebarToggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        sidebarToggleBtn.setAttribute('title', collapsed ? 'Sol Paneli Göster' : 'Sol Paneli Gizle');
+      }
+    };
+    const setSidebarCollapsed = (next) => {
+      document.documentElement.classList.toggle('sidebar-collapsed', next);
+      safeSet(STORAGE_SIDEBAR, next ? '1' : '0');
+      syncSidebarUI();
+    };
+    if (safeGet(STORAGE_SIDEBAR, '0') === '1') {
+      document.documentElement.classList.add('sidebar-collapsed');
+    }
+    syncSidebarUI();
+
+    if (sidebarToggleBtn) {
+      sidebarToggleBtn.addEventListener('click', () => {
+        setSidebarCollapsed(!document.documentElement.classList.contains('sidebar-collapsed'));
+      });
+    }
+    if (sidebarCollapseBtn) {
+      sidebarCollapseBtn.addEventListener('click', () => {
+        if (window.innerWidth <= 960) {
+          if (sidebar) sidebar.classList.remove('open');
+        } else {
+          setSidebarCollapsed(true);
+        }
+      });
+    }
     if (menuBtn && sidebar) {
       menuBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         sidebar.classList.toggle('open');
       });
       document.addEventListener('click', (e) => {
-        if (sidebar.classList.contains('open') && !sidebar.contains(e.target) && e.target !== menuBtn) {
+        if (sidebar.classList.contains('open') && !sidebar.contains(e.target) && !menuBtn.contains(e.target)) {
           sidebar.classList.remove('open');
         }
       });
     }
 
+    const syncHeaderHeight = () => {
+      const tb = document.querySelector('.topbar');
+      if (!tb) return;
+      const h = Math.ceil(tb.getBoundingClientRect().height);
+      if (h > 0) document.documentElement.style.setProperty('--header-h', `${h}px`);
+    };
+    syncHeaderHeight();
+    window.addEventListener('resize', syncHeaderHeight);
+
     const themeBtn = document.getElementById('themeBtn');
-    const savedTheme = safeGet(STORAGE_THEME, 'light');
-    if (savedTheme === 'dark') document.body.classList.add('dark');
+    const ICON_SUN = '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line><line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line></svg>';
+    const ICON_MOON = '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+    const isDarkInit = document.documentElement.classList.contains('dark') || safeGet(STORAGE_THEME, 'light') === 'dark';
+    document.documentElement.classList.toggle('dark', isDarkInit);
+    document.body.classList.toggle('dark', isDarkInit);
     const syncThemeBtn = () => {
-      if (themeBtn) {
-        themeBtn.textContent = document.body.classList.contains('dark') ? '☀️ Gündüz Modu' : '🌙 Gece Modu';
-      }
+      if (!themeBtn) return;
+      const dark = document.documentElement.classList.contains('dark');
+      themeBtn.innerHTML = dark ? `${ICON_SUN}<span>Gündüz</span>` : `${ICON_MOON}<span>Gece</span>`;
+      themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
     };
     syncThemeBtn();
     if (themeBtn) {
       themeBtn.addEventListener('click', () => {
-        document.body.classList.toggle('dark');
-        safeSet(STORAGE_THEME, document.body.classList.contains('dark') ? 'dark' : 'light');
+        const nextDark = !document.documentElement.classList.contains('dark');
+        document.documentElement.classList.toggle('dark', nextDark);
+        document.body.classList.toggle('dark', nextDark);
+        safeSet(STORAGE_THEME, nextDark ? 'dark' : 'light');
         syncThemeBtn();
       });
     }
@@ -259,7 +328,7 @@
       activeEl = el;
       pinned = !!pin;
       el.classList.add('active');
-      pop.innerHTML = `<strong>🇩🇪 ${escHtml(el.textContent.trim())}</strong><span>🇹🇷 ${escHtml(tr)}</span>`;
+      pop.innerHTML = `<strong>DE · ${escHtml(el.textContent.trim())}</strong><span>TR · ${escHtml(tr)}</span>`;
       positionPopover(el);
     }
 
@@ -345,7 +414,7 @@
         steps: [
           { k: 'MODE', inds: ['R', 'MATH'], expr: '1:COMP ... 5:EQN ...', res: '', title: 'MODE Menüsünü Aç', text: 'Denklem çözücü moduna girmek için MODE bas.' },
           { k: '5', inds: ['R', 'EQN', 'MATH'], expr: '1:anX+bnY=cn ... 3:aX²+bX+c=0', res: '', title: '5: EQN Modu', text: '1 → 2×2 sistem, 3 → 2. derece polinom, 4 → 3. derece polinom (Butterworth P=3 için!).' },
-          { k: '3', inds: ['R', 'EQN', 'MATH'], expr: 'a=0  b=0  c=0', res: '', title: '3: aX² + bX + c = 0', text: 'Şimdi sırasıyla a=2, b=5, c=12 katsayılarını giriyoruz.' },
+          { k: '3', inds: ['R', 'EQN', 'MATH'], expr: 'a=0 b=0 c=0', res: '', title: '3: aX² + bX + c = 0', text: 'Şimdi sırasıyla a=2, b=5, c=12 katsayılarını giriyoruz.' },
           { k: '2', inds: ['R', 'EQN', 'MATH'], expr: 'a = 2', res: '', title: 'a = 2 [=]', text: '2 basıp = ile onayla.' },
           { k: '5', inds: ['R', 'EQN', 'MATH'], expr: 'b = 5', res: '', title: 'b = 5 [=]', text: '5 basıp = ile onayla.' },
           { k: '1', inds: ['R', 'EQN', 'MATH'], expr: 'c = 12', res: '', title: 'c = 12 [=]', text: '1 2 basıp = ile onayla.' },
@@ -521,7 +590,7 @@
     document.getElementById('casioPlay').addEventListener('click', () => {
       if (playTimer) { stopPlay(); return; }
       const pb = document.getElementById('casioPlay');
-      pb.textContent = '⏸ Durdur';
+      pb.textContent = 'Durdur';
       playTimer = setInterval(() => {
         const max = SCENARIOS[curScIdx].steps.length - 1;
         if (curStepIdx < max) { curStepIdx++; renderCasio(); }
@@ -576,7 +645,7 @@
       <div class="lab-card">
         <div class="card-header" style="margin-bottom:10px;padding-bottom:8px">
           <div>
-            <div class="card-title" style="font-size:16px">🔬 Canlı Laboratuvar 1: s(a·t + b) Zaman Dönüşümü Gezgini (V01 F.19–21)</div>
+            <div class="card-title" style="font-size:16px">Canlı Laboratuvar 1: s(a·t + b) Zaman Dönüşümü Gezgini (V01 F.19–21)</div>
             <div style="font-size:12.5px;color:var(--text-muted)">Kesikli gri: orijinal s(t) • Kalın mavi: dönüşmüş s(a·t + b)</div>
           </div>
           <span class="slide-badge">LAB 1</span>
@@ -717,7 +786,7 @@
         detail = `Üçgen tabanı: t ∈ [${fmtNum(t1, 2)}, ${fmtNum(t2, 2)}] | Tepe noktası (değer = 1): t = ${fmtNum(peak, 2)}`;
       }
       const reflNote = a < 0
-        ? ' ⚠️ a &lt; 0 olduğundan zaman ters çevrildi (Spiegelung) ve eşitsizlik yönleri döndü!'
+        ? ' a &lt; 0 olduğundan zaman ters çevrildi (Spiegelung) ve eşitsizlik yönleri döndü!'
         : '';
       readout.innerHTML = `<div><strong>Yerine Koyma:</strong> τ = (${a})·t + (${b}) &nbsp;⇒&nbsp; ${detail}${reflNote}</div>`;
     }
@@ -767,7 +836,7 @@
       <div class="lab-card">
         <div class="card-header" style="margin-bottom:10px;padding-bottom:8px">
           <div>
-            <div class="card-title" style="font-size:16px">🔬 Canlı Laboratuvar 2: RC-Tiefpass Frekans &amp; Zaman Yanıtı Gezgini (V01 F.26–33)</div>
+            <div class="card-title" style="font-size:16px">Canlı Laboratuvar 2: RC-Tiefpass Frekans &amp; Zaman Yanıtı Gezgini (V01 F.26–33)</div>
             <div style="font-size:12.5px;color:var(--text-muted)">|H(F)|, φ(F), Sprungantwort h_ε(t) ve Impulsantwort h(t) — ±1/(RC) kesim işaretçileriyle</div>
           </div>
           <span class="slide-badge">LAB 2</span>
@@ -949,7 +1018,7 @@
       <div class="lab-card">
         <div class="card-header" style="margin-bottom:10px;padding-bottom:8px">
           <div>
-            <div class="card-title" style="font-size:16px">🔬 Canlı Laboratuvar 3: Animasyonlu Faltung (Konvolüsyon) Görselleştirici (V01 F.45–49 • V02 F.11–14)</div>
+            <div class="card-title" style="font-size:16px">Canlı Laboratuvar 3: Animasyonlu Faltung (Konvolüsyon) Görselleştirici (V01 F.45–49 • V02 F.11–14)</div>
             <div style="font-size:12.5px;color:var(--text-muted)">Üst grafik: s(τ) ve ters çevrilip kaydırılan h(t−τ) örtüşmesi • Alt grafik: integral alanı g(t) = ∫ s(τ)h(t−τ) dτ</div>
           </div>
           <span class="slide-badge">LAB 3</span>
@@ -1123,7 +1192,7 @@
 
     playBtn.addEventListener('click', () => {
       if (timer) { stopAnim(); return; }
-      playBtn.textContent = '⏸ Duraklat';
+      playBtn.textContent = 'Duraklat';
       timer = setInterval(() => {
         tCur += 0.06;
         if (tCur > 3.8) tCur = -2.5;
@@ -1248,7 +1317,7 @@
       <div class="lab-card">
         <div class="card-header" style="margin-bottom:10px;padding-bottom:8px">
           <div>
-            <div class="card-title" style="font-size:16px">🔬 Canlı Laboratuvar 4: Laplace p-Düzlemi, Pol-Sıfır &amp; Eindeutigkeit Gezgini (V04 F.5–22)</div>
+            <div class="card-title" style="font-size:16px">Canlı Laboratuvar 4: Laplace p-Düzlemi, Pol-Sıfır &amp; Eindeutigkeit Gezgini (V04 F.5–22)</div>
             <div style="font-size:12.5px;color:var(--text-muted)">Sol: p-düzlemi (× Kutup, ○ Sıfır, taralı Konvergenzbereich) • Sağ: Tekil zaman sinyali s(t)</div>
           </div>
           <span class="slide-badge">LAB 4</span>
@@ -1321,7 +1390,7 @@
       if (!c.evalFn) {
         timeSvg = `
           <div class="lab-svg-wrap" style="margin:0;padding:10px;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:245px">
-            <div style="font-size:28px;margin-bottom:8px">🚫 ∅</div>
+            <div style="font-size:28px;margin-bottom:8px">∅</div>
             <div style="font-weight:800;color:#dc2626;font-size:15px">Sinyal Yok! (Signal existiert nicht)</div>
             <div style="font-size:12.5px;color:var(--text-muted);max-width:260px;margin-top:6px">σ &gt; −1 ile σ &lt; −2 koşulları aynı anda sağlanamaz. Bu iki terimin toplamı hiçbir p için yakınsamaz!</div>
           </div>
@@ -1389,7 +1458,7 @@
       <div class="lab-card">
         <div class="card-header" style="margin-bottom:10px;padding-bottom:8px">
           <div>
-            <div class="card-title" style="font-size:16px">🔬 Canlı Laboratuvar 5: RLC-Schwingkreis ξ &amp; Polkreis Simülatörü (V04 F.25–44)</div>
+            <div class="card-title" style="font-size:16px">Canlı Laboratuvar 5: RLC-Schwingkreis ξ &amp; Polkreis Simülatörü (V04 F.25–44)</div>
             <div style="font-size:12.5px;color:var(--text-muted)">Sol: p-düzleminde Polkreis (|p|=ω₀, cos θ=ξ) • Sağ: u₂(t)/B (mavi) &amp; ölçekli h(t) / i(t) (turkuaz, i=CBh)</div>
           </div>
           <span class="slide-badge">LAB 5</span>
@@ -1581,14 +1650,14 @@
       <div class="lab-card">
         <div class="card-header" style="margin-bottom:10px;padding-bottom:8px">
           <div>
-            <div class="card-title" style="font-size:16px">🔬 Canlı Laboratuvar 6: OpAmp Devreleri &amp; Butterworth Alçak Geçiren Filtre Tasarımı (V06 F.23–32)</div>
+            <div class="card-title" style="font-size:16px">Canlı Laboratuvar 6: OpAmp Devreleri &amp; Butterworth Alçak Geçiren Filtre Tasarımı (V06 F.23–32)</div>
             <div style="font-size:12.5px;color:var(--text-muted)">Sekme seç: OpAmp şema &amp; H(p) hesaplayıcı veya Butterworth P = 1, 2, 3 Polkreis &amp; |H(jω)|</div>
           </div>
           <span class="slide-badge">LAB 6</span>
         </div>
         <div class="lab-controls">
-          <button type="button" class="lab-preset-btn active" data-l6tab="opamp">🎛️ Sekme A: OpAmp-Schaltungen</button>
-          <button type="button" class="lab-preset-btn" data-l6tab="bw">📐 Sekme B: Butterworth-Tiefpass (P = 1, 2, 3)</button>
+          <button type="button" class="lab-preset-btn active" data-l6tab="opamp">Sekme A: OpAmp-Schaltungen</button>
+          <button type="button" class="lab-preset-btn" data-l6tab="bw">Sekme B: Butterworth-Tiefpass (P = 1, 2, 3)</button>
         </div>
         <div id="l6Body"></div>
       </div>
@@ -1649,7 +1718,7 @@
         const gain = -(R2 / R1);
         svgHtml = opSvgBase(resBox(100, 77, `R₁=${R1k}k`, 'var(--rwth-blue)'), resBox(228, 28, `R₂=${R2k}k`, '#d97706'), gndPlus, 'U₀');
         hpText = `H(p) ≈ −R₂/R₁ = −${R2k}/${R1k} = ${fmtNum(gain, 2)}`;
-        htText = `h(t) ≈ ${fmtNum(gain, 2)} · δ(t)  (Faz 180° ters çevrilir!)`;
+        htText = `h(t) ≈ ${fmtNum(gain, 2)} · δ(t) (Faz 180° ters çevrilir!)`;
         note = `İdeal OpAmp: U₁ = U₂/v₀ → 0 olduğundan '-' düğüm sanal şasededir; akım I₁ = U₀/R₁ tamamen R₂ üzerinden akar.`;
       } else if (opKind === 'noninv') {
         const gain = 1 + R2 / R1;
@@ -1664,18 +1733,18 @@
         `;
         svgHtml = opSvgBase(resBox(100, 77, `R₁=${R1k}k`, 'var(--rwth-blue)'), resBox(228, 28, `R₂=${R2k}k`, '#d97706'), plusSrc, 'GND');
         hpText = `H(p) ≈ 1 + R₂/R₁ = 1 + ${R2k}/${R1k} = +${fmtNum(gain, 2)}`;
-        htText = `h(t) ≈ +${fmtNum(gain, 2)} · δ(t)  (Faz korunur, kazanç daima ≥ 1!)`;
+        htText = `h(t) ≈ +${fmtNum(gain, 2)} · δ(t) (Faz korunur, kazanç daima ≥ 1!)`;
         note = `Giriş doğrudan '+' ucuna bağlanır; R₁–R₂ gerilim bölücüsü çıkışı U₀'a eşitler: U₂·R₁/(R₁+R₂) = U₀.`;
       } else if (opKind === 'int') {
         svgHtml = opSvgBase(resBox(100, 77, `R=${R1k}k`, 'var(--rwth-blue)'), capSym(228, 28, `C=${CuF}µF`, '#0098a1'), gndPlus, 'U₀');
         hpText = `H(p) ≈ −Z_C/R = −1/(p·RC) = −${fmtNum(1000 / tauMs, 1)} / p`;
-        htText = `h(t) ≈ −(1/(RC))·ε(t) = −${fmtNum(1000 / tauMs, 1)}·ε(t)  (τ = RC = ${fmtNum(tauMs, 2)} ms)`;
+        htText = `h(t) ≈ −(1/(RC))·ε(t) = −${fmtNum(1000 / tauMs, 1)}·ε(t) (τ = RC = ${fmtNum(tauMs, 2)} ms)`;
         note = `Geri besleme koluna kondansatör konur: yüksek frekans kazancı 1/(ωRC) düşer (bobinsiz LTI integratör!).`;
       } else {
         svgHtml = opSvgBase(capSym(100, 77, `C=${CuF}µF`, '#0098a1'), resBox(228, 28, `R=${R2k}k`, '#d97706'), gndPlus, 'U₀');
         const tauDMs = R2 * C * 1000;
         hpText = `H(p) ≈ −R/Z_C = −p·RC = −${fmtNum(tauDMs / 1000, 4)}·p`;
-        htText = `h(t) ≈ −RC·δ'(t) = −${fmtNum(tauDMs, 2)} ms · δ'(t)  (BIBO-Instabil!)`;
+        htText = `h(t) ≈ −RC·δ'(t) = −${fmtNum(tauDMs, 2)} ms · δ'(t) (BIBO-Instabil!)`;
         note = `Giriş koluna kondansatör konur: yüksek frekans kazancı ωRC büyür → gürültüyü patlatır ve çıkış ±U_B doyumuna vurabilir!`;
       }
 
@@ -1704,7 +1773,7 @@
         <div class="lab-readout">
           <strong>Transfer Fonksiyonu:</strong> ${hpText}<br>
           <strong>Dürtü Yanıtı:</strong> ${htText}<br>
-          <span style="font-family:var(--font-sans)">💡 ${note}</span>
+          <span style="font-family:var(--font-sans)">${note}</span>
         </div>
       `;
 
@@ -1796,9 +1865,9 @@
       `;
 
       const formulaByP = {
-        1: `H(p) = ${wg} / (p + ${wg})  [RC-Tiefpass, kutup −${wg}, 180°]`,
-        2: `H(p) = ${wg * wg} / (p² + ${fmtNum(Math.SQRT2 * wg, 2)}·p + ${wg * wg})  [RLC: R = √(2L/C), kutuplar ±45°]`,
-        3: `H(p) = ${wg * wg * wg} / (p³ + ${2 * wg}·p² + ${2 * wg * wg}·p + ${wg * wg * wg})  [Kutuplar: 0° ve ±60°, 60° aralıklı]`,
+        1: `H(p) = ${wg} / (p + ${wg}) [RC-Tiefpass, kutup −${wg}, 180°]`,
+        2: `H(p) = ${wg * wg} / (p² + ${fmtNum(Math.SQRT2 * wg, 2)}·p + ${wg * wg}) [RLC: R = √(2L/C), kutuplar ±45°]`,
+        3: `H(p) = ${wg * wg * wg} / (p³ + ${2 * wg}·p² + ${2 * wg * wg}·p + ${wg * wg * wg}) [Kutuplar: 0° ve ±60°, 60° aralıklı]`,
       };
 
       bodyEl.innerHTML = `
@@ -1814,7 +1883,7 @@
         <div class="grid-2">${pSvg}${hSvg}</div>
         <div class="lab-readout">
           <strong>Butterworth P = ${bwP} Transfer Fonksiyonu:</strong> ${formulaByP[bwP]}<br>
-          <span style="font-family:var(--font-sans)">💡 Mertebe P arttıkça geçirme bandı (ω &lt; ω_g) maksimum düz kalır ve kesim sonrası eğim −20·P dB/dekad ile dikleşir!</span>
+          <span style="font-family:var(--font-sans)">Mertebe P arttıkça geçirme bandı (ω &lt; ω_g) maksimum düz kalır ve kesim sonrası eğim −20·P dB/dekad ile dikleşir!</span>
         </div>
       `;
 
@@ -1851,7 +1920,7 @@
       <div class="lab-card">
         <div class="card-header" style="margin-bottom:10px;padding-bottom:8px">
           <div>
-            <div class="card-title" style="font-size:16px">🔬 Canlı Laboratuvar 7: Fourier-Reihen &amp; Gibbs-Phänomen Sentezleyici (V06 F.46–55 • V07 F.11–18)</div>
+            <div class="card-title" style="font-size:16px">Canlı Laboratuvar 7: Fourier-Reihen &amp; Gibbs-Phänomen Sentezleyici (V06 F.46–55 • V07 F.11–18)</div>
             <div style="font-size:12.5px;color:var(--text-muted)">Üst: İdeal kare dalga s_p(t) &amp; N harmonikli kısmi toplam s_{p,N}(t) • Alt: Ayrık tayf S_p(k) ve si-zarfı</div>
           </div>
           <span class="slide-badge">LAB 7</span>
@@ -1994,7 +2063,7 @@
           <strong>Toplam Güç L_s:</strong> ${fmtNum(Ls, 4)} &nbsp;|&nbsp;
           <strong>Parseval Gücü L_{s,${N}}:</strong> ${fmtNum(Lsn, 5)} (%${fmtNum((Lsn / Ls) * 100, 2)}) &nbsp;|&nbsp;
           <strong>Hata Gücü L_{e,${N}}:</strong> ${fmtNum(Le, 5)}<br>
-          <span style="font-family:var(--font-sans)">⚠️ N = 79 olsa bile hata gücü L_e → 0 olur ama sıçrama kenarındaki Gibbs aşımı ~%8.95'te SABİT kalır! T₁/T küçüldükçe tayfın genişlediğine dikkat et.</span>
+          <span style="font-family:var(--font-sans)">N = 79 olsa bile hata gücü L_e → 0 olur ama sıçrama kenarındaki Gibbs aşımı ~%8.95'te SABİT kalır! T₁/T küçüldükçe tayfın genişlediğine dikkat et.</span>
         </div>
       `;
     }
@@ -2023,7 +2092,7 @@
       <div class="lab-card">
         <div class="card-header" style="margin-bottom:10px;padding-bottom:8px">
           <div>
-            <div class="card-title" style="font-size:16px">🔬 Canlı Laboratuvar 8: rect(t/T) ∘─● |T|·si(πTf) Benzerlik, Öteleme &amp; Dualite Labı (V08 F.24–26)</div>
+            <div class="card-title" style="font-size:16px">Canlı Laboratuvar 8: rect(t/T) ∘─● |T|·si(πTf) Benzerlik, Öteleme &amp; Dualite Labı (V08 F.24–26)</div>
             <div style="font-size:12.5px;color:var(--text-muted)">Zaman genişliği T büyüyünce frekans bant genişliği 1/T nasıl daralır? (veya tam tersi: İdeal Alçak Geçiren!)</div>
           </div>
           <span class="slide-badge">LAB 8</span>
@@ -2182,7 +2251,7 @@
             <strong>Çift (3.78 + 3.64):</strong> rect((t − ${fmtNum(t0, 2)}) / ${fmtNum(T, 2)}) ∘─● ${fmtNum(T, 2)}·si(${fmtNum(T, 2)}πf)·e^(−j2πf·(${fmtNum(t0, 2)}))<br>
             <strong>Tepe S(0):</strong> |T| = ${fmtNum(T, 2)} &nbsp;|&nbsp;
             <strong>İlk Sıfır Geçişi:</strong> f = ±1/T = ±${fmtNum(1 / T, 2)} Hz &nbsp;|&nbsp;
-            <span style="font-family:var(--font-sans)">💡 si işareti negatife düştüğü lobelerde φ(f)'de ±π sıçraması görülür!</span>
+            <span style="font-family:var(--font-sans)">si işareti negatife düştüğü lobelerde φ(f)'de ±π sıçraması görülür!</span>
           </div>
         `;
       } else {
@@ -2190,7 +2259,7 @@
           <div>
             <strong>İdeal Alçak Geçiren Dualitesi (3.80):</strong> (1/${fmtNum(T, 2)})·si(π(t − ${fmtNum(t0, 2)})/${fmtNum(T, 2)}) ∘─● rect(${fmtNum(T, 2)}f)·e^(−j2πf·(${fmtNum(t0, 2)}))<br>
             <strong>Kesim Frekansı:</strong> |f| ≤ 1/(2T) = ${fmtNum(0.5 / T, 2)} Hz &nbsp;|&nbsp;
-            <span style="font-family:var(--font-sans)">⚠️ Zaman alanında si fonksiyonu t &lt; 0 için sıfır olmadığından İdeal Tiefpass Kausal DEĞİLDİR!</span>
+            <span style="font-family:var(--font-sans)">Zaman alanında si fonksiyonu t &lt; 0 için sıfır olmadığından İdeal Tiefpass Kausal DEĞİLDİR!</span>
           </div>
         `;
       }
@@ -2220,14 +2289,14 @@
       <div class="lab-card">
         <div class="card-header" style="margin-bottom:10px;padding-bottom:8px">
           <div>
-            <div class="card-title" style="font-size:16px">🔬 Canlı Laboratuvar 9: STFT Pencereleme (Rect/Hann/Gauß) &amp; Hilbert Analitik Sinyal s₊(t) (V09 F.29–45)</div>
+            <div class="card-title" style="font-size:16px">Canlı Laboratuvar 9: STFT Pencereleme (Rect/Hann/Gauß) &amp; Hilbert Analitik Sinyal s₊(t) (V09 F.29–45)</div>
             <div style="font-size:12.5px;color:var(--text-muted)">Kısa zamanlı tayf pencereleme T₀ ödünleşimi veya sağ taraflı analitik sinyal s₊(t) &amp; tek yanlı S₊(f) görünümü</div>
           </div>
           <span class="slide-badge">LAB 9</span>
         </div>
         <div class="lab-controls">
-          <button type="button" class="lab-preset-btn active" data-l9tab="stft">🪟 Sekme A: STFT (Rect / Hann / Gauß-Gabor)</button>
-          <button type="button" class="lab-preset-btn" data-l9tab="hilbert">⚡ Sekme B: Hilbert &amp; Analitik Sinyal s₊(t)</button>
+          <button type="button" class="lab-preset-btn active" data-l9tab="stft">Sekme A: STFT (Rect / Hann / Gauß-Gabor)</button>
+          <button type="button" class="lab-preset-btn" data-l9tab="hilbert">Sekme B: Hilbert &amp; Analitik Sinyal s₊(t)</button>
         </div>
         <div id="l9Body"></div>
       </div>
@@ -2342,7 +2411,7 @@
         <div class="lab-readout">
           <strong>Seçili Pencere:</strong> ${wm.name} &nbsp;|&nbsp;
           <strong>Geri Çatma (∑w=c):</strong> ${wm.reconstruct}<br>
-          <span style="font-family:var(--font-sans)">💡 <strong>Süre–Frekans Ödünleşimi:</strong> T₀ büyüdükçe frekans tepeleri keskinleşir (daha iyi spektral doğruluk), ancak zamandaki ani değişimler bulanıklaşır! ${wm.note}</span>
+          <span style="font-family:var(--font-sans)"><strong>Süre–Frekans Ödünleşimi:</strong> T₀ büyüdükçe frekans tepeleri keskinleşir (daha iyi spektral doğruluk), ancak zamandaki ani değişimler bulanıklaşır! ${wm.note}</span>
         </div>
       `;
 
@@ -2487,7 +2556,7 @@
       <div class="lab-card">
         <div class="card-header" style="margin-bottom:10px;padding-bottom:8px">
           <div>
-            <div class="card-title" style="font-size:16px">🔬 Canlı Laboratuvar 10: Abtasttheorem &amp; Aliasing Simülatörü (V10 F.27–43)</div>
+            <div class="card-title" style="font-size:16px">Canlı Laboratuvar 10: Abtasttheorem &amp; Aliasing Simülatörü (V10 F.27–43)</div>
             <div style="font-size:12.5px;color:var(--text-muted)">Sol: Zaman sinyali cos(2πF₁t + φ), örnekler s(nT) &amp; geri çatılan s̃(t) • Sağ: Periyodik tayf S_a(f) ve [−R/2, R/2] süzgeci</div>
           </div>
           <span class="slide-badge">LAB 10</span>
@@ -2672,14 +2741,14 @@
       <div class="lab-card">
         <div class="card-header" style="margin-bottom:10px;padding-bottom:8px">
           <div>
-            <div class="card-title" style="font-size:16px">🔬 Canlı Laboratuvar 11: 1. Derece IIR &amp; DTFT (TP↔HP) / Periyodik Rect DFT &amp; Radix-2 FFT (V12 F.17–43)</div>
+            <div class="card-title" style="font-size:16px">Canlı Laboratuvar 11: 1. Derece IIR &amp; DTFT (TP↔HP) / Periyodik Rect DFT &amp; Radix-2 FFT (V12 F.17–43)</div>
             <div style="font-size:12.5px;color:var(--text-muted)">Sekme A: g(n) = s(n) + b·g(n−1) dürtü/faltung &amp; periyodik DTFT • Sekme B: Periyodik ayrık rect DFT (M=10,20,40 zero-padding) &amp; FFT</div>
           </div>
           <span class="slide-badge">LAB 11</span>
         </div>
         <div class="lab-controls">
-          <button type="button" class="lab-preset-btn active" data-l11tab="iir">🔁 Sekme A: IIR 1. Derece &amp; DTFT (TP ↔ HP)</button>
-          <button type="button" class="lab-preset-btn" data-l11tab="dft">⚡ Sekme B: Periyodik Rect DFT &amp; Radix-2 FFT</button>
+          <button type="button" class="lab-preset-btn active" data-l11tab="iir">Sekme A: IIR 1. Derece &amp; DTFT (TP ↔ HP)</button>
+          <button type="button" class="lab-preset-btn" data-l11tab="dft">Sekme B: Periyodik Rect DFT &amp; Radix-2 FFT</button>
         </div>
         <div id="l11Body"></div>
       </div>
@@ -2783,7 +2852,7 @@
           <strong>Tepe 1/(1−|b|):</strong> ${fmtNum(magPeak, 2)} &nbsp;|&nbsp;
           <strong>Dip 1/(1+|b|):</strong> ${fmtNum(magMin, 2)} &nbsp;|&nbsp;
           <strong>Maks. Faz |φ|ₘₐₓ:</strong> ±${fmtNum((phiExt * 180) / Math.PI, 1)}° (±${fmtNum(phiExt, 3)} rad)<br>
-          <span style="font-family:var(--font-sans)">💡 b işaret değiştirince (−1)ⁿ·h(n) dürtü yanıtı salınır ve |H_a(f)| tayfı tam f = 1/2 kadar kayarak Tiefpass ↔ Hochpass dönüşür (V12 F.26–27)!</span>
+          <span style="font-family:var(--font-sans)">b işaret değiştirince (−1)ⁿ·h(n) dürtü yanıtı salınır ve |H_a(f)| tayfı tam f = 1/2 kadar kayarak Tiefpass ↔ Hochpass dönüşür (V12 F.26–27)!</span>
         </div>
       `;
 
@@ -3162,7 +3231,7 @@
 
     mount.innerHTML = `
       <div class="detector-filter">
-        <input type="search" id="detSearch" class="sidebar-search" style="margin:0;max-width:300px" placeholder="🔍 Örn: δ(bt), PBZ, Hilbert, Aliasing, IIR, DFT, FFT..." />
+        <input type="search" id="detSearch" class="sidebar-search" style="margin:0;max-width:300px" placeholder="Örn: δ(bt), PBZ, Hilbert, Aliasing, IIR, DFT, FFT..." />
         <button type="button" class="scenario-btn active" data-dcat="all">Tümü (28)</button>
         <button type="button" class="scenario-btn" data-dcat="v01">V01 Sinyaller &amp; LTI</button>
         <button type="button" class="scenario-btn" data-dcat="v02">V02–V03 Faltung &amp; Dirac</button>
@@ -3197,10 +3266,10 @@
           <div>
             <div class="detector-badge">${it.badge}</div>
             <h4 style="margin:8px 0 6px;font-size:15.5px">${it.title}</h4>
-            <p style="font-size:13px;margin-bottom:6px"><strong>👀 İşaret:</strong> ${it.cue}</p>
-            <p style="font-size:13px;margin-bottom:6px"><strong>⚡ Refleks Reçetesi:</strong> ${it.recipe}</p>
-            <div class="trap-box" style="margin:8px 0;padding:8px 11px;font-size:12.6px"><strong>⚠️ Tuzak:</strong> ${it.trap}</div>
-            <div class="casio-tip" style="margin:6px 0 0;padding:8px 11px;font-size:12.5px"><strong>🧮 Casio / İpucu:</strong> ${it.casio}</div>
+            <p style="font-size:13px;margin-bottom:6px"><strong>İşaret:</strong> ${it.cue}</p>
+            <p style="font-size:13px;margin-bottom:6px"><strong>Refleks Reçetesi:</strong> ${it.recipe}</p>
+            <div class="trap-box" style="margin:8px 0;padding:8px 11px;font-size:12.6px"><strong>Tuzak:</strong> ${it.trap}</div>
+            <div class="casio-tip" style="margin:6px 0 0;padding:8px 11px;font-size:12.5px"><strong>Casio / İpucu:</strong> ${it.casio}</div>
           </div>
           <div style="margin-top:8px">
             <button type="button" class="btn primary" data-jump="${it.sec}">Konuya Git →</button>
@@ -3454,7 +3523,7 @@
               <div class="flashcard-front">
                 <div class="fc-badge" id="fcBadge"></div>
                 <div class="fc-front" id="fcFront"></div>
-                <div class="fc-hint">👆 Çevirmek için karta tıkla (veya Space tuşuna bas)</div>
+                <div class="fc-hint">Çevirmek için karta tıkla (veya Space tuşuna bas)</div>
               </div>
               <div class="flashcard-back" id="fcBack"></div>
             </div>
@@ -3462,9 +3531,9 @@
         </div>
         <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px">
           <button type="button" class="btn" id="fcPrev">◀ Önceki</button>
-          <button type="button" class="btn primary" id="fcFlip">🔄 Çevir</button>
+          <button type="button" class="btn primary" id="fcFlip">Çevir</button>
           <button type="button" class="btn" id="fcNext">Sonraki ▶</button>
-          <button type="button" class="btn" id="fcShuffle">🔀 Karıştır</button>
+          <button type="button" class="btn" id="fcShuffle">Karıştır</button>
           <button type="button" class="btn" id="fcKnow" style="border-color:var(--accent-green);color:var(--accent-green)">Bildim ✓</button>
           <button type="button" class="btn" id="fcRetry" style="border-color:var(--accent-amber);color:var(--accent-amber)">Tekrar Et ↻</button>
         </div>
@@ -3484,8 +3553,8 @@
         frontEl.innerHTML = it.de;
         backEl.innerHTML = `
           <div class="fc-badge">${CATS[it.cat] || it.cat}</div>
-          <div style="font-size:17px;font-weight:800;color:var(--rwth-blue);margin-top:4px">🇩🇪 ${it.de}</div>
-          <div style="font-size:17px;font-weight:800;color:var(--accent-green)">🇹🇷 ${it.tr}</div>
+          <div style="font-size:17px;font-weight:800;color:var(--rwth-blue);margin-top:4px">DE · ${it.de}</div>
+          <div style="font-size:17px;font-weight:800;color:var(--accent-green)">TR · ${it.tr}</div>
           <div style="font-size:13.8px;color:var(--text);line-height:1.5">${it.note}</div>
         `;
         statsEl.textContent = `Kart ${idx + 1}/${deck.length} • ✓ Bildim: ${known.size} • ↻ Tekrar: ${review.size}`;
@@ -3550,7 +3619,7 @@
     if (glMount) {
       glMount.innerHTML = `
         <div class="controls-row">
-          <input type="search" id="glossSearch" class="sidebar-search" style="margin:0;max-width:330px" placeholder="🔍 Almanca veya Türkçe terim ara..." />
+          <input type="search" id="glossSearch" class="sidebar-search" style="margin:0;max-width:330px" placeholder="Almanca veya Türkçe terim ara..." />
           <div style="display:flex;gap:6px;flex-wrap:wrap" id="glossCatBtns">
             <button type="button" class="scenario-btn active" data-gcat="all">Tümü (${TERMS.length})</button>
             ${Object.keys(CATS).map((k) => `<button type="button" class="scenario-btn" data-gcat="${k}">${CATS[k]}</button>`).join('')}
@@ -3893,7 +3962,7 @@
     }
 
     const GENS = [
-      { id: 'all', label: '🎲 Karışık (11 Kalıp)', fn: () => pick([genTransform, genRcFreq, genDirac, genLaplaceRoc, genRlc, genOpampBw, genFourierSeries, genFourierRectSi, genAliasing, genDiscretePeriod, genIirDftFft])() },
+      { id: 'all', label: 'Karışık (11 Kalıp)', fn: () => pick([genTransform, genRcFreq, genDirac, genLaplaceRoc, genRlc, genOpampBw, genFourierSeries, genFourierRectSi, genAliasing, genDiscretePeriod, genIirDftFft])() },
       { id: 'tr', label: 's(at+b)', fn: genTransform },
       { id: 'rc', label: 'RC H(F)', fn: genRcFreq },
       { id: 'dir', label: 'Dirac', fn: genDirac },
@@ -3915,7 +3984,7 @@
           <div style="display:flex;gap:6px;flex-wrap:wrap" id="genTabs">
             ${GENS.map((g) => `<button type="button" class="scenario-btn ${g.id === 'all' ? 'active' : ''}" data-gid="${g.id}">${g.label}</button>`).join('')}
           </div>
-          <button type="button" class="btn primary" id="genNewBtn">🎲 Yeni Sayılar Üret</button>
+          <button type="button" class="btn primary" id="genNewBtn">Yeni Sayılar Üret</button>
         </div>
         <div id="genBody"></div>
       </div>
@@ -4290,9 +4359,9 @@
         tag: 'V11 F.34–36 • Ayrık Periyodiklik',
         q: '32. Aşağıdaki zaman ayrık sinyallerden hangisi PERİYODİK DEĞİLDİR (yani hiçbir N ∈ ℕ⁺ için s(n+N) = s(n) sağlamaz)?',
         opts: [
-          's(n) = cos((π/4)·n)  (N = 8)',
-          's(n) = cos((3π/5)·n)  (N = 10)',
-          's(n) = e^(j·2π·(3/7)·n)  (N = 7)',
+          's(n) = cos((π/4)·n) (N = 8)',
+          's(n) = cos((3π/5)·n) (N = 10)',
+          's(n) = e^(j·2π·(3/7)·n) (N = 7)',
           's(n) = cos(n)',
         ],
         ans: 3,
@@ -4350,7 +4419,7 @@
     mount.innerHTML = `
       <div class="controls-row" style="justify-content:space-between;background:var(--surface-alt);padding:12px 15px;border-radius:10px;border:1px solid var(--border)">
         <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-          <span style="font-family:var(--font-mono);font-size:18px;font-weight:800;color:var(--rwth-blue)" id="qTimer">⏱️ 50:00</span>
+          <span style="font-family:var(--font-mono);font-size:18px;font-weight:800;color:var(--rwth-blue)" id="qTimer">50:00</span>
           <button type="button" class="btn primary" id="qTimerBtn">▶ Süreyi Başlat</button>
           <span style="font-weight:800;font-size:15px" id="qScore">Puan: 0 / 35 (Cevaplanan: 0)</span>
         </div>
@@ -4370,7 +4439,7 @@
     const listEl = document.getElementById('qList');
 
     function updateTimerUI() {
-      timerEl.textContent = `⏱️ ${fmtClock(secLeft)}`;
+      timerEl.textContent = ` ${fmtClock(secLeft)}`;
       timerEl.style.color = secLeft <= 120 ? 'var(--accent-red)' : 'var(--rwth-blue)';
     }
 
@@ -4381,7 +4450,7 @@
         timerBtn.textContent = '▶ Devam Et';
         return;
       }
-      timerBtn.textContent = '⏸ Duraklat';
+      timerBtn.textContent = 'Duraklat';
       timerId = setInterval(() => {
         if (secLeft > 0) {
           secLeft--;
@@ -4389,7 +4458,7 @@
         } else {
           clearInterval(timerId);
           timerId = null;
-          timerBtn.textContent = '⏰ Süre Doldu';
+          timerBtn.textContent = 'Süre Doldu';
         }
       }, 1000);
     });
@@ -4448,7 +4517,7 @@
             }).join('')}
             ${isAns ? `
               <div class="quiz-feedback" style="background:${chosen === item.ans ? 'var(--accent-green-bg)' : 'var(--accent-red-bg)'};border-left:4px solid ${chosen === item.ans ? 'var(--accent-green)' : 'var(--accent-red)'}">
-                <strong>${chosen === item.ans ? '✅ Doğru!' : '❌ Dikkat (Tuzak!):'}</strong> ${item.exp}
+                <strong>${chosen === item.ans ? '✓ Doğru!' : '✗ Dikkat (Tuzak!):'}</strong> ${item.exp}
               </div>
             ` : ''}
           </div>
@@ -4500,5 +4569,7 @@
     safeInit('initLabIirDftFft', initLabIirDftFft);
     safeInit('initPracticeGenerator', initPracticeGenerator);
     safeInit('initQuiz', initQuiz);
+    safeInit('applyHashRoute', applyHashRoute);
+    window.addEventListener('hashchange', applyHashRoute);
   });
 })();

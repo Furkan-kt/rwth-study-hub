@@ -8,10 +8,10 @@ window.SECTIONS = window.SECTIONS || {};
 window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">〰️ Kap. 2.1–2.2 • Skript S. 11–15</span>
-    <span class="hero-tag">🛤️ Parametrisierung &amp; Arbeit</span>
-    <span class="hero-tag">🏆 1. Hauptsatz (Satz 2.11)</span>
-    <span class="hero-tag">🌀 Bsp. 2.12 Girdap Tuzağı</span>
+    <span class="hero-tag">Kap. 2.1–2.2 • Skript S. 11–15</span>
+    <span class="hero-tag">Parametrisierung &amp; Arbeit</span>
+    <span class="hero-tag">1. Hauptsatz (Satz 2.11)</span>
+    <span class="hero-tag">Bsp. 2.12 Girdap Tuzağı</span>
   </div>
   <h1>Kap 2.1–2.2 — Eğrisel İntegraller, Yay Uzunluğu ve 1. Temel Teorem</h1>
   <p>Bir kuvvet alanı boyunca hareket eden parçacığın yaptığı iş (<span class="de-term" data-tr="İş: bir kuvvet alanı F içinde γ eğrisi boyunca yapılan fiziksel mekanik iş ∫_γ F · dx.">Arbeit</span>) nasıl hesaplanır? Skript S. 11–15 eksiksiz anlatımı: düzenli parametreli eğriler, yeniden parametrelendirme ve yön tersleme, yay uzunluğu \(L(\Gamma)\), standart tahmin, korunumlu (<span class="de-term" data-tr="Korunumlu alan: eğrisel integrali yalnızca başlangıç ve bitiş noktalarına bağlı olup ara yoldan bağımsız olan vektör alanı.">konservativ</span>) alanlar, <strong>1. Temel Teorem</strong> ispatı ve \(\operatorname{rot}\mathbf{F} = 0\) olduğu hâlde kapalı integrali \(2\pi\) çıkan meşhur <strong>Beispiel 2.12</strong>!</p>
@@ -31,7 +31,7 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
 <div class="card" id="k2-abbr">
   <div class="card-header">
     <div>
-      <div class="card-title">📖 Kısaltmalar &amp; Eğrisel İntegral Sözlüğü (Kap. 2.1–2.2)</div>
+      <div class="card-title">Kısaltmalar &amp; Eğrisel İntegral Sözlüğü (Kap. 2.1–2.2)</div>
     </div>
     <span class="badge cyan">Tüm Kısaltmalar Açık</span>
   </div>
@@ -58,7 +58,7 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Rüzgârlı bir alanda kıvrımlı bir patikada yürüyen bir bisikletli düşün. Rüzgâr arkadan esiyorsa (\(\mathbf{F} \cdot \dot{\gamma} > 0\)) seni iter (pozitif iş), önden esiyorsa (\(\mathbf{F} \cdot \dot{\gamma} < 0\)) seni frenler (negatif iş), tam yandan esiyorsa (\(\mathbf{F} \cdot \dot{\gamma} = 0\)) hiçbir iş yapmaz! Patikayı minik adımlara (\(d\mathbf{x} = \dot{\gamma}(t)\,dt\)) bölüp her adımdaki \(\mathbf{F}\cdot d\mathbf{x}\) işlerini topladığımızda elde ettiğimiz gerçel sayı işte <span class="de-term" data-tr="Eğrisel integral (çizgi integrali): bir vektör alanının bir eğri boyunca teğetsel bileşeninin integrali.">Kurvenintegral</span>'dir!</p>
   </div>
 
@@ -107,7 +107,7 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Aynı dağ yolunu ister koşarak (hızlı parametre), ister yürüyerek (yavaş parametre) çık: aynı yönü koruduğun sürece kuvvet alanının yaptığı iş <strong>birebir aynıdır</strong> (Lemma 2.3)! Ama yolu <strong>tersten</strong> (zirveden aşağı) inersen tüm itme kuvvetleri artık frenleme olur, bu yüzden integralin sadece <strong>işareti ters döner</strong> (Bem. 2.4)!</p>
   </div>
 
@@ -213,7 +213,7 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Zemin kattan 4. kata ister dik merdivenle, ister geniş bir rampayla, ister bina etrafında 3 tur atarak çık: yerçekimi kuvvetinin yaptığı net iş sadece <strong>başlangıç ve bitiş yüksekliğinin farkına</strong> (\(h(\mathbf{x}_1) - h(\mathbf{x}_0)\)) bağlıdır! İşte integralin seçilen ara yoldan bağımsız olduğu bu harika vektör alanlarına <span class="de-term" data-tr="Korunumlu (konservatif) vektör alanı: eğrisel integrali yoldan bağımsız olan, yani her kapalı döngüde sıfır iş yapan alan.">konservativ</span> denir — ve 1. Temel Teorem bu alanların <strong>tam olarak Gradientenfelder</strong> olduğunu kanıtlar!</p>
   </div>
 
@@ -299,7 +299,7 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Soru şu: Bir alanda \(\operatorname{rot}\mathbf{F} = 0\) çıkarsa o alan kesinlikle konservatif (Gradientenfeld) midir? <strong>HAYIR!</strong> Aşağıdaki 2D girdap alanı, orijin \((0,0)\) delinip çıkarılmış düzlemde (\(G = \mathbb{R}^2 \setminus \{\mathbf{0}\}\)) her noktada \(\operatorname{rot}\mathbf{F} = 0\) verir; ama orijin etrafında tam bir tur atarsan integral \(0\) değil <strong>\(2\pi\)</strong> çıkar! Neden? Çünkü tüm "girdaplık" bölgenin dışında kalan o delikte \((0,0)\) gizlidir!</p>
   </div>
 
@@ -326,7 +326,7 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
       \[ \operatorname{rot}\mathbf{F}(x,y) = \frac{\partial F_2}{\partial x} - \frac{\partial F_1}{\partial y} = \frac{y^2 - x^2}{(x^2 + y^2)^2} - \frac{y^2 - x^2}{(x^2 + y^2)^2} = \mathbf{0} \qquad \forall (x,y) \in \mathbb{R}^2 \setminus \{\mathbf{0}\} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Girdap gibi dönen bu alanın yerel rotasyonelinin sıfır çıkması ilk bakışta şaşırtıcıdır: hız dışa doğru tam \(1/r\) hızıyla zayıfladığı için çarkın iç tarafındaki hızlı akım ile dış tarafındaki uzun kol momenti tam dengelenir ve yerel çark dönmez!</div>
     </div>
-    <div class="step-item" data-step-title="Adım 2: Yarıçapı R > 0 Olan K_R Çemberini Parametrelendir">
+    <div class="step-item" data-step-title="Adım 2: Yarıçapı R >0 Olan K_R Çemberini Parametrelendir">
       <p>Orijin etrafında saat yönünün tersine (<span class="de-term" data-tr="Saat yönünün tersine (pozitif matematiksel yön).">im Gegenuhrzeigersinn</span>) dönen keyfi \(R > 0\) yarıçaplı çember \(K_R\):</p>
       \[ \gamma(t) = \begin{pmatrix} R\cos t \\ R\sin t \end{pmatrix}, \qquad t \in [0, 2\pi], \qquad \dot{\gamma}(t) = \begin{pmatrix} -R\sin t \\ R\cos t \end{pmatrix} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Çemberin tüm noktaları orijinden \(R > 0\) uzakta olduğu için \(K_R\) tamamen \(G = \mathbb{R}^2 \setminus \{\mathbf{0}\}\) içinde yer alan kapalı düzenli bir eğridir.</div>
@@ -378,23 +378,23 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
       <rect x="330" y="34" width="290" height="162" rx="12" fill="var(--accent-red-bg)" stroke="var(--accent-red)" stroke-width="1.6" />
       <text x="348" y="58" font-size="12.5" font-weight="800" fill="var(--accent-red)">Neden ∮ F · dx = 2π ≠ 0?</text>
       <text x="348" y="82" font-size="11.5" fill="var(--text)">• Çemberin her noktasında F okları</text>
-      <text x="348" y="99" font-size="11.5" fill="var(--text)">  tam teğet τ yönünde (arkadan iter!).</text>
+      <text x="348" y="99" font-size="11.5" fill="var(--text)"> tam teğet τ yönünde (arkadan iter!).</text>
       <text x="348" y="122" font-size="11.5" fill="var(--text)">• |F| = 1/R ve çevre L(K_R) = 2πR</text>
-      <text x="348" y="139" font-size="11.5" font-weight="800" fill="var(--rwth-blue)">  ⇒ (1/R) · (2πR) = 2π (R sadeleşir!)</text>
+      <text x="348" y="139" font-size="11.5" font-weight="800" fill="var(--rwth-blue)"> ⇒ (1/R) · (2πR) = 2π (R sadeleşir!)</text>
       <text x="348" y="164" font-size="11.5" font-weight="700" fill="var(--accent-red)">• rot F = 0 ama G = ℝ²\{0} delikli!</text>
       <text x="348" y="182" font-size="11" fill="var(--text-muted)">⇒ Konservatif DEĞİL, global potansiyel YOK!</text>
     </svg>
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">🚨 1 Numaralı Klausur Tuzağı: "\(\operatorname{rot}\mathbf{F} = 0\) Buldum, Öyleyse Konservatiftir!"</div>
+    <div class="trap-title">1 Numaralı Klausur Tuzağı: "\(\operatorname{rot}\mathbf{F} = 0\) Buldum, Öyleyse Konservatiftir!"</div>
     <p>ASLA bu tuzağa düşme! \(\operatorname{rot}\mathbf{F} = 0\) yalnızca <strong>zorunlu</strong> bir koşuldur. Konservatiflik garantisi için <strong>tanım kümesi \(G\)'nin topolojisini</strong> (yıldız bölge / basit bağlantılı bölge olup olmadığını — Kap. 2.3–2.4) mutlaka kontrol etmelisin! Paydada \(x^2 + y^2\) gördüğün an alarm zilleri çalmalıdır!</p>
   </div>
 </div>
 
 <!-- SORU TİPLERİ 5 & 6 + 1'E 1 PRATİKLER -->
 <div class="rezept-box" id="k2-st5">
-  <div class="rezept-title">🧭 Soru Tipi 5: Doğrudan Parametrelendirme ile Eğrisel İntegral &amp; Yay Uzunluğu (Def. 2.2 &amp; 2.6) — Çözüm Tarifi</div>
+  <div class="rezept-title">Soru Tipi 5: Doğrudan Parametrelendirme ile Eğrisel İntegral &amp; Yay Uzunluğu (Def. 2.2 &amp; 2.6) — Çözüm Tarifi</div>
   <p><strong>Sınavda nereden tanırsın?</strong> Alan rotasyonsuz değildir (\(\operatorname{rot}\mathbf{F} \neq \mathbf{0}\)) ya da eğrinin yay uzunluğu \(L(\Gamma)\) doğrudan sorulur.</p>
   <ol>
     <li><strong>Parametreyi ve sınırları belirle:</strong> \(\gamma : [a, b] \to \mathbb{R}^n\) (doğru parçası: \((1-t)\mathbf{p} + t\mathbf{q},\; t\in[0,1]\); çember: \((R\cos t, R\sin t)^T\)). Yönü kontrol et!</li>
@@ -407,7 +407,7 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
 
 <div class="practice-card" id="k2-p5">
   <div class="practice-head">
-    <div class="practice-title">✍️ Sana Özel Özgün Alıştırma 5 (Soru Tipi 5 — Doğrudan Eğrisel İntegral)</div>
+    <div class="practice-title">Sana Özel Özgün Alıştırma 5 (Soru Tipi 5 — Doğrudan Eğrisel İntegral)</div>
     <span class="badge purple">1'e 1 Pratik</span>
   </div>
   <p>\(\mathbf{F}(x, y) = \begin{pmatrix} y \\ x^2 \end{pmatrix}\) vektör alanı ve \(\gamma(t) = \begin{pmatrix} t \\ t^2 \end{pmatrix}\) (\(t \in [0, 1]\)) parabol yayı \(\Gamma\) veriliyor.</p>
@@ -416,9 +416,9 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
     <li>Definition 2.2 ile \(\int_\Gamma \mathbf{F}\cdot d\mathbf{x}\) integralini adım adım hesaplayınız ve ters yönlü eğri \(-\Gamma\) üzerindeki integral değerini belirtiniz.</li>
   </ol>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">
     <p>\(\operatorname{rot}\mathbf{F} = \frac{\partial (x^2)}{\partial x} - \frac{\partial (y)}{\partial y} = 2x - 1 \neq 0\)! Yani alan konservatif DEĞİLDİR; potansiyel arayamazsın, doğrudan parametrelendirmeyi kullanacaksın.</p>
@@ -430,7 +430,7 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
     <p>Ara kontrol: İç çarpım \(t^2 + 2t^3\) çıkmalıdır. İntegral \(\frac{1}{3} + \frac{2}{4} = \frac{5}{6}\) ve ters yön \(-\Gamma\) için \(-\frac{5}{6}\) olur!</p>
   </div>
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster</summary>
+    <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
       <p><strong>1. Rotasyon Kontrolü:</strong></p>
       \[ \operatorname{rot}\mathbf{F}(x,y) = \frac{\partial F_2}{\partial x} - \frac{\partial F_1}{\partial y} = 2x - 1 \not\equiv 0 \]
@@ -446,7 +446,7 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
         <li>Ters yön \(-\Gamma\) (Bemerkung 2.4): \(\int_{-\Gamma} \mathbf{F}\cdot d\mathbf{x} = -\int_\Gamma \mathbf{F}\cdot d\mathbf{x} = \boxed{-\frac{5}{6}}\).</li>
       </ul>
       <div class="plaus-box">
-        <div class="plaus-title">✅ Elle Sağlama (Lemma 2.7 Üst Sınırı)</div>
+        <div class="plaus-title">✓ Elle Sağlama (Lemma 2.7 Üst Sınırı)</div>
         <p>\([0,1]\)'de \(|\mathbf{F}(\gamma(t))| = \sqrt{t^4 + t^4} = \sqrt{2}\,t^2 \le \sqrt{2} \approx 1{,}414\) ve \(L(\Gamma) = \int_0^1 \sqrt{1 + 4t^2}\,dt \le \int_0^1 \sqrt{5}\,dt = \sqrt{5} \approx 2{,}236\). Bulduğumuz \(\frac{5}{6} \approx 0{,}833 \le \sqrt{10} \approx 3{,}16\) — tamamen mantıklı ve üst sınır içinde!</p>
       </div>
     </div>
@@ -454,7 +454,7 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
 </div>
 
 <div class="rezept-box" id="k2-st6">
-  <div class="rezept-title">🧭 Soru Tipi 6: Karmaşık Eğride 1. Hauptsatz (Satz 2.11) ile Hızlı İntegral — Çözüm Tarifi</div>
+  <div class="rezept-title">Soru Tipi 6: Karmaşık Eğride 1. Hauptsatz (Satz 2.11) ile Hızlı İntegral — Çözüm Tarifi</div>
   <p><strong>Sınavda nereden tanırsın?</strong> Sana bilerek korkunç görünen bir eğri (\(\gamma(t) = (t^3, 1 + t + \sin(\pi t))^T\) gibi!) ve bir vektör alanı verilir. Doğrudan yerine koymak imkânsızdır — bu, alanın <strong>Gradientenfeld</strong> olduğuna dair kesin işarettir!</p>
   <ol>
     <li><strong>Önce integrabiliteyi kontrol et:</strong> \(\operatorname{rot}\mathbf{F} = \mathbf{0}\) mı? (Sıfır çıkıyorsa potansiyel avına başla!)</li>
@@ -467,14 +467,14 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
 
 <div class="practice-card" id="k2-p6">
   <div class="practice-head">
-    <div class="practice-title">✍️ Sana Özel Özgün Alıştırma 6 (Soru Tipi 6 — Korkunç Eğride 1. Hauptsatz)</div>
+    <div class="practice-title">Sana Özel Özgün Alıştırma 6 (Soru Tipi 6 — Korkunç Eğride 1. Hauptsatz)</div>
     <span class="badge purple">1'e 1 Pratik</span>
   </div>
   <p>\(\mathbb{R}^2\) üzerinde \(\mathbf{F}(x, y) = \begin{pmatrix} 2xy + e^x \\ x^2 + 3y^2 \end{pmatrix}\) vektör alanı ve \(\gamma(t) = \begin{pmatrix} t^3 \\ 1 + t + \sin(\pi t) \end{pmatrix}\) (\(t \in [0, 1]\)) eğrisi veriliyor. \(\int_\gamma \mathbf{F}\cdot d\mathbf{x}\) değerini hesaplayınız.</p>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">
     <p>\(\gamma(t)\)'yi asla \(\mathbf{F}\)'nin içine koymaya çalışma! Önce \(\operatorname{rot}\mathbf{F} = \partial_x(x^2+3y^2) - \partial_y(2xy+e^x) = 2x - 2x = 0\) olduğunu gör.</p>
@@ -486,7 +486,7 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
     <p>Ara kontrol: \(h(x,y) = x^2 y + e^x + y^3\), \(\mathbf{x}_0 = \gamma(0) = (0, 1)^T\), \(\mathbf{x}_1 = \gamma(1) = (1, 2)^T\). Sonuç \(8 + e\) çıkmalıdır!</p>
   </div>
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster</summary>
+    <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
       <p><strong>Adım 1 — Potansiyel \(h(x,y)\) İnşası:</strong></p>
       <p>\(\partial_x h = F_1 = 2xy + e^x\) denklemini \(y\)'yi sabit tutup \(x\)'e göre entegre edelim:</p>
@@ -509,7 +509,7 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
 <div class="card" id="k2-mq1">
   <div class="card-header">
     <div>
-      <div class="card-title">✅ Anlama Kontrolü — Kap 2.1–2.2 Mini Quiz</div>
+      <div class="card-title">✓ Anlama Kontrolü — Kap 2.1–2.2 Mini Quiz</div>
     </div>
     <span class="badge success">Anında Geri Bildirim</span>
   </div>
@@ -520,7 +520,7 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
     <button type="button" class="mq-opt" data-idx="1">B) \(-2\pi\)</button>
     <button type="button" class="mq-opt" data-idx="2">C) \(0\)</button>
     <button type="button" class="mq-opt" data-idx="3">D) \(+2\pi\)</button>
-    <div class="mq-fb" data-fb-correct="✅ Mükemmel! Yarıçap R = 5 tamamen sadeleşir (saat yönünün tersinde sonuç hep +2π), ama burada çember SAAT YÖNÜNDE (−K₅) dönüyor! Bem. 2.4'ten işaret ters döner: −2π!" data-fb-wrong="❌ İki detaya dikkat: (1) Bsp. 2.12'de integral yarıçap R'den bağımsızdır, (2) çember saat yönünde (−K_R) döndüğü için Bem. 2.4 gereği sonuç −2π olur!"></div>
+    <div class="mq-fb" data-fb-correct="✓ Mükemmel! Yarıçap R = 5 tamamen sadeleşir (saat yönünün tersinde sonuç hep +2π), ama burada çember SAAT YÖNÜNDE (−K₅) dönüyor! Bem. 2.4'ten işaret ters döner: −2π!" data-fb-wrong="✗ İki detaya dikkat: (1) Bsp. 2.12'de integral yarıçap R'den bağımsızdır, (2) çember saat yönünde (−K_R) döndüğü için Bem. 2.4 gereği sonuç −2π olur!"></div>
   </div>
 
   <div class="mini-quiz" data-ans="2">
@@ -529,7 +529,7 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
     <button type="button" class="mq-opt" data-idx="1">B) \(\operatorname{rot}\mathbf{F} = \mathbf{0}\) (bölgenin şeklinden bağımsız olarak)</button>
     <button type="button" class="mq-opt" data-idx="2">C) \(\mathbf{F}\), \(G\) üzerinde bir Gradientenfeld'dir (\(\mathbf{F} = \nabla h\))</button>
     <button type="button" class="mq-opt" data-idx="3">D) \(|\mathbf{F}(\mathbf{x})|\) sabit bir sayıdır</button>
-    <div class="mq-fb" data-fb-correct="✅ Tam isabet! Satz 2.11(ii): Herhangi bir G bölgesinde konservatiflik ⇔ Gradientenfeld (ve Lemma 2.10 ile ⇔ her kapalı eğride ∮ F·dx = 0). rot F = 0 ise tek başına delikli bölgelerde yeterli değildir!" data-fb-wrong="❌ Dikkat! Satz 2.11(ii) konservatifliğin her bölgede tam olarak Gradientenfeld (F = ∇h) olmakla eşdeğer olduğunu söyler; rot F = 0 delikli bölgelerde yetmez (Bsp. 2.12)."></div>
+    <div class="mq-fb" data-fb-correct="✓ Tam isabet! Satz 2.11(ii): Herhangi bir G bölgesinde konservatiflik ⇔ Gradientenfeld (ve Lemma 2.10 ile ⇔ her kapalı eğride ∮ F·dx = 0). rot F = 0 ise tek başına delikli bölgelerde yeterli değildir!" data-fb-wrong="✗ Dikkat! Satz 2.11(ii) konservatifliğin her bölgede tam olarak Gradientenfeld (F = ∇h) olmakla eşdeğer olduğunu söyler; rot F = 0 delikli bölgelerde yetmez (Bsp. 2.12)."></div>
   </div>
 
   <div style="text-align:right;margin-top:16px">
@@ -547,10 +547,10 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
 window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">⭐ Kap. 2.3–2.4 • Skript S. 16–20</span>
-    <span class="hero-tag">🧭 Poincaré Lemma &amp; Sterngebiet</span>
-    <span class="hero-tag">🔁 Homotopie &amp; 2. Hauptsatz</span>
-    <span class="hero-tag">🧪 Lab 2: Kurvenintegral &amp; Wegunabhängigkeit</span>
+    <span class="hero-tag">Kap. 2.3–2.4 • Skript S. 16–20</span>
+    <span class="hero-tag">Poincaré Lemma &amp; Sterngebiet</span>
+    <span class="hero-tag">Homotopie &amp; 2. Hauptsatz</span>
+    <span class="hero-tag">Lab 2: Kurvenintegral &amp; Wegunabhängigkeit</span>
   </div>
   <h1>Kap 2.3–2.4 — Poincaré Lemması, Yıldız Bölgeler, Homotopi ve 2. Temel Teorem</h1>
   <p>Büyük sorunun kesin yanıtı (Skript S. 16–20): \(\operatorname{rot}\mathbf{F} = \mathbf{0}\) ne zaman skaler potansiyeli, \(\operatorname{div}\mathbf{F} = 0\) ne zaman vektör potansiyelini <strong>garanti eder</strong>? Açık kürelerde <span class="de-term" data-tr="Poincaré Lemması: yıldız bölgelerde rot F = 0 ⇔ Gradientenfeld ve div F = 0 ⇔ Rotationsfeld eşdeğerliğini kuran temel teorem.">Poincaré Lemma</span> formülleri, yıldız bölgeler (<span class="de-term" data-tr="Yıldız bölge: içinde öyle bir x₀ merkezi bulunan açık küme ki x₀'dan kümedeki her noktaya düz doğru parçası tamamen kümenin içinde kalır.">Sterngebiete</span>), koordinat eksenleri boyunca potansiyel inşası (Bsp. 2.19), <span class="de-term" data-tr="Homotopi değişmezliği: integrabilite koşulunu sağlayan alanlarda eğri sürekli deforme edildiğinde eğrisel integralin değişmemesi.">Homotopieinvarianz</span>, basit bağlantılı bölgelerde <strong>2. Hauptsatz</strong> ve kesik düzlemdeki (<span class="de-term" data-tr="Kesik düzlem: negatif x-ekseni ve orijin çıkarılmış ℝ² düzlemi; artık basit bağlantılı ve yıldız bölgedir.">geschlitzte Ebene</span>) açık argüman potansiyeli!</p>
@@ -561,7 +561,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
   <a href="#k2p-poincare">Lemma 2.13–2.17 Poincaré</a>
   <a href="#k2p-achsen">Lemma 2.18–2.20 &amp; Bsp. 2.19</a>
   <a href="#k2p-homotopie">Lemma 2.21–Satz 2.25 Homotopie</a>
-  <a href="#k2p-lab">🧪 Lab 2</a>
+  <a href="#k2p-lab">Lab 2</a>
   <a href="#k2p-st7">Soru Tipi 7–8</a>
   <a href="#k2p-mq2">Mini Quiz</a>
 </div>
@@ -570,7 +570,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
 <div class="card" id="k2p-abbr">
   <div class="card-header">
     <div>
-      <div class="card-title">📖 Kısaltmalar &amp; Topoloji Sözlüğü (Kap. 2.3–2.4)</div>
+      <div class="card-title">Kısaltmalar &amp; Topoloji Sözlüğü (Kap. 2.3–2.4)</div>
     </div>
     <span class="badge cyan">Tüm Kısaltmalar Açık</span>
   </div>
@@ -594,7 +594,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Beispiel 2.12'de başımıza dert açan şey bölgenin ortasındaki delikti. Peki bölgenin içinde öyle bir "gözetleme kulesi" (\(\mathbf{x}_0\)) varsa ki oradan bölgenin <strong>her noktasına dümdüz, hiçbir duvara/deliğe çarpmadan lazer ışını</strong> çekilebiliyorsa? Bu şekle <span class="de-term" data-tr="Yıldız bölge: bir yıldız merkezinden her noktaya çekilen doğru parçasının tamamen bölgenin içinde kaldığı açık küme.">Sterngebiet</span> denir! Bu düz ışınlar (\(\mathbf{y}(t) = t\mathbf{x}\)) boyunca integral alarak hem skaler potansiyeli hem vektör potansiyelini <strong>açık formülle</strong> kurabiliriz!</p>
   </div>
 
@@ -681,7 +681,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
   <div class="diagram-box">
     <svg viewBox="0 0 700 210" width="700" height="210" role="img" aria-label="Sterngebiet (yıldız bölge) ile yıldız bölge olmayan halka ve hilal bölgelerinin karşılaştırması">
       <!-- Panel 1: Sterngebiet -->
-      <text x="115" y="20" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--accent-green)">✅ Sterngebiet (Yıldız Bölge)</text>
+      <text x="115" y="20" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--accent-green)">✓ Sterngebiet (Yıldız Bölge)</text>
       <polygon points="115,38 136,82 185,84 146,114 162,162 115,134 68,162 84,114 45,84 94,82" fill="var(--accent-green-bg)" stroke="var(--accent-green)" stroke-width="2.2" />
       <!-- Sightlines from x0=(115,105) -->
       <line x1="115" y1="105" x2="115" y2="45" stroke="var(--accent-green)" stroke-width="1.4" stroke-dasharray="3,2" />
@@ -698,7 +698,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
       <line x1="233" y1="18" x2="233" y2="195" stroke="var(--border)" stroke-dasharray="4,4" />
 
       <!-- Panel 2: Annulus (Ringgebiet) - Not star-shaped -->
-      <text x="350" y="20" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--accent-red)">❌ Halka (Ringgebiet)</text>
+      <text x="350" y="20" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--accent-red)">✗ Halka (Ringgebiet)</text>
       <circle cx="350" cy="105" r="62" fill="var(--accent-red-bg)" stroke="var(--accent-red)" stroke-width="2.2" />
       <circle cx="350" cy="105" r="26" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="2" />
       <text x="350" y="109" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--accent-red)">DELİK</text>
@@ -713,7 +713,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
       <line x1="467" y1="18" x2="467" y2="195" stroke="var(--border)" stroke-dasharray="4,4" />
 
       <!-- Panel 3: U-shape / Crescent - Simply connected but NOT star-shaped! -->
-      <text x="585" y="20" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--accent-amber)">⚠️ U-Kanalı (Deliksiz ama Yıldız Değil!)</text>
+      <text x="585" y="20" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--accent-amber)"> U-Kanalı (Deliksiz ama Yıldız Değil!)</text>
       <path d="M 518 46 L 548 46 L 548 134 L 622 134 L 622 46 L 652 46 L 652 162 L 518 162 Z" fill="var(--accent-amber-bg)" stroke="var(--accent-amber)" stroke-width="2.2" />
       <circle cx="533" cy="60" r="4" fill="var(--rwth-blue)" />
       <circle cx="637" cy="60" r="4" fill="var(--rwth-blue)" />
@@ -735,7 +735,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Lemma 2.13'teki radyal yol \(\mathbf{y}(t) = t\mathbf{x}\) yerine yoldan bağımsızlık süper gücümüzü kullanalım: \(\mathbf{x}_0 = (x_0, y_0, z_0)\)'dan \((x, y, z)\)'ye çapraz gitmek yerine dik açılı 3 adımda yürüyelim — önce sadece \(x\)'i değiştir, sonra sadece \(y\)'yi değiştir, en son sadece \(z\)'yi değiştir! Böylece her adımda yalnızca tek bir bileşen integrali alırız!</p>
   </div>
 
@@ -792,7 +792,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
   </div>
 
   <div class="callout">
-    <div class="callout-title">🔑 Bemerkung 2.20 (Skript S. 18) — Teklik (Eindeutigkeit) &amp; Coulomb-Eichung</div>
+    <div class="callout-title">Bemerkung 2.20 (Skript S. 18) — Teklik (Eindeutigkeit) &amp; Coulomb-Eichung</div>
     <ul>
       <li><strong>Skaler Potansiyel:</strong> Bağlantılı bir \(G\) bölgesinde bir Gradientenfeld'in skaler potansiyeli <strong>bir sabit farkıyla tektir</strong> (<em>bis auf eine Konstante eindeutig bestimmt</em>):
         \[ \nabla g = \nabla h \iff \nabla(g - h) = \mathbf{0} \iff g - h = \operatorname{const.} \]
@@ -812,7 +812,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Masanın üstünde kapalı bir lastik bant (\(\gamma_0\)) var. Masada hiç çivi (delik) yoksa lastiği masadan kaldırmadan yavaşça büzüp tek bir noktaya (\(\gamma_1 = \text{sabit}\)) kadar küçültebilirsin! Bu sürekli şekil değiştirmeye <span class="de-term" data-tr="Homotopi: s ∈ [0, 1] parametresiyle bir eğriyi bölgeden çıkmadan sürekli olarak başka bir eğriye deforme eden h(s, t) dönüşümü.">Homotopie</span> denir. İntegrabilite koşulunu (\(\operatorname{rot}\mathbf{F} = \mathbf{0}\)) sağlayan alanlarda, lastik bandı kaydırdıkça <strong>eğrisel integralin değeri kımıldamaz</strong> (Satz 2.22)! Lastik tek noktaya büzüldüğünde ise integral \(0\)'dır — işte deliksiz (basit bağlantılı) bölgelerde her rotasyonsuz alanın konservatif olmasının sırrı budur!</p>
   </div>
 
@@ -856,7 +856,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
   </div>
 
   <div class="callout warn">
-    <div class="callout-title">📝 Nazik Ders Notu Düzeltmesi (Skript S. 19 Üst Formül)</div>
+    <div class="callout-title">Nazik Ders Notu Düzeltmesi (Skript S. 19 Üst Formül)</div>
     <p>Skript S. 19'un en üstündeki \(\frac{d}{ds}\int_{\gamma_s}\mathbf{F}\cdot d\mathbf{x}\) satırında integral sınırları sehven ters basılmış (\(\int_b^a\) gibi altta \(b\), üstte \(a\)) görünür; doğru sınırlar alt \(a\), üst \(b\) yani \(\int_a^b\) şeklindedir (zaten aynı denklemin en sonundaki köşeli parantez \(\left[\cdots\right]_{t=a}^{b}\) olarak doğru yazılmıştır!).</p>
   </div>
 
@@ -877,7 +877,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
   <div class="diagram-box">
     <svg viewBox="0 0 700 220" width="700" height="220" role="img" aria-label="2D delikli düzlem, kesik düzlem ve 3D delikli uzay basit bağlantılılık karşılaştırması">
       <!-- Panel 1: R^2 \ {0} -->
-      <text x="115" y="20" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--accent-red)">1) ℝ² \ {0} — ❌ Basit Bağl. DEĞİL</text>
+      <text x="115" y="20" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--accent-red)">1) ℝ² \ {0} — ✗ Basit Bağl. DEĞİL</text>
       <rect x="20" y="32" width="190" height="142" rx="10" fill="var(--accent-red-bg)" stroke="var(--accent-red)" stroke-width="1.6" />
       <circle cx="115" cy="103" r="44" fill="none" stroke="var(--rwth-blue)" stroke-width="2.4" />
       <circle cx="115" cy="103" r="24" fill="none" stroke="var(--rwth-blue)" stroke-width="1.5" stroke-dasharray="4,3" />
@@ -887,7 +887,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
       <text x="115" y="207" text-anchor="middle" font-size="11" fill="var(--text-muted)">noktaya büzülemez!</text>
 
       <!-- Panel 2: Geschlitzte Ebene -->
-      <text x="350" y="20" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--accent-green)">2) Geschlitzte Ebene — ✅ EVET!</text>
+      <text x="350" y="20" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--accent-green)">2) Geschlitzte Ebene — ✓ EVET!</text>
       <rect x="255" y="32" width="190" height="142" rx="10" fill="var(--accent-green-bg)" stroke="var(--accent-green)" stroke-width="1.6" />
       <!-- Slit along negative x-axis -->
       <line x1="255" y1="103" x2="350" y2="103" stroke="var(--accent-red)" stroke-width="4.5" />
@@ -901,7 +901,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
       <text x="350" y="207" text-anchor="middle" font-size="11" fill="var(--accent-green)" font-weight="700">Sterngebiet ⇒ einfach zus.!</text>
 
       <!-- Panel 3: R^3 \ {0} -->
-      <text x="585" y="20" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--accent-cyan)">3) ℝ³ \ {0} — ✅ EVET (3D Farkı!)</text>
+      <text x="585" y="20" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--accent-cyan)">3) ℝ³ \ {0} — ✓ EVET (3D Farkı!)</text>
       <rect x="490" y="32" width="190" height="142" rx="10" fill="var(--accent-cyan-bg)" stroke="var(--accent-cyan)" stroke-width="1.6" />
       <!-- 3D origin point -->
       <circle cx="585" cy="115" r="5.5" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="2.2" />
@@ -941,7 +941,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
         <button type="button" class="step-btn" data-step-action="all">Tüm Adımları Göster</button>
       </div>
     </div>
-    <div class="step-item" data-step-title="Adım 1: Sağ Yarı Düzlem (x > 0) Dalında Türevler">
+    <div class="step-item" data-step-title="Adım 1: Sağ Yarı Düzlem (x >0) Dalında Türevler">
       <p>Tek değişkenli \(\frac{d}{du}\arctan(u) = \frac{1}{1 + u^2}\) kuralını \(u = y/x\) için uygulayalım:</p>
       \[ \frac{\partial\varphi}{\partial x} = \frac{1}{1 + (y/x)^2}\cdot\left(-\frac{y}{x^2}\right) = \frac{-y}{x^2(1 + y^2/x^2)} = \frac{-y}{x^2 + y^2} \]
       \[ \frac{\partial\varphi}{\partial y} = \frac{1}{1 + (y/x)^2}\cdot\left(\frac{1}{x}\right) = \frac{x}{x^2(1 + y^2/x^2)} = \frac{x}{x^2 + y^2} \]
@@ -967,7 +967,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
 <div class="card" id="k2p-lab">
   <div class="card-header">
     <div>
-      <div class="card-title">🧪 İnteraktif Laboratuvar 2 — Eğrisel İntegral, Yoldan Bağımsızlık &amp; Bsp. 2.12</div>
+      <div class="card-title">İnteraktif Laboratuvar 2 — Eğrisel İntegral, Yoldan Bağımsızlık &amp; Bsp. 2.12</div>
     </div>
     <span class="badge purple">Canlı SVG Simülasyonu</span>
   </div>
@@ -977,7 +977,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
 
 <!-- SORU TİPLERİ 7 & 8 + 1'E 1 ÖZGÜN PRATİKLER -->
 <div class="rezept-box" id="k2p-st7">
-  <div class="rezept-title">🧭 Soru Tipi 7: 3D Rotasyonsuz Alana Lemma 2.18 ile Skaler Potansiyel Kurma (Bsp. 2.19 Tipi) — Çözüm Tarifi</div>
+  <div class="rezept-title">Soru Tipi 7: 3D Rotasyonsuz Alana Lemma 2.18 ile Skaler Potansiyel Kurma (Bsp. 2.19 Tipi) — Çözüm Tarifi</div>
   <p><strong>Sınavda nereden tanırsın?</strong> 3D bir \(\mathbf{F}(x,y,z)\) verilip <em>"Zeigen Sie, dass \(\mathbf{F}\) ein Gradientenfeld ist und bestimmen Sie ein Skalarpotential \(\varphi\)"</em> sorulur.</p>
   <ol>
     <li><strong>Bölgeyi adlandır:</strong> Tanım kümesi \(\mathbb{R}^3\) (veya \(x > 0\) yarı uzayı) bir <strong>Sterngebiet</strong> (dolayısıyla <em>einfach zusammenhängend</em>) olduğunu 1 cümleyle yaz! (Bunu yazmazsan Klausur'da 1 puan kesilir!)</li>
@@ -992,7 +992,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
 
 <div class="practice-card" id="k2p-p7">
   <div class="practice-head">
-    <div class="practice-title">✍️ Sana Özel Özgün Alıştırma 7 (Soru Tipi 7 — 3D Potansiyel İnşası, Lemma 2.18)</div>
+    <div class="practice-title">Sana Özel Özgün Alıştırma 7 (Soru Tipi 7 — 3D Potansiyel İnşası, Lemma 2.18)</div>
     <span class="badge purple">1'e 1 Pratik</span>
   </div>
   <p>\(\mathbb{R}^3\) üzerinde \(\mathbf{F}(x, y, z) = \bigl(2xz + \cos y,\;\; -x\sin y + 3y^2,\;\; x^2 + 4z\bigr)^T\) vektör alanı veriliyor.</p>
@@ -1001,9 +1001,9 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
     <li>\(\mathbf{x}_0 = (0, 0, 0)\) seçerek Lemma 2.18 formülüyle \(\varphi(x, y, z)\) skaler potansiyelini adım adım bulunuz ve \(\nabla\varphi = \mathbf{F}\) sağlamasını yapınız.</li>
   </ol>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">
     <p>Önce \(\mathbb{R}^3\)'ün bir Sterngebiet olduğunu belirt, sonra 3 rotasyon bileşeninin sıfır olduğunu göster (\(\partial_y F_3 - \partial_z F_2 = 0\), \(\partial_z F_1 - \partial_x F_3 = 2x - 2x = 0\), \(\partial_x F_2 - \partial_y F_1 = -\sin y - (-\sin y) = 0\)).</p>
@@ -1015,7 +1015,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
     <p>Ara kontrol: Üç integral sırasıyla \(x\), \((x\cos y - x + y^3)\), \((x^2 z + 2z^2)\) çıkmalıdır! Toplamda \(+x\) ve \(-x\) götürür ve \(\varphi(x,y,z) = x\cos y + y^3 + x^2 z + 2z^2\) kalır!</p>
   </div>
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster</summary>
+    <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
       <p><strong>1. Gradientenfeld Kanıtı (Satz 2.15):</strong></p>
       <p>\(\mathbf{F} \in C^1(\mathbb{R}^3; \mathbb{R}^3)\) ve tanım kümesi \(\mathbb{R}^3\) bir <strong>Sterngebiet</strong>'tir. Rotasyon bileşenleri:</p>
@@ -1038,7 +1038,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
       <p>Üçünü toplayalım (\(+x\) ile \(-x\) sadeleşir):</p>
       \[ \varphi(x, y, z) = x + (x\cos y + y^3 - x) + (x^2 z + 2z^2) = \boxed{x\cos y + y^3 + x^2 z + 2z^2 \;\;(+ C)} \]
       <div class="plaus-box">
-        <div class="plaus-title">✅ Elle Sağlama (\(\nabla\varphi \stackrel{?}{=} \mathbf{F}\))</div>
+        <div class="plaus-title">✓ Elle Sağlama (\(\nabla\varphi \stackrel{?}{=} \mathbf{F}\))</div>
         <p>\(\partial_x\varphi = \cos y + 2xz = F_1\), \(\partial_y\varphi = -x\sin y + 3y^2 = F_2\), \(\partial_z\varphi = x^2 + 4z = F_3\). Tam doğru!</p>
       </div>
     </div>
@@ -1046,7 +1046,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
 </div>
 
 <div class="rezept-box" id="k2p-st8">
-  <div class="rezept-title">🧭 Soru Tipi 8: Poincaré Vektör Potansiyeli İnşası (Lemma 2.13) &amp; Coulomb-Eichung Testi — Çözüm Tarifi</div>
+  <div class="rezept-title">Soru Tipi 8: Poincaré Vektör Potansiyeli İnşası (Lemma 2.13) &amp; Coulomb-Eichung Testi — Çözüm Tarifi</div>
   <p><strong>Sınavda nereden tanırsın?</strong> \(\operatorname{div}\mathbf{B} = 0\) olan bir 3D vektör alanı verilip \(\mathbf{B} = \operatorname{rot}\mathbf{A}\) sağlayan bir <strong>Vektorpotential \(\mathbf{A}\)</strong> bulman istenir.</p>
   <ol>
     <li><strong>Ön koşul kontrolü:</strong> Tanım kümesinin yıldız bölge (ör. \(\mathbb{R}^3\)) olduğunu ve \(\operatorname{div}\mathbf{B} = 0\) sağlandığını göster (Satz 2.15).</li>
@@ -1060,7 +1060,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
 
 <div class="practice-card" id="k2p-p8">
   <div class="practice-head">
-    <div class="practice-title">✍️ Sana Özel Özgün Alıştırma 8 (Soru Tipi 8 — Homojen Manyetik Alanın Vektör Potansiyeli)</div>
+    <div class="practice-title">Sana Özel Özgün Alıştırma 8 (Soru Tipi 8 — Homojen Manyetik Alanın Vektör Potansiyeli)</div>
     <span class="badge purple">1'e 1 Pratik</span>
   </div>
   <p>\(\mathbb{R}^3\) üzerinde sabit bir homojen manyetik alan \(\mathbf{B}(x, y, z) = \begin{pmatrix} 0 \\ 0 \\ B_0 \end{pmatrix}\) (\(B_0 \in \mathbb{R}\) sabit) veriliyor.</p>
@@ -1069,9 +1069,9 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
     <li>\(\operatorname{rot}\mathbf{A} = \mathbf{B}\) olduğunu doğrulayınız ve bu \(\mathbf{A}\)'nın Coulomb ayarında (\(\operatorname{div}\mathbf{A} = 0\)) olup olmadığını kontrol ediniz.</li>
   </ol>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">
     <p>\(\mathbf{B}(t\mathbf{x}) = (0, 0, B_0)^T\) (sabit olduğu için \(t\)'ye bağlı değil!) ve \(t\mathbf{x} = (tx, ty, tz)^T\). Bu iki vektörün çapraz çarpımını hesapla.</p>
@@ -1083,7 +1083,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
     <p>Ara kontrol: \(\mathbf{A}(x,y,z) = \frac{B_0}{2}(-y,\; x,\; 0)^T\) elde edeceksin! Ayrıca \(\operatorname{rot}\mathbf{A} = (0, 0, B_0)^T = \mathbf{B}\) ve \(\operatorname{div}\mathbf{A} = 0\) (Coulomb-Eichung sağlanır!).</p>
   </div>
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster</summary>
+    <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
       <p><strong>1. \(\operatorname{div}\mathbf{B} = 0\) ve Vektör Potansiyeli İnşası (Lemma 2.13):</strong></p>
       <p>\(\mathbf{B}\) sabit olduğundan tüm kısmi türevleri sıfırdır: \(\operatorname{div}\mathbf{B} = 0 + 0 + 0 = 0\). Tanım kümesi \(\mathbb{R}^3\) bir Sterngebiet'tir. Şimdi çapraz çarpımı hesaplayalım:</p>
@@ -1092,11 +1092,11 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
       \[ \mathbf{A}(x, y, z) = \int_0^1 \begin{pmatrix} -B_0 y\,t \\ B_0 x\,t \\ 0 \end{pmatrix} dt = \boxed{\frac{B_0}{2}\begin{pmatrix} -y \\ x \\ 0 \end{pmatrix}} \]
       <p><strong>2. Sağlama ve Coulomb-Eichung Kontrolü:</strong></p>
       <ul>
-        <li>\(\operatorname{rot}\mathbf{A} = \begin{pmatrix} \partial_y(0) - \partial_z(\frac{B_0}{2}x) \\ \partial_z(-\frac{B_0}{2}y) - \partial_x(0) \\ \partial_x(\frac{B_0}{2}x) - \partial_y(-\frac{B_0}{2}y) \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ \frac{B_0}{2} - (-\frac{B_0}{2}) \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ B_0 \end{pmatrix} = \mathbf{B}\) ✅</li>
-        <li>\(\operatorname{div}\mathbf{A} = \frac{\partial}{\partial x}\left(-\frac{B_0}{2}y\right) + \frac{\partial}{\partial y}\left(\frac{B_0}{2}x\right) + \frac{\partial}{\partial z}(0) = 0 + 0 + 0 = 0\) ✅ (Coulomb ayarındadır!)</li>
+        <li>\(\operatorname{rot}\mathbf{A} = \begin{pmatrix} \partial_y(0) - \partial_z(\frac{B_0}{2}x) \\ \partial_z(-\frac{B_0}{2}y) - \partial_x(0) \\ \partial_x(\frac{B_0}{2}x) - \partial_y(-\frac{B_0}{2}y) \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ \frac{B_0}{2} - (-\frac{B_0}{2}) \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ B_0 \end{pmatrix} = \mathbf{B}\) ✓</li>
+        <li>\(\operatorname{div}\mathbf{A} = \frac{\partial}{\partial x}\left(-\frac{B_0}{2}y\right) + \frac{\partial}{\partial y}\left(\frac{B_0}{2}x\right) + \frac{\partial}{\partial z}(0) = 0 + 0 + 0 = 0\) ✓ (Coulomb ayarındadır!)</li>
       </ul>
       <div class="plaus-box">
-        <div class="plaus-title">✅ Eichfreiheit Notu</div>
+        <div class="plaus-title">✓ Eichfreiheit Notu</div>
         <p>Alternatif olarak Landau ayarı \(\mathbf{A}_{\text{Landau}} = (0,\; B_0 x,\; 0)^T\) de aynı \(\mathbf{B}\)'yi verir; farkları \(\mathbf{A}_{\text{Landau}} - \mathbf{A} = \frac{B_0}{2}(y, x, 0)^T = \nabla\left(\frac{B_0}{2}xy\right)\) tam bir gradient alanıdır (Bemerkung 2.20)!</p>
       </div>
     </div>
@@ -1107,7 +1107,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
 <div class="card" id="k2p-mq2">
   <div class="card-header">
     <div>
-      <div class="card-title">✅ Anlama Kontrolü — Kap 2.3–2.4 Mini Quiz</div>
+      <div class="card-title">✓ Anlama Kontrolü — Kap 2.3–2.4 Mini Quiz</div>
     </div>
     <span class="badge success">Anında Geri Bildirim</span>
   </div>
@@ -1118,7 +1118,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
     <button type="button" class="mq-opt" data-idx="1">B) \(\mathbb{R}^2 \setminus \{(x,0) \in \mathbb{R}^2 : x \le 0\}\) (kesik 2D düzlem)</button>
     <button type="button" class="mq-opt" data-idx="2">C) \(\mathbb{R}^2 \setminus \{\mathbf{0}\}\) (orijini çıkarılmış 2D düzlem)</button>
     <button type="button" class="mq-opt" data-idx="3">D) \(B_5(\mathbf{0}) \subset \mathbb{R}^3\) (yarıçapı 5 olan açık küre)</button>
-    <div class="mq-fb" data-fb-correct="✅ Tam isabet! 2D'de tek bir nokta deliği (ℝ² \ {0}) orijini saran kapalı çemberlerin büzülmesini engeller, dolayısıyla basit bağlantılı değildir! Buna karşılık ℝ³ \ {0} ve kesik 2D düzlem basit bağlantılıdır." data-fb-wrong="❌ 2D/3D topoloji farkına dikkat! ℝ³ \ {0}'da bir ip halkası tek noktanın üstünden geçirilip büzülebilir, kesik düzlem ise yıldız bölgedir; basit bağlantılı OLMAYAN şık ℝ² \ {0}'dır!"></div>
+    <div class="mq-fb" data-fb-correct="✓ Tam isabet! 2D'de tek bir nokta deliği (ℝ² \ {0}) orijini saran kapalı çemberlerin büzülmesini engeller, dolayısıyla basit bağlantılı değildir! Buna karşılık ℝ³ \ {0} ve kesik 2D düzlem basit bağlantılıdır." data-fb-wrong="✗ 2D/3D topoloji farkına dikkat! ℝ³ \ {0}'da bir ip halkası tek noktanın üstünden geçirilip büzülebilir, kesik düzlem ise yıldız bölgedir; basit bağlantılı OLMAYAN şık ℝ² \ {0}'dır!"></div>
   </div>
 
   <div class="mini-quiz" data-ans="0">
@@ -1127,7 +1127,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
     <button type="button" class="mq-opt" data-idx="1">B) \(\mathbf{F}\) sadece Gradientenfeld'dir, vektör potansiyeli olamaz.</button>
     <button type="button" class="mq-opt" data-idx="2">C) \(\mathbf{F}\) kesinlikle sabit sıfır vektör alanı (\(\mathbf{F} \equiv \mathbf{0}\)) olmalıdır.</button>
     <button type="button" class="mq-opt" data-idx="3">D) \(\mathbf{F}\)'nin kapalı eğrilerdeki integrali \(2\pi\)'dir.</button>
-    <div class="mq-fb" data-fb-correct="✅ Harika! Sterngebiet üzerinde rot F = 0 ⇒ Gradientenfeld, div F = 0 ⇒ Rotationsfeld, ikisi birlikte ⇒ ΔF = 0 (harmonisch). (Üstelik F ≡ 0 olmak zorunda değildir; örneğin F(x,y,z) = (1, 0, 0)ᵀ veya (x, −y, 0)ᵀ!)" data-fb-wrong="❌ Lemma 2.13 ve Satz 2.15'e tekrar bakalım: Sterngebiet'te rot F = 0 skaler potansiyeli, div F = 0 vektör potansiyelini, ikisi birlikte ise harmonikliği (ΔF = 0) garanti eder (F = (1,0,0)ᵀ gibi sıfırdan farklı alanlar da bunu sağlar!)."></div>
+    <div class="mq-fb" data-fb-correct="✓ Harika! Sterngebiet üzerinde rot F = 0 ⇒ Gradientenfeld, div F = 0 ⇒ Rotationsfeld, ikisi birlikte ⇒ ΔF = 0 (harmonisch). (Üstelik F ≡ 0 olmak zorunda değildir; örneğin F(x,y,z) = (1, 0, 0)ᵀ veya (x, −y, 0)ᵀ!)" data-fb-wrong="✗ Lemma 2.13 ve Satz 2.15'e tekrar bakalım: Sterngebiet'te rot F = 0 skaler potansiyeli, div F = 0 vektör potansiyelini, ikisi birlikte ise harmonikliği (ΔF = 0) garanti eder (F = (1,0,0)ᵀ gibi sıfırdan farklı alanlar da bunu sağlar!)."></div>
   </div>
 
   <div style="text-align:right;margin-top:16px">

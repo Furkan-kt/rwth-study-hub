@@ -6,23 +6,23 @@ window.HM3_UK_SECTIONS = window.HM3_UK_SECTIONS || {};
 window.HM3_UK_SECTIONS['sec-huk-overview'] = String.raw`
 <div class="section-header section-hero hero">
   <div class="tag-row">
-    <span class="hero-tag">📝 HÖMA 3 Birleşik Übung &amp; KGÜ Portalı (WiSe 2026/27)</span>
-    <span class="hero-tag">🎯 Blatt 1–5 + Teil 1 Fragenkatalog (36 Tam Çözüm)</span>
-    <span class="hero-tag">🚫 Hesap Makinesiz • Sıfır Atlanan Adım</span>
-    <span class="hero-tag">🧪 3 Canlı SVG Lab • 20 Soruluk Quiz</span>
+    <span class="hero-tag">HÖMA 3 Birleşik Übung &amp; KGÜ Portalı (WiSe 2026/27)</span>
+    <span class="hero-tag">Blatt 1–5 + Teil 1 Fragenkatalog (36 Tam Çözüm)</span>
+    <span class="hero-tag">Hesap Makinesiz • Sıfır Atlanan Adım</span>
+    <span class="hero-tag">3 Canlı SVG Lab • 20 Soruluk Quiz</span>
   </div>
   <h1>HÖMA 3 Birleşik Übung &amp; KGÜ Master Rehberi — Blatt 1–5 + Teil 1 (36 Görev)</h1>
   <p>RWTH Aachen <span class="de-term" data-tr="Uygulamalı Analiz Kürsüsü (HÖMA 3 dersi)">Lehrstuhl für Angewandte Analysis</span> (<strong>Prof. Dr. C. Melcher &amp; Priv. Doz. O. Wittich</strong>, WiSe 2026/27) tarafından yayınlanan <strong>Übungsblatt 1–5</strong> (<strong>Teil A Globalübung</strong> + <strong>Teil B KGÜ</strong>) ve <strong>Teil 1 Fragenkatalog</strong> föylerindeki <strong>36 görevin tamamı</strong>, sıfır ön bilgi varsayımıyla, tek bir cebirsel adım dahi atlanmadan ve her soru tipine 1'e 1 özgün pratik sorularla burada bir araya getirildi.</p>
 </div>
 
 <div class="callout">
-  <div class="callout-title">🧩 Neden Tek Bir Birleşik Übung &amp; KGÜ Portalı? (+ Modüler Genişleme Garantisi)</div>
+  <div class="callout-title">Neden Tek Bir Birleşik Übung &amp; KGÜ Portalı? (+ Modüler Genişleme Garantisi)</div>
   HÖMA 3'te her hafta yayınlanan <span class="de-term" data-tr="Haftalık Alıştırma Föyü">Übungsblatt</span> iki parçadan oluşur: <strong><span class="teil-badge teil-a">Teil A · Globalübung</span></strong> (büyük amfide çözülen ana teorik/hesaplama soruları: <strong>A1–A20</strong>) ve <strong><span class="teil-badge teil-b">Teil B · KGÜ</span></strong> (<span class="de-term" data-tr="Küçük Grup Alıştırması">Kleingruppenübung</span> dersinde birlikte işlenen pekiştirme/kanıt soruları: <strong>B1–B12</strong>). Ayrıca dönemin kavramsal sentezini ölçen <strong><span class="teil-badge teil-f">Teil 1 · Fragenkatalog</span></strong> (<strong>Frage 1–4</strong>) aynı vektör analizi ve eğri integrali temalarını birleştirir. Hepsi aynı haftalık akışın parçası olduğundan tek bir birleşik portalda toplandı!
-  <div style="margin-top:8px"><span class="future-pill">📦 Modüler Mimari: Blatt 6+ &amp; Teil 2+ eklendiğinde mevcut Blatt 1–5 dosyalarına dokunulmadan doğrudan tak-çalıştır olarak bağlanacaktır.</span></div>
+  <div style="margin-top:8px"><span class="future-pill">Modüler Mimari: Blatt 6+ &amp; Teil 2+ eklendiğinde mevcut Blatt 1–5 dosyalarına dokunulmadan doğrudan tak-çalıştır olarak bağlanacaktır.</span></div>
 </div>
 
 <div class="intuition-box">
-  <strong>🧠 Bu Portalı Nasıl Kullanmalısın? (<code>ders-anlatim-neon</code> Çalışma Akışı):</strong>
+  <strong>Bu Portalı Nasıl Kullanmalısın? (Adım Adım Çalışma Akışı):</strong>
   Her görev kartında (<span class="de-term" data-tr="Soru Kartı">Aufgabe</span>) önce Almanca–Türkçe soru metnini ve sembol tablosunu incele, ardından <strong>Sonraki Adım ▶</strong> düğmesiyle adım adım cebirsel çözümü aç ve her satırın altındaki <em>"Bu adımda ne yaptık ve neden?"</em> notunu oku. Çözümün sonundaki <strong>El İle Sağlama (<span class="de-term" data-tr="Mantık ve Sınır Doğrulaması">Plausibilitätsprüfung</span>)</strong> kutusunu kontrol et, mor <strong>Sana Özel Özgün Alıştırma</strong> kartında önce kendin dene (takılırsan <strong>İpucu 1 → 2 → 3 → Tam Çözüm</strong> aç!), ve sonunda <strong>3 Canlı SVG Lab + 20 Soruluk Quiz</strong> ile kendini sına!
 </div>
 
@@ -30,7 +30,7 @@ window.HM3_UK_SECTIONS['sec-huk-overview'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">🗺️ Blatt 1–5 + Teil 1 ↔ Skript (Kap. 1–3) Görsel Zihin Haritası</div>
+      <div class="card-title">Blatt 1–5 + Teil 1 ↔ Skript (Kap. 1–3) Görsel Zihin Haritası</div>
       <div style="font-size:13px;color:var(--text-muted)">36 görevin Skript konularına nasıl bağlandığını tek bakışta gör</div>
     </div>
     <span class="slide-badge">36 GÖREV • KAP. 1–3</span>
@@ -87,7 +87,7 @@ window.HM3_UK_SECTIONS['sec-huk-overview'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">🧭 36 Görevlik Eksiksiz Dizin &amp; Soru Tipi Hızlı Atlama Tablosu</div>
+      <div class="card-title">36 Görevlik Eksiksiz Dizin &amp; Soru Tipi Hızlı Atlama Tablosu</div>
       <div style="font-size:13px;color:var(--text-muted)">Blatt 1–5 (Teil A: A1–A20, Teil B KGÜ: B1–B12) ve Teil 1 Fragenkatalog (Frage 1–4) — tek tıkla doğrudan göreve atla!</div>
     </div>
     <span class="slide-badge">36 GÖREV • TAM DİZİN</span>
@@ -160,12 +160,12 @@ window.HM3_UK_SECTIONS['sec-huk-overview'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">📖 Sabit Kısaltma &amp; Sembol Sözlüğü (Canlı Filtreli — <code>ders-anlatim-neon</code>)</div>
+      <div class="card-title">Sabit Kısaltma &amp; Sembol Sözlüğü (Canlı Filtreli)</div>
       <div style="font-size:13px;color:var(--text-muted)">Blatt 1–5 ve Teil 1 Fragenkatalog boyunca geçen her kısaltmanın ve operatör sembolünün eksiksiz açılımı</div>
     </div>
     <span class="slide-badge">20 KISALTMA &amp; SEMBOL</span>
   </div>
-  <input type="search" id="abbrFilter" class="sidebar-search" placeholder="🔎 Kısaltma veya sembol filtrele (örn. KGÜ, PDE, o.B.d.A., gdw, IBP, rot, Levi-Civita, S²)..." />
+  <input type="search" id="abbrFilter" class="sidebar-search" placeholder="Kısaltma veya sembol filtrele (örn. KGÜ, PDE, o.B.d.A., gdw, IBP, rot, Levi-Civita, S²)..." />
   <div class="abbr-grid" id="abbrGrid">
     <div class="abbr-chip"><strong>HM3 / HÖMA 3</strong> — <em>Höhere Mathematik III</em> (RWTH Aachen Yüksek Matematik III dersi).</div>
     <div class="abbr-chip"><strong>GÜ (Teil A)</strong> — <em>Globalübung</em> (Büyük amfi alıştırma dersi; föylerdeki A1–A20 soruları).</div>

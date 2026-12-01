@@ -6,36 +6,36 @@ window.SECTIONS = window.SECTIONS || {};
 window.SECTIONS['sec-et3-overview'] = String.raw`
 <div class="section-hero hero">
   <div class="tag-row">
-    <span class="hero-tag">📅 LSK: Perşembe 14.01.2027 (Dynexite • Kap. 1–4 = %100 Kapsam)</span>
-    <span class="hero-tag">🎓 Hauptklausur (Asıl Sınav): 17 Mart</span>
-    <span class="hero-tag">🏛️ RWTH Aachen • IENT (Prof. Dr.-Ing. Alexander Raake)</span>
-    <span class="hero-tag">🧮 Casio fx-991ES Plus 2nd Ed. (10 Senaryo)</span>
-    <span class="hero-tag">📚 22 Modül • 11 Canlı Lab • V01–V12</span>
+    <span class="hero-tag">LSK: Perşembe 14.01.2027 (Dynexite • Kap. 1–4 = %100 Kapsam)</span>
+    <span class="hero-tag">Hauptklausur (Asıl Sınav): 17 Mart</span>
+    <span class="hero-tag">RWTH Aachen • IENT (Prof. Dr.-Ing. Alexander Raake)</span>
+    <span class="hero-tag">Casio fx-991ES Plus 2nd Ed. (10 Senaryo)</span>
+    <span class="hero-tag">22 Modül • 11 Canlı Lab • V01–V12</span>
   </div>
   <h1>Sıfırdan Zirveye ET3 Yol Haritası — Signale und Systeme (V01–V12)</h1>
   <p>Matematik, diferansiyel denklemler veya kompleks sayılar temelin zayıf olsa bile hiç endişelenme! Bu platform, RWTH Aachen <span class="de-term" data-tr="İletişim Tekniği Enstitüsü (ET3 kürsüsü)">IENT</span> derslerinin <strong>14.01.2027 LSK</strong> (Bölüm 1–4) müfredatını (<strong>V01 Folie 13 – V12 Folie 43</strong>) sıfırdan sezgi vererek, tek bir cebir adımını atlamadan, her Almanca terimin Türkçe karşılığını yanına koyarak, <strong>11 canlı etkileşimli laboratuvar</strong> ve <strong>görsel Casio simülatörüyle</strong> öğretmek için tasarlandı.</p>
 </div>
 
 <div class="callout">
-  <div class="callout-title">🎓 Resmi ET3 LSK Bilgisi (V10 F.2 — Dynexite Präsenz • 14.01.2027)</div>
+  <div class="callout-title">Resmi ET3 LSK Bilgisi (V10 F.2 — Dynexite Präsenz • 14.01.2027)</div>
   LSK (<span class="de-term" data-tr="Alıştırma / Bonus Sınavı">Übungsklausur</span>), <strong>Perşembe 14.01.2027</strong> tarihinde yüz yüze <strong>Dynexite</strong> üzerinde yapılır ve <strong>Bölüm 1–4</strong> (<span class="de-term" data-tr="1–12. Ders Sunumları">V01–V12</span>) konularını %100 kapsar. Başarılı olunan yazılı Hauptklausur üzerinde puana göre <strong>3 Notenschritte'ye kadar</strong> bonus sağlar! (Not: LSK tek başına Hauptklausur'u geçirmeye yetmez — ana sınavı geçince notunu sıçratır.)
 </div>
 
 <div class="intuition-box">
-  <strong>🧠 10 Saniyede ET3 Büyük Resmi (V01–V12 • Kap. 1–4):</strong> ET3 sana dört büyük dünyayı öğretir: (1) <strong>Zaman Alanı</strong> — sinyali dürtülere bölüp <span class="de-term" data-tr="Evrişim / Konvolüsyon">Faltung</span> ile çıkışı bulmak (V01–V03); (2) <strong>Laplace \(p\)-Düzlemi</strong> — DGL, sönüm (<span class="de-term" data-tr="Aşırı/Kritik/Salınımlı Sönüm">Kriech-/Grenz-/Schwingfall</span>), <span class="de-term" data-tr="Basit Kesirlere Ayırma">PBZ</span>, OpAmp ve <span class="de-term" data-tr="Butterworth Filtresi">Butterworth-Filter</span> (V03–V06); (3) <strong>Sürekli Fourier, Hilbert &amp; STFT</strong> — periyodik/aperiodik tayf, nedensellik-Hilbert bağı, analitik sinyal ve pencereleme (V06–V09); (4) <strong>Örnekleme &amp; Zaman Ayrık DSP</strong> — PN-Bode, <span class="de-term" data-tr="Örnekleme Teoremi">Abtasttheorem</span>, Aliasing, periyodiklik \(F/R\in\mathbb{Q}\), FIR/IIR, DTFT, DFT ve Radix-2 FFT (V10–V12)!
+  <strong>10 Saniyede ET3 Büyük Resmi (V01–V12 • Kap. 1–4):</strong> ET3 sana dört büyük dünyayı öğretir: (1) <strong>Zaman Alanı</strong> — sinyali dürtülere bölüp <span class="de-term" data-tr="Evrişim / Konvolüsyon">Faltung</span> ile çıkışı bulmak (V01–V03); (2) <strong>Laplace \(p\)-Düzlemi</strong> — DGL, sönüm (<span class="de-term" data-tr="Aşırı/Kritik/Salınımlı Sönüm">Kriech-/Grenz-/Schwingfall</span>), <span class="de-term" data-tr="Basit Kesirlere Ayırma">PBZ</span>, OpAmp ve <span class="de-term" data-tr="Butterworth Filtresi">Butterworth-Filter</span> (V03–V06); (3) <strong>Sürekli Fourier, Hilbert &amp; STFT</strong> — periyodik/aperiodik tayf, nedensellik-Hilbert bağı, analitik sinyal ve pencereleme (V06–V09); (4) <strong>Örnekleme &amp; Zaman Ayrık DSP</strong> — PN-Bode, <span class="de-term" data-tr="Örnekleme Teoremi">Abtasttheorem</span>, Aliasing, periyodiklik \(F/R\in\mathbb{Q}\), FIR/IIR, DTFT, DFT ve Radix-2 FFT (V10–V12)!
 </div>
 
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">🧮 Görsel Casio fx-991ES Plus 2nd Ed. Eğitmeni &amp; IENT Notasyonu</div>
+      <div class="card-title">Görsel Casio fx-991ES Plus 2nd Ed. Eğitmeni &amp; IENT Notasyonu</div>
       <div style="font-size:13px;color:var(--text-muted)">LSK (14 Ocak) ve Asıl Sınavda (17 Mart) serbest olan hesap makineni gözü kapalı kullan!</div>
     </div>
     <span class="slide-badge">V01 F.13 – V08 F.39</span>
   </div>
 
   <div class="callout warn">
-    <div class="callout-title">⚠️ Kapsam Notu: Neden V01 Folie 13'ten Başlıyor ve V12'ye Kadar Gidiyor?</div>
+    <div class="callout-title">Kapsam Notu: Neden V01 Folie 13'ten Başlıyor ve V12'ye Kadar Gidiyor?</div>
     1. ders (<span class="de-term" data-tr="1. Ders Sunumu">V01</span>) slaytlarının ilk 12 sayfası (<strong>Folie 1–12</strong>) ders saatleri, Moodle, KGÜ kayıtları ve kaynak kitap tanıtımıdır. Gerçek sınav içeriği <strong>V01 Folie 13 (<code>Was ist ein Signal?</code>)</strong> ile başlar ve 14.01.2027 LSK kapsamı olan Bölüm 1–4'ün son sayfası <strong>V12 Folie 43</strong>'e kadar eksiksiz kapsanmıştır.
   </div>
 
@@ -61,10 +61,10 @@ window.SECTIONS['sec-et3-overview'] = String.raw`
   </div>
 
   <div class="casio-tip callout casio">
-    <div class="callout-title">🧮 Yeni: İnteraktif Görsel Casio fx-991ES Plus 2nd Ed. Tuş Simülatörü!</div>
+    <div class="callout-title">Yeni: İnteraktif Görsel Casio fx-991ES Plus 2nd Ed. Tuş Simülatörü!</div>
     Sınavda hangi tuşa basacağını ezberleme — simülatör gerçek hesap makinesi üzerinde tuşları yakıp LCD ekranı canlı gösterir! <code>CMPLX</code>, <code>Pol(Re,Im)</code>, <code>MODE 5→3</code> (RLC/Butterworth kökleri), <code>CALC</code> (Zuhaltemethode) ve <code>∫dx</code> (Fourier/Parseval kontrolü) tek tıkla elinin altında.
     <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn primary" type="button" onclick="goSec('sec-et3-casio')">🧮 Görsel Casio Eğitmenini Aç →</button>
+      <button class="btn primary" type="button" onclick="goSec('sec-et3-casio')">Görsel Casio Eğitmenini Aç →</button>
       <button class="btn-mini" type="button" onclick="openCasioScenario(0)">▶ Senaryo 0: H(f) &amp; CMPLX</button>
       <button class="btn-mini" type="button" onclick="openCasioScenario(2)">▶ Senaryo 2: EQN Kök Bulma</button>
     </div>
@@ -74,7 +74,7 @@ window.SECTIONS['sec-et3-overview'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">🗺️ Tıklanabilir ET3 Çalışma Yol Haritası (22 Modül • 11 Canlı Lab • V01–V12)</div>
+      <div class="card-title">Tıklanabilir ET3 Çalışma Yol Haritası (22 Modül • 11 Canlı Lab • V01–V12)</div>
       <div style="font-size:13px;color:var(--text-muted)">İstediğin modüle tıkla ve doğrudan çalışmaya başla</div>
     </div>
     <span class="slide-badge">22 MODÜL • %100 LSK</span>
@@ -83,21 +83,21 @@ window.SECTIONS['sec-et3-overview'] = String.raw`
   <div class="grid-3">
     <div class="card" style="margin:0;padding:14px">
       <div class="badge" style="margin-bottom:6px">Strateji &amp; Refleks</div>
-      <h4 style="margin-top:0">🎯 28 Soru Tipi Dedektörü</h4>
+      <h4 style="margin-top:0">28 Soru Tipi Dedektörü</h4>
       <p style="font-size:12.8px">V01–V12 arasındaki 28 klasik sınav kalıbını görür görmez tanıma ve tuzaktan kaçma rehberi.</p>
       <button class="btn primary" type="button" onclick="goSec('sec-et3-detector')">Dedektörü Aç →</button>
     </div>
 
     <div class="card" style="margin:0;padding:14px">
       <div class="badge" style="margin-bottom:6px">Hesap Makinesi</div>
-      <h4 style="margin-top:0">🧮 Görsel Casio Eğitmeni</h4>
+      <h4 style="margin-top:0">Görsel Casio Eğitmeni</h4>
       <p style="font-size:12.8px">Gerçekçi Casio fx-991ES Plus 2nd Ed. tuş animasyonu ve LCD ekranla 10 ET3 senaryosu.</p>
       <button class="btn primary" type="button" onclick="goSec('sec-et3-casio')">Simülatörü Aç →</button>
     </div>
 
     <div class="card" style="margin:0;padding:14px">
       <div class="badge" style="margin-bottom:6px">Kavram &amp; Dil</div>
-      <h4 style="margin-top:0">📖 165+ Sözlük &amp; 24 Matris</h4>
+      <h4 style="margin-top:0">165+ Sözlük &amp; 24 Matris</h4>
       <p style="font-size:12.8px">165+ Almanca–Türkçe terim, 3D çevirmeli Flashcard ve 24 zıt kavram karar matrisi.</p>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
         <button class="btn primary" type="button" onclick="goSec('sec-et3-glossary')">Sözlük →</button>
@@ -107,112 +107,112 @@ window.SECTIONS['sec-et3-overview'] = String.raw`
 
     <div class="card" style="margin:0;padding:14px">
       <div class="badge" style="margin-bottom:6px">V01 F.13–22 • Lab 1</div>
-      <h4 style="margin-top:0">📡 V01A: Sinyaller &amp; Dönüşümler</h4>
+      <h4 style="margin-top:0">V01A: Sinyaller &amp; Dönüşümler</h4>
       <p style="font-size:12.8px">Euler, 5 temel sinyal, \(s_2(1-t)\) tuzağı ve <strong>Lab 1: \(s(at+b)\)</strong>.</p>
       <button class="btn primary" type="button" onclick="goSec('sec-et3-v01-signals')">Modüle Git →</button>
     </div>
 
     <div class="card" style="margin:0;padding:14px">
       <div class="badge" style="margin-bottom:6px">V01 F.23–38 • Lab 2</div>
-      <h4 style="margin-top:0">🎛️ V01B: Frekans Yanıtı, RC &amp; LTI</h4>
+      <h4 style="margin-top:0">V01B: Frekans Yanıtı, RC &amp; LTI</h4>
       <p style="font-size:12.8px">\(H(F)\), 4-bölge faz, RC-Tiefpass, F.37 LTI testleri ve <strong>Lab 2: RC Explorer</strong>.</p>
       <button class="btn primary" type="button" onclick="goSec('sec-et3-v01-rc-lti')">Modüle Git →</button>
     </div>
 
     <div class="card" style="margin:0;padding:14px">
       <div class="badge" style="margin-bottom:6px">V01 F.39–49 + V02 • Lab 3</div>
-      <h4 style="margin-top:0">🌊 V02A: Faltung &amp; Cebir</h4>
+      <h4 style="margin-top:0">V02A: Faltung &amp; Cebir</h4>
       <p style="font-size:12.8px">Konvolüsyon integrali, <code>rect*rect</code>, <code>rect*h_RC</code> ve <strong>Lab 3: Canlı Faltung</strong>.</p>
       <button class="btn primary" type="button" onclick="goSec('sec-et3-v02-faltung')">Modüle Git →</button>
     </div>
 
     <div class="card" style="margin:0;padding:14px">
       <div class="badge" style="margin-bottom:6px">V02 F.21–27 + V03 F.1–18</div>
-      <h4 style="margin-top:0">⚡ V02B–V03A: Dirac, Kausalität, BIBO</h4>
+      <h4 style="margin-top:0">V02B–V03A: Dirac, Kausalität, BIBO</h4>
       <p style="font-size:12.8px">\(\delta(bt)=\frac{1}{|b|}\delta(t)\), Siebeigenschaft, \(h_\varepsilon\leftrightarrow h\), \(\delta'(t)\), nedensellik &amp; BIBO.</p>
       <button class="btn primary" type="button" onclick="goSec('sec-et3-v02v03-dirac')">Modüle Git →</button>
     </div>
 
     <div class="card" style="margin:0;padding:14px">
       <div class="badge" style="margin-bottom:6px">V03 F.19–42 + V04 • Lab 4</div>
-      <h4 style="margin-top:0">🔁 V03B–V04A: Laplace &amp; Pol-Sıfır</h4>
+      <h4 style="margin-top:0">V03B–V04A: Laplace &amp; Pol-Sıfır</h4>
       <p style="font-size:12.8px">Özfonksiyon \(e^{pt}\), \(\mathcal{L}_1/\mathcal{L}_2\), KB kuralları, Örnek 4 ve <strong>Lab 4: \(p\)-Düzlemi</strong>.</p>
       <button class="btn primary" type="button" onclick="goSec('sec-et3-v03v04-laplace')">Modüle Git →</button>
     </div>
 
     <div class="card" style="margin:0;padding:14px">
       <div class="badge" style="margin-bottom:6px">V04 F.19–24</div>
-      <h4 style="margin-top:0">🔀 V04B: Eindeutigkeit &amp; Operatörler</h4>
+      <h4 style="margin-top:0">V04B: Eindeutigkeit &amp; Operatörler</h4>
       <p style="font-size:12.8px">4 KB durumu (R/R, L/L, L/R, R/L), ters dönüşüm, türev &amp; integral teoremleri.</p>
       <button class="btn primary" type="button" onclick="goSec('sec-et3-v04-eindeutig')">Modüle Git →</button>
     </div>
 
     <div class="card" style="margin:0;padding:14px">
       <div class="badge" style="margin-bottom:6px">V04 F.25–44 • Lab 5</div>
-      <h4 style="margin-top:0">🧲 V04C: RLC &amp; PBZ + Lab 5</h4>
+      <h4 style="margin-top:0">V04C: RLC &amp; PBZ + Lab 5</h4>
       <p style="font-size:12.8px">RLC 3 durum, Polkreis, Zuhaltemethode PBZ ve <strong>Lab 5: RLC Simülatörü</strong>.</p>
       <button class="btn primary" type="button" onclick="goSec('sec-et3-v04-rlc')">Modüle Git →</button>
     </div>
 
     <div class="card" style="margin:0;padding:14px">
       <div class="badge" style="margin-bottom:6px">V05 F.25–39</div>
-      <h4 style="margin-top:0">📐 V05: İleri PBZ, Çift Kutup &amp; Stabilite</h4>
+      <h4 style="margin-top:0">V05: İleri PBZ, Çift Kutup &amp; Stabilite</h4>
       <p style="font-size:12.8px">\(Q=P\), \(k\)-katlı kutup türev formülü, katsayı karşılaştırma, eşlenik kutuplar, \(p\)-stabilitesi (\(\xi\le 0\)).</p>
       <button class="btn primary" type="button" onclick="goSec('sec-et3-v05-laplace-stab')">Modüle Git →</button>
     </div>
 
     <div class="card" style="margin:0;padding:14px">
       <div class="badge" style="margin-bottom:6px">V05 F.40–45 + V06 F.9–32 • Lab 6</div>
-      <h4 style="margin-top:0">🎛️ V06A: Sentez, OpAmp &amp; Butterworth</h4>
+      <h4 style="margin-top:0">V06A: Sentez, OpAmp &amp; Butterworth</h4>
       <p style="font-size:12.8px">Geri besleme, Direkt/Kaskat/Paralel form, OpAmp devreleri, Butterworth \(P=1,2,3\) ve <strong>Lab 6</strong>.</p>
       <button class="btn primary" type="button" onclick="goSec('sec-et3-v06-synth-opamp')">Modüle Git →</button>
     </div>
 
     <div class="card" style="margin:0;padding:14px">
       <div class="badge" style="margin-bottom:6px">V06 Teil 2 + V07 F.2–26 • Lab 7</div>
-      <h4 style="margin-top:0">〰️ V06B–V07A: Fourier-Reihen &amp; Gibbs</h4>
+      <h4 style="margin-top:0">V06B–V07A: Fourier-Reihen &amp; Gibbs</h4>
       <p style="font-size:12.8px">Ortogonallik, \(S_p(k)\), Parseval gücü, Gibbs aşımı (~%8.95) ve <strong>Lab 7: Gibbs Sentezleyici</strong>.</p>
       <button class="btn primary" type="button" onclick="goSec('sec-et3-v06v07-fourier-series')">Modüle Git →</button>
     </div>
 
     <div class="card" style="margin:0;padding:14px">
       <div class="badge" style="margin-bottom:6px">V07 F.27–51 + V08 • Lab 8</div>
-      <h4 style="margin-top:0">🌈 V07B–V08: Fourier-Transf., si &amp; Ш(t)</h4>
+      <h4 style="margin-top:0">V07B–V08: Fourier-Transf., si &amp; Ш(t)</h4>
       <p style="font-size:12.8px">Simetriler, tüm teoremler, \(\operatorname{rect}\fcorr\operatorname{si}\), \(\Sha(t)\), \(\varepsilon(t)\) ve <strong>Lab 8: rect ↔ si</strong>.</p>
       <button class="btn primary" type="button" onclick="goSec('sec-et3-v07v08-fourier-trans')">Modüle Git →</button>
     </div>
 
     <div class="card" style="margin:0;padding:14px">
       <div class="badge" style="margin-bottom:6px">V09 F.16–45 • Lab 9</div>
-      <h4 style="margin-top:0">🔬 V09: Hilbert, Analitik Sinyal &amp; STFT</h4>
+      <h4 style="margin-top:0">V09: Hilbert, Analitik Sinyal &amp; STFT</h4>
       <p style="font-size:12.8px">\(\varepsilon(t)\), İntegrasyon, \(\operatorname{sgn}\), Hilbert \(s_+(t)\), Allpass, Tab. 3.4, STFT/Gabor ve <strong>Lab 9</strong>.</p>
       <button class="btn primary" type="button" onclick="goSec('sec-et3-v09-hilbert-stft')">Modüle Git →</button>
     </div>
 
     <div class="card" style="margin:0;padding:14px">
       <div class="badge" style="margin-bottom:6px">V10 F.2–54 • Lab 10</div>
-      <h4 style="margin-top:0">📈 V10: PN-Bode, Örnekleme &amp; Aliasing</h4>
+      <h4 style="margin-top:0">V10: PN-Bode, Örnekleme &amp; Aliasing</h4>
       <p style="font-size:12.8px">PN-Bode &amp; Allpass, \(R\ge 2f_g\), Aliasing, \(F_1=R/2\), diskret faltung ve <strong>Lab 10</strong>.</p>
       <button class="btn primary" type="button" onclick="goSec('sec-et3-v10-pn-sampling')">Modüle Git →</button>
     </div>
 
     <div class="card" style="margin:0;padding:14px">
       <div class="badge" style="margin-bottom:6px">V11 F.31–48 + V12 F.17–19</div>
-      <h4 style="margin-top:0">💻 V11: Zaman Ayrık, LSI &amp; FIR/IIR</h4>
+      <h4 style="margin-top:0">V11: Zaman Ayrık, LSI &amp; FIR/IIR</h4>
       <p style="font-size:12.8px">Kronecker \(\delta(n)\), \(F/R\in\mathbb{Q}\), fark denklemi, donanım/C döngüleri &amp; IIR faltung.</p>
       <button class="btn primary" type="button" onclick="goSec('sec-et3-v11-lsi-firiir')">Modüle Git →</button>
     </div>
 
     <div class="card" style="margin:0;padding:14px">
       <div class="badge" style="margin-bottom:6px">V12 F.20–43 • Lab 11</div>
-      <h4 style="margin-top:0">⚡ V12: DTFT (TP/HP), DFT &amp; FFT</h4>
+      <h4 style="margin-top:0">V12: DTFT (TP/HP), DFT &amp; FFT</h4>
       <p style="font-size:12.8px">IIR 1. Ord. \(|H_a(f)|\), DFT dikgenlik, periyodik rect, Radix-2 FFT \(M\operatorname{lb}M\) ve <strong>Lab 11</strong>.</p>
       <button class="btn primary" type="button" onclick="goSec('sec-et3-v12-dtft-dft-fft')">Modüle Git →</button>
     </div>
 
     <div class="card" style="margin:0;padding:14px">
       <div class="badge" style="margin-bottom:6px">Pratik &amp; Sınav</div>
-      <h4 style="margin-top:0">🏆 14 Çözüm • 11 Üreteç • 35 Soru</h4>
+      <h4 style="margin-top:0">14 Çözüm • 11 Üreteç • 35 Soru</h4>
       <p style="font-size:12.8px">14 tam çözümlü klasik soru, 11 rastgele sayı üreteci ve 35 soruluk zamanlı LSK denemesi.</p>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
         <button class="btn primary" type="button" onclick="goSec('sec-et3-practice')">Pratik →</button>
@@ -225,7 +225,7 @@ window.SECTIONS['sec-et3-overview'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">🚨 ET3 Sınavında En Çok Puan Kaybettiren 25 Ölümcül Tuzak (V01–V12)</div>
+      <div class="card-title">ET3 Sınavında En Çok Puan Kaybettiren 25 Ölümcül Tuzak (V01–V12)</div>
       <div style="font-size:13px;color:var(--text-muted)">1–12: V01–V04 • 13–19: V05–V08 • 20–25: V09–V12 (Hilbert, STFT, Örnekleme, LSI, DTFT, DFT/FFT)</div>
     </div>
     <span class="slide-badge">25 KRİTİK TUZAK</span>
@@ -370,22 +370,22 @@ window.SECTIONS['sec-et3-overview'] = String.raw`
 window.SECTIONS['sec-et3-detector'] = String.raw`
 <div class="section-hero hero">
   <div class="tag-row">
-    <span class="hero-tag">🎯 28 Klasik ET3 Sınav Kalıbı (V01–V12)</span>
-    <span class="hero-tag">⚡ Gör → Anında Tanı → Doğru Modüle Atla</span>
-    <span class="hero-tag">🧮 Casio Kısayolları Dahil</span>
+    <span class="hero-tag">28 Klasik ET3 Sınav Kalıbı (V01–V12)</span>
+    <span class="hero-tag">Gör → Anında Tanı → Doğru Modüle Atla</span>
+    <span class="hero-tag">Casio Kısayolları Dahil</span>
   </div>
   <h1>Soru Tipi Dedektörü: Sınavda Soruyu Görür Görmez Ne Yapacaksın?</h1>
   <p>ET3 sınavında sorular değişir ama <strong>28 temel kalıp</strong> hiç değişmez! V01 zaman dönüşümlerinden V06 OpAmp/Butterworth tasarımına, V09 Hilbert/STFT ve V10 PN-Bode/Aliasing'den V11–V12 ayrık periyodiklik, FIR/IIR, DTFT, DFT ve FFT'ye kadar sorunun içinde gördüğün ipucuna göre filtrele, refleks reçetesini gör ve ilgili modüle atla.</p>
 </div>
 
 <div class="intuition-box">
-  <strong>🧠 Neden Dedektör Hayat Kurtarır?</strong> Sınav süresinin yarısı "Acaba buradan Hilbert mi, Aliasing \(|kR-F_1|\) mi, IIR DTFT mi, DFT mi uygulayacaktım?" tereddüdüyle erir. Aşağıdaki <strong>28 soru tipinin</strong> her birinde sana önce <em>soru işaretini</em>, sonra <em>3 adımlık refleks reçetesini</em>, <em>tuzak uyarısını</em> ve tek tıkla konuya atlama düğmesini veriyoruz.
+  <strong>Neden Dedektör Hayat Kurtarır?</strong> Sınav süresinin yarısı "Acaba buradan Hilbert mi, Aliasing \(|kR-F_1|\) mi, IIR DTFT mi, DFT mi uygulayacaktım?" tereddüdüyle erir. Aşağıdaki <strong>28 soru tipinin</strong> her birinde sana önce <em>soru işaretini</em>, sonra <em>3 adımlık refleks reçetesini</em>, <em>tuzak uyarısını</em> ve tek tıkla konuya atlama düğmesini veriyoruz.
 </div>
 
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">🔍 İnteraktif ET3 Soru Tipi Dedektörü (28 Kalıp)</div>
+      <div class="card-title">İnteraktif ET3 Soru Tipi Dedektörü (28 Kalıp)</div>
       <div style="font-size:13px;color:var(--text-muted)">Kategori seç veya soruda gördüğün kelimeyi/sembolü ara (ör. PBZ, Hilbert, STFT, Aliasing, IIR, DFT, FFT)</div>
     </div>
     <span class="slide-badge">V01–V12 REFLEKS</span>

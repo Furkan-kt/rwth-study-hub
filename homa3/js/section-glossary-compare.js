@@ -6,16 +6,16 @@ window.SECTIONS = window.SECTIONS || {};
 window.SECTIONS['sec-hm3-glossary'] = String.raw`
 <div class="section-hero hero">
   <div class="tag-row">
-    <span class="hero-tag">📖 140+ Almanca ↔ Türkçe HÖMA 3 Terimi (Kap. 1–4, 7–9)</span>
+    <span class="hero-tag">140+ Almanca ↔ Türkçe HÖMA 3 Terimi (Kap. 1–4, 7–9)</span>
     <span class="hero-tag">🃏 3D Çevirmeli Flashcard (Bildim / Tekrar Et)</span>
-    <span class="hero-tag">🔍 7 Bölüm Kategorisi &amp; Canlı Arama</span>
+    <span class="hero-tag">7 Bölüm Kategorisi &amp; Canlı Arama</span>
   </div>
   <h1>Almanca–Türkçe HÖMA 3 Sözlük &amp; İnteraktif Ezber Kartları</h1>
   <p>Almanca matematik sorusundaki tek bir sıfatı doğru anlamak, tüm teorem koşulunu yakalamak demektir! Prof. Dr. Christof Melcher'in <strong>HM3 Skript (Kap. 1–4 ve Kap. 7–9)</strong> notlarında geçen tüm temel terimler — <span class="de-term" data-tr="Yıldız Bölge">Sterngebiet</span>, <span class="de-term" data-tr="Normal Bölge">Normalbereich</span>, <span class="de-term" data-tr="Düzgün Yakınsaklık">gleichmäßige Konvergenz</span>, <span class="de-term" data-tr="Üst Sınır Kriteri">Majorantenkriterium</span>, <span class="de-term" data-tr="Dirichlet Çekirdeği">Dirichlet-Kern</span>, <span class="de-term" data-tr="Olasılık Yoğunluğu">Wahrscheinlichkeitsdichte</span> ve <span class="de-term" data-tr="Korelasyonsuz">unkorreliert</span> dahil — sıfırdan Türkçe açıklamalarıyla burada.</p>
 </div>
 
 <div class="intuition-box">
-  <strong>🧠 Çalışma İpucu:</strong> Sınav metinlerinde özellikle <span class="de-term" data-tr="Parçalı Sürekli Türevlenebilir">stückweise \(C^1\)</span>, <span class="de-term" data-tr="Basit Bağlantılı">einfach zusammenhängend</span>, <span class="de-term" data-tr="Çift Noktasız (Kendini Kesmeyen)">doppelpunktfrei</span>, <span class="de-term" data-tr="Geniş Anlamda / Has Olmayan İntegral">uneigentliches Integral</span>, <span class="de-term" data-tr="Kompakt Destek">kompakter Träger</span>, <span class="de-term" data-tr="Sıra Gözetilerek / Geri Koyarak">mit Berücksichtigung der Reihenfolge / mit Zurücklegen</span> ve <span class="de-term" data-tr="Kenar Yoğunluğu">Randdichte</span> ifadeleri doğrudan hangi teoremi kullanacağını söyler. Günde 10 dakikalık Flashcard turu bu terimleri refleks hâline getirir!
+  <strong>Çalışma İpucu:</strong> Sınav metinlerinde özellikle <span class="de-term" data-tr="Parçalı Sürekli Türevlenebilir">stückweise \(C^1\)</span>, <span class="de-term" data-tr="Basit Bağlantılı">einfach zusammenhängend</span>, <span class="de-term" data-tr="Çift Noktasız (Kendini Kesmeyen)">doppelpunktfrei</span>, <span class="de-term" data-tr="Geniş Anlamda / Has Olmayan İntegral">uneigentliches Integral</span>, <span class="de-term" data-tr="Kompakt Destek">kompakter Träger</span>, <span class="de-term" data-tr="Sıra Gözetilerek / Geri Koyarak">mit Berücksichtigung der Reihenfolge / mit Zurücklegen</span> ve <span class="de-term" data-tr="Kenar Yoğunluğu">Randdichte</span> ifadeleri doğrudan hangi teoremi kullanacağını söyler. Günde 10 dakikalık Flashcard turu bu terimleri refleks hâline getirir!
 </div>
 
 <div class="card">
@@ -32,7 +32,7 @@ window.SECTIONS['sec-hm3-glossary'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">📚 Eksiksiz HÖMA 3 Terimler &amp; Kısaltmalar Sözlüğü (140+ Terim)</div>
+      <div class="card-title">Eksiksiz HÖMA 3 Terimler &amp; Kısaltmalar Sözlüğü (140+ Terim)</div>
       <div style="font-size:13px;color:var(--text-muted)">Bölüm sekmeleriyle veya Almanca/Türkçe kelime yazarak anında filtrele (Kap. 1–4, 7–9 Tam Kapsam)</div>
     </div>
     <span class="slide-badge">140+ TERİM</span>
@@ -51,9 +51,9 @@ window.SECTIONS['sec-hm3-glossary'] = String.raw`
 window.SECTIONS['sec-hm3-compare'] = String.raw`
 <div class="section-hero hero">
   <div class="tag-row">
-    <span class="hero-tag">⚖️ 20 Kritik Karşılaştırma &amp; Karar Matrisi</span>
-    <span class="hero-tag">🧠 Zıtlarıyla Öğren, Sınavda Asla Karıştırma</span>
-    <span class="hero-tag">📐 Kap. 1–4 &amp; Kap. 7–9 (S. 1–100) Tam Kapsam</span>
+    <span class="hero-tag">20 Kritik Karşılaştırma &amp; Karar Matrisi</span>
+    <span class="hero-tag">Zıtlarıyla Öğren, Sınavda Asla Karıştırma</span>
+    <span class="hero-tag">Kap. 1–4 &amp; Kap. 7–9 (S. 1–100) Tam Kapsam</span>
   </div>
   <h1>Zıt Kavramlar &amp; 20 HÖMA 3 Karar Matrisi</h1>
   <p>HÖMA 3'te puan kaybının en büyük nedeni iki yakın kavramın koşullarını birbirine karıştırmaktır (örneğin \(\operatorname{rot}\mathbf{F}=\mathbf{0}\) ile <span class="de-term" data-tr="Gradyan Alanı">Gradientenfeld</span>, <span class="de-term" data-tr="Noktasal Yakınsaklık">punktweise</span> ile <span class="de-term" data-tr="Düzgün Yakınsaklık">gleichmäßige Konvergenz</span>, <strong>Typ I</strong> ile <strong>Typ II</strong> <span class="de-term" data-tr="Normal Bölge">Normalbereich</span> veya <span class="de-term" data-tr="Korelasyonsuz">unkorreliert</span> ile <span class="de-term" data-tr="Bağımsız">unabhängig</span>). Aşağıdaki <strong>20 karar matrisi</strong> tüm sınırları tek bakışta kristal netliğine kavuşturur.</p>

@@ -3,30 +3,30 @@ window.KGU_SECTIONS = window.KGU_SECTIONS || {};
 window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">📗 Kapitel 1 KGÜ • Aufgabe 1.1 – 1.14</span>
-    <span class="hero-tag">📄 Aufgaben S. 1–4 (PDF s. 7–10)</span>
-    <span class="hero-tag">✅ Lösungen S. 23–27 (PDF s. 29–33)</span>
-    <span class="hero-tag">🎯 4 Soru Tipi (KT-1 … KT-4) • 4 Özgün Pratik</span>
+    <span class="hero-tag">Kapitel 1 KGÜ • Aufgabe 1.1 – 1.14</span>
+    <span class="hero-tag">Aufgaben S. 1–4 (PDF s. 7–10)</span>
+    <span class="hero-tag">✓ Lösungen S. 23–27 (PDF s. 29–33)</span>
+    <span class="hero-tag">4 Soru Tipi (KT-1 … KT-4) • 4 Özgün Pratik</span>
   </div>
   <h1>Kapitel 1 KGÜ — Temel Sinyaller, Kompleks Gösterim, LTI Sistemler &amp; Faltung (Konvolüsyon)</h1>
   <p>RWTH Aachen <strong>ET3</strong> (<em>Elektrotechnik 3 — Elektrik Mühendisliği 3: Sinyaller ve Sistemler</em>) dersi için <strong>IENT</strong> (<em>Institut für Nachrichtentechnik — İletişim Tekniği Enstitüsü</em>, Prof. Dr.-Ing. A. Raake, Dr.-Ing. C. Rohlfing &amp; Prof. Dr.-Ing. J.-R. Ohm, Ausgabe 2025) tarafından hazırlanan <span class="de-term" data-tr="Küçük grup alıştırması — sınav sorularının hızlı ve tuzak odaklı çekirdeğini oluşturan alıştırma föyü.">Kleingruppenübungen (KGÜ)</span> kitapçığının <strong>Sayfa 1–4</strong> arasındaki <strong>14 görevinin tamamını</strong> burada sıfır ön bilgiyle, hiçbir cebirsel adımı atlamadan ve her soru tipi için özgün alıştırmalarla birlikte öğreneceksin.</p>
 </div>
 
 <div class="sub-jump" aria-label="Kapitel 1 hızlı atlama çubuğu">
-  <a href="#kt-1">🧭 KT-1</a>
+  <a href="#kt-1">KT-1</a>
   <a href="#k1-1">1.1</a>
   <a href="#k1-3">1.3</a>
-  <a href="#pk-1">✍️ Pratik 1</a>
-  <a href="#kt-2">🧭 KT-2</a>
+  <a href="#pk-1">Pratik 1</a>
+  <a href="#kt-2">KT-2</a>
   <a href="#k1-2">1.2</a>
-  <a href="#pk-2">✍️ Pratik 2</a>
-  <a href="#kt-3">🧭 KT-3</a>
+  <a href="#pk-2">Pratik 2</a>
+  <a href="#kt-3">KT-3</a>
   <a href="#k1-4">1.4</a>
   <a href="#k1-5">1.5</a>
   <a href="#k1-9">1.9</a>
   <a href="#k1-11">1.11</a>
-  <a href="#pk-3">✍️ Pratik 3</a>
-  <a href="#kt-4">🧭 KT-4</a>
+  <a href="#pk-3">Pratik 3</a>
+  <a href="#kt-4">KT-4</a>
   <a href="#k1-6">1.6</a>
   <a href="#k1-7">1.7</a>
   <a href="#k1-8">1.8</a>
@@ -34,11 +34,11 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   <a href="#k1-12">1.12</a>
   <a href="#k1-13">1.13</a>
   <a href="#k1-14">1.14</a>
-  <a href="#pk-4">✍️ Pratik 4</a>
+  <a href="#pk-4">Pratik 4</a>
 </div>
 
 <div class="rezept-box" style="border-left-color:var(--accent-cyan)">
-  <div class="rezept-title" style="color:var(--accent-cyan)">📖 Kapitel 1 Kısaltmalar &amp; Sıfırdan Başlangıç Sözlüğü</div>
+  <div class="rezept-title" style="color:var(--accent-cyan)">Kapitel 1 Kısaltmalar &amp; Sıfırdan Başlangıç Sözlüğü</div>
   <p>Bu bölümde geçecek her kısaltmanın açılımı aşağıdadır. Ayrıca metin içindeki altı kesikli mavi Almanca terimlere tıklayarak anında Türkçe açıklamasını açabilirsin:</p>
   <div class="table-wrap">
     <table class="sym-table">
@@ -68,7 +68,7 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
      SORU TİPİ KT-1: ZAMAN KAYDIRMA, AYNALAMA, ÖLÇEKLEME & SIFIR BÖLGESİ
      ========================================================================= -->
 <div class="rezept-box" id="kt-1">
-  <div class="rezept-title">🧭 Soru Tipi KT-1 (Aufgabe 1.1 &amp; 1.3): Zaman Kaydırma, Aynalama, Ölçekleme &amp; Sıfır Bölgesi Analizi — Çözüm Tarifi (Rezept)</div>
+  <div class="rezept-title">Soru Tipi KT-1 (Aufgabe 1.1 &amp; 1.3): Zaman Kaydırma, Aynalama, Ölçekleme &amp; Sıfır Bölgesi Analizi — Çözüm Tarifi (Rezept)</div>
   <p><strong>Sınavda nereden tanırsın?</strong> Sana bir \(s(t)\) sinyalinin ya sıfır olduğu bölge (örneğin \(s(t)=0\) için \(t&lt;3\)) ya da grafiği verilir ve \(s(a\cdot t + b)\) biçiminde dönüştürülmüş yeni sinyallerin sıfır bölgesi, çizimi veya <span class="de-term" data-tr="Dirac dürtüsüyle çarpma sonucu tek bir noktadaki değerin süzülüp çekilmesi özelliği.">Ausblendeigenschaft</span> (Dirac süzme özelliği) ile çarpımı sorulur.</p>
   <ol>
     <li><strong>Sıfırdan Altın Kural — Argüman (Parantez İçi) Yöntemi:</strong> Bir fonksiyonun parantez içine ne yazarsan yaz, fonksiyon o parantez içindeki sayıyı \(u\) gibi okur! Eğer \(s(u)=0\) koşulu \(u&lt;3\) için geçerliyse, \(s(\text{ifade})=0\) koşulu da tam olarak \(\text{ifade}&lt;3\) eşitsizliğinin sağlandığı \(t\) değerlerinde geçerlidir.</li>
@@ -105,9 +105,9 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong> <em>Es sei \(s(t) = 0\) für \(t &lt; 3\). Geben Sie für jedes der im Folgenden definierten Signale die Bereiche an, in denen sie ebenfalls Null sind:</em></p>
+    <p><strong>DE · Orijinal Metin:</strong> <em>Es sei \(s(t) = 0\) für \(t &lt; 3\). Geben Sie für jedes der im Folgenden definierten Signale die Bereiche an, in denen sie ebenfalls Null sind:</em></p>
     <p>a) \(s(1 - t)\) &emsp; b) \(s(1 - t) + s(2 - t)\) &emsp; c) \(s(1 - t) \cdot s(2 - t)\) &emsp; d) \(s(3t)\) &emsp; e) \(s\!\left(\frac{t}{3}\right)\)</p>
-    <p><strong>🇹🇷 Türkçe:</strong> \(t &lt; 3\) için \(s(t) = 0\) olduğu biliniyor (\(t \ge 3\) bölgesinde \(s(t)\)'nin ne değer aldığı bilinmiyor, sıfırdan farklı olabilir). Yukarıda tanımlanan beş sinyalin her biri için, kesin olarak sıfır oldukları \(t\) zaman aralıklarını bulunuz.</p>
+    <p><strong>Türkçe:</strong> \(t &lt; 3\) için \(s(t) = 0\) olduğu biliniyor (\(t \ge 3\) bölgesinde \(s(t)\)'nin ne değer aldığı bilinmiyor, sıfırdan farklı olabilir). Yukarıda tanımlanan beş sinyalin her biri için, kesin olarak sıfır oldukları \(t\) zaman aralıklarını bulunuz.</p>
   </div>
 
   <div class="stepper">
@@ -162,7 +162,7 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (Mantık &amp; Sınır Kontrolü)</div>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (Mantık &amp; Sınır Kontrolü)</div>
     <p>Her şıkta bulduğumuz sınır noktasının hemen içinden ve hemen dışından birer sayı deneyelim: <strong>a)</strong> \(t=0 &gt; -2 \Rightarrow s(1)=0\) ✓; <strong>b)</strong> \(t=0 &gt; -1 \Rightarrow s(1)+s(2)=0+0=0\) ✓, ama \(t=-1{,}5 \Rightarrow s(2{,}5)+s(3{,}5)\) garantili sıfır değil ✓; <strong>c)</strong> \(t=-1{,}5 &gt; -2 \Rightarrow 0\cdot s(3{,}5)=0\) ✓; <strong>d)</strong> \(t=0{,}5 &lt; 1 \Rightarrow s(1{,}5)=0\) ✓; <strong>e)</strong> \(t=6 &lt; 9 \Rightarrow s(2)=0\) ✓. Tüm 5 sonuç hem sezgisel hem cebirsel olarak doğrulandı!</p>
   </div>
 </article>
@@ -175,9 +175,9 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong> <em>Der Verlauf eines zeitkontinuierlichen Signals \(s(t)\) ist gegeben. Skizzieren Sie unter Angabe aller charakteristischen Werte die folgenden Signale:</em></p>
+    <p><strong>DE · Orijinal Metin:</strong> <em>Der Verlauf eines zeitkontinuierlichen Signals \(s(t)\) ist gegeben. Skizzieren Sie unter Angabe aller charakteristischen Werte die folgenden Signale:</em></p>
     <p>a) \(s(t - 1)\) &emsp; b) \(s(2 - t)\) &emsp; c) \(s(2t + 1)\) &emsp; d) \(s\!\left(4 - \frac{t}{2}\right)\) &emsp; e) \([s(t) + s(-t)]\,\varepsilon(t)\) &emsp; f) \(s(t)\left[\delta\!\left(t + \frac{3}{2}\right) - \delta\!\left(t - \frac{3}{2}\right)\right]\)</p>
-    <p><strong>🇹🇷 Türkçe:</strong> Aşağıda grafiği verilen sürekli zamanlı (<span class="de-term" data-tr="Sürekli zamanlı — zaman ekseninin her gerçel noktasında tanımlı sinyal.">zeitkontinuierlich</span>) \(s(t)\) sinyali için, tüm karakteristik köşe ve genlik değerlerini belirterek (a)–(f) sinyallerinin grafiklerini çiziniz.</p>
+    <p><strong>Türkçe:</strong> Aşağıda grafiği verilen sürekli zamanlı (<span class="de-term" data-tr="Sürekli zamanlı — zaman ekseninin her gerçel noktasında tanımlı sinyal.">zeitkontinuierlich</span>) \(s(t)\) sinyali için, tüm karakteristik köşe ve genlik değerlerini belirterek (a)–(f) sinyallerinin grafiklerini çiziniz.</p>
 
     <div class="diagram-box">
       <svg viewBox="0 0 560 220" width="560" height="220" role="img" aria-label="Aufgabe 1.3 orijinal s(t) sinyali">
@@ -437,7 +437,7 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (Mantık &amp; Genişlik Kontrolü)</div>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (Mantık &amp; Genişlik Kontrolü)</div>
     <p>Orijinal sinyal \(s(t)\)'nin destek genişliği \(4\) birimdir (\([-2, 2]\)). <strong>a)</strong> \(s(t-1)\): genişlik hâlâ \(4\) (\([-1, 3]\)) ✓. <strong>b)</strong> \(s(2-t)\): genişlik hâlâ \(4\) (\([0, 4]\)), şekil aynalanmış ✓. <strong>c)</strong> \(s(2t+1)\): genişlik \(4/2 = 2\) (\([-1{,}5, 0{,}5]\)) ✓. <strong>d)</strong> \(s(4-t/2)\): genişlik \(4\cdot 2 = 8\) (\([4, 12]\)) ✓. <strong>e)</strong> \(t=0{,}5\)'te \(s(0{,}5)+s(-0{,}5) = 2+1=3\) ✓. <strong>f)</strong> İki ok da \(-1/2\) ağırlığında aşağı bakıyor ✓.</p>
   </div>
 </article>
@@ -445,16 +445,16 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
 <!-- ==================== PRATİK KT-1 ==================== -->
 <div class="practice-card" id="pk-1">
   <div class="practice-head">
-    <div class="practice-title">✍️ Sana Özel Özgün Alıştırma — KT-1 (Sıfır Bölgesi, Grafik Dönüşümü &amp; Dirac Süzme)</div>
+    <div class="practice-title">Sana Özel Özgün Alıştırma — KT-1 (Sıfır Bölgesi, Grafik Dönüşümü &amp; Dirac Süzme)</div>
     <span class="badge purple">1'e 1 Pratik</span>
   </div>
   <p><strong>Bölüm A:</strong> Bir \(x(t)\) sinyali için \(t &lt; 4\) iken \(x(t) = 0\) olduğu biliniyor. Aşağıdaki sinyallerin kesin olarak sıfır oldukları \(t\) aralıklarını bulunuz:</p>
   <p>(i) \(x(2 - t)\) &emsp; (ii) \(x(2 - t) + x(5 - t)\) &emsp; (iii) \(x(2 - t)\cdot x(5 - t)\) &emsp; (iv) \(x(4t - 2)\)</p>
   <p><strong>Bölüm B:</strong> Yeni bir \(w(t)\) sinyali \([0, 1]\) aralığında sabit \(2\), \([1, 3]\) aralığında ise \((1, 2)\)'den \((3, 0)\)'a doğrusal inen bir rampadır (diğer her yerde \(0\)). \(y_1(t) = w(3 - 2t)\) sinyalinin köşe noktalarını ve \(y_2(t) = w(t)\left[\delta(t - 2) - 2\delta\!\left(t - \frac{1}{2}\right)\right]\) ifadesinin sonucunu bulunuz.</p>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Formül &amp; Ara Kontrol</button>
-    <button type="button" class="hint-btn" data-hint="3">🔓 İpucu 3: Adım Adım Tam Çözümü Göster</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Formül &amp; Ara Kontrol</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Adım Adım Tam Çözümü Göster</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">
     <p>Bölüm A'da her şık için parantez içindeki ifadeyi \(&lt; 4\) yap. Toplamda (ii) kesişim (\(\land\)), çarpımda (iii) birleşim (\(\lor\)) almayı unutma! Bölüm B'de \(u = 3 - 2t\) yazıp \(t = \frac{3-u}{2}\) formülüyle \(u \in \{0, 1, 3\}\) köşelerini taşı.</p>
@@ -482,7 +482,7 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
      SORU TİPİ KT-2: KOMPLEKS SİNYALDEN Re{s(t)} = A e^(-at) cos(ωt + φ)
      ========================================================================= -->
 <div class="rezept-box" id="kt-2">
-  <div class="rezept-title">🧭 Soru Tipi KT-2 (Aufgabe 1.2): Kompleks Sinyalden \(\operatorname{Re}\{s(t)\} = A e^{-at}\cos(\omega t + \varphi)\) Çıkarma — Çözüm Tarifi (Rezept)</div>
+  <div class="rezept-title">Soru Tipi KT-2 (Aufgabe 1.2): Kompleks Sinyalden \(\operatorname{Re}\{s(t)\} = A e^{-at}\cos(\omega t + \varphi)\) Çıkarma — Çözüm Tarifi (Rezept)</div>
   <p><strong>Sınavda nereden tanırsın?</strong> Sana \(j\), \(e^{j\alpha}\), \(\sin\) veya negatif katsayı içeren karmaşık veya gerçel sinyaller verilir ve bunların <strong>gerçel kısmını</strong> (<span class="de-term" data-tr="Gerçel kısım — bir z = x + jy karmaşık sayısının x parçası.">Realteil</span>) kesinlikle \(A \ge 0\) ve \(-\pi &lt; \varphi \le \pi\) koşullarıyla standart kosinüs biçiminde yazman istenir.</p>
   <ol>
     <li><strong>Sıfırdan Ön Bilgi — Karmaşık Sayılar &amp; Euler Formülü:</strong> Elektrik mühendisliğinde sanal birim \(j\) ile gösterilir (\(j^2 = -1\); akım \(i\) ile karışmaması için). Bir \(z = x + jy\) karmaşık sayısında \(\operatorname{Re}\{z\} = x\) ve \(\operatorname{Im}\{z\} = y\)'dir. <strong>Euler formülü:</strong>
@@ -522,9 +522,9 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong> <em>Drücken Sie den Realteil der folgenden Signale jeweils in der Form \(A e^{-at}\cos(\omega t + \varphi)\) aus, wobei \(A, a, \omega\) und \(\varphi\) reell seien, \(A \ge 0\) und \(-\pi &lt; \varphi \le \pi\):</em></p>
+    <p><strong>DE · Orijinal Metin:</strong> <em>Drücken Sie den Realteil der folgenden Signale jeweils in der Form \(A e^{-at}\cos(\omega t + \varphi)\) aus, wobei \(A, a, \omega\) und \(\varphi\) reell seien, \(A \ge 0\) und \(-\pi &lt; \varphi \le \pi\):</em></p>
     <p>a) \(s_1(t) = -2\) &emsp; b) \(s_2(t) = \sqrt{2}\,e^{j\frac{\pi}{4}}\cos(3t + 2\pi)\) &emsp; c) \(s_3(t) = e^{-t}\sin(3t + \pi)\) &emsp; d) \(s_4(t) = j\,e^{(-2 + j100)t}\)</p>
-    <p><strong>🇹🇷 Türkçe:</strong> Aşağıdaki sinyallerin her birinin gerçel kısmını, \(A, a, \omega, \varphi \in \mathbb{R}\), \(A \ge 0\) ve \(-\pi &lt; \varphi \le \pi\) koşullarına uyacak şekilde \(A e^{-at}\cos(\omega t + \varphi)\) biçiminde yazınız.</p>
+    <p><strong>Türkçe:</strong> Aşağıdaki sinyallerin her birinin gerçel kısmını, \(A, a, \omega, \varphi \in \mathbb{R}\), \(A \ge 0\) ve \(-\pi &lt; \varphi \le \pi\) koşullarına uyacak şekilde \(A e^{-at}\cos(\omega t + \varphi)\) biçiminde yazınız.</p>
   </div>
 
   <div class="stepper">
@@ -581,11 +581,11 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <strong>⚠️ Klausur-Tipp (Sınav Tuzağı):</strong> \(A \ge 0\) ve \(-\pi &lt; \varphi \le \pi\) sınırlarını her zaman son satırda tek tek kontrol et! Özellikle \(-e^{-2t}\cos(\omega t)\) gibi bir ifadeyi eksi genlikle bırakmak ya da \(\varphi = 2\pi\) yazmak RWTH sınavında tam puan kaybettirir.
+    <strong>Klausur-Tipp (Sınav Tuzağı):</strong> \(A \ge 0\) ve \(-\pi &lt; \varphi \le \pi\) sınırlarını her zaman son satırda tek tek kontrol et! Özellikle \(-e^{-2t}\cos(\omega t)\) gibi bir ifadeyi eksi genlikle bırakmak ya da \(\varphi = 2\pi\) yazmak RWTH sınavında tam puan kaybettirir.
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (Nokta Değer Testi \(t = 0\))</div>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (Nokta Değer Testi \(t = 0\))</div>
     <p>\(t = 0\) anında tüm sonuçları orijinal ifadelerle kıyaslayalım: <strong>a)</strong> \(2\cos(\pi) = -2\) ✓; <strong>b)</strong> \(\operatorname{Re}\{\sqrt{2}e^{j\pi/4}\cos(2\pi)\} = 1\cdot 1 = 1 = \cos(0)\) ✓; <strong>c)</strong> \(e^0\sin(\pi) = 0 = \cos(\pi/2)\) ✓; <strong>d)</strong> \(\operatorname{Re}\{j\cdot e^0\} = \operatorname{Re}\{j\} = 0 = \cos(\pi/2)\) ✓. Dördü de birebir tutuyor!</p>
   </div>
 </article>
@@ -593,15 +593,15 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
 <!-- ==================== PRATİK KT-2 ==================== -->
 <div class="practice-card" id="pk-2">
   <div class="practice-head">
-    <div class="practice-title">✍️ Sana Özel Özgün Alıştırma — KT-2 (Kompleks Sinyalden Standart Kosinüse Geçiş)</div>
+    <div class="practice-title">Sana Özel Özgün Alıştırma — KT-2 (Kompleks Sinyalden Standart Kosinüse Geçiş)</div>
     <span class="badge purple">1'e 1 Pratik</span>
   </div>
   <p>Aşağıdaki iki sinyalin gerçel kısımlarını \(A \ge 0\) ve \(-\pi &lt; \varphi \le \pi\) olacak biçimde \(A e^{-at}\cos(\omega t + \varphi)\) standardında yazınız:</p>
   <p>(a) \(z_1(t) = -3j\,e^{(-4 + j50)t}\) &qquad (b) \(z_2(t) = 2\sqrt{3}\,e^{-j\frac{\pi}{6}}\sin(5t - \pi)\)</p>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Formül &amp; Ara Kontrol</button>
-    <button type="button" class="hint-btn" data-hint="3">🔓 İpucu 3: Adım Adım Tam Çözümü Göster</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Formül &amp; Ara Kontrol</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Adım Adım Tam Çözümü Göster</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">
     <p>(a) şıkkında \(-j = e^{-j\frac{\pi}{2}}\) yazmak (veya Euler ile açıp \(-j\cdot j = +1\) kullanmak) işini anında çözer. (b) şıkkında önce \(e^{-j\frac{\pi}{6}} = \cos(-\frac{\pi}{6}) + j\sin(-\frac{\pi}{6}) = \frac{\sqrt{3}}{2} - j\frac{1}{2}\) değerini açıp \(2\sqrt{3}\) ile çarp.</p>
@@ -626,7 +626,7 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
      SORU TİPİ KT-3: LTI SÜPERPOZİSYON, ZAMANLA DEĞİŞMEZLİK, DİRAC & h(t)
      ========================================================================= -->
 <div class="rezept-box" id="kt-3">
-  <div class="rezept-title">🧭 Soru Tipi KT-3 (Aufgabe 1.4, 1.5, 1.9 &amp; 1.11): LTI Süperpozisyon, Zamanla Değişmezlik, Dirac Ölçekleme &amp; Dürtü Yanıtı — Çözüm Tarifi (Rezept)</div>
+  <div class="rezept-title">Soru Tipi KT-3 (Aufgabe 1.4, 1.5, 1.9 &amp; 1.11): LTI Süperpozisyon, Zamanla Değişmezlik, Dirac Ölçekleme &amp; Dürtü Yanıtı — Çözüm Tarifi (Rezept)</div>
   <p><strong>Sınavda nereden tanırsın?</strong> Sana bir sistemin bir girişe verdiği yanıt verilip başka girişlere yanıtı sorulur (1.4), bir <span class="de-term" data-tr="Differentialgleichung — Diferansiyel denklem.">DGL</span> için "doğrusal mı, zamanla değişmez mi?" testi istenir (1.5), \(\delta(at)\) ölçekleme kanıtı sorulur (1.9) veya integral formundaki bir <strong>LTI</strong> (<em>Linear Time-Invariant — Doğrusal ve Zamanla Değişmez</em>) sistemin <span class="de-term" data-tr="Dürtü yanıtı — sisteme δ(t) birim dürtüsü verildiğinde alınan çıkış h(t).">Impulsantwort</span> \(h(t)\) fonksiyonu istenir (1.11).</p>
   <ol>
     <li><strong>Doğrusallık (<span class="de-term" data-tr="Doğrusallık — girişlerin ağırlıklı toplamının yanıtı, yanıtların aynı ağırlıklı toplamına eşittir.">Linearität</span>) Testi:</strong> Sistem operatörüne \(\operatorname{Tr}\{\cdot\}\) diyelim. \(s(t) = \sum_i a_i s_i(t)\) koy ve \(\operatorname{Tr}\{\sum_i a_i s_i(t)\} \overset{?}{=} \sum_i a_i g_i(t)\) eşitliğini kontrol et. Dikkat: \(t^2\) veya \(\cos(t)\) gibi <em>zamana</em> bağlı katsayılar doğrusallığı <strong>bozmaz</strong>; \(s^2(t)\), \(|s(t)|\) veya \(+5\) sabiti gibi <em>sinyale</em> bağlı doğrusal olmayan terimler doğrusallığı bozar!</li>
@@ -664,8 +664,8 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong> <em>Betrachten Sie ein LTI-System, dessen Antwort auf \(s_1(t)\) das Signal \(g_1(t)\) ist. Leiten Sie hieraus die Systemantworten auf die Signale \(s_2(t)\) und \(s_3(t)\) her.</em></p>
-    <p><strong>🇹🇷 Türkçe:</strong> \(s_1(t)\) girişine \(g_1(t)\) çıkışını veren bir <strong>LTI</strong> (doğrusal ve zamanla değişmez) sistem düşününüz. Bu bilgiden yararlanarak \(s_2(t)\) ve \(s_3(t)\) giriş sinyallerine karşılık gelen \(g_2(t)\) ve \(g_3(t)\) sistem yanıtlarını türetiniz ve şekillerini yorumlayınız.</p>
+    <p><strong>DE · Orijinal Metin:</strong> <em>Betrachten Sie ein LTI-System, dessen Antwort auf \(s_1(t)\) das Signal \(g_1(t)\) ist. Leiten Sie hieraus die Systemantworten auf die Signale \(s_2(t)\) und \(s_3(t)\) her.</em></p>
+    <p><strong>Türkçe:</strong> \(s_1(t)\) girişine \(g_1(t)\) çıkışını veren bir <strong>LTI</strong> (doğrusal ve zamanla değişmez) sistem düşününüz. Bu bilgiden yararlanarak \(s_2(t)\) ve \(s_3(t)\) giriş sinyallerine karşılık gelen \(g_2(t)\) ve \(g_3(t)\) sistem yanıtlarını türetiniz ve şekillerini yorumlayınız.</p>
   </div>
 
   <div class="stepper">
@@ -841,7 +841,7 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (Alan Korunumu Kontrolü)</div>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (Alan Korunumu Kontrolü)</div>
     <p>LTI sistemde giriş alanıyla çıkış alanı arasında sabit bir oran vardır: \(\text{Alan}(s_1)=2\), \(\text{Alan}(g_1) = \frac{1}{2}\cdot 2\cdot 2 = 2\) (oran \(1\)). Kontrol edelim: <strong>\(s_2\)</strong> için toplam alan \(2 - 2 = 0\), \(g_2\) için alan \(2 - 2 = 0\) ✓! <strong>\(s_3\)</strong> için toplam alan \(4\), \(g_3\) yamuğunun alanı ise \(\frac{\text{alt}+\text{üst}}{2}\cdot h = \frac{3 + 1}{2}\cdot 2 = 4\) ✓! Mükemmel uyum!</p>
   </div>
 </article>
@@ -854,10 +854,10 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong> <em>Gegeben ist ein System, welches durch folgende Differentialgleichung beschrieben wird:</em></p>
+    <p><strong>DE · Orijinal Metin:</strong> <em>Gegeben ist ein System, welches durch folgende Differentialgleichung beschrieben wird:</em></p>
     \[ g(t) = t^2\,\frac{\mathrm{d}^2 s(t)}{\mathrm{d}t^2} + t\,\frac{\mathrm{d}s(t)}{\mathrm{d}t}. \]
     <p><em>Ist es linear und/oder zeitinvariant?</em></p>
-    <p><strong>🇹🇷 Türkçe:</strong> Yukarıdaki diferansiyel denklemle tanımlanan sistem doğrusal (<span class="de-term" data-tr="Doğrusal — süperpozisyon ilkesini sağlayan sistem.">linear</span>) ve/veya zamanla değişmez (<span class="de-term" data-tr="Zamanla değişmez — giriş gecikince çıkışın da yalnızca aynı miktarda geciktiği sistem.">zeitinvariant</span>) midir?</p>
+    <p><strong>Türkçe:</strong> Yukarıdaki diferansiyel denklemle tanımlanan sistem doğrusal (<span class="de-term" data-tr="Doğrusal — süperpozisyon ilkesini sağlayan sistem.">linear</span>) ve/veya zamanla değişmez (<span class="de-term" data-tr="Zamanla değişmez — giriş gecikince çıkışın da yalnızca aynı miktarda geciktiği sistem.">zeitinvariant</span>) midir?</p>
   </div>
 
   <div class="stepper">
@@ -898,11 +898,11 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <strong>⚠️ Klausur-Tipp (En Sık Düşülen Tuzak):</strong> Öğrenciler \(t^2\) karesini görünce refleksle "karesel ifade var, doğrusal değil!" diyerek puan kaybeder. Oysa doğrusallık \(t\)'ye göre değil <strong>giriş sinyali \(s(t)\)'ye göre</strong> tanımlanır! \(t^2\cdot s''(t)\) ifadesi \(s\)'ye göre 1. dereceden (doğrusal), ama zamana açıkça bağlı olduğu için <em>zamanla değişendir</em>.
+    <strong>Klausur-Tipp (En Sık Düşülen Tuzak):</strong> Öğrenciler \(t^2\) karesini görünce refleksle "karesel ifade var, doğrusal değil!" diyerek puan kaybeder. Oysa doğrusallık \(t\)'ye göre değil <strong>giriş sinyali \(s(t)\)'ye göre</strong> tanımlanır! \(t^2\cdot s''(t)\) ifadesi \(s\)'ye göre 1. dereceden (doğrusal), ama zamana açıkça bağlı olduğu için <em>zamanla değişendir</em>.
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (Somut Karşı Örnek Testi)</div>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (Somut Karşı Örnek Testi)</div>
     <p>\(s(t) = t\) ve gecikme \(t_0 = 1\) seçelim. Önce çıkış: \(s'(t) = 1,\; s''(t) = 0 \implies g(t) = t^2\cdot 0 + t\cdot 1 = t\). Çıkışı kaydırırsak: \(g(t - 1) = t - 1\). Şimdi önce girişi kaydırıp sisteme sokalım: \(\tilde{s}(t) = s(t - 1) = t - 1 \implies \tilde{s}'(t) = 1,\; \tilde{s}''(t) = 0 \implies \operatorname{Tr}\{\tilde{s}\} = t^2\cdot 0 + t\cdot 1 = t\). Açıkça \(t \neq t - 1\) ✓ — zamanla değişmez olmadığı tek satırda ispatlandı!</p>
   </div>
 </article>
@@ -915,8 +915,8 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong> <em>Zeigen Sie unter Verwendung des Grenzüberganges \(\delta(t) = \lim_{T_0 \to 0} \frac{1}{T_0}\operatorname{rect}\!\left(\frac{t}{T_0}\right)\), dass \(\delta(2t) = \frac{1}{2}\delta(t)\).</em></p>
-    <p><strong>🇹🇷 Türkçe:</strong> \(\delta(t) = \lim_{T_0 \to 0} \frac{1}{T_0}\operatorname{rect}\!\left(\frac{t}{T_0}\right)\) limit (<span class="de-term" data-tr="Limit geçişi — bir parametreyi sınıra yaklaştırarak elde edilen tanım.">Grenzübergang</span>) tanımını kullanarak \(\delta(2t) = \frac{1}{2}\delta(t)\) eşitliğini gösteriniz.</p>
+    <p><strong>DE · Orijinal Metin:</strong> <em>Zeigen Sie unter Verwendung des Grenzüberganges \(\delta(t) = \lim_{T_0 \to 0} \frac{1}{T_0}\operatorname{rect}\!\left(\frac{t}{T_0}\right)\), dass \(\delta(2t) = \frac{1}{2}\delta(t)\).</em></p>
+    <p><strong>Türkçe:</strong> \(\delta(t) = \lim_{T_0 \to 0} \frac{1}{T_0}\operatorname{rect}\!\left(\frac{t}{T_0}\right)\) limit (<span class="de-term" data-tr="Limit geçişi — bir parametreyi sınıra yaklaştırarak elde edilen tanım.">Grenzübergang</span>) tanımını kullanarak \(\delta(2t) = \frac{1}{2}\delta(t)\) eşitliğini gösteriniz.</p>
   </div>
 
   <div class="stepper">
@@ -960,7 +960,7 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (İntegral ile Doğrulama)</div>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (İntegral ile Doğrulama)</div>
     <p>\(u = 2t \implies \mathrm{d}t = \frac{1}{2}\mathrm{d}u\) dönüşümüyle \(\int_{-\infty}^{\infty}\delta(2t)\,\mathrm{d}t = \int_{-\infty}^{\infty}\delta(u)\,\frac{\mathrm{d}u}{2} = \frac{1}{2}\cdot 1 = \frac{1}{2}\) çıkar; sağ tarafın integrali de \(\int_{-\infty}^{\infty}\frac{1}{2}\delta(t)\,\mathrm{d}t = \frac{1}{2}\) olduğu için eşitlik %100 doğrulanır ✓.</p>
   </div>
 </article>
@@ -973,10 +973,10 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong> <em>Ein LTI-System wird durch das folgende Eingangs-/Ausgangsverhalten</em></p>
+    <p><strong>DE · Orijinal Metin:</strong> <em>Ein LTI-System wird durch das folgende Eingangs-/Ausgangsverhalten</em></p>
     \[ g(t) = \int_{-\infty}^{t} e^{-(t-\tau)} s(\tau - 2)\,\mathrm{d}\tau \]
     <p><em>beschrieben. a) Wie lautet die Impulsantwort \(h(t)\) des Systems? b) Ermitteln Sie das Ausgangssignal, wenn das gegebene Rechteck-Eingangssignal \(s(t)\) (\(-1 \le t \le 2\), yükseklik \(1\)) eingespeist wird.</em></p>
-    <p><strong>🇹🇷 Türkçe:</strong> Yukarıdaki giriş/çıkış integral ilişkisiyle tanımlanan bir LTI sistemin (a) dürtü yanıtı \(h(t)\)'yi bulunuz, (b) \(-1 \le t \le 2\) aralığında yüksekliği \(1\) olan dikdörtgen darbe \(s(t)\) uygulandığında çıkış sinyali \(g(t)\)'yi hesaplayınız.</p>
+    <p><strong>Türkçe:</strong> Yukarıdaki giriş/çıkış integral ilişkisiyle tanımlanan bir LTI sistemin (a) dürtü yanıtı \(h(t)\)'yi bulunuz, (b) \(-1 \le t \le 2\) aralığında yüksekliği \(1\) olan dikdörtgen darbe \(s(t)\) uygulandığında çıkış sinyali \(g(t)\)'yi hesaplayınız.</p>
   </div>
 
   <div class="stepper">
@@ -1100,7 +1100,7 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (Süreklilik &amp; Başlangıç Anı Kontrolü)</div>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (Süreklilik &amp; Başlangıç Anı Kontrolü)</div>
     <p><strong>1) Başlangıç zamanı:</strong> Giriş \(t=-1\)'de başlıyor, sistemin saf gecikmesi \(+2\) saniye olduğuna göre çıkış tam \(t = -1 + 2 = 1\) anında başlamalı — formülümüzde \(g(1) = 1 - e^0 = 0\) ✓!<br />
     <strong>2) \(t = 4\) köşe sürekliliği:</strong> Soldan \(1 - e^{-(4-1)} = 1 - e^{-3}\); sağdan \((e^3 - 1)e^{-(4-1)} = (e^3 - 1)e^{-3} = 1 - e^{-3} \approx 0{,}9502\) ✓! Sıçrama yok!<br />
     <strong>3) Uzun süre davranışı:</strong> \(t \to \infty\) iken \((e^3-1)e^{-(t-1)} \to 0\) (enerji sönümlenir) ✓.</p>
@@ -1110,7 +1110,7 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
 <!-- ==================== PRATİK KT-3 ==================== -->
 <div class="practice-card" id="pk-3">
   <div class="practice-head">
-    <div class="practice-title">✍️ Sana Özel Özgün Alıştırma — KT-3 (LTI Testi, Negatif Dirac Ölçekleme &amp; Nedensel Olmayan \(h(t)\))</div>
+    <div class="practice-title">Sana Özel Özgün Alıştırma — KT-3 (LTI Testi, Negatif Dirac Ölçekleme &amp; Nedensel Olmayan \(h(t)\))</div>
     <span class="badge purple">1'e 1 Pratik</span>
   </div>
   <ol>
@@ -1119,9 +1119,9 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
     <li>\(g(t) = \int_{-\infty}^{t} 2\,e^{-3(t-\tau)}\,s(\tau + 1)\,\mathrm{d}\tau\) LTI sisteminin dürtü yanıtı \(h(t)\)'yi bulunuz ve sistemin nedensel (<span class="de-term" data-tr="Nedensel — t&lt;0 için h(t)=0 sağlayan sistem.">kausal</span>) olup olmadığına karar veriniz.</li>
   </ol>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Formül &amp; Ara Kontrol</button>
-    <button type="button" class="hint-btn" data-hint="3">🔓 İpucu 3: Adım Adım Tam Çözümü Göster</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Formül &amp; Ara Kontrol</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Adım Adım Tam Çözümü Göster</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">
     <p>(1)'de \(\cos(t)\) çarpanı zamana bağlıdır, \(s(t)\)'ye değil! (2)'de \(\operatorname{rect}(-u) = \operatorname{rect}(u)\) çift fonksiyon özelliğini kullanmayı unutma (eksi işareti dışarı çıkmaz!). (3)'te üst sınırı \(\varepsilon(t-\tau)\) ile \(\infty\)'a çıkar ve \(s(\tau+1) = s(\tau)*\delta(\tau+1)\) ilişkisini kullan.</p>
@@ -1148,7 +1148,7 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
      SORU TİPİ KT-4: FALTUNG (KONVOLÜSYON) — ANALİTİK, GRAFİK, IMPULSKAMM & TÜREV
      ========================================================================= -->
 <div class="rezept-box" id="kt-4">
-  <div class="rezept-title">🧭 Soru Tipi KT-4 (Aufgabe 1.6, 1.7, 1.8, 1.10, 1.12, 1.13 &amp; 1.14): Faltung (Konvolüsyon) — Analitik, Grafik, Impulskamm &amp; Türev/Destek — Çözüm Tarifi (Rezept)</div>
+  <div class="rezept-title">Soru Tipi KT-4 (Aufgabe 1.6, 1.7, 1.8, 1.10, 1.12, 1.13 &amp; 1.14): Faltung (Konvolüsyon) — Analitik, Grafik, Impulskamm &amp; Türev/Destek — Çözüm Tarifi (Rezept)</div>
   <p><strong>Sınavda nereden tanırsın?</strong> Sana iki sinyal \(s(t)\) ve \(h(t)\) (formülle veya grafikle) verilir ve aralarındaki <span class="de-term" data-tr="Konvolüsyon (katlama integrali) — LTI sistemin çıkışını veren temel integral işlemi.">Faltung</span> \(g(t) = s(t) * h(t)\) istenir; bazen de bir <span class="de-term" data-tr="Dirac dürtü tarağı — eşit aralıklı sonsuz Dirac dürtüsü dizisi.">Dirac-Impulskamm</span> (dürtü tarağı), kompleks üstel \(e^{j2\pi f_0 t}\), sonlu destek uzunluğu \(T_3\) veya konvolüsyonun türev/integral özellikleri sorulur.</p>
   <ol>
     <li><strong>Sıfırdan Tanım — Konvolüsyon İntegrali Nedir?</strong>
@@ -1193,13 +1193,13 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong> <em>Bestimmen Sie durch Berechnung des Faltungsintegrals die Ausgangssignale \(g(t) = s(t) * h(t)\) in folgenden Fällen:</em></p>
+    <p><strong>DE · Orijinal Metin:</strong> <em>Bestimmen Sie durch Berechnung des Faltungsintegrals die Ausgangssignale \(g(t) = s(t) * h(t)\) in folgenden Fällen:</em></p>
     <ul>
       <li><strong>a)</strong> \(s(t) = e^{-\alpha t}\varepsilon(t),\; h(t) = e^{-\beta t}\varepsilon(t),\; \alpha, \beta \in \mathbb{R}\) (\(\alpha = \beta\) ve \(\alpha \neq \beta\) durumları için)</li>
       <li><strong>b)</strong> \(s(t) = \varepsilon(t) - 2\varepsilon(t - 2) + \varepsilon(t - 5),\; h(t) = e^{2t}\varepsilon(1 - t)\)</li>
       <li><strong>c)</strong> Aşağıdaki (i), (ii) ve (iii) şekilleriyle verilen \(s(t)\) ve \(h(t)\) çiftleri için \(g(t) = s(t) * h(t)\).</li>
     </ul>
-    <p><strong>🇹🇷 Türkçe:</strong> Konvolüsyon integralini kullanarak yukarıdaki 5 durumun tamamı için çıkış sinyali \(g(t) = s(t) * h(t)\)'yi hesaplayınız ve grafiksel sonuçları çiziniz.</p>
+    <p><strong>Türkçe:</strong> Konvolüsyon integralini kullanarak yukarıdaki 5 durumun tamamı için çıkış sinyali \(g(t) = s(t) * h(t)\)'yi hesaplayınız ve grafiksel sonuçları çiziniz.</p>
   </div>
 
   <div class="stepper">
@@ -1433,7 +1433,7 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (Alan &amp; Destek Kontrolü — 1.6 Tamamı)</div>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (Alan &amp; Destek Kontrolü — 1.6 Tamamı)</div>
     <p><strong>a)</strong> \(\alpha, \beta &gt; 0\) için \(\int_0^\infty s = \frac{1}{\alpha}\), \(\int_0^\infty h = \frac{1}{\beta}\) ve \(\int_0^\infty g = \frac{1}{\beta-\alpha}(\frac{1}{\alpha}-\frac{1}{\beta}) = \frac{1}{\alpha\beta}\) ✓! <strong>c)(i)</strong> \(\text{Alan}(s)=0\) olduğundan \(\text{Alan}(g)\) de pozitif ve negatif tepeciklerin tam simetrisiyle \(0\) çıkar; destek \([0+1, 2+3] = [1, 5]\) ✓! <strong>c)(ii)</strong> \(s(t) = 1\) (\(a=0, b=1\)) verilirse \(g(t) = 1\cdot\int h = 1\cdot(\frac{4}{3}-\frac{1}{3}) = 1\) ✓! <strong>c)(iii)</strong> \(g_1(t)\) desteği \([0-\frac{1}{2}, 1+\frac{1}{2}] = [-\frac{1}{2}, \frac{3}{2}]\) ve alanı \(\frac{1}{2}\cdot 1 = \frac{1}{2}\) ✓!</p>
   </div>
 </article>
@@ -1446,9 +1446,9 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong> <em>Bestimmen und skizzieren Sie (unter Angabe aller charakteristischen Werte) das Ergebnis der Faltung:</em></p>
+    <p><strong>DE · Orijinal Metin:</strong> <em>Bestimmen und skizzieren Sie (unter Angabe aller charakteristischen Werte) das Ergebnis der Faltung:</em></p>
     \[ g(t) = \operatorname{rect}\!\left(t - \frac{1}{2}\right) * \operatorname{rect}\!\left(t - \frac{1}{2}\right) * \left[\delta(t + 2) + 2\delta(t + 1)\right]. \]
-    <p><strong>🇹🇷 Türkçe:</strong> Yukarıdaki üçlü konvolüsyonun sonucunu tüm karakteristik değerleriyle birlikte belirleyiniz ve grafiğini çiziniz.</p>
+    <p><strong>Türkçe:</strong> Yukarıdaki üçlü konvolüsyonun sonucunu tüm karakteristik değerleriyle birlikte belirleyiniz ve grafiğini çiziniz.</p>
   </div>
 
   <div class="stepper">
@@ -1535,7 +1535,7 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (Alan Teoremi Kontrolü)</div>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (Alan Teoremi Kontrolü)</div>
     <p>Çarpanların tek tek alanları: \(\text{Alan}(\operatorname{rect}) = 1\), \(\text{Alan}(\operatorname{rect}) = 1\), \(\text{Alan}(\delta(t+2)+2\delta(t+1)) = 1 + 2 = 3\). Çarpımları \(1\cdot 1\cdot 3 = 3\). Bulduğumuz asimetrik üçgenin tabanı \(1 - (-2) = 3\), yüksekliği \(2\), alanı \(\frac{1}{2}\cdot 3\cdot 2 = 3\) ✓! Birebir tutuyor!</p>
   </div>
 </article>
@@ -1548,9 +1548,9 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong> <em>Es sei \(s(t) = \operatorname{rect}(t)\) und \(h(t) = s\!\left(\frac{t}{\alpha}\right)\) mit \(0 &lt; \alpha \le 1\). Bestimmen und skizzieren Sie (unter Angabe aller charakteristischen Werte) \(g(t) = s(t) * h(t)\).</em></p>
-    <p><strong>🇹🇷 Türkçe:</strong> \(s(t) = \operatorname{rect}(t)\) ve \(0 &lt; \alpha \le 1\) için \(h(t) = \operatorname{rect}\!\left(\frac{t}{\alpha}\right)\) veriliyor. Tüm karakteristik değerleriyle \(g(t) = s(t) * h(t)\) konvolüsyonunu belirleyip çiziniz.</p>
-    <p style="margin-top:8px"><button type="button" class="step-btn primary" onclick="goKguSec('sec-k-labs-quiz','klab-rect-trap');return false">🧪 Bu Soruyu Canlı Lab K1'de \(\alpha\) Sürgüsüyle Dene ▶</button></p>
+    <p><strong>DE · Orijinal Metin:</strong> <em>Es sei \(s(t) = \operatorname{rect}(t)\) und \(h(t) = s\!\left(\frac{t}{\alpha}\right)\) mit \(0 &lt; \alpha \le 1\). Bestimmen und skizzieren Sie (unter Angabe aller charakteristischen Werte) \(g(t) = s(t) * h(t)\).</em></p>
+    <p><strong>Türkçe:</strong> \(s(t) = \operatorname{rect}(t)\) ve \(0 &lt; \alpha \le 1\) için \(h(t) = \operatorname{rect}\!\left(\frac{t}{\alpha}\right)\) veriliyor. Tüm karakteristik değerleriyle \(g(t) = s(t) * h(t)\) konvolüsyonunu belirleyip çiziniz.</p>
+    <p style="margin-top:8px"><button type="button" class="step-btn primary" onclick="goKguSec('sec-k-labs-quiz','klab-rect-trap');return false">Bu Soruyu Canlı Lab K1'de \(\alpha\) Sürgüsüyle Dene ▶</button></p>
   </div>
 
   <div class="stepper">
@@ -1644,7 +1644,7 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (Alan Teoremi &amp; Uç Değer Testi)</div>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (Alan Teoremi &amp; Uç Değer Testi)</div>
     <p><strong>Alan Kontrolü:</strong> \(\text{Alan}(s) = 1\), \(\text{Alan}(h) = \alpha \implies\) beklenen toplam alan \(1\cdot \alpha = \alpha\). Yamuğun alanı: \(\frac{\text{alt taban} + \text{üst taban}}{2}\cdot\text{yükseklik} = \frac{(1+\alpha)+(1-\alpha)}{2}\cdot \alpha = \frac{2}{2}\cdot\alpha = \alpha\) ✓!<br />
     <strong>Sınır Kontrolü:</strong> \(\alpha \to 0^+\) iken \(h(t) \approx \alpha\,\delta(t)\) olur ve \(g(t) \approx \alpha\operatorname{rect}(t)\) (yükseklik \(\alpha\), genişlik \(1\)) — formülümüzde de üst düzlük \(1-\alpha \to 1\), taban \(1+\alpha \to 1\), yükseklik \(\alpha\) ✓!</p>
   </div>
@@ -1658,12 +1658,12 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong> <em>Es sei \(s(t)\) eine <span class="de-term" data-tr="Dirac dürtü dizisi (dürtü tarağı) — eşit aralıklarla sonsuza dek tekrarlanan birim dürtüler toplamı.">Dirac-Impulsfolge</span> und \(h(t)\) ein <span class="de-term" data-tr="Üçgen darbe — tabanı [-1, 1], tepesi (0, 1) olan birim üçgen sinyali Λ(t).">Dreieckimpuls</span>, wie im Folgenden dargestellt:</em></p>
+    <p><strong>DE · Orijinal Metin:</strong> <em>Es sei \(s(t)\) eine <span class="de-term" data-tr="Dirac dürtü dizisi (dürtü tarağı) — eşit aralıklarla sonsuza dek tekrarlanan birim dürtüler toplamı.">Dirac-Impulsfolge</span> und \(h(t)\) ein <span class="de-term" data-tr="Üçgen darbe — tabanı [-1, 1], tepesi (0, 1) olan birim üçgen sinyali Λ(t).">Dreieckimpuls</span>, wie im Folgenden dargestellt:</em></p>
     \[ s(t) = \sum_{n=-\infty}^{\infty} \delta(t - nT), \qquad h(t) = \Lambda(t) = \begin{cases} 1 - |t| & |t| \le 1 \\ 0 & |t| > 1 \end{cases} \]
     <p><em>Geben Sie \(g(t) = s(t) * h(t)\) für die folgenden Werte von \(T\) an:</em><br />
     <strong>a)</strong> \(T = 4\) &emsp; <strong>b)</strong> \(T = 2\) &emsp; <strong>c)</strong> \(T = \frac{3}{2}\) &emsp; <strong>d)</strong> \(T = 1\) &emsp; <strong>e)</strong> <em>Für welches \(T\) ergibt sich ein konstantes \(g(t) = 2\)?</em></p>
-    <p><strong>🇹🇷 Türkçe:</strong> Her \(T\) saniyede bir ağırlığı \((1)\) olan birim dürtülerden oluşan sonsuz <span class="de-term" data-tr="Dirac dürtü tarağı — eşit T aralıklı sonsuz Dirac dürtüsü serisi.">Dirac-Impulskamm</span> sinyali \(s(t)\) ile tabanı \([-1, +1]\), tepe yüksekliği \(1\) olan birim üçgen darbe \(h(t) = \Lambda(t)\) veriliyor. (a)–(d) şıklarındaki dört farklı \(T\) periyodu için çıkış sinyali \(g(t) = s(t) * h(t)\)'yi belirleyip çiziniz; (e) şıkkında ise tüm zamanlarda sabit \(g(t) = 2\) sonucunu veren \(T\) periyodunu bulunuz.</p>
-    <p style="margin-top:8px"><button type="button" class="step-btn primary" onclick="goKguSec('sec-k-labs-quiz','klab-rect-trap');return false">🧪 Bu Soruyu Canlı Lab K1'de \(T\) Sürgüsüyle Dene ▶</button></p>
+    <p><strong>Türkçe:</strong> Her \(T\) saniyede bir ağırlığı \((1)\) olan birim dürtülerden oluşan sonsuz <span class="de-term" data-tr="Dirac dürtü tarağı — eşit T aralıklı sonsuz Dirac dürtüsü serisi.">Dirac-Impulskamm</span> sinyali \(s(t)\) ile tabanı \([-1, +1]\), tepe yüksekliği \(1\) olan birim üçgen darbe \(h(t) = \Lambda(t)\) veriliyor. (a)–(d) şıklarındaki dört farklı \(T\) periyodu için çıkış sinyali \(g(t) = s(t) * h(t)\)'yi belirleyip çiziniz; (e) şıkkında ise tüm zamanlarda sabit \(g(t) = 2\) sonucunu veren \(T\) periyodunu bulunuz.</p>
+    <p style="margin-top:8px"><button type="button" class="step-btn primary" onclick="goKguSec('sec-k-labs-quiz','klab-rect-trap');return false">Bu Soruyu Canlı Lab K1'de \(T\) Sürgüsüyle Dene ▶</button></p>
   </div>
 
   <div class="table-wrap">
@@ -1981,13 +1981,13 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <strong>⚠️ Klausur-Tipp (İki Sinsi Sınav Tuzağı):</strong><br />
+    <strong>Klausur-Tipp (İki Sinsi Sınav Tuzağı):</strong><br />
     1) <strong>c) şıkkında (\(T = 3/2\)) dalganın tabanı sivri veya yuvarlak değildir!</strong> Örtüşme aralığında \(1 - t\) ile \(t - \frac{1}{2}\) toplandığı için \(t\) yok olur ve \(\left[\frac{1}{2}, 1\right]\) aralığında tam yatay, düz bir \(y = \frac{1}{2}\) zemini oluşur.<br />
     2) <strong>"Ortalama değer \(c\) ise çıkış hep sabit \(c\)'dir" yanılgısına düşme!</strong> Örneğin \(T = \frac{3}{4}\) seçersen ortalama \(\bar{g} = \frac{4}{3}\) çıkar, fakat çıkış sabit DEĞİLDİR (dalgalı çıkar)! Bir üçgen tarağının sabit çıkış vermesi için \(T = \frac{1}{k}\) (\(k \in \mathbb{N}\)) tam kesir koşulu gerekir.
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (5 Durumun Tamamında Ortalama Değer &amp; Alan Kontrolü)</div>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (5 Durumun Tamamında Ortalama Değer &amp; Alan Kontrolü)</div>
     <p>Her bir periyotta \(g(t)\) eğrisinin altındaki alan, daima tek bir \(\Lambda(t)\) darbesinin alanına (\(= 1\)) eşit ve ortalama değer \(\bar{g} = \frac{1}{T}\) olmalıdır:<br />
     <strong>a)</strong> \(T = 4 \Rightarrow\) alan \(1\), ortalama \(\frac{1}{4} = 0{,}25\) ✓ &nbsp;|&nbsp;
     <strong>b)</strong> \(T = 2 \Rightarrow\) alan \(\frac{1}{2}\cdot 2\cdot 1 = 1\), ortalama \(\frac{1}{2} = 0{,}5\) ✓ &nbsp;|&nbsp;
@@ -2005,8 +2005,8 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong> <em>Das Signal \(s(t) = e^{j2\pi f_0 t}\) werde in ein System der Impulsantwort \(h(t) = \operatorname{rect}(t)\) eingespeist. Ermitteln Sie einen Ausdruck für Werte von \(f_0\), so dass \(g(t) = s(t) * h(t) = 0\).</em></p>
-    <p><strong>🇹🇷 Türkçe:</strong> \(s(t) = e^{j2\pi f_0 t}\) kompleks üstel giriş sinyali, dürtü yanıtı \(h(t) = \operatorname{rect}(t)\) olan bir LTI (<em>Linear Time-Invariant</em> — doğrusal ve zamanla değişmez) sisteme veriliyor. Çıkış sinyalinin tüm zamanlar için sıfır olmasını (\(g(t) = s(t) * h(t) = 0\)) sağlayan \(f_0\) frekans değerleri için genel bir ifade bulunuz.</p>
+    <p><strong>DE · Orijinal Metin:</strong> <em>Das Signal \(s(t) = e^{j2\pi f_0 t}\) werde in ein System der Impulsantwort \(h(t) = \operatorname{rect}(t)\) eingespeist. Ermitteln Sie einen Ausdruck für Werte von \(f_0\), so dass \(g(t) = s(t) * h(t) = 0\).</em></p>
+    <p><strong>Türkçe:</strong> \(s(t) = e^{j2\pi f_0 t}\) kompleks üstel giriş sinyali, dürtü yanıtı \(h(t) = \operatorname{rect}(t)\) olan bir LTI (<em>Linear Time-Invariant</em> — doğrusal ve zamanla değişmez) sisteme veriliyor. Çıkış sinyalinin tüm zamanlar için sıfır olmasını (\(g(t) = s(t) * h(t) = 0\)) sağlayan \(f_0\) frekans değerleri için genel bir ifade bulunuz.</p>
   </div>
 
   <div class="table-wrap">
@@ -2143,13 +2143,13 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <strong>⚠️ Klausur-Tipp (RWTH Sınavlarında Puan Kaybettiren 2 Klasik Tuzak):</strong><br />
+    <strong>Klausur-Tipp (RWTH Sınavlarında Puan Kaybettiren 2 Klasik Tuzak):</strong><br />
     1) <strong>\(k \neq 0\) şartını unutmak:</strong> Sadece "\(f_0 = k,\; k \in \mathbb{Z}\)" yazan öğrenciler her yıl yarım puan kaybeder! Çünkü \(k = 0\) noktasında \(\frac{\sin(\pi\cdot 0)}{\pi\cdot 0} = \frac{0}{0}\) belirsizliği doğar ve gerçek limit \(1\)'dir, \(0\) değildir.<br />
     2) <strong>\(\operatorname{si}(x)\) ile \(\operatorname{sinc}(x)\) karışıklığı:</strong> RWTH IENT ET3 dersinde \(\operatorname{si}(x) = \frac{\sin(x)}{x}\) kullanılır (içinde \(\pi\) <strong>yoktur</strong>). Bazı uluslararası kitaplarda \(\operatorname{sinc}(x) = \frac{\sin(\pi x)}{\pi x}\) tanımlanır; bu yüzden resmi Lösung S. 27'deki gibi \(\operatorname{si}(\pi f_0) = \operatorname{si}\!\left(\frac{2\pi f_0}{2}\right)\) biçiminde \(\pi\)'yi parantez içinde açıkça yaz!
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (Fiziksel Pencere &amp; Sayısal Doğrulama)</div>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (Fiziksel Pencere &amp; Sayısal Doğrulama)</div>
     <p>\(h(t) = \operatorname{rect}(t)\) genişliği tam \(1\,\text{s}\) olan bir <strong>hareketli ortalama filtresi</strong>dir:<br />
     • <strong>\(f_0 = 1\,\text{Hz}\) (\(k = 1\)):</strong> \(1\,\text{s}\) pencereye \(e^{j2\pi t} = \cos(2\pi t) + j\sin(2\pi t)\) dalgasının <strong>tam \(1\) periyodu</strong> sığar! Pozitif ve negatif yarım dalgaların alanları birebir eşittir: \(\int_{-1/2}^{1/2}\cos(2\pi\tau)\,\mathrm{d}\tau = 0\) ve \(\int_{-1/2}^{1/2}\sin(2\pi\tau)\,\mathrm{d}\tau = 0 \implies g(t) = 0\) ✓!<br />
     • <strong>\(f_0 = \frac{1}{2}\,\text{Hz}\) (tam sayı değil):</strong> \(1\,\text{s}\) pencereye sadece <strong>yarım periyot</strong> (tamamı pozitif bir tepe!) sığar; ortalama \(\operatorname{si}(\frac{\pi}{2}) = \frac{2}{\pi} \approx 0{,}637 \neq 0\) ✓!<br />
@@ -2165,8 +2165,8 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong> <em>Wenn \(s(t) = 0\) für \(|t| > T_1\) und \(h(t) = 0\) für \(|t| > T_2\), dann gilt auch \(g(t) = s(t) * h(t) = 0\) für \(|t| > T_3\). Geben Sie \(T_3\) in Abhängigkeit von \(T_1\) und \(T_2\) an.</em></p>
-    <p><strong>🇹🇷 Türkçe:</strong> İki zaman sınırlı (<span class="de-term" data-tr="Zaman sınırlı — belirli bir sonlu zaman aralığının dışında tamamen sıfır olan sinyal.">zeitbegrenzt</span>) sinyal — kitapçıktaki gösterimle \(s(t)\) ve \(h(t)\) (genel olarak herhangi bir \(s_1(t)\) ve \(s_2(t)\) çifti) — için \(|t| > T_1\) iken \(s(t) = 0\) ve \(|t| > T_2\) iken \(h(t) = 0\) olduğu biliniyor (\(T_1, T_2 \ge 0\)). Bu durumda konvolüsyon sonucu \(g(t) = s(t) * h(t)\) için \(|t| > T_3\) bölgesinde kesinlikle \(g(t) = 0\) olmasını sağlayan \(T_3\) sınırını \(T_1\) ve \(T_2\) cinsinden bulunuz ve adım adım ispatlayınız.</p>
+    <p><strong>DE · Orijinal Metin:</strong> <em>Wenn \(s(t) = 0\) für \(|t| > T_1\) und \(h(t) = 0\) für \(|t| > T_2\), dann gilt auch \(g(t) = s(t) * h(t) = 0\) für \(|t| > T_3\). Geben Sie \(T_3\) in Abhängigkeit von \(T_1\) und \(T_2\) an.</em></p>
+    <p><strong>Türkçe:</strong> İki zaman sınırlı (<span class="de-term" data-tr="Zaman sınırlı — belirli bir sonlu zaman aralığının dışında tamamen sıfır olan sinyal.">zeitbegrenzt</span>) sinyal — kitapçıktaki gösterimle \(s(t)\) ve \(h(t)\) (genel olarak herhangi bir \(s_1(t)\) ve \(s_2(t)\) çifti) — için \(|t| > T_1\) iken \(s(t) = 0\) ve \(|t| > T_2\) iken \(h(t) = 0\) olduğu biliniyor (\(T_1, T_2 \ge 0\)). Bu durumda konvolüsyon sonucu \(g(t) = s(t) * h(t)\) için \(|t| > T_3\) bölgesinde kesinlikle \(g(t) = 0\) olmasını sağlayan \(T_3\) sınırını \(T_1\) ve \(T_2\) cinsinden bulunuz ve adım adım ispatlayınız.</p>
   </div>
 
   <div class="table-wrap">
@@ -2335,13 +2335,13 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <strong>⚠️ Klausur-Tipp (İki Önemli Kavram Tuzağı):</strong><br />
+    <strong>Klausur-Tipp (İki Önemli Kavram Tuzağı):</strong><br />
     1) <strong>Çarpma değil, konvolüsyon!</strong> Eğer \(s(t)\cdot h(t)\) <em>cebirsel çarpımı</em> sorulsaydı sonuç yalnız ortak kesişim bölgesinde yaşardı (\(|t| \le \min(T_1, T_2)\)). Oysa <em>konvolüsyon</em> \(s(t)*h(t)\) iki sinyali birbirinin üzerinden kaydırarak <strong>genişletir</strong>: destek yarı genişlikleri <strong>toplanır</strong> (\(T_3 = T_1 + T_2\))!<br />
     2) <strong>"İçeride hiç sıfır olmaz" anlamına gelmez:</strong> Teorem yalnızca \(|t| > T_1 + T_2\) dışında <em>kesin sıfır</em> garantisi verir. Örneğin Aufgabe 1.6c(i)'de destek \([1, 5]\) iken tam ortada \(g(3) = 0\) noktası da çıkmıştı — yani içeride sıfır geçişleri olabilir, ama dışarıda asla değer çıkamaz!
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (Önceki Görevlerle Çapraz Doğrulama)</div>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (Önceki Görevlerle Çapraz Doğrulama)</div>
     <p>Bulduğumuz \(T_3 = T_1 + T_2\) yasasını Kapitel 1'de çözdüğümüz tüm önceki görevlerle test edelim:<br />
     • <strong>\(\operatorname{rect}(t) * \operatorname{rect}(t) = \Lambda(t)\):</strong> \(T_1 = \frac{1}{2},\; T_2 = \frac{1}{2} \implies T_3 = \frac{1}{2} + \frac{1}{2} = 1\) (üçgenin desteği \([-1, +1]\)) ✓!<br />
     • <strong>Aufgabe 1.8 (\(\operatorname{rect}(t) * \operatorname{rect}(t/\alpha)\)):</strong> \(T_1 = \frac{1}{2},\; T_2 = \frac{\alpha}{2} \implies T_3 = \frac{1+\alpha}{2}\) (yamuğun alt taban uçları \(\pm\frac{1+\alpha}{2}\)) ✓!<br />
@@ -2357,14 +2357,14 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong> <em>Zeigen Sie die Gültigkeit der folgenden Beziehungen:</em></p>
+    <p><strong>DE · Orijinal Metin:</strong> <em>Zeigen Sie die Gültigkeit der folgenden Beziehungen:</em></p>
     <ul>
       <li><strong>a)</strong> \(g(t) = s(t) * h(t) = s'(t) * h_{\varepsilon}(t)\)</li>
       <li><strong>b)</strong> \(g(t) = s'(t) * h(t) = s(t) * h'(t)\)</li>
       <li><strong>c)</strong> \(g(t) = \left[\int_{-\infty}^{t} s(\tau)\,\mathrm{d}\tau\right] * h'(t) = \int_{-\infty}^{t} \left[s'(\tau) * h(\tau)\right]\,\mathrm{d}\tau = s'(t) * \int_{-\infty}^{t} h(\tau)\,\mathrm{d}\tau\)</li>
     </ul>
     <p><em>Sind die Regeln der <span class="de-term" data-tr="Türev alma işlemi.">Differentiation</span> und <span class="de-term" data-tr="İntegral alma işlemi.">Integration</span> eines algebraischen Produkts, d.h. \(s(t) \cdot h(t)\), (z.B. die <span class="de-term" data-tr="Çarpım kuralı — iki fonksiyonun normal çarpımının türevi: (s·h)' = s'·h + s·h'.">Produktregel</span>) auf das <span class="de-term" data-tr="Konvolüsyon çarpımı — s(t) * h(t) işlemi.">Faltungsprodukt</span> \(s(t) * h(t)\) anwendbar?</em></p>
-    <p><strong>🇹🇷 Türkçe:</strong> (a), (b) ve (c) şıklarındaki üç konvolüsyon özdeşliğinin geçerliliğini adım adım ispatlayınız. Ardından cebirsel çarpımın (\(s(t)\cdot h(t)\)) türev ve integral kurallarının (örneğin çarpım kuralının) konvolüsyon işlemine (\(s(t) * h(t)\)) uygulanıp uygulanamayacağını gerekçesiyle açıklayınız.</p>
+    <p><strong>Türkçe:</strong> (a), (b) ve (c) şıklarındaki üç konvolüsyon özdeşliğinin geçerliliğini adım adım ispatlayınız. Ardından cebirsel çarpımın (\(s(t)\cdot h(t)\)) türev ve integral kurallarının (örneğin çarpım kuralının) konvolüsyon işlemine (\(s(t) * h(t)\)) uygulanıp uygulanamayacağını gerekçesiyle açıklayınız.</p>
   </div>
 
   <div class="table-wrap">
@@ -2492,13 +2492,13 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <strong>⚠️ Klausur-Tipp (Sınavda Hayati Uyarılar):</strong><br />
+    <strong>Klausur-Tipp (Sınavda Hayati Uyarılar):</strong><br />
     1) Konvolüsyonun türevini alırken <strong>asla</strong> \((s * h)' = s'*h + s*h'\) yazma — iki terimi toplarsan doğru cevabın tam iki katını bulursun!<br />
     2) \(s(t)\)'nin sıçrama (süreksizlik) noktaları varsa \(s'(t)\) türevini alırken o sıçramalardaki <strong>Dirac dürtülerini</strong> eklemeyi unutma! Örneğin \(\operatorname{rect}(t)\)'nin türevi \(0\) değildir; \(\delta\!\left(t+\frac{1}{2}\right) - \delta\!\left(t-\frac{1}{2}\right)\)'dir!
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (a, b, c Şıklarının Somut Fonksiyonla Testi)</div>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (a, b, c Şıklarının Somut Fonksiyonla Testi)</div>
     <p>\(s(t) = \operatorname{rect}(t)\) ve \(h(t) = \operatorname{rect}(t)\) seçelim (\((s * h)(t) = \Lambda(t)\)):<br />
     • <strong>a) Testi (\(s' * h_{\varepsilon}\)):</strong> \(s'(t) = \delta\!\left(t + \frac{1}{2}\right) - \delta\!\left(t - \frac{1}{2}\right)\). \(h_{\varepsilon}(t) = \int_{-\infty}^{t}\operatorname{rect}(\tau)\,\mathrm{d}\tau\) ise \(-\frac{1}{2}\)'den \(+\frac{1}{2}\)'ye \(0\)'dan \(1\)'e çıkan rampa, sonrası sabit \(1\)'dir. \(h_{\varepsilon}\!\left(t + \frac{1}{2}\right) - h_{\varepsilon}\!\left(t - \frac{1}{2}\right)\) farkı \([-1, 0]\)'da \(0 \to 1\) çıkar, \([0, 1]\)'de \(1 \to 0\) iner, sonrası \(1 - 1 = 0\) olur \(\implies\) tam \(\Lambda(t)\) ✓!<br />
     • <strong>b) Testi (\(s' * h = s * h'\)):</strong> Her iki taraf da \(\operatorname{rect}\!\left(t + \frac{1}{2}\right) - \operatorname{rect}\!\left(t - \frac{1}{2}\right) = \Lambda'(t)\) verir ✓!<br />
@@ -2509,7 +2509,7 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
 <!-- ==================== PRATİK KT-4 ==================== -->
 <div class="practice-card" id="pk-4">
   <div class="practice-head">
-    <div class="practice-title">✍️ Sana Özel Özgün Alıştırma — KT-4 (Yamuk, Impulskamm, Kompleks Üstel, Destek Genişliği &amp; Türev Kuralı)</div>
+    <div class="practice-title">Sana Özel Özgün Alıştırma — KT-4 (Yamuk, Impulskamm, Kompleks Üstel, Destek Genişliği &amp; Türev Kuralı)</div>
     <span class="badge purple">1'e 1 Pratik</span>
   </div>
   <p>Kapitel 1'in tüm konvolüsyon becerilerini (Aufgabe 1.8, 1.10, 1.12, 1.13 ve 1.14) tek bir sınav tadındaki dört parçalı problemde kendin dene; takılırsan kademeli ipuçlarını aç:</p>
@@ -2524,9 +2524,9 @@ window.KGU_SECTIONS['sec-k-kap1'] = String.raw`
     <li><strong>İntegralsiz Türev Aktarım Kuralı:</strong> \(y(t) = \operatorname{rect}(t) * \left[e^{-2t}\varepsilon(t)\right]\) çıkışının türevi \(y'(t)\)'yi <strong>hiç integral almadan</strong> yalnız türev aktarım kuralı \((s * h)' = s' * h\) yardımıyla bulunuz!</li>
   </ol>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Formül &amp; Ara Kontrol Değerleri</button>
-    <button type="button" class="hint-btn" data-hint="3">🔓 İpucu 3: Adım Adım Tam Çözümü Göster</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Formül &amp; Ara Kontrol Değerleri</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Adım Adım Tam Çözümü Göster</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">
     <p><strong>(1)</strong> \(\operatorname{rect}\!\left(\frac{t}{D}\right)\) darbesi \([-\frac{D}{2}, +\frac{D}{2}]\) aralığında yaşar (genişlik \(D\)); önce \(T_1\) ve \(T_2\)'yi oku ve \(s_1\)'in önündeki \(2\) yükseklik çarpanını unutma!<br />

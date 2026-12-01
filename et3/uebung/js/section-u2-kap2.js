@@ -7,10 +7,10 @@ window.UEBUNG_SECTIONS = window.UEBUNG_SECTIONS || {};
 window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">📘 Kapitel 2 • Aufgabe 2.1 – 2.11</span>
-    <span class="hero-tag">📄 PDF s. 10–14 &amp; 47–53 (Kitap S. 4–8 &amp; 41–47)</span>
-    <span class="hero-tag">🎯 6 Soru Tipi (ST 6 – ST 11) + 6 Özgün Pratik</span>
-    <span class="hero-tag">🧠 Sıfır Ön Bilgi • Sıfır Atlanan Adım</span>
+    <span class="hero-tag">Kapitel 2 • Aufgabe 2.1 – 2.11</span>
+    <span class="hero-tag">PDF s. 10–14 &amp; 47–53 (Kitap S. 4–8 &amp; 41–47)</span>
+    <span class="hero-tag">6 Soru Tipi (ST 6 – ST 11) + 6 Özgün Pratik</span>
+    <span class="hero-tag">Sıfır Ön Bilgi • Sıfır Atlanan Adım</span>
   </div>
   <h1>Kapitel 2 Übung: Laplace-Transformation, Pol-Nullstellen, PBZ &amp; Aktif OpAmp Filtreleri</h1>
   <p>Bu bölümde <span class="de-term" data-tr="İki yanlı Laplace dönüşümü: Zaman alanındaki s(t) sinyalini kompleks frekans p = σ + j2πf alanına taşıyan integral dönüşümü">Laplace-Transformation</span> tanımından başlayarak <span class="de-term" data-tr="Yakınsama Bölgesi (Region of Convergence): Laplace integralinin sonlu değere yakınsadığı kompleks p bölgesi">Konvergenzbereich (KB)</span> kurallarını, <strong>Aufgabe 2.4’ün tüm 16 şıkkını (a–p)</strong>, çoklu kutuplu <span class="de-term" data-tr="Basit kesirlere ayırma: Rasyonel bir fonksiyonu ters dönüşümü tablodan okunabilen temel kesirlerin toplamına ayırma tekniği">Partialbruchzerlegung (PBZ)</span> yöntemini, anahtarlanmış RL/RLC devrelerini, blok diyagram cebirini ve <strong>Aufgabe 2.10 (a–f) + 2.11</strong> aktif işlemsel yükselteç filtrelerini tek bir cebirsel adım dahi atlamadan çözüyoruz.</p>
@@ -18,24 +18,24 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
 
 <!-- HIZLI GEZİNME ÇUBUĞU -->
 <div class="sub-jump">
-  <a href="#kap2-temel">🧭 Temel &amp; Sözlük</a>
+  <a href="#kap2-temel">Temel &amp; Sözlük</a>
   <a href="#a2-1">2.1 (a–e)</a>
   <a href="#a2-2">2.2</a>
   <a href="#a2-3">2.3 (a–c)</a>
-  <a href="#p2-6">🧩 Pratik 6</a>
+  <a href="#p2-6">Pratik 6</a>
   <a href="#a2-4">2.4 (a–p • 16 şık)</a>
-  <a href="#p2-7">🧩 Pratik 7</a>
+  <a href="#p2-7">Pratik 7</a>
   <a href="#a2-5">2.5</a>
   <a href="#a2-6">2.6</a>
-  <a href="#p2-8">🧩 Pratik 8</a>
+  <a href="#p2-8">Pratik 8</a>
   <a href="#a2-7">2.7 (a–d)</a>
   <a href="#a2-8">2.8 (a–b)</a>
-  <a href="#p2-9">🧩 Pratik 9</a>
+  <a href="#p2-9">Pratik 9</a>
   <a href="#a2-9">2.9 (a–c)</a>
-  <a href="#p2-10">🧩 Pratik 10</a>
+  <a href="#p2-10">Pratik 10</a>
   <a href="#a2-10">2.10 (a–f • 6 filtre)</a>
   <a href="#a2-11">2.11 (MFB 11 denklem)</a>
-  <a href="#p2-11">🧩 Pratik 11</a>
+  <a href="#p2-11">Pratik 11</a>
 </div>
 
 <!-- =========================================================================
@@ -44,13 +44,13 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
 <div class="card" id="kap2-temel">
   <div class="card-header">
     <div>
-      <div class="card-title">🧭 Sıfır Ön Bilgi Başlangıç Paketi: Laplace Neden Var, Semboller &amp; Zihin Haritası</div>
+      <div class="card-title">Sıfır Ön Bilgi Başlangıç Paketi: Laplace Neden Var, Semboller &amp; Zihin Haritası</div>
     </div>
     <span class="slide-badge">Kapitel 2 Hazırlık • Skript (2.6)</span>
   </div>
 
   <div class="intuition-box">
-    <strong>🧠 Gündelik Benzetmeyle Laplace Dönüşümü:</strong>
+    <strong>Gündelik Benzetmeyle Laplace Dönüşümü:</strong>
     Bir sinyali analiz ederken <span class="de-term" data-tr="Fourier dönüşümü: Bir sinyali saf sinüs ve kosinüs (sönümsüz salınım) bileşenlerine ayıran dönüşüm">Fourier-Transformation</span> sadece hiç sönmeyen saf salınımları (\(e^{j2\pi f t}\)) kullanır; bu yüzden zamanla büyüyen (ör. \(e^{2t}\varepsilon(t)\)) veya hiç sönmeyen (ör. \(\sin(t)\varepsilon(t)\)) sinyallerin integrali sonsuza kaçar. <strong>Laplace dönüşümü</strong> bunu bir <em>fren mekanizması</em> ekleyerek çözer: sinyali \(e^{-pt} = e^{-\sigma t}\cdot e^{-j2\pi f t}\) ile çarparız. Burada gerçel kısım \(\sigma = \operatorname{Re}\{p\}\) sinyalin büyümesini bastıran ayarlanabilir bir sönüm frenidir! Bu frenin integrali sonlu tutmayı başardığı tüm \(p\) değerlerinin kümesine <strong>Konvergenzbereich (KB / ROC)</strong> denir. Üstelik kompleks üstel sayının salınım kısmının mutlak değeri daima \(|e^{-j2\pi f t}| = 1\) olduğundan yakınsama <strong>sadece \(\sigma = \operatorname{Re}\{p\}\) değerine bağlıdır</strong> — sanal kısım \(\operatorname{Im}\{p\}\) yakınsamayı hiç etkilemez!
   </div>
 
@@ -61,7 +61,7 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <strong>🚨 RWTH Aachen IENT Altın Notasyon Kuralı (Klausur-Tipp):</strong>
+    <strong>RWTH Aachen IENT Altın Notasyon Kuralı (Klausur-Tipp):</strong>
     Ders kitaplarının çoğunda Laplace değişkeni olarak \(s\) harfi kullanılır; ancak <strong>RWTH IENT</strong> (Prof. Raake / Prof. Ohm) derslerinde \(s(t)\) her zaman giriş sinyalini (<span class="de-term" data-tr="Gönderilen/giriş sinyali">Sendesignal</span>), \(g(t)\) çıkış sinyalini (<span class="de-term" data-tr="Sistem çıkış sinyali">Ausgangssignal</span>), \(\varepsilon(t)\) ise birim basamak fonksiyonunu (<span class="de-term" data-tr="Birim basamak fonksiyonu: t ≥ 0 için 1, t < 0 için 0">Sprungfunktion</span>) gösterir. Bu yüzden <strong>Laplace değişkeni DAİMA \(p = \sigma + j2\pi f\)</strong> yazılır! Sınavda \(p\) yerine \(s\) yazmak ciddi karışıklığa yol açar.
   </div>
 
@@ -175,7 +175,7 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
      SORU TİPİ 6: İNTEGRALDEN LAPLACE & KB + KUTUP İPTALİ (AUFGABE 2.1 – 2.3)
      ========================================================================= -->
 <div class="rezept-box">
-  <div class="rezept-title">🧪 Soru Tipi 6 — Çözüm Tarifi (Rezept): İntegralden Laplace, KB/ROC &amp; Kutup İptali (Aufgabe 2.1, 2.2, 2.3)</div>
+  <div class="rezept-title">Soru Tipi 6 — Çözüm Tarifi (Rezept): İntegralden Laplace, KB/ROC &amp; Kutup İptali (Aufgabe 2.1, 2.2, 2.3)</div>
   <p><strong>Sınavda nasıl tanırsın?</strong> Sana \(s(t)\) zaman fonksiyonu verip <em>"Berechnen Sie \(S(p)\) und ermitteln Sie den Konvergenzbereich"</em> deniyorsa veya iki sinyalin toplamının KB’si (\(\mathcal{R}_1 \cap \mathcal{R}_2\) vs. genişleyen KB) soruluyorsa bu ST 6’dır.</p>
   <ol>
     <li><strong>Sınırları belirle:</strong> \(\varepsilon(t-T)\) varsa integral \(T\)’den \(+\infty\)’a; \(\varepsilon(-t)\) varsa \(-\infty\)’dan \(0\)’a; hiçbir basamak yoksa \((-\infty, 0]\) ve \([0, +\infty)\) olarak ikiye bölünür.</li>
@@ -281,7 +281,7 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık &amp; Sayısal Kontrol (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık &amp; Sayısal Kontrol (Plausibilitätsprüfung)</div>
     <p><strong>Şık e) işaret testi:</strong> \(t < 0\) bölgesinde \(\sinh(2t) < 0\) (negatif!) ve \(e^{-pt} > 0\) (gerçel \(p\) için) olduğundan integral <strong>kesinlikle negatif</strong> çıkmalıdır. KB içinden \(p = -3\) (\(< -2\)) seçip formülde yerine koyalım: \(S(-3) = \frac{2}{4 - (-3)^2} = \frac{2}{4 - 9} = -\frac{2}{5} < 0\)! İşaret tam tutuyor! • <strong>Şık c) sınır testi:</strong> \(T = 0\) alırsak \(s(t)=e^{2t}\varepsilon(t)\) olur ve formülümüz \(\frac{e^0}{p-2} = \frac{1}{p-2}\) (\(\operatorname{Re}\{p\}>2\)) standart tablo sonucunu verir.</p>
   </div>
 </div>
@@ -458,7 +458,7 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
 <!-- ÖZGÜN PRATİK SORUSU 6 -->
 <div class="practice-card" id="p2-6">
   <div class="practice-head">
-    <div class="practice-title">🧩 Özgün Pratik Sorusu 6 (Soru Tipi 6 — İntegralden LT/KB &amp; Kutup İptali)</div>
+    <div class="practice-title">Özgün Pratik Sorusu 6 (Soru Tipi 6 — İntegralden LT/KB &amp; Kutup İptali)</div>
     <span class="badge purple">1'e 1 Sınav Pratiği</span>
   </div>
   <p><strong>Bölüm A:</strong> İntegral tanımı (2.6) üzerinden aşağıdaki iki sinyalin Laplace dönüşümünü ve KB’sini hesaplayınız:</p>
@@ -466,9 +466,9 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
   <p><strong>Bölüm B:</strong> İki sağ yanlı sinyalin Laplace dönüşümleri \(X_1(p) = \frac{3p + 10}{(p+2)(p+4)}\) ve \(X_2(p) = \frac{p - 4}{(p+2)(p+5)}\) olarak verilmiştir. \(X_1(p)\), \(X_2(p)\) ve \(X_1(p) + X_2(p)\)’nin kutuplarını, toplamın sıfır noktasını ve genişleyen KB’sini belirleyiniz.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">🛠️ İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔍 İpucu 3: Ara Kontrol Değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1"><strong>İpucu 1:</strong> (i)’de \(\varepsilon(t-2)\) integrali \(t=2\)’den \(+\infty\)’a başlatır. (ii)’de \(\cosh(3t) = \frac{e^{3t}+e^{-3t}}{2}\) yaz ve \(\varepsilon(-t)\) nedeniyle integrali \(-\infty\)’dan \(0\)’a al. Bölüm B’de önce \(X_1(p)\) ve \(X_2(p)\)’ye ayrı ayrı kapatma yöntemiyle PBZ uygula.</div>
   <div class="hint-panel" data-hint-panel="2"><strong>İpucu 2:</strong> (ii)’de iki terimin yakınsama koşulları \(\operatorname{Re}\{p\} < 3\) ve \(\operatorname{Re}\{p\} < -3\) çıkar; kesişimlerini al! Bölüm B’de \(p = -2\) kutbunun \(X_1\)’deki ve \(X_2\)’deki kalıntılarını karşılaştır.</div>
@@ -503,7 +503,7 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
      SORU TİPİ 7: PN-DİYAGRAM + 4 KB KURALI + STABİLİTE + h(t) (AUFGABE 2.4 a–p)
      ========================================================================= -->
 <div class="rezept-box">
-  <div class="rezept-title">🧪 Soru Tipi 7 — Çözüm Tarifi (Rezept): Pol-Nullstellen-Diagramm, KB Geçerliliği, BIBO &amp; h(t) (Aufgabe 2.4 a–p)</div>
+  <div class="rezept-title">Soru Tipi 7 — Çözüm Tarifi (Rezept): Pol-Nullstellen-Diagramm, KB Geçerliliği, BIBO &amp; h(t) (Aufgabe 2.4 a–p)</div>
   <p><strong>Sınavda nasıl tanırsın?</strong> Kompleks \(p\)-düzleminde çarpılar (\(\times\) = kutup), daireler (\(\circ\) = sıfır) ve taranmış bir KB verilip <em>"Richtig oder falsch? Stabil? Geben Sie \(H(p)\) und \(h(t)\) an"</em> soruluyorsa bu ST 7’dir.</p>
   <ol>
     <li><strong>4 Altın Geçerlilik Testi (gerçel \(h(t)\) için):</strong>
@@ -550,22 +550,22 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
         </tr>
       </thead>
       <tbody>
-        <tr><td><strong>a)</strong></td><td>P: \(0, -2, -3\) • N: \(+2\)</td><td>\(\operatorname{Re}\{p\} > 0\)</td><td>✅ Doğru</td><td>❌ Kararsız</td><td>Sağ yanlı (nedensel); \(p=0\) kutbu sınırda</td></tr>
-        <tr><td><strong>b)</strong></td><td>P: \(0, -2, -3\) • N: \(+2\)</td><td>\(\operatorname{Re}\{p\} < -3\)</td><td>✅ Doğru</td><td>❌ Kararsız</td><td>Sol yanlı (anti-nedensel); \(\operatorname{Re}=0 \notin \text{KB}\)</td></tr>
-        <tr><td><strong>c)</strong></td><td>P: \(0, -2, -3\) • N: \(+2\)</td><td>\(-3 < \operatorname{Re}\{p\} < -2\)</td><td>✅ Doğru</td><td>❌ Kararsız</td><td>Çift yanlı; \(\operatorname{Re}=0 \notin \text{KB}\)</td></tr>
-        <tr><td><strong>d)</strong></td><td>P: \(0, -2, -3\) • N: \(+2\)</td><td>\(-2 < \operatorname{Re}\{p\} < 0\)</td><td>✅ Doğru</td><td>❌ Kararsız</td><td>Çift yanlı; \(p=0\) sınırda (\(\operatorname{Re}=0 \notin \text{KB}\))</td></tr>
-        <tr><td><strong>e)</strong></td><td>P: \(0, -2, -3\) • N: \(+2\)</td><td>\(0 < \operatorname{Re}\{p\} < 2\)</td><td>🚫 Yanlış</td><td>— Tanımsız</td><td>Sıfır (\(p=+2\)) KB’yi sınırlayamaz! (Kural 3)</td></tr>
-        <tr><td><strong>f)</strong></td><td>P: \(0, -2, -3\) • N: \(+2\)</td><td>\(-3 < \operatorname{Re}\{p\} < 0\)</td><td>🚫 Yanlış</td><td>— Tanımsız</td><td>\(p=-2\) kutbu KB’nin <em>içinde</em>! (Kural 1)</td></tr>
-        <tr><td><strong>g)</strong></td><td>P: \(0, -2, -3\) • N: \(+2\)</td><td>\(\operatorname{Re}<-3 \cup (-2<\operatorname{Re}<0)\)</td><td>🚫 Yanlış</td><td>— Tanımsız</td><td>KB iki kopuk parça (delikli)! (Kural 2)</td></tr>
-        <tr><td><strong>h)</strong></td><td>P: \(0, -2, -3\) • N: \(+2\)</td><td>\(\operatorname{Re}\{p\} > -2\)</td><td>🚫 Yanlış</td><td>— Tanımsız</td><td>\(p=0\) kutbu KB’nin <em>içinde</em>! (Kural 1)</td></tr>
-        <tr><td><strong>i)</strong></td><td>P: \(-1, \pm j2\) • N: \(+2\)</td><td>\(-1 < \operatorname{Re}\{p\} < 0\)</td><td>✅ Doğru</td><td>❌ Kararsız</td><td>Çift yanlı; \(\pm j2\) kutupları sanal eksende</td></tr>
-        <tr><td><strong>j)</strong></td><td>P: \(+1, -2\pm j\) • N: \(0\)</td><td>\(\operatorname{Re}\{p\} > 1\)</td><td>✅ Doğru</td><td>❌ Kararsız</td><td>Sağ yanlı (nedensel); \(\operatorname{Re}=0 \notin \text{KB}\)</td></tr>
-        <tr><td><strong>k)</strong></td><td>P: \(-2\pm j, \mathbf{+2+j}\) • N: \(-1\)</td><td>\(\operatorname{Re}\{p\} < -2\)</td><td>🚫 Yanlış</td><td>— Tanımsız</td><td>\(+2+j\) eşleniği (\(+2-j\)) eksik! (Kural 4)</td></tr>
-        <tr><td><strong>l)</strong></td><td>P: \(0, \pm j2\) • N: \(-2\)</td><td>\(-2 < \operatorname{Re}\{p\} < 0\)</td><td>🚫 Yanlış</td><td>— Tanımsız</td><td>Sıfır (\(p=-2\)) KB’yi sınırlayamaz! (Kural 3)</td></tr>
-        <tr><td><strong>m)</strong></td><td>P: \(0\) (3-katlı) • N: \(2, -2\pm j2\)</td><td>\(\operatorname{Re}\{p\} > 0\)</td><td>✅ Doğru</td><td>❌ Kararsız</td><td>Sağ yanlı; \(0\)’da 3-katlı kutup (\(\delta, \varepsilon, t^2\))</td></tr>
-        <tr><td><strong>n)</strong></td><td>P: \(-2, +2\) • N: yok</td><td>\(\operatorname{Re}<-2 \cup \operatorname{Re}>2\)</td><td>🚫 Yanlış</td><td>— Tanımsız</td><td>KB iki kopuk yarı düzlem! (Kural 2)</td></tr>
-        <tr><td><strong>o)</strong></td><td>P: \(2\pm j2, -2\pm j\) • N: \(0\) (2-katlı)</td><td>\(-2 < \operatorname{Re}\{p\} < 2\)</td><td>✅ Doğru</td><td>✅ <strong>KARARLI!</strong></td><td>Çift yanlı; <strong>2.4’teki TEK kararlı sistem!</strong></td></tr>
-        <tr><td><strong>p)</strong></td><td>P: \(0\) (4-katlı) • N: \(\pm 2\pm j2\)</td><td>\(-2 < \operatorname{Re}\{p\} < 2\)</td><td>🚫 Yanlış</td><td>— Tanımsız</td><td>Hem 4-katlı kutup içeride (K1) hem sıfır sınırı (K3)!</td></tr>
+        <tr><td><strong>a)</strong></td><td>P: \(0, -2, -3\) • N: \(+2\)</td><td>\(\operatorname{Re}\{p\} > 0\)</td><td>✓ Doğru</td><td>✗ Kararsız</td><td>Sağ yanlı (nedensel); \(p=0\) kutbu sınırda</td></tr>
+        <tr><td><strong>b)</strong></td><td>P: \(0, -2, -3\) • N: \(+2\)</td><td>\(\operatorname{Re}\{p\} < -3\)</td><td>✓ Doğru</td><td>✗ Kararsız</td><td>Sol yanlı (anti-nedensel); \(\operatorname{Re}=0 \notin \text{KB}\)</td></tr>
+        <tr><td><strong>c)</strong></td><td>P: \(0, -2, -3\) • N: \(+2\)</td><td>\(-3 < \operatorname{Re}\{p\} < -2\)</td><td>✓ Doğru</td><td>✗ Kararsız</td><td>Çift yanlı; \(\operatorname{Re}=0 \notin \text{KB}\)</td></tr>
+        <tr><td><strong>d)</strong></td><td>P: \(0, -2, -3\) • N: \(+2\)</td><td>\(-2 < \operatorname{Re}\{p\} < 0\)</td><td>✓ Doğru</td><td>✗ Kararsız</td><td>Çift yanlı; \(p=0\) sınırda (\(\operatorname{Re}=0 \notin \text{KB}\))</td></tr>
+        <tr><td><strong>e)</strong></td><td>P: \(0, -2, -3\) • N: \(+2\)</td><td>\(0 < \operatorname{Re}\{p\} < 2\)</td><td>✗ Yanlış</td><td>— Tanımsız</td><td>Sıfır (\(p=+2\)) KB’yi sınırlayamaz! (Kural 3)</td></tr>
+        <tr><td><strong>f)</strong></td><td>P: \(0, -2, -3\) • N: \(+2\)</td><td>\(-3 < \operatorname{Re}\{p\} < 0\)</td><td>✗ Yanlış</td><td>— Tanımsız</td><td>\(p=-2\) kutbu KB’nin <em>içinde</em>! (Kural 1)</td></tr>
+        <tr><td><strong>g)</strong></td><td>P: \(0, -2, -3\) • N: \(+2\)</td><td>\(\operatorname{Re}<-3 \cup (-2<\operatorname{Re}<0)\)</td><td>✗ Yanlış</td><td>— Tanımsız</td><td>KB iki kopuk parça (delikli)! (Kural 2)</td></tr>
+        <tr><td><strong>h)</strong></td><td>P: \(0, -2, -3\) • N: \(+2\)</td><td>\(\operatorname{Re}\{p\} > -2\)</td><td>✗ Yanlış</td><td>— Tanımsız</td><td>\(p=0\) kutbu KB’nin <em>içinde</em>! (Kural 1)</td></tr>
+        <tr><td><strong>i)</strong></td><td>P: \(-1, \pm j2\) • N: \(+2\)</td><td>\(-1 < \operatorname{Re}\{p\} < 0\)</td><td>✓ Doğru</td><td>✗ Kararsız</td><td>Çift yanlı; \(\pm j2\) kutupları sanal eksende</td></tr>
+        <tr><td><strong>j)</strong></td><td>P: \(+1, -2\pm j\) • N: \(0\)</td><td>\(\operatorname{Re}\{p\} > 1\)</td><td>✓ Doğru</td><td>✗ Kararsız</td><td>Sağ yanlı (nedensel); \(\operatorname{Re}=0 \notin \text{KB}\)</td></tr>
+        <tr><td><strong>k)</strong></td><td>P: \(-2\pm j, \mathbf{+2+j}\) • N: \(-1\)</td><td>\(\operatorname{Re}\{p\} < -2\)</td><td>✗ Yanlış</td><td>— Tanımsız</td><td>\(+2+j\) eşleniği (\(+2-j\)) eksik! (Kural 4)</td></tr>
+        <tr><td><strong>l)</strong></td><td>P: \(0, \pm j2\) • N: \(-2\)</td><td>\(-2 < \operatorname{Re}\{p\} < 0\)</td><td>✗ Yanlış</td><td>— Tanımsız</td><td>Sıfır (\(p=-2\)) KB’yi sınırlayamaz! (Kural 3)</td></tr>
+        <tr><td><strong>m)</strong></td><td>P: \(0\) (3-katlı) • N: \(2, -2\pm j2\)</td><td>\(\operatorname{Re}\{p\} > 0\)</td><td>✓ Doğru</td><td>✗ Kararsız</td><td>Sağ yanlı; \(0\)’da 3-katlı kutup (\(\delta, \varepsilon, t^2\))</td></tr>
+        <tr><td><strong>n)</strong></td><td>P: \(-2, +2\) • N: yok</td><td>\(\operatorname{Re}<-2 \cup \operatorname{Re}>2\)</td><td>✗ Yanlış</td><td>— Tanımsız</td><td>KB iki kopuk yarı düzlem! (Kural 2)</td></tr>
+        <tr><td><strong>o)</strong></td><td>P: \(2\pm j2, -2\pm j\) • N: \(0\) (2-katlı)</td><td>\(-2 < \operatorname{Re}\{p\} < 2\)</td><td>✓ Doğru</td><td>✓ <strong>KARARLI!</strong></td><td>Çift yanlı; <strong>2.4’teki TEK kararlı sistem!</strong></td></tr>
+        <tr><td><strong>p)</strong></td><td>P: \(0\) (4-katlı) • N: \(\pm 2\pm j2\)</td><td>\(-2 < \operatorname{Re}\{p\} < 2\)</td><td>✗ Yanlış</td><td>— Tanımsız</td><td>Hem 4-katlı kutup içeride (K1) hem sıfır sınırı (K3)!</td></tr>
       </tbody>
     </table>
   </div>
@@ -640,7 +640,7 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
     <svg viewBox="0 0 800 184" width="780" height="180" xmlns="http://www.w3.org/2000/svg">
       <!-- e) 0 < Re < 2 (invalid: zero bound) -->
       <rect x="6" y="6" width="190" height="172" rx="8" fill="var(--surface-alt)" stroke="var(--accent-red)" stroke-width="1.4"/>
-      <text x="101" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-red)">e) 🚫 YANLIŞ (Sıfır sınırı!)</text>
+      <text x="101" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-red)">e) YANLIŞ (Sıfır sınırı!)</text>
       <rect x="126" y="34" width="52" height="132" fill="url(#u2-h-err)"/>
       <line x1="18" y1="104" x2="188" y2="104" stroke="var(--text-muted)" stroke-width="1.2"/>
       <line x1="126" y1="32" x2="126" y2="168" stroke="var(--text-muted)" stroke-width="1.2"/>
@@ -650,7 +650,7 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
 
       <!-- f) -3 < Re < 0 (invalid: pole -2 inside) -->
       <rect x="204" y="6" width="190" height="172" rx="8" fill="var(--surface-alt)" stroke="var(--accent-red)" stroke-width="1.4"/>
-      <text x="299" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-red)">f) 🚫 YANLIŞ (Kutup içeride!)</text>
+      <text x="299" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-red)">f) YANLIŞ (Kutup içeride!)</text>
       <rect x="246" y="34" width="78" height="132" fill="url(#u2-h-err)"/>
       <line x1="216" y1="104" x2="386" y2="104" stroke="var(--text-muted)" stroke-width="1.2"/>
       <line x1="324" y1="32" x2="324" y2="168" stroke="var(--text-muted)" stroke-width="1.2"/>
@@ -661,7 +661,7 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
 
       <!-- g) disconnected -->
       <rect x="402" y="6" width="190" height="172" rx="8" fill="var(--surface-alt)" stroke="var(--accent-red)" stroke-width="1.4"/>
-      <text x="497" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-red)">g) 🚫 YANLIŞ (Kopuk/Delikli!)</text>
+      <text x="497" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-red)">g) YANLIŞ (Kopuk/Delikli!)</text>
       <rect x="414" y="34" width="30" height="132" fill="url(#u2-h-err)"/>
       <rect x="470" y="34" width="52" height="132" fill="url(#u2-h-err)"/>
       <line x1="414" y1="104" x2="584" y2="104" stroke="var(--text-muted)" stroke-width="1.2"/>
@@ -672,7 +672,7 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
 
       <!-- h) Re > -2 (invalid: pole 0 inside) -->
       <rect x="600" y="6" width="190" height="172" rx="8" fill="var(--surface-alt)" stroke="var(--accent-red)" stroke-width="1.4"/>
-      <text x="695" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-red)">h) 🚫 YANLIŞ (0 kutbu içeride!)</text>
+      <text x="695" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-red)">h) YANLIŞ (0 kutbu içeride!)</text>
       <rect x="668" y="34" width="114" height="132" fill="url(#u2-h-err)"/>
       <line x1="612" y1="104" x2="782" y2="104" stroke="var(--text-muted)" stroke-width="1.2"/>
       <line x1="720" y1="32" x2="720" y2="168" stroke="var(--text-muted)" stroke-width="1.2"/>
@@ -714,7 +714,7 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
 
       <!-- k) asymmetric pole +2+j -->
       <rect x="402" y="6" width="190" height="172" rx="8" fill="var(--surface-alt)" stroke="var(--accent-red)" stroke-width="1.4"/>
-      <text x="497" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-red)">k) 🚫 YANLIŞ (Eşlenik eksik!)</text>
+      <text x="497" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-red)">k) YANLIŞ (Eşlenik eksik!)</text>
       <rect x="414" y="34" width="27" height="132" fill="url(#u2-h-err)"/>
       <line x1="414" y1="104" x2="582" y2="104" stroke="var(--text-muted)" stroke-width="1.2"/>
       <line x1="497" y1="32" x2="497" y2="168" stroke="var(--text-muted)" stroke-width="1.2"/>
@@ -726,7 +726,7 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
 
       <!-- l) -2 < Re < 0 bounded by zero -2 -->
       <rect x="600" y="6" width="190" height="172" rx="8" fill="var(--surface-alt)" stroke="var(--accent-red)" stroke-width="1.4"/>
-      <text x="695" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-red)">l) 🚫 YANLIŞ (Sıfır sınırı!)</text>
+      <text x="695" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-red)">l) YANLIŞ (Sıfır sınırı!)</text>
       <rect x="639" y="34" width="56" height="132" fill="url(#u2-h-err)"/>
       <line x1="612" y1="104" x2="780" y2="104" stroke="var(--text-muted)" stroke-width="1.2"/>
       <line x1="695" y1="32" x2="695" y2="168" stroke="var(--text-muted)" stroke-width="1.2"/>
@@ -756,7 +756,7 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
 
       <!-- n) Re < -2 U Re > 2 (disconnected) -->
       <rect x="204" y="6" width="190" height="172" rx="8" fill="var(--surface-alt)" stroke="var(--accent-red)" stroke-width="1.4"/>
-      <text x="299" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-red)">n) 🚫 YANLIŞ (Kopuk KB!)</text>
+      <text x="299" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-red)">n) YANLIŞ (Kopuk KB!)</text>
       <rect x="216" y="34" width="35" height="132" fill="url(#u2-h-err)"/>
       <rect x="347" y="34" width="38" height="132" fill="url(#u2-h-err)"/>
       <line x1="216" y1="104" x2="384" y2="104" stroke="var(--text-muted)" stroke-width="1.2"/>
@@ -767,7 +767,7 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
 
       <!-- o) -2 < Re < 2 (ONLY STABLE!) -->
       <rect x="402" y="6" width="190" height="172" rx="8" fill="var(--surface-alt)" stroke="var(--accent-green)" stroke-width="2"/>
-      <text x="497" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-green)">o) −2 &lt; Re &lt; 2 • ✅ KARARLI!</text>
+      <text x="497" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-green)">o) −2 &lt; Re &lt; 2 • ✓ KARARLI!</text>
       <rect x="441" y="34" width="112" height="132" fill="url(#u2-h-stab)"/>
       <line x1="414" y1="104" x2="582" y2="104" stroke="var(--text-muted)" stroke-width="1.2"/>
       <line x1="497" y1="32" x2="497" y2="168" stroke="var(--accent-green)" stroke-width="1.8"/>
@@ -780,7 +780,7 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
 
       <!-- p) -2 < Re < 2 invalid (both pole inside & zero bound) -->
       <rect x="600" y="6" width="190" height="172" rx="8" fill="var(--surface-alt)" stroke="var(--accent-red)" stroke-width="1.4"/>
-      <text x="695" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-red)">p) 🚫 YANLIŞ (Kutup + Sıfır!)</text>
+      <text x="695" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-red)">p) YANLIŞ (Kutup + Sıfır!)</text>
       <rect x="639" y="34" width="112" height="132" fill="url(#u2-h-err)"/>
       <line x1="612" y1="104" x2="780" y2="104" stroke="var(--text-muted)" stroke-width="1.2"/>
       <line x1="695" y1="32" x2="695" y2="168" stroke="var(--text-muted)" stroke-width="1.2"/>
@@ -930,7 +930,7 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
       <p><strong>Şık o):</strong> \(H_0 = 1\), 2-katlı sıfır \(p_{\text{N1,2}} = 0\), kutuplar \(p_{\text{P1,2}} = 2 \pm j2\) ve \(p_{\text{P3,4}} = -2 \pm j\), KB: \(-2 < \operatorname{Re}\{p\} < 2\).</p>
       <ul>
         <li><strong>Geçerlilik:</strong> Kutuplar eşlenik çiftli, KB \(-2\) ile \(+2\) dikeyleri arasında tek parça, içeride kutup yok (\(0\)’daki çift sıfır içeride olabilir!) \(\implies\) <strong>GEÇERLİ</strong>.</li>
-        <li><strong>Kararlılık:</strong> Sanal eksen \(\operatorname{Re}\{p\} = 0\), \(-2 < \operatorname{Re}\{p\} < 2\) şeridinin <strong>TAM ORTASINDADIR</strong> \(\implies\) ✅ <strong>KARARLI (STABIL)!</strong> (Aufgabe 2.4’teki 16 şık arasındaki <em>tek</em> kararlı sistem!)</li>
+        <li><strong>Kararlılık:</strong> Sanal eksen \(\operatorname{Re}\{p\} = 0\), \(-2 < \operatorname{Re}\{p\} < 2\) şeridinin <strong>TAM ORTASINDADIR</strong> \(\implies\) ✓ <strong>KARARLI (STABIL)!</strong> (Aufgabe 2.4’teki 16 şık arasındaki <em>tek</em> kararlı sistem!)</li>
       </ul>
       <p><strong>\(H(p)\) ve 1/425’li Tam PBZ (Tek Adım Atlamadan!):</strong></p>
       \[ H(p) = \frac{p^2}{\big[(p - 2)^2 + 4\big]\big[(p + 2)^2 + 1\big]} = \frac{A(p - 2) + B\cdot 2}{(p - 2)^2 + 4} + \frac{C(p + 2) + D\cdot 1}{(p + 2)^2 + 1} \]
@@ -967,7 +967,7 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <strong>🚨 Klausur-Tipp (Sınavda En Sık Yapılan Kararlılık Hatası):</strong>
+    <strong>Klausur-Tipp (Sınavda En Sık Yapılan Kararlılık Hatası):</strong>
     <em>"Sağ yarı düzlemde kutup varsa sistem kesin kararsızdır"</em> cümlesi <strong>YALNIZCA nedensel (sağ yanlı)</strong> sistemler için doğrudur! İki yanlı sistemlerde (Aufgabe 2.4o gibi) kararlılığın tek ve evrensel ölçütü şudur: <strong>Sanal eksen \(\operatorname{Re}\{p\} = 0\), yakınsama bölgesi KB’nin STRICT (açık) içinde mi?</strong>
   </div>
 </div>
@@ -975,7 +975,7 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
 <!-- ÖZGÜN PRATİK SORUSU 7 -->
 <div class="practice-card" id="p2-7">
   <div class="practice-head">
-    <div class="practice-title">🧩 Özgün Pratik Sorusu 7 (Soru Tipi 7 — PN-Diyagram, 3 Aday KB, Stabilite &amp; Çift Yanlı h(t))</div>
+    <div class="practice-title">Özgün Pratik Sorusu 7 (Soru Tipi 7 — PN-Diyagram, 3 Aday KB, Stabilite &amp; Çift Yanlı h(t))</div>
     <span class="badge purple">1'e 1 Sınav Pratiği</span>
   </div>
   <p>Aşağıdaki PN-diyagramında \(H_0 = 1\), kutuplar \(p_{\text{P1}} = +1\) ve \(p_{\text{P2,3}} = -1 \pm j2\), sıfır \(p_{\text{N1}} = +3\) olarak verilmiştir. Üç aday yakınsama bölgesini inceleyiniz:</p>
@@ -1005,9 +1005,9 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
   </div>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">🛠️ İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔍 İpucu 3: Ara Kontrol Değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1"><strong>İpucu 1:</strong> (iii)’ün sağ sınırı \(p=+3\)’teki sıfırdan geçtiği için hemen elenir! (i) ve (ii) için ortak \(H(p) = \frac{p-3}{(p-1)((p+1)^2+4)}\) kesrini kur.</div>
   <div class="hint-panel" data-hint-panel="2"><strong>İpucu 2:</strong> PBZ şablonunu \(H(p) = \frac{C}{p-1} + \frac{A(p+1) + B\cdot 2}{(p+1)^2 + 4}\) olarak yaz. Önce kapatma ile \(C\)’yi bul, sonra \(p = -1 + j2\) yerine koyarak \(A\) ve \(B\)’yi bul.</div>
@@ -1018,9 +1018,9 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
     <div class="sol-body">
       <p><strong>1. Geçerlilik ve Kararlılık:</strong></p>
       <ul>
-        <li><strong>(i) \(-1 < \operatorname{Re}\{p\} < 1\):</strong> ✅ <strong>Geçerli ve BIBO-KARARLI</strong> (sanal eksen \(\operatorname{Re}\{p\}=0\) şeridin içinde!). Çift yanlı.</li>
-        <li><strong>(ii) \(\operatorname{Re}\{p\} > 1\):</strong> ✅ <strong>Geçerli ama KARARSIZ</strong> (\(\operatorname{Re}\{p\}=0\) dışarıda). Sağ yanlı (nedensel).</li>
-        <li><strong>(iii) \(1 < \operatorname{Re}\{p\} < 3\):</strong> 🚫 <strong>YANLIŞ / TANIMSIZ</strong> (sağ sınır \(p=+3\) sıfırından geçiyor!).</li>
+        <li><strong>(i) \(-1 < \operatorname{Re}\{p\} < 1\):</strong> ✓ <strong>Geçerli ve BIBO-KARARLI</strong> (sanal eksen \(\operatorname{Re}\{p\}=0\) şeridin içinde!). Çift yanlı.</li>
+        <li><strong>(ii) \(\operatorname{Re}\{p\} > 1\):</strong> ✓ <strong>Geçerli ama KARARSIZ</strong> (\(\operatorname{Re}\{p\}=0\) dışarıda). Sağ yanlı (nedensel).</li>
+        <li><strong>(iii) \(1 < \operatorname{Re}\{p\} < 3\):</strong> <strong>YANLIŞ / TANIMSIZ</strong> (sağ sınır \(p=+3\) sıfırından geçiyor!).</li>
       </ul>
       <p><strong>2. \(H(p)\) ve PBZ:</strong></p>
       \[ H(p) = \frac{p - 3}{(p - 1)\big((p + 1)^2 + 4\big)} = \frac{C}{p - 1} + \frac{A(p + 1) + B\cdot 2}{(p + 1)^2 + 4} \]
@@ -1045,7 +1045,7 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
      SORU TİPİ 8: BASİT & 3. DERECE ÇOKLU KUTUP PBZ (AUFGABE 2.5 & 2.6)
      ========================================================================= -->
 <div class="rezept-box">
-  <div class="rezept-title">🧪 Soru Tipi 8 — Çözüm Tarifi (Rezept): Basit &amp; Çoklu Kutup PBZ — Partialbruchzerlegung (Aufgabe 2.5, 2.6)</div>
+  <div class="rezept-title">Soru Tipi 8 — Çözüm Tarifi (Rezept): Basit &amp; Çoklu Kutup PBZ — Partialbruchzerlegung (Aufgabe 2.5, 2.6)</div>
   <p><strong>Sınavda nasıl tanırsın?</strong> Rasyonel bir \(S(p)\) ile bir KB verilip <em>"Berechnen Sie die inverse Laplace-Transformierte \(s(t)\) mit Hilfe der Partialbruchzerlegung"</em> soruluyorsa ve paydada \((p-p_k)\) veya \((p-p_k)^m\) çarpanları varsa bu ST 8’dir.</p>
   <ol>
     <li><strong>Derece kontrolü:</strong> Payın derecesi paydadan küçük mü (\(\deg(Z) < \deg(N)\))? Değilse önce polinom bölmesi (<span class="de-term" data-tr="Polinom bölmesi: Pay derecesi payda derecesinden büyük veya eşitse tam kısmı (Dirac dürtüsü ve türevleri) ayırma işlemi">Polynomdivision</span>) yap!</li>
@@ -1102,7 +1102,7 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık &amp; Başlangıç Değeri Kontrolü (Anfangswertsatz &amp; p=0 Testi)</div>
+    <div class="plaus-title">✓ Mantık &amp; Başlangıç Değeri Kontrolü (Anfangswertsatz &amp; p=0 Testi)</div>
     <p><strong>1) \(p=0\) kontrolü:</strong> Orijinal \(S(0) = \frac{2}{1\cdot 2\cdot 5} = \frac{1}{5} = 0{,}2\). PBZ’miz: \(\frac{1}{1} - \frac{2}{2} + \frac{1}{5} = 1 - 1 + 0{,}2 = 0{,}2\) ✓. • <strong>2) Başlangıç değeri (\(t=0^+\)):</strong> \(s(0^+) = \lim_{p\to\infty} pS(p) = \lim_{p\to\infty}\frac{-2p^2}{p^3} = 0\). Zaman ifademiz: \(e^0 - 2e^0 + e^0 = 1 - 2 + 1 = 0\) ✓!</p>
   </div>
 </div>
@@ -1171,7 +1171,7 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Sayısal Sağlama (p = 0 ve t = 0⁺ Testi)</div>
+    <div class="plaus-title">✓ Sayısal Sağlama (p = 0 ve t = 0⁺ Testi)</div>
     <p><strong>\(p=0\) kontrolü:</strong> Orijinal \(S(0) = \frac{-1}{1^3\cdot 4} = -\frac{1}{4}\). PBZ toplamı: \(-\frac{1}{3} + 1 - 1 + \frac{1}{12} = -\frac{4}{12} + \frac{1}{12} = -\frac{3}{12} = -\frac{1}{4}\) ✓! • <strong>\(t=0^+\) kontrolü:</strong> \(s(0^+) = -\frac{1}{3} + 0 - 0 + \frac{1}{3} = 0\) ✓.</p>
   </div>
 </div>
@@ -1179,16 +1179,16 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
 <!-- ÖZGÜN PRATİK SORUSU 8 -->
 <div class="practice-card" id="p2-8">
   <div class="practice-head">
-    <div class="practice-title">🧩 Özgün Pratik Sorusu 8 (Soru Tipi 8 — 3. Derece Çoklu Kutup PBZ)</div>
+    <div class="practice-title">Özgün Pratik Sorusu 8 (Soru Tipi 8 — 3. Derece Çoklu Kutup PBZ)</div>
     <span class="badge purple">1'e 1 Sınav Pratiği</span>
   </div>
   <p>Aşağıdaki Laplace görüntüsünün 3. dereceden kutup PBZ formülü (2.46) yardımıyla ters Laplace dönüşümü \(s(t)\)’yi adım adım bulunuz ve \(p=0\) kontrolünü yapınız:</p>
   \[ S(p) = \frac{p - 4}{(p + 2)^3(p + 5)}, \qquad \operatorname{Re}\{p\} > -2 \]
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">🛠️ İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔍 İpucu 3: Ara Kontrol Değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1"><strong>İpucu 1:</strong> Şablon: \(S(p) = \frac{a_{1,1}}{p+2} + \frac{a_{1,2}}{(p+2)^2} + \frac{a_{1,3}}{(p+2)^3} + \frac{b}{p+5}\). Önce basit kutup \(p=-5\) için kapatma ile \(b\)’yi bul.</div>
   <div class="hint-panel" data-hint-panel="2"><strong>İpucu 2:</strong> \(f(p) = \frac{p-4}{p+5}\) tanımla; bölüm kuralıyla \(f'(p) = \frac{1(p+5)-(p-4)}{(p+5)^2} = \frac{9}{(p+5)^2}\) çıkar! Sonra \(a_{1,1} = \frac{1}{2!}f''(-2)\) uygula.</div>
@@ -1216,7 +1216,7 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
      SORU TİPİ 9: ANAHTARLI RL YÜKSEK GEÇİREN + RLC BUTTERWORTH (AUFGABE 2.7 & 2.8)
      ========================================================================= -->
 <div class="rezept-box">
-  <div class="rezept-title">🧪 Soru Tipi 9 — Çözüm Tarifi (Rezept): Anahtarlanmış Devre Yanıtı &amp; RLC Butterworth Tasarımı (Aufgabe 2.7, 2.8)</div>
+  <div class="rezept-title">Soru Tipi 9 — Çözüm Tarifi (Rezept): Anahtarlanmış Devre Yanıtı &amp; RLC Butterworth Tasarımı (Aufgabe 2.7, 2.8)</div>
   <p><strong>Sınavda nasıl tanırsın?</strong> Bir sinyalin \(t=0\) anında bir \(R/L\) veya \(R/C\) devresine anahtarlanması (<em>zum Zeitpunkt \(t=0\) geschaltet</em>) ya da bir \(RLC\) devresinin kararlılık ispatı ve <span class="de-term" data-tr="Butterworth alçak geçiren filtresi: Geçirme bandında maksimum düzlük (dalgalanmasız) sağlayan ve kutupları sol yarı çember üzerinde eşit açıyla dizilen filtre">Butterworth-Tiefpassfilter</span> tasarımı isteniyorsa bu ST 9’dur.</p>
   <ol>
     <li><strong>Laplace empedansları:</strong> \(Z_R = R\), \(Z_L = pL\), \(Z_C = \frac{1}{pC}\) ile gerilim bölücüden \(H(p) = \frac{U_2(p)}{U_1(p)}\) yaz.</li>
@@ -1349,7 +1349,7 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Fiziksel &amp; Birim Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Fiziksel &amp; Birim Kontrolü (Plausibilitätsprüfung)</div>
     <p><strong>1) \(t = 0^+\) anı:</strong> \(u_2(0^+) = a_1\cos(0) + 0 + (-a_1)e^0 = a_1 - a_1 = 0\,\text{V}\). Doğru, çünkü \(u_1(0)=A\sin(0)=0\,\text{V}\) ve bobin akımı sıfırdan başladığından dirençte düşüm yoktur: \(u_2(0^+) = u_1(0^+) = 0\,\text{V}\) ✓. • <strong>2) Birim kontrolü:</strong> \(T = L/R\) birimi \(\text{s}\), \(\omega_0\) birimi \(\text{s}^{-1}\) \(\implies \omega_0 T\) boyutsuz! Dolayısıyla \(a_1\)’in birimi \(A\) ile aynı (\(\text{V}\)), \(\frac{a_2}{\omega_0} = a_1\omega_0 T\) de \(\text{V}\) ✓!</p>
   </div>
 </div>
@@ -1476,16 +1476,16 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
 <!-- ÖZGÜN PRATİK SORUSU 9 -->
 <div class="practice-card" id="p2-9">
   <div class="practice-head">
-    <div class="practice-title">🧩 Özgün Pratik Sorusu 9 (Soru Tipi 9 — Anahtarlanmış RC-TP &amp; Sayısal Butterworth RLC Tasarımı)</div>
+    <div class="practice-title">Özgün Pratik Sorusu 9 (Soru Tipi 9 — Anahtarlanmış RC-TP &amp; Sayısal Butterworth RLC Tasarımı)</div>
     <span class="badge purple">1'e 1 Sınav Pratiği</span>
   </div>
   <p><strong>Bölüm A:</strong> \(u_1(t) = U_0\cos(\omega_0 t)\) gerilimi \(t = 0\) anında zaman sabiti \(T = RC\) olan bir \(RC\)-alçak geçiren filtreye (\(H(p) = \frac{1}{1+pT}\)) anahtarlanmaktadır. \(U_2(p)\)’yi ve PBZ ile \(u_2(t)\)’yi bulunuz, \(u_2(0^+)\) değerini fiziksel olarak doğrulayınız.</p>
   <p><strong>Bölüm B:</strong> Seri bir \(RLC\) devresinde \(C = 100\,\text{nF}\) sabittir. Kesim frekansı \(f_{\text{g}} = 1\,\text{kHz}\) olan 2. mertebe bir Butterworth-Tiefpass elde etmek için \(L\) (mH cinsinden) ve \(R\) (\(\Omega\) cinsinden) değerlerini hesaplayınız.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">🛠️ İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔍 İpucu 3: Ara Kontrol Değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1"><strong>İpucu 1:</strong> Bölüm A’da \(U_1(p) = \frac{U_0 p}{p^2+\omega_0^2}\) ve \(H(p) = \frac{1/T}{p+1/T}\) çarpımını yaz. Paydada Aufgabe 2.7c ile <em>birebir aynı</em> çarpan yapısı çıkacak!</div>
   <div class="hint-panel" data-hint-panel="2"><strong>İpucu 2:</strong> Bölüm B’de \(\omega_{\text{g}} = 2\pi f_{\text{g}} \approx 6283{,}2\,\text{rad/s}\) hesapla; önce \(L = \frac{1}{\omega_{\text{g}}^2 C}\), ardından \(R = \sqrt{2}\omega_{\text{g}}L\) formülünü kullan.</div>
@@ -1517,7 +1517,7 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
      SORU TİPİ 10: BLOK DİYAGRAM CEBİRİ — PARALEL, SERİ, + GERİ BESLEME (AUFGABE 2.9)
      ========================================================================= -->
 <div class="rezept-box">
-  <div class="rezept-title">🧪 Soru Tipi 10 — Çözüm Tarifi (Rezept): Blok Diyagram Cebiri &amp; Geri Besleme İşaret Tuzağı (Aufgabe 2.9)</div>
+  <div class="rezept-title">Soru Tipi 10 — Çözüm Tarifi (Rezept): Blok Diyagram Cebiri &amp; Geri Besleme İşaret Tuzağı (Aufgabe 2.9)</div>
   <p><strong>Sınavda nasıl tanırsın?</strong> \(H_1(p), H_2(p)\) kutuları, dallanma düğümleri ve toplama işaretçileri (<code>+</code> / <code>−</code>) içeren bir <span class="de-term" data-tr="Blok şeması: Alt sistemlerin birbirine nasıl bağlandığını gösteren akış diyagramı">Blockschaltbild</span> verilip toplam \(H(p)\) isteniyorsa bu ST 10’dur.</p>
   <ol>
     <li><strong>Girişe \(S(p)\), çıkışa \(G(p)\)</strong> ve toplama noktasının hemen sonrasına geçici bir \(E(p)\) ismi ver.</li>
@@ -1656,7 +1656,7 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <strong>🚨 Klausur-Tipp (Aufgabe 2.9c İşaret Tuzağı):</strong>
+    <strong>Klausur-Tipp (Aufgabe 2.9c İşaret Tuzağı):</strong>
     Kontrol teorisinden (<em>Regelungstechnik</em>) alışkanlıkla hemen \(\frac{H_1}{1 + H_1 H_2}\) yazmak RWTH ET3 sınavında çok pahalı bir hatadır! Önce mutlaka toplayıcıya bak: <strong><code>+</code> geri besleme \(\to 1 - H_1 H_2\)</strong>, <strong><code>−</code> geri besleme \(\to 1 + H_1 H_2\)</strong>!
   </div>
 </div>
@@ -1664,7 +1664,7 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
 <!-- ÖZGÜN PRATİK SORUSU 10 -->
 <div class="practice-card" id="p2-10">
   <div class="practice-head">
-    <div class="practice-title">🧩 Özgün Pratik Sorusu 10 (Soru Tipi 10 — Birleşik Blok Diyagram + Kararlılık Farkı)</div>
+    <div class="practice-title">Özgün Pratik Sorusu 10 (Soru Tipi 10 — Birleşik Blok Diyagram + Kararlılık Farkı)</div>
     <span class="badge purple">1'e 1 Sınav Pratiği</span>
   </div>
   <p>Aşağıdaki sistemde \(H_1(p) = \frac{1}{p+1}\) ve \(H_2(p) = \frac{1}{p+2}\) paralel bağlıdır; çıkışları ise ileri kolunda \(H_3(p) = \frac{2}{p}\) ve <strong>negatif (<code>−</code>) geri besleme</strong> kolunda \(H_4(p) = 3\) bulunan bloğa seri bağlanmıştır.</p>
@@ -1708,9 +1708,9 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
   </div>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">🛠️ İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔍 İpucu 3: Ara Kontrol Değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1"><strong>İpucu 1:</strong> Sistemi iki ardışık blok gibi böl: Sol taraf \(H_{\text{par}}(p) = H_1(p) + H_2(p)\), sağ taraf negatif geri beslemeli \(H_{\text{fb}}(p)\), sonra bunları çarp!</div>
   <div class="hint-panel" data-hint-panel="2"><strong>İpucu 2:</strong> Negatif geri beslemede \(H_{\text{fb}}(p) = \frac{H_3(p)}{1 + H_3(p)H_4(p)}\) kullanılır. Pay ve paydayı \(p\) ile çarparak bileşik kesirden kurtul.</div>
@@ -1737,7 +1737,7 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
      SORU TİPİ 11: İDEAL OPAMP AKTİF FİLTRELERİ (AUFGABE 2.10 a–f & 2.11)
      ========================================================================= -->
 <div class="rezept-box">
-  <div class="rezept-title">🧪 Soru Tipi 11 — Çözüm Tarifi (Rezept): İdeal OpAmp Aktif Filtreleri — 1. &amp; 2. Mertebe (Aufgabe 2.10, 2.11)</div>
+  <div class="rezept-title">Soru Tipi 11 — Çözüm Tarifi (Rezept): İdeal OpAmp Aktif Filtreleri — 1. &amp; 2. Mertebe (Aufgabe 2.10, 2.11)</div>
   <p><strong>Sınavda nasıl tanırsın?</strong> Üçgen sembollü <span class="de-term" data-tr="İşlemsel yükselteç (Operational Amplifier): Çok yüksek kazançlı gerilim yükselteci">Operationsverstärker (OpAmp / OPV)</span> etrafında \(R\) ve \(C\) elemanları verilip <em>"Berechnen Sie \(H(p) = \frac{U_2(p)}{U_1(p)}\) und skizzieren Sie das PN-Diagramm mit KB"</em> isteniyorsa bu ST 11’dir.</p>
   <ol>
     <li><strong>İdeal OpAmp’ın 3 altın özelliği:</strong> (i) \(R_{\text{i}} \to \infty \implies\) OpAmp girişlerine <strong>hiç akım girmez (\(I_{-} = I_{+} = 0\))</strong>; (ii) \(R_{\text{a}} \to 0 \implies\) çıkış gerilimi yükten bağımsızdır; (iii) \(v_0 \to \infty\) (negatif geri beslemede) \(\implies\) giriş gerilimi farkı sıfırdır (\(U_1 = 0\), <span class="de-term" data-tr="Sanal toprak: Toprağa doğrudan bağlı olmadığı hâlde potansiyeli 0 V olan düğüm">virtuelle Masse</span>!).</li>
@@ -2166,7 +2166,7 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <strong>🚨 Klausur-Tipp (\(H_0\) vs. DC Kazancı \(H(0)\) Farkı!):</strong>
+    <strong>Klausur-Tipp (\(H_0\) vs. DC Kazancı \(H(0)\) Farkı!):</strong>
     PN-diyagramındaki <strong>\(H_0\)</strong> katsayısı her zaman <em>monik</em> biçimde (yani \(p\)’nin baş katsayısı \(1\) iken) okunan katsayıdır: \(H(p) = H_0 \frac{\prod(p-p_{\text{N}})}{\prod(p-p_{\text{P}})}\). Bu yüzden şık c)’de DC kazancı \(H(0) = -\frac{R_2}{R_1}\) iken, PN diyagramına yazılan \(H_0 = -\frac{1}{R_1 C}\)’dir! İkisini karıştırma!
   </div>
 </div>
@@ -2342,7 +2342,7 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
 
   <!-- PDF s. 53 BASKI HATALARI KLAUSUR-TİPP KUTUSU -->
   <div class="trap-box">
-    <strong>🚨 Önemli Klausur-Tipp — Resmi Çözüm PDF’indeki (s. 53 / Kitap S. 47) İki Küçük Baskı Hatası:</strong>
+    <strong>Önemli Klausur-Tipp — Resmi Çözüm PDF’indeki (s. 53 / Kitap S. 47) İki Küçük Baskı Hatası:</strong>
     Resmi IENT çözüm föyü S. 47’yi (PDF s. 53) çalışırken kafan karışmasın diye iki küçük dizgi hatasını nazikçe not edelim (nihai sonuç tamamen doğrudur!):
     <ol>
       <li><strong>Denklem (8):</strong> PDF’te \(I_3(p) = pC_2(p)[U_1(p)-U_2(p)]\) şeklinde fazladan bir <code>(p)</code> basılmıştır; \(C_2\) sabit bir kapasitans olduğundan doğrusu <strong>\(I_3(p) = pC_2[U_1(p)-U_2(p)]\)</strong>’dir.</li>
@@ -2351,7 +2351,7 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Klausur-Turbo (3 Satırlık Düğüm Potansiyeli Sağlaması) &amp; Fiziksel Kontrol</div>
+    <div class="plaus-title">✓ Klausur-Turbo (3 Satırlık Düğüm Potansiyeli Sağlaması) &amp; Fiziksel Kontrol</div>
     <p><strong>1) 3 Satırda Düğüm Analizi (Sınavda zaman kazanma yöntemi):</strong> En baştan sanal toprak \(U_1(p) = 0\) koy ve orta düğüm K’nın potansiyeline \(U_{\text{K}}\) de:
       <br />• <code>−</code> düğümünde KCL: \(\frac{U_{\text{K}} - 0}{R} + pC_2(0 - U_2) = 0\) değil, giren = çıkan: \(\frac{U_{\text{K}}}{R} = -pC_2 U_2 \implies U_{\text{K}} = -pRC_2 U_2\).
       <br />• K düğümünde KCL: \(\frac{U_0 - U_{\text{K}}}{R} = \frac{U_{\text{K}} - U_2}{R} + \frac{U_{\text{K}}}{R} + pC_1 U_{\text{K}} \implies U_0 = (3 + pRC_1)U_{\text{K}} - U_2\).
@@ -2363,16 +2363,16 @@ window.UEBUNG_SECTIONS['sec-u-kap2'] = String.raw`
 <!-- ÖZGÜN PRATİK SORUSU 11 -->
 <div class="practice-card" id="p2-11">
   <div class="practice-head">
-    <div class="practice-title">🧩 Özgün Pratik Sorusu 11 (Soru Tipi 11 — Aktif Bant Geçiren + MFB Butterworth Boyutlandırması)</div>
+    <div class="practice-title">Özgün Pratik Sorusu 11 (Soru Tipi 11 — Aktif Bant Geçiren + MFB Butterworth Boyutlandırması)</div>
     <span class="badge purple">1'e 1 Sınav Pratiği</span>
   </div>
   <p><strong>Bölüm A (Aktif Bant Geçiren):</strong> Tersleyen bir ideal OpAmp devresinde giriş empedansı seri \(R_1\) ve \(C_1\) (\(Z_1 = R_1 + \frac{1}{pC_1}\)), geri besleme empedansı paralel \(R_2\) ve \(C_2\) (\(Z_2 = R_2 \parallel C_2\)) olarak bağlanmıştır. \(H(p) = \frac{U_2(p)}{U_1(p)}\)’yi monik biçimde bulunuz; kutuplarını, sıfırını, \(H_0\)’ını, nedensel KB’sini ve filtre türünü belirleyiniz.</p>
   <p><strong>Bölüm B (Aufgabe 2.11 + 2.8b Birleşik Sınav Sorusu):</strong> Aufgabe 2.11’deki 2. mertebe MFB filtresinin kesim frekansı \(f_{\text{g}}\) olan bir <strong>2. mertebe Butterworth alçak geçiren filtresi</strong> olması için \(\frac{C_1}{C_2}\) oranı kaç olmalıdır? \(R = 10\,\text{k}\Omega\) ve \(f_{\text{g}} = 1\,\text{kHz}\) için \(C_1\) ve \(C_2\) değerlerini nF cinsinden hesaplayınız.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">🛠️ İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔍 İpucu 3: Ara Kontrol Değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1"><strong>İpucu 1:</strong> Bölüm A’da \(Z_1 = \frac{1+pR_1 C_1}{pC_1}\) ve \(Z_2 = \frac{R_2}{1+pR_2 C_2}\) yazıp \(H(p) = -Z_2/Z_1\) uygula. Bölüm B’de 2.11 paydası \(p^2 + \frac{3}{C_1 R}p + \frac{1}{C_1 C_2 R^2}\) ile Butterworth paydası \(p^2 + \sqrt{2}\omega_{\text{g}}p + \omega_{\text{g}}^2\)’yi eşitle!</div>
   <div class="hint-panel" data-hint-panel="2"><strong>İpucu 2:</strong> Bölüm B’de \(\omega_{\text{g}} = \frac{1}{R\sqrt{C_1 C_2}}\) bağıntısını \(\frac{3}{C_1 R} = \sqrt{2}\omega_{\text{g}}\) eşitliğine yerleştir ve iki tarafın karesini al — \(R\) tamamen sadeleşecek!</div>

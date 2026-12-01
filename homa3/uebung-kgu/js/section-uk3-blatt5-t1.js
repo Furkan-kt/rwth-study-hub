@@ -6,10 +6,10 @@ window.HM3_UK_SECTIONS = window.HM3_UK_SECTIONS || {};
 window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
 <div class="section-header section-hero hero">
   <div class="tag-row">
-    <span class="hero-tag">📄 Übungsblatt 5 • WiSe 2026/27 (06.11.2026)</span>
-    <span class="hero-tag">🔵 Teil A: A17–A20 (Globalübung)</span>
-    <span class="hero-tag">🟣 Teil B: B10–B12 (KGÜ • 09.11–13.11.2026)</span>
-    <span class="hero-tag">🚫 Hesap Makinesiz • 7 Tam Çözüm</span>
+    <span class="hero-tag">Übungsblatt 5 • WiSe 2026/27 (06.11.2026)</span>
+    <span class="hero-tag">Teil A: A17–A20 (Globalübung)</span>
+    <span class="hero-tag">Teil B: B10–B12 (KGÜ • 09.11–13.11.2026)</span>
+    <span class="hero-tag">Hesap Makinesiz • 7 Tam Çözüm</span>
   </div>
   <h1>Übungsblatt 5 — Vektorpotentiale, Gauß-Integral, Unstetiges \(\Phi(s)\), 27-Eck &amp; Coulomb</h1>
   <p>Bu hafta analiz ile topolojinin en görkemli buluşmasını yaşıyoruz! <strong>Teil A</strong>'da kaynaksız (\(\operatorname{div}\mathbf{F}=0\)) alanlara integral formülüyle vektör potansiyel inşa edecek (<strong>A17</strong>), istatistiğin ve fiziğin bel kemiği olan <strong>Gauß hata integralini</strong> \(\int_0^\infty e^{-x^2}dx = \frac{\sqrt{\pi}}{2}\) sıfırdan kanıtlayacak (<strong>A18</strong>), \(s=1\)'de sıçrama yapan çarpıcı bir parametre integralini eğri integraliyle saniyede çözecek (<strong>A19</strong>) ve Gauß–Fourier dönüşümünü tamamlayacağız (<strong>A20</strong>). <strong>Teil B (KGÜ)</strong>'de ise açık 27-gen homotopisi (<strong>B10</strong>), girdap tekilliklerinin sınırları (<strong>B11</strong>) ve <strong>Dirac tek kutuplu Coulomb vektör potansiyeli</strong> imkânsızlık kanıtı (<strong>B12</strong>) seni bekliyor!</p>
@@ -28,7 +28,7 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
   <button class="done-toggle" data-done="sec-huk-b5" type="button">☐ Blatt 5 Tamamlandı</button>
 </div>
 
-<div class="blatt-divider">🔵 Teil A — Globalübung (Aufgabe A 17 – A 20)</div>
+<div class="blatt-divider">Teil A — Globalübung (Aufgabe A 17 – A 20)</div>
 
 <!-- ==================== AUFGABE A 17 ==================== -->
 <div class="aufgabe-card" id="auf-a17">
@@ -41,7 +41,7 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Soru:</strong> \(\mathbb{R}^3\) üzerinde pürüzsüz (<span class="de-term" data-tr="Sonsuz kez sürekli türevlenebilir">glatt</span>), kaynaksız (\(\operatorname{div}\mathbf{F} = \partial_x F_1 + \partial_y F_2 + \partial_z F_3 = 0\)) ve sınırlı bir bölgenin dışında sıfır olan (\(\operatorname{supp}\mathbf{F}\) kompakt) bir \(\mathbf{F} = (F_1, F_2, F_3)^\top\) vektör alanı veriliyor. Tanım:</p>
+    <p><strong>DE · Orijinal Soru:</strong> \(\mathbb{R}^3\) üzerinde pürüzsüz (<span class="de-term" data-tr="Sonsuz kez sürekli türevlenebilir">glatt</span>), kaynaksız (\(\operatorname{div}\mathbf{F} = \partial_x F_1 + \partial_y F_2 + \partial_z F_3 = 0\)) ve sınırlı bir bölgenin dışında sıfır olan (\(\operatorname{supp}\mathbf{F}\) kompakt) bir \(\mathbf{F} = (F_1, F_2, F_3)^\top\) vektör alanı veriliyor. Tanım:</p>
     \[ \mathbf{A}(x,y,z) = \left( -\int_{-\infty}^y F_3(x,t,z)\,dt,\; 0,\; \int_{-\infty}^y F_1(x,t,z)\,dt \right)^\top. \]
     <p><strong>(a)</strong> \(\mathbf{A}\)'nın \(\mathbf{F}\) için bir <span class="de-term" data-tr="Vektör Potansiyel (rot A = F sağlayan alan)">Vektorpotential</span> olduğunu (\(\operatorname{rot}\mathbf{A} = \mathbf{F}\)) verilen 4 ipucunu kullanarak gösteriniz.<br>
     <strong>(b) Örnek:</strong> \(g(x,y,z) = e^{-(x^2+y^2+z^2)}\) ve \(\mathbf{F}(x,y,z) = (-2y\,g,\, 2x\,g,\, 0)^\top\) için \(\operatorname{div}\mathbf{F}=0\) olduğunu doğrulayınız, yukarıdaki formülle \(\mathbf{A}\)'yı hesaplayınız ve \(\operatorname{rot}\mathbf{A}=\mathbf{F}\)'yi doğrudan türevle kontrol ediniz.</p>
@@ -97,12 +97,12 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">🧠 El İle Sağlama (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">El İle Sağlama (Plausibilitätsprüfung)</div>
     \(\mathbf{A} = (0,0,g)^\top\) eksene göre radyal simetrik bir \(z\)-bileşeni olduğundan girdap alan çizgileri \(xy\)-düzleminde orijin etrafında çemberler çizer (\((-y, x, 0)^\top\) yönü) ve \(r\to\infty\)'da sönümlenir — tam olarak bir silindirik akım dağılımının manyetik alanı!
   </div>
 
   <div class="rezept-box">
-    <div class="rezept-title">🧭 Çözüm Tarifi (Rezept) — Bir Bileşeni Sıfırlı Vektör Potansiyel Kurma</div>
+    <div class="rezept-title">Çözüm Tarifi (Rezept) — Bir Bileşeni Sıfırlı Vektör Potansiyel Kurma</div>
     <ol style="margin:6px 0 0 18px;line-height:1.65">
       <li>Önce mutlaka \(\operatorname{div}\mathbf{F} = 0\) olduğunu doğrula (yoksa vektör potansiyel var olamaz!).</li>
       <li>Ayar serbestliğini (<span class="de-term" data-tr="Ayar Serbestliği">Eichfreiheit</span>) kullanarak bir bileşeni sıfırla (ör. \(A_2 \equiv 0\) veya \(A_3 \equiv 0\)).</li>
@@ -112,15 +112,15 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
 
   <div class="practice-card">
     <div class="practice-head">
-      <div class="practice-title">✍️ Sana Özel Özgün Alıştırma (A 17 Paraleli)</div>
+      <div class="practice-title">Sana Özel Özgün Alıştırma (A 17 Paraleli)</div>
       <span class="badge purple">1'e 1 Pratik</span>
     </div>
     <p>\(h(x,y,z) = e^{-2(x^2+y^2+z^2)}\) ve \(\mathbf{F}(x,y,z) = (0,\; -4z\,h,\; 4y\,h)^\top\) veriliyor. (1) \(\operatorname{div}\mathbf{F} = 0\) olduğunu kontrol et; (2) A17 formülünü uygulayarak bir vektör potansiyel \(\mathbf{A}\) bul ve \(\operatorname{rot}\mathbf{A} = \mathbf{F}\) sağlamasını yap.</p>
     <div class="hint-row">
-      <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Başlangıç</button>
-      <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Formül</button>
-      <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Ara Kontrol</button>
-      <button type="button" class="hint-btn" data-hint="sol">✅ Tam Çözümü Göster</button>
+      <button type="button" class="hint-btn" data-hint="1">İpucu 1: Başlangıç</button>
+      <button type="button" class="hint-btn" data-hint="2">İpucu 2: Formül</button>
+      <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol</button>
+      <button type="button" class="hint-btn" data-hint="sol">✓ Tam Çözümü Göster</button>
     </div>
     <div class="hint-panel" data-hint-panel="1">\(\partial_y h = -4y\,h\) ve \(\partial_z h = -4z\,h\) türevlerini yaz; \(F_1 = 0\) olduğu için A17 formülünde \(A_3 = 0\) çıkacak!</div>
     <div class="hint-panel" data-hint-panel="2">\(A_1(x,y,z) = -\int_{-\infty}^y F_3(x,t,z)\,dt = -\int_{-\infty}^y 4t\,e^{-2(x^2+t^2+z^2)}\,dt\). \(u = -2(x^2+t^2+z^2) \implies du = -4t\,dt\) koy!</div>
@@ -145,7 +145,7 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Soru:</strong> Tüm \(t \in \mathbb{R}\) için şu iki fonksiyon tanımlanıyor:</p>
+    <p><strong>DE · Orijinal Soru:</strong> Tüm \(t \in \mathbb{R}\) için şu iki fonksiyon tanımlanıyor:</p>
     \[ F(t) = \left(\int_0^t e^{-x^2}\,dx\right)^2, \qquad G(t) = \int_0^1 \frac{e^{-t^2(1+s^2)}}{1+s^2}\,ds. \]
     <p><strong>(a)</strong> Tüm \(t \in \mathbb{R}\) için \(F'(t) + G'(t) = 0\) olduğunu gösteriniz.<br>
     <strong>(b)</strong> Buradan \(F(t) + G(t) = \frac{\pi}{4}\) sonucunu çıkarınız ve \(\displaystyle\int_0^\infty e^{-x^2}\,dx\) değerini hesaplayınız.<br>
@@ -191,7 +191,7 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sandviç teoremiyle (\(0 \le G(t) \le \frac{\pi}{4}e^{-t^2}\)) \(G(t)\)'nin sıfıra gittiğini titizce gösterdik; böylece \(e^{-x^2}\)'nin elemanter ilkeli olmadığı hâlde kesin integralini kutupsal koordinat bile kullanmadan bulduk!</div>
     </div>
 
-    <div class="step-item" data-step-title="4. Adım (c): α > 0 Ölçeklemesi &amp; Normal Dağılım Normlaması">
+    <div class="step-item" data-step-title="4. Adım (c): α >0 Ölçeklemesi &amp; Normal Dağılım Normlaması">
       • <strong>\(\alpha > 0\) için:</strong> \(u = \sqrt{\alpha}\,x \implies x = \frac{u}{\sqrt{\alpha}},\; dx = \frac{du}{\sqrt{\alpha}}\) (sınırlar \(0\to 0,\; \infty\to\infty\)):
       \[ \int_0^\infty e^{-\alpha x^2}\,dx = \int_0^\infty e^{-u^2}\,\frac{du}{\sqrt{\alpha}} = \frac{1}{\sqrt{\alpha}}\cdot\frac{\sqrt{\pi}}{2} = \mathbf{\frac{1}{2}\sqrt{\frac{\pi}{\alpha}}}. \]
       • <strong>Gauß çan eğrisi \(\varphi_{\mu,\sigma}\):</strong> \(u = \dfrac{x-\mu}{\sqrt{2}\,\sigma} \implies x = \mu + \sqrt{2}\,\sigma u,\; dx = \sqrt{2}\,\sigma\,du\) (\(\sigma > 0\) olduğundan sınırlar \(-\infty\to -\infty,\; +\infty\to +\infty\)):
@@ -201,12 +201,12 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">🧠 El İle Sağlama (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">El İle Sağlama (Plausibilitätsprüfung)</div>
     \(\alpha \to \infty\) iken \(e^{-\alpha x^2}\) çok hızlı sıfıra çöker ve \(\frac{1}{2}\sqrt{\pi/\alpha} \to 0\) azalır; \(\alpha = 1\)'de \(\frac{\sqrt{\pi}}{2} \approx 0{,}886\) çıkar (kaba karşılaştırma: \(x\in[0,1]\)'de \(e^{-x^2}\ge e^{-1}\approx 0{,}37\) ve \(\int_0^\infty e^{-x}dx = 1\) ile tam uyumlu!).
   </div>
 
   <div class="rezept-box">
-    <div class="rezept-title">🧭 Çözüm Tarifi (Rezept) — İki İntegralin Toplamını Sabit Gösterme Numarası</div>
+    <div class="rezept-title">Çözüm Tarifi (Rezept) — İki İntegralin Toplamını Sabit Gösterme Numarası</div>
     <ol style="margin:6px 0 0 18px;line-height:1.65">
       <li>\(F'(t)\) için zincir kuralı + FTC, \(G'(t)\) için sonlu aralıkta Satz 3.1 uygula.</li>
       <li>\(G'(t)\)'de \(x = ts\) ölçeklemesiyle \(F'(t)+G'(t)=0\) olduğunu göster.</li>
@@ -216,15 +216,15 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
 
   <div class="practice-card">
     <div class="practice-head">
-      <div class="practice-title">✍️ Sana Özel Özgün Alıştırma (A 18 Paraleli)</div>
+      <div class="practice-title">Sana Özel Özgün Alıştırma (A 18 Paraleli)</div>
       <span class="badge purple">1'e 1 Pratik</span>
     </div>
     <p>A18(c) sonucunu kullanarak (1) \(\displaystyle\int_{-\infty}^\infty e^{-4x^2}\,dx\) değerini ve (2) \(\displaystyle\int_0^\infty x^2 e^{-x^2}\,dx\) değerini (kısmi integrasyon veya \(\alpha\)-türevi ile!) hesapla.</p>
     <div class="hint-row">
-      <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: (1) Çift Simetri</button>
-      <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: (2) Kısmi İntegrasyon</button>
-      <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Alternatif α-Türevi</button>
-      <button type="button" class="hint-btn" data-hint="sol">✅ Tam Çözümü Göster</button>
+      <button type="button" class="hint-btn" data-hint="1">İpucu 1: (1) Çift Simetri</button>
+      <button type="button" class="hint-btn" data-hint="2">İpucu 2: (2) Kısmi İntegrasyon</button>
+      <button type="button" class="hint-btn" data-hint="3">İpucu 3: Alternatif α-Türevi</button>
+      <button type="button" class="hint-btn" data-hint="sol">✓ Tam Çözümü Göster</button>
     </div>
     <div class="hint-panel" data-hint-panel="1">(1) \(e^{-4x^2}\) çift fonksiyon: \(2\int_0^\infty e^{-4x^2}dx\) ve \(\alpha = 4\) koy!</div>
     <div class="hint-panel" data-hint-panel="2">(2) \(x^2 e^{-x^2} = x \cdot (x e^{-x^2})\) yaz; \(u = x\), \(v' = x e^{-x^2} \implies v = -\frac{1}{2}e^{-x^2}\).</div>
@@ -248,11 +248,11 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Soru:</strong> \(s \ge 0\) için şu parametre integrali veriliyor:</p>
+    <p><strong>DE · Orijinal Soru:</strong> \(s \ge 0\) için şu parametre integrali veriliyor:</p>
     \[ \Phi(s) = \int_0^{2\pi} \frac{1 + s\cos\theta}{1 + 2s\cos\theta + s^2}\,d\theta. \]
     <p><strong>(a)</strong> \(s \neq 1\) için \(\Phi(s)\)'yi, girdap alanı \(\mathbf{F}(x,y) = \dfrac{1}{x^2+y^2}(-y, x)^\top\)'nin uygun bir çember üzerindeki eğri integrali olarak yazınız ve integrali doğrudan hesaplamadan \(\Phi(s)\)'yi belirleyiniz. <em>(Hinweis: \(1 + 2s\cos\theta + s^2 = (s + \cos\theta)^2 + \sin^2\theta\).)</em><br>
     <strong>(b)</strong> \(\Phi\)'nin \(s = 1\)'de süreksiz (<span class="de-term" data-tr="Süreksiz">unstetig</span>) olduğunu gösteriniz. Bu durum parametre integrallerinin sürekliliği teoremiyle (Satz 3.1) neden çelişmez?</p>
-    <p style="margin-bottom:0"><button type="button" class="btn-mini" onclick="goHukSec('sec-huk-labs-quiz','lab-huk-param-gauss')">🧪 Lab 3'te \(\Phi(s)\) Sıçramasını Canlı Sürgüyle İzle →</button></p>
+    <p style="margin-bottom:0"><button type="button" class="btn-mini" onclick="goHukSec('sec-huk-labs-quiz','lab-huk-param-gauss')">Lab 3'te \(\Phi(s)\) Sıçramasını Canlı Sürgüyle İzle →</button></p>
   </div>
 
   <div class="table-wrap">
@@ -304,12 +304,12 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">🧠 El İle Sağlama (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">El İle Sağlama (Plausibilitätsprüfung)</div>
     \(s = 0\): \(\int_0^{2\pi} 1\,d\theta = 2\pi\) ✓. \(s = 1\): \(\pi = \frac{2\pi + 0}{2}\) (tam sıçrama ortalaması!) ✓. \(s \to \infty\): integrand \(\sim \frac{s\cos\theta}{s^2} = \frac{\cos\theta}{s} \to 0 \implies \Phi(s) \to 0\) ✓!
   </div>
 
   <div class="rezept-box">
-    <div class="rezept-title">🧭 Çözüm Tarifi (Rezept) — Trigonometrik Parametre İntegralini Eğri İntegraline Çevirme</div>
+    <div class="rezept-title">Çözüm Tarifi (Rezept) — Trigonometrik Parametre İntegralini Eğri İntegraline Çevirme</div>
     <ol style="margin:6px 0 0 18px;line-height:1.65">
       <li>Paydadaki \(a^2 + b^2 + 2ab\cos\theta\) kalıbını \((a + b\cos\theta)^2 + (b\sin\theta)^2\) diye kareler toplamına çevir!</li>
       <li>Bu çemberi \(\gamma(\theta)\) olarak yaz ve \(\mathbf{F}_{\text{vort}}(\gamma)\cdot\dot{\gamma}\) ile payı karşılaştır.</li>
@@ -319,15 +319,15 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
 
   <div class="practice-card">
     <div class="practice-head">
-      <div class="practice-title">✍️ Sana Özel Özgün Alıştırma (A 19 Paraleli)</div>
+      <div class="practice-title">Sana Özel Özgün Alıştırma (A 19 Paraleli)</div>
       <span class="badge purple">1'e 1 Pratik</span>
     </div>
     <p>\(R > 0\) sabit yarıçap ve \(s \ge 0\) için \(\Psi(s) = \displaystyle\int_0^{2\pi} \frac{R^2 + Rs\cos\theta}{R^2 + 2Rs\cos\theta + s^2}\,d\theta\) integralini A19 yöntemini kullanarak tüm \(s \ge 0\) değerleri için hesapla ve süreksizlik noktasını belirt.</p>
     <div class="hint-row">
-      <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Çember Seçimi</button>
-      <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Pay &amp; Payda</button>
-      <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Kritik Değer</button>
-      <button type="button" class="hint-btn" data-hint="sol">✅ Tam Çözümü Göster</button>
+      <button type="button" class="hint-btn" data-hint="1">İpucu 1: Çember Seçimi</button>
+      <button type="button" class="hint-btn" data-hint="2">İpucu 2: Pay &amp; Payda</button>
+      <button type="button" class="hint-btn" data-hint="3">İpucu 3: Kritik Değer</button>
+      <button type="button" class="hint-btn" data-hint="sol">✓ Tam Çözümü Göster</button>
     </div>
     <div class="hint-panel" data-hint-panel="1">Merkezi \((s,0)\) ve yarıçapı \(R\) olan \(\gamma_s(\theta) = (s + R\cos\theta,\; R\sin\theta)^\top\) çemberini seç!</div>
     <div class="hint-panel" data-hint-panel="2">\(\dot{\gamma}_s = (-R\sin\theta, R\cos\theta)^\top\); \(x^2+y^2 = s^2 + 2Rs\cos\theta + R^2\); pay \((-R\sin\theta)^2 + (s+R\cos\theta)R\cos\theta = R^2 + Rs\cos\theta\).</div>
@@ -349,10 +349,10 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Soru:</strong><br>
+    <p><strong>DE · Orijinal Soru:</strong><br>
     <strong>(a)</strong> \(k > 0\) ve \(f : \mathbb{R} \to \mathbb{R}\) sürekli türevlenebilir olsun. \(y(t) = \dfrac{1}{k}\displaystyle\int_0^t f(s)\sin\big(k(t-s)\big)\,ds\) (\(t \ge 0\)) fonksiyonunun \(y'' + k^2 y = f\) diferansiyel denklemini \(y(0) = y'(0) = 0\) başlangıç koşullarıyla çözdüğünü gösteriniz.<br>
     <strong>(b)</strong> \(\alpha > 0\) sabit ve \(I(\beta) = \displaystyle\int_0^\infty e^{-\alpha x^2}\cos(\beta x)\,dx\) olsun. \(I'(\beta) = -\dfrac{\beta}{2\alpha}I(\beta)\) olduğunu gösteriniz ve <strong>Aufgabe A 18</strong> ile \(I(\beta)\)'yı tam olarak belirleyiniz.</p>
-    <p style="margin-bottom:0;font-size:13.2px">📌 <em>Köprü Notu:</em> Bu görev <button type="button" class="btn-mini" onclick="goHukSec('sec-huk-b2','auf-a8')">Blatt 2 · A 8 →</button> sorusunu, A18'de artık sıfırdan kanıtladığımız \(\int_0^\infty e^{-\alpha x^2}dx = \frac{1}{2}\sqrt{\frac{\pi}{\alpha}}\) sonucuyla eksiksiz tamamlamaktadır! <button type="button" class="btn-mini" onclick="goHukSec('sec-huk-labs-quiz','lab-huk-param-gauss')">🧪 Lab 3'te \(I(\beta)\)'yı Gör →</button></p>
+    <p style="margin-bottom:0;font-size:13.2px"><em>Köprü Notu:</em> Bu görev <button type="button" class="btn-mini" onclick="goHukSec('sec-huk-b2','auf-a8')">Blatt 2 · A 8 →</button> sorusunu, A18'de artık sıfırdan kanıtladığımız \(\int_0^\infty e^{-\alpha x^2}dx = \frac{1}{2}\sqrt{\frac{\pi}{\alpha}}\) sonucuyla eksiksiz tamamlamaktadır! <button type="button" class="btn-mini" onclick="goHukSec('sec-huk-labs-quiz','lab-huk-param-gauss')">Lab 3'te \(I(\beta)\)'yı Gör →</button></p>
   </div>
 
   <div class="table-wrap">
@@ -396,12 +396,12 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">🧠 El İle Sağlama (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">El İle Sağlama (Plausibilitätsprüfung)</div>
     1) \(I(-\beta) = I(\beta)\) çift simetri korunuyor ✓. 2) \(|I(\beta)| \le I(0) = \frac{1}{2}\sqrt{\pi/\alpha}\) ve \(e^{-\beta^2/(4\alpha)} \le 1\) ✓. 3) Birim/ölçek testi: \(x \mapsto \lambda x\) yapılınca \(\alpha \to \alpha/\lambda^2\), \(\beta \to \beta/\lambda\), oran \(\beta^2/\alpha\) boyutsuz kalır ✓!
   </div>
 
   <div class="rezept-box">
-    <div class="rezept-title">🧭 Çözüm Tarifi (Rezept) — İntegrali DGL'ye Dönüştürme (Feynman Tekniği)</div>
+    <div class="rezept-title">Çözüm Tarifi (Rezept) — İntegrali DGL'ye Dönüştürme (Feynman Tekniği)</div>
     <ol style="margin:6px 0 0 18px;line-height:1.65">
       <li>Has olmayan integralde önce parametre-bağımsız Majorante göster (Satz 3.5).</li>
       <li>Parametreye göre türev alıp kısmi integrasyonla \(I'(\beta) = a(\beta)I(\beta)\) adi diferansiyel denklemini elde et.</li>
@@ -411,15 +411,15 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
 
   <div class="practice-card">
     <div class="practice-head">
-      <div class="practice-title">✍️ Sana Özel Özgün Alıştırma (A 20 Paraleli)</div>
+      <div class="practice-title">Sana Özel Özgün Alıştırma (A 20 Paraleli)</div>
       <span class="badge purple">1'e 1 Pratik</span>
     </div>
     <p>\(k = 2\) ve \(f(s) = 4\) sabit fonksiyonu için A20(a) integralini \(y(t) = \frac{1}{2}\int_0^t 4\sin(2(t-s))\,ds\) doğrudan hesaplayıp \(y'' + 4y = 4\), \(y(0)=y'(0)=0\) sağladığını doğrula; ayrıca A20(b) ile \(\int_0^\infty e^{-2x^2}\cos(4x)\,dx\) değerini yaz.</p>
     <div class="hint-row">
-      <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: İlk İntegral</button>
-      <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Türev Kontrolü</button>
-      <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: I(4) Parametreleri</button>
-      <button type="button" class="hint-btn" data-hint="sol">✅ Tam Çözümü Göster</button>
+      <button type="button" class="hint-btn" data-hint="1">İpucu 1: İlk İntegral</button>
+      <button type="button" class="hint-btn" data-hint="2">İpucu 2: Türev Kontrolü</button>
+      <button type="button" class="hint-btn" data-hint="3">İpucu 3: I(4) Parametreleri</button>
+      <button type="button" class="hint-btn" data-hint="sol">✓ Tam Çözümü Göster</button>
     </div>
     <div class="hint-panel" data-hint-panel="1">\(\int_0^t 2\sin(2(t-s))\,ds = \left[\cos(2(t-s))\right]_{s=0}^{s=t}\) (dikkat: \(s\)'ye göre türevde \(-2\) çıkar, işaretler artıya döner!).</div>
     <div class="hint-panel" data-hint-panel="2">\(y(t) = 1 - \cos(2t)\) çıkar! Şimdi \(y(0), y'(0), y''(t) + 4y(t)\) hesapla.</div>
@@ -432,7 +432,7 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
   </div>
 </div>
 
-<div class="blatt-divider">🟣 Teil B — Kleingruppenübung / KGÜ (Aufgabe B 10 – B 12)</div>
+<div class="blatt-divider">Teil B — Kleingruppenübung / KGÜ (Aufgabe B 10 – B 12)</div>
 
 <!-- ==================== AUFGABE B 10 ==================== -->
 <div class="aufgabe-card" id="auf-b10">
@@ -445,12 +445,12 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Soru:</strong> Aşağıdaki her bir eğri için \(\displaystyle\int_\gamma \mathbf{F}\cdot d\mathbf{x}\) eğri integralini hesaplayınız:<br>
+    <p><strong>DE · Orijinal Soru:</strong> Aşağıdaki her bir eğri için \(\displaystyle\int_\gamma \mathbf{F}\cdot d\mathbf{x}\) eğri integralini hesaplayınız:<br>
     <strong>(a) Parabelbogen:</strong> \(\mathbf{F}(x,y) = (y, x^2)^\top\), \(\gamma(t) = (t, t^2)^\top\), \(t \in [0,1]\).<br>
     <strong>(b) Schraubenlinie:</strong> \(\mathbf{F}(x,y,z) = (-y, x, z)^\top\), \(\gamma(t) = (\cos t, \sin t, t)^\top\), \(t \in [0, 2\pi]\).<br>
     <strong>(c) Ellipse (\(a,b>0\)):</strong> \(\mathbf{F}(x,y) = (x - y^3,\; x^3 + y)^\top\), \(\gamma(t) = (a\cos t, b\sin t)^\top\), \(t \in [0, 2\pi]\).<br>
     <strong>(d) Offenes 27-Eck:</strong> \(\Omega = \mathbb{R}^2\setminus\{\mathbf{0}\}\) üzerinde \(\mathbf{F}(x,y) = \dfrac{\cos(x^2+y^2)}{x^2+y^2}\begin{pmatrix}x\\y\end{pmatrix} + \dfrac{1}{x^2+y^2}\begin{pmatrix}-y\\x\end{pmatrix}\) ve \(k=0,1,\dots,25\) için \(p_k = \left(\cos\frac{2\pi k}{27},\; \sin\frac{2\pi k}{27}\right)^\top\) köşelerini birleştiren 26 doğru parçası. <em>(Hinweis: Rechnen Sie möglichst wenig — Mümkün olduğunca az hesap yapın!)</em></p>
-    <p style="margin-bottom:0"><button type="button" class="btn-mini" onclick="goHukSec('sec-huk-labs-quiz','lab-huk-curves')">🧪 Lab 1'de Açık 27-Gen Homotopisini Canlı Gör →</button></p>
+    <p style="margin-bottom:0"><button type="button" class="btn-mini" onclick="goHukSec('sec-huk-labs-quiz','lab-huk-curves')">Lab 1'de Açık 27-Gen Homotopisini Canlı Gör →</button></p>
   </div>
 
   <div class="table-wrap">
@@ -509,12 +509,12 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">🧠 El İle Sağlama (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">El İle Sağlama (Plausibilitätsprüfung)</div>
     (c)'de \(a=b=R\) koyalım: \(\frac{3\pi}{4}R^2(2R^2) = \frac{3\pi}{2}R^4\); 2B Stokes kontrolü: \(\operatorname{rot}\mathbf{F} = 3x^2+3y^2 = 3r^2 \implies \int_0^{2\pi}\int_0^R 3r^3\,dr\,d\theta = 6\pi\cdot\frac{R^4}{4} = \frac{3\pi}{2}R^4\) ✓! (d)'de 27. kenarı ekleseydik tam çember \(2\pi = \frac{54\pi}{27}\) olacaktı; tek eksik kenar \(\frac{2\pi}{27}\) çıkar \(\implies \frac{52\pi}{27}\) ✓!
   </div>
 
   <div class="rezept-box">
-    <div class="rezept-title">🧭 Çözüm Tarifi (Rezept) — "Mümkün Olduğunca Az Hesap Yap" (Çokgen / Karmaşık Eğri)</div>
+    <div class="rezept-title">Çözüm Tarifi (Rezept) — "Mümkün Olduğunca Az Hesap Yap" (Çokgen / Karmaşık Eğri)</div>
     <ol style="margin:6px 0 0 18px;line-height:1.65">
       <li>Alanı <strong>potansiyel/radyal kısım + girdap kısmı</strong> diye ayır!</li>
       <li>Radyal/potansiyel kısım için sadece uç noktaların yarıçaplarına (\(|p_{\text{son}}|, |p_{\text{baş}}|\)) bak — eşitse cevap \(0\)'dır!</li>
@@ -524,15 +524,15 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
 
   <div class="practice-card">
     <div class="practice-head">
-      <div class="practice-title">✍️ Sana Özel Özgün Alıştırma (B 10d Paraleli)</div>
+      <div class="practice-title">Sana Özel Özgün Alıştırma (B 10d Paraleli)</div>
       <span class="badge purple">1'e 1 Pratik</span>
     </div>
     <p>B10(d)'deki aynı \(\mathbf{F}(x,y)\) alanının, birim çember üzerindeki \(q_k = \left(\cos\frac{2\pi k}{12},\; \sin\frac{2\pi k}{12}\right)^\top\) köşelerini \(k=0\)'dan \(k=9\)'a kadar (9 doğru parçası, açık 12-gen!) birleştiren poligon boyunca \(\int_\gamma \mathbf{F}\cdot d\mathbf{x}\) integralini hesapla.</p>
     <div class="hint-row">
-      <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Radyal Parça</button>
-      <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Homotopi Güvenliği</button>
-      <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Toplam Açı</button>
-      <button type="button" class="hint-btn" data-hint="sol">✅ Tam Çözümü Göster</button>
+      <button type="button" class="hint-btn" data-hint="1">İpucu 1: Radyal Parça</button>
+      <button type="button" class="hint-btn" data-hint="2">İpucu 2: Homotopi Güvenliği</button>
+      <button type="button" class="hint-btn" data-hint="3">İpucu 3: Toplam Açı</button>
+      <button type="button" class="hint-btn" data-hint="sol">✓ Tam Çözümü Göster</button>
     </div>
     <div class="hint-panel" data-hint-panel="1">\(|q_0| = |q_9| = 1\) olduğundan \(\int_\gamma \mathbf{F}_{\text{rad}}\cdot d\mathbf{x} = \phi_{\text{rad}}(1)-\phi_{\text{rad}}(1) = 0\).</div>
     <div class="hint-panel" data-hint-panel="2">Her kirişin orijine en yakın mesafesi \(\cos(\pi/12) > 0\)'dır; radyal izdüşüm \(H(s,t)\) orijine hiç değmez ve uçları sabit tutar.</div>
@@ -554,7 +554,7 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Soru:</strong> \(p \in \mathbb{R}^2\) ve \(\mathbf{F} \in C^1(\mathbb{R}^2\setminus\{p\}; \mathbb{R}^2)\) rotasyonsuz (\(\operatorname{rot}\mathbf{F} = 0\)) olsun. \(\mathbb{R}^2\setminus\{p\}\) içinde \(\displaystyle\oint_\gamma \mathbf{F}\cdot d\mathbf{x} = C \neq 0\) sağlayan kapalı bir \(\gamma\) eğrisi verilsin.<br>
+    <p><strong>DE · Orijinal Soru:</strong> \(p \in \mathbb{R}^2\) ve \(\mathbf{F} \in C^1(\mathbb{R}^2\setminus\{p\}; \mathbb{R}^2)\) rotasyonsuz (\(\operatorname{rot}\mathbf{F} = 0\)) olsun. \(\mathbb{R}^2\setminus\{p\}\) içinde \(\displaystyle\oint_\gamma \mathbf{F}\cdot d\mathbf{x} = C \neq 0\) sağlayan kapalı bir \(\gamma\) eğrisi verilsin.<br>
     <strong>(a)</strong> \(\mathbf{F}\)'nin \(p\) yakınında sınırsız olduğunu, yani her \(\delta > 0\) için \(\sup_{0 < |\mathbf{x}-p| < \delta} |\mathbf{F}(\mathbf{x})| = \infty\) olduğunu gösteriniz.<br>
     <strong>(b)</strong> \(p = \mathbf{0}\) ve \(\mathbf{F}(x,y) = \dfrac{\sqrt{x^2+y^2} - x}{(x^2+y^2)^{3/2}}\begin{pmatrix}-y\\x\end{pmatrix}\) örneğinde buna rağmen \(\lim_{\mathbf{x}\to\mathbf{0}} |\mathbf{F}(\mathbf{x})| = \infty\) olmak zorunda olmadığını gösteriniz. <em>(Hinweis: \(\mathbf{F}(x,y) = \frac{1}{x^2+y^2}(-y,x)^\top - \nabla\left(\frac{y}{\sqrt{x^2+y^2}}\right)\).)</em></p>
   </div>
@@ -606,12 +606,12 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">🧠 El İle Sağlama (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">El İle Sağlama (Plausibilitätsprüfung)</div>
     Kutupsal koordinatlarda \(x = r\cos\theta\), \(y = r\sin\theta\) koyalım: \(|\mathbf{F}| = \frac{r(1-\cos\theta)}{r^3}\cdot r = \frac{1-\cos\theta}{r}\)! Görüldüğü gibi \(\theta = 0\)'da (pozitif \(x\)-ekseni) \(1-\cos 0 = 0\), oysa \(\theta = \pi\)'de (negatif \(x\)-ekseni) \(\frac{2}{r} \to \infty\)!
   </div>
 
   <div class="rezept-box">
-    <div class="rezept-title">🧭 Çözüm Tarifi (Rezept) — Supremum vs Limit Ayrımı</div>
+    <div class="rezept-title">Çözüm Tarifi (Rezept) — Supremum vs Limit Ayrımı</div>
     <ol style="margin:6px 0 0 18px;line-height:1.65">
       <li>Bir delik etrafında \(\oint\mathbf{F}\cdot d\mathbf{x}=C\neq 0\) ise eğriyi \(\lambda\to 0^+\) ile büzerek \(\sup|\mathbf{F}|\ge \frac{|C|}{\lambda\mathcal{L}(\gamma)}\to\infty\) elde et.</li>
       <li>Limitin \(\infty\) olmadığını çürütmek için tek bir yön/doğru bulup o doğrultuda \(|\mathbf{F}|\)'nin sınırlı (veya \(0\)) kaldığını göstermen yeterlidir!</li>
@@ -620,15 +620,15 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
 
   <div class="practice-card">
     <div class="practice-head">
-      <div class="practice-title">✍️ Sana Özel Özgün Alıştırma (B 11b Paraleli)</div>
+      <div class="practice-title">Sana Özel Özgün Alıştırma (B 11b Paraleli)</div>
       <span class="badge purple">1'e 1 Pratik</span>
     </div>
     <p>\(\mathbf{G}(x,y) = \frac{1}{x^2+y^2}(-y,x)^\top + \nabla\!\left(\frac{x}{\sqrt{x^2+y^2}}\right)\) alanını açık biçimde yaz ve bu alanın hangi yarım eksen boyunca sıfırlandığını (yani \(\lim |\mathbf{G}| = \infty\) olmadığını) göster.</p>
     <div class="hint-row">
-      <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Gradyan</button>
-      <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Ortak Payda</button>
-      <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Sıfır Ekseni</button>
-      <button type="button" class="hint-btn" data-hint="sol">✅ Tam Çözümü Göster</button>
+      <button type="button" class="hint-btn" data-hint="1">İpucu 1: Gradyan</button>
+      <button type="button" class="hint-btn" data-hint="2">İpucu 2: Ortak Payda</button>
+      <button type="button" class="hint-btn" data-hint="3">İpucu 3: Sıfır Ekseni</button>
+      <button type="button" class="hint-btn" data-hint="sol">✓ Tam Çözümü Göster</button>
     </div>
     <div class="hint-panel" data-hint-panel="1">\(\partial_x(x/r) = \frac{y^2}{r^3}\) ve \(\partial_y(x/r) = -\frac{xy}{r^3}\).</div>
     <div class="hint-panel" data-hint-panel="2">\(\mathbf{G} = \left(\frac{-yr+y^2}{r^3},\; \frac{xr-xy}{r^3}\right)^\top = \frac{r - y}{r^3}(-y, x)^\top\)!</div>
@@ -650,7 +650,7 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Soru:</strong> \(\Omega = \mathbb{R}^3\setminus\{\mathbf{0}\}\), \(r = |\mathbf{x}|\) ve \(\mathbf{E}(\mathbf{x}) = \dfrac{\mathbf{x}}{|\mathbf{x}|^3}\) Coulomb alanı veriliyor.<br>
+    <p><strong>DE · Orijinal Soru:</strong> \(\Omega = \mathbb{R}^3\setminus\{\mathbf{0}\}\), \(r = |\mathbf{x}|\) ve \(\mathbf{E}(\mathbf{x}) = \dfrac{\mathbf{x}}{|\mathbf{x}|^3}\) Coulomb alanı veriliyor.<br>
     <strong>(a)</strong> \(\operatorname{div}\mathbf{E} = 0\) ve \(\operatorname{rot}\mathbf{E} = \mathbf{0}\) olduğunu gösteriniz.<br>
     <strong>(b)</strong> \(C^2\) vektör alanları için \(\operatorname{rot}(\operatorname{rot}\mathbf{F}) = \nabla(\operatorname{div}\mathbf{F}) - \Delta\mathbf{F}\) özdeşliğini kanıtlayınız ve buradan \(\Delta\mathbf{E}\)'yi bulunuz.<br>
     <strong>(c)</strong> \(\operatorname{div}\mathbf{E} = 0\) olmasına rağmen \(\mathbf{E}\)'nin \(\Omega\) üzerinde bir <strong>Rotationsfeld (global vektör potansiyelli) OLMADIĞINI</strong> gösteriniz. <em>(Hinweis: \(U_\pm = \mathbb{R}^3\setminus\{(0,0,z) : \pm z \le 0\}\) üzerinde \(\mathbf{A}_\pm(x,y,z) = \pm\dfrac{1}{r(r\pm z)}(-y, x, 0)^\top\) alanının \(\mathbf{E}\)'nin vektör potansiyeli olduğunu doğrulayın ve \(\mathbf{A}_+ - \mathbf{A}_-\)'nin \(U_+ \cap U_-\) üzerinde Gradientenfeld olmadığını gösterin.)</em></p>
@@ -718,12 +718,12 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">🧠 El İle Sağlama (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">El İle Sağlama (Plausibilitätsprüfung)</div>
     Eğer \(\mathbf{E} = \operatorname{rot}\mathbf{A}\) global olarak mümkün olsaydı, kapalı birim küre \(\mathbb{S}^2\) üzerinden akı \(\iint_{\mathbb{S}^2} \mathbf{E}\cdot d\mathbf{S} = 4\pi\) ile Stokes teoremi (\(\partial\mathbb{S}^2 = \emptyset \implies \iint_{\mathbb{S}^2} \operatorname{rot}\mathbf{A}\cdot d\mathbf{S} = 0\)) çelişirdi! İşte \(\oint(\mathbf{A}_+-\mathbf{A}_-)\cdot d\mathbf{x} = 4\pi\) tam olarak o akıdır!
   </div>
 
   <div class="rezept-box">
-    <div class="rezept-title">🧭 Çözüm Tarifi (Rezept) — Global Vektör Potansiyel Yokluğunu Kanıtlama</div>
+    <div class="rezept-title">Çözüm Tarifi (Rezept) — Global Vektör Potansiyel Yokluğunu Kanıtlama</div>
     <ol style="margin:6px 0 0 18px;line-height:1.65">
       <li>Delikli bölgeyi iki yıldız bölgeye ört (\(U_+, U_-\)) ve her birinde yerel potansiyeller \(\mathbf{A}_+, \mathbf{A}_-\) bul.</li>
       <li>Kesişimde \(\mathbf{A}_+ - \mathbf{A}_-\)'nin kapalı eğri integralinin sıfırdan farklı olduğunu göster.</li>
@@ -733,15 +733,15 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
 
   <div class="practice-card">
     <div class="practice-head">
-      <div class="practice-title">✍️ Sana Özel Özgün Alıştırma (B 12 Paraleli)</div>
+      <div class="practice-title">Sana Özel Özgün Alıştırma (B 12 Paraleli)</div>
       <span class="badge purple">1'e 1 Pratik</span>
     </div>
     <p>\(\mathbf{E}_q(\mathbf{x}) = \dfrac{q\,\mathbf{x}}{|\mathbf{x}|^3}\) (\(q \neq 0\)) alanı için \(U_+\) üzerindeki \(\mathbf{A}_{+,q}\) yerel vektör potansiyelini yaz ve ekvator çemberi \(\gamma(t) = (R\cos t, R\sin t, 0)^\top\) (\(R>0\)) üzerinde \(\oint_\gamma (\mathbf{A}_{+,q} - \mathbf{A}_{-,q})\cdot d\mathbf{x}\) değerinin yarıçap \(R\)'den bağımsız olarak \(4\pi q\) çıktığını göster.</p>
     <div class="hint-row">
-      <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Doğrusallık</button>
-      <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Fark Alanı</button>
-      <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Yarıçap Sadeleşmesi</button>
-      <button type="button" class="hint-btn" data-hint="sol">✅ Tam Çözümü Göster</button>
+      <button type="button" class="hint-btn" data-hint="1">İpucu 1: Doğrusallık</button>
+      <button type="button" class="hint-btn" data-hint="2">İpucu 2: Fark Alanı</button>
+      <button type="button" class="hint-btn" data-hint="3">İpucu 3: Yarıçap Sadeleşmesi</button>
+      <button type="button" class="hint-btn" data-hint="sol">✓ Tam Çözümü Göster</button>
     </div>
     <div class="hint-panel" data-hint-panel="1">\(\operatorname{rot}\) doğrusal olduğundan \(\mathbf{A}_{\pm,q} = q\,\mathbf{A}_\pm = \pm\frac{q}{r(r\pm z)}(-y, x, 0)^\top\) yeterlidir!</div>
     <div class="hint-panel" data-hint-panel="2">\(\mathbf{A}_{+,q} - \mathbf{A}_{-,q} = \frac{2q}{x^2+y^2}(-y, x, 0)^\top\).</div>
@@ -755,7 +755,7 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
 <!-- MINI QUIZZES FOR BLATT 5 -->
 <div class="card">
   <div class="card-header">
-    <div class="card-title">⚡ Blatt 5 Anlama Kontrolü (2 Hızlı Mini-Quiz)</div>
+    <div class="card-title">Blatt 5 Anlama Kontrolü (2 Hızlı Mini-Quiz)</div>
     <span class="slide-badge">ANINDA GERİ BİLDİRİM</span>
   </div>
 
@@ -763,9 +763,9 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
     <div class="mq-q"><strong>Mini-Quiz 1 (A19):</strong> \(\Phi(s) = \int_0^{2\pi} \frac{1+s\cos\theta}{1+2s\cos\theta+s^2}\,d\theta\) için \((\Phi(0{,}5),\; \Phi(1),\; \Phi(2))\) üçlüsü nedir?</div>
     <button type="button" class="mq-opt" data-correct="false" data-fb="Yanlış! s = 1 noktasında integrand (1+cos θ)/(2+2cos θ) = 1/2'ye sadeleştiği için Φ(1) = π çıkar, 0 veya 2π değil!">A) \((2\pi,\; 2\pi,\; 0)\)</button>
     <button type="button" class="mq-opt" data-correct="true" data-fb="Doğru! s=0,5<1 orijini sarar (2π), s=1 tam orijinden geçer (∫½ dθ = π), s=2>1 sağ yarı düzlemde kalır (0)!">B) \((2\pi,\; \pi,\; 0)\)</button>
-    <button type="button" class="mq-opt" data-correct="false" data-fb="Yanlış! s=0,5 < 1 iken çember orijini içerir ve girdap integrali 2π verir; s=2 > 1 iken orijin dışarıdadır ve 0 verir.">C) \((0,\; \pi,\; 2\pi)\)</button>
+    <button type="button" class="mq-opt" data-correct="false" data-fb="Yanlış! s=0,5 < 1 iken çember orijini içerir ve girdap integrali 2π verir; s=2 >1 iken orijin dışarıdadır ve 0 verir.">C) \((0,\; \pi,\; 2\pi)\)</button>
     <button type="button" class="mq-opt" data-correct="false" data-fb="Yanlış! Payda (1, π)'de sıfırlandığı için Satz 3.1 uygulanamaz ve Φ sürekli değildir!">D) \((2\pi,\; 2\pi,\; 2\pi)\)</button>
-    <div class="mq-fb" data-fb-correct="Harika! s < 1 için 2π, s = 1 için π, s > 1 için 0 — süreksizlik noktası (s,θ)=(1,π) tekilliğinden doğar." data-fb-wrong="Tekrar düşün: γ_s çemberinin merkezi (s,0) ve yarıçapı 1'dir. Orijin ne zaman içeride, ne zaman üstünde, ne zaman dışarıda kalır?"></div>
+    <div class="mq-fb" data-fb-correct="Harika! s < 1 için 2π, s = 1 için π, s >1 için 0 — süreksizlik noktası (s,θ)=(1,π) tekilliğinden doğar." data-fb-wrong="Tekrar düşün: γ_s çemberinin merkezi (s,0) ve yarıçapı 1'dir. Orijin ne zaman içeride, ne zaman üstünde, ne zaman dışarıda kalır?"></div>
   </div>
 
   <div class="mini-quiz">
@@ -789,10 +789,10 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
 window.HM3_UK_SECTIONS['sec-huk-teil1'] = String.raw`
 <div class="section-header section-hero hero">
   <div class="tag-row">
-    <span class="hero-tag">🟠 Teil 1 · Fragenkatalog (Soru Kataloğu)</span>
-    <span class="hero-tag">🧭 Vektorfelder und Kurvenintegrale (Frage 1–4)</span>
-    <span class="hero-tag">🎯 Kavramsal Klausur &amp; Sözlü Sınav Sentezi</span>
-    <span class="hero-tag">🚫 Hesap Makinesiz • 4 Tam Çözüm</span>
+    <span class="hero-tag">Teil 1 · Fragenkatalog (Soru Kataloğu)</span>
+    <span class="hero-tag">Vektorfelder und Kurvenintegrale (Frage 1–4)</span>
+    <span class="hero-tag">Kavramsal Klausur &amp; Sözlü Sınav Sentezi</span>
+    <span class="hero-tag">Hesap Makinesiz • 4 Tam Çözüm</span>
   </div>
   <h1>Teil 1 Fragenkatalog — Vektorfelder, Eichung, Aharonov–Bohm &amp; Kurvenintegrale</h1>
   <p>Bu katalog, <strong>Blatt 1–5</strong> boyunca öğrendiğin tüm vektör analizi, topoloji ve eğri integrali araçlarını en derin 4 kavramsal soruda sentezler: (<strong>Frage 1</strong>) \(\operatorname{div}\mathbf{F}=0\) ve \(\operatorname{rot}\mathbf{F}=\mathbf{0}\) ikilisi 3 farklı 3B bölgede neye yol açar? (<strong>Frage 2</strong>) Coulomb ayarı (\(\operatorname{div}\mathbf{A}'=0\)) nasıl kurulur? (<strong>Frage 3</strong>) Silindir dışında sıfır olan bir alanın vektör potansiyeli neden dışarıda ASLA sıfırlanamaz? (<strong>Frage 4</strong>) Üst yarı düzlem \(H=\{y>0\}\) girdap integralini nasıl kurtarır?</p>
@@ -819,7 +819,7 @@ window.HM3_UK_SECTIONS['sec-huk-teil1'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Soru:</strong> Aynı anda \(\operatorname{div}(\mathbf{F}) = 0\) ve \(\operatorname{rot}(\mathbf{F}) = \mathbf{0}\) sağlayan iki kez sürekli türevlenebilir bir \(\mathbf{F} : \Omega \to \mathbb{R}^3\) vektör alanı hakkında ne biliyorsunuz? Şu üç bölgeyi inceleyiniz:<br>
+    <p><strong>DE · Orijinal Soru:</strong> Aynı anda \(\operatorname{div}(\mathbf{F}) = 0\) ve \(\operatorname{rot}(\mathbf{F}) = \mathbf{0}\) sağlayan iki kez sürekli türevlenebilir bir \(\mathbf{F} : \Omega \to \mathbb{R}^3\) vektör alanı hakkında ne biliyorsunuz? Şu üç bölgeyi inceleyiniz:<br>
     <strong>1.</strong> \(\Omega_1 = \mathbb{R}^3\setminus\{\mathbf{0}\}\), &nbsp;&nbsp;
     <strong>2.</strong> \(\Omega_2 = \mathbb{R}^3\setminus\{(k,0,z) : z\in\mathbb{R},\; k\in\{-1,0,1\}\}\), &nbsp;&nbsp;
     <strong>3.</strong> \(\Omega_3 = B_R(\mathbf{0})\) (\(R > 0\)).<br>
@@ -873,12 +873,12 @@ window.HM3_UK_SECTIONS['sec-huk-teil1'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">🧠 El İle Sağlama (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">El İle Sağlama (Plausibilitätsprüfung)</div>
     Örnek (ii) kontrolü: \(\mathbf{F}=(x,-y,0)^\top \implies \operatorname{div}=1-1=0\), \(\operatorname{rot}=\mathbf{0}\); \(\operatorname{rot}(0,0,xy)^\top = (x, -y, 0)^\top = \mathbf{F}\) ✓!
   </div>
 
   <div class="rezept-box">
-    <div class="rezept-title">🧭 Çözüm Tarifi (Rezept) — 3B Delik Türüne Göre Hızlı Karar</div>
+    <div class="rezept-title">Çözüm Tarifi (Rezept) — 3B Delik Türüne Göre Hızlı Karar</div>
     <ol style="margin:6px 0 0 18px;line-height:1.65">
       <li><strong>Nokta veya kapalı küre deliği (\(\mathbb{R}^3\setminus\{0\}\)):</strong> İlmek sıyrılır \(\implies\) Gradientenfeld EVET; kapalı kabuk yakalanır \(\implies\) Rotationsfeld HAYIR (Coulomb!).</li>
       <li><strong>Sonsuz doğru deliği (\(\mathbb{R}^3\setminus\{\text{doğru}\}\)):</strong> İlmek takılır \(\implies\) Gradientenfeld HAYIR (girdap!); kapalı kabuk yok \(\implies\) Rotationsfeld EVET!</li>
@@ -888,15 +888,15 @@ window.HM3_UK_SECTIONS['sec-huk-teil1'] = String.raw`
 
   <div class="practice-card">
     <div class="practice-head">
-      <div class="practice-title">✍️ Sana Özel Özgün Alıştırma (Frage 1 Paraleli)</div>
+      <div class="practice-title">Sana Özel Özgün Alıştırma (Frage 1 Paraleli)</div>
       <span class="badge purple">1'e 1 Pratik</span>
     </div>
     <p>\(\Omega = \{1 < |\mathbf{x}| < 3\} \subset \mathbb{R}^3\) küresel kabuğu üzerinde \(\operatorname{div}\mathbf{F} = 0\) ve \(\operatorname{rot}\mathbf{F} = \mathbf{0}\) veriliyor. \(\mathbf{F}\) kesinlikle Gradientenfeld midir? Kesinlikle Rotationsfeld midir? Nedenleriyle yanıtla.</p>
     <div class="hint-row">
-      <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Blatt 4 A13</button>
-      <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Rotationsfeld Testi</button>
-      <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Karşı Örnek</button>
-      <button type="button" class="hint-btn" data-hint="sol">✅ Tam Çözümü Göster</button>
+      <button type="button" class="hint-btn" data-hint="1">İpucu 1: Blatt 4 A13</button>
+      <button type="button" class="hint-btn" data-hint="2">İpucu 2: Rotationsfeld Testi</button>
+      <button type="button" class="hint-btn" data-hint="3">İpucu 3: Karşı Örnek</button>
+      <button type="button" class="hint-btn" data-hint="sol">✓ Tam Çözümü Göster</button>
     </div>
     <div class="hint-panel" data-hint-panel="1">Blatt 4 A13(b)'de \(H_3 = \{1 < |\mathbf{x}| < 3\}\) kabuğunun basit bağlantılı olduğunu (\(\mathbb{S}^2\) ipucuyla) kanıtladık!</div>
     <div class="hint-panel" data-hint-panel="2">Kabuk, \(|\mathbf{x}|\le 1\) kapalı küresini (boşluğu) içine alıyor! \(r=2\) küresi üzerinden akı sıfır olmak zorunda mı?</div>
@@ -918,7 +918,7 @@ window.HM3_UK_SECTIONS['sec-huk-teil1'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Soru:</strong> Sürekli türevlenebilir \(\mathbf{F} : \Omega \to \mathbb{R}^3\) alanının bir \(\mathbf{A} : \Omega \to \mathbb{R}^3\) vektör potansiyeli olduğunu varsayınız. Hem \(\operatorname{rot}(\mathbf{A}') = \mathbf{F} = \operatorname{rot}(\mathbf{A})\) hem de \(\operatorname{div}(\mathbf{A}') = 0\) şartını sağlayan başka bir \(\mathbf{A}'\) vektör potansiyeli bulmak için ne yapmalısınız? Bunun mümkün olup olmadığı nelere bağlıdır?</p>
+    <p><strong>DE · Orijinal Soru:</strong> Sürekli türevlenebilir \(\mathbf{F} : \Omega \to \mathbb{R}^3\) alanının bir \(\mathbf{A} : \Omega \to \mathbb{R}^3\) vektör potansiyeli olduğunu varsayınız. Hem \(\operatorname{rot}(\mathbf{A}') = \mathbf{F} = \operatorname{rot}(\mathbf{A})\) hem de \(\operatorname{div}(\mathbf{A}') = 0\) şartını sağlayan başka bir \(\mathbf{A}'\) vektör potansiyeli bulmak için ne yapmalısınız? Bunun mümkün olup olmadığı nelere bağlıdır?</p>
   </div>
 
   <div class="table-wrap">
@@ -959,12 +959,12 @@ window.HM3_UK_SECTIONS['sec-huk-teil1'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">🧠 El İle Sağlama (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">El İle Sağlama (Plausibilitätsprüfung)</div>
     Örnek test: \(\mathbf{A}(x,y,z) = (x^2, 0, 0)^\top \implies \operatorname{rot}\mathbf{A}=\mathbf{0}\), \(\operatorname{div}\mathbf{A}=2x\). \(\Delta\phi = 2x\) için \(\phi(x,y,z) = \frac{1}{3}x^3\) seçersek \(\nabla\phi = (x^2, 0, 0)^\top \implies \mathbf{A}' = \mathbf{A}-\nabla\phi = \mathbf{0}\), hem \(\operatorname{rot}\mathbf{A}'=\mathbf{0}\) hem \(\operatorname{div}\mathbf{A}'=0\) ✓!
   </div>
 
   <div class="rezept-box">
-    <div class="rezept-title">🧭 Çözüm Tarifi (Rezept) — Coulomb-Eichung 3 Adımda</div>
+    <div class="rezept-title">Çözüm Tarifi (Rezept) — Coulomb-Eichung 3 Adımda</div>
     <ol style="margin:6px 0 0 18px;line-height:1.65">
       <li>\(\mathbf{A}' = \mathbf{A} - \nabla\phi\) koy (\(\operatorname{rot}\mathbf{A}' = \mathbf{F}\) otomatik!).</li>
       <li>\(\Delta\phi = \operatorname{div}\mathbf{A}\) Poisson denklemini yaz.</li>
@@ -974,15 +974,15 @@ window.HM3_UK_SECTIONS['sec-huk-teil1'] = String.raw`
 
   <div class="practice-card">
     <div class="practice-head">
-      <div class="practice-title">✍️ Sana Özel Özgün Alıştırma (Frage 2 Paraleli)</div>
+      <div class="practice-title">Sana Özel Özgün Alıştırma (Frage 2 Paraleli)</div>
       <span class="badge purple">1'e 1 Pratik</span>
     </div>
     <p>\(\mathbf{A}(x,y,z) = (x^2 - y,\; x + y^2,\; 0)^\top\) vektör potansiyeli veriliyor. \(\operatorname{rot}\mathbf{A}' = \operatorname{rot}\mathbf{A}\) ve \(\operatorname{div}\mathbf{A}' = 0\) olacak şekilde açık bir \(\phi(x,y,z)\) ve \(\mathbf{A}'\) bul!</p>
     <div class="hint-row">
-      <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: div A</button>
-      <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Δφ = 2x + 2y</button>
-      <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: A' = A − ∇φ</button>
-      <button type="button" class="hint-btn" data-hint="sol">✅ Tam Çözümü Göster</button>
+      <button type="button" class="hint-btn" data-hint="1">İpucu 1: div A</button>
+      <button type="button" class="hint-btn" data-hint="2">İpucu 2: Δφ = 2x + 2y</button>
+      <button type="button" class="hint-btn" data-hint="3">İpucu 3: A' = A − ∇φ</button>
+      <button type="button" class="hint-btn" data-hint="sol">✓ Tam Çözümü Göster</button>
     </div>
     <div class="hint-panel" data-hint-panel="1">\(\operatorname{div}\mathbf{A} = \partial_x(x^2-y) + \partial_y(x+y^2) + 0 = 2x + 2y\).</div>
     <div class="hint-panel" data-hint-panel="2">\(\partial_x^2(\frac{1}{3}x^3) = 2x\) ve \(\partial_y^2(\frac{1}{3}y^3) = 2y \implies \phi(x,y,z) = \frac{1}{3}(x^3 + y^3)\)!</div>
@@ -1004,7 +1004,7 @@ window.HM3_UK_SECTIONS['sec-huk-teil1'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Soru:</strong> Ders ve alıştırmalarda tanıtılan formülleri (Poincaré ve A17 formülleri) kullanarak \(\rho = \sqrt{x^2+y^2}\) olmak üzere şu alan için vektör potansiyelleri bulunuz:</p>
+    <p><strong>DE · Orijinal Soru:</strong> Ders ve alıştırmalarda tanıtılan formülleri (Poincaré ve A17 formülleri) kullanarak \(\rho = \sqrt{x^2+y^2}\) olmak üzere şu alan için vektör potansiyelleri bulunuz:</p>
     \[ \mathbf{F}(x,y,z) := f\!\left(\sqrt{x^2+y^2}\right)\mathbf{e}_3, \qquad f(t) := \begin{cases} t^4 - 2t^2 + 1 = (1-t^2)^2, & 0 \le t \le 1, \\ 0, & t > 1. \end{cases} \]
     <p><strong>"Fällt Ihnen etwas auf?"</strong> (Dikkatinizi çeken çarpıcı bir şey var mı?)</p>
   </div>
@@ -1057,18 +1057,18 @@ window.HM3_UK_SECTIONS['sec-huk-teil1'] = String.raw`
       <strong>Kanıt (2B Stokes):</strong> \(R > 1\) yarıçaplı \(K_R\) çemberi (ve sınırladığı \(D_R\) diski) üzerinde herhangi bir \(\mathbf{A}\) (\(\operatorname{rot}\mathbf{A}=\mathbf{F}\)) için:
       \[ \oint_{K_R} \mathbf{A}\cdot d\mathbf{x} = \iint_{D_R} (\operatorname{rot}\mathbf{A})_3\,dx\,dy = \iint_{D_R} F_3\,dx\,dy = \int_0^{2\pi}\int_0^1 (1-\rho^2)^2\,\rho\,d\rho\,d\theta = 2\pi\cdot\frac{1}{6} = \mathbf{\frac{\pi}{3} \neq 0}! \]
       Eğer \(\mathbf{A}\) alanı \(\rho > 1\) dışında sıfır olsaydı \(K_R\) üzerindeki çizgi integrali \(0\) çıkardı — oysa bu integral her zaman akıya (\(\frac{\pi}{3}\)) eşittir!<br>
-      <em>🔬 Fiziksel Anlam (<strong>Aharonov–Bohm Etkisi</strong>):</em> İdeal bir bobinin (solenoid) dışında manyetik alan \(\mathbf{B} = \mathbf{F} = \mathbf{0}\) olsa bile vektör potansiyel \(\mathbf{A}\) sıfırlanamaz; kuantum mekaniğinde bobinin dışından geçen elektronlar sırf bu \(\oint \mathbf{A}\cdot d\mathbf{x} = \Phi_{\text{mag}} = \frac{\pi}{3}\) yüzünden faz kayması yaşar!
+      <em> Fiziksel Anlam (<strong>Aharonov–Bohm Etkisi</strong>):</em> İdeal bir bobinin (solenoid) dışında manyetik alan \(\mathbf{B} = \mathbf{F} = \mathbf{0}\) olsa bile vektör potansiyel \(\mathbf{A}\) sıfırlanamaz; kuantum mekaniğinde bobinin dışından geçen elektronlar sırf bu \(\oint \mathbf{A}\cdot d\mathbf{x} = \Phi_{\text{mag}} = \frac{\pi}{3}\) yüzünden faz kayması yaşar!
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sadece "sıfır çıkmadı" demekle kalmayıp Stokes teoremiyle bunun <em>hiçbir ayar dönüşümüyle yok edilemeyecek temel bir topolojik/fiziksel gerçek</em> olduğunu kanıtladık!</div>
     </div>
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">🧠 El İle Sağlama (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">El İle Sağlama (Plausibilitätsprüfung)</div>
     Bulduğumuz \(\mathbf{A}_{\text{P}} = \frac{1}{6\rho^2}(-y, x, 0)^\top\) (\(\rho > 1\)) ile \(K_R\) çemberi integralini doğrudan alalım: \(\oint_{K_R} \mathbf{A}_{\text{P}}\cdot d\mathbf{x} = \frac{1}{6}\cdot 2\pi = \frac{\pi}{3}\) — Stokes akısı \(\frac{\pi}{3}\) ile birebir tutuyor ✓! Ayrıca A17 için \(y = -y_*\) noktasında \(A_1 = 0\) ve \(y = +y_*\) noktasında \(-\frac{16}{15}y_*^5\) sürekliliği tam tutuyor ✓!
   </div>
 
   <div class="rezept-box">
-    <div class="rezept-title">🧭 Çözüm Tarifi (Rezept) — Silindirik Alanlarda İki Vektör Potansiyeli Karşılaştırma</div>
+    <div class="rezept-title">Çözüm Tarifi (Rezept) — Silindirik Alanlarda İki Vektör Potansiyeli Karşılaştırma</div>
     <ol style="margin:6px 0 0 18px;line-height:1.65">
       <li>Poincaré formülünde \(t\rho \le 1\) kesme sınırını (\(\rho \le 1 \to 1\), \(\rho > 1 \to 1/\rho\)) mutlaka iki duruma ayır!</li>
       <li>A17 formülünde kiriş uçları \(y_*(x) = \sqrt{1-x^2}\)'ye göre 3 bölgeye böl (\(y \le -y_*,\; |y| < y_*,\; y \ge y_*\)).</li>
@@ -1078,15 +1078,15 @@ window.HM3_UK_SECTIONS['sec-huk-teil1'] = String.raw`
 
   <div class="practice-card">
     <div class="practice-head">
-      <div class="practice-title">✍️ Sana Özel Özgün Alıştırma (Frage 3 Paraleli)</div>
+      <div class="practice-title">Sana Özel Özgün Alıştırma (Frage 3 Paraleli)</div>
       <span class="badge purple">1'e 1 Pratik</span>
     </div>
     <p>\(f(t) = \begin{cases} 1 - t^2, & 0 \le t \le 1, \\ 0, & t > 1 \end{cases}\) (sürekli parabolik profil!) için \(\mathbf{F}(x,y,z) = f(\rho)\mathbf{e}_3\) alanının dış bölgedeki (\(\rho > 1\)) Poincaré vektör potansiyeli \(\mathbf{A}_{\text{P}}\)'yi ve \(R = 5\) çemberi üzerindeki \(\oint_{K_5}\mathbf{A}\cdot d\mathbf{x}\) toplam akısını hesapla!</p>
     <div class="hint-row">
-      <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Poincaré Integrali</button>
-      <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: u = tρ Dönüşümü</button>
-      <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Akı Sağlaması</button>
-      <button type="button" class="hint-btn" data-hint="sol">✅ Tam Çözümü Göster</button>
+      <button type="button" class="hint-btn" data-hint="1">İpucu 1: Poincaré Integrali</button>
+      <button type="button" class="hint-btn" data-hint="2">İpucu 2: u = tρ Dönüşümü</button>
+      <button type="button" class="hint-btn" data-hint="3">İpucu 3: Akı Sağlaması</button>
+      <button type="button" class="hint-btn" data-hint="sol">✓ Tam Çözümü Göster</button>
     </div>
     <div class="hint-panel" data-hint-panel="1">\(\rho > 1\) için \(\mathbf{A}_{\text{P}} = \left(\int_0^{1/\rho} t(1 - t^2\rho^2)\,dt\right)(-y, x, 0)^\top\).</div>
     <div class="hint-panel" data-hint-panel="2">\(u = t\rho\): \(\frac{1}{\rho^2}\int_0^1 u(1-u^2)\,du = \frac{1}{\rho^2}\left[\frac{u^2}{2}-\frac{u^4}{4}\right]_0^1 = \frac{1}{4\rho^2}\).</div>
@@ -1108,7 +1108,7 @@ window.HM3_UK_SECTIONS['sec-huk-teil1'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Soru:</strong> \(\gamma(t) = \begin{pmatrix} t\sin(2\pi t) \\ t + 2t^2 \end{pmatrix}\) (\(t \in [1, 2]\)) eğrisi için aşağıdaki 3 alanın \(\displaystyle\int_\gamma \mathbf{F}\cdot d\mathbf{x}\) eğri integrallerini belirleyiniz:<br>
+    <p><strong>DE · Orijinal Soru:</strong> \(\gamma(t) = \begin{pmatrix} t\sin(2\pi t) \\ t + 2t^2 \end{pmatrix}\) (\(t \in [1, 2]\)) eğrisi için aşağıdaki 3 alanın \(\displaystyle\int_\gamma \mathbf{F}\cdot d\mathbf{x}\) eğri integrallerini belirleyiniz:<br>
     <strong>1.</strong> \(\mathbf{F}_1(x,y) = (y^2 - 1,\; 1 + 2xy)^\top\) (\(\mathbb{R}^2\)),<br>
     <strong>2.</strong> \(\mathbf{F}_2(x,y) = \dfrac{1}{x^2+y^2}(-y,\; x)^\top\) (\(\mathbb{R}^2\setminus\{\mathbf{0}\}\)),<br>
     <strong>3.</strong> \(\mathbf{F}_3(x,y) = (x^3 - 3y^2 x,\; -3x^2 y + y^3)^\top\) (\(\mathbb{R}^2\setminus\{\mathbf{0}\}\)).<br>
@@ -1144,7 +1144,7 @@ window.HM3_UK_SECTIONS['sec-huk-teil1'] = String.raw`
     </div>
 
     <div class="step-item" data-step-title="3. Adım: (2) F₂ = (−y, x)ᵀ/(x²+y²) — Üst Yarı Düzlem Tuzağı! → Sonuç = 0">
-      <strong>⚠️ Büyük Tuzak:</strong> \(\mathbf{F}_2\) alanı \(\mathbb{R}^2\setminus\{\mathbf{0}\}\) üzerinde global potansiyelli DEĞİLDİR! Ama eğrimiz tamamen basit bağlantılı <strong>\(H = \{y > 0\}\)</strong> içindedir ve \(H\)'de \(y > 0\) olduğu için \(\frac{x}{y}\) her noktada tanımlıdır!<br>
+      <strong>Büyük Tuzak:</strong> \(\mathbf{F}_2\) alanı \(\mathbb{R}^2\setminus\{\mathbf{0}\}\) üzerinde global potansiyelli DEĞİLDİR! Ama eğrimiz tamamen basit bağlantılı <strong>\(H = \{y > 0\}\)</strong> içindedir ve \(H\)'de \(y > 0\) olduğu için \(\frac{x}{y}\) her noktada tanımlıdır!<br>
       Açık potansiyel (kutupsal açı \(\theta = \frac{\pi}{2} - \arctan\!\left(\frac{x}{y}\right)\) üst yarı düzlemde pürüzsüzdür!):
       \[ \phi_2(x, y) := \frac{\pi}{2} - \arctan\!\left(\frac{x}{y}\right) \qquad (y > 0). \]
       Kısmi türevleri sıfır adım atlamadan doğrulayalım (\(\frac{d}{du}\arctan u = \frac{1}{1+u^2}\)):
@@ -1169,13 +1169,13 @@ window.HM3_UK_SECTIONS['sec-huk-teil1'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">🧠 El İle Sağlama (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">El İle Sağlama (Plausibilitätsprüfung)</div>
     Üç alanın tümü \(H\)'de muhafazakâr olduğundan \((0,3)\to(0,10)\) dikey doğru parçasında \(x=0, dx=0\) koyup \(\int_3^{10} F_2^{\text{bileşen}}(0,y)\,dy\) ile 3 saniyede çapraz kontrol edelim:<br>
     (1) \(\int_3^{10} 1\,dy = 7\) ✓! &nbsp; (2) \(\int_3^{10} 0\,dy = 0\) ✓! &nbsp; (3) \(\int_3^{10} y^3\,dy = [\frac{y^4}{4}]_3^{10} = \frac{10000-81}{4} = \frac{9919}{4}\) ✓!
   </div>
 
   <div class="rezept-box">
-    <div class="rezept-title">🧭 Çözüm Tarifi (Rezept) — Çirkin Eğrili İntegrallerde Alt Bölge Kısayolu</div>
+    <div class="rezept-title">Çözüm Tarifi (Rezept) — Çirkin Eğrili İntegrallerde Alt Bölge Kısayolu</div>
     <ol style="margin:6px 0 0 18px;line-height:1.65">
       <li>Eğri \(\gamma(t)\) karmaşıksa (ör. \(t\sin(2\pi t)\)), ASLA doğrudan yerine koyma — önce uç noktaları \(\gamma(a), \gamma(b)\) ve eğrinin içinde kaldığı basit bağlantılı yarı düzlemi/bölgeyi kontrol et!</li>
       <li>\(\operatorname{rot}\mathbf{F}=0\) ise bu basit bağlantılı alt bölgede ya açık potansiyel \(\phi\) bul ya da eğriyi eksenlere paralel en basit yolla değiştir!</li>
@@ -1184,15 +1184,15 @@ window.HM3_UK_SECTIONS['sec-huk-teil1'] = String.raw`
 
   <div class="practice-card">
     <div class="practice-head">
-      <div class="practice-title">✍️ Sana Özel Özgün Alıştırma (Frage 4 Paraleli)</div>
+      <div class="practice-title">Sana Özel Özgün Alıştırma (Frage 4 Paraleli)</div>
       <span class="badge purple">1'e 1 Pratik</span>
     </div>
     <p>\(\gamma(t) = (2 + t^2,\; t\cos(\pi t))^\top\) (\(t \in [0, 2]\)) eğrisi için \(\mathbf{F}(x,y) = \frac{1}{x^2+y^2}(-y, x)^\top\) girdap alanının \(\int_\gamma \mathbf{F}\cdot d\mathbf{x}\) integralini hesapla. Eğri hangi basit bağlantılı yarı düzlemde kalıyor?</p>
     <div class="hint-row">
-      <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Yarı Düzlem</button>
-      <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Potansiyel</button>
-      <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Uç Noktalar</button>
-      <button type="button" class="hint-btn" data-hint="sol">✅ Tam Çözümü Göster</button>
+      <button type="button" class="hint-btn" data-hint="1">İpucu 1: Yarı Düzlem</button>
+      <button type="button" class="hint-btn" data-hint="2">İpucu 2: Potansiyel</button>
+      <button type="button" class="hint-btn" data-hint="3">İpucu 3: Uç Noktalar</button>
+      <button type="button" class="hint-btn" data-hint="sol">✓ Tam Çözümü Göster</button>
     </div>
     <div class="hint-panel" data-hint-panel="1">Tüm \(t \in [0, 2]\) için \(x(t) = 2 + t^2 \ge 2 > 0\)! Yani eğri sağ yarı düzlem \(U_+ = \{x > 0\}\) içindedir (konveks &amp; e.z.!).</div>
     <div class="hint-panel" data-hint-panel="2">Sağ yarı düzlem \(x > 0\)'da açık potansiyel \(\phi(x,y) = \arctan(y/x)\)'tir!</div>
@@ -1206,7 +1206,7 @@ window.HM3_UK_SECTIONS['sec-huk-teil1'] = String.raw`
 <!-- MINI QUIZZES FOR TEIL 1 -->
 <div class="card">
   <div class="card-header">
-    <div class="card-title">⚡ Teil 1 Fragenkatalog Anlama Kontrolü (2 Hızlı Mini-Quiz)</div>
+    <div class="card-title">Teil 1 Fragenkatalog Anlama Kontrolü (2 Hızlı Mini-Quiz)</div>
     <span class="slide-badge">ANINDA GERİ BİLDİRİM</span>
   </div>
 
@@ -1223,7 +1223,7 @@ window.HM3_UK_SECTIONS['sec-huk-teil1'] = String.raw`
     <div class="mq-q"><strong>Mini-Quiz 2 (Frage 3 &amp; 4):</strong> Frage 3'te \(\mathbf{F}\) silindir \(\rho > 1\) dışında sıfırken neden dışarıda tamamen sıfır olan bir vektör potansiyel \(\mathbf{A}\) <strong>bulunamaz</strong>?</div>
     <button type="button" class="mq-opt" data-correct="false" data-fb="Yanlış! F alanı ρ=1'de f(1)=f'(1)=0 olduğundan C¹ düzgündür ve Poincaré/A17 formülleri sorunsuz çalışır.">A) Çünkü \(\mathbf{F}\) silindir sınırında \(\rho = 1\)'de süreksizdir.</button>
     <button type="button" class="mq-opt" data-correct="false" data-fb="Yanlış! ∂_z(f(ρ)) = 0 olduğundan div F = 0 her yerde sağlanır!">B) Çünkü \(\operatorname{div}\mathbf{F} \neq 0\)'dır.</button>
-    <button type="button" class="mq-opt" data-correct="true" data-fb="Tam isabet! Stokes teoremi gereği R > 1 çemberi üzerinde ∮ A·dx = ∬ F₃ dx dy = π/3 ≠ 0 olduğundan A dışarıda özdeş sıfır olamaz (Aharonov–Bohm)!">C) Çünkü \(R > 1\) çemberi üzerinde Stokes teoremi \(\oint_{K_R} \mathbf{A}\cdot d\mathbf{x} = \iint_{D_1} F_3\,dx\,dy = \frac{\pi}{3} \neq 0\) zorunlu kılar.</button>
+    <button type="button" class="mq-opt" data-correct="true" data-fb="Tam isabet! Stokes teoremi gereği R >1 çemberi üzerinde ∮ A·dx = ∬ F₃ dx dy = π/3 ≠ 0 olduğundan A dışarıda özdeş sıfır olamaz (Aharonov–Bohm)!">C) Çünkü \(R > 1\) çemberi üzerinde Stokes teoremi \(\oint_{K_R} \mathbf{A}\cdot d\mathbf{x} = \iint_{D_1} F_3\,dx\,dy = \frac{\pi}{3} \neq 0\) zorunlu kılar.</button>
     <button type="button" class="mq-opt" data-correct="false" data-fb="Yanlış! Ayar dönüşümü A' = A − ∇φ kapalı çemberdeki ∮ A·dx değerini asla değiştiremez (∮ ∇φ·dx = 0)!">D) Çünkü yalnızca yanlış ayar seçildi; Coulomb ayarı \(\mathbf{A}'\) dışarıda sıfır olur.</button>
     <div class="mq-fb" data-fb-correct="Harika! Kapalı döngü integrali ∮ A·dx ayardan bağımsızdır (∮ ∇φ·dx = 0), dolayısıyla silindir dışındaki akı π/3 asla yok edilemez." data-fb-wrong="Frage 3 Adım 4'teki Stokes teoremi argümanını kontrol et: akı sıfırdan farklıyken sınır integrali sıfır olabilir mi?"></div>
   </div>

@@ -3,9 +3,9 @@ window.SECTIONS = window.SECTIONS || {};
 window.SECTIONS['sec-overview'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">📅 Sınav: 25.11.2026 LSK</span>
-    <span class="hero-tag">🏛️ RWTH Aachen • GET1 (Prof. Dirk Uwe Sauer / ISEA)</span>
-    <span class="hero-tag">🧮 Casio fx-991ES Plus 2nd Edition</span>
+    <span class="hero-tag">Sınav: 25.11.2026 LSK</span>
+    <span class="hero-tag">RWTH Aachen • GET1 (Prof. Dirk Uwe Sauer / ISEA)</span>
+    <span class="hero-tag">Casio fx-991ES Plus 2nd Edition</span>
   </div>
   <h1>Grundgebiete der Elektrotechnik 1 — LSK Master Çalışma Platformu</h1>
   <p>Bu etkileşimli rehber yarınki <strong>Lernstandskontrolle (LSK)</strong> sınavı için ihtiyacın olan her şeyi tek yerde toplar: Hesap makinesinin tek tek tuş animasyonları, Matematik PDF'lerindeki <strong>tek bir slayt ve cebirsel ifade atlanmadan</strong> tüm konu anlatımları, Elektroteknik Bölüm 02–05 (Aufgaben 1–18) konu özetleri + sıfır atlamalı çözümler, SVG devre/grafik analizleri ve pekiştirme sınavı.</p>
@@ -14,7 +14,7 @@ window.SECTIONS['sec-overview'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">📋 25.11.2026 LSK Müfredat Haritası & Kaynak Kapsamı</div>
+      <div class="card-title">25.11.2026 LSK Müfredat Haritası & Kaynak Kapsamı</div>
     </div>
     <button class="done-toggle" data-done="sec-overview">☐ İncelendi</button>
   </div>
@@ -77,14 +77,14 @@ window.SECTIONS['sec-overview'] = String.raw`
   </div>
 
   <div class="callout warn">
-    <div class="callout-title">ℹ️ Übung PDF'indeki Sayfa 30–61 (Aufgaben 19–46) Hakkında Önemli Not</div>
+    <div class="callout-title">ℹ Übung PDF'indeki Sayfa 30–61 (Aufgaben 19–46) Hakkında Önemli Not</div>
     Yüklediğin 61 sayfalık <code>Übung GET1 WS 2026/2027</code> tüm dönemin soru kitabıdır. Yarınki <strong>25.11.2026 LSK</strong> konuları (<em>Kondensatoren, Spannungen, Ströme, Widerstände, Spannungsteiler</em>) birebir <strong>Kapitel 02–05 (Aufgaben 1–18, Sayfa 1–29)</strong> kapsamındadır. Sayfa 30'dan sonraki bölümler (Kap. 07 Süperpozisyon/Stern-Dreieck/Ersatzquellen/Leistungsanpassung, Kap. 09 KPA, Kap. 10 Diyotlar, Kap. 11 BJT, Kap. 12 Op-Amp) sonraki LSK'lara aittir; yarınki sınava odaklanıp zaman kaybetmemen için burada 1–18 eksiksiz işlendi.
   </div>
 </div>
 
 <div class="card">
   <div class="card-header">
-    <div class="card-title">🚨 RWTH Aachen GET1 LSK'da En Çok Puan Kaybettiren 15 Ölümcül Tuzak</div>
+    <div class="card-title">RWTH Aachen GET1 LSK'da En Çok Puan Kaybettiren 15 Ölümcül Tuzak</div>
     <span class="slide-badge">SON GECE KONTROL LİSTESİ</span>
   </div>
   <div class="grid-2">
@@ -104,7 +104,7 @@ window.SECTIONS['sec-overview'] = String.raw`
       <code>Casio fx-991ES Plus 2nd Ed.</code> yalnızca <strong>en fazla 3×3</strong> matris ve <strong>en fazla 3 bilinmeyenli</strong> denklem sistemi (<code>EQN</code>) çözer! 4×4 gelirse (G1 Z1'deki gibi) önce elle 1 değişkeni yok edip 3×3'e indir veya Gauß-Jordan uygula.
     </div>
     <div class="callout danger">
-      <div class="callout-title">4. "Stromabfall" ve "Spannungsfluss" Yasaktır!</div>
+      <div class="callout-title">4. "Stromabfall" ve "Spannungsfluss"Yasaktır!</div>
       <strong>Akım bir elemanın İÇİNDEN akar</strong> (<em>Strom fließt <u>durch</u></em>). <strong>Gerilim bir elemanın ÜZERİNDE düşer</strong> (<em>Spannung fällt <u>über</u> ab</em>). "Stromspannung" asla kullanılmaz! (Aufgabe 3)
     </div>
     <div class="callout danger">
@@ -164,7 +164,7 @@ window.SECTIONS['sec-overview'] = String.raw`
       Hesaplanan ön direnç \(R_v\) E12'de yoksa LED'i yakmamak için bir <strong>ÜST</strong> değeri seç! Ayrıca yüksek akımda (\(3\text{ A}\)) dirençte harcanan gücü \(P = U_R\cdot I\) kontrol et (\(26{,}1\text{ W}\) normal direnci anında yakar!). (Aufgabe 12.5–12.6)
     </div>
     <div class="callout success">
-      <div class="callout-title">💡 Altın Sınav Taktiği: Her Zaman "Probe" (Sağlama) Yap!</div>
+      <div class="callout-title">Altın Sınav Taktiği: Her Zaman "Probe" (Sağlama) Yap!</div>
       • Gauß-Jordan çözdükten sonra sonucu orijinal denkleme koy.<br>
       • Matris tersi \(A^{-1}\) bulduktan sonra \(A\cdot A^{-1} = E\) kontrol et.<br>
       • Devrede KCL (\(\sum I = 0\)) ve KVL (\(\sum U = 0\)) kontrol et — RWTH sorularında genelde tertemiz tam/kesirli sayılar çıkar!
@@ -174,7 +174,7 @@ window.SECTIONS['sec-overview'] = String.raw`
 
 <div class="card">
   <div class="card-header">
-    <div class="card-title">⚡ Tek Bakışta LSK Süper Formül Kartı</div>
+    <div class="card-title">Tek Bakışta LSK Süper Formül Kartı</div>
     <span class="slide-badge">CHEATSHEET</span>
   </div>
   <div class="grid-3">

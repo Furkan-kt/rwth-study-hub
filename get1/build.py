@@ -1,6 +1,9 @@
-import os, re, glob
+import base64, os, re, glob
 
-root = r'C:\Users\hp victus\.gemini\antigravity\scratch\get1-lsk-prep'
+root = os.path.dirname(os.path.abspath(__file__))
+shared_math_css_path = os.path.normpath(os.path.join(root, '..', 'shared', 'math.css'))
+shared_study_ui_css_path = os.path.normpath(os.path.join(root, '..', 'shared', 'study-ui.css'))
+brand_icon_svg_path = os.path.normpath(os.path.join(root, '..', 'assets', 'icon.svg'))
 artifact_path = r'C:\Users\hp victus\.gemini\antigravity\brain\366b8b18-ff64-46ca-bce7-506d7f669d62\get1-lsk-master.html'
 standalone_path = os.path.join(root, 'GET1-LSK-Master.html')
 
@@ -224,52 +227,32 @@ for name in js_order:
 assert html_secs == nav_secs == js_secs, f'Section mismatch! html:{html_secs} nav:{nav_secs} js:{js_secs}'
 assert not leftover_cmds, f'Leftover LaTeX cmds: {leftover_cmds}'
 
+assert os.path.isfile(shared_math_css_path), f'Missing shared math CSS: {shared_math_css_path}'
+assert os.path.isfile(shared_study_ui_css_path), f'Missing shared study UI CSS: {shared_study_ui_css_path}'
+assert os.path.isfile(brand_icon_svg_path), f'Missing brand icon SVG: {brand_icon_svg_path}'
+icon_data_uri = 'data:image/svg+xml;base64,' + base64.b64encode(
+    open(brand_icon_svg_path, 'rb').read()
+).decode('ascii')
+
 css = open(os.path.join(root, 'styles.css'), encoding='utf-8').read()
-math_css = """
-/* Built-in Zero-CDN Publication-Grade Math CSS */
-.m-inline { font-family: 'Cambria Math', 'STIX Two Math', Georgia, serif; font-size: 1.04em; white-space: nowrap; }
-.m-disp { font-family: 'Cambria Math', 'STIX Two Math', Georgia, serif; font-size: 1.12em; text-align: center; margin: 10px 0; overflow-x: auto; padding: 4px 2px; line-height: 1.5; }
-.m-txt { font-family: var(--font-sans); font-style: normal; font-size: 0.92em; }
-.m-thsp { display: inline-block; width: 0.16em; }
-.m-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; line-height: 1.15; font-size: 0.94em; }
-.m-tfrac { font-size: 0.82em; }
-.m-num { border-bottom: 1.3px solid currentColor; padding: 0 3px 1px; text-align: center; }
-.m-den { padding: 1px 3px 0; text-align: center; }
-.m-sqrt { display: inline-flex; align-items: stretch; vertical-align: middle; margin: 0 2px; }
-.m-rad { font-size: 1.15em; line-height: 1; padding-right: 1px; }
-.m-radbody { border-top: 1.3px solid currentColor; padding: 1px 3px 0 2px; }
-.m-ul { text-decoration: underline; text-underline-offset: 2px; }
-.m-ol { text-decoration: overline; }
-.m-vec { position: relative; display: inline-block; padding-top: 2px; }
-.m-vec::before { content: '→'; position: absolute; top: -0.58em; left: 50%; transform: translateX(-50%); font-size: 0.68em; line-height: 1; }
-.m-hat { position: relative; display: inline-block; }
-.m-hat::before { content: '^'; position: absolute; top: -0.45em; left: 50%; transform: translateX(-50%); font-size: 0.72em; }
-.m-cancel { text-decoration: line-through; text-decoration-color: #dc2626; text-decoration-thickness: 1.8px; opacity: 0.78; }
-.m-mat { display: inline-flex; align-items: center; vertical-align: middle; margin: 0 3px; padding: 2px 5px; }
-.m-pmat { border-left: 2px solid currentColor; border-right: 2px solid currentColor; border-radius: 10px / 50%; }
-.m-bmat { border-left: 2px solid currentColor; border-right: 2px solid currentColor; }
-.m-mat-tbl { border-collapse: collapse; width: auto !important; margin: 0; }
-.m-mat-tbl td { border: none !important; background: transparent !important; padding: 2px 7px !important; text-align: center !important; vertical-align: middle !important; }
-.m-mat-tbl td.m-bar { border-right: 1.6px solid currentColor !important; padding-right: 10px !important; }
-.m-ub { display: inline-flex; flex-direction: column; align-items: center; vertical-align: top; margin: 0 2px; }
-.m-ubmain { border-bottom: 1.5px solid var(--rwth-blue); padding: 0 3px 1px; }
-.m-ublbl { font-family: var(--font-sans); font-size: 0.72em; color: var(--text-muted); margin-top: 2px; }
-.m-xarr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 6px; line-height: 1; }
-.m-xtop { font-size: 0.74em; color: var(--rwth-blue); font-weight: 700; margin-bottom: 1px; }
-.m-xline { font-size: 0.88em; letter-spacing: -1px; }
-.m-delim { font-size: 1.15em; }
-"""
+math_css = open(shared_math_css_path, encoding='utf-8').read()
+study_ui_css = open(shared_study_ui_css_path, encoding='utf-8').read()
 
 body_inner = re.search(r'<body>(.*?)<!-- Modular content scripts', idx_html, re.S).group(1)
+body_inner = body_inner.replace('src="../assets/icon.svg"', f'src="{icon_data_uri}"')
 final_html = f"""<!DOCTYPE html>
 <html lang="tr" data-build="v2-glossary-compare">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0F17" />
   <title>RWTH Aachen GET1 — 25.11.2026 LSK Master Çalışma Platformu</title>
+  <link rel="icon" type="image/svg+xml" href="{icon_data_uri}" />
+  <script id="rwth-theme-init">(function(){{try{{var d=document.documentElement;if(localStorage.getItem('rwth_hub_theme_v1')==='dark')d.classList.add('dark');if(localStorage.getItem('rwth_sidebar_collapsed_v1')==='1')d.classList.add('sidebar-collapsed');}}catch(e){{}}}})();</script>
   <style>
 {css}
 {math_css}
+{study_ui_css}
   </style>
 </head>
 <body>
@@ -281,6 +264,7 @@ final_html = f"""<!DOCTYPE html>
 </html>
 """
 
+os.makedirs(os.path.dirname(artifact_path), exist_ok=True)
 open(standalone_path, 'w', encoding='utf-8').write(final_html)
 open(artifact_path, 'w', encoding='utf-8').write(final_html)
 print(f'ALL CHECKS PASSED! Modules: {len(html_secs)}, Script tags: {final_html.count("<script>")}/{final_html.count("</script>")}, Size: {len(final_html)} chars')

@@ -8,10 +8,10 @@ window.KGU_SECTIONS = window.KGU_SECTIONS || {};
 window.KGU_SECTIONS['sec-k-kap2'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">🔁 Kapitel 2 KGÜ • Aufgabe 2.1 – 2.8 (8 Görev)</span>
-    <span class="hero-tag">📄 Kitap S. 5–6 (PDF s. 11–12) &amp; Çözüm S. 28–31 (PDF s. 34–37)</span>
-    <span class="hero-tag">🎯 4 Soru Tipi (KT-5 … KT-8) + 4 Özgün Pratik (12 İpucu)</span>
-    <span class="hero-tag">🧠 Sıfır Ön Bilgi • Sıfır Atlanan Adım</span>
+    <span class="hero-tag">Kapitel 2 KGÜ • Aufgabe 2.1 – 2.8 (8 Görev)</span>
+    <span class="hero-tag">Kitap S. 5–6 (PDF s. 11–12) &amp; Çözüm S. 28–31 (PDF s. 34–37)</span>
+    <span class="hero-tag">4 Soru Tipi (KT-5 … KT-8) + 4 Özgün Pratik (12 İpucu)</span>
+    <span class="hero-tag">Sıfır Ön Bilgi • Sıfır Atlanan Adım</span>
   </div>
   <h1>Kapitel 2 KGÜ: Laplace-Transformation, Konvergenzbereich (KB/ROC), Pol-Nullstellen &amp; DGL</h1>
   <p>Bu bölümde <strong>RWTH Aachen IENT</strong> (<em>Institut für Nachrichtentechnik</em> — İletişim Tekniği Enstitüsü) KGÜ kitapçığının <strong>Sayfa 5–6</strong> arasındaki <strong>tüm 8 görevini (Aufgabe 2.1–2.8)</strong> sıfır ön bilgiyle, her bir cebirsel adımı ve her işaret kararını tek tek gerekçelendirerek çözüyoruz. <span class="de-term" data-tr="İki yanlı Laplace dönüşümü: Zaman sinyalini kompleks frekans p = σ + j2πf alanına taşıyan integral dönüşümü">Laplace-Transformation</span>, 4 şeritli <span class="de-term" data-tr="Yakınsama bölgesi (Region of Convergence): Laplace integralinin sonlu bir sayıya yakınsadığı kompleks p şeridi">Konvergenzbereich (KB)</span>, <span class="de-term" data-tr="Kısmi kesirlere ayırma: Rasyonel fonksiyonu ters dönüşümü doğrudan bilinen basit kesirlerin toplamına ayırma yöntemi">Partialbruchzerlegung (PBZ)</span>, paralel <strong>RC-Tiefpass</strong> (RC alçak geçiren) gerçeklemesi, 4 kutuplu simetrik sentez, integratör geri beslemeli blok diyagramdan <span class="de-term" data-tr="Diferansiyel denklem: Sinyal ve türevlerini birbirine bağlayan zaman alanı denklemi">Differentialgleichung (DGL)</span> çıkarma, <strong>2.7’nin 10 klasik sinyali (a–j)</strong> ve <strong>2.8’de tek DGL’den 3 ayrı dürtü yanıtı</strong> eksiksiz olarak aşağıdadır.</p>
@@ -19,19 +19,19 @@ window.KGU_SECTIONS['sec-k-kap2'] = String.raw`
 
 <!-- HIZLI GEZİNME ÇUBUĞU -->
 <div class="sub-jump">
-  <a href="#kap2-temel">🧭 Temel &amp; Sözlük</a>
+  <a href="#kap2-temel">Temel &amp; Sözlük</a>
   <a href="#k2-1">2.1 (β Sınırı)</a>
   <a href="#k2-2">2.2 (4 Şerit ROC)</a>
-  <a href="#pk2-5">🧩 Pratik KT-5</a>
+  <a href="#pk2-5">Pratik KT-5</a>
   <a href="#k2-3">2.3 (PBZ &amp; RC)</a>
   <a href="#k2-4">2.4 (α, β Simetri)</a>
   <a href="#k2-5">2.5 (4 Kutup PN)</a>
-  <a href="#pk2-7">🧩 Pratik KT-7</a>
+  <a href="#pk2-7">Pratik KT-7</a>
   <a href="#k2-6">2.6 (Blok → DGL)</a>
-  <a href="#pk2-6">🧩 Pratik KT-6</a>
+  <a href="#pk2-6">Pratik KT-6</a>
   <a href="#k2-7">2.7 (a–j • 10 LT)</a>
   <a href="#k2-8">2.8 (3 Ayrı h(t))</a>
-  <a href="#pk2-8">🧩 Pratik KT-8</a>
+  <a href="#pk2-8">Pratik KT-8</a>
 </div>
 
 <!-- =========================================================================
@@ -40,14 +40,14 @@ window.KGU_SECTIONS['sec-k-kap2'] = String.raw`
 <div class="card" id="kap2-temel">
   <div class="card-header">
     <div>
-      <div class="card-title">🧭 Sıfır Ön Bilgi Başlangıç Paketi: Laplace Dönüşümü, 4 KB Kuralı &amp; Sembol Sözlüğü</div>
+      <div class="card-title">Sıfır Ön Bilgi Başlangıç Paketi: Laplace Dönüşümü, 4 KB Kuralı &amp; Sembol Sözlüğü</div>
       <div style="font-size:13px;color:var(--text-muted)">Aufgabe 2.1–2.8’i ilk kez görüyormuş gibi çözmek için gereken tüm temel yapı taşları</div>
     </div>
     <span class="slide-badge">KAPİTEL 2 HAZIRLIK • S. 5–6</span>
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Gündelik Benzetmeyle Laplace Dönüşümü Neden Var?</div>
+    <div class="intuition-title">Gündelik Benzetmeyle Laplace Dönüşümü Neden Var?</div>
     <p>Bir müziği veya elektrik sinyalini parçalara ayırmak istediğimizde yalnızca sabit genlikli saf salınımlar (\(e^{j2\pi f t}\)) kullanırsak, zamanla büyüyen (örneğin \(e^{2t}\varepsilon(t)\)) ya da hiç sönmeyen (örneğin birim basamak \(\varepsilon(t)\)) sinyallerin integrali sonsuza fırlar. <strong>Laplace dönüşümü</strong> buna ayarlanabilir bir <em>fren pedalı</em> ekler: sinyali \(e^{-pt} = e^{-\sigma t}\cdot e^{-j2\pi f t}\) ile çarparız. Burada gerçel kısım \(\sigma = \operatorname{Re}\{p\}\) sinyali bastıran (veya sol tarafta büyümesini dengeleyen) fren kuvvetidir. Salınım kısmının mutlak büyüklüğü her zaman \(|e^{-j2\pi f t}| = 1\) olduğundan, integralin sonlu bir sayıya ulaşıp ulaşmaması <strong>sadece gerçel kısım \(\sigma = \operatorname{Re}\{p\}\)</strong> değerine bağlıdır! İntegralin sonlu kaldığı tüm \(p\) değerlerinin oluşturduğu düşey şeride <strong>Konvergenzbereich (KB / ROC)</strong> denir.</p>
   </div>
 
@@ -64,7 +64,7 @@ window.KGU_SECTIONS['sec-k-kap2'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <strong>🚨 RWTH Aachen IENT Altın Notasyon Kuralı (Klausur-Tipp):</strong>
+    <strong>RWTH Aachen IENT Altın Notasyon Kuralı (Klausur-Tipp):</strong>
     Yabancı kaynaklarda Laplace değişkeni sıkça \(s\) yazılır; ancak <strong>RWTH Aachen IENT</strong> derslerinde \(s(t)\) giriş sinyalini (<span class="de-term" data-tr="Giriş/gönderilen sinyal">Sendesignal</span>), \(g(t)\) çıkış sinyalini (<span class="de-term" data-tr="Çıkış sinyali">Ausgangssignal</span>) ve \(\varepsilon(t)\) birim basamak fonksiyonunu (<span class="de-term" data-tr="Birim basamak: t ≥ 0 için 1, t < 0 için 0">Sprungfunktion</span>) gösterir. Bu nedenle <strong>Laplace değişkeni DAİMA \(p = \sigma + j2\pi f\)</strong> yazılır! (Hatta Aufgabe 2.3’ün resmi çözümünde bununla ilgili bir basım hatası bile yakaladık — aşağıda özellikle göreceğiz!)
   </div>
 
@@ -168,7 +168,7 @@ window.KGU_SECTIONS['sec-k-kap2'] = String.raw`
      SORU TİPİ KT-5: KB / ROC ŞERİTLERİ & KUTUP SINIRLARI (AUFGABE 2.1 & 2.2)
      ========================================================================= -->
 <div class="rezept-box">
-  <div class="rezept-title">🧪 Soru Tipi KT-5 — Çözüm Tarifi (Rezept): Laplace Yakınsama Bölgesi (KB/ROC) Şeritleri &amp; Kutup Sınırları (Aufgabe 2.1, 2.2)</div>
+  <div class="rezept-title">Soru Tipi KT-5 — Çözüm Tarifi (Rezept): Laplace Yakınsama Bölgesi (KB/ROC) Şeritleri &amp; Kutup Sınırları (Aufgabe 2.1, 2.2)</div>
   <p><strong>Sınavda nasıl tanırsın?</strong> Verilen bir KB’den bilinmeyen bir kompleks parametre (\(\beta\)) bulman isteniyorsa veya <em>"Wie viele verschiedene Signale können \(S(p)\) besitzen?"</em> (Bu \(S(p)\)’ye kaç farklı zaman sinyali karşılık gelebilir?) soruluyorsa bu <strong>KT-5</strong>’tir.</p>
   <ol>
     <li><strong>Tüm kutupları (\(p_{\text{P},k}\)) ve sıfırları (\(p_{\text{N},i}\)) çıkar:</strong> Paydayı çarpanlara ayır; 2. derece terimlerde tam kareye tamamlama veya diskriminant formülünü kullan. Pay ve payda arasında sadeleşen (iptal olan) ortak çarpan var mı kontrol et!</li>
@@ -254,7 +254,7 @@ window.KGU_SECTIONS['sec-k-kap2'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık &amp; Sayısal Kontrol (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık &amp; Sayısal Kontrol (Plausibilitätsprüfung)</div>
     <p>Örnek test: \(\beta = 3 + j7\) seçelim (\(\operatorname{Re}\{\beta\}=3\), \(\operatorname{Im}\{\beta\}=7\)). Sinyal \(s(t) = e^{-5t}\varepsilon(t) + e^{-3t}e^{-j7t}\varepsilon(t)\) olur. Kutuplar \(p_{\text{P1}} = -5\) ve \(p_{\text{P2}} = -3 - j7\). İki kutbun gerçel kısımları \(-5\) ve \(-3\)’tür; en sağdaki kutup doğrusu \(\sigma = -3\) olduğu için tam KB \(\operatorname{Re}\{p\} > -3\) çıkar ✓! Ayrıca \(\beta = 3\) (\(\operatorname{Im}\{\beta\}=0\)) için de kutup \(-3\) olup yine tam KB \(\operatorname{Re}\{p\} > -3\) elde edilir ✓.</p>
   </div>
 </div>
@@ -430,7 +430,7 @@ window.KGU_SECTIONS['sec-k-kap2'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <strong>⚠️ Klausur-Tipp (En Sık Yapılan 2 Puan Kaybı):</strong>
+    <strong>Klausur-Tipp (En Sık Yapılan 2 Puan Kaybı):</strong>
     (1) 4 kutup görüp doğrudan \(4 + 1 = 5\) sinyal yazmak — eşlenik çiftin <em>aynı gerçel kısmı</em> paylaştığını unutma!
     (2) Sıfır noktası \(p_{\text{N}} = +1\)’i sınır çizgisi sanıp \(\operatorname{Re}\{p\} > 1\) ve \(-\frac{1}{2} < \operatorname{Re}\{p\} < 1\) diye bölmek — <strong>sıfırlar asla KB sınırı oluşturmaz!</strong>
   </div>
@@ -439,16 +439,16 @@ window.KGU_SECTIONS['sec-k-kap2'] = String.raw`
 <!-- ÖZGÜN PRATİK SORUSU KT-5 -->
 <div class="practice-card" id="pk2-5">
   <div class="practice-head">
-    <div class="practice-title">🧩 Özgün Pratik Sorusu KT-5 (Soru Tipi KT-5 — KB Sınırları &amp; Şerit Sayısı)</div>
+    <div class="practice-title">Özgün Pratik Sorusu KT-5 (Soru Tipi KT-5 — KB Sınırları &amp; Şerit Sayısı)</div>
     <span class="badge purple">1’e 1 Sınav Pratiği • Model: KGÜ 2.1 &amp; 2.2</span>
   </div>
   <p><strong>Bölüm A:</strong> Bir sinyal \(s(t) = e^{-6t}\varepsilon(t) + e^{-\gamma t}\varepsilon(t)\) olarak tanımlanmıştır. \(S(p)\)’nin <strong>yalnızca</strong> \(\operatorname{Re}\{p\} > -2\) bölgesinde yakınsadığı biliniyorsa, \(\operatorname{Re}\{\gamma\}\) ve \(\operatorname{Im}\{\gamma\}\)’nın alabileceği tüm değerleri belirleyiniz.</p>
   <p><strong>Bölüm B:</strong> \(X(p) = \frac{p + 4}{(p + 1)(p - 3)(p^2 + 4p + 13)}\) Laplace dönüşümüne karşılık gelebilecek kaç farklı zaman sinyali vardır? Tüm kutup ve sıfırları bulunuz; her sinyalin KB’sini, yanlılığını (sağ/çift/sol) ve hangisinin <strong>BIBO kararlı</strong> olduğunu yazınız.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">🛠️ İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔍 İpucu 3: Ara Kontrol Değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1"><strong>İpucu 1:</strong> Bölüm A’da her iki sağ yanlı terimin kutbunu yaz: \(p_{\text{P1}} = -6\) ve \(p_{\text{P2}} = -\gamma\). Bölüm B’de önce \(p = -4\)’ün paydayı sıfırlamadığını doğrula, sonra \(p^2 + 4p + 13\) ifadesini tam kareye tamamla!</div>
   <div class="hint-panel" data-hint-panel="2"><strong>İpucu 2:</strong> \(p^2 + 4p + 13 = (p + 2)^2 + 9 = 0 \implies (p + 2)^2 = -9 = j^2\cdot 9\). Kutupların gerçel kısımlarını sırala ve kaç <em>farklı</em> gerçel kısım (\(M\)) olduğunu say; yanıt \(M+1\)’dir. BIBO kararlılık için sanal eksen \(\operatorname{Re}\{p\} = 0\)’ı içeren şeridi bul!</div>
@@ -486,7 +486,7 @@ window.KGU_SECTIONS['sec-k-kap2'] = String.raw`
      SORU TİPİ KT-6: PBZ + PARALEL RC GERÇEKLEME & BLOK DİYAGRAM → DGL (2.3 & 2.6)
      ========================================================================= -->
 <div class="rezept-box">
-  <div class="rezept-title">🧪 Soru Tipi KT-6 — Çözüm Tarifi (Rezept): H(p) → Kısmi Kesir (PBZ), Paralel RC Gerçekleme &amp; İntegratör Blok → DGL (Aufgabe 2.3 &amp; 2.6)</div>
+  <div class="rezept-title">Soru Tipi KT-6 — Çözüm Tarifi (Rezept): H(p) → Kısmi Kesir (PBZ), Paralel RC Gerçekleme &amp; İntegratör Blok → DGL (Aufgabe 2.3 &amp; 2.6)</div>
   <p><strong>Sınavda nasıl tanırsın?</strong> Ya bir rasyonel \(H(p)\) + KB verilip dürtü yanıtı \(h(t)\) ve <em>"RC-Tiefpässe + Verstärkerelemente ile gerçekleştirilebilir mi?"</em> soruluyorsa (<strong>Aufgabe 2.3</strong>), ya da integratör blokları (\(\frac{1}{p}\)) ve geri besleme okları içeren bir blok diyagramdan giriş–çıkış DGL’si çıkarman isteniyorsa (<strong>Aufgabe 2.6</strong>) bu <strong>KT-6</strong>’dır.</p>
   <ol>
     <li><strong>İleri yön (Aufgabe 2.3 — \(H(p) \to h(t) + \text{Paralel RC}\)):</strong>
@@ -523,7 +523,7 @@ window.KGU_SECTIONS['sec-k-kap2'] = String.raw`
 
   <!-- RESMİ PDF BASKI HATASI UYARISI (ZORUNLU) -->
   <div class="trap-box">
-    <strong>🔍 Resmi KGÜ Çözüm PDF’sinde Yakalanan Baskı Hatası (Kitap S. 28 / PDF s. 34):</strong>
+    <strong>Resmi KGÜ Çözüm PDF’sinde Yakalanan Baskı Hatası (Kitap S. 28 / PDF s. 34):</strong>
     Resmi çözüm kitapçığının <strong>S. 28 (PDF sayfa 34)</strong> üzerindeki ilk satırında transfer fonksiyonunun paydası yanlışlıkla <code>p² + 7s + 12</code> olarak basılmıştır! Buradaki <code>7s</code> bir baskı hatasıdır; soru metninde (Kitap S. 5 / PDF s. 11) doğru verildiği ve RWTH ET3 standart notasyonu gerektirdiği üzere doğru payda <strong>\(p^2 + 7p + 12\)</strong> olmalıdır! (Unutma: RWTH IENT’de \(s\) daima giriş sinyalidir, Laplace değişkeni her zaman \(p\)’dir.)
   </div>
 
@@ -557,7 +557,7 @@ window.KGU_SECTIONS['sec-k-kap2'] = String.raw`
       <div class="why-note"><strong>Neden her PBZ’den sonra 10 saniye geri toplama sağlaması yapmalıyız?</strong> Tek bir eksi işareti hatası tüm \(h(t)\) cevabını bozar; geri toplamak hatayı %100 oranında anında yakalar.</div>
     </div>
 
-    <div class="step-item" data-step-title="Adım 3 — Konvergenzbereich (Re{p} > −3) ile Ters Laplace Dönüşümü h(t)">
+    <div class="step-item" data-step-title="Adım 3 — Konvergenzbereich (Re{p} >−3) ile Ters Laplace Dönüşümü h(t)">
       <p>Soruda verilen yakınsama bölgesi \(\operatorname{Re}\{p\} > -3\)’tür. Kutupların konumunu KB’ye göre kontrol edelim:</p>
       <ul>
         <li>\(p_{\text{P1}} = -3\): KB (\(\sigma > -3\)) bu kutbun <strong>sağındadır</strong> \(\implies\) sağ yanlı (nedensel) terim!</li>
@@ -711,7 +711,7 @@ window.KGU_SECTIONS['sec-k-kap2'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık &amp; Sayısal Kontrol (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık &amp; Sayısal Kontrol (Plausibilitätsprüfung)</div>
     <p><strong>1) DC Kazanç (\(p = 0\)) Kontrolü:</strong> Transfer fonksiyonundan \(H(0) = \frac{2(0+2)}{0+0+12} = \frac{4}{12} = \frac{1}{3}\). Dürtü yanıtının alanından \(\int_{0}^{\infty} h(t)\,\mathrm{d}t = \int_{0}^{\infty}(4e^{-4t} - 2e^{-3t})\,\mathrm{d}t = \frac{4}{4} - \frac{2}{3} = 1 - \frac{2}{3} = \frac{1}{3}\) ✓!<br />
     <strong>2) Başlangıç Değeri (\(t = 0^+\)) Kontrolü:</strong> İlk değer teoremiyle \(h(0^+) = \lim_{p\to\infty} pH(p) = \lim_{p\to\infty}\frac{2p^2 + 4p}{p^2 + 7p + 12} = 2\). Bulduğumuz formülden \(h(0^+) = 4e^0 - 2e^0 = 4 - 2 = 2\) ✓!</p>
   </div>
@@ -721,7 +721,7 @@ window.KGU_SECTIONS['sec-k-kap2'] = String.raw`
      SORU TİPİ KT-7: ÇİFT YANLI SİMETRİ & PN’DEN S(p) SENTEZİ (AUFGABE 2.4 & 2.5)
      ========================================================================= -->
 <div class="rezept-box">
-  <div class="rezept-title">🧪 Soru Tipi KT-7 — Çözüm Tarifi (Rezept): Çift Yanlı Simetri &amp; Pol-Nullstellen Diyagramından S(p) Sentezi (Aufgabe 2.4 &amp; 2.5)</div>
+  <div class="rezept-title">Soru Tipi KT-7 — Çözüm Tarifi (Rezept): Çift Yanlı Simetri &amp; Pol-Nullstellen Diyagramından S(p) Sentezi (Aufgabe 2.4 &amp; 2.5)</div>
   <p><strong>Sınavda nasıl tanırsın?</strong> Ya \(s(t) + \alpha s(-t)\) gibi zaman aynalamalı (<span class="de-term" data-tr="Zaman tersine çevirme / aynalama: t yerine -t koyma">Zeitumkehr</span>) bir bileşimden bilinmeyen katsayılar isteniyorsa (<strong>Aufgabe 2.4</strong>), ya da sadece simetri kuralları (<em>reell, gerade</em>), tek bir kutup konumu ve toplam alan \(\int_{-\infty}^{\infty} s(t)\,\mathrm{d}t\) verilip tüm \(S(p)\) ve KB’yi kurman isteniyorsa (<strong>Aufgabe 2.5</strong>) bu <strong>KT-7</strong>’dir.</p>
   <ol>
     <li><strong>Zaman aynalama kuralı:</strong> \(s(t) \stackrel{\mathcal{L}}{\longleftrightarrow} S(p)\) (KB: \(\mathcal{R}\)) ise, \(s(-t) \stackrel{\mathcal{L}}{\longleftrightarrow} S(-p)\) (KB: \(-\mathcal{R}\), yani gerçel eksen üzerinde \(0\)’a göre aynalanmış bölge!).</li>
@@ -817,7 +817,7 @@ window.KGU_SECTIONS['sec-k-kap2'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık &amp; Simetri Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık &amp; Simetri Kontrolü (Plausibilitätsprüfung)</div>
     <p>Tek bir fonksiyonun (\(\alpha = -1\)) toplam alanı \(0\) olmak zorundadır çünkü pozitif yarıdaki alan ile negatif yarıdaki alan birbirini götürür. Gerçekten de \(p = 0\) noktası \(-1 < \operatorname{Re}\{p\} < 1\) içindedir ve \(G(0) = \frac{0}{0 - 1} = 0\) ✓! Ayrıca \(p = \frac{1}{2}\) için kontrol: \(\frac{1/2}{1/2 + 1} - \frac{1/2}{1/2 - 1} = \frac{1/2}{3/2} - \frac{1/2}{-1/2} = \frac{1}{3} + 1 = \frac{4}{3}\)? Hemen dikkat: \(S(-p) = -\frac{\beta}{p-1}\) ve \(\alpha = -1\) olduğundan \(\alpha S(-p) = (-1)\left(-\frac{1/2}{p-1}\right) = +\frac{1/2}{p-1}\)! Şimdi \(p = \frac{1}{2}\) koyalım: \(\frac{1/2}{3/2} + \frac{1/2}{-1/2} = \frac{1}{3} - 1 = -\frac{2}{3}\). Hedef formülde \(G(1/2) = \frac{1/2}{1/4 - 1} = \frac{1/2}{-3/4} = -\frac{2}{3}\) ✓! Tam isabet!</p>
   </div>
 </div>
@@ -999,7 +999,7 @@ window.KGU_SECTIONS['sec-k-kap2'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık &amp; Kök Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık &amp; Kök Kontrolü (Plausibilitätsprüfung)</div>
     <p>Bulduğumuz \(p^4 + \frac{1}{16} = 0\) denkleminde verilen kutup \(p_{\text{P1}} = \frac{1}{2}e^{j\frac{\pi}{4}}\)’ü doğrudan yerine koyalım:
     \(p_{\text{P1}}^4 = \left(\frac{1}{2}\right)^4 e^{j4\cdot\frac{\pi}{4}} = \frac{1}{16}e^{j\pi} = -\frac{1}{16}\). Dolayısıyla \(p_{\text{P1}}^4 + \frac{1}{16} = -\frac{1}{16} + \frac{1}{16} = 0\) ✓! Paydada \(p\) yerine \(-p\) yazılınca ifade değişmiyor (\(S(-p)=S(p)\), çift!) ve tüm katsayılar gerçel (\(s(t)\in\mathbb{R}\)!) ✓.</p>
   </div>
@@ -1008,16 +1008,16 @@ window.KGU_SECTIONS['sec-k-kap2'] = String.raw`
 <!-- ÖZGÜN PRATİK SORUSU KT-7 -->
 <div class="practice-card" id="pk2-7">
   <div class="practice-head">
-    <div class="practice-title">🧩 Özgün Pratik Sorusu KT-7 (Soru Tipi KT-7 — Çift Yanlı Simetri &amp; PN Sentezi)</div>
+    <div class="practice-title">Özgün Pratik Sorusu KT-7 (Soru Tipi KT-7 — Çift Yanlı Simetri &amp; PN Sentezi)</div>
     <span class="badge purple">1’e 1 Sınav Pratiği • Model: KGÜ 2.4 &amp; 2.5</span>
   </div>
   <p><strong>Bölüm A:</strong> \(\alpha, \beta \in \mathbb{R}\) için \(g(t) = s(t) + \alpha s(-t)\) ve \(s(t) = \beta e^{-2t}\varepsilon(t)\) veriliyor. \(G(p) = \frac{4}{p^2 - 4}\), \(-2 < \operatorname{Re}\{p\} < 2\) ise \(\alpha\) ve \(\beta\) değerlerini bulunuz.</p>
   <p><strong>Bölüm B:</strong> Gerçel değerli ve çift (\(s(-t) = s(t)\)) bir \(s(t)\) sinyali için \(S(p)\)’nin 4 kutbu vardır, tüm sıfırları sonsuzdadır, kutuplardan biri \(p_{\text{P1}} = \sqrt{2}\,e^{j\frac{\pi}{4}}\) noktasındadır ve \(\int_{-\infty}^{\infty} s(t)\,\mathrm{d}t = 2\)’dir. \(S(p)\)’yi ve KB’sini bulunuz.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">🛠️ İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔍 İpucu 3: Ara Kontrol Değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1"><strong>İpucu 1:</strong> Bölüm A’da \(S(p) = \frac{\beta}{p+2}\) ve \(S(-p) = -\frac{\beta}{p-2}\) yazıp ortak payda \(p^2 - 4\)’te birleştir. Bölüm B’de önce \(p_{\text{P1}} = \sqrt{2}\left(\frac{1}{\sqrt{2}} + j\frac{1}{\sqrt{2}}\right)\) çarpımını sadeleştir!</div>
   <div class="hint-panel" data-hint-panel="2"><strong>İpucu 2:</strong> Bölüm A’da paydaki \(p\) terimi \(0\) olmalı, sabit terim \(+4\) olmalı (dikkat: \(\beta\) negatif çıkabilir!). Bölüm B’de 4 kutup \(\pm 1 \pm j1\) olur; eşlenik çiftleri çarp: \((p-1)^2+1\) ve \((p+1)^2+1\).</div>
@@ -1212,7 +1212,7 @@ window.KGU_SECTIONS['sec-k-kap2'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık &amp; Sabit Giriş (DC) Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık &amp; Sabit Giriş (DC) Kontrolü (Plausibilitätsprüfung)</div>
     <p>Sisteme sabit (DC) giriş \(s(t) = 1\) verelim; kararlı durumda (<em>stationärer Zustand</em>) tüm türevler \(0\) olur. Bulduğumuz DGL’den \(0 + 0 + 16 g_{\infty} = 0 + 12\cdot 1 \implies g_{\infty} = \frac{12}{16} = \frac{3}{4}\). Blok diyagramından kontrol: DC’de (\(p = 0\)) integratör girişleri sıfırlanır, yani \(S - 4Y_1 = 0 \implies Y_1 = \frac{1}{4}\) ve \(S - 2Y_2 = 0 \implies Y_2 = \frac{1}{2}\); toplam \(g_{\infty} = Y_1 + Y_2 = \frac{1}{4} + \frac{1}{2} = \frac{3}{4}\) ✓! Birebir örtüşüyor!</p>
   </div>
 </div>
@@ -1220,16 +1220,16 @@ window.KGU_SECTIONS['sec-k-kap2'] = String.raw`
 <!-- ÖZGÜN PRATİK SORUSU KT-6 -->
 <div class="practice-card" id="pk2-6">
   <div class="practice-head">
-    <div class="practice-title">🧩 Özgün Pratik Sorusu KT-6 (Soru Tipi KT-6 — PBZ + Paralel RC &amp; Blok → DGL)</div>
+    <div class="practice-title">Özgün Pratik Sorusu KT-6 (Soru Tipi KT-6 — PBZ + Paralel RC &amp; Blok → DGL)</div>
     <span class="badge purple">1’e 1 Sınav Pratiği • Model: KGÜ 2.3 &amp; 2.6</span>
   </div>
   <p><strong>Bölüm A:</strong> \(H(p) = \frac{4(p + 1)}{p^2 + 8p + 12}\), \(\operatorname{Re}\{p\} > -2\) transfer fonksiyonuna sahip LTI sistemin dürtü yanıtı \(h(t)\)’yi bulunuz ve sistemin RC alçak geçiren filtreler + kazanç elemanlarıyla paralel gerçekleştirilip gerçekleştirilemeyeceğini gerekçesiyle açıklayınız.</p>
   <p><strong>Bölüm B:</strong> İki paralel negatif geri beslemeli integratör kolundan oluşan bir LTI sisteminde üst kolun ileri bloğu \(\frac{3}{p}\) ve geri besleme bloğu \(-2\), alt kolun ileri bloğu \(\frac{1}{p}\) ve geri besleme bloğu \(-3\)’tür (tüm toplayıcı düğümler <code>+</code> işaretlidir). Toplam \(H(p) = \frac{G(p)}{S(p)}\) fonksiyonunu ve giriş–çıkış DGL’sini türetiniz.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">🛠️ İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔍 İpucu 3: Ara Kontrol Değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1"><strong>İpucu 1:</strong> Bölüm A’da \(p^2 + 8p + 12 = (p+2)(p+6)\) çarpanlarına ayırıp kapatma yöntemiyle \(H(p) = \frac{A}{p+6} + \frac{B}{p+2}\) yaz. Bölüm B’de her kol için \(H_{\text{döngü}} = \frac{H_1}{1 + H_1 H_2}\) formülünü kullan (düğüm <code>+</code> ve blok <code>-k</code> ⇒ negatif geri besleme!).</div>
   <div class="hint-panel" data-hint-panel="2"><strong>İpucu 2:</strong> Bölüm B’de üst kol \(\frac{3/p}{1 + 2\cdot(3/p)} = \frac{3}{p+6}\), alt kol \(\frac{1/p}{1 + 3\cdot(1/p)} = \frac{1}{p+3}\) çıkar. İkisini ortak payda \((p+6)(p+3)\) üzerinde topla!</div>
@@ -1262,7 +1262,7 @@ window.KGU_SECTIONS['sec-k-kap2'] = String.raw`
      SORU TİPİ KT-8: 10 KLASİK LAPLACE DÖNÜŞÜMÜ & DGL → 3 AYRI h(t) (2.7 & 2.8)
      ========================================================================= -->
 <div class="rezept-box">
-  <div class="rezept-title">🧪 Soru Tipi KT-8 — Çözüm Tarifi (Rezept): Klasik Tek/Çift Yanlı Laplace Dönüşümleri &amp; DGL’den 3 Ayrı h(t) (Aufgabe 2.7 &amp; 2.8)</div>
+  <div class="rezept-title">Soru Tipi KT-8 — Çözüm Tarifi (Rezept): Klasik Tek/Çift Yanlı Laplace Dönüşümleri &amp; DGL’den 3 Ayrı h(t) (Aufgabe 2.7 &amp; 2.8)</div>
   <p><strong>Sınavda nasıl tanırsın?</strong> Karışık zaman sinyalleri (\(\varepsilon(-t)\), \(|t|\), \(\operatorname{rect}\), üçgen, \(\delta(at)+\varepsilon(at)\)) verilip \(S(p)\), KB ve PN diyagramı soruluyorsa (<strong>Aufgabe 2.7</strong>) veya tek bir DGL verilip <em>(i) stabil, (ii) kausal, (iii) weder stabil noch kausal</em> durumları için 3 ayrı \(h(t)\) isteniyorsa (<strong>Aufgabe 2.8</strong>) bu <strong>KT-8</strong>’dir.</p>
   <ol>
     <li><strong>Mutlak değer \(|t|\) parçalama kuralı:</strong> Mutlak değeri asla doğrudan dönüştürme! Daima \(t < 0\) (\(\varepsilon(-t)\), \(|t| = -t\)) ve \(t \ge 0\) (\(\varepsilon(t)\), \(|t| = +t\)) olarak iki parçaya böl, her parçayı ayrı dönüştür ve KB’lerinin <strong>kesişimini</strong> al!</li>
@@ -1752,7 +1752,7 @@ window.KGU_SECTIONS['sec-k-kap2'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık &amp; DC Alan Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık &amp; DC Alan Kontrolü (Plausibilitätsprüfung)</div>
     <p>Sadece <strong>(i) stabil</strong> durumda \(p = 0\) noktası KB’nin (\(-1 < \operatorname{Re}\{p\} < 2\)) içindedir; dolayısıyla \(\int_{-\infty}^{\infty} h_{\text{i}}(t)\,\mathrm{d}t = H(0)\) tutmalıdır! Hesaplayalım:
     \(H(0) = \frac{1}{0 - 0 - 2} = -\frac{1}{2}\).
     \(h_{\text{i}}(t)\)’nin integrali: \(\int_{-\infty}^{0}\left(-\frac{1}{3}e^{2t}\right)\mathrm{d}t + \int_{0}^{\infty}\left(-\frac{1}{3}e^{-t}\right)\mathrm{d}t = -\frac{1}{3}\cdot\frac{1}{2} - \frac{1}{3}\cdot 1 = -\frac{1}{6} - \frac{2}{6} = -\frac{3}{6} = -\frac{1}{2}\) ✓! Ayrıca tüm 3 çözümde de \(t = 0\) anında \(h(t)\) süreklidir ve türev sıçraması \(h'(0^+) - h'(0^-) = 1\) (DGL’deki \(1\cdot\delta(t)\)) verir: örneğin \(h_{\text{ii}}(0^+) = \frac{1}{3} - \frac{1}{3} = 0\) ve \(h'_{\text{ii}}(0^+) = \frac{2}{3} + \frac{1}{3} = 1\) ✓!</p>
@@ -1762,7 +1762,7 @@ window.KGU_SECTIONS['sec-k-kap2'] = String.raw`
 <!-- ÖZGÜN PRATİK SORUSU KT-8 -->
 <div class="practice-card" id="pk2-8">
   <div class="practice-head">
-    <div class="practice-title">🧩 Özgün Pratik Sorusu KT-8 (Soru Tipi KT-8 — Klasik Laplace &amp; Tek DGL’den 3 Ayrı h(t))</div>
+    <div class="practice-title">Özgün Pratik Sorusu KT-8 (Soru Tipi KT-8 — Klasik Laplace &amp; Tek DGL’den 3 Ayrı h(t))</div>
     <span class="badge purple">1’e 1 Sınav Pratiği • Model: KGÜ 2.7 &amp; 2.8</span>
   </div>
   <p><strong>Bölüm A:</strong> Aşağıdaki iki zaman sinyalinin Laplace dönüşümünü \(S(p)\), kutuplarını, sıfırlarını ve KB’sini bulunuz:<br />
@@ -1770,9 +1770,9 @@ window.KGU_SECTIONS['sec-k-kap2'] = String.raw`
   <p><strong>Bölüm B:</strong> Giriş–çıkış ilişkisi \(\frac{\mathrm{d}^2 g(t)}{\mathrm{d}t^2} - 2\frac{\mathrm{d}g(t)}{\mathrm{d}t} - 3g(t) = 4s(t)\) olan bir LTI sistem için \(H(p)\)’yi bulunuz ve (i) <strong>stabil</strong>, (ii) <strong>kausal</strong>, (iii) <strong>weder stabil noch kausal</strong> durumlarına karşılık gelen 3 ayrı dürtü yanıtını KB’leriyle birlikte hesaplayınız.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">🛠️ İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔍 İpucu 3: Ara Kontrol Değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1"><strong>İpucu 1:</strong> Bölüm A (i)’de \(s_1(t) = -t e^{3t}\varepsilon(-t) + t e^{-3t}\varepsilon(t)\) diye ayır. (ii)’de \(\delta(4t) = \frac{1}{4}\delta(t)\), ama \(\varepsilon(4t) = \varepsilon(t)\) olduğunu unutma! Bölüm B’de DGL’den \((p^2 - 2p - 3)G(p) = 4S(p)\) yazıp paydayı \((p-3)(p+1)\) diye çarpanlara ayır.</div>
   <div class="hint-panel" data-hint-panel="2"><strong>İpucu 2:</strong> Bölüm B’de kapatma yöntemiyle \(H(p) = \frac{1}{p-3} - \frac{1}{p+1}\) çıkacaktır! Stabil şerit \(-1 < \operatorname{Re}\{p\} < 3\), kausal şerit \(\operatorname{Re}\{p\} > 3\), üçüncü şerit \(\operatorname{Re}\{p\} < -1\)’dir. Her sol yanlı terimde (\(\varepsilon(-t)\)) işareti ters çevirmeyi unutma!</div>

@@ -99,6 +99,13 @@ body {
 .brand {
   display: flex; align-items: center; gap: 11px; min-width: 0;
 }
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  flex-shrink: 0;
+  display: block;
+}
 .brand-badge {
   background: linear-gradient(135deg, #00549f, #0098a1);
   color: #fff;
@@ -415,9 +422,9 @@ code {
 
 .casio-tip {
   background: var(--accent-purple-bg);
-  border: 1px solid rgba(124, 58, 237, 0.28);
-  border-left: 5px solid var(--accent-purple);
-  border-radius: 11px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-purple);
+  border-radius: 9px;
   padding: 14px 17px;
   margin: 14px 0;
 }
@@ -979,16 +986,16 @@ body.dark .casio-body {
 .ckey.mode-k { background: #4a5a73; }
 .ckey.eq-k { background: #1e6091; }
 .ckey.highlight {
-  outline: 3px solid #38bdf8;
-  background: #0284c7 !important;
+  outline: 2px solid var(--rwth-blue);
+  background: var(--rwth-blue) !important;
   color: #fff !important;
-  transform: scale(1.09);
+  transform: scale(1.06);
   z-index: 5;
-  animation: pulseKey 0.9s infinite alternate;
+  animation: pulseKey 0.8s ease-in-out infinite alternate;
 }
 @keyframes pulseKey {
-  from { box-shadow: 0 0 6px #38bdf8; }
-  to { box-shadow: 0 0 18px #38bdf8, 0 0 6px #fff; }
+  from { opacity: 0.92; }
+  to { opacity: 1; }
 }
 
 .casio-panel {

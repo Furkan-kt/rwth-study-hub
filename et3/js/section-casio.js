@@ -6,22 +6,22 @@ window.SECTIONS = window.SECTIONS || {};
 window.SECTIONS['sec-et3-casio'] = String.raw`
 <div class="section-hero hero">
   <div class="tag-row">
-    <span class="hero-tag">🧮 Casio fx-991ES Plus 2nd Edition</span>
-    <span class="hero-tag">✨ ET3 İnteraktif Tuş Simülatörü (10 Senaryo)</span>
-    <span class="hero-tag">✅ LSK (14.01.2027) &amp; Asıl Sınavda (17.03) Serbest</span>
+    <span class="hero-tag">Casio fx-991ES Plus 2nd Edition</span>
+    <span class="hero-tag">ET3 İnteraktif Tuş Simülatörü (10 Senaryo)</span>
+    <span class="hero-tag">✓ LSK (14.01.2027) &amp; Asıl Sınavda (17.03) Serbest</span>
   </div>
   <h1>Casio fx-991ES Plus 2nd Edition — ET3 Görsel Sınav Eğitmeni</h1>
   <p>ET3 sınavlarında (<span class="de-term" data-tr="Öğrenme Düzeyi Kontrolü">LSK</span> &amp; <span class="de-term" data-tr="Ana Sınav">Hauptklausur</span>) <strong>Casio fx-991ES Plus 2nd Ed.</strong> kullanmak serbesttir! Aşağıdan V01–V12 müfredatını kapsayan <strong>10 ET3 sınav görevinden</strong> birini seç ve <strong>Sonraki Adım</strong> veya <strong>Otomatik Oynat</strong> düğmesine bas: gerçek makine üzerindeki doğru tuş parlasın, LCD ekran anlık güncellensin.</p>
 </div>
 
 <div class="intuition-box">
-  <strong>🧠 ET3'te Casio Neden Süper Güçtür?</strong> Elle uğraşırsan 5 dakika süren ve işaret hatası riski taşıyan <strong>4 bölgeli faz</strong> \(\varphi(F)\), <strong>Bode dB &amp; PN vektör açıları</strong>, <strong>RLC/Butterworth 2. derece kompleks kökleri</strong>, <strong>Zuhaltemethode (PBZ kalıntısı)</strong>, <strong>IIR DTFT <code>|H_a(f)|</code> &amp; DFT <code>W_M</code></strong> ve <strong>Parseval / Fourier integrali sağlamasını</strong> Casio ile 15 saniyede %100 hatasız doğrularsın!
+  <strong>ET3'te Casio Neden Süper Güçtür?</strong> Elle uğraşırsan 5 dakika süren ve işaret hatası riski taşıyan <strong>4 bölgeli faz</strong> \(\varphi(F)\), <strong>Bode dB &amp; PN vektör açıları</strong>, <strong>RLC/Butterworth 2. derece kompleks kökleri</strong>, <strong>Zuhaltemethode (PBZ kalıntısı)</strong>, <strong>IIR DTFT <code>|H_a(f)|</code> &amp; DFT <code>W_M</code></strong> ve <strong>Parseval / Fourier integrali sağlamasını</strong> Casio ile 15 saniyede %100 hatasız doğrularsın!
 </div>
 
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">🎮 İnteraktif ET3 Casio fx-991ES Plus 2nd Ed. Tuş Simülatörü (10 Senaryo)</div>
+      <div class="card-title">İnteraktif ET3 Casio fx-991ES Plus 2nd Ed. Tuş Simülatörü (10 Senaryo)</div>
       <div style="font-size:13px;color:var(--text-muted)">Bir senaryo seç, parlayan tuşlara veya adım düğmelerine tıkla</div>
     </div>
     <span class="slide-badge">CANLI SİMÜLATÖR • 10 SENARYO</span>
@@ -152,7 +152,7 @@ window.SECTIONS['sec-et3-casio'] = String.raw`
       </div>
 
       <div class="trap-box" style="margin-top:14px">
-        <strong>⚠️ ET3'te 5 Kritik Casio Tuzağı (LSK'dan Önce Kesin Kontrol Et!)</strong>
+        <strong>ET3'te 5 Kritik Casio Tuzağı (LSK'dan Önce Kesin Kontrol Et!)</strong>
         <ol style="margin-bottom:0;margin-top:6px">
           <li><strong><code>R</code> (Radyan) vs <code>D</code> (Derece) Tuzağı:</strong> ET3'te faz grafiği \(\varphi(f) \in (-\pi, \pi]\) radyan ve \(\cos(2\pi F t)\), \(\operatorname{si}(\pi T f)\) hep <strong>Radyan</strong> ister! Ayar: <span class="key shift">SHIFT</span> <span class="key mode">MODE</span> <span class="key">4</span> (<code>R</code> yanar!). Sadece açı \(^\circ\) isteniyorsa <code>3:Deg</code> yap!</li>
           <li><strong><code>i</code> (Sanal Birim) = <span class="key">ENG</span>!</strong> <code>MODE 2 (CMPLX)</code> açıkken doğrudan <span class="key">ENG</span> tuşuna basınca ekrana <code>i</code> (yani \(j\)) gelir!</li>
@@ -168,7 +168,7 @@ window.SECTIONS['sec-et3-casio'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">📖 ET3 Casio Modları &amp; Hızlı Tuş Referans Tablosu</div>
+      <div class="card-title">ET3 Casio Modları &amp; Hızlı Tuş Referans Tablosu</div>
       <div style="font-size:13px;color:var(--text-muted)">Her işlem için tek tıkla yukarıdaki simülatörde canlı izle</div>
     </div>
     <span class="slide-badge">ET3 MOD HARİTASI</span>

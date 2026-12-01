@@ -6,9 +6,9 @@ window.SECTIONS = window.SECTIONS || {};
 window.SECTIONS['sec-et-kap5c'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">⚡ ET1 • Kapitel 05C (Sayfa 26–27)</span>
-    <span class="hero-tag">⚖️ Aufgaben 15 & 16 Eksiksiz</span>
-    <span class="hero-tag">🔀 Stromteiler & Spannungsteiler</span>
+    <span class="hero-tag">ET1 • Kapitel 05C (Sayfa 26–27)</span>
+    <span class="hero-tag">Aufgaben 15 & 16 Eksiksiz</span>
+    <span class="hero-tag">Stromteiler & Spannungsteiler</span>
   </div>
   <h1>ET1 — Kapitel 05C: Stromteiler & Spannungsteiler (Akım & Gerilim Bölücü)</h1>
   <p>Akım bölücü ve gerilim bölücü kurallarının tam karşılaştırması, akım bölücünün <strong>ne zaman geçersiz olduğu</strong> tuzağı (Aufgabe 15.2) ve 6 dirençli ağın sadece akım bölücü ve sadece gerilim bölücü ile karşılıklı sağlamalı çözümü (Aufgabe 16).</p>
@@ -17,7 +17,7 @@ window.SECTIONS['sec-et-kap5c'] = String.raw`
 <!-- KONU ANLATIMI -->
 <div class="card">
   <div class="card-header">
-    <div><div class="card-title">📚 Konu Anlatımı — Gerilim Bölücü vs Akım Bölücü (Asla Karıştırma!)</div></div>
+    <div><div class="card-title">Konu Anlatımı — Gerilim Bölücü vs Akım Bölücü (Asla Karıştırma!)</div></div>
     <div style="display:flex;gap:8px;align-items:center">
       <span class="slide-badge">Teori • Kap. 05C</span>
       <button class="done-toggle" data-done="sec-et-kap5c">☐ Tamamlandı</button>
@@ -40,7 +40,7 @@ window.SECTIONS['sec-et-kap5c'] = String.raw`
     </div>
   </div>
   <div class="callout danger">
-    <div class="callout-title">🚨 AKIM / GERİLİM BÖLÜCÜ NE ZAMAN KULLANILAMAZ?</div>
+    <div class="callout-title">AKIM / GERİLİM BÖLÜCÜ NE ZAMAN KULLANILAMAZ?</div>
     • Paralel kollardan birinde bir <strong>gerilim kaynağı</strong> varsa (Aufgabe 15.2!) akım bölücü doğrudan KULLANILAMAZ!<br>
     • Seri dirençlerin orta düğümünden başka bir kola akım akıyorsa (yük bağlıysa) yüksüz gerilim bölücü doğrudan KULLANILAMAZ — önce paralel yükü birleştirip \(R_{\text{ers}}\) bulmalısın (Aufgabe 6.5 & 16.3)!
   </div>
@@ -49,7 +49,7 @@ window.SECTIONS['sec-et-kap5c'] = String.raw`
 <!-- AUFGABE 15 -->
 <div class="card">
   <div class="card-header">
-    <div class="card-title">📝 Aufgabe 15: Stromteiler — Anahtar Konumu 1 & 2 (Sayfa 26)</div>
+    <div class="card-title">Aufgabe 15: Stromteiler — Anahtar Konumu 1 & 2 (Sayfa 26)</div>
     <span class="slide-badge">A. 15.1 – 15.2</span>
   </div>
   <p>Verilenler: \(U_0 = 4\,\text{V}\) (ok SAĞA!), \(I_0 = 8\,\text{mA}\) (ok SAĞA), \(R_1 = 3\,\text{k}\Omega\), \(R_2 = 5\,\text{k}\Omega\). Her iki kolun sağ ucu toprağa (\(\Phi=0\)) bağlıdır.</p>
@@ -80,7 +80,7 @@ window.SECTIONS['sec-et-kap5c'] = String.raw`
 <!-- AUFGABE 16 -->
 <div class="card">
   <div class="card-header">
-    <div class="card-title">📝 Aufgabe 16: Strom- und Spannungsteiler — 6 Dirençli Ağ (Sayfa 27)</div>
+    <div class="card-title">Aufgabe 16: Strom- und Spannungsteiler — 6 Dirençli Ağ (Sayfa 27)</div>
     <span class="slide-badge">A. 16.1 – 16.3</span>
   </div>
   <p>Verilenler: \(U_0=30\,\text{V},\; R_1=8\,\text{k}\Omega,\; R_2=2\,\text{k}\Omega,\; R_3=8\,\text{k}\Omega,\; R_4=7\,\text{k}\Omega,\; R_5=10\,\text{k}\Omega,\; R_6=2\,\text{k}\Omega\).</p>
@@ -167,9 +167,9 @@ window.SECTIONS['sec-et-kap5c'] = String.raw`
 window.SECTIONS['sec-et-kap5d'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">⚡ ET1 • Kapitel 05D (Sayfa 28–29)</span>
-    <span class="hero-tag">🎛️ Aufgaben 17 & 18 Eksiksiz</span>
-    <span class="hero-tag">📏 Ölçü Aletleri & Süperdüğüm Analizi</span>
+    <span class="hero-tag">ET1 • Kapitel 05D (Sayfa 28–29)</span>
+    <span class="hero-tag">Aufgaben 17 & 18 Eksiksiz</span>
+    <span class="hero-tag">Ölçü Aletleri & Süperdüğüm Analizi</span>
   </div>
   <h1>ET1 — Kapitel 05D: Kaynaklar, Ölçü Aletleri & Maschen/Knoten</h1>
   <p>İdeal gerilim ve akım kaynaklarının altın yasaları, Amperemeter/Voltmeter doğru bağlama sanatı, anahtar açıldığında akım kaynağının üreteç olarak \(-41\,\text{V}\) üretmesi (Aufgabe 17.4) ve çift topraklı ağda kesit/süperdüğüm yöntemi (Aufgabe 18).</p>
@@ -178,7 +178,7 @@ window.SECTIONS['sec-et-kap5d'] = String.raw`
 <!-- AUFGABE 17 -->
 <div class="card">
   <div class="card-header">
-    <div><div class="card-title">📝 Aufgabe 17: Spannungs- und Stromquellen & Ölçü Aletleri (Sayfa 28)</div></div>
+    <div><div class="card-title">Aufgabe 17: Spannungs- und Stromquellen & Ölçü Aletleri (Sayfa 28)</div></div>
     <div style="display:flex;gap:8px;align-items:center">
       <span class="slide-badge">A. 17.1 – 17.5</span>
       <button class="done-toggle" data-done="sec-et-kap5d">☐ Tamamlandı</button>
@@ -203,7 +203,7 @@ window.SECTIONS['sec-et-kap5d'] = String.raw`
   </div>
 
   <div class="callout casio">
-    <div class="callout-title">📏 17.2. Gerçek (İdeal Olmayan) Ölçü Aletleriyle En Doğru (Möglichst Exakt) Yerleşim Kuralı!</div>
+    <div class="callout-title">17.2. Gerçek (İdeal Olmayan) Ölçü Aletleriyle En Doğru (Möglichst Exakt) Yerleşim Kuralı!</div>
     Gerçek ampermetrede küçük \(R_A > 0\), gerçek voltmetrede büyük \(R_V < \infty\) vardır. Hataları sıfırlamak için:<br>
     1) <strong>İdeal Gerilim Kaynağı \(U_0\)</strong> için: Voltmetre \(V_{U0}\) doğrudan \(U_0\)'ın uçlarına bağlanır (\(U_0\) sabit olduğundan voltmetre akımı \(U_0\)'ı bozmaz!); ampermetre \(A_{IU}\) ise <strong>voltmetreden SONRA</strong> (Düğüm A hattına) seri bağlanır ki voltmetrenin çektiği kaçak akımı ölçmesin!<br>
     2) <strong>İdeal Akım Kaynağı \(I_0\)</strong> için: Ampermetre \(A_{I0}\) doğrudan \(I_0\) ile seri bağlanır (\(I_0\) sabit olduğundan \(R_A\) akımı bozmaz!); voltmetre \(V_{UI}\) ise ampermetreyi <strong>DIŞARIDA bırakarak</strong> doğrudan \(I_0\)'ın uçlarına paralel bağlanır ki \(R_A\) üzerindeki gerilim düşümünü ölçmesin!<br>
@@ -225,7 +225,7 @@ window.SECTIONS['sec-et-kap5d'] = String.raw`
       </ol>
     </div>
     <div class="formula-box">
-      <h4 style="margin-top:0">17.4. Anahtar \(S_1\) AÇIK (Geöffnet) — 🔥 İŞARETLERE DİKKAT!</h4>
+      <h4 style="margin-top:0">17.4. Anahtar \(S_1\) AÇIK (Geöffnet) — İŞARETLERE DİKKAT!</h4>
       <ol>
         <li>\(S_1\) açık \(\Rightarrow\) \(I_0 = 9\,\text{mA}\) akımının tamamı Düğüm B'den <strong>SOLA</strong> doğru \(R_1\)'den toprağa akmak zorunda!</li>
         <li>Verilen \(I_R\) oku <strong>SAĞA</strong> (topraktan B'ye) bakıyor! Zıt yönlü olduğu için:
@@ -260,7 +260,7 @@ window.SECTIONS['sec-et-kap5d'] = String.raw`
 <!-- AUFGABE 18 -->
 <div class="card">
   <div class="card-header">
-    <div class="card-title">📝 Aufgabe 18: Maschen und Knoten 1 — Çift Toprak & Kesit Analizi (Sayfa 29)</div>
+    <div class="card-title">Aufgabe 18: Maschen und Knoten 1 — Çift Toprak & Kesit Analizi (Sayfa 29)</div>
     <span class="slide-badge">A. 18.1 – 18.4</span>
   </div>
   <p>Verilenler: \(U_0 = 10\,\text{V},\; I_0 = 2\,\text{mA},\; R_1 = 8\,\text{k}\Omega,\; R_2 = 20\,\text{k}\Omega,\; R_3 = 5\,\text{k}\Omega\). <em>(Tüm dikey akım ve gerilim okları AŞAĞI, \(I_2\) ve \(U_2\) SAĞA doğrudur!)</em></p>

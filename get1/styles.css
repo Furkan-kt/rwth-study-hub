@@ -92,6 +92,13 @@ body {
 .brand {
   display: flex; align-items: center; gap: 11px;
 }
+.brand-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  flex-shrink: 0;
+  display: block;
+}
 .brand-badge {
   background: linear-gradient(135deg, #00549f, #0098a1);
   color: #fff;
@@ -542,16 +549,16 @@ details.solution .sol-body {
 .ckey.ac-k { background: #d45b25; }
 .ckey.mode-k { background: #4a5a73; }
 .ckey.highlight {
-  outline: 3px solid #38bdf8;
-  background: #0284c7 !important;
+  outline: 2px solid var(--rwth-blue);
+  background: var(--rwth-blue) !important;
   color: #fff !important;
-  transform: scale(1.09);
+  transform: scale(1.06);
   z-index: 5;
-  animation: pulseKey 0.9s infinite alternate;
+  animation: pulseKey 0.8s ease-in-out infinite alternate;
 }
 @keyframes pulseKey {
-  from { box-shadow: 0 0 6px #38bdf8; }
-  to { box-shadow: 0 0 18px #38bdf8, 0 0 6px #fff; }
+  from { opacity: 0.92; }
+  to { opacity: 1; }
 }
 
 .scenario-list { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }

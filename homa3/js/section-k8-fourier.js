@@ -7,9 +7,9 @@ window.SECTIONS = window.SECTIONS || {};
 window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">🌊 Kap. 8.1–8.2 • Skript S. 61–64</span>
-    <span class="hero-tag">🔢 WS 2026/27 Kap. 8.1–8.2 = Eski Nr. 7.1–7.2</span>
-    <span class="hero-tag">🪚 Sägezahn &amp; Dirichlet-Summe</span>
+    <span class="hero-tag">Kap. 8.1–8.2 • Skript S. 61–64</span>
+    <span class="hero-tag">WS 2026/27 Kap. 8.1–8.2 = Eski Nr. 7.1–7.2</span>
+    <span class="hero-tag">Sägezahn &amp; Dirichlet-Summe</span>
   </div>
   <h1>Kap. 8.1–8.2 — Karmaşık &amp; Gerçel Fourier Polinomları, Kurallar ve Sägezahn</h1>
   <p>Periyodik bir fonksiyonu tek bir müzikal akor gibi düşün: Onu saf frekanslı temel dalgalara (\(\hat{e}_k(x) = e^{ikx}\) veya \(\cos(kx), \sin(kx)\)) ayırmak için ihtiyacımız olan şey tam da <span class="de-term" data-tr="Fourier serisi: Periyodik bir fonksiyonu trigonometrik/karmaşık üstel taban fonksiyonlarının toplamı olarak ifade etme.">Fourierreihe</span> teorisidir! Bu modülde \(c_k\) ile \(a_k, b_k\) dönüşümlerini, sınavda zaman kazandıran 5 altın kuralı (Lemma 8.6) ve Prof. Melcher'in meşhur <strong>Sägezahn</strong> (testere dişi) ile integral örneklerini tek bir cebirsel adım atlamadan çözeceğiz.</p>
@@ -19,7 +19,7 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">📖 Kısaltmalar &amp; Numaralandırma Rehberi</div>
+      <div class="card-title">Kısaltmalar &amp; Numaralandırma Rehberi</div>
     </div>
     <span class="slide-badge">WS 2026/27 Skript S. 61–64</span>
   </div>
@@ -46,7 +46,7 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>3 boyutlu uzayda bir \(\mathbf{v}\) vektörünün \(\hat{\mathbf{e}}_1, \hat{\mathbf{e}}_2, \hat{\mathbf{e}}_3\) eksenlerindeki koordinatlarını nasıl buluruz? Sadece skaler çarpımla: \(v_k = \mathbf{v} \cdot \hat{\mathbf{e}}_k\)! Fonksiyonlar dünyasında da <strong>birebir aynı mucize</strong> çalışır: \(\hat{e}_k(x) = e^{ikx}\) fonksiyonları, \(L^2\) iç çarpımına göre birbirine dik ve boyu \(1\) olan birim eksenlerdir (ONS). Bu yüzden \(f\)'nin \(k\). frekanstaki katsayısı sadece bir iç çarpımdır: \(c_k = \langle f, \hat{e}_k \rangle\)!</p>
   </div>
 
@@ -102,7 +102,7 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Karmaşık \(e^{ikx}\) ile çalışmak cebirsel olarak şahane olsa da, fiziksel ve gerçel fonksiyonlarda sonucu \(\cos(kx)\) ve \(\sin(kx)\) cinsinden görmek isteriz. Euler formülü \(e^{-ikx} = \cos(kx) - i\sin(kx)\) iki dünya arasındaki kusursuz çevirmendir! Tek kritik detay: \(\cos^2(kx)\)'in \([0,2\pi]\)'deki ortalaması \(\frac{1}{2}\) çıktığı için \(a_k, b_k\) tanımında başa \(\frac{1}{2\pi}\) değil <strong>\(\frac{1}{\pi}\)</strong> yazarız — ve bunun bedeli olarak \(k=0\) sabit teriminde <strong>\(\frac{a_0}{2}\)</strong> katsayısı gelir!</p>
   </div>
 
@@ -149,7 +149,7 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Klausur'da tüm integralleri körlemesine hesaplamak büyük zaman kaybıdır! Lemma 8.6 sana 5 süper kısayol verir: Fonksiyon <strong>çift</strong> ise tüm \(b_k\)'ler sıfırdır; <strong>tek</strong> ise tüm \(a_k\)'ler sıfırdır; fonksiyonu <strong>kaydırırsan</strong> yeni integral almana gerek yoktur, sadece \(e^{i\tau k}\) ile çarparsın; <strong>türev</strong> alırsan sadece \(ik\) ile çarparsın!</p>
   </div>
 
@@ -230,7 +230,7 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">🚨 Kap. 8.1 Klausur Tuzakları — Puan Kaybettiren 3 Klasik Hata!</div>
+    <div class="trap-title">Kap. 8.1 Klausur Tuzakları — Puan Kaybettiren 3 Klasik Hata!</div>
     <ul>
       <li><strong>Tuzak 1 — \(\frac{a_0}{2}\) ile \(c_0\) Karışıklığı:</strong> \(a_0 = \frac{1}{\pi}\int_0^{2\pi} f(x)\,dx\) formülünde payda \(\pi\)'dir, ama seride sabit terim <strong>\(\frac{a_0}{2} = c_0 = \frac{1}{2\pi}\int_0^{2\pi} f(x)\,dx\)</strong> olarak yazılır! Sabit terime \(a_0\) yazmak \(2\) kat hata yaptırır.</li>
       <li><strong>Tuzak 2 — \(k = 0\) İçin \(1/k\) Bölme Hatası:</strong> \(a_k\) integrali hesaplanırken paydada \(k\) veya \(k^2\) çıkar; bu formüle \(k=0\) koyamazsın — \(a_0\)'ı mutlaka ayrı bir integral olarak hesapla!</li>
@@ -249,7 +249,7 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Genel yakınsaklık teoremlerini kurmadan önce, iki temel örneği doğrudan çıplak elle (<em>zu Fuß</em>) tam olarak hesaplayacağız! Birincisi <span class="de-term" data-tr="Testere dişi fonksiyonu: (0,2π)'de (π−x)/2 doğrusu olan, 0 ve 2π'de sıçrama yapan 2π-periyodik fonksiyon.">Sägezahn</span> (testere dişi): sıçramalı olduğu için her yerde değil, sıçrama noktaları \(0\) ve \(2\pi\)'den \(\delta\) kadar uzakta <strong>düzgün</strong> yakınsar. İkincisi ise testere dişinin integrali olan <strong>sürekli parabol</strong> \(\frac{(\pi-x)^2}{4}\): integral almak keskin sıçramayı yumuşattığı için katsayılar \(1/k\)'dan \(1/k^2\)'ye hızlanır ve M-Testiyle <strong>tüm \([0,2\pi]\)'de düzgün yakınsaklık</strong> gelir!</p>
   </div>
 
@@ -362,7 +362,7 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
 
 <!-- REZEPT + 1'E 1 PRATİK (SORU TİPİ 3) -->
 <div class="rezept-box">
-  <div class="rezept-title">🧭 Soru Tipi 3 (Kap. 8.1–8.2): Fourier Serisi Hesabı (\(a_k, b_k, c_k\)) — Çözüm Tarifi (Rezept)</div>
+  <div class="rezept-title">Soru Tipi 3 (Kap. 8.1–8.2): Fourier Serisi Hesabı (\(a_k, b_k, c_k\)) — Çözüm Tarifi (Rezept)</div>
   <p><strong>Sınavda nereden tanırsın?</strong> Sana \(2\pi\) (veya \(T\)) periyotlu bir \(f(x)\) verilip <em>"Berechnen Sie die (reelle/komplexe) Fourierreihe"</em> sorulur.</p>
   <ol>
     <li><strong>Periyot Kontrolü:</strong> Periyot \(T \neq 2\pi\) ise \(\tilde{f}(y) = f\!\left(\frac{T}{2\pi}y\right)\) ile \(2\pi\)'ye ölçekle (veya doğrudan \(\omega = \frac{2\pi}{T}\) kullan).</li>
@@ -375,7 +375,7 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
 
 <div class="practice-card">
   <div class="practice-head">
-    <div class="practice-title">✍️ Sana Özel Özgün Alıştırma (Soru Tipi 3 — Üçgen Dalga \(f(x) = |x|\))</div>
+    <div class="practice-title">Sana Özel Özgün Alıştırma (Soru Tipi 3 — Üçgen Dalga \(f(x) = |x|\))</div>
     <span class="badge purple">1'e 1 Pratik</span>
   </div>
   <p>\([-\pi, \pi]\) aralığında \(f(x) = |x|\) olarak tanımlanıp tüm \(\mathbb{R}\)'ye \(2\pi\)-periyodik genişletilen fonksiyon veriliyor.</p>
@@ -385,9 +385,9 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
     <li>Elde ettiğin serinin tüm \(\mathbb{R}\)'de düzgün yakınsadığını Weierstraß M-Testi ile doğrulayınız.</li>
   </ol>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">
     <p>\(f(-x) = |-x| = |x| = f(x)\) olduğu için fonksiyon <strong>çifttir</strong> (gerade)! O hâlde Lemma 8.6 (ii) gereği tüm \(b_k = 0\)'dır ve \(a_k\) integrali \([0, \pi]\) üzerinde \(|x| = x\) alınarak yarıya iner.</p>
@@ -399,7 +399,7 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
     <p>Ara kontrol: \(a_0 = \pi\) (yani sabit terim \(\frac{a_0}{2} = \frac{\pi}{2}\)), çift \(k \ge 2\) için \(a_k = 0\), tek \(k = 2m+1\) için \(a_{2m+1} = -\frac{4}{\pi(2m+1)^2}\) çıkmalıdır!</p>
   </div>
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster</summary>
+    <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
       <p><strong>1. Simetri ve Gerçel Katsayılar:</strong></p>
       <p>\(f(-x) = |-x| = |x| = f(x)\) olduğundan \(f\) <strong>çift</strong> bir fonksiyondur. Lemma 8.6 (ii) ile tüm \(k \ge 1\) için \(b_k = 0\).</p>
@@ -423,7 +423,7 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
       <p>Her \(x \in \mathbb{R}\) için \(\left|-\frac{4}{\pi}\frac{\cos((2m+1)x)}{(2m+1)^2}\right| \le \frac{4}{\pi(2m+1)^2} =: M_m\) ve \(\sum_{m=0}^\infty \frac{1}{(2m+1)^2} \le \sum_{k=1}^\infty \frac{1}{k^2} &lt; \infty\) olduğundan Satz 7.9 (Weierstraß M-Testi) ile seri tüm \(\mathbb{R}\) üzerinde <strong>düzgün yakınsar</strong>!</p>
 
       <div class="plaus-box">
-        <div class="plaus-title">✅ Plausibilitätsprüfung (El İle Sağlama)</div>
+        <div class="plaus-title">✓ Plausibilitätsprüfung (El İle Sağlama)</div>
         <p>\(x = 0\)'da \(|0| = 0\) olduğundan \(0 = \frac{\pi}{2} - \frac{4}{\pi}\sum_{m=0}^\infty \frac{1}{(2m+1)^2} \implies \sum_{m=0}^\infty \frac{1}{(2m+1)^2} = \frac{\pi^2}{8} \approx 1{,}2337\). İlk üç terim: \(1 + \frac{1}{9} + \frac{1}{25} \approx 1{,}151\) — \(\frac{\pi^2}{8}\)'e yaklaşıyor! Ayrıca \(a_0/2 = \frac{\pi}{2}\), tabanı \(2\pi\) yüksekliği \(\pi\) olan üçgen dalganın ortalama değeridir — geometrik olarak da %100 doğru!</p>
       </div>
     </div>
@@ -432,12 +432,12 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
 
 <!-- MINI QUIZ -->
 <div class="mini-quiz" data-ans="3">
-  <div class="mq-q"><strong>🧪 Anlama Kontrolü (Kap. 8.1–8.2):</strong> \(2\pi\)-periyodik, gerçel değerli ve <strong>tek</strong> (<em>ungerade</em>, \(f(-x) = -f(x)\)) bir fonksiyonun Fourier katsayıları için aşağıdakilerden hangisi <strong>her zaman</strong> doğrudur?</div>
+  <div class="mq-q"><strong>Anlama Kontrolü (Kap. 8.1–8.2):</strong> \(2\pi\)-periyodik, gerçel değerli ve <strong>tek</strong> (<em>ungerade</em>, \(f(-x) = -f(x)\)) bir fonksiyonun Fourier katsayıları için aşağıdakilerden hangisi <strong>her zaman</strong> doğrudur?</div>
   <button type="button" class="mq-opt" data-idx="0">A) Tüm \(b_k = 0\) ve \(c_k \in \mathbb{R}\).</button>
   <button type="button" class="mq-opt" data-idx="1">B) \(a_0\) sıfırdan farklı olabilir ama \(k \ge 1\) için \(a_k = 0\).</button>
   <button type="button" class="mq-opt" data-idx="2">C) \(c_k = c_{-k}\) ve \(c_k \in \mathbb{R}\).</button>
   <button type="button" class="mq-opt" data-idx="3">D) \(k = 0\) dâhil tüm \(a_k = 0\), \(b_k \in \mathbb{R}\) ve \(c_k = -\frac{i}{2}b_k\) (saf sanal!) olur.</button>
-  <div class="mq-fb" data-fb-correct="✅ Doğru! Lemma 8.6 (i) ve (iii) birleştirildiğinde: f tek olduğu için k=0 dâhil tüm aₖ=0, f gerçel olduğu için bₖ∈ℝ ve Lemma 8.4 ile cₖ = ½(0 − i bₖ) = −(i/2)bₖ saf sanal çıkar!" data-fb-wrong="❌ Yanlış! Tek fonksiyonda a₀ = (1/π)∫_{-π}^{π} f(x)dx = 0 da dâhil TÜM aₖ'lar sıfırdır! Ayrıca cₖ = ½(aₖ − ibₖ) = −(i/2)bₖ saf sanal olur (D şıkkı)."></div>
+  <div class="mq-fb" data-fb-correct="✓ Doğru! Lemma 8.6 (i) ve (iii) birleştirildiğinde: f tek olduğu için k=0 dâhil tüm aₖ=0, f gerçel olduğu için bₖ∈ℝ ve Lemma 8.4 ile cₖ = ½(0 − i bₖ) = −(i/2)bₖ saf sanal çıkar!" data-fb-wrong="✗ Yanlış! Tek fonksiyonda a₀ = (1/π)∫_{-π}^{π} f(x)dx = 0 da dâhil TÜM aₖ'lar sıfırdır! Ayrıca cₖ = ½(aₖ − ibₖ) = −(i/2)bₖ saf sanal olur (D şıkkı)."></div>
 </div>
 
 <div style="text-align:right;margin-top:16px"><button class="done-toggle" data-done="sec-hm3-k8-poly" type="button">☐ Tamamlandı İşaretle</button></div>
@@ -451,10 +451,10 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
 window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">🎯 Kap. 8.5 • Skript S. 72–75</span>
-    <span class="hero-tag">🔢 WS 2026/27 Kap. 8.5 = Eski Nr. 7.5</span>
-    <span class="hero-tag">🌉 + Kap. 8.3 Bessel &amp; Parseval Köprüsü (S. 65–69)</span>
-    <span class="hero-tag">🧪 Lab 6: Fourier Sentezi &amp; Gibbs</span>
+    <span class="hero-tag">Kap. 8.5 • Skript S. 72–75</span>
+    <span class="hero-tag">WS 2026/27 Kap. 8.5 = Eski Nr. 7.5</span>
+    <span class="hero-tag">+ Kap. 8.3 Bessel &amp; Parseval Köprüsü (S. 65–69)</span>
+    <span class="hero-tag">Lab 6: Fourier Sentezi &amp; Gibbs</span>
   </div>
   <h1>Kap. 8.5 — Fourier Serilerinin Yakınsaklığı, Dirichlet Çekirdeği &amp; Parseval</h1>
   <p>Bir Fourier serisi <strong>gerçekten</strong> \(f(x)\)'e yakınsar mı? Sıçrama noktalarında hangi değeri alır? Ne zaman tüm \(\mathbb{R}\)'de düzgün yakınsar, ne zaman terim terim türevlenebilir? Bu modülde önce <strong>Kap. 8.3 köprüsü</strong> ile Bessel eşitsizliğini, Parseval özdeşliğini ve \(\sum \frac{1}{k^2} = \frac{\pi^2}{6}\) hesaplarını kuracak; ardından <strong>Kap. 8.5</strong>'in zirvesi olan <strong>Dirichlet çekirdeği \(D_N\)</strong>, noktasal yakınsaklık (Satz 8.21), düzgün yakınsaklık (Satz 8.25) ve katsayı sönümünden pürüzsüzlük okuma (Satz 8.26) teoremlerini eksiksiz öğreneceksin!</p>
@@ -464,7 +464,7 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">📖 Kısaltmalar &amp; Numaralandırma Rehberi</div>
+      <div class="card-title">Kısaltmalar &amp; Numaralandırma Rehberi</div>
     </div>
     <span class="slide-badge">WS 2026/27 Skript S. 65–69 &amp; 72–75</span>
   </div>
@@ -489,7 +489,7 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Derecesi en fazla \(N\) olan tüm trigonometrik polinomların oluşturduğu \((2N+1)\)-boyutlu \(V_N\) alt uzayında, \(f\)'ye <strong>enerji (karesel ortalama) anlamında en yakın</strong> polinom hangisidir? Tıpkı 3D uzayda bir vektörün bir düzleme <em>dik izdüşümünün</em> en kısa mesafeyi vermesi gibi, \(V_N\)'deki en iyi yaklaşım tam olarak Fourier polinomu \(T_N f\)'dir! Üstelik Pisagor teoremi bu projeksiyondan <strong>Bessel eşitsizliğini</strong> ve \(N\to\infty\) sınırında sinyalin enerjisini frekans katsayılarının karesel toplamına eşitleyen <strong>Parseval özdeşliğini</strong> doğurur!</p>
   </div>
 
@@ -553,7 +553,7 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>\(T_N f(x)\) kısmi toplamının \(f(x)\)'e yakınsayıp yakınsamadığını anlamak için dahiyane bir hamle yapıyoruz: \(c_k\) integralini \(T_N f(x)\) toplamının içine yerleştirip toplamla integrali yer değiştiriyoruz (toplam sonlu olduğu için bu her zaman serbest!). Bir anda \(T_N f(x)\), \(f\) fonksiyonunun <span class="de-term" data-tr="Dirichlet çekirdeği D_N(x): Fourier kısmi toplamını bir integral ortalamasına dönüştüren ağırlık fonksiyonu.">Dirichlet-Kern</span> \(D_N\) adlı bir "ağırlık penceresiyle" ortalamasına — yani <span class="de-term" data-tr="Periyodik konvolüsyon (Faltung): (f∗g)(x) = (1/2π)∫₀^{2π} f(x−y)g(y)dy.">periodische Faltung</span> \(D_N \ast f\) işlemine — dönüşüyor!</p>
   </div>
 
@@ -628,7 +628,7 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Bemerkung 8.20 — Neden Yalnızca Süreklilik Noktasal Yakınsaklık İçin YETMEZ?</div>
+    <div class="trap-title">Bemerkung 8.20 — Neden Yalnızca Süreklilik Noktasal Yakınsaklık İçin YETMEZ?</div>
     <p>Dirichlet çekirdeği \(D_N\) tıpkı bir Dirac yaklaşımı gibi \(\frac{1}{2\pi}\int_0^{2\pi} D_N(x)\,dx = 1\) şartını sağlar ve \(x=0\) etrafında sivrilir. <strong>Kritik fark:</strong> Dirac çekirdekleri hep <em>pozitif</em> (\(\phi_\varepsilon \ge 0\)) iken, \(D_N(x)\) büyüyen \(N\) ile birlikte pozitif ve negatif bölgeler arasında şiddetle salınır ve mutlak integrali ıraksar:</p>
     \[ \int_0^{2\pi} |D_N(x)|\,dx \longrightarrow \infty \qquad (N \to \infty). \]
     <p>Bu yüzden \(|T_N f(x) - f(x)| \le \frac{1}{2\pi}\int |D_N(y)|\,|f(x-y)-f(x)|\,dy\) kaba tahmini çalışmaz; yalnızca süreklilik yetmez, <strong>ek düzenlilik</strong> (ör. parçalı \(C^1\) / Lipschitz koşulu) gerekir!</p>
@@ -645,7 +645,7 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Sıçrama yapan bir basamağın tam köşesinde, Fourier serisi sol yüksekliğe mi yoksa sağ yüksekliğe mi gider? <strong>Hiçbirini kayırmaz — tam ikisinin ortasına, \(\frac{1}{2}(f(x^+) + f(x^-))\) orta noktasına oturur!</strong> Üstelik \(f\)'nin sadece o noktada tanımlı olan \(f(x)\) değerinin ne olduğu Fourier serisinin umurunda bile değildir (çünkü tek bir noktanın değeri integrali yani \(c_k\)'yı değiştirmez!). Fonksiyonun parçalı sürekli türevlenebilir olması, ispatta \(\sin(y/2)\) paydasındaki tekilliği tek yönlü türevle yok edip Bessel eşitsizliğini devreye sokmamızı sağlar!</p>
   </div>
 
@@ -706,7 +706,7 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Sıçrama yoksa (<span class="de-term" data-tr="Sürekli + parçalı C¹: Kırık köşeler (ör. |x|) serbesttir ama kopma/sıçrama yasaktır!">stetig + stückweise \(C^1\)</span>), Gibbs aşımı da yoktur — Fourier serisi tüm \(\mathbb{R}\) boyunca <strong>düzgün</strong> yakınsar (Satz 8.25)! Ters yönden bakarsan (ör. bir diferansiyel denklemin çözümünü doğrudan seri olarak yazdığında): Katsayılar \(|c_k|\) ne kadar hızlı küçülüyorsa fonksiyonun o kadar pürüzsüz (\(C^0, C^1, \dots, C^m\)) olduğunu <strong>Satz 8.26</strong> ile tek bakışta okursun!</p>
   </div>
 
@@ -719,7 +719,7 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
   <div class="diagram-box">
     <svg viewBox="0 0 720 185" width="720" height="185" role="img" aria-label="Periyodik uzantıda uç nokta eşleşmesi: f(-π)=f(π) sürekli vs f(-π)≠f(π) sıçramalı">
       <!-- LEFT: Continuous |x| -->
-      <text x="175" y="18" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--accent-green)">✅ f(x) = |x| on [−π, π]: f(−π) = f(π) = π</text>
+      <text x="175" y="18" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--accent-green)">✓ f(x) = |x| on [−π, π]: f(−π) = f(π) = π</text>
       <line x1="25" y1="138" x2="325" y2="138" stroke="var(--text-muted)" stroke-width="1.3" />
       <line x1="175" y1="32" x2="175" y2="152" stroke="var(--text-muted)" stroke-width="1.3" />
       <!-- Dashed vertical borders at ±π -->
@@ -738,7 +738,7 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
       <line x1="360" y1="12" x2="360" y2="178" stroke="var(--border)" stroke-dasharray="5,5" />
 
       <!-- RIGHT: Discontinuous periodic extension of x -->
-      <text x="545" y="18" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--accent-red)">❌ f(x) = x on (−π, π): f(−π⁺) = −π ≠ +π = f(π⁻)</text>
+      <text x="545" y="18" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--accent-red)">✗ f(x) = x on (−π, π): f(−π⁺) = −π ≠ +π = f(π⁻)</text>
       <line x1="395" y1="92" x2="695" y2="92" stroke="var(--text-muted)" stroke-width="1.3" />
       <line x1="545" y1="32" x2="545" y2="152" stroke="var(--text-muted)" stroke-width="1.3" />
       <line x1="465" y1="36" x2="465" y2="148" stroke="var(--accent-red)" stroke-dasharray="3,3" />
@@ -758,7 +758,7 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">🚨 1 Numaralı Klausur Tuzağı: Periyodiklik Sınır Kontrolü \(f(0) = f(2\pi)\) / \(f(-\pi) = f(\pi)\)!</div>
+    <div class="trap-title">1 Numaralı Klausur Tuzağı: Periyodiklik Sınır Kontrolü \(f(0) = f(2\pi)\) / \(f(-\pi) = f(\pi)\)!</div>
     <p>Sınavda sana \([0, 2\pi]\)'de \(f(x) = x^2\) verilip "Fourier serisi \(\mathbb{R}\)'de düzgün yakınsar mı?" diye sorulursa sakın "\(x^2\) polinom, tabii ki sürekli!" deme! \(2\pi\)-periyodik uzantıya bak: \(f(0^+) = 0\) ama \(f(2\pi^-) = 4\pi^2 \neq 0\)! Yani her \(2\pi m\) noktasında dev bir kopma var \(\implies\) <strong>düzgün yakınsaklık YOK!</strong> (Oysa \([-\pi, \pi]\)'de \(f(x) = x^2\) verilseydi \(f(-\pi) = \pi^2 = f(\pi)\) tuttuğu için periyodik uzantı sürekli olur ve Satz 8.25 ile <strong>düzgün yakınsardı!</strong>)</p>
   </div>
 
@@ -794,7 +794,7 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">🧪 İnteraktif Lab 6 — Fourier Kısmi Toplamı \(T_N f\), Orta Değer &amp; Parseval</div>
+      <div class="card-title">İnteraktif Lab 6 — Fourier Kısmi Toplamı \(T_N f\), Orta Değer &amp; Parseval</div>
     </div>
     <span class="slide-badge">Canlı SVG Laboratuvarı</span>
   </div>
@@ -804,7 +804,7 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
 
 <!-- REZEPT + 1'E 1 PRATİK (SORU TİPİ 4) -->
 <div class="rezept-box">
-  <div class="rezept-title">🧭 Soru Tipi 4 (Kap. 8.5 &amp; 8.3): Noktasal/Düzgün Fourier Yakınsaklığı, \(C^m\)-Pürüzsüzlük &amp; Parseval Toplamı — Çözüm Tarifi (Rezept)</div>
+  <div class="rezept-title">Soru Tipi 4 (Kap. 8.5 &amp; 8.3): Noktasal/Düzgün Fourier Yakınsaklığı, \(C^m\)-Pürüzsüzlük &amp; Parseval Toplamı — Çözüm Tarifi (Rezept)</div>
   <p><strong>Sınavda nereden tanırsın?</strong> Sana parçalı bir \(2\pi\)-periyodik fonksiyon veya doğrudan katsayıları \(c_k\) verilip: (a) belli noktalardaki Fourier serisi limiti, (b) düzgün yakınsaklık, (c) \(C^m\) pürüzsüzlük mertebesi veya (d) Parseval ile sonsuz seri toplamı sorulur.</p>
   <ol>
     <li><strong>Noktasal Limit (Satz 8.21):</strong> Fonksiyon parçalı \(C^1\) ise her \(x_0\)'da sağ limit \(f(x_0^+)\) ve sol limit \(f(x_0^-)\) değerlerini bul (uç noktalarda mutlaka \(2\pi\)-periyodikliği kullanarak komşu periyottan gelen limiti al!) ve \(\frac{1}{2}(f(x_0^+) + f(x_0^-))\) hesapla.</li>
@@ -816,7 +816,7 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
 
 <div class="practice-card">
   <div class="practice-head">
-    <div class="practice-title">✍️ Sana Özel Özgün Alıştırma (Soru Tipi 4 — Sıçrama Limiti, Satz 8.25/8.26 &amp; Parseval)</div>
+    <div class="practice-title">Sana Özel Özgün Alıştırma (Soru Tipi 4 — Sıçrama Limiti, Satz 8.25/8.26 &amp; Parseval)</div>
     <span class="badge purple">1'e 1 Pratik</span>
   </div>
   <ol>
@@ -825,9 +825,9 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
     <li><strong>Parseval Uygulaması:</strong> \([-\pi, \pi)\) üzerinde \(g(x) = \begin{cases} -1, & -\pi \le x &lt; 0 \\ +1, & 0 \le x &lt; \pi \end{cases}\) (kare dalga) fonksiyonunun gerçel Fourier katsayıları \(a_k = 0\), çift \(k\) için \(b_k = 0\) ve tek \(k = 2m+1\) için \(b_{2m+1} = \frac{4}{\pi(2m+1)}\) olduğuna göre, Parseval özdeşliği (Bem. 8.14) ile \(\sum_{m=0}^\infty \frac{1}{(2m+1)^2}\) toplamını tam olarak hesaplayınız!</li>
   </ol>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">
     <p>1. şıkta \(x = \pi\) noktasının hemen sağında yeni periyot başlar, yani \(f(\pi^+) = f(-\pi^+) = 0\) olur! Soldan yaklaşırken \(f(\pi^-) = \pi\). Bu iki değeri ortalamayı unutma!</p>
@@ -839,7 +839,7 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
     <p>Ara kontrol: 1. şıkta \(Tf(0)=0,\; Tf(\pm\pi)=\frac{\pi}{2},\; Tf(\frac{\pi}{2})=\frac{\pi}{2}\) ve düzgün DEĞİL! 2. şıkta en büyük \(m = 2\) (\(h \in C^2\)). 3. şıkta \(\frac{1}{\pi}\int_{-\pi}^{\pi} 1\,dx = 2 = \frac{16}{\pi^2}\sum_{m=0}^\infty \frac{1}{(2m+1)^2} \implies \frac{\pi^2}{8}\).</p>
   </div>
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster</summary>
+    <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
       <p><strong>1. Noktasal Limitler &amp; Düzgün Yakınsaklık:</strong></p>
       <p>\(f\) fonksiyonu \([-\pi, 0)\) ve \((0, \pi)\) parçalarında pürüzsüz (\(f'=0\) ve \(f'=1\)) olduğundan <strong>parçalı \(C^1\)</strong>'dir; dolayısıyla Satz 8.21 her \(x \in \mathbb{R}\) için geçerlidir:</p>
@@ -873,7 +873,7 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
       \[ 2 = \frac{16}{\pi^2}\sum_{m=0}^\infty \frac{1}{(2m+1)^2} \implies \boxed{\sum_{m=0}^\infty \frac{1}{(2m+1)^2} = \frac{2\pi^2}{16} = \frac{\pi^2}{8}.} \]
 
       <div class="plaus-box">
-        <div class="plaus-title">✅ Plausibilitätsprüfung (El İle Sağlama)</div>
+        <div class="plaus-title">✓ Plausibilitätsprüfung (El İle Sağlama)</div>
         <p>Az önce Kap. 8.2 pratik sorusunda \(|x|\) üçgen dalgasının \(x=0\) değerinden \(\sum_{m=0}^\infty \frac{1}{(2m+1)^2} = \frac{\pi^2}{8}\) bulmuştuk; şimdi tamamen farklı bir yoldan (kare dalga + Parseval!) birebir aynı \(\frac{\pi^2}{8}\) sonucuna ulaştık! Ayrıca \(\sum_{k=1}^\infty \frac{1}{k^2} = \underbrace{\sum \frac{1}{(2m+1)^2}}_{\text{tekler}} + \underbrace{\frac{1}{4}\sum \frac{1}{k^2}}_{\text{çiftler}} \implies \text{tekler} = \frac{3}{4}\cdot\frac{\pi^2}{6} = \frac{\pi^2}{8}\) — üç bağımsız doğrulama da tuttu!</p>
       </div>
     </div>
@@ -882,12 +882,12 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
 
 <!-- MINI QUIZ -->
 <div class="mini-quiz" data-ans="2">
-  <div class="mq-q"><strong>🧪 Anlama Kontrolü (Kap. 8.5):</strong> \([-\pi, \pi]\) aralığında \(f(x) = e^x\) olarak tanımlanıp tüm \(\mathbb{R}\)'ye \(2\pi\)-periyodik genişletilen fonksiyonun Fourier serisi \(Tf(x)\) hakkında aşağıdakilerden hangisi <strong>DOĞRUDUR</strong>?</div>
+  <div class="mq-q"><strong>Anlama Kontrolü (Kap. 8.5):</strong> \([-\pi, \pi]\) aralığında \(f(x) = e^x\) olarak tanımlanıp tüm \(\mathbb{R}\)'ye \(2\pi\)-periyodik genişletilen fonksiyonun Fourier serisi \(Tf(x)\) hakkında aşağıdakilerden hangisi <strong>DOĞRUDUR</strong>?</div>
   <button type="button" class="mq-opt" data-idx="0">A) \(e^x\) sonsuz türevlenebilir olduğundan Fourier serisi tüm \(\mathbb{R}\)'de düzgün yakınsar.</button>
   <button type="button" class="mq-opt" data-idx="1">B) \(x = \pi\) noktasında Fourier serisi \(e^\pi\) değerine yakınsar.</button>
   <button type="button" class="mq-opt" data-idx="2">C) \(f(-\pi) = e^{-\pi} \neq e^{\pi} = f(\pi)\) olduğundan periyodik uzantı süreksizdir; yakınsaklık düzgün değildir ve \(x = \pi\)'de \(\frac{e^\pi + e^{-\pi}}{2} = \cosh(\pi)\) değerine yakınsar.</button>
   <button type="button" class="mq-opt" data-idx="3">D) \(e^x\) sürekli ama periyodik olmadığı için Fourier serisi hiçbir noktada yakınsamaz.</button>
-  <div class="mq-fb" data-fb-correct="✅ Doğru! Harika yakaladın! Periyodik uzantıda x=π'ye soldan e^π, sağdan ise yeni periyodun başlangıcı f(−π⁺)=e^{−π} gelir. İkisi farklı olduğu için sıçrama vardır (Satz 8.25 çalışmaz, düzgün değil!) ve Satz 8.21 gereği Tf(π) = ½(e^π + e^{−π}) = cosh(π) olur!" data-fb-wrong="❌ Yanlış! Periyodik sınır tuzağına dikkat: e^x kendi içinde pürüzsüz olsa da f(−π)=e^{−π} ≠ e^π=f(π) olduğundan 2π-periyodik uzantı ±π'de sıçrama yapar! Bu yüzden düzgün yakınsaklık yoktur ve Satz 8.21 gereği Tf(π) = ½(e^π + e^{−π}) = cosh(π) çıkar (C şıkkı)."></div>
+  <div class="mq-fb" data-fb-correct="✓ Doğru! Harika yakaladın! Periyodik uzantıda x=π'ye soldan e^π, sağdan ise yeni periyodun başlangıcı f(−π⁺)=e^{−π} gelir. İkisi farklı olduğu için sıçrama vardır (Satz 8.25 çalışmaz, düzgün değil!) ve Satz 8.21 gereği Tf(π) = ½(e^π + e^{−π}) = cosh(π) olur!" data-fb-wrong="✗ Yanlış! Periyodik sınır tuzağına dikkat: e^x kendi içinde pürüzsüz olsa da f(−π)=e^{−π} ≠ e^π=f(π) olduğundan 2π-periyodik uzantı ±π'de sıçrama yapar! Bu yüzden düzgün yakınsaklık yoktur ve Satz 8.21 gereği Tf(π) = ½(e^π + e^{−π}) = cosh(π) çıkar (C şıkkı)."></div>
 </div>
 
 <div style="text-align:right;margin-top:16px"><button class="done-toggle" data-done="sec-hm3-k8-konv" type="button">☐ Tamamlandı İşaretle</button></div>

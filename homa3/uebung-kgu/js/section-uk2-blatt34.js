@@ -9,7 +9,7 @@ window.HM3_UK_SECTIONS['sec-huk-b3'] = String.raw`
   <div class="section-header" style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap">
     <div>
       <div class="tag-row">
-        <span class="hero-tag">📘 Übungsblatt 3 • WiSe 2026/27 (23.10.2026)</span>
+        <span class="hero-tag">Übungsblatt 3 • WiSe 2026/27 (23.10.2026)</span>
         <span class="teil-badge teil-a">Teil A · A9 – A12</span>
         <span class="teil-badge teil-b">Teil B KGÜ · B4 – B6</span>
       </div>
@@ -28,12 +28,12 @@ window.HM3_UK_SECTIONS['sec-huk-b3'] = String.raw`
   <a href="#auf-b4">B 4 (Poynting)</a>
   <a href="#auf-b5">B 5 (Kurven)</a>
   <a href="#auf-b6">B 6 (Kugelfläche)</a>
-  <button type="button" class="btn-mini" onclick="goHukSec('sec-huk-labs-quiz','lab-huk-curves')">🧪 Canlı Kurven Lab</button>
+  <button type="button" class="btn-mini" onclick="goHukSec('sec-huk-labs-quiz','lab-huk-curves')">Canlı Kurven Lab</button>
 </div>
 
 <div class="card">
   <div class="card-header">
-    <div class="card-title">📖 Blatt 3 Sembol &amp; Kısaltma Özeti</div>
+    <div class="card-title">Blatt 3 Sembol &amp; Kısaltma Özeti</div>
     <span class="badge cyan">Sıfırdan Referans</span>
   </div>
   <div class="table-wrap">
@@ -59,11 +59,11 @@ window.HM3_UK_SECTIONS['sec-huk-b3'] = String.raw`
     <span class="teil-badge teil-a">Teil A · Globalübung</span>
   </div>
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Soru:</strong> \(\Omega = \mathbb{R}^3 \setminus \{\mathbf{0}\}\), \(r = |\mathbf{x}|\) ve \(\hat{\mathbf{e}}_r = \frac{\mathbf{x}}{|\mathbf{x}|}\) olsun. \(\mathbf{F}(\mathbf{x}) = f(\mathbf{x})\hat{\mathbf{e}}_r\) (\(f \in C^1(\Omega)\)) bir <span class="de-term" data-tr="Merkezi alan — her noktada orijin doğrultusunda (radyal) yönelen ama büyüklüğü f(x) açıya da bağlı olabilen alan.">Zentralfeld</span> olsun. Gösteriniz ki \(\mathbf{F}\) bir <strong>Gradientenfeld</strong> ise mutlaka <strong>radialsymmetrisch</strong>'tir, yani \(\mathbf{F}(\mathbf{x}) = g(|\mathbf{x}|)\hat{\mathbf{e}}_r(\mathbf{x})\) sağlayan \(g : (0, \infty) \to \mathbb{R}\) vardır. Adımlar: (a) \(\operatorname{rot}(f\hat{\mathbf{e}}_r) = \nabla f \times \hat{\mathbf{e}}_r\), (b) \(|\mathbf{b}|=1, \mathbf{a}\times\mathbf{b}=\mathbf{0} \implies \mathbf{a}=(\mathbf{a}\cdot\mathbf{b})\mathbf{b}\), (c) \(\frac{\partial f}{\partial \mathbf{v}} = 0\) (\(\mathbf{v}\perp\hat{\mathbf{e}}_r, |\mathbf{v}|=1\)), (d) \(f\) yalnızca \(r = |\mathbf{x}|\)'e bağlıdır.</p>
+    <p><strong>DE · Soru:</strong> \(\Omega = \mathbb{R}^3 \setminus \{\mathbf{0}\}\), \(r = |\mathbf{x}|\) ve \(\hat{\mathbf{e}}_r = \frac{\mathbf{x}}{|\mathbf{x}|}\) olsun. \(\mathbf{F}(\mathbf{x}) = f(\mathbf{x})\hat{\mathbf{e}}_r\) (\(f \in C^1(\Omega)\)) bir <span class="de-term" data-tr="Merkezi alan — her noktada orijin doğrultusunda (radyal) yönelen ama büyüklüğü f(x) açıya da bağlı olabilen alan.">Zentralfeld</span> olsun. Gösteriniz ki \(\mathbf{F}\) bir <strong>Gradientenfeld</strong> ise mutlaka <strong>radialsymmetrisch</strong>'tir, yani \(\mathbf{F}(\mathbf{x}) = g(|\mathbf{x}|)\hat{\mathbf{e}}_r(\mathbf{x})\) sağlayan \(g : (0, \infty) \to \mathbb{R}\) vardır. Adımlar: (a) \(\operatorname{rot}(f\hat{\mathbf{e}}_r) = \nabla f \times \hat{\mathbf{e}}_r\), (b) \(|\mathbf{b}|=1, \mathbf{a}\times\mathbf{b}=\mathbf{0} \implies \mathbf{a}=(\mathbf{a}\cdot\mathbf{b})\mathbf{b}\), (c) \(\frac{\partial f}{\partial \mathbf{v}} = 0\) (\(\mathbf{v}\perp\hat{\mathbf{e}}_r, |\mathbf{v}|=1\)), (d) \(f\) yalnızca \(r = |\mathbf{x}|\)'e bağlıdır.</p>
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Skript Satz 1.10 bize "radyal simetrik \(\implies\) gradyan alanı" yönünü vermişti; A 9 tam <strong>tersini</strong> kanıtlıyor! Eğer her noktada dışa bakan bir alan kuzeyde güçlü, güneyde zayıf olsaydı, aynı küre yüzeyinde kuzeyden çıkıp güneyden dönen kapalı bir döngü net iş üretirdi (girdap = \(\operatorname{rot}\mathbf{F} \neq \mathbf{0}\))! Girdabın sıfır olması, aynı yarıçaptaki küre yüzeyi üzerinde \(f\)'nin hiçbir yönde değişmemesini zorunlu kılar!</p>
   </div>
 
@@ -102,7 +102,7 @@ window.HM3_UK_SECTIONS['sec-huk-b3'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">🧠 El İle Sağlama (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">El İle Sağlama (Plausibilitätsprüfung)</div>
     <p>Örneğin \(\mathbf{F}(x,y,z) = x\,\hat{\mathbf{e}}_r\) alalım (radyal simetrik değil, çünkü \(f(x,y,z) = x\) açıya bağlı!). (a) şıkkına göre \(\operatorname{rot}\mathbf{F} = (1, 0, 0)^T \times \frac{1}{r}(x, y, z)^T = \frac{1}{r}(0, -z, y)^T \neq \mathbf{0}\) \(\implies\) gerçekten de gradyan alanı değildir!</p>
   </div>
 </div>
@@ -114,7 +114,7 @@ window.HM3_UK_SECTIONS['sec-huk-b3'] = String.raw`
     <span class="teil-badge teil-a">Teil A · Globalübung</span>
   </div>
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Soru:</strong> \(\gamma_1(t) = (\cos t, \sin t)^T\) ve \(\gamma_2(t) = (\cos t, \sin t, t)^T\), \(t \in [0, 2\pi]\). (a) Eğrileri çiziniz; hangileri regulär, hangileri geschlossen inceleyiniz. (b) Yay uzunlukları \(\mathcal{L}(\gamma_1), \mathcal{L}(\gamma_2)\)'yi hesaplayınız. (c) \(\varphi : [c, d] \to [a, b]\) kesin artan \(C^1\) bijeksiyon ise \(\mathcal{L}(\gamma \circ \varphi) = \mathcal{L}(\gamma)\) olduğunu ispatlayınız.</p>
+    <p><strong>DE · Soru:</strong> \(\gamma_1(t) = (\cos t, \sin t)^T\) ve \(\gamma_2(t) = (\cos t, \sin t, t)^T\), \(t \in [0, 2\pi]\). (a) Eğrileri çiziniz; hangileri regulär, hangileri geschlossen inceleyiniz. (b) Yay uzunlukları \(\mathcal{L}(\gamma_1), \mathcal{L}(\gamma_2)\)'yi hesaplayınız. (c) \(\varphi : [c, d] \to [a, b]\) kesin artan \(C^1\) bijeksiyon ise \(\mathcal{L}(\gamma \circ \varphi) = \mathcal{L}(\gamma)\) olduğunu ispatlayınız.</p>
   </div>
 
   <div class="stepper">
@@ -122,14 +122,14 @@ window.HM3_UK_SECTIONS['sec-huk-b3'] = String.raw`
       <ul>
         <li><strong>\(\gamma_1(t) = (\cos t, \sin t)^T,\; t \in [0, 2\pi]\):</strong> \(xy\)-düzleminde orijin merkezli, yarıçapı \(1\) olan birim çember (saat yönünün tersine 1 tam tur).
           <ul>
-            <li><em>Regulär?</em> \(\dot{\gamma}_1(t) = (-\sin t, \cos t)^T \implies |\dot{\gamma}_1(t)| = \sqrt{(-\sin t)^2 + \cos^2 t} = \sqrt{1} = 1 \neq 0\) tüm \(t \in [0, 2\pi]\) için \(\implies\) <strong>EVET (regulär)</strong> ✅.</li>
-            <li><em>Geschlossen?</em> \(\gamma_1(0) = (1, 0)^T\) ve \(\gamma_1(2\pi) = (1, 0)^T \implies \gamma_1(0) = \gamma_1(2\pi) \implies\) <strong>EVET (geschlossen)</strong> ✅.</li>
+            <li><em>Regulär?</em> \(\dot{\gamma}_1(t) = (-\sin t, \cos t)^T \implies |\dot{\gamma}_1(t)| = \sqrt{(-\sin t)^2 + \cos^2 t} = \sqrt{1} = 1 \neq 0\) tüm \(t \in [0, 2\pi]\) için \(\implies\) <strong>EVET (regulär)</strong> ✓.</li>
+            <li><em>Geschlossen?</em> \(\gamma_1(0) = (1, 0)^T\) ve \(\gamma_1(2\pi) = (1, 0)^T \implies \gamma_1(0) = \gamma_1(2\pi) \implies\) <strong>EVET (geschlossen)</strong> ✓.</li>
           </ul>
         </li>
         <li><strong>\(\gamma_2(t) = (\cos t, \sin t, t)^T,\; t \in [0, 2\pi]\):</strong> \(x^2 + y^2 = 1\) birim silindiri üzerinde \(z = 0\)'dan \(z = 2\pi\)'ye 1 tur dönerek yükselen 3D helis (<span class="de-term" data-tr="Helis / vida sarmalı — dairesel hareket + sabit hızla yükselme.">Schraubenlinie</span>).
           <ul>
-            <li><em>Regulär?</em> \(\dot{\gamma}_2(t) = (-\sin t, \cos t, 1)^T \implies |\dot{\gamma}_2(t)| = \sqrt{\sin^2 t + \cos^2 t + 1^2} = \sqrt{2} \neq 0\) \(\implies\) <strong>EVET (regulär)</strong> ✅.</li>
-            <li><em>Geschlossen?</em> \(\gamma_2(0) = (1, 0, 0)^T \neq (1, 0, 2\pi)^T = \gamma_2(2\pi) \implies\) <strong>HAYIR (nicht geschlossen)</strong> ❌.</li>
+            <li><em>Regulär?</em> \(\dot{\gamma}_2(t) = (-\sin t, \cos t, 1)^T \implies |\dot{\gamma}_2(t)| = \sqrt{\sin^2 t + \cos^2 t + 1^2} = \sqrt{2} \neq 0\) \(\implies\) <strong>EVET (regulär)</strong> ✓.</li>
+            <li><em>Geschlossen?</em> \(\gamma_2(0) = (1, 0, 0)^T \neq (1, 0, 2\pi)^T = \gamma_2(2\pi) \implies\) <strong>HAYIR (nicht geschlossen)</strong> ✗.</li>
           </ul>
         </li>
       </ul>
@@ -152,7 +152,7 @@ window.HM3_UK_SECTIONS['sec-huk-b3'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">🧠 El İle Sağlama: Silindiri Açarsak Helis Bir Dik Üçgenin Hipotenüsüdür!</div>
+    <div class="plaus-title">El İle Sağlama: Silindiri Açarsak Helis Bir Dik Üçgenin Hipotenüsüdür!</div>
     <p>\(\gamma_2\)'nin üzerinde sarıldığı \(r=1\) silindirini makasla kesip düzleştirirsek tabanı \(2\pi\) (çember çevresi) ve yüksekliği \(2\pi\) olan bir dikdörtgen çıkar! Helis bu karenin köşegenidir: Pisagor'dan \(\sqrt{(2\pi)^2 + (2\pi)^2} = 2\pi\sqrt{2}\)! Birebir doğrulama!</p>
   </div>
 </div>
@@ -164,7 +164,7 @@ window.HM3_UK_SECTIONS['sec-huk-b3'] = String.raw`
     <span class="teil-badge teil-a">Teil A · Globalübung</span>
   </div>
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Soru:</strong> \(\mathbf{F} : \mathbb{R}^2 \to \mathbb{R}^2\), \(\mathbf{F}(x, y) = (-y, x)^T\) vektör alanının şu iki eğri üzerindeki \(\int_\gamma \mathbf{F} \cdot d\mathbf{x}\) eğri integrallerini hesaplayınız: (a) Pozitif yönlü birim çember \(\gamma_1(t) = (\cos t, \sin t)^T,\; t \in [0, 2\pi]\); (b) \((1, 0)^T\)'den \((0, 1)^T\)'ye giden doğru parçası.</p>
+    <p><strong>DE · Soru:</strong> \(\mathbf{F} : \mathbb{R}^2 \to \mathbb{R}^2\), \(\mathbf{F}(x, y) = (-y, x)^T\) vektör alanının şu iki eğri üzerindeki \(\int_\gamma \mathbf{F} \cdot d\mathbf{x}\) eğri integrallerini hesaplayınız: (a) Pozitif yönlü birim çember \(\gamma_1(t) = (\cos t, \sin t)^T,\; t \in [0, 2\pi]\); (b) \((1, 0)^T\)'den \((0, 1)^T\)'ye giden doğru parçası.</p>
   </div>
 
   <div class="stepper">
@@ -190,7 +190,7 @@ window.HM3_UK_SECTIONS['sec-huk-b3'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">🧠 El İle Sağlama (Planimeter / 2D Stokes Bağlantısı)</div>
+    <div class="plaus-title">El İle Sağlama (Planimeter / 2D Stokes Bağlantısı)</div>
     <p>\(\mathbf{F} = (-y, x)^T\) alanının 2D rotasyonu \(\operatorname{rot}\mathbf{F} = 2\)'dir. Birim disk \(D\) (alan \(\pi\)) üzerinde 2D Stokes teoremi: \(\oint_{\gamma_1}\mathbf{F}\cdot d\mathbf{x} = \iint_D 2\,dx\,dy = 2\pi\) — (a) şıkkıyla tam uyum! Ayrıca (b) şıkkında \((0,0) \to (1,0) \to (0,1) \to (0,0)\) üçgeninin alanı \(\frac{1}{2}\) olup eksenler boyunca \(\mathbf{F}\cdot d\mathbf{x} = 0\) olduğundan \(2 \cdot \frac{1}{2} = 1\) (b) şıkkını anında doğrular!</p>
   </div>
 </div>
@@ -202,7 +202,7 @@ window.HM3_UK_SECTIONS['sec-huk-b3'] = String.raw`
     <span class="teil-badge teil-a">Teil A · Globalübung</span>
   </div>
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Soru:</strong> \(\mathbf{F}(x, y) = (2xy + e^x,\; x^2 + 2y)^T\) veriliyor. (a) \(\nabla \varphi = \mathbf{F}\) sağlayan bir <span class="de-term" data-tr="Skaler potansiyel — gradyanı verilen vektör alanına eşit olan skaler fonksiyon φ.">Skalarpotential</span> \(\varphi\) bulunuz. (b) 1. Hauptsatz für Kurvenintegrale ile \((0,0)^T\)'den \((1,2)^T\)'ye giden herhangi bir parçalı \(C^1\) eğri \(\gamma\) boyunca \(\int_\gamma \mathbf{F}\cdot d\mathbf{x}\)'i hesaplayınız.</p>
+    <p><strong>DE · Soru:</strong> \(\mathbf{F}(x, y) = (2xy + e^x,\; x^2 + 2y)^T\) veriliyor. (a) \(\nabla \varphi = \mathbf{F}\) sağlayan bir <span class="de-term" data-tr="Skaler potansiyel — gradyanı verilen vektör alanına eşit olan skaler fonksiyon φ.">Skalarpotential</span> \(\varphi\) bulunuz. (b) 1. Hauptsatz für Kurvenintegrale ile \((0,0)^T\)'den \((1,2)^T\)'ye giden herhangi bir parçalı \(C^1\) eğri \(\gamma\) boyunca \(\int_\gamma \mathbf{F}\cdot d\mathbf{x}\)'i hesaplayınız.</p>
   </div>
 
   <div class="stepper">
@@ -220,14 +220,14 @@ window.HM3_UK_SECTIONS['sec-huk-b3'] = String.raw`
     <div class="step-item" data-step-title="(b) 1. Hauptsatz ile Eğriden Bağımsız Değer Hesabı">
       <p>Skript Satz 2.11 (1. Hauptsatz für Kurvenintegrale) gereği, \(\mathbf{F} = \nabla\varphi\) olduğundan integral eğrinin şeklinden tamamen bağımsızdır ve yalnızca uç noktalara bağlıdır:</p>
       \[ \begin{aligned} \int_\gamma \mathbf{F} \cdot d\mathbf{x} &= \varphi(1, 2) - \varphi(0, 0) \\ &= \bigl(1^2 \cdot 2 + e^1 + 2^2\bigr) - \bigl(0^2 \cdot 0 + e^0 + 0^2\bigr) \\ &= (2 + e + 4) - (0 + 1 + 0) = e + 6 - 1 = e + 5. \end{aligned} \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(C\) sabiti çıkarma işleminde kendiliğinden yok oldu. <strong>⚠️ Sınav Tuzağı:</strong> \(e^0 = 1\)'dir, \(0\) DEĞİLDİR! \(\varphi(0, 0) = 1\) değerini çıkarmayı unutursan yanlışlıkla \(e + 6\) bulursun!</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(C\) sabiti çıkarma işleminde kendiliğinden yok oldu. <strong>Sınav Tuzağı:</strong> \(e^0 = 1\)'dir, \(0\) DEĞİLDİR! \(\varphi(0, 0) = 1\) değerini çıkarmayı unutursan yanlışlıkla \(e + 6\) bulursun!</div>
     </div>
   </div>
 </div>
 
 <!-- REZEPT + 1-TO-1 PRACTICE FOR A9-A12 -->
 <div class="rezept-box">
-  <div class="rezept-title">🧭 Blatt 3 Teil A Çözüm Tarifi: Kurvenintegral Görünce 3 Saniyelik Karar Ağacı</div>
+  <div class="rezept-title">Blatt 3 Teil A Çözüm Tarifi: Kurvenintegral Görünce 3 Saniyelik Karar Ağacı</div>
   <ol>
     <li><strong>Önce \(\operatorname{rot}\mathbf{F}\) Kontrol Et!</strong> \(\frac{\partial F_2}{\partial x} - \frac{\partial F_1}{\partial y} = 0\) (ve bölge basit bağlantılı) ise sakın parametrizasyonla uğraşma — <strong>Potansiyel \(\varphi\) bul ve \(\varphi(\text{Bitiş}) - \varphi(\text{Başlangıç})\) yaz!</strong></li>
     <li><strong>\(\operatorname{rot}\mathbf{F} \neq 0\) ise:</strong> Eğriyi \(\gamma(t)\) olarak parametrizle, \(\dot{\gamma}(t)\) hesapla, \(\int_a^b \mathbf{F}(\gamma(t))\cdot \dot{\gamma}(t)\,dt\) al (kapalı eğriyse 2D Stokes da bir seçenek!).</li>
@@ -237,15 +237,15 @@ window.HM3_UK_SECTIONS['sec-huk-b3'] = String.raw`
 
 <div class="practice-card">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik B3-1 — Potansiyel &amp; 1. Temel Teorem (A 12 Benzeri)</div>
+    <div class="practice-title">Özgün Pratik B3-1 — Potansiyel &amp; 1. Temel Teorem (A 12 Benzeri)</div>
     <span class="badge purple">1'e 1 Uygulama • Blatt 3 Teil A</span>
   </div>
   <p>\(\mathbf{F}(x, y) = \begin{pmatrix} 3x^2 y - \sin x \\ x^3 + 4y \end{pmatrix}\) vektör alanı için bir skalarpotansiyel \(\varphi(x, y)\) bulunuz ve \((0, 1)^T\)'den \((\pi, 2)^T\)'ye giden herhangi bir parçalı \(C^1\) eğri \(\gamma\) boyunca \(\int_\gamma \mathbf{F}\cdot d\mathbf{x}\) değerini hesaplayınız.</p>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">🧭 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara kontrol değeri</button>
-    <button type="button" class="hint-btn" data-hint="sol">✅ Adım Adım Tam Çözüm</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="sol">✓ Adım Adım Tam Çözüm</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">Önce integrabilite şartı: \(\partial_y F_1 = 3x^2\) ve \(\partial_x F_2 = 3x^2\) eşit, ayrıca tanım kümesi \(\mathbb{R}^2\) basit bağlantılı!</div>
   <div class="hint-panel" data-hint-panel="2">\(\int (3x^2 y - \sin x)\,dx = x^3 y + \cos x + c(y)\) (dikkat: \((\cos x)' = -\sin x\)). Sonra \(y\)'ye göre türev alıp \(F_2\) ile eşitle!</div>
@@ -258,7 +258,7 @@ window.HM3_UK_SECTIONS['sec-huk-b3'] = String.raw`
   </div>
 </div>
 
-<div class="blatt-divider"><span>🟣 TEIL B — KLEINGRUPPENÜBUNG (KGÜ: B 4 – B 6)</span></div>
+<div class="blatt-divider"><span>TEIL B — KLEINGRUPPENÜBUNG (KGÜ: B 4 – B 6)</span></div>
 
 <!-- ==================== AUFGABE B 4 ==================== -->
 <div class="aufgabe-card" id="auf-b4">
@@ -267,11 +267,11 @@ window.HM3_UK_SECTIONS['sec-huk-b3'] = String.raw`
     <span class="teil-badge teil-b">Teil B · KGÜ</span>
   </div>
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Soru:</strong> \(\mathbf{E}, \mathbf{B} : \mathbb{R} \times \mathbb{R}^3 \to \mathbb{R}^3\) zamana ve konuma bağlı \(C^1\) vektör alanları olsun. (a) \(\operatorname{div}(\mathbf{E} \times \mathbf{B}) = \mathbf{B} \cdot \operatorname{rot}\mathbf{E} - \mathbf{E} \cdot \operatorname{rot}\mathbf{B}\) özdeşliğini ispatlayınız. (b) \(\partial_t \mathbf{B} + \operatorname{rot}\mathbf{E} = \mathbf{0}\) ve \(\partial_t \mathbf{E} - \operatorname{rot}\mathbf{B} = \mathbf{0}\) sağlandığında, \(u = \frac{1}{2}(|\mathbf{E}|^2 + |\mathbf{B}|^2)\) ve \(\mathbf{S} = \mathbf{E} \times \mathbf{B}\) için \(\partial_t u + \operatorname{div}\mathbf{S} = 0\) süreklilik denklemini gösteriniz.</p>
+    <p><strong>DE · Soru:</strong> \(\mathbf{E}, \mathbf{B} : \mathbb{R} \times \mathbb{R}^3 \to \mathbb{R}^3\) zamana ve konuma bağlı \(C^1\) vektör alanları olsun. (a) \(\operatorname{div}(\mathbf{E} \times \mathbf{B}) = \mathbf{B} \cdot \operatorname{rot}\mathbf{E} - \mathbf{E} \cdot \operatorname{rot}\mathbf{B}\) özdeşliğini ispatlayınız. (b) \(\partial_t \mathbf{B} + \operatorname{rot}\mathbf{E} = \mathbf{0}\) ve \(\partial_t \mathbf{E} - \operatorname{rot}\mathbf{B} = \mathbf{0}\) sağlandığında, \(u = \frac{1}{2}(|\mathbf{E}|^2 + |\mathbf{B}|^2)\) ve \(\mathbf{S} = \mathbf{E} \times \mathbf{B}\) için \(\partial_t u + \operatorname{div}\mathbf{S} = 0\) süreklilik denklemini gösteriniz.</p>
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi — Elektromanyetik Enerjinin Korunumu</div>
+    <div class="intuition-title">10 Saniyede Sezgi — Elektromanyetik Enerjinin Korunumu</div>
     <p>\(\partial_t u + \operatorname{div}\mathbf{S} = 0\) fiziğin en güzel denklemlerinden biridir! \(u\) bir bölgedeki elektromanyetik enerji yoğunluğu, \(\mathbf{S} = \mathbf{E} \times \mathbf{B}\) ise dışarı akan enerji akısı (<span class="de-term" data-tr="Poynting vektörü — elektromanyetik alanın birim zamanda birim alandan taşıdığı enerji akısı S = E × B.">Poynting-Vektor</span>)'dır. Denklem der ki: <em>"Bir kutunun içindeki enerji ne kadar azalıyorsa (\(-\partial_t u\)), duvarlardan dışarı tam o kadar enerji akıyor (\(\operatorname{div}\mathbf{S}\)) — enerji yoktan var olmaz, vardan yok olmaz!"</em></p>
   </div>
 
@@ -302,8 +302,8 @@ window.HM3_UK_SECTIONS['sec-huk-b3'] = String.raw`
     <span class="teil-badge teil-b">Teil B · KGÜ</span>
   </div>
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Soru:</strong> Şu 4 eğri veriliyor: \(\gamma_1(t) = (\cos t, \sin t)^T\) (\(t \in [0, 2\pi]\)), \(\gamma_2(t) = (\cos 2t, \sin 2t)^T\) (\(t \in [0, 2\pi]\)), \(\gamma_3(t) = (t^2, t^3)^T\) (\(t \in [-1, 1]\)), \(\gamma_4(t) = (\cos t, \sin t, t)^T\) (\(t \in [0, 3\pi]\)). (a) Eğrileri çiziniz. (b) Hangileri <strong>einfach</strong> (basit), hangileri <strong>geschlossen</strong> (kapalı), hangileri <strong>regulär</strong> (düzenli)?</p>
-    <p><button type="button" class="btn-mini" onclick="goHukSec('sec-huk-labs-quiz','lab-huk-curves')">🧪 B 5 Eğrilerini Canlı SVG Lab'da İncele →</button></p>
+    <p><strong>DE · Soru:</strong> Şu 4 eğri veriliyor: \(\gamma_1(t) = (\cos t, \sin t)^T\) (\(t \in [0, 2\pi]\)), \(\gamma_2(t) = (\cos 2t, \sin 2t)^T\) (\(t \in [0, 2\pi]\)), \(\gamma_3(t) = (t^2, t^3)^T\) (\(t \in [-1, 1]\)), \(\gamma_4(t) = (\cos t, \sin t, t)^T\) (\(t \in [0, 3\pi]\)). (a) Eğrileri çiziniz. (b) Hangileri <strong>einfach</strong> (basit), hangileri <strong>geschlossen</strong> (kapalı), hangileri <strong>regulär</strong> (düzenli)?</p>
+    <p><button type="button" class="btn-mini" onclick="goHukSec('sec-huk-labs-quiz','lab-huk-curves')">B 5 Eğrilerini Canlı SVG Lab'da İncele →</button></p>
   </div>
 
   <div class="diagram-box">
@@ -357,30 +357,30 @@ window.HM3_UK_SECTIONS['sec-huk-b3'] = String.raw`
       <tbody>
         <tr>
           <td>\(\gamma_1(t) = (\cos t, \sin t)^T\) \([0,2\pi]\)</td>
-          <td>✅ <strong>Evet</strong></td>
-          <td>✅ <strong>Evet</strong></td>
-          <td>✅ <strong>Evet</strong></td>
+          <td>✓ <strong>Evet</strong></td>
+          <td>✓ <strong>Evet</strong></td>
+          <td>✓ <strong>Evet</strong></td>
           <td>\([0, 2\pi)\)'de birebir; \(\gamma_1(0) = \gamma_1(2\pi) = (1,0)^T\); \(|\dot{\gamma}_1(t)| = 1 \neq 0\).</td>
         </tr>
         <tr>
           <td>\(\gamma_2(t) = (\cos 2t, \sin 2t)^T\) \([0,2\pi]\)</td>
-          <td>❌ <strong>Hayır</strong></td>
-          <td>✅ <strong>Evet</strong></td>
-          <td>✅ <strong>Evet</strong></td>
+          <td>✗ <strong>Hayır</strong></td>
+          <td>✓ <strong>Evet</strong></td>
+          <td>✓ <strong>Evet</strong></td>
           <td>\(\gamma_2(0) = (1,0)^T = \gamma_2(\pi)\) (\(0 < \pi < 2\pi\), çemberi <strong>2 kez</strong> döner \(\implies\) basit değil!); \(\gamma_2(0)=\gamma_2(2\pi)\); \(|\dot{\gamma}_2(t)| = \sqrt{4\sin^2 2t + 4\cos^2 2t} = 2 \neq 0\).</td>
         </tr>
         <tr>
           <td>\(\gamma_3(t) = (t^2, t^3)^T\) \([-1,1]\)</td>
-          <td>✅ <strong>Evet</strong></td>
-          <td>❌ <strong>Hayır</strong></td>
-          <td>❌ <strong>Hayır</strong></td>
+          <td>✓ <strong>Evet</strong></td>
+          <td>✗ <strong>Hayır</strong></td>
+          <td>✗ <strong>Hayır</strong></td>
           <td>\(t \mapsto t^3\) kesin artan olduğundan \(\gamma_3(t_1)=\gamma_3(t_2) \implies t_1^3=t_2^3 \implies t_1=t_2\) (birebir!); \(\gamma_3(-1)=(1,-1)^T \neq (1,1)^T=\gamma_3(1)\); \(\dot{\gamma}_3(t)=(2t, 3t^2)^T \implies \dot{\gamma}_3(0)=(0,0)^T\)!</td>
         </tr>
         <tr>
           <td>\(\gamma_4(t) = (\cos t, \sin t, t)^T\) \([0,3\pi]\)</td>
-          <td>✅ <strong>Evet</strong></td>
-          <td>❌ <strong>Hayır</strong></td>
-          <td>✅ <strong>Evet</strong></td>
+          <td>✓ <strong>Evet</strong></td>
+          <td>✗ <strong>Hayır</strong></td>
+          <td>✓ <strong>Evet</strong></td>
           <td>3. bileşen \(z = t\) birebir olduğundan kendi kendini kesemez; \(\gamma_4(0)=(1,0,0)^T \neq (-1,0,3\pi)^T=\gamma_4(3\pi)\); \(|\dot{\gamma}_4(t)| = \sqrt{2} \neq 0\).</td>
         </tr>
       </tbody>
@@ -388,7 +388,7 @@ window.HM3_UK_SECTIONS['sec-huk-b3'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ B 5'in İki Büyük Klausur Tuzağı</div>
+    <div class="trap-title">B 5'in İki Büyük Klausur Tuzağı</div>
     <ul>
       <li><strong>\(\gamma_3(t) = (t^2, t^3)^T\) "\(C^\infty\)" ama "regulär" DEĞİL!</strong> Sonsuz kez türevlenebilir bir eğri, hızı bir noktada sıfır olursa (\(\dot{\gamma}_3(0) = \mathbf{0}\)) tam o noktada durup keskin bir <em>sivri uç</em> (cusp) yapabilir — bu yüzden düzenlilik tanımı \(\dot{\gamma}(t) \neq \mathbf{0}\) şartını zorunlu kılar!</li>
       <li><strong>\(\gamma_2\)'nin görüntüsü çember diye "einfach" sanma!</strong> Çizilen şekil (Spur) basit bir çember olsa da parametrizasyon \(t \in [0, 2\pi]\)'de iki tur attığı için <strong>einfach (doppelpunktfrei) değildir!</strong></li>
@@ -403,7 +403,7 @@ window.HM3_UK_SECTIONS['sec-huk-b3'] = String.raw`
     <span class="teil-badge teil-b">Teil B · KGÜ</span>
   </div>
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Soru:</strong> \(\mathbf{x}, \mathbf{y} \in \mathbb{R}^n \setminus \{\mathbf{0}\}\), \(n \ge 2\) ve \(|\mathbf{x}| = |\mathbf{y}| = r\) olsun. \(\gamma(0) = \mathbf{x}\), \(\gamma(1) = \mathbf{y}\) ve tüm \(t \in [0, 1]\) için \(|\gamma(t)| = r\) sağlayan parçalı \(C^1\) bir \(\gamma : [0, 1] \to \mathbb{R}^n\) eğrisi olduğunu gösteriniz. Önce \(\mathbf{x} \neq -\mathbf{y}\) için \(\gamma(t) = r\frac{(1-t)\mathbf{x} + t\mathbf{y}}{|(1-t)\mathbf{x} + t\mathbf{y}|}\) eğrisini inceleyiniz, sonra \(\mathbf{x} = -\mathbf{y}\) durumunu çözünüz. <strong>Zusatzfrage:</strong> Eğri tamamen \(C^1\) seçilebilir mi?</p>
+    <p><strong>DE · Soru:</strong> \(\mathbf{x}, \mathbf{y} \in \mathbb{R}^n \setminus \{\mathbf{0}\}\), \(n \ge 2\) ve \(|\mathbf{x}| = |\mathbf{y}| = r\) olsun. \(\gamma(0) = \mathbf{x}\), \(\gamma(1) = \mathbf{y}\) ve tüm \(t \in [0, 1]\) için \(|\gamma(t)| = r\) sağlayan parçalı \(C^1\) bir \(\gamma : [0, 1] \to \mathbb{R}^n\) eğrisi olduğunu gösteriniz. Önce \(\mathbf{x} \neq -\mathbf{y}\) için \(\gamma(t) = r\frac{(1-t)\mathbf{x} + t\mathbf{y}}{|(1-t)\mathbf{x} + t\mathbf{y}|}\) eğrisini inceleyiniz, sonra \(\mathbf{x} = -\mathbf{y}\) durumunu çözünüz. <strong>Zusatzfrage:</strong> Eğri tamamen \(C^1\) seçilebilir mi?</p>
   </div>
 
   <div class="stepper">
@@ -441,22 +441,22 @@ window.HM3_UK_SECTIONS['sec-huk-b3'] = String.raw`
 <!-- 1-TO-1 PRACTICE FOR B4-B6 -->
 <div class="practice-card">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik B3-2 — Eğri Sınıflandırması &amp; Büyük Çember (B 5 &amp; B 6 Benzeri)</div>
+    <div class="practice-title">Özgün Pratik B3-2 — Eğri Sınıflandırması &amp; Büyük Çember (B 5 &amp; B 6 Benzeri)</div>
     <span class="badge purple">1'e 1 Uygulama • Blatt 3 Teil B KGÜ</span>
   </div>
   <p><strong>a)</strong> \(\gamma(t) = (t^3 - t,\; t^2)^T\), \(t \in [-2, 2]\) eğrisi <em>einfach</em>, <em>geschlossen</em> ve <em>regulär</em> midir? Kanıtlayınız.<br>
   <strong>b)</strong> \(\mathbb{R}^3\)'te \(\mathbf{x} = (0, 3, 0)^T\) ve \(\mathbf{y} = (0, -3, 0)^T\) noktalarını \(S_3(\mathbf{0})\) üzerinde birleştiren açık bir \(C^1\) eğri \(\gamma : [0, 1] \to \mathbb{R}^3\) yazınız.</p>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">🧭 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara kontrol değeri</button>
-    <button type="button" class="hint-btn" data-hint="sol">✅ Adım Adım Tam Çözüm</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="sol">✓ Adım Adım Tam Çözüm</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">(a)'da \(t_1 = -1\) ve \(t_2 = 1\) değerlerini dene! Ayrıca \(\dot{\gamma}(t) = (3t^2 - 1,\; 2t)^T\) iki bileşen aynı anda sıfır olabilir mi bak.</div>
   <div class="hint-panel" data-hint-panel="2">(b)'de \(\mathbf{x} = -\mathbf{y}\) (antipodal, \(r = 3\)). \(\mathbf{x}\)'e dik ve boyu \(3\) olan basit bir vektör seç (ör. \(\mathbf{z} = (3, 0, 0)^T\)) ve B 6'daki \(\cos(\pi t)\mathbf{x} + \sin(\pi t)\mathbf{z}\) formülünü kullan!</div>
   <div class="hint-panel" data-hint-panel="3">(a): Einfach HAYIR (\(\gamma(-1) = \gamma(1) = (0, 1)^T\)), Geschlossen HAYIR, Regulär EVET! (b): \(\gamma(t) = (3\sin(\pi t),\; 3\cos(\pi t),\; 0)^T\).</div>
   <div class="hint-panel" data-hint-panel="sol">
-    <p><strong>a)</strong> \(\gamma(-1) = (0, 1)^T = \gamma(1)\) olduğundan kendi kendini keser \(\implies\) <strong>einfach DEĞİL</strong> ❌. \(\gamma(-2) = (-6, 4)^T \neq (6, 4)^T = \gamma(2)\) \(\implies\) <strong>geschlossen DEĞİL</strong> ❌. Hız \(\dot{\gamma}(t) = (3t^2 - 1, 2t)^T\): ikinci bileşen yalnızca \(t = 0\)'da sıfırdır, ama \(t = 0\)'da birinci bileşen \(-1 \neq 0\) olduğundan \(\dot{\gamma}(t)\) asla \(\mathbf{0}\) olmaz \(\implies\) <strong>regulär EVET</strong> ✅!</p>
+    <p><strong>a)</strong> \(\gamma(-1) = (0, 1)^T = \gamma(1)\) olduğundan kendi kendini keser \(\implies\) <strong>einfach DEĞİL</strong> ✗. \(\gamma(-2) = (-6, 4)^T \neq (6, 4)^T = \gamma(2)\) \(\implies\) <strong>geschlossen DEĞİL</strong> ✗. Hız \(\dot{\gamma}(t) = (3t^2 - 1, 2t)^T\): ikinci bileşen yalnızca \(t = 0\)'da sıfırdır, ama \(t = 0\)'da birinci bileşen \(-1 \neq 0\) olduğundan \(\dot{\gamma}(t)\) asla \(\mathbf{0}\) olmaz \(\implies\) <strong>regulär EVET</strong> ✓!</p>
     <p><strong>b)</strong> \(\mathbf{z} = (3, 0, 0)^T \perp \mathbf{x}\) ve \(|\mathbf{z}| = 3\) seçeriz: \(\gamma(t) = \cos(\pi t)(0, 3, 0)^T + \sin(\pi t)(3, 0, 0)^T = (3\sin(\pi t),\; 3\cos(\pi t),\; 0)^T\), \(t \in [0, 1]\). Kontrol: \(|\gamma(t)|^2 = 9\sin^2(\pi t) + 9\cos^2(\pi t) = 9 \implies |\gamma(t)| = 3\), \(\gamma(0) = (0, 3, 0)^T\), \(\gamma(1) = (0, -3, 0)^T\), ve \(C^\infty\)!</p>
   </div>
 </div>
@@ -464,16 +464,16 @@ window.HM3_UK_SECTIONS['sec-huk-b3'] = String.raw`
 <!-- BLATT 3 MINI QUIZZES -->
 <div class="card">
   <div class="card-header">
-    <div class="card-title">✅ Blatt 3 Hızlı Kontrol — Mini Quiz</div>
+    <div class="card-title">✓ Blatt 3 Hızlı Kontrol — Mini Quiz</div>
     <span class="badge success">Anında Geri Bildirim</span>
   </div>
 
   <div class="mini-quiz" data-ans="2">
     <div class="mq-q">1) Aufgabe B 5'teki \(\gamma_3(t) = (t^2, t^3)^T\), \(t \in [-1, 1]\) eğrisi için doğru kombinasyon hangisidir?</div>
-    <button type="button" class="mq-opt" data-idx="0" data-correct="false">A) Einfach ❌, Geschlossen ❌, Regulär ✅</button>
-    <button type="button" class="mq-opt" data-idx="1" data-correct="false">B) Einfach ✅, Geschlossen ✅, Regulär ❌</button>
-    <button type="button" class="mq-opt" data-idx="2" data-correct="true">C) Einfach ✅, Geschlossen ❌, Regulär ❌</button>
-    <button type="button" class="mq-opt" data-idx="3" data-correct="false">D) Einfach ❌, Geschlossen ✅, Regulär ✅</button>
+    <button type="button" class="mq-opt" data-idx="0" data-correct="false">A) Einfach ✗, Geschlossen ✗, Regulär ✓</button>
+    <button type="button" class="mq-opt" data-idx="1" data-correct="false">B) Einfach ✓, Geschlossen ✓, Regulär ✗</button>
+    <button type="button" class="mq-opt" data-idx="2" data-correct="true">C) Einfach ✓, Geschlossen ✗, Regulär ✗</button>
+    <button type="button" class="mq-opt" data-idx="3" data-correct="false">D) Einfach ✗, Geschlossen ✓, Regulär ✓</button>
     <div class="mq-fb" data-fb-correct="Tam isabet! t ↦ t³ birebir olduğundan γ₃ basittir (einfach ✓), uçlar (1,-1) ≠ (1,1) olduğundan kapalı değildir (✗) ve γ̇₃(0) = (0,0)^T olduğu için regulär değildir (✗)." data-fb-wrong="Tekrar kontrol et: t ↦ t³ kesin artan olduğu için γ₃ kendi kendini kesmez (einfach ✓), (-1) ve (+1) uçları farklıdır (geschlossen ✗), ve t=0'da türev (2t, 3t²) = (0,0) olduğu için regulär değildir (✗)!"></div>
   </div>
 
@@ -497,7 +497,7 @@ window.HM3_UK_SECTIONS['sec-huk-b4'] = String.raw`
   <div class="section-header" style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap">
     <div>
       <div class="tag-row">
-        <span class="hero-tag">📘 Übungsblatt 4 • WiSe 2026/27 (30.10.2026)</span>
+        <span class="hero-tag">Übungsblatt 4 • WiSe 2026/27 (30.10.2026)</span>
         <span class="teil-badge teil-a">Teil A · A13 – A16</span>
         <span class="teil-badge teil-b">Teil B KGÜ · B7 – B9</span>
       </div>
@@ -516,18 +516,18 @@ window.HM3_UK_SECTIONS['sec-huk-b4'] = String.raw`
   <a href="#auf-b7">B 7 (Zusammenhang)</a>
   <a href="#auf-b8">B 8 (Homotopie)</a>
   <a href="#auf-b9">B 9 (Vektorpot.)</a>
-  <button type="button" class="btn-mini" onclick="goHukSec('sec-huk-labs-quiz','lab-huk-topology')">🧪 Canlı Topoloji &amp; Homotopi Lab</button>
+  <button type="button" class="btn-mini" onclick="goHukSec('sec-huk-labs-quiz','lab-huk-topology')">Canlı Topoloji &amp; Homotopi Lab</button>
 </div>
 
 <div class="callout">
-  <div class="callout-title">🔑 Blatt 4 Resmî Föy İpucu (Hinweis — A 13 &amp; B 7'de Kullanılır!)</div>
+  <div class="callout-title">Blatt 4 Resmî Föy İpucu (Hinweis — A 13 &amp; B 7'de Kullanılır!)</div>
   <p><em>"Sie dürfen annehmen, dass eine stetig differenzierbare Kurve \(\omega : [0, 1] \to \mathbb{S}^2\) nicht ganz \(\mathbb{S}^2\) überdecken kann."</em><br>
   <strong>Türkçesi &amp; Gücü:</strong> Birim küre yüzeyi \(\mathbb{S}^2 = \{\mathbf{x} \in \mathbb{R}^3 : |\mathbf{x}| = 1\}\) üzerindeki herhangi bir \(C^1\) eğri tüm küre yüzeyini kaplayamaz — yani eğrinin <strong>hiç dokunmadığı en az bir \(\mathbf{p}_0 \in \mathbb{S}^2\) noktası vardır!</strong> Küreden tek bir \(\mathbf{p}_0\) noktasını çıkardığında geriye kalan \(\mathbb{S}^2 \setminus \{\mathbf{p}_0\}\) yüzeyi, stereografik izdüşüm (veya büyük çemberler) aracılığıyla düz bir \(\mathbb{R}^2\) kâğıdı gibi antipodal \(-\mathbf{p}_0\) noktasına pürüzsüzce büzülebilir! İşte 3D'deki nokta/küre boşluklarının neden basit bağlantılılığı bozmadığının kesin ispat anahtarı budur!</p>
 </div>
 
 <div class="card">
   <div class="card-header">
-    <div class="card-title">📖 Blatt 4 Sembol &amp; Topoloji Özeti</div>
+    <div class="card-title">Blatt 4 Sembol &amp; Topoloji Özeti</div>
     <span class="badge cyan">Sıfırdan Referans</span>
   </div>
   <div class="table-wrap">
@@ -553,10 +553,10 @@ window.HM3_UK_SECTIONS['sec-huk-b4'] = String.raw`
     <span class="teil-badge teil-a">Teil A · Globalübung</span>
   </div>
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Soru:</strong> Aşağıdaki kümelerin <span class="de-term" data-tr="Basit bağlantılı — küme bağlantılı (tek parça) olacak ve içindeki her kapalı eğri küme dışına çıkmadan tek bir noktaya sürekli büzülebilecek.">einfach zusammenhängend</span> olup olmadığını inceleyiniz:<br>
+    <p><strong>DE · Soru:</strong> Aşağıdaki kümelerin <span class="de-term" data-tr="Basit bağlantılı — küme bağlantılı (tek parça) olacak ve içindeki her kapalı eğri küme dışına çıkmadan tek bir noktaya sürekli büzülebilecek.">einfach zusammenhängend</span> olup olmadığını inceleyiniz:<br>
     <strong>(a) \(\mathbb{R}^2\)'de:</strong> \(G_1 = \{1 < x^2 + y^2 < 9\} \setminus \{(x, 0) : x \le 0\}\) ve \(G_2 = \{x^2 + y^2 < 9\} \setminus \bigl(\{x^2 + y^2 \le 1\} \cup \{(x, 0) : 2 \le x \le 3\}\bigr)\).<br>
     <strong>(b) \(\mathbb{R}^3\)'te:</strong> \(H_1 = \mathbb{R}^3 \setminus \{(0, 0, z) : z \ge 0\}\), \(H_2 = \mathbb{R}^3 \setminus \{(x, y, 0) : x^2 + y^2 = 1\}\), \(H_3 = \{1 < x^2 + y^2 + z^2 < 9\}\).</p>
-    <p><button type="button" class="btn-mini" onclick="goHukSec('sec-huk-labs-quiz','lab-huk-topology')">🧪 A 13 &amp; B 7 Bölgelerini Canlı Topoloji Lab'da Test Et →</button></p>
+    <p><button type="button" class="btn-mini" onclick="goHukSec('sec-huk-labs-quiz','lab-huk-topology')">A 13 &amp; B 7 Bölgelerini Canlı Topoloji Lab'da Test Et →</button></p>
   </div>
 
   <div class="diagram-box">
@@ -635,7 +635,7 @@ window.HM3_UK_SECTIONS['sec-huk-b4'] = String.raw`
     <span class="teil-badge teil-a">Teil A · Globalübung</span>
   </div>
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Soru:</strong> \(\Omega \subset \mathbb{R}^2\) bir bölge olsun ve tümleyeni \(K = \mathbb{R}^2 \setminus \Omega = \bigcup_{j=1}^n \overline{K_j}\), kapanışları ikişer ikişer ayrık (\(\overline{K_j} \cap \overline{K_i} = \emptyset,\; i \neq j\)) sonlu sayıda \(K_j\) bölgesinin kapanışlarının birleşimi olsun.<br>
+    <p><strong>DE · Soru:</strong> \(\Omega \subset \mathbb{R}^2\) bir bölge olsun ve tümleyeni \(K = \mathbb{R}^2 \setminus \Omega = \bigcup_{j=1}^n \overline{K_j}\), kapanışları ikişer ikişer ayrık (\(\overline{K_j} \cap \overline{K_i} = \emptyset,\; i \neq j\)) sonlu sayıda \(K_j\) bölgesinin kapanışlarının birleşimi olsun.<br>
     <strong>(a)</strong> Gösteriniz: \(\Omega\) einfach zusammenhängend \(\implies K_j\) her \(j = 1, \dots, n\) için sınırsızdır (unbeschränkt).<br>
     <strong>(b)</strong> \(\Omega_1 = \mathbb{R}^2 \setminus \overline{B_1(\mathbf{0})}\) ve \(\Omega_2 = \mathbb{R}^2 \setminus \bigl(\overline{B_1(\mathbf{0})} \cup \{(x, y) : x \ge 1\}\bigr)\) bölgelerini inceleyiniz.</p>
   </div>
@@ -659,8 +659,8 @@ window.HM3_UK_SECTIONS['sec-huk-b4'] = String.raw`
     </div>
     <div class="step-item" data-step-title="(b) Ω₁ (HAYIR ✗) ve Ω₂ (EVET ✓) Uygulaması">
       <ul>
-        <li><strong>\(\Omega_1 = \mathbb{R}^2 \setminus \overline{B_1(\mathbf{0})}\) → HAYIR ❌:</strong> Tümleyen \(K = \overline{K_1} = \overline{B_1(\mathbf{0})}\) sınırlıdır (\(|\mathbf{x}| \le 1\)). (a) şıkkının karşıt tersi (Kontraposition) gereği \(\Omega_1\) <strong>einfach zusammenhängend DEĞİLDİR!</strong></li>
-        <li><strong>\(\Omega_2 = \mathbb{R}^2 \setminus \bigl(\overline{B_1(\mathbf{0})} \cup \{(x, y) : x \ge 1\}\bigr)\) → EVET ✅:</strong> Burada birim disk sağ yarı-düzlem \(\{x \ge 1\}\) ile birleşip sonsuza bağlandığı için tek bir sınırsız tümleyen oluşturur! Kesin kanıt (kutupsal koordinat büzülmesi): Her \((x, y) \in \Omega_2\) noktası \(r = \sqrt{x^2+y^2} > 1\) ve \(x = r\cos\varphi < 1 \iff \cos\varphi < \frac{1}{r}\) sağlar. Açıyı \(\varphi \in (0, 2\pi)\) seçersek her sabit \(r > 1\) için geçerli açı aralığı
+        <li><strong>\(\Omega_1 = \mathbb{R}^2 \setminus \overline{B_1(\mathbf{0})}\) → HAYIR ✗:</strong> Tümleyen \(K = \overline{K_1} = \overline{B_1(\mathbf{0})}\) sınırlıdır (\(|\mathbf{x}| \le 1\)). (a) şıkkının karşıt tersi (Kontraposition) gereği \(\Omega_1\) <strong>einfach zusammenhängend DEĞİLDİR!</strong></li>
+        <li><strong>\(\Omega_2 = \mathbb{R}^2 \setminus \bigl(\overline{B_1(\mathbf{0})} \cup \{(x, y) : x \ge 1\}\bigr)\) → EVET ✓:</strong> Burada birim disk sağ yarı-düzlem \(\{x \ge 1\}\) ile birleşip sonsuza bağlandığı için tek bir sınırsız tümleyen oluşturur! Kesin kanıt (kutupsal koordinat büzülmesi): Her \((x, y) \in \Omega_2\) noktası \(r = \sqrt{x^2+y^2} > 1\) ve \(x = r\cos\varphi < 1 \iff \cos\varphi < \frac{1}{r}\) sağlar. Açıyı \(\varphi \in (0, 2\pi)\) seçersek her sabit \(r > 1\) için geçerli açı aralığı
           \[ \varphi \in \bigl(\arccos(1/r),\; 2\pi - \arccos(1/r)\bigr) \]
           şeklinde \(\pi\) etrafında simetrik tek bir açık aralıktır! O hâlde herhangi bir kapalı eğri \(\gamma(t) = (r(t)\cos\varphi(t), r(t)\sin\varphi(t))^T \subset \Omega_2\) önce sabit \(r(t) > 1\) ile açısı \(\varphi(t) \to \pi\) yönünde büzülerek negatif \(x\)-eksenine \((-r(t), 0)\) taşınır, ardından \(r(t) \to 2\) ile sabit \((-2, 0)^T \in \Omega_2\) noktasına çekilir:
           \[ H(s, t) = \Bigl(\bigl((1 - s)r(t) + 2s\bigr)\cos\bigl((1 - s)\varphi(t) + s\pi\bigr),\; \bigl((1 - s)r(t) + 2s\bigr)\sin\bigl((1 - s)\varphi(t) + s\pi\bigr)\Bigr)^T \in \Omega_2! \]
@@ -678,14 +678,14 @@ window.HM3_UK_SECTIONS['sec-huk-b4'] = String.raw`
     <span class="teil-badge teil-a">Teil A · Globalübung</span>
   </div>
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Soru:</strong> \(\gamma_0\) ve \(\gamma_1\) eğrilerinin ilgili \(\Omega_i\) bölgesinde homotopik olup olmadığına karar veriniz; homotopikse açık bir homotopi \(H(s, t)\) yazınız:<br>
+    <p><strong>DE · Soru:</strong> \(\gamma_0\) ve \(\gamma_1\) eğrilerinin ilgili \(\Omega_i\) bölgesinde homotopik olup olmadığına karar veriniz; homotopikse açık bir homotopi \(H(s, t)\) yazınız:<br>
     (a) \(\Omega_1 = \mathbb{R}^2 \setminus \{(0,0), (3,0)\}\): \(\gamma_0(t) = (2\cos\theta, \sin\theta)^T\), \(\gamma_1(t) = (3 + \cos\theta, \sin\theta)^T\).<br>
     (b) \(\Omega_2 = \mathbb{R}^3 \setminus \{(x,y,0) : x^2+y^2=1\}\): \(\gamma_0(t) = (1 + \frac{1}{4}\cos\theta, 0, \frac{1}{4}\sin\theta)^T\), \(\gamma_1(t) = (\frac{1}{2}\cos\theta, \frac{1}{2}\sin\theta, 2)^T\).<br>
     (c) \(\Omega_3 = \mathbb{R}^3 \setminus \{(0,0,z) : z \ge 0\}\): \(\gamma_0(t) = (\cos\theta, \sin\theta, 1)^T\), \(\gamma_1(t) = (\cos\theta, \sin\theta, -1)^T\).</p>
   </div>
 
   <div class="stepper">
-    <div class="step-item" data-step-title="(a) Ω₁ = ℝ² \ {(0,0), (3,0)} → HOMOTOPİK DEĞİL ❌">
+    <div class="step-item" data-step-title="(a) Ω₁ = ℝ² \ {(0,0), (3,0)} → HOMOTOPİK DEĞİL ✗">
       <p>\(\gamma_0\) elipsi yalnızca \((0,0)\)'ı sarar (çünkü \(x = 2\cos\theta \in [-2, 2]\), \((3,0)\)'a değmez); \(\gamma_1\) çemberi ise yalnızca \((3,0)\)'ı sarar (çünkü \(x = 3 + \cos\theta \in [2, 4]\), \((0,0)\)'ı dışarıda bırakır).</p>
       <p><strong>Kanıt:</strong> Orijin merkezli girdap alanını alalım: \(\mathbf{F}(x, y) = \frac{1}{x^2+y^2}(-y, x)^T\). \(\mathbf{F} \in C^1(\Omega_1)\) ve \(\operatorname{rot}\mathbf{F} = 0\)'dır.</p>
       <ul>
@@ -695,14 +695,14 @@ window.HM3_UK_SECTIONS['sec-huk-b4'] = String.raw`
       <p>\(2\pi \neq 0\) olduğundan Satz 2.22 (Homotopieinvarianz) gereği \(\gamma_0\) ve \(\gamma_1\), \(\Omega_1\)'de <strong>homotopik değildir!</strong></p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İki delikten birinin etrafına koyduğumuz girdap alanı, \(\gamma_0\) için \(2\pi\), \(\gamma_1\) için \(0\) ölçtü — iki farklı integral değeri homotopiyi anında imkânsız kılar!</div>
     </div>
-    <div class="step-item" data-step-title="(b) Ω₂ = ℝ³ \ {birim çember} → HOMOTOPİK DEĞİL ❌">
+    <div class="step-item" data-step-title="(b) Ω₂ = ℝ³ \ {birim çember} → HOMOTOPİK DEĞİL ✗">
       <p><strong>Geometrik durum:</strong> \(\gamma_1\) çemberi \(z = 2\) yüksekliğinde, tamamen konveks (basit bağlantılı) \(\{z > 0\} \subset \Omega_2\) yarı-uzayında durur \(\implies \gamma_1\), \((0, 0, 2)^T\) noktasına büzülebilir (sıfıra homotopik). Oysa \(\gamma_0\), \(xz\)-düzleminde \((1, 0, 0)^T\) merkezli \(\frac{1}{4}\) yarıçaplı dik bir çemberdir ve çıkarılan birim çemberin içinden bir zincir halkası gibi geçer!</p>
       <p><strong>Analitik kanıt (Biot–Savart / Ampère alanı):</strong> Birim çember \(\Gamma = \{(x,y,0) : x^2+y^2=1\}\) boyunca akan birim akımın manyetik alanı (Biot–Savart kanunu):</p>
       \[ \mathbf{B}(\mathbf{x}) := \frac{1}{4\pi}\oint_\Gamma \frac{d\mathbf{\ell} \times (\mathbf{x} - \mathbf{y})}{|\mathbf{x} - \mathbf{y}|^3} \]
       <p>\(\Omega_2 = \mathbb{R}^3 \setminus \Gamma\) üzerinde \(C^\infty\) ve rotasyonsuzdur (\(\operatorname{rot}\mathbf{B} = \mathbf{0}\) in \(\Omega_2\)). Ampère yasası (veya sarım sayısı / Gauß bağlama integrali) gereği \(\Gamma\) telini 1 kez saran \(\gamma_0\) üzerinde \(\oint_{\gamma_0}\mathbf{B}\cdot d\mathbf{x} = 1 \neq 0\), oysa sıfıra homotopik \(\gamma_1\) üzerinde \(\oint_{\gamma_1}\mathbf{B}\cdot d\mathbf{x} = 0\)'dır! Dolayısıyla Satz 2.22 gereği \(\gamma_0\) ve \(\gamma_1\) <strong>homotopik değildir!</strong></p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> 3D'de bir tel (çember) etrafındaki manyetik alan, tıpkı 2D'deki nokta girdap alanı gibi mükemmel bir topolojik bağlama (linking) dedektörüdür!</div>
     </div>
-    <div class="step-item" data-step-title="(c) Ω₃ = ℝ³ \ {z ≥ 0 yarı ekseni} → HOMOTOPİK ✅">
+    <div class="step-item" data-step-title="(c) Ω₃ = ℝ³ \ {z ≥ 0 yarı ekseni} → HOMOTOPİK ✓">
       <p>\(\gamma_0\) (\(z = +1\)'de birim çember) ile \(\gamma_1\) (\(z = -1\)'de birim çember) arasında doğrudan düşey öteleme homotopisi yazalım:</p>
       \[ H(s, t) := \begin{pmatrix} \cos(2\pi t) \\ \sin(2\pi t) \\ 1 - 2s \end{pmatrix}, \qquad (s, t) \in [0, 1] \times [0, 1]. \]
       <p><strong>4 Koşulun Tam Kontrolü:</strong></p>
@@ -724,7 +724,7 @@ window.HM3_UK_SECTIONS['sec-huk-b4'] = String.raw`
     <span class="teil-badge teil-a">Teil A · Globalübung</span>
   </div>
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Soru:</strong> \(\mathbf{0} \in \Omega \subset \mathbb{R}^3\) basit bağlantılı bir bölge ve \(\mathbf{F} \in C^1(\Omega; \mathbb{R}^3)\) rotasyonsuz (\(\operatorname{rot}\mathbf{F} = \mathbf{0}\)) olsun. Her \(\mathbf{x} \in \Omega\) için \(\gamma_{\mathbf{x}} : [0, 1] \to \Omega\), \(\gamma_{\mathbf{x}}(0) = \mathbf{0}\) ve \(\gamma_{\mathbf{x}}(1) = \mathbf{x}\) olan düzenli bir eğri olsun. Homotopieinvarianz ve Skript Lemma 2.13 kullanarak</p>
+    <p><strong>DE · Soru:</strong> \(\mathbf{0} \in \Omega \subset \mathbb{R}^3\) basit bağlantılı bir bölge ve \(\mathbf{F} \in C^1(\Omega; \mathbb{R}^3)\) rotasyonsuz (\(\operatorname{rot}\mathbf{F} = \mathbf{0}\)) olsun. Her \(\mathbf{x} \in \Omega\) için \(\gamma_{\mathbf{x}} : [0, 1] \to \Omega\), \(\gamma_{\mathbf{x}}(0) = \mathbf{0}\) ve \(\gamma_{\mathbf{x}}(1) = \mathbf{x}\) olan düzenli bir eğri olsun. Homotopieinvarianz ve Skript Lemma 2.13 kullanarak</p>
     \[ \mathbf{F}(\mathbf{x}) = \nabla \int_0^1 \mathbf{F}(\gamma_{\mathbf{x}}(t)) \cdot \dot{\gamma}_{\mathbf{x}}(t)\,dt \]
     <p>olduğunu gösteriniz. Bu inşa neden \(\Omega = \mathbb{R}^2 \setminus \{(0, 1)\}\) için geçersizdir (hinfällig)?</p>
   </div>
@@ -755,7 +755,7 @@ window.HM3_UK_SECTIONS['sec-huk-b4'] = String.raw`
   </div>
 </div>
 
-<div class="blatt-divider"><span>🟣 TEIL B — KLEINGRUPPENÜBUNG (KGÜ: B 7 – B 9)</span></div>
+<div class="blatt-divider"><span>TEIL B — KLEINGRUPPENÜBUNG (KGÜ: B 7 – B 9)</span></div>
 
 <!-- ==================== AUFGABE B 7 ==================== -->
 <div class="aufgabe-card" id="auf-b7">
@@ -764,7 +764,7 @@ window.HM3_UK_SECTIONS['sec-huk-b4'] = String.raw`
     <span class="teil-badge teil-b">Teil B · KGÜ</span>
   </div>
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Soru:</strong> Basit bağlantılılığı inceleyiniz:<br>
+    <p><strong>DE · Soru:</strong> Basit bağlantılılığı inceleyiniz:<br>
     <strong>(a) \(\mathbb{R}^2\):</strong> \(G_1 = B_2(\mathbf{0}) \setminus \{|x| + |y| \le 1\}\), \(G_2 = \{(x, y) : x > 0\} \setminus B_1(\mathbf{0})\) (açık bölge olarak \(\overline{B_1(\mathbf{0})}\)), \(G_3 = \{1 < x^2 + y^2 < 4\}\).<br>
     <strong>(b) \(\mathbb{R}^3\):</strong> \(H_1 = B_1(\mathbf{0}) \setminus \{\mathbf{0}\}\), \(H_2 = \mathbb{R}^3 \setminus \{(0, 0, z) : z \in \mathbb{R}\}\), \(H_3 = \{(x, y, z) : z \neq 0\}\).</p>
   </div>
@@ -777,33 +777,33 @@ window.HM3_UK_SECTIONS['sec-huk-b4'] = String.raw`
       <tbody>
         <tr>
           <td>\(G_1 = B_2(\mathbf{0}) \setminus \{|x|+|y|\le 1\}\)</td>
-          <td>❌ <strong>HAYIR</strong></td>
+          <td>✗ <strong>HAYIR</strong></td>
           <td>Sınırlı elmas (baklava) deliği var! \(r = 1{,}5\) çemberi \(G_1\) içinde deliği sarar ve girdap alanı \(\mathbf{F} = \frac{1}{x^2+y^2}(-y, x)^T\) ile \(\oint = 2\pi \neq 0\) (veya A 14a).</td>
         </tr>
         <tr>
           <td>\(G_2 = \{x > 0\} \setminus \overline{B_1(\mathbf{0})}\)</td>
-          <td>✅ <strong>EVET</strong></td>
+          <td>✓ <strong>EVET</strong></td>
           <td><em>Not:</em> Föy PDF'i \(B_1(0)\) üst çizgisini yazmamış; açık bölge (Gebiet) olması için \(\overline{B_1(\mathbf{0})}\) çıkarılır. Kutupsal koordinatlarla \((r, \varphi) \in (1, \infty) \times (-\frac{\pi}{2}, \frac{\pi}{2})\) açık şeridine difeomorfiktir \(\implies\) her döngü \((2, 0)^T\)'ye büzülür!</td>
         </tr>
         <tr>
           <td>\(G_3 = \{1 < x^2 + y^2 < 4\}\)</td>
-          <td>❌ <strong>HAYIR</strong></td>
+          <td>✗ <strong>HAYIR</strong></td>
           <td>Klasik halka (Ringgebiet): \(r = 1{,}5\) çemberi \(\overline{B_1(\mathbf{0})}\) deliğini sarar \(\implies \oint \mathbf{F}_{\text{vortex}}\cdot d\mathbf{x} = 2\pi \neq 0\).</td>
         </tr>
         <tr>
           <td>\(H_1 = B_1(\mathbf{0}) \setminus \{\mathbf{0}\}\) (\(\mathbb{R}^3\))</td>
-          <td>✅ <strong>EVET</strong></td>
+          <td>✓ <strong>EVET</strong></td>
           <td>A 13 (\(H_3\)) ile birebir aynı 2 aşamalı \(\mathbb{S}^2\) ipucu ispatı: (1) \(\gamma\)'yı radyal olarak \(\frac{1}{2}\mathbb{S}^2\) küresine izdüşür (yarıçap \((0,1)\)'de kalır); (2) \(\frac{1}{2}\mathbb{S}^2\)'de kaçırılan \(\mathbf{p}\) noktasını seç ve \(\frac{1}{2}\mathbb{S}^2 \setminus \{\mathbf{p}\}\)'de antipodal \(-\mathbf{p}\)'ye büz!</td>
         </tr>
         <tr>
           <td>\(H_2 = \mathbb{R}^3 \setminus \{z\text{-ekseni}\}\)</td>
-          <td>❌ <strong>HAYIR</strong></td>
+          <td>✗ <strong>HAYIR</strong></td>
           <td>Tüm \(z\)-ekseni sonsuza dek çıkarılmış (ucundan dolanamazsın!). \(xy\)-düzlemindeki birim çember \(\gamma(t) = (\cos 2\pi t, \sin 2\pi t, 0)^T\) için 3D girdap alanı \(\mathbf{F} = \frac{1}{x^2+y^2}(-y, x, 0)^T\) (\(\operatorname{rot}\mathbf{F} = \mathbf{0}\) in \(H_2\)) \(\oint_\gamma \mathbf{F}\cdot d\mathbf{x} = 2\pi \neq 0\) verir!</td>
         </tr>
         <tr>
           <td>\(H_3 = \{(x,y,z) : z \neq 0\}\)</td>
-          <td>❌ <strong>HAYIR</strong></td>
-          <td><strong>🚨 TUZAK!</strong> \(H_3 = \{z > 0\} \cup \{z < 0\}\) iki ayrık yarı-uzaydır — <strong>bağlantılı (zusammenhängend) bile değildir!</strong> Basit bağlantılılık için ilk şart bölgenin tek parça (Gebiet) olmasıdır!</td>
+          <td>✗ <strong>HAYIR</strong></td>
+          <td><strong>TUZAK!</strong> \(H_3 = \{z > 0\} \cup \{z < 0\}\) iki ayrık yarı-uzaydır — <strong>bağlantılı (zusammenhängend) bile değildir!</strong> Basit bağlantılılık için ilk şart bölgenin tek parça (Gebiet) olmasıdır!</td>
         </tr>
       </tbody>
     </table>
@@ -817,7 +817,7 @@ window.HM3_UK_SECTIONS['sec-huk-b4'] = String.raw`
     <span class="teil-badge teil-b">Teil B · KGÜ</span>
   </div>
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Soru:</strong> Verilen \(\Omega\) bölgelerinde \(\gamma_0\) ve \(\gamma_1\) homotopik midir? Homotopikse açık homotopi yazınız:<br>
+    <p><strong>DE · Soru:</strong> Verilen \(\Omega\) bölgelerinde \(\gamma_0\) ve \(\gamma_1\) homotopik midir? Homotopikse açık homotopi yazınız:<br>
     (a) \(\Omega = \mathbb{R}^2\): \((\cos 2\pi t, \sin 2\pi t)^T\) vs \((2 + \cos 2\pi t, \sin 2\pi t)^T\).<br>
     (b) \(\Omega = \mathbb{R}^2 \setminus \{\mathbf{0}\}\): \((\cos 2\pi t, \sin 2\pi t)^T\) vs \((2\cos 2\pi t, 2\sin 2\pi t)^T\).<br>
     (c) \(\Omega = \mathbb{R}^2 \setminus \{\mathbf{0}\}\): \((\cos 2\pi t, \sin 2\pi t)^T\) vs \((\cos 2\pi t, -\sin 2\pi t)^T\).</p>
@@ -834,7 +834,7 @@ window.HM3_UK_SECTIONS['sec-huk-b4'] = String.raw`
       <p>Kontrol: \(H(0, t) = \gamma_0(t)\), \(H(1, t) = \gamma_1(t)\), \(H(s, 0) = (1 + s, 0)^T = H(s, 1)\) ve en kritik kontrol: \(|H(s, t)| = 1 + s \in [1, 2]\), yani orijine (\(\mathbf{0}\)) <strong>asla değmez</strong> \(\implies H(s, t) \in \mathbb{R}^2 \setminus \{\mathbf{0}\}\) ✓!</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İki çember de orijini aynı yönde (CCW) ve aynı sayıda (1 kez) sardığı için yarıçapı \(1\)'den \(2\)'ye şişirmek orijinden geçmeden deformasyonu tamamlar.</div>
     </div>
-    <div class="step-item" data-step-title="(c) Ω = ℝ² \ {0}, CCW vs CW → HAYIR ❌ (Zıt Yön!)">
+    <div class="step-item" data-step-title="(c) Ω = ℝ² \ {0}, CCW vs CW → HAYIR ✗ (Zıt Yön!)">
       <p>\(\gamma_0\) birim çemberi saat yönünün tersine (CCW), \(\gamma_1\) ise saat yönünde (CW) döner! Orijin merkezli girdap alanı \(\mathbf{F}(x, y) = \frac{1}{x^2+y^2}(-y, x)^T\) (\(\operatorname{rot}\mathbf{F} = 0\) in \(\Omega\)) üzerinde iki integrali hesaplayalım:</p>
       <ul>
         <li>\(\gamma_0\): \(\dot{\gamma}_0(t) = 2\pi(-\sin 2\pi t, \cos 2\pi t)^T\), \(\mathbf{F}(\gamma_0(t)) = (-\sin 2\pi t, \cos 2\pi t)^T \implies \oint_{\gamma_0}\mathbf{F}\cdot d\mathbf{x} = \int_0^1 2\pi\,dt = +2\pi\).</li>
@@ -853,7 +853,7 @@ window.HM3_UK_SECTIONS['sec-huk-b4'] = String.raw`
     <span class="teil-badge teil-b">Teil B · KGÜ</span>
   </div>
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Soru:</strong> \(\mathbf{F}(x, y, z) = (2y + z + 1,\; -2x,\; -x)^T\) veriliyor. (a) \(\operatorname{div}\mathbf{F}\)'yi hesaplayınız. (b) \(\mathbf{A}(\mathbf{x}) = \int_0^1 \mathbf{F}(t\mathbf{x}) \times (t\mathbf{x})\,dt\) vektör potansiyelini belirleyiniz. (c) \(\operatorname{rot}\mathbf{A} = \mathbf{F}\) olduğunu doğrulayınız.</p>
+    <p><strong>DE · Soru:</strong> \(\mathbf{F}(x, y, z) = (2y + z + 1,\; -2x,\; -x)^T\) veriliyor. (a) \(\operatorname{div}\mathbf{F}\)'yi hesaplayınız. (b) \(\mathbf{A}(\mathbf{x}) = \int_0^1 \mathbf{F}(t\mathbf{x}) \times (t\mathbf{x})\,dt\) vektör potansiyelini belirleyiniz. (c) \(\operatorname{rot}\mathbf{A} = \mathbf{F}\) olduğunu doğrulayınız.</p>
   </div>
 
   <div class="stepper">
@@ -894,14 +894,14 @@ window.HM3_UK_SECTIONS['sec-huk-b4'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">🧠 El İle Sağlama: Poincaré Radyal Ayar Testi (\(\mathbf{A}(\mathbf{x}) \cdot \mathbf{x} = 0\))</div>
+    <div class="plaus-title">El İle Sağlama: Poincaré Radyal Ayar Testi (\(\mathbf{A}(\mathbf{x}) \cdot \mathbf{x} = 0\))</div>
     <p>Poincaré formülüyle elde edilen her vektör potansiyeli \(\mathbf{x}\)'e dik olmalıdır! Test noktası \(\mathbf{x} = (1, 1, 1)^T\) için: \(A_1 = -\frac{1}{3} = -\frac{2}{6}\), \(A_2 = -\frac{4}{3} - \frac{1}{2} = -\frac{11}{6}\), \(A_3 = \frac{5}{3} + \frac{1}{2} = \frac{13}{6}\). Toplam: \(\mathbf{A}(1,1,1)\cdot(1,1,1)^T = \frac{-2 - 11 + 13}{6} = 0\) — sıfır hata!</p>
   </div>
 </div>
 
 <!-- REZEPT + 1-TO-1 PRACTICE FOR BLATT 4 -->
 <div class="rezept-box">
-  <div class="rezept-title">🧭 Blatt 4 Çözüm Tarifi: Topoloji &amp; Vektör Potansiyeli Sınav Stratejisi</div>
+  <div class="rezept-title">Blatt 4 Çözüm Tarifi: Topoloji &amp; Vektör Potansiyeli Sınav Stratejisi</div>
   <ol>
     <li><strong>"Einfach zusammenhängend?" sorusu:</strong> Önce <em>bağlantılı (tek parça) mı?</em> kontrol et (B 7 \(H_3\) tuzağı!). Sonra 2D'de delik var mı (A 14a: sınırlı tümleyen bileşeni \(\implies\) HAYIR!), 3D'de 1D sonsuz doğru/çember mi çıkarılmış (HAYIR!) yoksa tek nokta / küre topu mu (EVET — \(\mathbb{S}^2\) ipucu!).</li>
     <li><strong>"Homotop?" sorusu:</strong> EVET ise açık \(H(s, t)\) yaz ve 4 şartı (uçlar, kapalılık, \(\Omega\) içinde kalma) kanıtla. HAYIR ise deliğe bir girdap alanı koyup \(\oint_{\gamma_0}\mathbf{F}\cdot d\mathbf{x} \neq \oint_{\gamma_1}\mathbf{F}\cdot d\mathbf{x}\) göster!</li>
@@ -911,15 +911,15 @@ window.HM3_UK_SECTIONS['sec-huk-b4'] = String.raw`
 
 <div class="practice-card">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik B4-1 — Poincaré Formülü ile Vektör Potansiyeli (B 9 Benzeri)</div>
+    <div class="practice-title">Özgün Pratik B4-1 — Poincaré Formülü ile Vektör Potansiyeli (B 9 Benzeri)</div>
     <span class="badge purple">1'e 1 Uygulama • Blatt 4 Teil B KGÜ</span>
   </div>
   <p>\(\mathbf{F}(x, y, z) = \begin{pmatrix} y \\ -x \\ 2 \end{pmatrix}\) vektör alanı için (a) \(\operatorname{div}\mathbf{F} = 0\) olduğunu kontrol ediniz, (b) Poincaré formülü \(\mathbf{A}(\mathbf{x}) = \int_0^1 \mathbf{F}(t\mathbf{x}) \times (t\mathbf{x})\,dt\) ile bir vektör potansiyeli hesaplayınız ve (c) \(\operatorname{rot}\mathbf{A} = \mathbf{F}\) doğrulamasını yapınız.</p>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">🧭 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara kontrol değeri</button>
-    <button type="button" class="hint-btn" data-hint="sol">✅ Adım Adım Tam Çözüm</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="sol">✓ Adım Adım Tam Çözüm</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">\(\mathbf{F}(t\mathbf{x}) = (ty, -tx, 2)^T\) — dikkat, 3. bileşendeki sabit \(2\) sayısına \(t\) GELMEZ!</div>
   <div class="hint-panel" data-hint-panel="2">\(\mathbf{F}(t\mathbf{x}) \times (t\mathbf{x}) = \bigl(-t^2 xz - 2ty,\; 2tx - t^2 yz,\; t^2(y^2 + x^2)\bigr)^T\).</div>
@@ -941,7 +941,7 @@ window.HM3_UK_SECTIONS['sec-huk-b4'] = String.raw`
 <!-- BLATT 4 MINI QUIZZES -->
 <div class="card">
   <div class="card-header">
-    <div class="card-title">✅ Blatt 4 Hızlı Kontrol — Mini Quiz</div>
+    <div class="card-title">✓ Blatt 4 Hızlı Kontrol — Mini Quiz</div>
     <span class="badge success">Anında Geri Bildirim</span>
   </div>
 

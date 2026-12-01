@@ -8,10 +8,10 @@ window.SECTIONS = window.SECTIONS || {};
 window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">🧭 Kap. 1.1 • Skript S. 1–3</span>
-    <span class="hero-tag">📐 Jacobimatrix &amp; Gradient</span>
-    <span class="hero-tag">⚡ Coulomb-Potential &amp; Zentralfelder</span>
-    <span class="hero-tag">🎯 2 Soru Tipi • 2 Özgün Pratik</span>
+    <span class="hero-tag">Kap. 1.1 • Skript S. 1–3</span>
+    <span class="hero-tag">Jacobimatrix &amp; Gradient</span>
+    <span class="hero-tag">Coulomb-Potential &amp; Zentralfelder</span>
+    <span class="hero-tag">2 Soru Tipi • 2 Özgün Pratik</span>
   </div>
   <h1>Kap 1.1 — Vektör Alanları, Jacobi Matrisi, Gradient ve Radyal Alanlar</h1>
   <p>RWTH Aachen <span class="de-term" data-tr="Höhere Mathematik III — Yüksek Matematik III (Prof. Dr. Christof Melcher, WS 2026/27).">HM3</span> ders notunun ilk üç sayfası eksiksiz ve sıfır ön bilgi varsayımıyla: kısmi türevden Jacobi matrisine (\(Df\)), Gradient (\(\nabla f\)) ile toplam türevlenebilirlik farkına, çok boyutlu zincir kuralından (<span class="de-term" data-tr="Çok değişkenli fonksiyonların bileşkesinin türev kuralı: D(f ∘ g)(x) = Df(g(x)) Dg(x).">Kettenregel</span>) Coulomb potansiyeline ve radyal simetrik alanlara kadar adım adım.</p>
@@ -31,7 +31,7 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
 <div class="card" id="k1-abbr">
   <div class="card-header">
     <div>
-      <div class="card-title">📖 Kısaltmalar &amp; Sembol Sözlüğü (Sıfırdan Başlangıç)</div>
+      <div class="card-title">Kısaltmalar &amp; Sembol Sözlüğü (Sıfırdan Başlangıç)</div>
     </div>
     <span class="badge cyan">Tüm Kısaltmalar Açık</span>
   </div>
@@ -60,7 +60,7 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Bir dağın yamacında durduğunu ve elinde yükseklik haritası \(f(x_1, x_2)\) olduğunu düşün. Sadece doğuya doğru bir adım attığında yüksekliğin ne kadar arttığını ölçen sayı <span class="de-term" data-tr="Kısmi türev: diğer tüm değişkenler sabit tutulurken tek bir değişkene göre alınan türev.">partielle Ableitung</span> \(\frac{\partial f}{\partial x_1}\)'dir; sadece kuzeye adım attığındaki artış ise \(\frac{\partial f}{\partial x_2}\)'dir. Bu iki sayıyı tek bir ok hâlinde birleştirirsen eline sihirli bir pusula geçer: <span class="de-term" data-tr="Gradyan: bir skaler fonksiyonun tüm kısmi türevlerinden oluşan ve en dik artış yönünü gösteren sütun vektörü.">Gradient</span> \(\nabla f\) her zaman <strong>en dik tırmanış yönünü</strong> (<span class="de-term" data-tr="En dik artış: fonksiyon değerinin birim adımda en hızlı büyüdüğü yön.">steilster Anstieg</span>) gösterir ve okun uzunluğu da o yöndeki dikliği verir!</p>
   </div>
 
@@ -138,7 +138,7 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
       <text x="528" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="var(--accent-cyan)">Skaler f için Df ile ∇f Farkı</text>
       <rect x="380" y="38" width="296" height="58" rx="10" fill="var(--surface-alt)" stroke="var(--accent-cyan)" stroke-width="2" />
       <text x="528" y="59" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent-cyan)">Jacobimatrix Df ∈ ℝ¹ˣⁿ (Satır Vektörü)</text>
-      <text x="528" y="81" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Df = ( ∂f/∂x₁ ,  ∂f/∂x₂ ,  ... ,  ∂f/∂xₙ )</text>
+      <text x="528" y="81" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Df = ( ∂f/∂x₁ , ∂f/∂x₂ , ... , ∂f/∂xₙ )</text>
 
       <!-- Transpose arrow -->
       <line x1="528" y1="98" x2="528" y2="124" stroke="var(--rwth-blue)" stroke-width="2.2" marker-end="url(#k1-arr-b)" />
@@ -171,13 +171,13 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
       <tbody>
         <tr><td><strong>1. Stetig differenzierbar (\(C^1\))</strong></td><td>Tüm \(\frac{\partial f_j}{\partial x_k}\) var <strong>ve sürekli</strong></td><td>\(\implies\) Total differenzierbar, sürekli, tüm kısmi türevler var (en güvenli sınav aracı!)</td></tr>
         <tr><td><strong>2. Total differenzierbar</strong></td><td>\(A = D\mathbf{f}(\mathbf{x}_0)\) ile doğrusal yaklaştırma hatası \(o(|\mathbf{x}-\mathbf{x}_0|)\)</td><td>\(\implies\) Sürekli ve tüm kısmi türevler var (tersi \(C^1\) olmak zorunda değil)</td></tr>
-        <tr><td><strong>3. Partiell differenzierbar</strong></td><td>Sadece koordinat eksenleri yönünde türevler var</td><td>⚠️ Tek başına sürekliliği veya toplam türevlenebilirliği <strong>garantilemez!</strong></td></tr>
+        <tr><td><strong>3. Partiell differenzierbar</strong></td><td>Sadece koordinat eksenleri yönünde türevler var</td><td>Tek başına sürekliliği veya toplam türevlenebilirliği <strong>garantilemez!</strong></td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Klausur Tuzağı: \(Df\) vs. \(\nabla f\) ve Kısmi Türev Yanılgısı</div>
+    <div class="trap-title">Klausur Tuzağı: \(Df\) vs. \(\nabla f\) ve Kısmi Türev Yanılgısı</div>
     <ul>
       <li><strong>Boyut tuzağı:</strong> Sınavda skaler bir \(f(x,y,z)\) için <em>"Bestimmen Sie die Jacobimatrix \(Df\)"</em> denirse <strong>\(1 \times 3\) satır vektörü</strong> yaz; <em>"Bestimmen Sie den Gradienten \(\nabla f\)"</em> denirse <strong>\(3 \times 1\) sütun vektörü</strong> yaz!</li>
       <li><strong>Mantık tuzağı:</strong> Çoktan seçmeli sorularda <em>"Tüm kısmi türevler \(x_0\)'da mevcutsa \(f\), \(x_0\)'da süreklidir / türevlenebilirdir"</em> ifadesi <strong>YANLIŞTIR</strong>. Kısmi türevlerin <strong>sürekli</strong> olması (\(C^1\)) şarttır!</li>
@@ -195,7 +195,7 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>İki fonksiyonu arka arkaya bağladığımızı düşün: önce \(\mathbf{g}\) makinesi \(\mathbf{x}\) noktasını \(\mathbf{y} = \mathbf{g}(\mathbf{x})\) noktasına taşır, sonra \(\mathbf{f}\) makinesi bu \(\mathbf{y}\)'yi işler. Girişteki minik bir değişimin çıkışa etkisi, önce \(\mathbf{g}\)'nin yerel doğrusal büyütmesi \(D\mathbf{g}(\mathbf{x})\), ardından \(\mathbf{f}\)'nin \(\mathbf{g}(\mathbf{x})\) noktasındaki büyütmesi \(D\mathbf{f}(\mathbf{g}(\mathbf{x}))\) ile ardışık çarpılmasıdır. Yani tek boyuttaki \((f(g(x)))' = f'(g(x))g'(x)\) kuralı, çok boyutta doğrudan <strong>matris çarpımına</strong> dönüşür!</p>
   </div>
 
@@ -278,7 +278,7 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Hava durumu haritasında her şehrin üzerine bir rüzgâr oku çizildiğini düşün: işte uzaydaki her \(\mathbf{x}\) noktasına bir \(\mathbf{E}(\mathbf{x})\) oku atayan bu kurala <span class="de-term" data-tr="Vektör alanı: açık bir U ⊂ ℝⁿ kümesindeki her noktaya bir ℝⁿ vektörü atayan dönüşüm.">Vektorfeld</span> (vektör alanı) denir. Eğer bu okların tamamı görünmez bir yükseklik/potansiyel haritası \(\varphi(\mathbf{x})\)'nin gradientinden doğuyorsa (\(\mathbf{E} = \nabla\varphi\)), bu özel alana <span class="de-term" data-tr="Gradyan alanı: bir skaler potansiyel φ'nin gradyanı (E = ∇φ) olarak yazılabilen vektör alanı.">Gradientenfeld</span> denir.</p>
   </div>
 
@@ -298,7 +298,7 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
   </div>
 
   <div class="callout">
-    <div class="callout-title">⚡ Bemerkung 1.7 (Skript S. 3) — Fiziksel Potansiyellerde Eksi İşareti Konvansiyonu</div>
+    <div class="callout-title">Bemerkung 1.7 (Skript S. 3) — Fiziksel Potansiyellerde Eksi İşareti Konvansiyonu</div>
     <p>Fizikte elektrostatik veya kütleçekim potansiyeli \(\phi\) ile çalışırken geleneksel olarak işaret ters seçilir: \(\mathbf{E} = -\nabla \phi\) (<span class="de-term" data-tr="Potansiyel alanı: fiziksel gelenekte E = −∇ϕ olarak tanımlanan kuvvet/alan vektörü.">Potentialfeld</span>). <strong>Neden?</strong> Alan çizgileri (<span class="de-term" data-tr="Alan çizgileri: her noktada vektör alanına teğet olan eğriler.">Feldlinien</span>) boyunca hareket eden bir parçacığın hız vektörü \(\dot{\gamma}(t)\), alan vektörü \(\mathbf{E}(\gamma(t))\) ile aynı yönlüdür (yani \(\mathbf{E}(\gamma(t))\cdot\dot{\gamma}(t) > 0\)). Beispiel 1.3'teki zincir kuralını \(\phi\)'ye uygularsak:</p>
     \[ \frac{d}{dt}\phi(\gamma(t)) = \nabla\phi(\gamma(t)) \cdot \dot{\gamma}(t) = -\mathbf{E}(\gamma(t)) \cdot \dot{\gamma}(t) < 0 \]
     <p>Bu negatif türev, alan yönünde serbest bırakılan bir parçacığın <strong>potansiyel enerjisinin daima azaldığını</strong> (yokuş aşağı aktığını) gösterir! Matematikte bir alanın Gradientenfeld olup olmadığını incelerken işaret önemsizdir; çünkü \(\mathbf{E} = -\nabla\phi = \nabla(-\phi)\) olduğundan \(\varphi := -\phi\) yine bir skaler potansiyeldir.</p>
@@ -382,11 +382,11 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
       <rect x="370" y="34" width="250" height="186" rx="12" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5" />
       <text x="386" y="58" font-size="12.5" font-weight="800" fill="var(--rwth-blue)">Önemli Özellikler (S. 3):</text>
       <text x="386" y="82" font-size="11.5" fill="var(--text)">• Tanım kümesi: ℝ³ \ {0}</text>
-      <text x="386" y="100" font-size="11.5" fill="var(--text)">  (r = 0 orijini tekilliktir!)</text>
+      <text x="386" y="100" font-size="11.5" fill="var(--text)"> (r = 0 orijini tekilliktir!)</text>
       <text x="386" y="124" font-size="11.5" fill="var(--accent-cyan)" font-weight="700">• Kesikli çemberler: u = const.</text>
-      <text x="386" y="142" font-size="11.5" fill="var(--text)">  (Eşpotansiyel yüzeyler)</text>
+      <text x="386" y="142" font-size="11.5" fill="var(--text)"> (Eşpotansiyel yüzeyler)</text>
       <text x="386" y="166" font-size="11.5" fill="var(--rwth-blue)" font-weight="700">• Mavi oklar: E = −∇u (dışa)</text>
-      <text x="386" y="184" font-size="11.5" fill="var(--text)">  Şiddet ~ 1/r² hızla azalır</text>
+      <text x="386" y="184" font-size="11.5" fill="var(--text)"> Şiddet ~ 1/r² hızla azalır</text>
       <text x="386" y="206" font-size="11.5" fill="var(--accent-red)" font-weight="700">• Kırmızı ok: ∇u = −E (içe)</text>
     </svg>
     <div class="diagram-caption">Orijindeki \(+Q\) nokta yükünün kesit görünümü: Eşpotansiyel çemberlere dik, \(1/r^2\) ile zayıflayan radyal elektrik alanı \(\mathbf{E} = -\nabla u\) (Bsp. 1.8).</div>
@@ -403,7 +403,7 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Her iki alanda da uzaydaki tüm oklar bir bisiklet tekerleğinin telleri gibi ya tam merkezden dışarıya ya da merkeze doğru bakar (yön hep \(\pm\hat{\mathbf{e}}_r\)). Fark okların <strong>uzunluğundadır</strong>: Bir <span class="de-term" data-tr="Merkezi alan: her x noktasında radyal birim vektör ê_r'nin bir f(x) skaler katı olan vektör alanı.">Zentralfeld</span>'de aynı çember üzerinde doğudaki ok uzun, kuzeydeki ok kısa olabilir (\(f(\mathbf{x})\) açıya bağlıdır). Buna karşılık <span class="de-term" data-tr="Radyal simetrik vektör alanı: F(x) = f(r) ê_r biçiminde, büyüklüğü yalnızca orijine uzaklık r = |x|'e bağlı olan merkezi alan.">radialsymmetrisch</span> bir alanda merkeze aynı uzaklıktaki her noktada ok boyu birebir aynıdır (\(f(r)\)) — ve işte bu simetri, skaler potansiyeli tek bir 1D integralle bulmamızı sağlar!</p>
   </div>
 
@@ -446,7 +446,7 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">🚨 Klausur Tuzağı: \(\mathbf{F}(\mathbf{x}) = g(r)\mathbf{x}\) ile \(f(r)\hat{\mathbf{e}}_r\) Farkı!</div>
+    <div class="trap-title">Klausur Tuzağı: \(\mathbf{F}(\mathbf{x}) = g(r)\mathbf{x}\) ile \(f(r)\hat{\mathbf{e}}_r\) Farkı!</div>
     <p>Sınavda alan genellikle \(\mathbf{F}(\mathbf{x}) = \frac{1}{r^3}\mathbf{x}\) biçiminde (\(\hat{\mathbf{e}}_r\) yerine \(\mathbf{x}\) ile) verilir! Hemen \(1/r^3\)'ün integralini alırsan <strong>YANLIŞ</strong> yaparsın! Önce \(\mathbf{x} = r\hat{\mathbf{e}}_r\) dönüşümünü yapmalısın:</p>
     \[ g(r)\,\mathbf{x} = g(r)\,(r\hat{\mathbf{e}}_r) = \underbrace{\bigl(r\,g(r)\bigr)}_{f(r)}\,\hat{\mathbf{e}}_r \implies \phi(r) = \int r\,g(r)\,dr + \operatorname{const.} \]
     <p>Örneğin \(\mathbf{F}(\mathbf{x}) = \frac{1}{r^3}\mathbf{x} = \frac{1}{r^2}\hat{\mathbf{e}}_r\) olduğu için \(f(r) = r^{-2}\) seçilir ve \(\phi(r) = -\frac{1}{r} + C\) çıkar!</p>
@@ -455,7 +455,7 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
 
 <!-- SORU TİPLERİ VE 1'E 1 ÖZGÜN PRATİKLER -->
 <div class="rezept-box" id="k1-st1">
-  <div class="rezept-title">🧭 Soru Tipi 1: Jacobi Matrisi \(Df\), Gradient \(\nabla f\) ve Eğri Boyunca Zincir Kuralı — Çözüm Tarifi (Rezept)</div>
+  <div class="rezept-title">Soru Tipi 1: Jacobi Matrisi \(Df\), Gradient \(\nabla f\) ve Eğri Boyunca Zincir Kuralı — Çözüm Tarifi (Rezept)</div>
   <p><strong>Sınavda nereden tanırsın?</strong> Sana çok değişkenli bir \(h(x,y,z)\) fonksiyonu ve bir \(\gamma(t)\) eğrisi verilip \(Dh\), \(\nabla h\) veya \(\frac{d}{dt}h(\gamma(t))\) sorulur.</p>
   <ol>
     <li><strong>Kısmi türevleri tek tek hesapla:</strong> \(\frac{\partial h}{\partial x}\), \(\frac{\partial h}{\partial y}\), \(\frac{\partial h}{\partial z}\) (diğer değişkenleri sabit tut).</li>
@@ -468,7 +468,7 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
 
 <div class="practice-card" id="k1-p1">
   <div class="practice-head">
-    <div class="practice-title">✍️ Sana Özel Özgün Alıştırma 1 (Soru Tipi 1 — Gradient &amp; Kettenregel)</div>
+    <div class="practice-title">Sana Özel Özgün Alıştırma 1 (Soru Tipi 1 — Gradient &amp; Kettenregel)</div>
     <span class="badge purple">1'e 1 Pratik</span>
   </div>
   <p>\(h(x,y,z) = x^2 y + \sin(yz)\) skaler fonksiyonu ve \(\gamma(t) = \bigl(t,\; t^2,\; \pi t\bigr)^T\) eğrisi veriliyor.</p>
@@ -477,9 +477,9 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
     <li>Satz 1.2 / Beispiel 1.3'ü kullanarak \(t = 1\) anındaki \(\left.\frac{d}{dt}h(\gamma(t))\right|_{t=1}\) değişim hızını bulunuz.</li>
   </ol>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">
     <p>Önce \(x, y, z\) değişkenlerine göre 3 kısmi türevi ayrı ayrı al. \(\sin(yz)\) teriminin \(y\)'ye göre türevinde zincir kuralından \(z\cos(yz)\), \(z\)'ye göre türevinde ise \(y\cos(yz)\) çıkar!</p>
@@ -491,7 +491,7 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
     <p>Ara kontrol: \(\gamma(1) = (1, 1, \pi)^T\), \(\dot{\gamma}(1) = (1, 2, \pi)^T\) ve \(\cos(\pi) = -1\) olduğundan \(\nabla h(1,1,\pi) = (2,\; 1-\pi,\; -1)^T\) çıkmalıdır!</p>
   </div>
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster</summary>
+    <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
       <p><strong>1. Kısmi Türevler, \(Dh\) ve \(\nabla h\):</strong></p>
       <ul>
@@ -513,7 +513,7 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
         </li>
       </ul>
       <div class="plaus-box">
-        <div class="plaus-title">✅ Elle Sağlama (Plausibilitätsprüfung)</div>
+        <div class="plaus-title">✓ Elle Sağlama (Plausibilitätsprüfung)</div>
         <p>Doğrudan yerine koyarsak \(h(\gamma(t)) = t^2\cdot t^2 + \sin(\pi t^3) = t^4 + \sin(\pi t^3)\). Tek değişkenli türevi: \(4t^3 + 3\pi t^2\cos(\pi t^3)\). \(t = 1\) koyunca \(4(1) + 3\pi(1)\cos(\pi) = 4 - 3\pi\) — birebir aynı sonuç!</p>
       </div>
     </div>
@@ -521,7 +521,7 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
 </div>
 
 <div class="rezept-box" id="k1-st2">
-  <div class="rezept-title">🧭 Soru Tipi 2: Radyal Simetrik Alanın Skaler Potansiyelini Satz 1.10 ile Bulma — Çözüm Tarifi (Rezept)</div>
+  <div class="rezept-title">Soru Tipi 2: Radyal Simetrik Alanın Skaler Potansiyelini Satz 1.10 ile Bulma — Çözüm Tarifi (Rezept)</div>
   <p><strong>Sınavda nereden tanırsın?</strong> \(\mathbf{F}(\mathbf{x}) = g(r)\,\mathbf{x}\) veya \(\mathbf{F}(\mathbf{x}) = f(r)\,\hat{\mathbf{e}}_r\) (burada \(r = |\mathbf{x}|\), \(\mathbf{x} \in \mathbb{R}^n \setminus \{\mathbf{0}\}\)) verilip skaler potansiyel \(\varphi(\mathbf{x})\) istenir.</p>
   <ol>
     <li><strong>Standart forma çevir:</strong> Eğer formülde \(\mathbf{x}\) varsa mutlaka \(\mathbf{x} = r\,\hat{\mathbf{e}}_r\) yazarak \(\mathbf{F}(\mathbf{x}) = f(r)\,\hat{\mathbf{e}}_r\) biçimine getir (bu adım \(r\) çarpanını unutma tuzağını %100 engeller!).</li>
@@ -534,7 +534,7 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
 
 <div class="practice-card" id="k1-p2">
   <div class="practice-head">
-    <div class="practice-title">✍️ Sana Özel Özgün Alıştırma 2 (Soru Tipi 2 — Satz 1.10 &amp; r-Çarpanı Tuzağı)</div>
+    <div class="practice-title">Sana Özel Özgün Alıştırma 2 (Soru Tipi 2 — Satz 1.10 &amp; r-Çarpanı Tuzağı)</div>
     <span class="badge purple">1'e 1 Pratik</span>
   </div>
   <p>\(\mathbb{R}^3 \setminus \{\mathbf{0}\}\) uzayında \(r = |\mathbf{x}|\) olmak üzere \(\mathbf{F}(\mathbf{x}) = \frac{3}{r^4}\,\mathbf{x}\) vektör alanı veriliyor.</p>
@@ -543,9 +543,9 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
     <li>Satz 1.10 yardımıyla \(\mathbf{F} = \nabla \varphi\) sağlayan tüm skaler potansiyelleri \(\varphi(\mathbf{x})\) bulunuz ve \(\nabla\varphi = \mathbf{F}\) sağlamasını yapınız.</li>
   </ol>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">
     <p>Dikkat: Verilen ifadede \(\hat{\mathbf{e}}_r\) değil \(\mathbf{x}\) var! Önce \(\mathbf{x} = r\hat{\mathbf{e}}_r\) yazarak paydadaki \(r^4\) ile sadeleştir.</p>
@@ -557,7 +557,7 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
     <p>Ara kontrol: \(p = -3\) için \(p + 1 = -2\) olur; yani katsayı \(-\frac{3}{2}\) ve paydada \(r^2 = |\mathbf{x}|^2 = x_1^2 + x_2^2 + x_3^2\) kalmalıdır!</p>
   </div>
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster</summary>
+    <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
       <p><strong>1. Standart Radyal Simetrik Form:</strong></p>
       <p>\(\hat{\mathbf{e}}_r = \frac{\mathbf{x}}{r}\) tanımından \(\mathbf{x} = r\hat{\mathbf{e}}_r\) yazılır. Bunu \(\mathbf{F}(\mathbf{x})\)'te yerine koyalım:</p>
@@ -568,7 +568,7 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
       <p>Dolayısıyla \(\mathbf{x} = (x_1, x_2, x_3)^T \in \mathbb{R}^3 \setminus \{\mathbf{0}\}\) için tüm skaler potansiyeller:</p>
       \[ \boxed{\varphi(\mathbf{x}) = -\frac{3}{2|\mathbf{x}|^2} + C = -\frac{3}{2(x_1^2 + x_2^2 + x_3^2)} + C, \qquad C \in \mathbb{R}} \]
       <div class="plaus-box">
-        <div class="plaus-title">✅ Elle Sağlama (\(\nabla\varphi \stackrel{?}{=} \mathbf{F}\))</div>
+        <div class="plaus-title">✓ Elle Sağlama (\(\nabla\varphi \stackrel{?}{=} \mathbf{F}\))</div>
         <p>Zincir kuralıyla \(\nabla\varphi(\mathbf{x}) = \phi'(r)\nabla r = \left(-\frac{3}{2}\cdot(-2)r^{-3}\right)\hat{\mathbf{e}}_r = \frac{3}{r^3}\cdot\frac{\mathbf{x}}{r} = \frac{3}{r^4}\mathbf{x} = \mathbf{F}(\mathbf{x})\) — tam doğrulandı!</p>
       </div>
     </div>
@@ -579,7 +579,7 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
 <div class="card" id="k1-mq1">
   <div class="card-header">
     <div>
-      <div class="card-title">✅ Anlama Kontrolü — Kap 1.1 Mini Quiz</div>
+      <div class="card-title">✓ Anlama Kontrolü — Kap 1.1 Mini Quiz</div>
     </div>
     <span class="badge success">Anında Geri Bildirim</span>
   </div>
@@ -590,7 +590,7 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
     <button type="button" class="mq-opt" data-idx="1">B) \(f\), \((0,0)\) noktasında kesinlikle total türevlenebilirdir.</button>
     <button type="button" class="mq-opt" data-idx="2">C) Yalnızca bu bilgiyle süreklilik veya toplam türevlenebilirlik garanti edilemez; kısmi türevlerin sürekli olması (\(C^1\)) yeterlidir.</button>
     <button type="button" class="mq-opt" data-idx="3">D) \(Df(0,0)\) bir \(2 \times 1\) sütun vektörüdür.</button>
-    <div class="mq-fb" data-fb-correct="✅ Doğru! Kısmi türevlerin tek başına varlığı sürekliliği bile garantilemez (ör. xy/(x²+y²)); toplam türevlenebilirlik için kısmi türevlerin sürekli olması (C¹) yeterli koşuldur." data-fb-wrong="❌ Dikkat! Kısmi türevlerin sadece eksenler boyunca var olması, fonksiyonun ara yönlerde kopmadığını veya teğet düzlemi olduğunu garanti etmez; ayrıca skaler f için Df bir 1×2 satır vektörüdür (sütun vektörü ∇f'dir)."></div>
+    <div class="mq-fb" data-fb-correct="✓ Doğru! Kısmi türevlerin tek başına varlığı sürekliliği bile garantilemez (ör. xy/(x²+y²)); toplam türevlenebilirlik için kısmi türevlerin sürekli olması (C¹) yeterli koşuldur." data-fb-wrong="✗ Dikkat! Kısmi türevlerin sadece eksenler boyunca var olması, fonksiyonun ara yönlerde kopmadığını veya teğet düzlemi olduğunu garanti etmez; ayrıca skaler f için Df bir 1×2 satır vektörüdür (sütun vektörü ∇f'dir)."></div>
   </div>
 
   <div class="mini-quiz" data-ans="1">
@@ -599,7 +599,7 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
     <button type="button" class="mq-opt" data-idx="1">B) \(\varphi(\mathbf{x}) = r + C = |\mathbf{x}| + C\)</button>
     <button type="button" class="mq-opt" data-idx="2">C) \(\varphi(\mathbf{x}) = -\frac{1}{r} + C\)</button>
     <button type="button" class="mq-opt" data-idx="3">D) \(\varphi(\mathbf{x}) = \frac{1}{2}r^2 + C\)</button>
-    <div class="mq-fb" data-fb-correct="✅ Harika! F(x) = (1/r)x = x/r = 1 · êᵣ olduğundan f(r) = 1'dir! Dolayısıyla ϕ(r) = ∫ 1 dr = r + C bulunur (zaten Bsp. 1.4'ten ∇r = êᵣ!)." data-fb-wrong="❌ r-çarpanı tuzağına dikkat! Verilen ifadede êᵣ değil x var: (1/r)x = x/r = 1 · êᵣ olur. Yani f(r) = 1/r değil, f(r) = 1'dir ve ∫ 1 dr = r + C çıkar!"></div>
+    <div class="mq-fb" data-fb-correct="✓ Harika! F(x) = (1/r)x = x/r = 1 · êᵣ olduğundan f(r) = 1'dir! Dolayısıyla ϕ(r) = ∫ 1 dr = r + C bulunur (zaten Bsp. 1.4'ten ∇r = êᵣ!)." data-fb-wrong="✗ r-çarpanı tuzağına dikkat! Verilen ifadede êᵣ değil x var: (1/r)x = x/r = 1 · êᵣ olur. Yani f(r) = 1/r değil, f(r) = 1'dir ve ∫ 1 dr = r + C çıkar!"></div>
   </div>
 
   <div style="text-align:right;margin-top:16px">
@@ -617,10 +617,10 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
 window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">🌀 Kap. 1.2–1.3 • Skript S. 4–10</span>
-    <span class="hero-tag">💧 Divergenz &amp; Laplace Δ</span>
-    <span class="hero-tag">🌪️ Rotation, Levi-Civita &amp; Graßmann</span>
-    <span class="hero-tag">🧪 Lab 1: Vektör Alanı Keşif</span>
+    <span class="hero-tag">Kap. 1.2–1.3 • Skript S. 4–10</span>
+    <span class="hero-tag">Divergenz &amp; Laplace Δ</span>
+    <span class="hero-tag">Rotation, Levi-Civita &amp; Graßmann</span>
+    <span class="hero-tag">Lab 1: Vektör Alanı Keşif</span>
   </div>
   <h1>Kap 1.2–1.3 — Divergenz, Laplace Operatörü, Rotation ve Özdeşlikler</h1>
   <p>Nabla operatörünün tüm gücü (Skript S. 4–10): yerel kaynak yoğunluğu (<span class="de-term" data-tr="Iraksama (Diverjans): bir vektör alanının birim hacimdeki net dışa akışını/kaynak yoğunluğunu ölçen skaler operatör.">Divergenz</span>), Laplace operatörü \(\Delta\), Coulomb potansiyelinin harmonikliği, 3D/2D/\(n\)D <span class="de-term" data-tr="Rotasyonel: vektör alanının yerel dönme/girdap yoğunluğunu ölçen operatör.">Rotation</span>, Levi-Civita sembolü \(\varepsilon_{ijk}\), Graßmann özdeşliği, \(\operatorname{rot}\nabla = \mathbf{0}\), \(\operatorname{div}\operatorname{rot} = 0\) ve vektör potansiyelinde ayar serbestliği (<span class="de-term" data-tr="Ayar serbestliği: vektör potansiyeline bir gradyan alanı eklendiğinde rotasyonelinin (dolayısıyla B alanının) değişmemesi.">Eichfreiheit</span>).</p>
@@ -631,7 +631,7 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
   <a href="#k1d-div">Def. 1.11–1.14 Div &amp; Δ</a>
   <a href="#k1d-rot">Def. 1.15–1.19 Rot (3D/2D/nD)</a>
   <a href="#k1d-id">Lemma 1.20–1.24 &amp; Eichung</a>
-  <a href="#k1d-lab">🧪 Lab 1</a>
+  <a href="#k1d-lab">Lab 1</a>
   <a href="#k1d-st3">Soru Tipi 3–4</a>
   <a href="#k1d-mq2">Mini Quiz</a>
 </div>
@@ -640,7 +640,7 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
 <div class="card" id="k1d-abbr">
   <div class="card-header">
     <div>
-      <div class="card-title">📖 Kısaltmalar &amp; Operatör Sözlüğü (Kap. 1.2–1.3)</div>
+      <div class="card-title">Kısaltmalar &amp; Operatör Sözlüğü (Kap. 1.2–1.3)</div>
     </div>
     <span class="badge cyan">Tüm Kısaltmalar Açık</span>
   </div>
@@ -666,7 +666,7 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Akan bir suyun içinde hayali, küçücük bir küre düşünelim. Bu kürenin içinden dışarıya doğru net su çıkıyorsa (\(\operatorname{div}\mathbf{E} > 0\)) orada gizli bir musluk (<span class="de-term" data-tr="Kaynak: vektör alanı akışının dışarı doğru fışkırdığı pozitif diverjanslı bölge.">Quelle</span>) vardır; içeriye net su giriyorsa (\(\operatorname{div}\mathbf{E} < 0\)) bir gider (<span class="de-term" data-tr="Kuyu / Yutak: vektör alanı akışının içeri doğru toplandığı negatif diverjanslı bölge.">Senke</span>) vardır; giren su çıkan suya tam eşitse (\(\operatorname{div}\mathbf{E} = 0\)) alan <span class="de-term" data-tr="Kaynaksız / diverjanssız: div E = 0 koşulunu sağlayan vektör alanı.">quellenfrei / divergenzfrei</span> olur!</p>
   </div>
 
@@ -751,7 +751,7 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Akan bir nehrin içine ekseni etrafında serbestçe dönebilen minicik bir su değirmeni (çark) yerleştirdiğini hayal et. Eğer akış çarkı döndürüyorsa o noktada yerel bir girdap vardır ve <span class="de-term" data-tr="Rotasyonel (3D): vektör alanından yine bir vektör alanı üreten ve yerel girdap yoğunluğunu ölçen operatör.">Rotation</span> \(\operatorname{rot}\mathbf{E} \neq \mathbf{0}\) çıkar (okun yönü sağ el kuralıyla dönme eksenini, uzunluğu ise dönme hızını gösterir). Çark hiç dönmüyorsa alan <span class="de-term" data-tr="Rotasyonsuz / girdapsız: rot E = 0 koşulunu sağlayan vektör alanı.">rotationsfrei</span>'dir!</p>
   </div>
 
@@ -815,7 +815,7 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
       <line x1="115" y1="110" x2="143" y2="138" stroke="var(--rwth-blue)" stroke-width="2.3" marker-end="url(#k1d-arr-b)" />
       <line x1="115" y1="110" x2="87" y2="138" stroke="var(--rwth-blue)" stroke-width="2.3" marker-end="url(#k1d-arr-b)" />
       <circle cx="115" cy="110" r="4" fill="var(--accent-red)" />
-      <text x="115" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--rwth-blue)">div F = 2 &gt; 0,  rot F = 0</text>
+      <text x="115" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--rwth-blue)">div F = 2 &gt; 0, rot F = 0</text>
 
       <!-- Middle arrow: +90 deg CCW -->
       <line x1="196" y1="110" x2="258" y2="110" stroke="var(--accent-amber)" stroke-width="2.4" marker-end="url(#k1d-arr-a)" />
@@ -835,7 +835,7 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
       <line x1="317" y1="138" x2="339" y2="160" stroke="var(--accent-cyan)" stroke-width="2" opacity="0.8" marker-end="url(#k1d-arr-c)" />
       <line x1="373" y1="138" x2="395" y2="116" stroke="var(--accent-cyan)" stroke-width="2" opacity="0.8" marker-end="url(#k1d-arr-c)" />
       <circle cx="345" cy="110" r="4" fill="var(--accent-cyan)" />
-      <text x="345" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-cyan)">div F⊥ = 0,  rot F⊥ = 2 = div F</text>
+      <text x="345" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-cyan)">div F⊥ = 0, rot F⊥ = 2 = div F</text>
 
       <!-- Divider -->
       <line x1="440" y1="18" x2="440" y2="200" stroke="var(--border)" stroke-dasharray="4,4" />
@@ -846,9 +846,9 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
       <text x="474" y="84" font-size="11.5" fill="var(--text)">Her 2D vektör okunu +90°</text>
       <text x="474" y="100" font-size="11.5" fill="var(--text)">döndürdüğünde (F ↦ F⊥):</text>
       <text x="474" y="126" font-size="12" font-weight="800" fill="var(--accent-cyan)">• Kaynak → Girdap olur!</text>
-      <text x="474" y="144" font-size="11.5" fill="var(--text)">  div F = rot F⊥</text>
+      <text x="474" y="144" font-size="11.5" fill="var(--text)"> div F = rot F⊥</text>
       <text x="474" y="168" font-size="12" font-weight="800" fill="var(--rwth-blue)">• Girdap → Kuyu olur!</text>
-      <text x="474" y="182" font-size="11.5" fill="var(--text)">  div F⊥ = −rot F</text>
+      <text x="474" y="182" font-size="11.5" fill="var(--text)"> div F⊥ = −rot F</text>
     </svg>
     <div class="diagram-caption">Lemma 1.18'in geometrik anlamı: 2D kaynak alanı \(\mathbf{F}=(x,y)^T\)'yi saat yönünün tersine \(90^\circ\) döndürünce saf girdap alanı \(\mathbf{F}^\perp=(-y,x)^T\) oluşur!</div>
   </div>
@@ -1011,7 +1011,7 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
   </ul>
 
   <div class="trap-box">
-    <div class="trap-title">📝 Nazik Ders Notu Düzeltmesi (Skript S. 10 Son Satır)</div>
+    <div class="trap-title">Nazik Ders Notu Düzeltmesi (Skript S. 10 Son Satır)</div>
     <p>Ders notunun 10. sayfasının son cümlesinde Coulomb-Eichung (\(\operatorname{div}\mathbf{A}' = 0\)) altında \(\operatorname{rot}\mathbf{B} = \Delta\mathbf{A}'\) yazılmıştır. Oysa Lemma 1.23'ü (\(\operatorname{rot}\operatorname{rot}\mathbf{E} = \nabla\operatorname{div}\mathbf{E} - \Delta\mathbf{E}\)) \(\mathbf{B} = \operatorname{rot}\mathbf{A}'\) için adım adım uygularsak:</p>
     \[ \operatorname{rot}\mathbf{B} = \operatorname{rot}(\operatorname{rot}\mathbf{A}') = \nabla(\underbrace{\operatorname{div}\mathbf{A}'}_{= 0}) - \Delta\mathbf{A}' = \mathbf{-\Delta\mathbf{A}'} \]
     <p>Buradaki küçük eksi işareti eksikliği ders notunda bir dizgi hatasıdır (<em>Druckfehler</em>). Sınavda veya Maxwell denklemlerinde her zaman Lemma 1.23'ten doğrulayarak <strong>\(\operatorname{rot}\mathbf{B} = -\Delta\mathbf{A}'\)</strong> yaz!</p>
@@ -1022,7 +1022,7 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
 <div class="card" id="k1d-lab">
   <div class="card-header">
     <div>
-      <div class="card-title">🧪 İnteraktif Laboratuvar 1 — 2D Vektör Alanları, \(\operatorname{div}\) &amp; \(\operatorname{rot}\) Keşif Aracı</div>
+      <div class="card-title">İnteraktif Laboratuvar 1 — 2D Vektör Alanları, \(\operatorname{div}\) &amp; \(\operatorname{rot}\) Keşif Aracı</div>
     </div>
     <span class="badge purple">Canlı SVG Simülasyonu</span>
   </div>
@@ -1032,7 +1032,7 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
 
 <!-- SORU TİPLERİ 3 & 4 + 1'E 1 ÖZGÜN PRATİKLER -->
 <div class="rezept-box" id="k1d-st3">
-  <div class="rezept-title">🧭 Soru Tipi 3: 3D Vektör Alanında \(\operatorname{div}\mathbf{F}\), \(\operatorname{rot}\mathbf{F}\) ve \(\Delta\mathbf{F}\) Hesabı — Çözüm Tarifi (Rezept)</div>
+  <div class="rezept-title">Soru Tipi 3: 3D Vektör Alanında \(\operatorname{div}\mathbf{F}\), \(\operatorname{rot}\mathbf{F}\) ve \(\Delta\mathbf{F}\) Hesabı — Çözüm Tarifi (Rezept)</div>
   <p><strong>Sınavda nereden tanırsın?</strong> Bileşenleri açıkça verilmiş bir \(\mathbf{F}(x,y,z) = (F_1, F_2, F_3)^T\) için diverjans, rotasyonel, Laplace operatörü veya rotasyonsuzluk/kaynaksızlık kontrolü istenir.</p>
   <ol>
     <li><strong>Divergenz:</strong> Sadece köşegen türevleri topla: \(\operatorname{div}\mathbf{F} = \frac{\partial F_1}{\partial x} + \frac{\partial F_2}{\partial y} + \frac{\partial F_3}{\partial z}\) (sonuç tek bir skaler fonksiyon!).</li>
@@ -1044,7 +1044,7 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
 
 <div class="practice-card" id="k1d-p3">
   <div class="practice-head">
-    <div class="practice-title">✍️ Sana Özel Özgün Alıştırma 3 (Soru Tipi 3 — 3D div, rot &amp; Δ Hesabı)</div>
+    <div class="practice-title">Sana Özel Özgün Alıştırma 3 (Soru Tipi 3 — 3D div, rot &amp; Δ Hesabı)</div>
     <span class="badge purple">1'e 1 Pratik</span>
   </div>
   <p>\(\mathbb{R}^3\) üzerinde tanımlı \(\mathbf{F}(x,y,z) = \bigl(yz + x^2,\;\; xz - 2y,\;\; xy + z^2\bigr)^T\) vektör alanı veriliyor.</p>
@@ -1053,9 +1053,9 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
     <li>\(\Delta\mathbf{F}\) vektörünü bulunuz ve Lemma 1.23'ün \(\operatorname{rot}(\operatorname{rot}\mathbf{F}) = \nabla(\operatorname{div}\mathbf{F}) - \Delta\mathbf{F}\) özdeşliğini bu alan için doğrulayınız.</li>
   </ol>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">
     <p>\(F_1 = yz + x^2\), \(F_2 = xz - 2y\), \(F_3 = xy + z^2\). İlk olarak üç köşegen kısmi türevi (\(\partial_x F_1, \partial_y F_2, \partial_z F_3\)) topla.</p>
@@ -1067,7 +1067,7 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
     <p>Ara kontrol: \(\operatorname{div}\mathbf{F} = 2x - 2 + 2z\) ve \(\operatorname{rot}\mathbf{F} = (0, 0, 0)^T\) (tamamen rotasyonsuz!) çıkmalıdır; ayrıca \(\Delta\mathbf{F} = (2, 0, 2)^T\) elde edeceksin!</p>
   </div>
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster</summary>
+    <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
       <p><strong>1. \(\operatorname{div}\mathbf{F}\) Hesabı:</strong></p>
       <ul>
@@ -1096,7 +1096,7 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
         <li>Sağ taraf: \(\nabla(\operatorname{div}\mathbf{F}) = \nabla(2x - 2 + 2z) = (2, 0, 2)^T\), dolayısıyla \(\nabla(\operatorname{div}\mathbf{F}) - \Delta\mathbf{F} = (2, 0, 2)^T - (2, 0, 2)^T = \mathbf{0}\).</li>
       </ul>
       <div class="plaus-box">
-        <div class="plaus-title">✅ Bonus İçgörü</div>
+        <div class="plaus-title">✓ Bonus İçgörü</div>
         <p>Bu alan aslında \(\varphi(x,y,z) = xyz + \frac{1}{3}x^3 - y^2 + \frac{1}{3}z^3\) skaler potansiyelinin gradientidir (\(\mathbf{F} = \nabla\varphi\)); bu yüzden Lemma 1.22 gereği \(\operatorname{rot}\mathbf{F} = \mathbf{0}\) çıkması şaşırtıcı değil!</p>
       </div>
     </div>
@@ -1104,7 +1104,7 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
 </div>
 
 <div class="rezept-box" id="k1d-st4">
-  <div class="rezept-title">🧭 Soru Tipi 4: Radyal Alanlarda Divergenz &amp; Kaynaksızlık Parametresi (Bsp. 1.13–1.14 Tipi) — Çözüm Tarifi</div>
+  <div class="rezept-title">Soru Tipi 4: Radyal Alanlarda Divergenz &amp; Kaynaksızlık Parametresi (Bsp. 1.13–1.14 Tipi) — Çözüm Tarifi</div>
   <p><strong>Sınavda nereden tanırsın?</strong> \(\mathbb{R}^n \setminus \{\mathbf{0}\}\) uzayında \(\mathbf{E}(\mathbf{x}) = r^\alpha \mathbf{x}\) veya \(f(r)\hat{\mathbf{e}}_r\) verilip \(\operatorname{div}\mathbf{E}\) veya \(\operatorname{div}\mathbf{E} = 0\) yapan \(\alpha\) üssü sorulur.</p>
   <ol>
     <li><strong>Birim vektör formuna çevir:</strong> \(\mathbf{x} = r\hat{\mathbf{e}}_r\) yazarak \(\mathbf{E}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r\) biçiminde \(f(r)\)'yi belirle (ör. \(r^\alpha \mathbf{x} = r^{\alpha+1}\hat{\mathbf{e}}_r \implies f(r) = r^{\alpha+1}\)).</li>
@@ -1116,7 +1116,7 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
 
 <div class="practice-card" id="k1d-p4">
   <div class="practice-head">
-    <div class="practice-title">✍️ Sana Özel Özgün Alıştırma 4 (Soru Tipi 4 — 4 Boyutta Kaynaksız Radyal Alan)</div>
+    <div class="practice-title">Sana Özel Özgün Alıştırma 4 (Soru Tipi 4 — 4 Boyutta Kaynaksız Radyal Alan)</div>
     <span class="badge purple">1'e 1 Pratik</span>
   </div>
   <p>\(\mathbb{R}^4 \setminus \{\mathbf{0}\}\) uzayında \(r = |\mathbf{x}| = \sqrt{x_1^2 + x_2^2 + x_3^2 + x_4^2}\) olmak üzere \(\mathbf{E}(\mathbf{x}) = r^\alpha\,\mathbf{x}\) vektör alanı veriliyor.</p>
@@ -1125,9 +1125,9 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
     <li>Hangi \(\alpha \in \mathbb{R}\) değeri için \(\mathbf{E}\) alanı \(\mathbb{R}^4 \setminus \{\mathbf{0}\}\) üzerinde kaynaksız (\(\operatorname{div}\mathbf{E} = 0\)) olur? Bu \(\alpha\) için karşılık gelen harmonik skaler potansiyel \(u(\mathbf{x})\)'i (\(\mathbf{E} = -\nabla u\)) bulunuz.</li>
   </ol>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">
     <p>Önce \(\mathbf{E}(\mathbf{x}) = r^\alpha (r\hat{\mathbf{e}}_r) = r^{\alpha+1}\hat{\mathbf{e}}_r\) yazarak \(f(r) = r^{\alpha+1}\) olduğunu belirle. Uzayın boyutu burada \(n = 4\)!</p>
@@ -1139,7 +1139,7 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
     <p>Ara kontrol: \(\operatorname{div}\mathbf{E} = (\alpha + 4)r^\alpha\) çıkar! Dolayısıyla \(\alpha = -4\) ve \(f(r) = r^{-3}\), buradan \(u(\mathbf{x}) = \frac{1}{2r^2} + C\) elde edilir.</p>
   </div>
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster</summary>
+    <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
       <p><strong>1. \(\operatorname{div}\mathbf{E}\) Hesabı (Bsp. 1.13, \(n = 4\)):</strong></p>
       <p>\(\mathbf{x} = r\hat{\mathbf{e}}_r\) yerine koyarak \(f(r)\)'yi okuyalım:</p>
@@ -1151,7 +1151,7 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
       <p>\(\alpha = -4\) iken \(\mathbf{E}(\mathbf{x}) = r^{-4}\mathbf{x} = r^{-3}\hat{\mathbf{e}}_r\) olur. \(\mathbf{E} = -\nabla u \iff \nabla u = -r^{-3}\hat{\mathbf{e}}_r\) için Satz 1.10 uygularsak:</p>
       \[ u(\mathbf{x}) = \int (-r^{-3})\,dr + C = -\frac{r^{-2}}{-2} + C = \boxed{\frac{1}{2r^2} + C = \frac{1}{2|\mathbf{x}|^2} + C} \]
       <div class="plaus-box">
-        <div class="plaus-title">✅ Elle Sağlama &amp; Boyut Genellemesi</div>
+        <div class="plaus-title">✓ Elle Sağlama &amp; Boyut Genellemesi</div>
         <p>\(n = 3\)'te Coulomb alanı \(r^{-3}\mathbf{x}\) (\(\alpha = -3\)) ve harmonik potansiyel \(1/r\) idi; \(n = 4\)'te kaynaksız alan \(r^{-4}\mathbf{x}\) (\(\alpha = -4\)) ve harmonik potansiyel \(1/r^2\) çıktı! Genel olarak \(\mathbb{R}^n \setminus \{\mathbf{0}\}\) uzayında \(\alpha = -n\) daima kaynaksız radyal alanı verir.</p>
       </div>
     </div>
@@ -1162,7 +1162,7 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
 <div class="card" id="k1d-mq2">
   <div class="card-header">
     <div>
-      <div class="card-title">✅ Anlama Kontrolü — Kap 1.2–1.3 Mini Quiz</div>
+      <div class="card-title">✓ Anlama Kontrolü — Kap 1.2–1.3 Mini Quiz</div>
     </div>
     <span class="badge success">Anında Geri Bildirim</span>
   </div>
@@ -1173,7 +1173,7 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
     <button type="button" class="mq-opt" data-idx="1">B) \(+\Delta\mathbf{A}'\)</button>
     <button type="button" class="mq-opt" data-idx="2">C) \(\nabla(\operatorname{div}\mathbf{B})\)</button>
     <button type="button" class="mq-opt" data-idx="3">D) \(-\Delta\mathbf{A}'\)</button>
-    <div class="mq-fb" data-fb-correct="✅ Tam isabet! Lemma 1.23: rot(rot A') = ∇(div A') − ΔA'. Coulomb ayarında div A' = 0 olduğu için geriye −ΔA' kalır (Skript S. 10'daki eksi işareti dizgi hatasına düşmedin!)." data-fb-wrong="❌ Dikkat! Lemma 1.23 formülü rot(rot E) = ∇(div E) − ΔE şeklindedir. div A' = 0 koyduğumuzda önünde EKSİ işaretiyle −ΔA' kalır!"></div>
+    <div class="mq-fb" data-fb-correct="✓ Tam isabet! Lemma 1.23: rot(rot A') = ∇(div A') − ΔA'. Coulomb ayarında div A' = 0 olduğu için geriye −ΔA' kalır (Skript S. 10'daki eksi işareti dizgi hatasına düşmedin!)." data-fb-wrong="✗ Dikkat! Lemma 1.23 formülü rot(rot E) = ∇(div E) − ΔE şeklindedir. div A' = 0 koyduğumuzda önünde EKSİ işaretiyle −ΔA' kalır!"></div>
   </div>
 
   <div class="mini-quiz" data-ans="0">
@@ -1182,7 +1182,7 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
     <button type="button" class="mq-opt" data-idx="1">B) \(\operatorname{div}\mathbf{F}^\perp = 3\) ve \(\operatorname{rot}\mathbf{F}^\perp = -5\)</button>
     <button type="button" class="mq-opt" data-idx="2">C) \(\operatorname{div}\mathbf{F}^\perp = 5\) ve \(\operatorname{rot}\mathbf{F}^\perp = 3\)</button>
     <button type="button" class="mq-opt" data-idx="3">D) \(\operatorname{div}\mathbf{F}^\perp = -5\) ve \(\operatorname{rot}\mathbf{F}^\perp = -3\)</button>
-    <div class="mq-fb" data-fb-correct="✅ Doğru! Lemma 1.18 gereği rot(F⊥) = div F = 5 ve div(F⊥) = −rot F = −3 olur." data-fb-wrong="❌ İşaretlere dikkat! Lemma 1.18: div F = rot(F⊥) = 5, ama div(F⊥) = −rot F = −3'tür."></div>
+    <div class="mq-fb" data-fb-correct="✓ Doğru! Lemma 1.18 gereği rot(F⊥) = div F = 5 ve div(F⊥) = −rot F = −3 olur." data-fb-wrong="✗ İşaretlere dikkat! Lemma 1.18: div F = rot(F⊥) = 5, ama div(F⊥) = −rot F = −3'tür."></div>
   </div>
 
   <div style="text-align:right;margin-top:16px">

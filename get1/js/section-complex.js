@@ -3,9 +3,9 @@ window.SECTIONS = window.SECTIONS || {};
 window.SECTIONS['sec-complex'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">📐 G1 M1 V1.0 • Prof. Dirk Uwe Sauer</span>
-    <span class="hero-tag">📄 Folie 1–28 Eksiksiz Kapsam</span>
-    <span class="hero-tag">🧭 İnteraktif Gauss Düzlemi & Zeiger Animasyonu</span>
+    <span class="hero-tag">G1 M1 V1.0 • Prof. Dirk Uwe Sauer</span>
+    <span class="hero-tag">Folie 1–28 Eksiksiz Kapsam</span>
+    <span class="hero-tag">İnteraktif Gauss Düzlemi & Zeiger Animasyonu</span>
   </div>
   <h1>Mathematik I — Komplexe Zahlen (Karmaşık Sayılar)</h1>
   <p><code>G1 M1 V1.0</code> PDF'indeki <strong>Folie 1'den Folie 28'e kadar hiçbir sayfa, grafik veya cebirsel ifade atlanmadan</strong> eksiksiz anlatım, tüm ara adımlar, 4-Bölge (Quadrant) tuzakları ve interaktif görselleştirmeler.</p>
@@ -45,7 +45,7 @@ window.SECTIONS['sec-complex'] = String.raw`
   </div>
 
   <div class="callout warn">
-    <div class="callout-title">⚠️ RWTH Elektroteknik Notasyon Kuralı!</div>
+    <div class="callout-title">RWTH Elektroteknik Notasyon Kuralı!</div>
     Matematikte \(i\) kullanılır, ancak elektroteknikte \(i(t)\) <strong>akım</strong> demek olduğu için her zaman <strong>\(j\)</strong> kullanılır! Ayrıca kompleks büyüklüklerin altı çizilir: \(\underline{z}, \underline{U}, \underline{I}, \underline{Z}\). (Casio fx-991ES Plus ekranda <code>i</code> gösterir — sınav kağıdına aktarırken mutlaka <strong>\(j\)</strong> yaz!)
   </div>
 
@@ -141,7 +141,7 @@ window.SECTIONS['sec-complex'] = String.raw`
 
   <!-- INTERACTIVE GAUSS PLANE PLAYGROUND -->
   <div class="interactive-panel">
-    <h3 style="margin-top:0;color:var(--rwth-blue)">🧪 İnteraktif Gauss Düzlemi & 4-Bölge (Quadrant) Laboratuvarı</h3>
+    <h3 style="margin-top:0;color:var(--rwth-blue)">İnteraktif Gauss Düzlemi & 4-Bölge (Quadrant) Laboratuvarı</h3>
     <p style="font-size:13.5px;color:var(--text-muted)">Reel (\(x\)) ve Sanal (\(y\)) sürgülerini kaydır; \(\underline{z}\) (mavi), eşleniği \(\underline{z}^*\) (gri), genlik \(r\), açı \(\alpha\) ve hangi Quadrant düzeltmesinin (\(+180^\circ / -180^\circ\)) gerektiğini canlı gör!</p>
     <div class="controls-row">
       <div class="control-item">
@@ -179,7 +179,7 @@ window.SECTIONS['sec-complex'] = String.raw`
   </div>
 
   <div class="callout success">
-    <div class="callout-title">🎯 Altın Strateji: Hangi İşlemde Hangi Form?</div>
+    <div class="callout-title">Altın Strateji: Hangi İşlemde Hangi Form?</div>
     • <strong>Toplama / Çıkarma (\(+, -\)):</strong> Mutlaka <strong>Kartezyen</strong> formda (\(x+jy\)) yapılır!<br>
     • <strong>Çarpma / Bölme (\(\cdot, /\)) ve Üs Alma:</strong> <strong>Polar</strong> formda (\(re^{j\alpha}\)) çok daha hızlıdır; ama kartezyen formda da bilmek zorundasın!
   </div>
@@ -364,7 +364,7 @@ window.SECTIONS['sec-complex'] = String.raw`
 
   <div class="interactive-panel">
     <div class="controls-row">
-      <button class="btn primary" id="phasorToggle">⏸ Durdur / Başlat</button>
+      <button class="btn primary" id="phasorToggle">Durdur / Başlat</button>
       <div class="control-item">
         <label>Başlangıç Fazı \(\varphi_0\): <strong id="phasorPhiVal">30°</strong></label>
         <input type="range" id="phasorPhi" min="-180" max="180" step="15" value="30">

@@ -8,11 +8,11 @@ window.SECTIONS = window.SECTIONS || {};
 window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">🎲 Kap. 9.1–9.3 (Eski: 8.1–8.3)</span>
-    <span class="hero-tag">📄 Skript S. 80–92 (PDF s. 82–94)</span>
-    <span class="hero-tag">🏺 4 Urnenmodell &amp; Bayes</span>
-    <span class="hero-tag">📊 Binomial • Poisson • Hypergeometrisch • Normal</span>
-    <span class="hero-tag">🧪 Lab 7: Urnen &amp; Dağılımlar</span>
+    <span class="hero-tag">Kap. 9.1–9.3 (Eski: 8.1–8.3)</span>
+    <span class="hero-tag">Skript S. 80–92 (PDF s. 82–94)</span>
+    <span class="hero-tag">4 Urnenmodell &amp; Bayes</span>
+    <span class="hero-tag">Binomial • Poisson • Hypergeometrisch • Normal</span>
+    <span class="hero-tag">Lab 7: Urnen &amp; Dağılımlar</span>
   </div>
   <h1>Kap. 9.1–9.3 — Olasılık Uzayları, Bağımsızlık, Bayes &amp; Rassal Değişkenler</h1>
   <p><strong>Numaralandırma Notu (WS 2026/27):</strong> Güncel Prof. Melcher ders notundaki <strong>Kap. 9.1–9.5</strong> bölümü, önceki yıllardaki föy ve Altklausur arşivlerindeki <strong>Kap. 8.1–8.5</strong> bölümünün birebir aynısıdır! Bu modülde olasılığın aksiyomatik temelinden (\(\sigma\)-cebir, 4 vazo modeli, sürekli yoğunluklar ve Dirac birleşimi) koşullu olasılık, toplam olasılık, Bayes teoremi ve kesikli/sürekli rassal değişkenlere kadar tek bir tanım, teorem veya cebirsel adım atlamadan ilerliyoruz.</p>
@@ -25,7 +25,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
   <a href="#k9-1-kont">Sürekli Uzaylar &amp; Dirac</a>
   <a href="#k9-2-unabh">9.2 Bağımsızlık &amp; Bayes</a>
   <a href="#k9-3-zv">9.3 Rassal Değişkenler</a>
-  <a href="#k9-lab7">🧪 Lab 7</a>
+  <a href="#k9-lab7">Lab 7</a>
   <a href="#k9-st1">ST 1–3 &amp; Pratik</a>
   <a href="#k9-mq-1">Mini Quiz</a>
 </div>
@@ -34,7 +34,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
 <div class="card" id="k9-abbr-1">
   <div class="card-header">
     <div>
-      <div class="card-title">📖 Kap. 9.1–9.3 Kısaltmalar &amp; Temel Notasyon Sözlüğü</div>
+      <div class="card-title">Kap. 9.1–9.3 Kısaltmalar &amp; Temel Notasyon Sözlüğü</div>
     </div>
     <span class="slide-badge">Sıfır Ön Bilgi Başlangıcı</span>
   </div>
@@ -63,7 +63,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Bir şans deneyini matematiğe dökmek için tam <strong>üç parça</strong> gerekir: (1) Deneyde ne çıkabileceğinin listesi (<span class="de-term" data-tr="Örneklem uzayı — bir rastgele deneyin mümkün olan tüm temel sonuçlarını içeren küme Ω.">Stichprobenraum</span> \(\Omega\)), (2) "Evet/Hayır" diye sorabileceğimiz mantıklı soruların koleksiyonu (<span class="de-term" data-tr="Olay uzayı — olasılığı ölçülebilir kabul edilen tüm olayların (Ω alt kümelerinin) oluşturduğu σ-cebir E.">Ereignisraum</span> \(\mathcal{E}\)) ve (3) her soruya \(0\) ile \(1\) arasında bir ağırlık atayan tartı (<span class="de-term" data-tr="Olasılık ölçüsü — her A ∈ E olayına 0 ile 1 arasında bir olasılık atayan σ-toplamsal fonksiyon P.">Wahrscheinlichkeitsmaß</span> \(\mathbb{P}\)).</p>
   </div>
 
@@ -175,7 +175,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Sonuçlar sayılabilirse (örneğin zar, kart, loto, bozuk ürün sayısı), her temel sonuca \(\omega_i\) bir ağırlık \(p_i \ge 0\) (toplamları \(1\)) verip olay içindekileri toplamak yeterlidir! Hepsi eşit şanslıysa (<span class="de-term" data-tr="Laplace olasılık uzayı — sonlu Ω içindeki her temel olayın aynı 1/|Ω| olasılığına sahip olduğu özel durum.">Laplacescher Wahrscheinlichkeitsraum</span>) olasılık hesabı saf bir <strong>sayma problemine</strong> dönüşür: <em>İstenen durumlar / Tüm durumlar</em>.</p>
   </div>
 
@@ -203,29 +203,29 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
       <tbody>
         <tr>
           <td><strong>(i)</strong></td>
-          <td>✅ Önemli (mit)</td>
-          <td>✅ Var (mit)</td>
+          <td>✓ Önemli (mit)</td>
+          <td>✓ Var (mit)</td>
           <td>\(\{(\omega_1,\dots,\omega_k) : 1 \le \omega_i \le n\} = U^k\)</td>
           <td>\(n^k\)</td>
         </tr>
         <tr>
           <td><strong>(ii)</strong></td>
-          <td>✅ Önemli (mit)</td>
-          <td>❌ Yok (ohne)</td>
+          <td>✓ Önemli (mit)</td>
+          <td>✗ Yok (ohne)</td>
           <td>\(\{(\omega_1,\dots,\omega_k) : 1 \le \omega_i \le n,\; \omega_i \neq \omega_j\; (i\neq j)\}\)</td>
           <td>\(n(n-1)\cdots(n-k+1) = \dfrac{n!}{(n-k)!} =: (n)_k\) <br><em>(\(n=k \implies k!\) Permutationen)</em></td>
         </tr>
         <tr>
           <td><strong>(iii)</strong></td>
-          <td>❌ Önemsiz (ohne)</td>
-          <td>❌ Yok (ohne)</td>
+          <td>✗ Önemsiz (ohne)</td>
+          <td>✗ Yok (ohne)</td>
           <td>\(\{(\omega_1,\dots,\omega_k) : 1 \le \omega_1 < \omega_2 < \dots < \omega_k \le n\}\)</td>
           <td>\(\dfrac{n!}{k!(n-k)!} = \binom{n}{k}\) (Binomialkoeffizient)</td>
         </tr>
         <tr>
           <td><strong>(iv)</strong></td>
-          <td>❌ Önemsiz (ohne)</td>
-          <td>✅ Var (mit)</td>
+          <td>✗ Önemsiz (ohne)</td>
+          <td>✓ Var (mit)</td>
           <td>\(\{(\omega_1,\dots,\omega_k) : 1 \le \omega_1 \le \omega_2 \le \dots \le \omega_k \le n\}\)</td>
           <td>\(\binom{n+k-1}{k} = \dfrac{(n+k-1)!}{k!(n-1)!}\)</td>
         </tr>
@@ -283,7 +283,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
 
       <!-- Right: Fall (iv) Bijection visual -->
       <text x="568" y="20" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--accent-purple)">Fall (iv) → Fall (iii) Bijeksiyonu (n=3, k=2)</text>
-      <text x="568" y="39" text-anchor="middle" font-size="11" fill="var(--text-muted)">ω̃ᵢ := ωᵢ + (i − 1)  ⇒  eşitsizlikler "≤" iken kesin "&lt;" olur!</text>
+      <text x="568" y="39" text-anchor="middle" font-size="11" fill="var(--text-muted)">ω̃ᵢ := ωᵢ + (i − 1) ⇒ eşitsizlikler "≤" iken kesin "&lt;" olur!</text>
 
       <!-- Table headers -->
       <rect x="415" y="52" width="128" height="24" rx="5" fill="var(--surface-alt)" stroke="var(--border)" />
@@ -384,7 +384,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Klausur Tuzağı: Urnenmodell (iv)'te \(n+k\) Hatası &amp; Sıra Karışıklığı!</div>
+    <div class="trap-title">Klausur Tuzağı: Urnenmodell (iv)'te \(n+k\) Hatası &amp; Sıra Karışıklığı!</div>
     <p>Sınavda en çok puan götüren iki kombinatorik hata: (1) Fall (iv)'te \(\binom{n+k}{k}\) yazmak — <strong>YANLIŞ!</strong> Doğrusu \(\binom{n+k-1}{k}\)'dır (bijeksiyonda ilk elemana \(0\), \(k\)-ıncı elemana \(k-1\) eklenir!). (2) Özdeş olmayan iki zar atıldığında \((1,2)\) ve \((2,1)\) farklıdır (Model i, \(|\Omega|=36\)); ama "iki zar toplamı \(3\)" sorulduğunda hem \((1,2)\) hem \((2,1)\) sayılmalıdır (yani \(\frac{2}{36}\), asla özdeş sayıp \(\frac{1}{21}\) değil — çünkü özdeş çiftler eşit şanslı değildir!).</p>
   </div>
 </div>
@@ -399,7 +399,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Ölçülen büyüklük bir tamsayı değil de boy, sıcaklık, gerilim gürültüsü veya bir elektronun konumu gibi <strong>sürekli bir gerçel sayı</strong> (\(\Omega = \mathbb{R}\)) ise, tek tek noktalara ağırlık vermek işe yaramaz (sayılamaz sonsuzlukta nokta vardır!). Bunun yerine kütleyi bir çubuk boyunca yayan bir <strong>yoğunluk fonksiyonu</strong> \(\rho(x)\) tanımlarız; bir aralığın olasılığı o aralıktaki <strong>eğri altı alan</strong> olur!</p>
   </div>
 
@@ -435,7 +435,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p><em>"\(B\) olayının gerçekleştiğini kesin öğrendik!"</em> dediğimizde, eski büyük evren \(\Omega\)'yı atıp yeni evrenimizi \(B\) olarak küçültürüz. \(A\)'nın yeni şansı, \(A\)'nın \(B\) içinde kalan payının (\(A \cap B\)) yeni evren \(B\)'ye oranıdır! Eğer bu yeni bilgi \(A\)'nın şansını hiç değiştirmiyorsa, \(A\) ve \(B\) <strong>stokastik bağımsızdır</strong>.</p>
   </div>
 
@@ -536,7 +536,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Klasik Klausur Tuzağı: İkişerli Bağımsızlık \(\neq\) Tam Bağımsızlık (ve Ayrık \(\neq\) Bağımsız)!</div>
+    <div class="trap-title">Klasik Klausur Tuzağı: İkişerli Bağımsızlık \(\neq\) Tam Bağımsızlık (ve Ayrık \(\neq\) Bağımsız)!</div>
     <ul>
       <li><strong>İkişerli bağımsızlık yetmez!</strong> İki adil madeni para atalım: \(\Omega = \{TT, TY, YT, YY\}\). \(A_1 = \{\text{1. tura}\}\), \(A_2 = \{\text{2. tura}\}\), \(A_3 = \{\text{ikisi aynı}\}\) olsun. Her birinin olasılığı \(\frac{1}{2}\) ve her ikili kesişim \(\mathbb{P}(A_1\cap A_2) = \mathbb{P}(A_1\cap A_3) = \mathbb{P}(A_2\cap A_3) = \frac{1}{4} = \frac{1}{2}\cdot\frac{1}{2}\) (ikişerli bağımsız!). <strong>AMA</strong> üçlü kesişim \(A_1 \cap A_2 \cap A_3 = \{TT\}\) olup \(\mathbb{P}(A_1 \cap A_2 \cap A_3) = \frac{1}{4} \neq \frac{1}{2}\cdot\frac{1}{2}\cdot\frac{1}{2} = \frac{1}{8}\)! Yani 3 olay birlikte bağımsız <strong>DEĞİLDİR</strong>!</li>
       <li><strong>Ayrık (disjunkt) olaylar bağımsız değildir!</strong> \(\mathbb{P}(A) > 0\) ve \(\mathbb{P}(B) > 0\) iken \(A \cap B = \emptyset\) ise \(\mathbb{P}(A \cap B) = 0 \neq \mathbb{P}(A)\mathbb{P}(B) > 0\)! Aksine, \(A\) gerçekleştiyse \(B\)'nin gerçekleşemeyeceğini <em>kesin</em> bildiğimiz için bunlar maksimum derecede bağımlıdır!</li>
@@ -592,7 +592,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Deney sonuçları \(\omega\) bazen sayı değildir (ör. "tura-yazı-tura" veya bir loto kuponu). Bir <span class="de-term" data-tr="Rassal değişken — örneklem uzayındaki her temel olaya ω bir gerçel sayı X(ω) atayan ölçülebilir fonksiyon.">Zufallsvariable</span> (rassal değişken) \(X: \Omega \to \mathbb{R}\), bu ham sonuçları <strong>gerçel sayılara çeviren tercümandır</strong> (ör. "kaç tura geldi?" veya "kaç Euro kazandım?"). Artık her şeye sayı doğrusu \(\mathbb{R}\) üzerinde tek bir dille — dağılım fonksiyonu \(F_X\) ile — bakabiliriz!</p>
   </div>
 
@@ -672,7 +672,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
       <text x="505" y="191" text-anchor="middle" font-size="11" font-weight="800" fill="var(--rwth-blue)">a</text>
       <text x="590" y="191" text-anchor="middle" font-size="11" font-weight="800" fill="var(--rwth-blue)">b</text>
       <text x="548" y="138" text-anchor="middle" font-size="11" font-weight="800" fill="var(--text)">Fₓ(b) − Fₓ(a)</text>
-      <text x="548" y="208" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">P(a &lt; X ≤ b) = ∫ₐᵇ fₓ(x) dx  (ve tek noktada P(X=x)=0)</text>
+      <text x="548" y="208" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">P(a &lt; X ≤ b) = ∫ₐᵇ fₓ(x) dx (ve tek noktada P(X=x)=0)</text>
     </svg>
     <div class="diagram-caption">Solda: Kesikli rassal değişkende basamaklı \(F_X(x)\) (sıçrama boyu = noktasal olasılık). Sağda: Mutlak sürekli rassal değişkende aralık olasılığı = yoğunluk eğrisi altındaki alan!</div>
   </div>
@@ -771,7 +771,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Klausur Tuzağı: Kesikli ZV'de \(<\) ile \(\le\) Farkı vs. Sürekli ZV'de \(f_X(x) > 1\)!</div>
+    <div class="trap-title">Klausur Tuzağı: Kesikli ZV'de \(<\) ile \(\le\) Farkı vs. Sürekli ZV'de \(f_X(x) > 1\)!</div>
     <ul>
       <li>Kesikli dağılımda \(\mathbb{P}(a \le X \le b) = F_X(b) - F_X(a^-)\) iken, \(\mathbb{P}(a < X \le b) = F_X(b) - F_X(a)\)'dır! Uç noktayı (\(\mathbb{P}(X=a)\)) eklemeyi veya çıkarmayı sakın unutma!</li>
       <li>Sürekli yoğunluk \(f_X(x)\) bir <em>olasılık değildir</em>, <strong>olasılık yoğunluğudur</strong>! Örneğin \([0, 0{,}2]\) aralığındaki Gleichverteilung'da \(f_X(x) = \frac{1}{0{,}2} = 5 > 1\) tamamen geçerlidir; yeter ki \(f_X(x) \ge 0\) ve \(\int_{-\infty}^\infty f_X(x)\,dx = 1\) sağlansın!</li>
@@ -798,7 +798,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
 <div class="card" id="k9-lab7">
   <div class="card-header">
     <div>
-      <div class="card-title">🧪 İnteraktif Laboratuvar 7 — 4 Urnenmodell &amp; Binomial–Poisson–Normal Karşılaştırması</div>
+      <div class="card-title">İnteraktif Laboratuvar 7 — 4 Urnenmodell &amp; Binomial–Poisson–Normal Karşılaştırması</div>
     </div>
     <span class="slide-badge">Canlı SVG Simülasyonu</span>
   </div>
@@ -808,7 +808,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
 
 <!-- ==================== SORU TİPLERİ & 1'E 1 PRATİKLER ==================== -->
 <div class="rezept-box" id="k9-st1">
-  <div class="rezept-title">🧭 Soru Tipi 1 (Kombinatorik, 4 Urnenmodell &amp; Hypergeometrische Verteilung) — Çözüm Tarifi (Rezept)</div>
+  <div class="rezept-title">Soru Tipi 1 (Kombinatorik, 4 Urnenmodell &amp; Hypergeometrische Verteilung) — Çözüm Tarifi (Rezept)</div>
   <p><strong>Sınavda nereden tanırsın?</strong> "Bir kutudan/üretim partisinden \(k\) adet seçiliyor; en az / tam \(m\) tanesinin bozuk/kırmızı olma olasılığı nedir?" veya "kaç farklı dağılım/türev/kombinasyon vardır?" tarzı sorulardır.</p>
   <ol>
     <li><strong>İki Karar Sorusunu Sor:</strong> Sıra önemli mi? Geri koyma var mı? Tablodan Model (i), (ii), (iii) veya (iv)'ü seç.</li>
@@ -820,7 +820,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
 
 <div class="practice-card" id="k9-p1">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Alıştırma 1 (ST 1) — Mikroçip Kalite Kontrolü: Geri Koymasız vs. Geri Koymalı</div>
+    <div class="practice-title">Özgün Alıştırma 1 (ST 1) — Mikroçip Kalite Kontrolü: Geri Koymasız vs. Geri Koymalı</div>
     <span class="badge purple">1'e 1 Pratik</span>
   </div>
   <p>Bir RWTH laboratuvar kutusunda \(N = 10\) mikroçip vardır; bunlardan \(M = 3\) tanesi arızalı, \(7\) tanesi sağlamdır. Rastgele \(n = 3\) mikroçip seçiliyor.</p>
@@ -829,9 +829,9 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
     <li>Çipler test edilip <strong>geri konarak</strong> (mit Zurücklegen) seçilseydi, tam \(k = 2\) arızalı çıkma olasılığı ne olurdu?</li>
   </ol>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">
     <p>1. şıkta geri koyma yok ve sıra önemsiz \(\implies\) Urnenmodell (iii) ve Hipergeometrik dağılım (\(N=10, M=3, n=3\)). "En az 1 arızalı" için karşıt olay "0 arızalı (hepsi sağlam)" kullan!</p>
@@ -843,7 +843,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
     <p>Ara kontrol: \(\binom{10}{3} = 120\), \(\binom{3}{2}\binom{7}{1} = 21\) ve \(\binom{7}{3} = 35\) çıkmalıdır!</p>
   </div>
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster</summary>
+    <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
       <p><strong>1. Geri Koymasız Seçim (Hypergeometrische Verteilung, \(N=10, M=3, n=3\)):</strong></p>
       <p>Önce tüm 3'lü seçimlerin sayısını hesaplayalım:</p>
@@ -856,7 +856,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
       <p><strong>2. Geri Koymalı Seçim (Binomialverteilung, \(n=3, p=\frac{3}{10}\)):</strong></p>
       \[ \mathbb{P}(Y = 2) = \binom{3}{2}\left(\frac{3}{10}\right)^2\left(\frac{7}{10}\right)^1 = 3 \cdot \frac{9}{100} \cdot \frac{7}{10} = \frac{189}{1000} = 0{,}189. \]
       <div class="plaus-box">
-        <div class="plaus-title">✅ Plausibilitätsprüfung (Mantık Kontrolü)</div>
+        <div class="plaus-title">✓ Plausibilitätsprüfung (Mantık Kontrolü)</div>
         <p>Geri koymadan çekerken ilk arızalıyı bulduktan sonra kutudaki arızalı oranı \(\frac{3}{10}\)'dan \(\frac{2}{9}\)'a düşer! Bu yüzden iki arızalı yakalama şansı geri koymasız durumda (\(0{,}175\)), geri koymalı duruma (\(0{,}189\)) göre biraz daha küçüktür — fiziksel sezgiyle birebir tutarlı!</p>
       </div>
     </div>
@@ -864,7 +864,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
 </div>
 
 <div class="rezept-box" id="k9-st2">
-  <div class="rezept-title">🧭 Soru Tipi 2 (Toplam Olasılık Yasası &amp; Bayes Teoremi) — Çözüm Tarifi (Rezept)</div>
+  <div class="rezept-title">Soru Tipi 2 (Toplam Olasılık Yasası &amp; Bayes Teoremi) — Çözüm Tarifi (Rezept)</div>
   <p><strong>Sınavda nereden tanırsın?</strong> İki aşamalı bir senaryo verilir (ör. farklı fabrikalar/torbalar/hastalık durumu \(\to\) test/kusur sonucu) ve <em>"Test pozitif çıktığına göre, arızanın 2. hattan gelmiş olma olasılığı nedir?"</em> gibi <strong>ters yönlü koşullu olasılık</strong> sorulur.</p>
   <ol>
     <li><strong>Bölünümü (\(A_1, \dots, A_m\)) ve Gözlenen Olayı (\(B\)) Adlandır:</strong> Öncül (a-priori) olasılıkları \(\mathbb{P}(A_i)\) (toplamları \(1\) olmalı!) ve ileri koşullu olasılıkları \(\mathbb{P}(B \mid A_i)\) tablo yap.</li>
@@ -875,7 +875,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
 
 <div class="practice-card" id="k9-p2">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Alıştırma 2 (ST 2) — Üç Üretim Hattında Sensör Hatası &amp; Bayes</div>
+    <div class="practice-title">Özgün Alıştırma 2 (ST 2) — Üç Üretim Hattında Sensör Hatası &amp; Bayes</div>
     <span class="badge purple">1'e 1 Pratik</span>
   </div>
   <p>Bir fabrikada sensörlerin \(\%50\)'si \(M_1\), \(\%30\)'u \(M_2\) ve \(\%20\)'si \(M_3\) makinesinde üretilmektedir. Bu makinelerin hatalı sensör (\(D\)) üretme oranları sırasıyla \(\%2\), \(\%5\) ve \(\%10\)'dur.</p>
@@ -884,9 +884,9 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
     <li>Seçilen sensörün <strong>hatalı olduğu tespit edildiğine göre</strong>, bu sensörün \(M_3\) makinesinden çıkmış olma olasılığı \(\mathbb{P}(M_3 \mid D)\) nedir?</li>
   </ol>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">
     <p>Verilenleri notasyona dök: \(\mathbb{P}(M_1) = 0{,}5\), \(\mathbb{P}(M_2) = 0{,}3\), \(\mathbb{P}(M_3) = 0{,}2\) (toplam \(1\)) ve \(\mathbb{P}(D \mid M_1) = 0{,}02\), \(\mathbb{P}(D \mid M_2) = 0{,}05\), \(\mathbb{P}(D \mid M_3) = 0{,}10\).</p>
@@ -898,7 +898,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
     <p>Ara kontrol: Üç çarpım sırasıyla \(0{,}010\), \(0{,}015\) ve \(0{,}020\)'dir; toplam \(\mathbb{P}(D) = 0{,}045 = \frac{9}{200}\) çıkmalıdır!</p>
   </div>
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster</summary>
+    <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
       <p><strong>1. Toplam Olasılık Yasası (Satz 9.14):</strong> \(M_1, M_2, M_3\) ikişer ayrık ve birleşimleri \(\Omega\)'dır:</p>
       \[
@@ -911,7 +911,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
       <p><strong>2. Bayes Formülü:</strong> Hatalı sensörün \(M_3\)'ten gelme olasılığı:</p>
       \[ \mathbb{P}(M_3 \mid D) = \frac{\mathbb{P}(D \mid M_3)\,\mathbb{P}(M_3)}{\mathbb{P}(D)} = \frac{0{,}020}{0{,}045} = \frac{20}{45} = \boxed{\frac{4}{9} \approx 44{,}4\%.} \]
       <div class="plaus-box">
-        <div class="plaus-title">✅ Plausibilitätsprüfung</div>
+        <div class="plaus-title">✓ Plausibilitätsprüfung</div>
         <p>\(M_3\) toplam üretimin yalnızca \(\%20\)'sini yapsa da hata oranı (\(\%10\)) diğerlerinden çok yüksek olduğu için, hatalı ürünlerin neredeyse yarısı (\(\%44{,}4\)) \(M_3\)'ten kaynaklanır! Ayrıca diğer iki makinenin payları \(\frac{10}{45} = \frac{2}{9}\) ve \(\frac{15}{45} = \frac{3}{9}\) olup \(\frac{2}{9} + \frac{3}{9} + \frac{4}{9} = 1\) tam sağlanır!</p>
       </div>
     </div>
@@ -919,7 +919,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
 </div>
 
 <div class="rezept-box" id="k9-st3">
-  <div class="rezept-title">🧭 Soru Tipi 3 (Sürekli Yoğunluk \(f_X\), Normalizasyon \(c\), \(F_X\) &amp; Poisson Yaklaşımı) — Çözüm Tarifi (Rezept)</div>
+  <div class="rezept-title">Soru Tipi 3 (Sürekli Yoğunluk \(f_X\), Normalizasyon \(c\), \(F_X\) &amp; Poisson Yaklaşımı) — Çözüm Tarifi (Rezept)</div>
   <p><strong>Sınavda nereden tanırsın?</strong> Bilinmeyen bir \(c\) sabiti içeren parçalı yoğunluk \(f_X(x)\) verilip \(c\)'yi bulman, \(F_X(x)\)'i çıkarman ve \(\mathbb{P}(a < X \le b)\) hesaplaman istenir; ya da büyük \(n\), küçük \(p\) ile Poisson yaklaşımı sorulur.</p>
   <ol>
     <li><strong>Normalizasyon Denklemi:</strong> \(\int_{-\infty}^\infty f_X(x)\,dx = 1\) integralini yalnızca \(f_X(x) > 0\) olduğu destek aralığında kur ve \(c\)'yi çöz (ayrıca \(f_X(x) \ge 0\) kontrol et!).</li>
@@ -930,7 +930,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
 
 <div class="practice-card" id="k9-p3">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Alıştırma 3 (ST 3) — Parçalı Yoğunluk Sabiti \(c\), \(F_X(x)\) ve Aralık Olasılığı</div>
+    <div class="practice-title">Özgün Alıştırma 3 (ST 3) — Parçalı Yoğunluk Sabiti \(c\), \(F_X(x)\) ve Aralık Olasılığı</div>
     <span class="badge purple">1'e 1 Pratik</span>
   </div>
   <p>Bir mutlak sürekli rassal değişken \(X\)'in yoğunluk fonksiyonu şu biçimdedir:</p>
@@ -941,9 +941,9 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
     <li>\(\mathbb{P}\left(\frac{1}{2} \le X < 1\right)\) olasılığını hesaplayınız.</li>
   </ol>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">
     <p>\([0,2]\) aralığında \(2x - x^2 = x(2-x) \ge 0\)'dır. Dolayısıyla \(c > 0\) seçildiği sürece \(f_X \ge 0\) sağlanır. \(\int_0^2 c(2x - x^2)\,dx = 1\) denklemini çöz.</p>
@@ -955,7 +955,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
     <p>Ara kontrol: \(\int_0^2 (2x - x^2)\,dx = \frac{4}{3} \implies c = \frac{3}{4}\) ve \(F_X(1) = \frac{1}{2}\) (parabol \(x=1\)'e göre simetrik olduğu için!) çıkmalıdır.</p>
   </div>
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster</summary>
+    <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
       <p><strong>1. Normalizasyon sabiti \(c\):</strong></p>
       \[ 1 = \int_{-\infty}^{\infty} f_X(x)\,dx = c \int_0^2 (2x - x^2)\,dx = c \left[x^2 - \frac{x^3}{3}\right]_0^2 = c\left(4 - \frac{8}{3} - 0\right) = c \cdot \frac{12 - 8}{3} = \frac{4}{3} c \implies \boxed{c = \frac{3}{4}.} \]
@@ -971,7 +971,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
       \[ F_X(1) = \frac{3}{4}(1) - \frac{1}{4}(1) = \frac{2}{4} = \frac{1}{2} = \frac{16}{32}, \qquad F_X\!\left(\frac{1}{2}\right) = \frac{3}{4}\cdot\frac{1}{4} - \frac{1}{4}\cdot\frac{1}{8} = \frac{3}{16} - \frac{1}{32} = \frac{5}{32}. \]
       \[ \mathbb{P}\!\left(\frac{1}{2} \le X < 1\right) = \frac{16}{32} - \frac{5}{32} = \boxed{\frac{11}{32} = 0{,}34375.} \]
       <div class="plaus-box">
-        <div class="plaus-title">✅ Plausibilitätsprüfung</div>
+        <div class="plaus-title">✓ Plausibilitätsprüfung</div>
         <p>Sınır kontrolü: \(F_X(0) = 0\), \(F_X(2) = \frac{3}{4}(4) - \frac{1}{4}(8) = 3 - 2 = 1\), türev kontrolü \(F_X'(x) = \frac{3}{2}x - \frac{3}{4}x^2 = \frac{3}{4}(2x - x^2) = f_X(x)\)! Parabol \(x=1\)'de tepe yaptığı için \([\frac{1}{2}, 1]\) aralığı sol yarının (\([0,1]\), olasılık \(\frac{1}{2}\)) çoğunluğunu (\(\frac{11}{32} \approx 0{,}344\)) taşır — tamamen tutarlı!</p>
       </div>
     </div>
@@ -982,7 +982,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
 <div class="card" id="k9-mq-1">
   <div class="card-header">
     <div>
-      <div class="card-title">⚡ Anlama Kontrolü — Mini Quiz (Kap. 9.1–9.3)</div>
+      <div class="card-title">Anlama Kontrolü — Mini Quiz (Kap. 9.1–9.3)</div>
     </div>
     <span class="slide-badge">3 Hızlı Kavrama Sorusu</span>
   </div>
@@ -993,7 +993,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
     <button type="button" class="mq-opt" data-idx="1">B) \(\binom{4}{3} = 4\)</button>
     <button type="button" class="mq-opt" data-idx="2">C) \(\binom{3 + 4 - 1}{4} = \binom{6}{4} = 15\)</button>
     <button type="button" class="mq-opt" data-idx="3">D) \(\binom{3 + 4}{4} = 35\)</button>
-    <div class="mq-fb" data-fb-correct="✅ Mükemmel! Sıra önemsiz + tekrar (geri koyma) var ⇒ Urnenmodell (iv): C(n+k−1, k) = C(3+4−1, 4) = C(6, 4) = 15!" data-fb-wrong="❌ Dikkat! Türevde sıra önemsiz (Schwarz) ama aynı değişkene tekrar türev alınabilir ⇒ Urnenmodell (iv): C(n+k−1, k). Burada n = 3 değişken, k = 4 türev olduğundan C(6, 4) = 15 olur (n+k tuzağına düşme!)."></div>
+    <div class="mq-fb" data-fb-correct="✓ Mükemmel! Sıra önemsiz + tekrar (geri koyma) var ⇒ Urnenmodell (iv): C(n+k−1, k) = C(3+4−1, 4) = C(6, 4) = 15!" data-fb-wrong="✗ Dikkat! Türevde sıra önemsiz (Schwarz) ama aynı değişkene tekrar türev alınabilir ⇒ Urnenmodell (iv): C(n+k−1, k). Burada n = 3 değişken, k = 4 türev olduğundan C(6, 4) = 15 olur (n+k tuzağına düşme!)."></div>
   </div>
 
   <div class="mini-quiz" data-ans="1">
@@ -1002,7 +1002,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
     <button type="button" class="mq-opt" data-idx="1">B) Stokastik bağımsız DEĞİLDİRLER, çünkü \(\mathbb{P}(A \cap B) = 0 \neq \mathbb{P}(A)\mathbb{P}(B) > 0\).</button>
     <button type="button" class="mq-opt" data-idx="2">C) Yalnızca \(\mathbb{P}(A) + \mathbb{P}(B) = 1\) ise bağımsızdırlar.</button>
     <button type="button" class="mq-opt" data-idx="3">D) Koşullu olasılık \(\mathbb{P}(A \mid B) = \mathbb{P}(A)\) olur.</button>
-    <div class="mq-fb" data-fb-correct="✅ Harika! Ayrık olaylar (pozitif olasılıklı) asla bağımsız olamaz; biri gerçekleşirse diğerinin olasılığı sıfıra düşer!" data-fb-wrong="❌ En sık düşülen sınav tuzağı! Ayrık (disjunkt) olmak P(A∩B)=0 demektir; oysa P(A)P(B) > 0 olduğundan P(A∩B) ≠ P(A)P(B), yani kesinlikle bağımlıdırlar!"></div>
+    <div class="mq-fb" data-fb-correct="✓ Harika! Ayrık olaylar (pozitif olasılıklı) asla bağımsız olamaz; biri gerçekleşirse diğerinin olasılığı sıfıra düşer!" data-fb-wrong="✗ En sık düşülen sınav tuzağı! Ayrık (disjunkt) olmak P(A∩B)=0 demektir; oysa P(A)P(B) >0 olduğundan P(A∩B) ≠ P(A)P(B), yani kesinlikle bağımlıdırlar!"></div>
   </div>
 
   <div class="mini-quiz" data-ans="3">
@@ -1011,7 +1011,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
     <button type="button" class="mq-opt" data-idx="1">B) \(\mathbb{P}(a < X \le b) = \mathbb{P}(a \le X < b) = \int_a^b f_X(x)\,dx\).</button>
     <button type="button" class="mq-opt" data-idx="2">C) \(f_X\)'in sürekli olduğu her noktada \(F_X'(x) = f_X(x)\).</button>
     <button type="button" class="mq-opt" data-idx="3">D) Yoğunluk fonksiyonu her \(x \in \mathbb{R}\) için \(0 \le f_X(x) \le 1\) koşulunu sağlamak zorundadır.</button>
-    <div class="mq-fb" data-fb-correct="✅ Tam isabet! f_X(x) bir olasılık değil, yoğunluktur; örneğin [0, 1/4] üzerindeki Gleichverteilung'da f_X(x) = 4 > 1 olur — yeter ki toplam integral 1 ve f_X ≥ 0 olsun!" data-fb-wrong="❌ D şıkkı yanlıştır! Yoğunluk f_X(x), 1'den büyük değerler alabilir (ör. [0, 0,5] üzerindeki tekdüze dağılımda f_X(x) = 2); olasılık olan şey eğri altındaki alandır (∫ f_X dx = 1)."></div>
+    <div class="mq-fb" data-fb-correct="✓ Tam isabet! f_X(x) bir olasılık değil, yoğunluktur; örneğin [0, 1/4] üzerindeki Gleichverteilung'da f_X(x) = 4 >1 olur — yeter ki toplam integral 1 ve f_X ≥ 0 olsun!" data-fb-wrong="✗ D şıkkı yanlıştır! Yoğunluk f_X(x), 1'den büyük değerler alabilir (ör. [0, 0,5] üzerindeki tekdüze dağılımda f_X(x) = 2); olasılık olan şey eğri altındaki alandır (∫ f_X dx = 1)."></div>
   </div>
 </div>
 
@@ -1028,11 +1028,11 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
 window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">📈 Kap. 9.4–9.5 (Eski: 8.4–8.5)</span>
-    <span class="hero-tag">📄 Skript S. 92–100 (PDF s. 94–102)</span>
-    <span class="hero-tag">⚖️ Erwartungswert • Varianz • Tschebyschew</span>
-    <span class="hero-tag">🔗 Kovarianz • Randdichten • 2D Normal</span>
-    <span class="hero-tag">🧪 Lab 8: Tschebyschew &amp; 2D Normal</span>
+    <span class="hero-tag">Kap. 9.4–9.5 (Eski: 8.4–8.5)</span>
+    <span class="hero-tag">Skript S. 92–100 (PDF s. 94–102)</span>
+    <span class="hero-tag">Erwartungswert • Varianz • Tschebyschew</span>
+    <span class="hero-tag">Kovarianz • Randdichten • 2D Normal</span>
+    <span class="hero-tag">Lab 8: Tschebyschew &amp; 2D Normal</span>
   </div>
   <h1>Kap. 9.4–9.5 — Beklenen Değer, Varyans, Çebişev &amp; ZV Bağımsızlığı</h1>
   <p><strong>Numaralandırma Notu (WS 2026/27):</strong> Güncel ders notundaki <strong>Kap. 9.4–9.5</strong> bölümü, eski föy ve Altklausur arşivlerindeki <strong>Kap. 8.4–8.5</strong> bölümüne birebir karşılık gelir (tüm Kap. 9.1–9.5 = eski 8.1–8.5). Bu modülde bir dağılımı özetleyen iki ana göstergeyi (\(\mathbb{E}(X)\) ve \(\operatorname{Var}(X)\)), Çebişev eşitsizliğinin kesikli ve sürekli kanıtlarını, "korelasyonsuz \(\neq\) bağımsız" karşı-örneğini ve korelasyonlu 2B Normal dağılımın tam kareye tamamlama hesabını adım adım inceliyoruz.</p>
@@ -1045,7 +1045,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
   <a href="#k9-4-cheb">Tschebyschew</a>
   <a href="#k9-5-unabh">9.5 Bağımsızlık &amp; Bsp. 9.42</a>
   <a href="#k9-5-2d">Randdichten &amp; Bsp. 9.48</a>
-  <a href="#k9-lab8">🧪 Lab 8</a>
+  <a href="#k9-lab8">Lab 8</a>
   <a href="#k9-m-st1">ST 1–3 &amp; Pratik</a>
   <a href="#k9-mq-2">Mini Quiz</a>
 </div>
@@ -1054,7 +1054,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
 <div class="card" id="k9-abbr-2">
   <div class="card-header">
     <div>
-      <div class="card-title">📖 Kap. 9.4–9.5 Kısaltmalar &amp; Moment Sembolleri</div>
+      <div class="card-title">Kap. 9.4–9.5 Kısaltmalar &amp; Moment Sembolleri</div>
     </div>
     <span class="slide-badge">Tüm Kısaltmalar Açık</span>
   </div>
@@ -1080,7 +1080,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p><span class="de-term" data-tr="Beklenen değer — deney çok kez tekrarlandığında X değerlerinin yakınsadığı olasılık ağırlıklı ortalama E(X) = μ_X.">Erwartungswert</span> \(\mathbb{E}(X)\), bir dağılımın <strong>ağırlık (kütle) merkezidir</strong>! Bir cetvelin \(x_k\) noktalarına \(p_k\) ağırlığında kütleler koyduğunda cetveli tek parmağınla yatay dengede tutabildiğin nokta tam olarak \(\mu_X = \mathbb{E}(X)\) olur. (Bu değerin kendisi \(X\)'in alabildiği bir değer olmak zorunda değildir; örneğin tek zarın beklenen değeri \(3{,}5\)'tir!)</p>
   </div>
 
@@ -1167,7 +1167,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>İki farklı derste not ortalaması aynı \(2{,}0\) olabilir; ama birinde herkes \(2{,}0\) almış, diğerinde yarısı \(1{,}0\) yarısı \(3{,}0\) almıştır! Ortalama tek başına dağılımın ne kadar "saçıldığını" (<span class="de-term" data-tr="Yayılım / saçılma — değerlerin beklenen değer μ etrafında ne kadar geniş dağıldığı.">Streuung</span>) söylemez. \(\mathbb{E}(X-\mu)\) yazsaydık artı ve eksi sapmalar birbirini yok edip hep \(0\) verirdi; bu yüzden sapmaların <strong>karesinin</strong> ortalamasını alırız — işte bu <span class="de-term" data-tr="Varyans — (X − E(X))² karesel sapmasının beklenen değeri Var(X).">Varianz</span>'dır!</p>
   </div>
 
@@ -1258,7 +1258,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
   </ul>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Klausur Tuzağı: Varyans Lineer DEĞİLDİR — Sabitler Karesiyle Çıkar, Eksiler Artı Olur!</div>
+    <div class="trap-title">Klausur Tuzağı: Varyans Lineer DEĞİLDİR — Sabitler Karesiyle Çıkar, Eksiler Artı Olur!</div>
     <ul>
       <li>\(\operatorname{Var}(3X + 5) = 3^2 \operatorname{Var}(X) = 9\operatorname{Var}(X)\) (asla \(3\operatorname{Var}(X) + 5\) değil! Sabit \(+5\) tüm dağılımı kaydırır ama yayılımı hiç değiştirmez).</li>
       <li>\(\operatorname{Var}(X - Y) = \operatorname{Var}(X + (-1)Y) = \operatorname{Var}(X) + (-1)^2\operatorname{Var}(Y) + 2\operatorname{Cov}(X, -Y) = \operatorname{Var}(X) + \operatorname{Var}(Y) - 2\operatorname{Cov}(X,Y)\). Özellikle \(X\) ve \(Y\) bağımsızsa \(\operatorname{Var}(X - Y) = \operatorname{Var}(X) + \operatorname{Var}(Y)\) olur — <strong>farkın varyansı da toplanır!</strong></li>
@@ -1276,7 +1276,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Bir dağılımın çan şeklinde mi, çift tepeli mi, kesikli mi olduğunu <strong>hiç bilmediğini</strong> düşün — elinde yalnızca ortalaması \(\mu\) ve varyansı \(\sigma^2\) var! <span class="de-term" data-tr="Çebişev eşitsizliği — dağılımın şeklinden tamamen bağımsız olarak, μ'den en az λ kadar sapma olasılığına σ²/λ² üst sınırını koyan evrensel eşitsizlik.">Tschebyschew-Ungleichung</span>, dağılım ne kadar garip olursa olsun \(\mu\)'den en az \(\lambda\) kadar uzağa düşme ihtimalinin \(\frac{\sigma^2}{\lambda^2}\)'yi <em>asla aşamayacağını</em> garanti eder!</p>
   </div>
 
@@ -1315,7 +1315,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
       \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Kesikli toplamdaki mantığın birebir sürekli integral karşılığını kurduk: \((x-\mu)^2 f(x) \ge 0\) olduğundan integral bölgesini daraltmak değeri azaltır, sonra \((x-\mu)^2 \ge \lambda^2\) ile alt sınır koyduk.</div>
     </div>
-    <div class="step-item" data-step-title="Adım 3: λ² > 0 ile Bölerek Eşitsizliği Tamamla">
+    <div class="step-item" data-step-title="Adım 3: λ² >0 ile Bölerek Eşitsizliği Tamamla">
       <p>Her iki durumda da \(\sigma^2 \ge \lambda^2\,\mathbb{P}(|X - \mu| \ge \lambda)\) elde ettik. \(\lambda > 0 \implies \lambda^2 > 0\) olduğu için eşitsizliğin iki tarafını \(\lambda^2\)'ye bölerken yön değişmez:</p>
       \[ \mathbb{P}\bigl(|X - \mu| \ge \lambda\bigr) \le \frac{\sigma^2}{\lambda^2}. \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Örneğin \(\lambda = 2\sigma\) için kuyruk olasılığı en fazla \(\frac{\sigma^2}{4\sigma^2} = \frac{1}{4} = 25\%\), \(\lambda = 3\sigma\) için en fazla \(\frac{1}{9} \approx 11{,}1\%\) olur — dağılım ne olursa olsun!</div>
@@ -1394,7 +1394,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Kap. 9.2'de iki olay için tanımladığımız bağımsızlık kuralı şuydu: \(\mathbb{P}(A \cap B) = \mathbb{P}(A)\mathbb{P}(B)\). İki rassal değişken \(X, Y\)'nin bağımsızlığı ise, <em>hangi eşik değerleri \((x,y)\) seçersek seçelim</em> \(\{X \le x\}\) ve \(\{Y \le y\}\) olaylarının hep bağımsız olmasıdır! Yani <strong>ortak dağılım fonksiyonu çarpım şeklinde ayrışır</strong>: \(F_{X,Y}(x,y) = F_X(x)\,F_Y(y)\).</p>
   </div>
 
@@ -1603,7 +1603,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Klausur Tuzağı: Kenar Dağılımlar Ortak Dağılımı Belirlemez &amp; Destek Bölgesi Kontrolü!</div>
+    <div class="trap-title">Klausur Tuzağı: Kenar Dağılımlar Ortak Dağılımı Belirlemez &amp; Destek Bölgesi Kontrolü!</div>
     <ul>
       <li><strong>Aynı kenarlar \(\neq\) bağımsızlık:</strong> Bsp. 9.48 bunun en çarpıcı kanıtıdır — hem \(\rho = 0\) hem \(\rho = 0{,}9\) için \(X, Y \sim \mathcal{N}(0,1)\), ama bağımsızlık yalnızca \(\rho = 0\)'da vardır!</li>
       <li><strong>Dikdörtgen olmayan destek \(\implies\) anında bağımlı:</strong> Bir 2B yoğunluğun sıfırdan farklı olduğu bölge eksenlere paralel bir dikdörtgen değilse (ör. üçgen \(0 \le y \le x \le 1\) veya disk \(x^2 + y^2 \le 1\)), \(X\) ve \(Y\) <em>asla</em> bağımsız olamaz!</li>
@@ -1630,7 +1630,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
 <div class="card" id="k9-lab8">
   <div class="card-header">
     <div>
-      <div class="card-title">🧪 İnteraktif Laboratuvar 8 — Çebişev Eşitsizliği &amp; 2B Korelasyonlu Normal Dağılım</div>
+      <div class="card-title">İnteraktif Laboratuvar 8 — Çebişev Eşitsizliği &amp; 2B Korelasyonlu Normal Dağılım</div>
     </div>
     <span class="slide-badge">Canlı SVG Simülasyonu</span>
   </div>
@@ -1640,7 +1640,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
 
 <!-- ==================== SORU TİPLERİ & 1'E 1 PRATİKLER (KAP 9.4-9.5) ==================== -->
 <div class="rezept-box" id="k9-m-st1">
-  <div class="rezept-title">🧭 Soru Tipi 1 (\(\mathbb{E}(X)\), \(\operatorname{Var}(X)\) Verschiebungssatz, Lineer Dönüşüm &amp; Tschebyschew) — Çözüm Tarifi (Rezept)</div>
+  <div class="rezept-title">Soru Tipi 1 (\(\mathbb{E}(X)\), \(\operatorname{Var}(X)\) Verschiebungssatz, Lineer Dönüşüm &amp; Tschebyschew) — Çözüm Tarifi (Rezept)</div>
   <p><strong>Sınavda nereden tanırsın?</strong> Bir yoğunluk/olasılık tablosu verilip \(\mathbb{E}(X)\), \(\operatorname{Var}(X)\), \(Y = aX + b\)'nin momentleri veya "bir sapmanın olasılığı için Çebişev üst sınırı / en az kaç örneklem gerekir?" sorulur.</p>
   <ol>
     <li><strong>Momentleri Verschiebungssatz ile Hesapla:</strong> Önce \(\mathbb{E}(X)\), sonra \(\mathbb{E}(X^2)\); ardından \(\operatorname{Var}(X) = \mathbb{E}(X^2) - \mathbb{E}(X)^2\) (mutlaka \(\ge 0\) kontrolü yap!).</li>
@@ -1651,7 +1651,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
 
 <div class="practice-card" id="k9-m-p1">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Alıştırma 1 (ST 1) — Tekdüze Dağılım Momentleri, Lineer Dönüşüm &amp; Çebişev Sınırı</div>
+    <div class="practice-title">Özgün Alıştırma 1 (ST 1) — Tekdüze Dağılım Momentleri, Lineer Dönüşüm &amp; Çebişev Sınırı</div>
     <span class="badge purple">1'e 1 Pratik</span>
   </div>
   <p>\(X\) rassal değişkeni \([0, 6]\) aralığında tekdüze dağılımlı (gleichverteilt) olsun: \(f_X(x) = \frac{1}{6}\) (\(x \in [0, 6]\)), aksi hâlde \(0\).</p>
@@ -1661,9 +1661,9 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
     <li>Çebişev eşitsizliğini kullanarak \(\mathbb{P}(|X - 3| \ge 3)\) için üst sınırı hesaplayınız ve bu üst sınırı gerçek olasılıkla karşılaştırınız!</li>
   </ol>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">
     <p>\(\mathbb{E}(X) = \int_0^6 x \cdot \frac{1}{6}\,dx\) ve \(\mathbb{E}(X^2) = \int_0^6 x^2 \cdot \frac{1}{6}\,dx\) integrallerini al, sonra \(\operatorname{Var}(X) = \mathbb{E}(X^2) - \mathbb{E}(X)^2\) hesapla.</p>
@@ -1675,7 +1675,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
     <p>Ara kontrol: \(\mathbb{E}(X) = 3\), \(\mathbb{E}(X^2) = 12\), \(\operatorname{Var}(X) = 3\) ve \(\operatorname{Var}(Y) = 12\) çıkmalıdır!</p>
   </div>
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster</summary>
+    <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
       <p><strong>1. \(\mathbb{E}(X)\), \(\mathbb{E}(X^2)\) ve \(\operatorname{Var}(X)\):</strong></p>
       \[ \mathbb{E}(X) = \int_0^6 x \cdot \frac{1}{6}\,dx = \frac{1}{6}\left[\frac{x^2}{2}\right]_0^6 = \frac{1}{6} \cdot \frac{36}{2} = \frac{18}{6} = \boxed{3.} \]
@@ -1687,7 +1687,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
       \[ \mathbb{P}\bigl(|X - 3| \ge 3\bigr) \le \frac{\sigma^2}{\lambda^2} = \frac{3}{3^2} = \frac{3}{9} = \boxed{\frac{1}{3}.} \]
       <p><strong>Gerçek olasılık:</strong> \(|X - 3| \ge 3 \iff X \le 0 \text{ veya } X \ge 6\). \(X\) yalnızca \([0, 6]\) üzerinde mutlak sürekli dağıldığı için bu kümede yalnızca uç noktalar \(\{0, 6\}\) kalır ve mutlak sürekli ZV için \(\mathbb{P}(X \in \{0, 6\}) = 0\)! Gerçekten \(0 \le \frac{1}{3}\) sağlanır (Çebişev eşitsizliğinin muhafazakâr doğasını canlı olarak gördük!).</p>
       <div class="plaus-box">
-        <div class="plaus-title">✅ Plausibilitätsprüfung</div>
+        <div class="plaus-title">✓ Plausibilitätsprüfung</div>
         <p>\([a, b]\) tekdüze dağılımının genel moment formülleri \(\mathbb{E}(X) = \frac{a+b}{2} = \frac{0+6}{2} = 3\) ve \(\operatorname{Var}(X) = \frac{(b-a)^2}{12} = \frac{36}{12} = 3\) — integral sonuçlarımızla birebir örtüşüyor!</p>
       </div>
     </div>
@@ -1695,7 +1695,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
 </div>
 
 <div class="rezept-box" id="k9-m-st2">
-  <div class="rezept-title">🧭 Soru Tipi 2 (Kesikli Ortak Tablo: Randverteilungen, \(\operatorname{Cov}(X,Y)\), Korelasyonsuz vs. Bağımsız) — Çözüm Tarifi (Rezept)</div>
+  <div class="rezept-title">Soru Tipi 2 (Kesikli Ortak Tablo: Randverteilungen, \(\operatorname{Cov}(X,Y)\), Korelasyonsuz vs. Bağımsız) — Çözüm Tarifi (Rezept)</div>
   <p><strong>Sınavda nereden tanırsın?</strong> Kesikli \((X, Y)\) için ortak olasılık tablosu \(\mathbb{P}(X=x_k, Y=y_\ell)\) verilir; kenar dağılımları, \(\operatorname{Cov}(X,Y)\) hesaplanması ve "\(X, Y\) korelasyonsuz mu? Bağımsız mı?" sorularının cevaplanması istenir.</p>
   <ol>
     <li><strong>Kenar Toplamlarını Al:</strong> Satırları toplayarak \(\mathbb{P}(X = x_k)\), sütunları toplayarak \(\mathbb{P}(Y = y_\ell)\) çıkar (genel toplam \(= 1\) kontrolü!).</li>
@@ -1706,7 +1706,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
 
 <div class="practice-card" id="k9-m-p2">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Alıştırma 2 (ST 2) — Ortak Dağılım Tablosunda Kovaryans &amp; Bağımsızlık Testi</div>
+    <div class="practice-title">Özgün Alıştırma 2 (ST 2) — Ortak Dağılım Tablosunda Kovaryans &amp; Bağımsızlık Testi</div>
     <span class="badge purple">1'e 1 Pratik</span>
   </div>
   <p>İki kesikli rassal değişken \(X \in \{-1, 0, 1\}\) ve \(Y \in \{0, 2\}\) aşağıdaki ortak olasılık tablosuna sahiptir:</p>
@@ -1727,9 +1727,9 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
     <li>\(X\) ve \(Y\) korelasyonsuz (unkorreliert) mudur? Stokastik bağımsız mıdır? Matematiksel olarak gerekçelendiriniz.</li>
   </ol>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">
     <p>Satır toplamları \(p_X(-1)=1/4,\; p_X(0)=1/2,\; p_X(1)=1/4\). Sütun toplamları \(p_Y(0)=1/2,\; p_Y(2)=1/2\). Toplamları \(1\) mi kontrol et!</p>
@@ -1741,7 +1741,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
     <p>Ara kontrol: Her olasılığı pozitif hücrede \(x \cdot y = 0\) çıkıyor! Dolayısıyla \(\mathbb{E}(XY) = 0\), \(\mathbb{E}(X) = 0\), \(\mathbb{E}(Y) = 1\) ve \(\operatorname{Cov}(X,Y) = 0\)!</p>
   </div>
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster</summary>
+    <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
       <p><strong>1. Kenar Dağılımları ve Momentler:</strong></p>
       <ul>
@@ -1766,7 +1766,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
         </li>
       </ul>
       <div class="plaus-box">
-        <div class="plaus-title">✅ Plausibilitätsprüfung</div>
+        <div class="plaus-title">✓ Plausibilitätsprüfung</div>
         <p>Aslında \(Y = 2(1 - X^2)\) şeklinde tamamen deterministik (kuadratik!) bir bağ vardır! \(X\) simetrik olduğu için doğrusal ilişki (\(\operatorname{Cov}\)) sıfırlanır ama \(X\)'i bilince \(Y\)'yi %100 kesin bilirsin — Lemma 9.41'in kusursuz bir uygulaması!</p>
       </div>
     </div>
@@ -1774,7 +1774,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
 </div>
 
 <div class="rezept-box" id="k9-m-st3">
-  <div class="rezept-title">🧭 Soru Tipi 3 (2B Sürekli Ortak Yoğunluk \(f_{X,Y}\): Normalizasyon, Randdichten \(f_X, f_Y\) &amp; Bağımsızlık) — Çözüm Tarifi (Rezept)</div>
+  <div class="rezept-title">Soru Tipi 3 (2B Sürekli Ortak Yoğunluk \(f_{X,Y}\): Normalizasyon, Randdichten \(f_X, f_Y\) &amp; Bağımsızlık) — Çözüm Tarifi (Rezept)</div>
   <p><strong>Sınavda nereden tanırsın?</strong> Bir dikdörtgen veya üçgen bölge üzerinde 2B yoğunluk \(f_{X,Y}(x,y)\) verilir; normalizasyon sabiti \(c\), kenar yoğunluklar \(f_X, f_Y\), bağımsızlık kontrolü ve \(\mathbb{E}(XY)\) sorulur.</p>
   <ol>
     <li><strong>Bölgeyi (Destek Kümesini) Çiz!</strong> Önce hızlı kontrol: Eğer destek bölgesi eksenlere paralel bir <em>dikdörtgen</em> \([a,b] \times [c,d]\) değilse (örneğin bir üçgen \(0 \le y \le x \le 1\) ise), kenar yoğunluklar pozitifken ortak yoğunluğun \(0\) olduğu noktalar çıkacağı için \(X\) ve \(Y\) <strong>anında bağımlıdır</strong>!</li>
@@ -1786,7 +1786,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
 
 <div class="practice-card" id="k9-m-p3">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Alıştırma 3 (ST 3) — Üçgen Bölgede 2B Ortak Yoğunluk, Randdichten &amp; \(\mathbb{E}(XY)\)</div>
+    <div class="practice-title">Özgün Alıştırma 3 (ST 3) — Üçgen Bölgede 2B Ortak Yoğunluk, Randdichten &amp; \(\mathbb{E}(XY)\)</div>
     <span class="badge purple">1'e 1 Pratik</span>
   </div>
   <p>Mutlak sürekli \((X, Y)\) rassal vektörünün ortak yoğunluğu, \(D = \{(x, y) \in \mathbb{R}^2 : 0 \le y \le x \le 1\}\) üçgeni üzerinde şöyle tanımlanmıştır:</p>
@@ -1797,9 +1797,9 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
     <li>\(X\) ve \(Y\) stokastik bağımsız mıdır? \(\mathbb{E}(XY)\) değerini hesaplayınız.</li>
   </ol>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">
     <p>\(0 \le y \le x \le 1\) üçgeninde: \(x\) sabitken \(y \in [0, x]\); \(y\) sabitken \(x \in [y, 1]\)! İntegral sınırlarını karıştırmamak için mutlaka küçük bir \(y = x\) üçgeni çiz.</p>
@@ -1811,7 +1811,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
     <p>Ara kontrol: \(c = 3\), \(f_X(x) = 3x^2\) (\(x \in [0,1]\)), \(f_Y(y) = \frac{3}{2}(1 - y^2)\) (\(y \in [0,1]\)) ve \(\mathbb{E}(XY) = \frac{3}{10}\) çıkmalıdır!</p>
   </div>
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster</summary>
+    <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
       <p><strong>1. Sabit \(c\) (Def. 9.44):</strong></p>
       \[ 1 = \int_0^1 \left(\int_0^x c\,x\,dy\right) dx = c \int_0^1 x \cdot [y]_0^x\,dx = c \int_0^1 x^2\,dx = c \left[\frac{x^3}{3}\right]_0^1 = \frac{c}{3} \implies \boxed{c = 3.} \]
@@ -1834,7 +1834,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
         \end{aligned}
       \]
       <div class="plaus-box">
-        <div class="plaus-title">✅ Plausibilitätsprüfung</div>
+        <div class="plaus-title">✓ Plausibilitätsprüfung</div>
         <p>Her iki kenar yoğunluğun normalizasyonunu kontrol edelim: \(\int_0^1 3x^2\,dx = [x^3]_0^1 = 1\) ✓ ve \(\int_0^1 \frac{3}{2}(1 - y^2)\,dy = \frac{3}{2}\left(1 - \frac{1}{3}\right) = \frac{3}{2}\cdot\frac{2}{3} = 1\) ✓! Ayrıca \(0 \le y \le x \le 1\) olduğu için \(\mathbb{E}(X) = \frac{3}{4} > \mathbb{E}(Y) = \frac{3}{8}\) ve \(\mathbb{E}(XY) = 0{,}3 \neq \frac{3}{4}\cdot\frac{3}{8} = 0{,}28125\) (pozitif korelasyon: \(X\) büyüdükçe \(Y\)'nin üst sınırı büyür!) — her şey mükemmel!</p>
       </div>
     </div>
@@ -1845,7 +1845,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
 <div class="card" id="k9-mq-2">
   <div class="card-header">
     <div>
-      <div class="card-title">⚡ Anlama Kontrolü — Mini Quiz (Kap. 9.4–9.5)</div>
+      <div class="card-title">Anlama Kontrolü — Mini Quiz (Kap. 9.4–9.5)</div>
     </div>
     <span class="slide-badge">3 Hızlı Kavrama Sorusu</span>
   </div>
@@ -1856,7 +1856,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
     <button type="button" class="mq-opt" data-idx="1">B) \(4(4) - 9 = 7\)</button>
     <button type="button" class="mq-opt" data-idx="2">C) \(4(4) + 9 + 7 = 32\)</button>
     <button type="button" class="mq-opt" data-idx="3">D) \(2^2(4) + (-1)^2(9) = 16 + 9 = 25\)</button>
-    <div class="mq-fb" data-fb-correct="✅ Süper! Sabit +7 varyansı değiştirmez; bağımsız oldukları için Cov(X,Y)=0 ve katsayıların karesi alınır: 4·Var(X) + 1·Var(Y) = 16 + 9 = 25!" data-fb-wrong="❌ Varyans tuzağına dikkat! Sabit ekleme (+7) varyansı etkilemez ve (−1)² = +1 olduğu için bağımsız değişkenlerin farkında bile varyanslar TOPLANIR: 2²·4 + (−1)²·9 = 25."></div>
+    <div class="mq-fb" data-fb-correct="✓ Süper! Sabit +7 varyansı değiştirmez; bağımsız oldukları için Cov(X,Y)=0 ve katsayıların karesi alınır: 4·Var(X) + 1·Var(Y) = 16 + 9 = 25!" data-fb-wrong="✗ Varyans tuzağına dikkat! Sabit ekleme (+7) varyansı etkilemez ve (−1)² = +1 olduğu için bağımsız değişkenlerin farkında bile varyanslar TOPLANIR: 2²·4 + (−1)²·9 = 25."></div>
   </div>
 
   <div class="mini-quiz" data-ans="1">
@@ -1865,7 +1865,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
     <button type="button" class="mq-opt" data-idx="1">B) \(\lambda = 4\)</button>
     <button type="button" class="mq-opt" data-idx="2">C) \(\lambda = 2\)</button>
     <button type="button" class="mq-opt" data-idx="3">D) \(\lambda = \sqrt{2}\)</button>
-    <div class="mq-fb" data-fb-correct="✅ Tam doğru! Anlamlı sınır için λ > σ = 2 gerekir; λ = 4 için σ²/λ² = 4/16 = 1/4 = 0,25 < 1 elde edilir!" data-fb-wrong="❌ Bemerkung 9.38'e bak: λ ≤ σ = 2 için σ²/λ² ≥ 1 çıkar ve P(A) ≤ 1 her olay için daima doğru olduğundan bilgi vermez! λ > 2 yani λ = 4 seçilmelidir (4/16 = 1/4)."></div>
+    <div class="mq-fb" data-fb-correct="✓ Tam doğru! Anlamlı sınır için λ >σ = 2 gerekir; λ = 4 için σ²/λ² = 4/16 = 1/4 = 0,25 < 1 elde edilir!" data-fb-wrong="✗ Bemerkung 9.38'e bak: λ ≤ σ = 2 için σ²/λ² ≥ 1 çıkar ve P(A) ≤ 1 her olay için daima doğru olduğundan bilgi vermez! λ > 2 yani λ = 4 seçilmelidir (4/16 = 1/4)."></div>
   </div>
 
   <div class="mini-quiz" data-ans="0">
@@ -1874,7 +1874,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
     <button type="button" class="mq-opt" data-idx="1">B) \(X, Y \sim \mathcal{N}(0, 1 - \rho^2)\) olur ve bağımsızdırlar.</button>
     <button type="button" class="mq-opt" data-idx="2">C) Her ikisi de \(\mathcal{N}(0, 1)\) olduğundan \(f_{X,Y} = f_X f_Y\) otomatik sağlanır.</button>
     <button type="button" class="mq-opt" data-idx="3">D) \(X\) ve \(Y\) bağımsızdır ancak korelasyonludur.</button>
-    <div class="mq-fb" data-fb-correct="✅ Harika! Tam kareye tamamlama her 0 ≤ ρ < 1 için f_X, f_Y ~ N(0,1) verir; fakat f_{X,Y}(0,0) = 1/(2π√(1−ρ²)) ≠ 1/(2π) olduğundan yalnızca ρ = 0 iken bağımsızdırlar!" data-fb-wrong="❌ Dikkat! Bsp. 9.48'de her 0 ≤ ρ < 1 için kenar yoğunluklar tam olarak N(0,1) çıkar; ancak ortak yoğunluk f_X·f_Y çarpımına yalnızca ρ = 0 için eşittir — yani ρ = 0,6'da bağımlıdırlar!"></div>
+    <div class="mq-fb" data-fb-correct="✓ Harika! Tam kareye tamamlama her 0 ≤ ρ < 1 için f_X, f_Y ~ N(0,1) verir; fakat f_{X,Y}(0,0) = 1/(2π√(1−ρ²)) ≠ 1/(2π) olduğundan yalnızca ρ = 0 iken bağımsızdırlar!" data-fb-wrong="✗ Dikkat! Bsp. 9.48'de her 0 ≤ ρ < 1 için kenar yoğunluklar tam olarak N(0,1) çıkar; ancak ortak yoğunluk f_X·f_Y çarpımına yalnızca ρ = 0 için eşittir — yani ρ = 0,6'da bağımlıdırlar!"></div>
   </div>
 </div>
 

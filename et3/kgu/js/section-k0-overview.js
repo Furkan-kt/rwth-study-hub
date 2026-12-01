@@ -3,17 +3,17 @@ window.KGU_SECTIONS = window.KGU_SECTIONS || {};
 window.KGU_SECTIONS['sec-k-overview'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">📗 ET3 KGÜ • Ausgabe 2025 (IENT)</span>
-    <span class="hero-tag">🎯 Sayfa 1–19 • 68 Tam Çözüm (1.1–6.7)</span>
-    <span class="hero-tag">✍️ 24 Soru Tipi • 24 Özgün Pratik (72 İpucu)</span>
-    <span class="hero-tag">🚀 Kap. 5 Bandpass &amp; Kap. 6–7 Stochastik Köprüleri</span>
+    <span class="hero-tag">ET3 KGÜ • Ausgabe 2025 (IENT)</span>
+    <span class="hero-tag">Sayfa 1–19 • 68 Tam Çözüm (1.1–6.7)</span>
+    <span class="hero-tag">24 Soru Tipi • 24 Özgün Pratik (72 İpucu)</span>
+    <span class="hero-tag">Kap. 5 Bandpass &amp; Kap. 6–7 Stochastik Köprüleri</span>
   </div>
   <h1>ET3 Kleingruppenübungen (KGÜ) Master Rehberi — Sayfa 1–19 Arasındaki Tüm 68 Görevin Sıfırdan Çözümü</h1>
   <p>Bu portal, <strong>Prof. Dr.-Ing. Alexander Raake</strong>, <strong>Dr.-Ing. Christian Rohlfing</strong> ve <strong>Prof. Dr.-Ing. Jens-Rainer Ohm</strong> (<strong>IENT</strong> — <em>Institut für Nachrichtentechnik / İletişim Tekniği Enstitüsü</em>) tarafından hazırlanan <em>Aufgaben und Lösungen für die Kleingruppenübungen (Ausgabe 2025, 28.08.2025)</em> kitapçığının sağ üst köşede <strong>S. 1’den S. 19’a</strong> kadar uzanan <strong>Kapitel 1–7 arasındaki tüm 68 sorusunu</strong> hiçbir cebirsel adım atlamadan, her kısaltmayı açarak ve resmi PDF çözümlerindeki 3 kritik baskı hatasını ayıklayarak öğretir.</p>
 </div>
 
 <div class="intuition-box">
-  <div class="intuition-title">🧠 KGÜ (Kleingruppenübung) Neden Sınavın Altın Anahtarıdır?</div>
+  <div class="intuition-title">KGÜ (Kleingruppenübung) Neden Sınavın Altın Anahtarıdır?</div>
   <p>RWTH Aachen ET3 sınavında (hem <strong>LSK — 14 Ocak</strong> hem <strong>Hauptklausur — 17 Mart</strong>) büyük <span class="de-term" data-tr="Büyük amfi alıştırması">Großübung</span> sorularının kısa, hızlı ve tuzak odaklı çekirdeği <span class="de-term" data-tr="Küçük grup alıştırması">Kleingruppenübung (KGÜ)</span> sorularında saklıdır. Vorlesung V01–V12 şu an Kapitel 1–4’ü kapsadığı için <strong>Kapitel 5 (Bandpass &amp; Äquivalentes Tiefpasssystem)</strong> ve <strong>Kapitel 6–7 (Korrelation, Wiener-Lee &amp; Stochastische Prozesse)</strong> bölümlerinin başına sıfır ön bilgiyle anlaman için özel <strong>Hızlı Başlangıç Köprüleri</strong> ekledik!</p>
 </div>
 
@@ -21,7 +21,7 @@ window.KGU_SECTIONS['sec-k-overview'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">🗺️ ET3 KGÜ (Sayfa 1–19 • Kapitel 1–7) Görsel Zihin Haritası</div>
+      <div class="card-title">ET3 KGÜ (Sayfa 1–19 • Kapitel 1–7) Görsel Zihin Haritası</div>
       <div style="font-size:13px;color:var(--text-muted)">Tüm 68 görevin 6 ana bölümdeki dağılımı ve tek tıkla geçiş</div>
     </div>
     <span class="slide-badge">6 KAPİTEL GRUBU • 68 AUFGABE</span>
@@ -72,7 +72,7 @@ window.KGU_SECTIONS['sec-k-overview'] = String.raw`
       <rect x="316" y="150" width="268" height="100" rx="12" fill="var(--accent-purple-bg)" stroke="var(--accent-purple)" stroke-width="2" />
       <text x="450" y="174" text-anchor="middle" font-size="13" font-weight="800" fill="var(--accent-purple)">Kapitel 5 (S. 16–17 • 6 Görev)</text>
       <text x="450" y="194" text-anchor="middle" font-size="11.5" fill="var(--text)">5.1–5.6: Echo, Ideal TP &amp; Bandpass</text>
-      <text x="450" y="212" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">🚀 Sıfırdan Bandpass &amp; Eşdeğer TP (h_T) Köprüsü</text>
+      <text x="450" y="212" text-anchor="middle" font-size="10.5" fill="var(--text-muted)"> Sıfırdan Bandpass &amp; Eşdeğer TP (h_T) Köprüsü</text>
       <text x="450" y="234" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent-purple)">Soru Tipleri KT-18 … KT-20</text>
 
       <line x1="584" y1="200" x2="612" y2="200" stroke="var(--rwth-blue)" stroke-width="2" marker-end="url(#k0-arr)" />
@@ -80,25 +80,25 @@ window.KGU_SECTIONS['sec-k-overview'] = String.raw`
       <rect x="616" y="150" width="268" height="100" rx="12" fill="var(--accent-red-bg)" stroke="var(--accent-red)" stroke-width="2" />
       <text x="750" y="174" text-anchor="middle" font-size="13" font-weight="800" fill="var(--accent-red)">Kapitel 6–7 (S. 18–19 • 7 Görev)</text>
       <text x="750" y="194" text-anchor="middle" font-size="11.5" fill="var(--text)">6.1–6.7: Korrelation, AKF &amp; Stochastik</text>
-      <text x="750" y="212" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">🚀 Sıfırdan AKF, Wiener-Lee, PDF/CDF &amp; Gauss Köprüsü</text>
+      <text x="750" y="212" text-anchor="middle" font-size="10.5" fill="var(--text-muted)"> Sıfırdan AKF, Wiener-Lee, PDF/CDF &amp; Gauss Köprüsü</text>
       <text x="750" y="234" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent-red)">Soru Tipleri KT-21 … KT-24</text>
     </svg>
   </div>
 
   <div class="sub-jump" style="margin-top:14px">
-    <a href="#k1-1" onclick="goKguSec('sec-k-kap1');return false">📗 Kap. 1 (1.1–1.14)</a>
-    <a href="#k2-1" onclick="goKguSec('sec-k-kap2');return false">🔁 Kap. 2 (2.1–2.8)</a>
-    <a href="#k3-1" onclick="goKguSec('sec-k-kap3');return false">🌊 Kap. 3 (3.1–3.14)</a>
-    <a href="#k4-1" onclick="goKguSec('sec-k-kap4');return false">📡 Kap. 4 (4.1–4.19)</a>
-    <a href="#k5-1" onclick="goKguSec('sec-k-kap5');return false">🎛️ Kap. 5 (5.1–5.6)</a>
-    <a href="#k6-1" onclick="goKguSec('sec-k-kap67');return false">🎲 Kap. 6–7 (6.1–6.7)</a>
-    <a href="#klab-rect-trap" onclick="goKguSec('sec-k-labs-quiz');return false">🧪 4 Canlı Lab &amp; 20-Q Quiz</a>
+    <a href="#k1-1" onclick="goKguSec('sec-k-kap1');return false">Kap. 1 (1.1–1.14)</a>
+    <a href="#k2-1" onclick="goKguSec('sec-k-kap2');return false">Kap. 2 (2.1–2.8)</a>
+    <a href="#k3-1" onclick="goKguSec('sec-k-kap3');return false">Kap. 3 (3.1–3.14)</a>
+    <a href="#k4-1" onclick="goKguSec('sec-k-kap4');return false">Kap. 4 (4.1–4.19)</a>
+    <a href="#k5-1" onclick="goKguSec('sec-k-kap5');return false">Kap. 5 (5.1–5.6)</a>
+    <a href="#k6-1" onclick="goKguSec('sec-k-kap67');return false">Kap. 6–7 (6.1–6.7)</a>
+    <a href="#klab-rect-trap" onclick="goKguSec('sec-k-labs-quiz');return false">4 Canlı Lab &amp; 20-Q Quiz</a>
   </div>
 </div>
 
 <!-- OFFICIAL PDF TYPO CATCHES -->
 <div class="trap-box">
-  <strong>🔍 Resmi KGÜ PDF (28.08.2025) Çözümlerinde Yakalanan 3 Baskı Hatası (Sınavda Yanılma!):</strong>
+  <strong>Resmi KGÜ PDF (28.08.2025) Çözümlerinde Yakalanan 3 Baskı Hatası (Sınavda Yanılma!):</strong>
   <p style="margin-top:6px">Çözümlerin tamamını sıfırdan türetip Python ile sayısal olarak doğrularken resmi çözüm kağıdında (S. 23–56) 3 adet basım/işaret hatası yakaladık — bu portalda hepsi <strong>%100 doğru haliyle</strong> çözüldü ve ilgili görevlerin içinde kırmızı uyarı kutusuyla işaretlendi:</p>
   <ul style="margin:8px 0 0 18px">
     <li><strong>KGÜ 2.3 (Çözüm S. 28 / PDF s. 34):</strong> Paydada \(p^2 + 7s + 12\) yazılmış; doğru Laplace değişkeni \(p^2 + 7p + 12 = (p+3)(p+4)\) olmalıdır.</li>
@@ -111,7 +111,7 @@ window.KGU_SECTIONS['sec-k-overview'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">📋 24 KGÜ Soru Tipi &amp; Tek Tıkla Çözüm Tarifi Dizini (KT-1 … KT-24)</div>
+      <div class="card-title">24 KGÜ Soru Tipi &amp; Tek Tıkla Çözüm Tarifi Dizini (KT-1 … KT-24)</div>
       <div style="font-size:13px;color:var(--text-muted)">Her soru tipinin kendine ait adım adım <em>Çözüm Tarifi (Rezept)</em> ve 3 ipuçlu özgün pratik kartı vardır</div>
     </div>
     <span class="slide-badge">24 SORU TİPİ • 68 GÖREV</span>
@@ -161,10 +161,10 @@ window.KGU_SECTIONS['sec-k-overview'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">🔤 KGÜ Kısaltma &amp; Sembol Sözlüğü (32 Temel Kısaltma — Filtrelenebilir)</div>
+      <div class="card-title">KGÜ Kısaltma &amp; Sembol Sözlüğü (32 Temel Kısaltma — Filtrelenebilir)</div>
       <div style="font-size:13px;color:var(--text-muted)">Hiçbir kısaltmayı ezberlemeden, Almanca tam açılımı ve Türkçe anlamıyla anında gör</div>
     </div>
-    <input type="search" id="abbrFilter" class="sidebar-search" style="width:240px;margin:0" placeholder="🔍 Kısaltma veya terim ara..." />
+    <input type="search" id="abbrFilter" class="sidebar-search" style="width:240px;margin:0" placeholder="Kısaltma veya terim ara..." />
   </div>
   <div class="abbr-grid" id="abbrGrid">
     <div class="abbr-chip"><strong>KGÜ</strong><span><em>Kleingruppenübung</em> — Küçük grup alıştırması</span></div>

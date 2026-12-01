@@ -6,9 +6,9 @@ window.SECTIONS = window.SECTIONS || {};
 window.SECTIONS['sec-et-kap5a'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">⚡ ET1 • Kapitel 05A (Sayfa 17–20)</span>
-    <span class="hero-tag">🔌 Aufgaben 10, 11, 12 Eksiksiz</span>
-    <span class="hero-tag">🎨 VZS/EZS & E12 Renk Kodu</span>
+    <span class="hero-tag">ET1 • Kapitel 05A (Sayfa 17–20)</span>
+    <span class="hero-tag">Aufgaben 10, 11, 12 Eksiksiz</span>
+    <span class="hero-tag">VZS/EZS & E12 Renk Kodu</span>
   </div>
   <h1>ET1 — Kapitel 05A: Akım, VZS/EZS İşaret Sistemleri & Dirençler</h1>
   <p>Akım yoğunluğu, elektronların sürüklenme hızı, VZS (Tüketici) ve EZS (Üreteç) ok kuralları, bakır iletken direnci, seri/paralel direnç ispatları, E12 serisi, 4-halka renk kodu ve yüksek güçlü LED tasarım tuzağı.</p>
@@ -17,7 +17,7 @@ window.SECTIONS['sec-et-kap5a'] = String.raw`
 <!-- KONU ANLATIMI -->
 <div class="card">
   <div class="card-header">
-    <div><div class="card-title">📚 Konu Anlatımı — Akım Fiziği, VZS/EZS & Dirençler</div></div>
+    <div><div class="card-title">Konu Anlatımı — Akım Fiziği, VZS/EZS & Dirençler</div></div>
     <div style="display:flex;gap:8px;align-items:center">
       <span class="slide-badge">Teori • Kap. 05A</span>
       <button class="done-toggle" data-done="sec-et-kap5a">☐ Tamamlandı</button>
@@ -50,7 +50,7 @@ window.SECTIONS['sec-et-kap5a'] = String.raw`
 <!-- AUFGABE 10 -->
 <div class="card">
   <div class="card-header">
-    <div class="card-title">📝 Aufgabe 10: Laden eines Akkumulators (Sayfa 17 — 10.1–10.5)</div>
+    <div class="card-title">Aufgabe 10: Laden eines Akkumulators (Sayfa 17 — 10.1–10.5)</div>
     <span class="slide-badge">A. 10.1 – 10.5</span>
   </div>
   <p>Verilen: AAA Akü (\(U = 1{,}2\,\text{V},\; Q = 1000\,\text{mAh} = 1\,\text{Ah}\)), şarj süresi \(t = 10\,\text{h}\).</p>
@@ -71,7 +71,7 @@ window.SECTIONS['sec-et-kap5a'] = String.raw`
         \[ E = \frac{U}{d} = \frac{1{,}2\,\text{V}}{20\,\text{cm}} = 0{,}06\,\frac{\text{V}}{\text{cm}} \quad (= 6\,\text{V/m}) \]
         \[ v_D = \mu_n\cdot E = 50\,\frac{\text{cm}^2}{\text{V}\cdot\text{s}}\cdot 0{,}06\,\frac{\text{V}}{\text{cm}} = \mathbf{3\,\frac{\text{cm}}{\text{s}} = 0{,}03\,\frac{\text{m}}{\text{s}}} \]
       </li>
-      <li><strong>10.4. 🚨 KLASİK KAVRAMSAL TUZAK: Akım kaynağı açıldıktan ne kadar sonra aküye bir elektron girer?</strong><br>
+      <li><strong>10.4. KLASİK KAVRAMSAL TUZAK: Akım kaynağı açıldıktan ne kadar sonra aküye bir elektron girer?</strong><br>
         <strong>CEVAP: ANINDA (\(t \approx 0\,\text{s}\), elektrik alanın ışık hızına yakın yayılma süresi ~1 ns)!</strong><br>
         <em>Neden \(20\,\text{cm} / 3\,\text{cm/s} = 6{,}67\,\text{s}\) DEĞİL?</em> Çünkü bakır tel zaten baştan sona serbest elektronlarla <strong>tamamen doludur</strong> (suyla dolu bir bahçe hortumu gibi!). Musluğu açtığında hortumun diğer ucundan su <em>hemen</em> akar — akünün hemen girişindeki elektron anında içeri itilir!
       </li>
@@ -90,7 +90,7 @@ window.SECTIONS['sec-et-kap5a'] = String.raw`
 <!-- AUFGABE 11 -->
 <div class="card">
   <div class="card-header">
-    <div class="card-title">📝 Aufgabe 11: Zählpfeilsysteme 1 — VZS & EZS Uygulaması (Sayfa 18)</div>
+    <div class="card-title">Aufgabe 11: Zählpfeilsysteme 1 — VZS & EZS Uygulaması (Sayfa 18)</div>
     <span class="slide-badge">A. 11.1 – 11.2</span>
   </div>
   <div class="grid-2" style="align-items:center">
@@ -167,7 +167,7 @@ window.SECTIONS['sec-et-kap5a'] = String.raw`
 <!-- AUFGABE 12 -->
 <div class="card">
   <div class="card-header">
-    <div class="card-title">📝 Aufgabe 12: Widerstände, E12 Serisi, Renk Kodu & LED Tasarımı (Sayfa 19–20)</div>
+    <div class="card-title">Aufgabe 12: Widerstände, E12 Serisi, Renk Kodu & LED Tasarımı (Sayfa 19–20)</div>
     <span class="slide-badge">A. 12.1 – 12.6</span>
   </div>
   <div class="formula-box">
@@ -183,10 +183,10 @@ window.SECTIONS['sec-et-kap5a'] = String.raw`
         Eşitse: \(\mathbf{R_{\text{ges}} = \dfrac{R}{3}}\). İki farklı direnç için: \(\mathbf{R_{\text{ges}} = \dfrac{R_1\cdot R_2}{R_1 + R_2}}\).
       </li>
       <li><strong>12.3. \(2R = 7\,\Omega\) nasıl elde edilir?</strong><br>
-        ✅ <strong>(a)</strong> İki \(R\) seri (\(R+R=2R\)) &nbsp;|&nbsp; ❌ (b) Paralel (\(R/2\)) &nbsp;|&nbsp; ✅ <strong>(c)</strong> Boy \(4\,\text{m}\) (\(2L \Rightarrow 2R\)) &nbsp;|&nbsp; ❌ (d) \(L_2=1\,\text{m}, A_2=0{,}02\,\text{mm}^2 \Rightarrow R_2 = \frac{1/2}{2}R = R/4\)!
+        ✓ <strong>(a)</strong> İki \(R\) seri (\(R+R=2R\)) &nbsp;|&nbsp; ✗ (b) Paralel (\(R/2\)) &nbsp;|&nbsp; ✓ <strong>(c)</strong> Boy \(4\,\text{m}\) (\(2L \Rightarrow 2R\)) &nbsp;|&nbsp; ✗ (d) \(L_2=1\,\text{m}, A_2=0{,}02\,\text{mm}^2 \Rightarrow R_2 = \frac{1/2}{2}R = R/4\)!
       </li>
       <li><strong>12.4. \(R/2 = 1{,}75\,\Omega\) nasıl elde edilir?</strong><br>
-        ❌ (a) Seri (\(2R\)) &nbsp;|&nbsp; ✅ <strong>(b)</strong> İki \(R\) paralel (\(R/2\)) &nbsp;|&nbsp; ❌ (c) \(A = 0{,}05\,\text{mm}^2\) (\(5\times\) kesit \(\Rightarrow R/5\), \(R/2\) değil — <code>0,05</code> vs <code>0,02</code> tuzağına dikkat!)
+        ✗ (a) Seri (\(2R\)) &nbsp;|&nbsp; ✓ <strong>(b)</strong> İki \(R\) paralel (\(R/2\)) &nbsp;|&nbsp; ✗ (c) \(A = 0{,}05\,\text{mm}^2\) (\(5\times\) kesit \(\Rightarrow R/5\), \(R/2\) değil — <code>0,05</code> vs <code>0,02</code> tuzağına dikkat!)
       </li>
     </ul>
   </div>
@@ -227,7 +227,7 @@ window.SECTIONS['sec-et-kap5a'] = String.raw`
     Verilen: \(U_{\text{ges}} = 12\,\text{V},\; U_F = 3{,}3\,\text{V},\; I_F = 3000\,\text{mA} = 3\,\text{A}\).
     \[ U_{R_v} = 12\,\text{V} - 3{,}3\,\text{V} = 8{,}7\,\text{V} \;\Longrightarrow\; R_v = \frac{8{,}7\,\text{V}}{3\,\text{A}} = \mathbf{2{,}9\,\Omega} \]
     Uygun E-serisi: <strong>E24 → \(3{,}0\,\Omega\)</strong> (veya E12 → \(3{,}3\,\Omega\)).<br>
-    <strong>🔥 SATIN ALIRKEN NEYE DİKKAT EDİLMELİ? (ÇOK ÖNEMLİ!)</strong>
+    <strong>SATIN ALIRKEN NEYE DİKKAT EDİLMELİ? (ÇOK ÖNEMLİ!)</strong>
     \[ P_{R_v} = U_{R_v}\cdot I_F = 8{,}7\,\text{V}\cdot 3\,\text{A} = \mathbf{26{,}1\,\text{W}} \quad (\text{E24 } 3{,}0\,\Omega\text{ ile: } P = \frac{8{,}7^2}{3{,}0} = 25{,}23\,\text{W}) \]
     Standart \(\frac{1}{4}\,\text{W}\) direnç anında alev alır! En az <strong>30 W'lık soğutuculu yüksek güç direnci (Hochlastwiderstand mit Kühlkörper)</strong> gerekir. Üstelik verim korkunçtur (\(\eta = \frac{3{,}3}{12} = 27{,}5\%\), enerjinin %72,5'i ısıya gider!). Gerçekte bu yüzden yüksek güçlü LED'ler dirençle değil, verimli bir <strong>anahtarlamalı sabit akım sürücüsü (Schaltregler / Konstantstromquelle)</strong> ile sürülür!
   </div>
@@ -240,9 +240,9 @@ window.SECTIONS['sec-et-kap5a'] = String.raw`
 window.SECTIONS['sec-et-kap5b'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">⚡ ET1 • Kapitel 05B (Sayfa 21–25)</span>
-    <span class="hero-tag">🕸️ Aufgaben 13 & 14 Eksiksiz</span>
-    <span class="hero-tag">🌳 8 Spanning Tree (Bäume) & Kısa Devre Tuzağı</span>
+    <span class="hero-tag">ET1 • Kapitel 05B (Sayfa 21–25)</span>
+    <span class="hero-tag">Aufgaben 13 & 14 Eksiksiz</span>
+    <span class="hero-tag">8 Spanning Tree (Bäume) & Kısa Devre Tuzağı</span>
   </div>
   <h1>ET1 — Kapitel 05B: Reihen-Parallelschaltung & Ladeschaltung (Ağ Topolojisi)</h1>
   <p>5 direnç ağının adım adım eşdeğer direnç çözümleri (13.5'teki efsane kısa devre 7 kΩ tuzağı dahil!), ardından E-Bike şarj devresinde düğüm, dal, <strong>tüm 8 olası ağaç (Bäume)</strong> çizimi ve 10 denklemli sistem analizi.</p>
@@ -251,7 +251,7 @@ window.SECTIONS['sec-et-kap5b'] = String.raw`
 <!-- AUFGABE 13 -->
 <div class="card">
   <div class="card-header">
-    <div><div class="card-title">📝 Aufgabe 13: Reihen-Parallelschaltung (Sayfa 21–22 — Tüm 5 Devre!)</div></div>
+    <div><div class="card-title">Aufgabe 13: Reihen-Parallelschaltung (Sayfa 21–22 — Tüm 5 Devre!)</div></div>
     <div style="display:flex;gap:8px;align-items:center">
       <span class="slide-badge">A. 13.1 – 13.5</span>
       <button class="done-toggle" data-done="sec-et-kap5b">☐ Tamamlandı</button>
@@ -288,7 +288,7 @@ window.SECTIONS['sec-et-kap5b'] = String.raw`
     </ol>
   </div>
 
-  <h3>13.5. 🚨 MEŞHUR RWTH TUZAĞI: Renkli Düğüm Boyama ile Kısa Devre Edilen \(7\,\text{k}\Omega\)!</h3>
+  <h3>13.5. MEŞHUR RWTH TUZAĞI: Renkli Düğüm Boyama ile Kısa Devre Edilen \(7\,\text{k}\Omega\)!</h3>
   <div class="diagram-box">
     <svg viewBox="0 0 600 175" width="560" height="164" xmlns="http://www.w3.org/2000/svg">
       <!-- Node X (BLUE): bottom of 4k to left of 17k, 33k, 5k -->
@@ -350,7 +350,7 @@ window.SECTIONS['sec-et-kap5b'] = String.raw`
 <!-- AUFGABE 14 -->
 <div class="card">
   <div class="card-header">
-    <div class="card-title">📝 Aufgabe 14: E-Bike Ladeschaltung — Sistematik Ağ Analizi & 8 Ağaç (Sayfa 23–25)</div>
+    <div class="card-title">Aufgabe 14: E-Bike Ladeschaltung — Sistematik Ağ Analizi & 8 Ağaç (Sayfa 23–25)</div>
     <span class="slide-badge">A. 14.1 – 14.10</span>
   </div>
 

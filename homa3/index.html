@@ -3,151 +3,195 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0F17" />
   <title>RWTH Aachen HÖMA 3 — Höhere Mathematik III Master Çalışma Platformu (Kap. 1–4, 7–9)</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <script id="rwth-theme-init">(function(){try{var d=document.documentElement;if(localStorage.getItem('rwth_hub_theme_v1')==='dark')d.classList.add('dark');if(localStorage.getItem('rwth_sidebar_collapsed_v1')==='1')d.classList.add('sidebar-collapsed');}catch(e){}})();</script>
   <link rel="stylesheet" href="../shared/math.css" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="../shared/study-ui.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-left">
-      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menü">☰</button>
+      <button class="sidebar-toggle-btn" id="sidebarToggleBtn" type="button" aria-label="Sol paneli gizle veya göster" aria-expanded="true" title="Sol Paneli Gizle / Göster">
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="9" y1="4" x2="9" y2="20"></line></svg>
+      </button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menü">
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+      </button>
       <div class="brand">
-        <div class="brand-badge">RWTH HÖMA 3</div>
+        <img class="brand-logo" src="../assets/icon.svg" alt="RWTH Study Hub" width="32" height="32" />
+        <div class="brand-badge">HÖMA 3</div>
         <div>
-          <div class="brand-title">Höhere Mathematik III — Master Rehberi (Kap. 1–4, 7–9)</div>
-          <div class="brand-sub"><span class="badge indigo">Hauptklausur: 22 Şubat 2027 • Hesap Makinesiz</span> • Prof. Dr. Christof Melcher (WS 2026/27)</div>
+          <div class="brand-title">Höhere Mathematik III — Skript (Kap. 1–4, 7–9)</div>
+          <div class="brand-sub"><span class="badge indigo">Hauptklausur: 22 Şubat 2027 · Hesap Makinesiz</span> Prof. Dr. Christof Melcher (WS 2026/27)</div>
         </div>
       </div>
     </div>
     <div class="topbar-right">
-      <a class="nav-hub-link top-hub-link" href="uebung-kgu/index.html" style="border-color:var(--accent-teal);color:var(--accent-teal);background:var(--accent-teal-bg)">📝 Übung &amp; KGÜ</a>
-      <a class="nav-hub-link top-hub-link" href="../index.html">🏠 Study Hub</a>
+      <a class="nav-hub-link top-hub-link" href="../strategies/index.html?course=homa3">Soru Reçeteleri</a>
+      <a class="nav-hub-link top-hub-link" href="uebung-kgu/index.html">Übung &amp; KGÜ</a>
+      <a class="nav-hub-link top-hub-link" href="../index.html">
+        <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        Study Hub
+      </a>
       <div class="progress-pill" title="Tamamlanan çalışma modülleri">
         <span id="progressText">0 / 19 Modül</span>
         <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar"></div></div>
       </div>
-      <button class="theme-btn" id="themeBtn" type="button">🌙 Gece Modu</button>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Tema Değiştir">
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <span>Gece</span>
+      </button>
     </div>
   </header>
 
   <div class="layout">
-    <aside class="sidebar" id="sidebar">
-      <a class="nav-hub-link" href="../index.html">🏠 RWTH Study Hub’a Dön</a>
-      <a class="nav-hub-link" href="uebung-kgu/index.html" style="border-color:var(--accent-teal);color:var(--accent-teal);background:var(--accent-teal-bg)">📝 Übung &amp; KGÜ (Blatt 1–5 + Teil 1)</a>
-      <input type="search" id="navSearch" class="sidebar-search" placeholder="🔍 Konu, formül veya terim ara..." />
+    <aside class="sidebar" id="sidebar" aria-label="HÖMA 3 Gezinme Paneli">
+      <div class="sidebar-head">
+        <a class="sidebar-hub-link" href="../index.html">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          Study Hub
+        </a>
+        <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" type="button" aria-label="Sol paneli gizle" title="Sol Paneli Gizle">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+      </div>
+
+      <nav class="portal-switcher" aria-label="HÖMA 3 Portal Seçimi">
+        <span class="portal-tab is-current" aria-current="page">Skript</span>
+        <a class="portal-tab" href="uebung-kgu/index.html">Übung &amp; KGÜ</a>
+      </nav>
+
+      <a class="sidebar-strategy-link" href="../strategies/index.html?course=homa3">
+        <span class="sidebar-strategy-link-main">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          <span>Soru Reçeteleri (HÖMA 3)</span>
+        </span>
+        <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </a>
+
+      <div class="sidebar-search-wrap">
+        <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="search" id="navSearch" class="sidebar-search" placeholder="Konu, formül veya terim ara..." />
+      </div>
 
       <div class="nav-group">
-        <div class="nav-group-title">🎯 Başlangıç &amp; Strateji</div>
+        <div class="nav-group-title">Başlangıç &amp; Strateji</div>
         <button class="nav-item active" data-sec="sec-hm3-overview" type="button">
-          <span>HÖMA 3 Yol Haritası &amp; 24 Kritik Tuzak</span>
+          <span class="nav-item-main"><span class="nav-code">00</span><span class="nav-label">HÖMA 3 Yol Haritası &amp; 24 Kritik Tuzak</span></span>
           <span class="nav-check">✓</span>
         </button>
         <button class="nav-item" data-sec="sec-hm3-detector" type="button">
-          <span>🎯 Soru Tipi Dedektörü (26 Kalıp)</span>
+          <span class="nav-item-main"><span class="nav-code">DET</span><span class="nav-label">Soru Tipi Dedektörü (26 Kalıp)</span></span>
           <span class="nav-check">✓</span>
         </button>
       </div>
 
       <div class="nav-group">
-        <div class="nav-group-title">📖 Sözlük &amp; Karşılaştırma</div>
+        <div class="nav-group-title">Sözlük &amp; Karşılaştırma</div>
         <button class="nav-item" data-sec="sec-hm3-glossary" type="button">
-          <span>Almanca–Türkçe Sözlük 140+ &amp; Flashcard</span>
+          <span class="nav-item-main"><span class="nav-code">TER</span><span class="nav-label">Almanca–Türkçe Sözlük 140+ &amp; Flashcard</span></span>
           <span class="nav-check">✓</span>
         </button>
         <button class="nav-item" data-sec="sec-hm3-compare" type="button">
-          <span>Zıt Kavramlar &amp; 20 Karar Matrisi</span>
+          <span class="nav-item-main"><span class="nav-code">MAT</span><span class="nav-label">Zıt Kavramlar &amp; 20 Karar Matrisi</span></span>
           <span class="nav-check">✓</span>
         </button>
       </div>
 
       <div class="nav-group">
-        <div class="nav-group-title">🧭 Kap 1: Vektoranalysis</div>
+        <div class="nav-group-title">Kap 1 · Vektoranalysis</div>
         <button class="nav-item" data-sec="sec-hm3-k1-grad" type="button">
-          <span>Kap 1.1–1.2: Jacobimatrix, Gradient &amp; Coulomb</span>
+          <span class="nav-item-main"><span class="nav-code">1.1</span><span class="nav-label">Jacobimatrix, Gradient &amp; Coulomb</span></span>
           <span class="nav-check">✓</span>
         </button>
         <button class="nav-item" data-sec="sec-hm3-k1-divrot" type="button">
-          <span>Kap 1.3–1.6: Div, Rot, Δ, Graßmann &amp; Lab 1</span>
+          <span class="nav-item-main"><span class="nav-code">1.3</span><span class="nav-label">Div, Rot, Δ, Graßmann &amp; Lab 1</span></span>
           <span class="nav-check">✓</span>
         </button>
       </div>
 
       <div class="nav-group">
-        <div class="nav-group-title">〰️ Kap 2: Kurvenintegrale</div>
+        <div class="nav-group-title">Kap 2 · Kurvenintegrale</div>
         <button class="nav-item" data-sec="sec-hm3-k2-kurve" type="button">
-          <span>Kap 2.1–2.2: Eğri İntegrali, 1. Hauptsatz &amp; Bsp 2.12</span>
+          <span class="nav-item-main"><span class="nav-code">2.1</span><span class="nav-label">Eğri İntegrali, 1. Hauptsatz &amp; Bsp 2.12</span></span>
           <span class="nav-check">✓</span>
         </button>
         <button class="nav-item" data-sec="sec-hm3-k2-poincare" type="button">
-          <span>Kap 2.3–2.4: Poincaré, Sterngebiet, Homotopi &amp; Lab 2</span>
+          <span class="nav-item-main"><span class="nav-code">2.3</span><span class="nav-label">Poincaré, Sterngebiet, Homotopi &amp; Lab 2</span></span>
           <span class="nav-check">✓</span>
         </button>
       </div>
 
       <div class="nav-group">
-        <div class="nav-group-title">🧊 Kap 3: Parametre &amp; Çok Katlı İntegraller</div>
+        <div class="nav-group-title">Kap 3 · Parametre &amp; Çok Katlı İntegraller</div>
         <button class="nav-item" data-sec="sec-hm3-k3-param" type="button">
-          <span>Kap 3.1–3.2: Parameterintegral, Leibniz &amp; Majorante</span>
+          <span class="nav-item-main"><span class="nav-code">3.1</span><span class="nav-label">Parameterintegral, Leibniz &amp; Majorante</span></span>
           <span class="nav-check">✓</span>
         </button>
         <button class="nav-item" data-sec="sec-hm3-k3-mehrfach" type="button">
-          <span>Kap 3.3–3.5: Fubini, Cavalieri, Normalbereich &amp; Lab 3</span>
+          <span class="nav-item-main"><span class="nav-code">3.3</span><span class="nav-label">Fubini, Cavalieri, Normalbereich &amp; Lab 3</span></span>
           <span class="nav-check">✓</span>
         </button>
       </div>
 
       <div class="nav-group">
-        <div class="nav-group-title">🌀 Kap 4: Düzlemde İntegral Teoremleri</div>
+        <div class="nav-group-title">Kap 4 · Düzlemde İntegral Teoremleri</div>
         <button class="nav-item" data-sec="sec-hm3-k4-stokes" type="button">
-          <span>Kap 4.1–4.2: Stokes/Green, Gauß 2D, Planimeter &amp; Lab 4</span>
+          <span class="nav-item-main"><span class="nav-code">4.1</span><span class="nav-label">Stokes/Green, Gauß 2D, Planimeter &amp; Lab 4</span></span>
           <span class="nav-check">✓</span>
         </button>
       </div>
 
       <div class="nav-group">
-        <div class="nav-group-title">📈 Kap 7: Fonksiyon Dizileri &amp; Serileri</div>
+        <div class="nav-group-title">Kap 7 · Fonksiyon Dizileri &amp; Serileri</div>
         <button class="nav-item" data-sec="sec-hm3-k7-konv" type="button">
-          <span>Kap 7.1–7.2 (alte 6.1–6.2): Punktweise vs Gleichmäßig &amp; Lab 5</span>
+          <span class="nav-item-main"><span class="nav-code">7.1</span><span class="nav-label">Punktweise vs Gleichmäßig &amp; Lab 5</span></span>
           <span class="nav-check">✓</span>
         </button>
         <button class="nav-item" data-sec="sec-hm3-k7-reihen" type="button">
-          <span>Kap 7.3–7.4 (+7.5): M-Test, Potenzreihen, Banach &amp; L²</span>
+          <span class="nav-item-main"><span class="nav-code">7.3</span><span class="nav-label">M-Test, Potenzreihen, Banach &amp; L²</span></span>
           <span class="nav-check">✓</span>
         </button>
       </div>
 
       <div class="nav-group">
-        <div class="nav-group-title">🌊 Kap 8: Fourier Serileri</div>
+        <div class="nav-group-title">Kap 8 · Fourier Serileri</div>
         <button class="nav-item" data-sec="sec-hm3-k8-poly" type="button">
-          <span>Kap 8.1–8.2 (alte 7.1–7.2): Fourier-Polynome &amp; Sägezahn</span>
+          <span class="nav-item-main"><span class="nav-code">8.1</span><span class="nav-label">Fourier-Polynome &amp; Sägezahn</span></span>
           <span class="nav-check">✓</span>
         </button>
         <button class="nav-item" data-sec="sec-hm3-k8-konv" type="button">
-          <span>Kap 8.5 (+8.3): Dirichlet-Kern, Parseval, Konvergenz &amp; Lab 6</span>
+          <span class="nav-item-main"><span class="nav-code">8.5</span><span class="nav-label">Dirichlet-Kern, Parseval, Konvergenz &amp; Lab 6</span></span>
           <span class="nav-check">✓</span>
         </button>
       </div>
 
       <div class="nav-group">
-        <div class="nav-group-title">🎲 Kap 9: Stokastik</div>
+        <div class="nav-group-title">Kap 9 · Stokastik</div>
         <button class="nav-item" data-sec="sec-hm3-k9-grund" type="button">
-          <span>Kap 9.1–9.3 (alte 8.1–8.3): σ-Algebra, Urne, Bayes, ZV &amp; Lab 7</span>
+          <span class="nav-item-main"><span class="nav-code">9.1</span><span class="nav-label">σ-Algebra, Urne, Bayes, ZV &amp; Lab 7</span></span>
           <span class="nav-check">✓</span>
         </button>
         <button class="nav-item" data-sec="sec-hm3-k9-momente" type="button">
-          <span>Kap 9.4–9.5 (alte 8.4–8.5): E, Var, Tschebyschew, 2D-Norm &amp; Lab 8</span>
+          <span class="nav-item-main"><span class="nav-code">9.4</span><span class="nav-label">E, Var, Tschebyschew, 2D-Norm &amp; Lab 8</span></span>
           <span class="nav-check">✓</span>
         </button>
       </div>
 
       <div class="nav-group">
-        <div class="nav-group-title">🏆 Pratik &amp; Klausur Simülatörü</div>
+        <div class="nav-group-title">Pratik &amp; Klausur Simülatörü</div>
         <button class="nav-item" data-sec="sec-hm3-practice" type="button">
-          <span>14 Çözümlü Klausur Problemi &amp; 10 Soru Üreteci</span>
+          <span class="nav-item-main"><span class="nav-code">PRK</span><span class="nav-label">14 Çözümlü Klausur Problemi &amp; 10 Üreteç</span></span>
           <span class="nav-check">✓</span>
         </button>
         <button class="nav-item" data-sec="sec-hm3-quiz" type="button">
-          <span>35 Soruluk Zamanlı HÖMA 3 Simülatörü</span>
+          <span class="nav-item-main"><span class="nav-code">KLA</span><span class="nav-label">35 Soruluk Zamanlı HÖMA 3 Simülatörü</span></span>
           <span class="nav-check">✓</span>
         </button>
       </div>
@@ -189,6 +233,7 @@
   <script src="js/section-k9-stochastik.js"></script>
   <script src="js/section-practice-quiz.js"></script>
   <script src="js/app.js"></script>
+  <script src="../shared/pwa.js"></script>
 <!-- artifact-status -->
 </body>
 </html>

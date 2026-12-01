@@ -6,9 +6,9 @@ window.SECTIONS = window.SECTIONS || {};
 window.SECTIONS['sec-hm3-practice'] = String.raw`
 <div class="section-hero hero">
   <div class="tag-row">
-    <span class="hero-tag">📝 14 Klasik Problem (Kap. 1–4, 7–9 • Bölüm Başına 2)</span>
-    <span class="hero-tag">🧠 Hesap Makinesiz El İle Sağlama (Plausibilitätsprüfung)</span>
-    <span class="hero-tag">🎲 10 Kalıplı Canlı Rastgele Üreteç</span>
+    <span class="hero-tag">14 Klasik Problem (Kap. 1–4, 7–9 • Bölüm Başına 2)</span>
+    <span class="hero-tag">Hesap Makinesiz El İle Sağlama (Plausibilitätsprüfung)</span>
+    <span class="hero-tag">10 Kalıplı Canlı Rastgele Üreteç</span>
   </div>
   <h1>Pratik Kampı: El İle Sağlama Kısayolları, 14 Tam Çözüm &amp; Canlı Üreteç</h1>
   <p>HÖMA 3 <strong>Hauptklausur (22 Şubat 2027)</strong> tamamen <strong>hesap makinesiz</strong> yapılır — bu yüzden kalemle kusursuz cebir kurmak kadar, bulduğun sonucu 10 saniyede kendi kendine doğrulamak (<span class="de-term" data-tr="Mantık ve Tutarlılık Sağlaması">Plausibilitätsprüfung</span>) da sana onlarca puan kazandırır! Aşağıda önce <strong>7 bölümlük el ile sağlama kısayol kartını</strong>, ardından hiçbir cebirsel adım atlanmadan çözülmüş <strong>14 klasik sınav problemini</strong> (<span class="de-term" data-tr="Adım Adım Çözüm Açıcı">Stepper</span> + <em>"Bu adımda ne yaptık ve neden?"</em> kutularıyla), en altta ise <strong>10 kalıptan sınırsız sayı üreten canlı soru üretecini</strong> bulacaksın.</p>
@@ -18,14 +18,14 @@ window.SECTIONS['sec-hm3-practice'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">🧠 Hesap Makinesiz HÖMA 3 El İle Sağlama (Plausibilitätsprüfung) Kısayol Kartı</div>
+      <div class="card-title">Hesap Makinesiz HÖMA 3 El İle Sağlama (Plausibilitätsprüfung) Kısayol Kartı</div>
       <div style="font-size:13px;color:var(--text-muted)">Hesap makinesi yokken işaret, sabit ve sınır hatalarını 10 saniyede yakalayan 7 altın test</div>
     </div>
     <span class="slide-badge">HESAP MAKİNESİZ SÜPER GÜÇ</span>
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">💡 Altın Kural: Her Sonucun En Az Bir Hızlı Çapraz Testi Vardır!</div>
+    <div class="plaus-title">Altın Kural: Her Sonucun En Az Bir Hızlı Çapraz Testi Vardır!</div>
     Sınavda bir integral veya potansiyel bulduğunda bir sonraki soruya geçmeden önce aşağıdaki <strong>10 saniyelik el testlerinden</strong> birini uygula; işaret kayması, kayıp \(\frac{1}{2}\) çarpanı veya ters sınır anında kendini ele verir!
   </div>
 
@@ -83,7 +83,7 @@ window.SECTIONS['sec-hm3-practice'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">📝 14 Tam Çözümlü Klasik HÖMA 3 Klausur Problemi (Bölüm Başına 2 • Aşamalı Stepper)</div>
+      <div class="card-title">14 Tam Çözümlü Klasik HÖMA 3 Klausur Problemi (Bölüm Başına 2 • Aşamalı Stepper)</div>
       <div style="font-size:13px;color:var(--text-muted)">Önce kalemle kendin dene, sonra adım adım aç! P1–P2: Kap. 1 • P3–P4: Kap. 2 • P5–P6: Kap. 3 • P7–P8: Kap. 4 • P9–P10: Kap. 7 • P11–P12: Kap. 8 • P13–P14: Kap. 9</div>
     </div>
     <span class="slide-badge">14 KLASİK PROBLEM</span>
@@ -507,7 +507,7 @@ window.SECTIONS['sec-hm3-practice'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">🎲 Canlı Rastgele HÖMA 3 Soru Üreteci (10 Kalıp • Sınırsız Pratik)</div>
+      <div class="card-title">Canlı Rastgele HÖMA 3 Soru Üreteci (10 Kalıp • Sınırsız Pratik)</div>
       <div style="font-size:13px;color:var(--text-muted)">Kap. 1–4 ve 7–9'daki 10 temel sınav kalıbından yeni sayılarla hesap makinesiz çöz, adım adım çözümle doğrula!</div>
     </div>
     <span class="slide-badge">10 KALIP ÜRETEÇ</span>
@@ -526,9 +526,9 @@ window.SECTIONS['sec-hm3-practice'] = String.raw`
 window.SECTIONS['sec-hm3-quiz'] = String.raw`
 <div class="section-hero hero">
   <div class="tag-row">
-    <span class="hero-tag">🏆 35 Soruluk HÖMA 3 Klausur Simülatörü (Kap. 1–4, 7–9)</span>
-    <span class="hero-tag">⏱️ 60 Dakika Canlı Sayaç</span>
-    <span class="hero-tag">🚫 Hesap Makinesiz • 5 Soru × 7 Bölüm</span>
+    <span class="hero-tag">35 Soruluk HÖMA 3 Klausur Simülatörü (Kap. 1–4, 7–9)</span>
+    <span class="hero-tag">60 Dakika Canlı Sayaç</span>
+    <span class="hero-tag">Hesap Makinesiz • 5 Soru × 7 Bölüm</span>
   </div>
   <h1>Zamanlı HÖMA 3 Hauptklausur Deneme Sınavı (Kap. 1–4 &amp; 7–9)</h1>
   <p><strong>22 Şubat 2027 Hauptklausur</strong> (Prof. Dr. Christof Melcher, WS 2026/27) öncesi gerçek sınav baskısını hesap makinesiz test et! 60 dakikalık sayacı başlat, kalem ve kâğıtla <strong>35 klasik HÖMA 3 sorusunu</strong> (Kap. 1, 2, 3, 4, 7, 8 ve 9'un her birinden 5'er soru) çöz. Her soruda anında doğru/yanlış puanı, tuzak açıklaması ve sadece yanlış yaptığın soruları tekrar süzme filtresi hazır!</p>
@@ -537,7 +537,7 @@ window.SECTIONS['sec-hm3-quiz'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">📝 HÖMA 3 Hauptklausur Sınav Simülasyonu (35 Soru • 60 Dakika)</div>
+      <div class="card-title">HÖMA 3 Hauptklausur Sınav Simülasyonu (35 Soru • 60 Dakika)</div>
       <div style="font-size:13px;color:var(--text-muted)">Kap. 1–4 &amp; 7–9 Tüm Konular • Yanlışları Filtrele • Anında Puan &amp; Tuzak Analizi</div>
     </div>
     <span class="slide-badge">35 SORU • 60 DK</span>

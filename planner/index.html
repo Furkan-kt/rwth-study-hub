@@ -2,7 +2,12 @@
 <html lang="tr" data-theme="light"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B1026">
   <title>Sınav &amp; LSK Çalışma Programı v3</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
   <style>
     /* ==========================================================================
        DESIGN TOKENS & THEMES (Slate Navy + Teal + Rose/Amber) — 100% Offline
@@ -162,15 +167,21 @@
     }
 
     .brand-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #14B8A6, #0F766E);
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: transparent;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(20, 184, 166, 0.35);
+      overflow: hidden;
+    }
+
+    .brand-icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     .brand-title {
@@ -1038,7 +1049,7 @@
 
     .toast-container {
       position: fixed;
-      bottom: 20px;
+      bottom: 76px;
       right: 20px;
       display: flex;
       flex-direction: column;
@@ -1063,6 +1074,178 @@
     @keyframes toast-in { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: translateX(0); } }
 
     /* ==========================================================================
+       STUDY METHOD BADGE (4 RWTH Methods)
+       ========================================================================== */
+    .badge-method {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      font-weight: 700;
+    }
+    .badge-method-vorlesung {
+      background: rgba(15, 118, 110, 0.1);
+      color: var(--accent-soft-text);
+      border: 1px solid rgba(15, 118, 110, 0.28);
+    }
+    .badge-method-ubung {
+      background: rgba(2, 132, 199, 0.11);
+      color: var(--badge-donem-fg);
+      border: 1px solid rgba(2, 132, 199, 0.28);
+    }
+    .badge-method-kgu {
+      background: rgba(124, 58, 237, 0.11);
+      color: var(--badge-prak-fg);
+      border: 1px solid rgba(124, 58, 237, 0.28);
+    }
+    .badge-method-tekrar {
+      background: rgba(217, 119, 6, 0.12);
+      color: var(--badge-lsk-fg);
+      border: 1px solid rgba(217, 119, 6, 0.3);
+    }
+
+    /* ==========================================================================
+       BOTTOM-RIGHT FLOATING SETTINGS GEAR & POPOVER MENU
+       ========================================================================== */
+    .settings-widget {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+    }
+
+    .settings-fab {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      box-shadow: var(--shadow-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .settings-fab:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-1px);
+    }
+    .settings-fab:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+    .settings-fab svg {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .settings-fab.open {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--bg-card);
+    }
+    .settings-fab.open svg {
+      transform: rotate(52deg);
+    }
+
+    .settings-popover {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 10px);
+      width: 264px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      padding: 6px;
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+      transform-origin: bottom right;
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.16s ease;
+    }
+    .settings-popover.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    .settings-popover-label {
+      padding: 6px 10px 4px;
+      font-size: 0.69rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .settings-menu-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 0.83rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .settings-menu-item:hover {
+      background: var(--bg-subtle);
+    }
+    .settings-menu-item:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: -2px;
+    }
+    .settings-menu-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .settings-menu-left svg {
+      flex-shrink: 0;
+      color: var(--text-muted);
+    }
+    .settings-menu-item:hover .settings-menu-left svg {
+      color: var(--accent-primary);
+    }
+    .settings-menu-pill {
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+    .settings-divider {
+      height: 1px;
+      background: var(--border-color);
+      margin: 5px 4px;
+    }
+    .settings-menu-item-danger {
+      color: var(--badge-alttan-fg);
+    }
+    .settings-menu-item-danger .settings-menu-left svg,
+    .settings-menu-item-danger:hover .settings-menu-left svg {
+      color: var(--badge-alttan-fg);
+    }
+    .settings-menu-item-danger:hover {
+      background: var(--badge-alttan-bg);
+    }
+
+    /* ==========================================================================
        RESPONSIVE BREAKPOINTS
        ========================================================================== */
     @media (max-width: 1020px) {
@@ -1074,10 +1257,12 @@
 
     @media (max-width: 640px) {
       .header-inner { padding: 12px 14px; }
-      .app-main { padding: 14px 12px 44px; }
+      .app-main { padding: 14px 12px 76px; }
       .form-row-2 { grid-template-columns: 1fr; }
       .btn-label-hide-sm { display: none; }
       .day-selector-grid { grid-template-columns: repeat(7, minmax(125px, 1fr)); }
+      .settings-widget { right: 14px; bottom: 14px; }
+      .toast-container { right: 14px; bottom: 68px; left: 14px; max-width: none; }
     }
   </style>
 </head>
@@ -1090,17 +1275,78 @@
     <div class="header-inner">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          <svg id="rwth-brand-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="44" height="44">
+            <defs>
+              <linearGradient id="plBgBase" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0D1942" />
+                <stop offset="48%" stop-color="#09102A" />
+                <stop offset="100%" stop-color="#050712" />
+              </linearGradient>
+              <radialGradient id="plCobaltGlow" cx="30%" cy="24%" r="72%">
+                <stop offset="0%" stop-color="#1E3A8A" stop-opacity="0.72" />
+                <stop offset="52%" stop-color="#1B103A" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="#05060D" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="plRimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#E2E8F0" stop-opacity="0.72" />
+                <stop offset="45%" stop-color="#60A5FA" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.55" />
+              </linearGradient>
+              <linearGradient id="plOrbitA" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F8FAFC" stop-opacity="0.95" />
+                <stop offset="45%" stop-color="#93C5FD" stop-opacity="0.88" />
+                <stop offset="100%" stop-color="#6366F1" stop-opacity="0.85" />
+              </linearGradient>
+              <linearGradient id="plOrbitB" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#E2E8F0" stop-opacity="0.92" />
+                <stop offset="50%" stop-color="#818CF8" stop-opacity="0.82" />
+                <stop offset="100%" stop-color="#CBD5E1" stop-opacity="0.88" />
+              </linearGradient>
+              <linearGradient id="plHexStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F8FAFC" />
+                <stop offset="45%" stop-color="#93C5FD" />
+                <stop offset="100%" stop-color="#6366F1" />
+              </linearGradient>
+              <linearGradient id="plHexFill" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#111F4D" />
+                <stop offset="55%" stop-color="#091029" />
+                <stop offset="100%" stop-color="#0E0B26" />
+              </linearGradient>
+              <linearGradient id="plSilverLetter" x1="15%" y1="0%" x2="85%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="45%" stop-color="#E2E8F0" />
+                <stop offset="100%" stop-color="#94A3B8" />
+              </linearGradient>
+              <linearGradient id="plCobaltAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#38BDF8" />
+                <stop offset="50%" stop-color="#60A5FA" />
+                <stop offset="100%" stop-color="#818CF8" />
+              </linearGradient>
+              <clipPath id="plSquircleClip">
+                <rect x="16" y="16" width="480" height="480" rx="112" ry="112" />
+              </clipPath>
+            </defs>
+            <g clip-path="url(#plSquircleClip)">
+              <rect x="16" y="16" width="480" height="480" fill="url(#plBgBase)" />
+              <rect x="16" y="16" width="480" height="480" fill="url(#plCobaltGlow)" />
+              <circle cx="256" cy="256" r="190" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-opacity="0.2" />
+              <ellipse cx="256" cy="256" rx="178" ry="74" fill="none" stroke="url(#plOrbitA)" stroke-width="7.5" transform="rotate(-30 256 256)" />
+              <ellipse cx="256" cy="256" rx="178" ry="74" fill="none" stroke="url(#plOrbitB)" stroke-width="7.5" transform="rotate(30 256 256)" />
+              <circle cx="410.2" cy="167" r="6.5" fill="#F8FAFC" />
+              <circle cx="101.8" cy="167" r="5.5" fill="#E2E8F0" />
+              <polygon points="256,142 354.7,199 354.7,313 256,370 157.3,313 157.3,199" fill="url(#plHexFill)" stroke="url(#plHexStroke)" stroke-width="4.5" stroke-linejoin="round" />
+              <path fill="url(#plSilverLetter)" fill-rule="evenodd" d="M 202 190 L 266 190 C 293 190 309 205 309 227 C 309 245 298 257 281 262 L 313 309 L 284 309 L 255 265 L 228 265 L 228 309 L 202 309 Z M 228 212 L 228 243 L 263 243 C 276 243 283 237 283 227.5 C 283 218 276 212 263 212 Z" />
+              <rect x="218" y="323" width="76" height="5" rx="2.5" fill="url(#plCobaltAccent)" />
+            </g>
+            <rect x="18" y="18" width="476" height="476" rx="110" ry="110" fill="none" stroke="url(#plRimGrad)" stroke-width="3" />
           </svg>
         </div>
         <div>
           <div class="brand-title">Sınav &amp; LSK Çalışma Programı</div>
           <div class="rule-pills">
             <span class="rule-pill rule-pill-teal">2s Bloklar</span>
-            <span class="rule-pill">42s/Hafta • Ort. 7s/Gün</span>
-            <span class="rule-pill rule-pill-amber">HÖMA 3: Pzt–Çar</span>
+            <span class="rule-pill" id="header-hours-pill">28s/Hafta • Maks. 2 Ders/Gün (+Pr.)</span>
+            <span class="rule-pill rule-pill-amber">HÖMA 3: Pzt–Çar</span>
             <span class="rule-pill rule-pill-teal">ET 3 ≠ MMET Gün</span>
             <span class="rule-pill rule-pill-rose">Alttan: ET1, İNFO1, MMET, Pr.İnfo</span>
           </div>
@@ -1109,52 +1355,6 @@
 
       <div class="header-actions">
         <a class="btn btn-header-ghost" href="../index.html" style="text-decoration:none" title="RWTH Study Hub Ana Sayfasına Dön">← RWTH Study Hub</a>
-        <button class="btn btn-download" id="btn-download-html" title="Tüm güncel verilerinle birlikte çevrimdışı HTML uygulaması olarak indir">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-          <span>Bilgisayara İndir (.html)</span>
-        </button>
-
-        <button class="btn btn-header-ghost" id="btn-export-csv" title="Aktif sekmeyi Excel uyumlu CSV olarak indir">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-            <polyline points="14 2 14 8 20 8"></polyline>
-            <line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="16" y2="17"></line>
-          </svg>
-          <span class="btn-label-hide-sm">CSV (Excel)</span>
-        </button>
-
-        <button class="btn btn-header-ghost" id="btn-export-json" title="JSON yedeği indir">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
-            <polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline>
-          </svg>
-          <span class="btn-label-hide-sm">JSON Yedek</span>
-        </button>
-
-        <button class="btn btn-header-ghost" id="btn-import-json" title="JSON yedeği yükle">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line>
-          </svg>
-          <span class="btn-label-hide-sm">JSON Yükle</span>
-        </button>
-        <input type="file" id="json-file-input" accept=".json,application/json" style="display:none">
-
-        <button class="btn btn-header-ghost" id="btn-reset-default" title="v3 varsayılan 2 saatlik programa sıfırla">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="1 4 1 10 7 10"></polyline>
-            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
-          </svg>
-          <span class="btn-label-hide-sm">Varsayılana Sıfırla</span>
-        </button>
-
-        <button class="btn btn-header-ghost btn-icon-only" id="btn-theme-toggle" title="Karanlık / Aydınlık Mod" aria-label="Tema Değiştir">
-          <svg id="theme-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-        </button>
       </div>
     </div>
   </header>
@@ -1237,9 +1437,115 @@
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
   <!-- ======================================================================
-       EMBEDDED LIVE STATE (Auto-serialized on "Bilgisayara İndir (.html)")
+       BOTTOM-RIGHT SETTINGS GEAR & POPOVER MENU
        ====================================================================== -->
-  <script id="embedded-state" type="application/json">{"meta":{"version":3,"savedAt":"2026-11-26T22:00:00.000Z"},"theme":"light","exams":[{"id":"ex_1","ders":"ET 1 — LSK 1","kategori":"Alttan Ders","tur":"LSK (Bonus Quiz)","tarih":"2026-11-25","not":"Bugün! Bonus puan quiz","durum":"Hazır"},{"id":"ex_2","ders":"ET 1 — LSK 2","kategori":"Alttan Ders","tur":"LSK (Bonus Quiz)","tarih":"2027-01-13","not":"ET 3 LSK'dan 1 gün önce — önceden hazır ol","durum":"Devam Ediyor"},{"id":"ex_3","ders":"ET 3 — LSK 1","kategori":"Dönem Dersi","tur":"LSK (Bonus Quiz)","tarih":"2027-01-14","not":"ET 1 LSK 2 ile art arda günler","durum":"Başlanmadı"},{"id":"ex_4","ders":"ET 1 — LSK 3","kategori":"Alttan Ders","tur":"LSK (Bonus Quiz)","tarih":"2027-02-03","not":"Final öncesi son bonus puan fırsatı","durum":"Başlanmadı"},{"id":"ex_5","ders":"MMET — İlk Sınav (Klausur)","kategori":"Alttan Ders","tur":"Klausur (Ana Sınav)","tarih":"2027-02-10","not":"En erken ana sınav (İNFO 1'den 1 gün önce)","durum":"Devam Ediyor"},{"id":"ex_6","ders":"İNFO 1 — İlk Sınav (Klausur)","kategori":"Alttan Ders","tur":"Klausur (Ana Sınav)","tarih":"2027-02-11","not":"MMET'in ertesi günü — alttan ders öncelikli","durum":"Devam Ediyor"},{"id":"ex_7","ders":"ET 1 — İlk Sınav (Klausur)","kategori":"Alttan Ders","tur":"Klausur (Ana Sınav)","tarih":"2027-02-17","not":"3 LSK bonusu + çıkmış Klausur çözümü","durum":"Devam Ediyor"},{"id":"ex_8","ders":"HÖMA 3 — İlk Sınav (Klausur)","kategori":"Dönem Dersi","tur":"Klausur (Ana Sınav)","tarih":"2027-02-22","not":"Pzt–Çar 2'şer saatlik 3 blokla (6s/hafta) düzenli bitir","durum":"Devam Ediyor"},{"id":"ex_9","ders":"ET 3 — İlk Sınav (Klausur)","kategori":"Dönem Dersi","tur":"Klausur (Ana Sınav)","tarih":"2027-03-17","not":"En geç sınav; 14 Ocak LSK sonrası kademeli artış","durum":"Başlanmadı"}],"weeklyBlocks":[{"id":"wb_1","gun":"Pazartesi","saatAraligi":"09:00 - 11:00","ders":"ET 1","kategori":"Alttan Ders","icerik":"Konu anlatımı & devre analizi temelleri (Hafta başı alttan önceliği)","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_2","gun":"Pazartesi","saatAraligi":"11:30 - 13:30","ders":"MMET","kategori":"Alttan Ders","icerik":"En erken Klausur (10 Şubat) — konu özeti & temel soru (ET 3 yok)","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_3","gun":"Pazartesi","saatAraligi":"14:30 - 16:30","ders":"İNFO 1","kategori":"Alttan Ders","icerik":"Algoritma, veri yapıları & kod pratiği","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_4","gun":"Pazartesi","saatAraligi":"17:00 - 19:00","ders":"HÖMA 3","kategori":"Dönem Dersi","icerik":"Perşembe öncesi HÖMA 3 Blok 1/3 — konu & örnekler","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_5","gun":"Salı","saatAraligi":"09:00 - 11:00","ders":"ET 3","kategori":"Dönem Dersi","icerik":"Haftalık konu anlatımı & slayt özeti (MMET'ten ayrı gün)","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_6","gun":"Salı","saatAraligi":"11:15 - 13:15","ders":"HÖMA 3","kategori":"Dönem Dersi","icerik":"Perşembe öncesi HÖMA 3 Blok 2/3 — Übung soru çözümü","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_7","gun":"Salı","saatAraligi":"13:45 - 15:45","ders":"ELEKTRO PRAKTİKUM 2","kategori":"Sabit Lab","icerik":"Her hafta Salı zorunlu laboratuvar (sınavsız)","sure":0.0,"durum":"Bekliyor","not":"Sabit 2,0s Lab (bireysel çalışma dışı)"},{"id":"wb_8","gun":"Salı","saatAraligi":"16:30 - 18:30","ders":"PRAKTİKUM İNFO","kategori":"Alttan Ders","icerik":"Alttan praktikum görevleri, kodlama & teslim hazırlığı","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_9","gun":"Çarşamba","saatAraligi":"09:00 - 11:00","ders":"HÖMA 3","kategori":"Dönem Dersi","icerik":"Perşembe öncesi HÖMA 3 Blok 3/3 — haftalık HÖMA 3 kapanışı!","sure":2.0,"durum":"Bekliyor","not":"Haftalık HÖMA 3 burada biter"},{"id":"wb_10","gun":"Çarşamba","saatAraligi":"11:30 - 13:30","ders":"MMET","kategori":"Alttan Ders","icerik":"Übung problem setleri & formül uygulaması (ET 3 yok)","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_11","gun":"Çarşamba","saatAraligi":"14:30 - 16:30","ders":"İNFO 1","kategori":"Alttan Ders","icerik":"Çıkmış Klausur soruları & hata analizi","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_12","gun":"Çarşamba","saatAraligi":"17:00 - 19:00","ders":"ET 1 (LSK Hazırlık)","kategori":"LSK (Bonus Quiz)","icerik":"ET 1 LSK (25.11 / 13.01 / 03.02) hızlı soru & bonus tekrar","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_13","gun":"Perşembe","saatAraligi":"09:00 - 11:00","ders":"ET 1","kategori":"Alttan Ders","icerik":"Übung föyleri & adım adım problem çözümü","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_14","gun":"Perşembe","saatAraligi":"11:30 - 13:30","ders":"ET 3 (LSK Hazırlık)","kategori":"LSK (Bonus Quiz)","icerik":"14 Ocak ET 3 LSK hazırlığı & quiz soru pratiği (MMET yok)","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_15","gun":"Perşembe","saatAraligi":"14:30 - 16:30","ders":"PRAKTİKUM 3","kategori":"Praktikum","icerik":"Haftalık 2 saatlik Praktikum 3 proje/çalışma bloğu","sure":2.0,"durum":"Bekliyor","not":"Sınavsız — haftada 2s yeterli"},{"id":"wb_16","gun":"Cuma","saatAraligi":"09:00 - 11:00","ders":"MMET","kategori":"Alttan Ders","icerik":"Çıkmış Klausur soruları — 10 Şubat hedefi (Cuma Blok 1/2)","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_17","gun":"Cuma","saatAraligi":"11:30 - 13:30","ders":"İNFO 1","kategori":"Alttan Ders","icerik":"Übung & kodlama alıştırmaları (11 Şubat hedefi)","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_18","gun":"Cuma","saatAraligi":"14:30 - 16:30","ders":"ET 1","kategori":"Alttan Ders","icerik":"Çıkmış Klausur soruları & zor devreler","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_19","gun":"Cuma","saatAraligi":"17:00 - 19:00","ders":"MMET","kategori":"Alttan Ders","icerik":"Zayıf konu kapatma & zaman tutarak soru çözümü (Cuma Blok 2/2)","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_20","gun":"Cumartesi","saatAraligi":"09:00 - 11:00","ders":"ET 1","kategori":"Alttan Ders","icerik":"Haftalık karma tekrar & yanlış soru defteri","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_21","gun":"Cumartesi","saatAraligi":"11:30 - 13:30","ders":"İNFO 1","kategori":"Alttan Ders","icerik":"Haftalık genel tekrar & deneme çözümü","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_22","gun":"Cumartesi","saatAraligi":"14:30 - 16:30","ders":"ET 3","kategori":"Dönem Dersi","icerik":"Übung & KGÜ soruları, haftalık pekiştirme (MMET yok)","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_23","gun":"Pazar","saatAraligi":"Tam Gün","ders":"BOŞ GÜN / TAMPON GÜN","kategori":"Boş / Tampon Gün","icerik":"Hafta içi 1 gün aksarsa telafi; aksamadıysa tam dinlenme","sure":0.0,"durum":"Bekliyor","not":"Haftada 1 boş gün kuralı"}],"dailyLogs":[{"id":"day_2026-11-25","tarih":"2026-11-25","gun":"Çarşamba","gunTuru":"LSK Günü","odak":"ET 1 — LSK 1 (25.11) + HÖMA 3 Kapanış + MMET + İNFO 1 (ET 3 YOK)","gerceklesen":0,"not":"Bugün ET 1 LSK 1 bonus quiz günü!"},{"id":"day_2026-11-26","tarih":"2026-11-26","gun":"Perşembe","gunTuru":"Çalışma Günü","odak":"ET 1 + ET 3 LSK + Praktikum 3 (3 × 2s • HÖMA 3 & MMET YOK)","gerceklesen":0,"not":""},{"id":"day_2026-11-27","tarih":"2026-11-27","gun":"Cuma","gunTuru":"Çalışma Günü","odak":"MMET (2×2s) + İNFO 1 + ET 1 (4 × 2s • HÖMA 3 & ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-11-28","tarih":"2026-11-28","gun":"Cumartesi","gunTuru":"Çalışma Günü","odak":"ET 1 + İNFO 1 + ET 3 Tekrar (3 × 2s • HÖMA 3 & MMET YOK)","gerceklesen":0,"not":""},{"id":"day_2026-11-29","tarih":"2026-11-29","gun":"Pazar","gunTuru":"Boş / Tampon Gün","odak":"Boş / Tampon Gün (Dinlenme veya Telafi)","gerceklesen":0,"not":""},{"id":"day_2026-11-30","tarih":"2026-11-30","gun":"Pazartesi","gunTuru":"Çalışma Günü","odak":"ET 1 + MMET + İNFO 1 + HÖMA 3 (4 × 2s • ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-01","tarih":"2026-12-01","gun":"Salı","gunTuru":"Çalışma Günü","odak":"ET 3 + HÖMA 3 + Praktikum İnfo (3 × 2s • MMET YOK) + 13:45 Sabit Lab","gerceklesen":0,"not":""},{"id":"day_2026-12-02","tarih":"2026-12-02","gun":"Çarşamba","gunTuru":"Çalışma Günü","odak":"HÖMA 3 Kapanış + MMET + İNFO 1 + ET 1 LSK (4 × 2s • ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-03","tarih":"2026-12-03","gun":"Perşembe","gunTuru":"Çalışma Günü","odak":"ET 1 + ET 3 LSK + Praktikum 3 (3 × 2s • HÖMA 3 & MMET YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-04","tarih":"2026-12-04","gun":"Cuma","gunTuru":"Çalışma Günü","odak":"MMET (2×2s) + İNFO 1 + ET 1 (4 × 2s • HÖMA 3 & ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-05","tarih":"2026-12-05","gun":"Cumartesi","gunTuru":"Çalışma Günü","odak":"ET 1 + İNFO 1 + ET 3 Tekrar (3 × 2s • HÖMA 3 & MMET YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-06","tarih":"2026-12-06","gun":"Pazar","gunTuru":"Boş / Tampon Gün","odak":"Boş / Tampon Gün (Dinlenme veya Telafi)","gerceklesen":0,"not":""},{"id":"day_2026-12-07","tarih":"2026-12-07","gun":"Pazartesi","gunTuru":"Çalışma Günü","odak":"ET 1 + MMET + İNFO 1 + HÖMA 3 (4 × 2s • ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-08","tarih":"2026-12-08","gun":"Salı","gunTuru":"Çalışma Günü","odak":"ET 3 + HÖMA 3 + Praktikum İnfo (3 × 2s • MMET YOK) + 13:45 Sabit Lab","gerceklesen":0,"not":""},{"id":"day_2026-12-09","tarih":"2026-12-09","gun":"Çarşamba","gunTuru":"Çalışma Günü","odak":"HÖMA 3 Kapanış + MMET + İNFO 1 + ET 1 LSK (4 × 2s • ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-10","tarih":"2026-12-10","gun":"Perşembe","gunTuru":"Çalışma Günü","odak":"ET 1 + ET 3 LSK + Praktikum 3 (3 × 2s • HÖMA 3 & MMET YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-11","tarih":"2026-12-11","gun":"Cuma","gunTuru":"Çalışma Günü","odak":"MMET (2×2s) + İNFO 1 + ET 1 (4 × 2s • HÖMA 3 & ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-12","tarih":"2026-12-12","gun":"Cumartesi","gunTuru":"Çalışma Günü","odak":"ET 1 + İNFO 1 + ET 3 Tekrar (3 × 2s • HÖMA 3 & MMET YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-13","tarih":"2026-12-13","gun":"Pazar","gunTuru":"Boş / Tampon Gün","odak":"Boş / Tampon Gün (Dinlenme veya Telafi)","gerceklesen":0,"not":""},{"id":"day_2026-12-14","tarih":"2026-12-14","gun":"Pazartesi","gunTuru":"Çalışma Günü","odak":"ET 1 + MMET + İNFO 1 + HÖMA 3 (4 × 2s • ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-15","tarih":"2026-12-15","gun":"Salı","gunTuru":"Çalışma Günü","odak":"ET 3 + HÖMA 3 + Praktikum İnfo (3 × 2s • MMET YOK) + 13:45 Sabit Lab","gerceklesen":0,"not":""},{"id":"day_2026-12-16","tarih":"2026-12-16","gun":"Çarşamba","gunTuru":"Çalışma Günü","odak":"HÖMA 3 Kapanış + MMET + İNFO 1 + ET 1 LSK (4 × 2s • ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-17","tarih":"2026-12-17","gun":"Perşembe","gunTuru":"Çalışma Günü","odak":"ET 1 + ET 3 LSK + Praktikum 3 (3 × 2s • HÖMA 3 & MMET YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-18","tarih":"2026-12-18","gun":"Cuma","gunTuru":"Çalışma Günü","odak":"MMET (2×2s) + İNFO 1 + ET 1 (4 × 2s • HÖMA 3 & ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-19","tarih":"2026-12-19","gun":"Cumartesi","gunTuru":"Çalışma Günü","odak":"ET 1 + İNFO 1 + ET 3 Tekrar (3 × 2s • HÖMA 3 & MMET YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-20","tarih":"2026-12-20","gun":"Pazar","gunTuru":"Boş / Tampon Gün","odak":"Boş / Tampon Gün (Dinlenme veya Telafi)","gerceklesen":0,"not":""},{"id":"day_2026-12-21","tarih":"2026-12-21","gun":"Pazartesi","gunTuru":"Çalışma Günü","odak":"ET 1 + MMET + İNFO 1 + HÖMA 3 (4 × 2s • ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-22","tarih":"2026-12-22","gun":"Salı","gunTuru":"Çalışma Günü","odak":"ET 3 + HÖMA 3 + Praktikum İnfo (3 × 2s • MMET YOK) + 13:45 Sabit Lab","gerceklesen":0,"not":""}],"timerSessions":[]}</script>
+  <div class="settings-widget" id="settings-widget">
+    <div class="settings-popover" id="settings-popover" role="menu" aria-label="Ayarlar ve Veri Yönetimi" aria-hidden="true">
+      <div class="settings-popover-label">Görünüm</div>
+      <button type="button" class="settings-menu-item" id="btn-theme-toggle" role="menuitem">
+        <span class="settings-menu-left">
+          <svg id="theme-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <span>Tema Tercihi</span>
+        </span>
+        <span class="settings-menu-pill" id="theme-mode-label">Aydınlık</span>
+      </button>
+
+      <div class="settings-divider" role="separator"></div>
+      <div class="settings-popover-label">Veri Yönetimi</div>
+
+      <button type="button" class="settings-menu-item" id="btn-export-json" role="menuitem">
+        <span class="settings-menu-left">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+            <polyline points="7 3 7 8 15 8"></polyline>
+          </svg>
+          <span>JSON Dışa Aktar / Yedekle</span>
+        </span>
+      </button>
+
+      <button type="button" class="settings-menu-item" id="btn-import-json" role="menuitem">
+        <span class="settings-menu-left">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span>JSON İçe Aktar</span>
+        </span>
+      </button>
+      <input type="file" id="json-file-input" accept=".json,application/json" style="display:none">
+
+      <button type="button" class="settings-menu-item" id="btn-export-csv" role="menuitem">
+        <span class="settings-menu-left">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="8" y1="13" x2="16" y2="13"></line>
+            <line x1="8" y1="17" x2="16" y2="17"></line>
+          </svg>
+          <span>CSV (Excel) Dışa Aktar</span>
+        </span>
+      </button>
+
+      <button type="button" class="settings-menu-item" id="btn-download-html" role="menuitem">
+        <span class="settings-menu-left">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Çevrimdışı HTML İndir</span>
+        </span>
+      </button>
+
+      <div class="settings-divider" id="pwa-install-divider" role="separator" style="display:none"></div>
+
+      <button type="button" class="settings-menu-item" id="btn-install-pwa" role="menuitem" style="display:none">
+        <span class="settings-menu-left">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+            <polyline points="8 12 12 16 16 12"></polyline>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+          </svg>
+          <span>Uygulamayı Yükle</span>
+        </span>
+      </button>
+
+      <div class="settings-divider" role="separator"></div>
+
+      <button type="button" class="settings-menu-item settings-menu-item-danger" id="btn-reset-default" role="menuitem">
+        <span class="settings-menu-left">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          <span>Varsayılanlara Sıfırla</span>
+        </span>
+      </button>
+    </div>
+
+    <button
+      type="button"
+      class="settings-fab"
+      id="settings-fab-btn"
+      aria-label="Ayarlar ve Veri Yönetimi"
+      aria-haspopup="menu"
+      aria-expanded="false"
+      aria-controls="settings-popover"
+      title="Ayarlar"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ======================================================================
+       EMBEDDED LIVE STATE (Auto-serialized on "Çevrimdışı HTML İndir")
+       ====================================================================== -->
+  <script id="embedded-state" type="application/json">{"meta":{"version":3,"schemaRevision":4,"savedAt":"2026-12-01T12:00:00.000Z"},"theme":"light","exams":[{"id":"ex_1","ders":"ET 1 — LSK 1","kategori":"Alttan Ders","tur":"LSK (Bonus Quiz)","tarih":"2026-11-25","not":"Bugün! Bonus puan quiz","durum":"Hazır"},{"id":"ex_2","ders":"ET 1 — LSK 2","kategori":"Alttan Ders","tur":"LSK (Bonus Quiz)","tarih":"2027-01-13","not":"ET 3 LSK'dan 1 gün önce — önceden hazır ol","durum":"Devam Ediyor"},{"id":"ex_3","ders":"ET 3 — LSK 1","kategori":"Dönem Dersi","tur":"LSK (Bonus Quiz)","tarih":"2027-01-14","not":"ET 1 LSK 2 ile art arda günler","durum":"Başlanmadı"},{"id":"ex_4","ders":"ET 1 — LSK 3","kategori":"Alttan Ders","tur":"LSK (Bonus Quiz)","tarih":"2027-02-03","not":"Final öncesi son bonus puan fırsatı","durum":"Başlanmadı"},{"id":"ex_5","ders":"MMET — İlk Sınav (Klausur)","kategori":"Alttan Ders","tur":"Klausur (Ana Sınav)","tarih":"2027-02-10","not":"En erken ana sınav (İNFO 1'den 1 gün önce)","durum":"Devam Ediyor"},{"id":"ex_6","ders":"İNFO 1 — İlk Sınav (Klausur)","kategori":"Alttan Ders","tur":"Klausur (Ana Sınav)","tarih":"2027-02-11","not":"MMET'in ertesi günü — alttan ders öncelikli","durum":"Devam Ediyor"},{"id":"ex_7","ders":"ET 1 — İlk Sınav (Klausur)","kategori":"Alttan Ders","tur":"Klausur (Ana Sınav)","tarih":"2027-02-17","not":"3 LSK bonusu + çıkmış Klausur çözümü","durum":"Devam Ediyor"},{"id":"ex_8","ders":"HÖMA 3 — İlk Sınav (Klausur)","kategori":"Dönem Dersi","tur":"Klausur (Ana Sınav)","tarih":"2027-02-22","not":"Pzt–Çar 2'şer saatlik 3 blokla (6s/hafta) düzenli bitir","durum":"Devam Ediyor"},{"id":"ex_9","ders":"ET 3 — İlk Sınav (Klausur)","kategori":"Dönem Dersi","tur":"Klausur (Ana Sınav)","tarih":"2027-03-17","not":"En geç sınav; 14 Ocak LSK sonrası kademeli artış","durum":"Başlanmadı"}],"weeklyBlocks":[{"id":"wb_1","gun":"Pazartesi","saatAraligi":"09:00 - 11:00","ders":"ET 1","kategori":"Alttan Ders","metot":"Vorlesung çalış","icerik":"Vorlesung notları & devre analizi temelleri (Alttan ders önceliği)","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_2","gun":"Pazartesi","saatAraligi":"14:00 - 16:00","ders":"HÖMA 3","kategori":"Dönem Dersi","metot":"Vorlesung çalış","icerik":"Perşembe öncesi HÖMA 3 Blok 1/3 — Skript & temel kavramlar","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_3","gun":"Salı","saatAraligi":"09:00 - 11:00","ders":"ET 3","kategori":"Dönem Dersi","metot":"Vorlesung çalış","icerik":"Haftalık Vorlesung slaytları & sinyal-sistem özeti (MMET yok)","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_4","gun":"Salı","saatAraligi":"11:15 - 13:15","ders":"HÖMA 3","kategori":"Dönem Dersi","metot":"Übung çöz","icerik":"Perşembe öncesi HÖMA 3 Blok 2/3 — Globalübung (Teil A) soru çözümü","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_5","gun":"Salı","saatAraligi":"13:45 - 15:45","ders":"ELEKTRO PRAKTİKUM 2","kategori":"Sabit Lab","metot":"","icerik":"Her hafta Salı zorunlu laboratuvar (sınavsız)","sure":0.0,"durum":"Bekliyor","not":"Sabit 2,0s Lab (bireysel çalışma dışı)"},{"id":"wb_6","gun":"Çarşamba","saatAraligi":"09:00 - 11:00","ders":"HÖMA 3","kategori":"Dönem Dersi","metot":"KGÜ çöz","icerik":"Perşembe öncesi HÖMA 3 Blok 3/3 — KGÜ (Teil B) ile haftalık kapanış","sure":2.0,"durum":"Bekliyor","not":"Haftalık HÖMA 3 burada biter"},{"id":"wb_7","gun":"Çarşamba","saatAraligi":"11:30 - 13:30","ders":"MMET","kategori":"Alttan Ders","metot":"Vorlesung çalış","icerik":"En erken Klausur (10 Şubat) — Vorlesung özeti & temel mekanik (ET 3 yok)","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_8","gun":"Çarşamba","saatAraligi":"14:30 - 16:30","ders":"PRAKTİKUM İNFO","kategori":"Alttan Ders","metot":"Übung çöz","icerik":"Alttan praktikum görevleri, kodlama & teslim hazırlığı","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_9","gun":"Perşembe","saatAraligi":"09:00 - 11:00","ders":"ET 1","kategori":"Alttan Ders","metot":"Übung çöz","icerik":"Übung föyleri & adım adım devre analizi çözümü","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_10","gun":"Perşembe","saatAraligi":"11:30 - 13:30","ders":"ET 3 (LSK Hazırlık)","kategori":"LSK (Bonus Quiz)","metot":"KGÜ çöz","icerik":"14 Ocak ET 3 LSK için KGÜ soru pratiği (MMET yok)","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_11","gun":"Perşembe","saatAraligi":"14:30 - 16:30","ders":"PRAKTİKUM 3","kategori":"Praktikum","metot":"Übung çöz","icerik":"Haftalık 2 saatlik Praktikum 3 uygulama & çalışma bloğu","sure":2.0,"durum":"Bekliyor","not":"Sınavsız — haftada 2s yeterli"},{"id":"wb_12","gun":"Cuma","saatAraligi":"09:00 - 11:00","ders":"MMET","kategori":"Alttan Ders","metot":"Übung çöz","icerik":"Übung problem setleri & formül uygulaması (10 Şubat hedefi, ET 3 yok)","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_13","gun":"Cuma","saatAraligi":"11:30 - 13:30","ders":"İNFO 1","kategori":"Alttan Ders","metot":"Vorlesung çalış","icerik":"Vorlesung konuları: algoritma, veri yapıları & temel kavramlar","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_14","gun":"Cumartesi","saatAraligi":"09:00 - 11:00","ders":"ET 1 (LSK Hazırlık)","kategori":"LSK (Bonus Quiz)","metot":"Tekrar yap","icerik":"ET 1 LSK (25.11 / 13.01 / 03.02) haftalık karma tekrar & özet","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_15","gun":"Cumartesi","saatAraligi":"11:30 - 13:30","ders":"İNFO 1","kategori":"Alttan Ders","metot":"KGÜ çöz","icerik":"KGÜ kodlama alıştırmaları & hata analizi (11 Şubat hedefi)","sure":2.0,"durum":"Bekliyor","not":""},{"id":"wb_16","gun":"Pazar","saatAraligi":"Tam Gün","ders":"BOŞ GÜN / TAMPON GÜN","kategori":"Boş / Tampon Gün","metot":"","icerik":"Hafta içi 1 blok aksarsa telafi; aksamadıysa tam dinlenme","sure":0.0,"durum":"Bekliyor","not":"Haftada 1 boş gün kuralı"}],"dailyLogs":[{"id":"day_2026-11-25","tarih":"2026-11-25","gun":"Çarşamba","gunTuru":"LSK Günü","odak":"ET 1 — LSK 1 (25.11) + HÖMA 3 + MMET + Praktikum İnfo (ET 3 YOK)","gerceklesen":0,"not":"Bugün ET 1 LSK 1 bonus quiz günü!"},{"id":"day_2026-11-26","tarih":"2026-11-26","gun":"Perşembe","gunTuru":"Çalışma Günü","odak":"ET 1 + ET 3 LSK + Praktikum 3 (2 Ders + Pr. • HÖMA 3 & MMET YOK)","gerceklesen":0,"not":""},{"id":"day_2026-11-27","tarih":"2026-11-27","gun":"Cuma","gunTuru":"Çalışma Günü","odak":"MMET + İNFO 1 (2 × 2s • HÖMA 3 & ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-11-28","tarih":"2026-11-28","gun":"Cumartesi","gunTuru":"Çalışma Günü","odak":"ET 1 LSK + İNFO 1 (2 × 2s • HÖMA 3 & MMET YOK)","gerceklesen":0,"not":""},{"id":"day_2026-11-29","tarih":"2026-11-29","gun":"Pazar","gunTuru":"Boş / Tampon Gün","odak":"Boş / Tampon Gün (Dinlenme veya Telafi)","gerceklesen":0,"not":""},{"id":"day_2026-11-30","tarih":"2026-11-30","gun":"Pazartesi","gunTuru":"Çalışma Günü","odak":"ET 1 + HÖMA 3 (2 × 2s • ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-01","tarih":"2026-12-01","gun":"Salı","gunTuru":"Çalışma Günü","odak":"ET 3 + HÖMA 3 (2 × 2s • MMET YOK) + 13:45 Sabit Lab","gerceklesen":0,"not":""},{"id":"day_2026-12-02","tarih":"2026-12-02","gun":"Çarşamba","gunTuru":"Çalışma Günü","odak":"HÖMA 3 + MMET + Praktikum İnfo (2 Ders + Pr. • ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-03","tarih":"2026-12-03","gun":"Perşembe","gunTuru":"Çalışma Günü","odak":"ET 1 + ET 3 LSK + Praktikum 3 (2 Ders + Pr. • HÖMA 3 & MMET YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-04","tarih":"2026-12-04","gun":"Cuma","gunTuru":"Çalışma Günü","odak":"MMET + İNFO 1 (2 × 2s • HÖMA 3 & ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-05","tarih":"2026-12-05","gun":"Cumartesi","gunTuru":"Çalışma Günü","odak":"ET 1 LSK + İNFO 1 (2 × 2s • HÖMA 3 & MMET YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-06","tarih":"2026-12-06","gun":"Pazar","gunTuru":"Boş / Tampon Gün","odak":"Boş / Tampon Gün (Dinlenme veya Telafi)","gerceklesen":0,"not":""},{"id":"day_2026-12-07","tarih":"2026-12-07","gun":"Pazartesi","gunTuru":"Çalışma Günü","odak":"ET 1 + HÖMA 3 (2 × 2s • ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-08","tarih":"2026-12-08","gun":"Salı","gunTuru":"Çalışma Günü","odak":"ET 3 + HÖMA 3 (2 × 2s • MMET YOK) + 13:45 Sabit Lab","gerceklesen":0,"not":""},{"id":"day_2026-12-09","tarih":"2026-12-09","gun":"Çarşamba","gunTuru":"Çalışma Günü","odak":"HÖMA 3 + MMET + Praktikum İnfo (2 Ders + Pr. • ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-10","tarih":"2026-12-10","gun":"Perşembe","gunTuru":"Çalışma Günü","odak":"ET 1 + ET 3 LSK + Praktikum 3 (2 Ders + Pr. • HÖMA 3 & MMET YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-11","tarih":"2026-12-11","gun":"Cuma","gunTuru":"Çalışma Günü","odak":"MMET + İNFO 1 (2 × 2s • HÖMA 3 & ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-12","tarih":"2026-12-12","gun":"Cumartesi","gunTuru":"Çalışma Günü","odak":"ET 1 LSK + İNFO 1 (2 × 2s • HÖMA 3 & MMET YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-13","tarih":"2026-12-13","gun":"Pazar","gunTuru":"Boş / Tampon Gün","odak":"Boş / Tampon Gün (Dinlenme veya Telafi)","gerceklesen":0,"not":""},{"id":"day_2026-12-14","tarih":"2026-12-14","gun":"Pazartesi","gunTuru":"Çalışma Günü","odak":"ET 1 + HÖMA 3 (2 × 2s • ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-15","tarih":"2026-12-15","gun":"Salı","gunTuru":"Çalışma Günü","odak":"ET 3 + HÖMA 3 (2 × 2s • MMET YOK) + 13:45 Sabit Lab","gerceklesen":0,"not":""},{"id":"day_2026-12-16","tarih":"2026-12-16","gun":"Çarşamba","gunTuru":"Çalışma Günü","odak":"HÖMA 3 + MMET + Praktikum İnfo (2 Ders + Pr. • ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-17","tarih":"2026-12-17","gun":"Perşembe","gunTuru":"Çalışma Günü","odak":"ET 1 + ET 3 LSK + Praktikum 3 (2 Ders + Pr. • HÖMA 3 & MMET YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-18","tarih":"2026-12-18","gun":"Cuma","gunTuru":"Çalışma Günü","odak":"MMET + İNFO 1 (2 × 2s • HÖMA 3 & ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-19","tarih":"2026-12-19","gun":"Cumartesi","gunTuru":"Çalışma Günü","odak":"ET 1 LSK + İNFO 1 (2 × 2s • HÖMA 3 & MMET YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-20","tarih":"2026-12-20","gun":"Pazar","gunTuru":"Boş / Tampon Gün","odak":"Boş / Tampon Gün (Dinlenme veya Telafi)","gerceklesen":0,"not":""},{"id":"day_2026-12-21","tarih":"2026-12-21","gun":"Pazartesi","gunTuru":"Çalışma Günü","odak":"ET 1 + HÖMA 3 (2 × 2s • ET 3 YOK)","gerceklesen":0,"not":""},{"id":"day_2026-12-22","tarih":"2026-12-22","gun":"Salı","gunTuru":"Çalışma Günü","odak":"ET 3 + HÖMA 3 (2 × 2s • MMET YOK) + 13:45 Sabit Lab","gerceklesen":0,"not":""}],"timerSessions":[]}</script>
 
   <!-- ======================================================================
        SELF-CONTAINED APPLICATION LOGIC
@@ -1249,6 +1555,10 @@
     'use strict';
 
     const STORAGE_KEY = 'sinav_lsk_plan_v3';
+    const HUB_THEME_KEY = 'rwth_hub_theme_v1';
+    const SCHEMA_REVISION = 4;
+    const MAX_NORMAL_COURSES_PER_DAY = 2;
+    const MAX_TOTAL_WITH_PRAKTIKUM = 3;
     const DOWNLOAD_FILENAME = 'Sinav_ve_LSK_Calisma_Uygulamasi_v3.html';
 
     const DAYS_ORDER = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
@@ -1261,21 +1571,22 @@
 
     const BLOCK_CATEGORIES = ['Alttan Ders', 'Dönem Dersi', 'LSK (Bonus Quiz)', 'Praktikum', 'Sabit Lab', 'Boş / Tampon Gün'];
     const BLOCK_STATUSES = ['Bekliyor', 'Tamamlandı', 'Telafiye Alındı'];
+    const STUDY_METHODS = ['Vorlesung çalış', 'Übung çöz', 'KGÜ çöz', 'Tekrar yap'];
     const DAILY_TYPES = ['Çalışma Günü', 'Boş / Tampon Gün', 'LSK Günü', 'Klausur Günü'];
 
     /* ========================================================================
-       DEFAULT STATE (v3 — Strictly 2-Hour Study Blocks, 4 Alttan, HÖMA 3 Pzt–Çar)
+       DEFAULT STATE (v3 Rev.4 — Max 2 Courses/Day + Praktikum, 4 Study Methods)
        ======================================================================== */
     function buildInitialDailyLogs() {
       const logs = [];
       const start = new Date(2026, 10, 25); // 2026-11-25 Çarşamba
       const dayFocusMap = {
-        'Pazartesi': 'ET 1 + MMET + İNFO 1 + HÖMA 3 (4 × 2s • ET 3 YOK)',
-        'Salı': 'ET 3 + HÖMA 3 + Praktikum İnfo (3 × 2s • MMET YOK) + 13:45 Sabit Lab',
-        'Çarşamba': 'HÖMA 3 Kapanış + MMET + İNFO 1 + ET 1 LSK (4 × 2s • ET 3 YOK)',
-        'Perşembe': 'ET 1 + ET 3 LSK + Praktikum 3 (3 × 2s • HÖMA 3 & MMET YOK)',
-        'Cuma': 'MMET (2×2s) + İNFO 1 + ET 1 (4 × 2s • HÖMA 3 & ET 3 YOK)',
-        'Cumartesi': 'ET 1 + İNFO 1 + ET 3 Tekrar (3 × 2s • HÖMA 3 & MMET YOK)',
+        'Pazartesi': 'ET 1 + HÖMA 3 (2 × 2s • ET 3 YOK)',
+        'Salı': 'ET 3 + HÖMA 3 (2 × 2s • MMET YOK) + 13:45 Sabit Lab',
+        'Çarşamba': 'HÖMA 3 + MMET + Praktikum İnfo (2 Ders + Pr. • ET 3 YOK)',
+        'Perşembe': 'ET 1 + ET 3 LSK + Praktikum 3 (2 Ders + Pr. • HÖMA 3 & MMET YOK)',
+        'Cuma': 'MMET + İNFO 1 (2 × 2s • HÖMA 3 & ET 3 YOK)',
+        'Cumartesi': 'ET 1 LSK + İNFO 1 (2 × 2s • HÖMA 3 & MMET YOK)',
         'Pazar': 'Boş / Tampon Gün (Dinlenme veya Telafi)'
       };
 
@@ -1291,7 +1602,7 @@
           tarih: iso,
           gun: dayName,
           gunTuru: isFirstLsk ? 'LSK Günü' : (isSunday ? 'Boş / Tampon Gün' : 'Çalışma Günü'),
-          odak: isFirstLsk ? 'ET 1 — LSK 1 (25.11) + HÖMA 3 Kapanış + MMET + İNFO 1' : (dayFocusMap[dayName] || ''),
+          odak: isFirstLsk ? 'ET 1 — LSK 1 (25.11) + HÖMA 3 + MMET + Praktikum İnfo (ET 3 YOK)' : (dayFocusMap[dayName] || ''),
           gerceklesen: 0,
           not: isFirstLsk ? 'Bugün ET 1 LSK 1 bonus quiz günü!' : ''
         });
@@ -1303,7 +1614,8 @@
       return {
         meta: {
           version: 3,
-          savedAt: '2026-11-25T00:00:00.000Z'
+          schemaRevision: SCHEMA_REVISION,
+          savedAt: '2026-12-01T12:00:00.000Z'
         },
         theme: 'light',
         exams: [
@@ -1389,30 +1701,23 @@
             durum: 'Başlanmadı'
           }
         ],
-        weeklyBlocks: [
-          {"id": "wb_1", "gun": "Pazartesi", "saatAraligi": "09:00 - 11:00", "ders": "ET 1", "kategori": "Alttan Ders", "icerik": "Konu anlatımı & devre analizi temelleri (Hafta başı alttan önceliği)", "sure": 2.0, "durum": "Bekliyor", "not": ""},
-          {"id": "wb_2", "gun": "Pazartesi", "saatAraligi": "11:30 - 13:30", "ders": "MMET", "kategori": "Alttan Ders", "icerik": "En erken Klausur (10 Şubat) — konu özeti & temel soru (ET 3 yok)", "sure": 2.0, "durum": "Bekliyor", "not": ""},
-          {"id": "wb_3", "gun": "Pazartesi", "saatAraligi": "14:30 - 16:30", "ders": "İNFO 1", "kategori": "Alttan Ders", "icerik": "Algoritma, veri yapıları & kod pratiği", "sure": 2.0, "durum": "Bekliyor", "not": ""},
-          {"id": "wb_4", "gun": "Pazartesi", "saatAraligi": "17:00 - 19:00", "ders": "HÖMA 3", "kategori": "Dönem Dersi", "icerik": "Perşembe öncesi HÖMA 3 Blok 1/3 — konu & örnekler", "sure": 2.0, "durum": "Bekliyor", "not": ""},
-          {"id": "wb_5", "gun": "Salı", "saatAraligi": "09:00 - 11:00", "ders": "ET 3", "kategori": "Dönem Dersi", "icerik": "Haftalık konu anlatımı & slayt özeti (MMET'ten ayrı gün)", "sure": 2.0, "durum": "Bekliyor", "not": ""},
-          {"id": "wb_6", "gun": "Salı", "saatAraligi": "11:15 - 13:15", "ders": "HÖMA 3", "kategori": "Dönem Dersi", "icerik": "Perşembe öncesi HÖMA 3 Blok 2/3 — Übung soru çözümü", "sure": 2.0, "durum": "Bekliyor", "not": ""},
-          {"id": "wb_7", "gun": "Salı", "saatAraligi": "13:45 - 15:45", "ders": "ELEKTRO PRAKTİKUM 2", "kategori": "Sabit Lab", "icerik": "Her hafta Salı zorunlu laboratuvar (sınavsız)", "sure": 0.0, "durum": "Bekliyor", "not": "Sabit 2,0s Lab (bireysel çalışma dışı)"},
-          {"id": "wb_8", "gun": "Salı", "saatAraligi": "16:30 - 18:30", "ders": "PRAKTİKUM İNFO", "kategori": "Alttan Ders", "icerik": "Alttan praktikum görevleri, kodlama & teslim hazırlığı", "sure": 2.0, "durum": "Bekliyor", "not": ""},
-          {"id": "wb_9", "gun": "Çarşamba", "saatAraligi": "09:00 - 11:00", "ders": "HÖMA 3", "kategori": "Dönem Dersi", "icerik": "Perşembe öncesi HÖMA 3 Blok 3/3 — haftalık HÖMA 3 kapanışı!", "sure": 2.0, "durum": "Bekliyor", "not": "Haftalık HÖMA 3 burada biter"},
-          {"id": "wb_10", "gun": "Çarşamba", "saatAraligi": "11:30 - 13:30", "ders": "MMET", "kategori": "Alttan Ders", "icerik": "Übung problem setleri & formül uygulaması (ET 3 yok)", "sure": 2.0, "durum": "Bekliyor", "not": ""},
-          {"id": "wb_11", "gun": "Çarşamba", "saatAraligi": "14:30 - 16:30", "ders": "İNFO 1", "kategori": "Alttan Ders", "icerik": "Çıkmış Klausur soruları & hata analizi", "sure": 2.0, "durum": "Bekliyor", "not": ""},
-          {"id": "wb_12", "gun": "Çarşamba", "saatAraligi": "17:00 - 19:00", "ders": "ET 1 (LSK Hazırlık)", "kategori": "LSK (Bonus Quiz)", "icerik": "ET 1 LSK (25.11 / 13.01 / 03.02) hızlı soru & bonus tekrar", "sure": 2.0, "durum": "Bekliyor", "not": ""},
-          {"id": "wb_13", "gun": "Perşembe", "saatAraligi": "09:00 - 11:00", "ders": "ET 1", "kategori": "Alttan Ders", "icerik": "Übung föyleri & adım adım problem çözümü", "sure": 2.0, "durum": "Bekliyor", "not": ""},
-          {"id": "wb_14", "gun": "Perşembe", "saatAraligi": "11:30 - 13:30", "ders": "ET 3 (LSK Hazırlık)", "kategori": "LSK (Bonus Quiz)", "icerik": "14 Ocak ET 3 LSK hazırlığı & quiz soru pratiği (MMET yok)", "sure": 2.0, "durum": "Bekliyor", "not": ""},
-          {"id": "wb_15", "gun": "Perşembe", "saatAraligi": "14:30 - 16:30", "ders": "PRAKTİKUM 3", "kategori": "Praktikum", "icerik": "Haftalık 2 saatlik Praktikum 3 proje/çalışma bloğu", "sure": 2.0, "durum": "Bekliyor", "not": "Sınavsız — haftada 2s yeterli"},
-          {"id": "wb_16", "gun": "Cuma", "saatAraligi": "09:00 - 11:00", "ders": "MMET", "kategori": "Alttan Ders", "icerik": "Çıkmış Klausur soruları — 10 Şubat hedefi (Cuma Blok 1/2)", "sure": 2.0, "durum": "Bekliyor", "not": ""},
-          {"id": "wb_17", "gun": "Cuma", "saatAraligi": "11:30 - 13:30", "ders": "İNFO 1", "kategori": "Alttan Ders", "icerik": "Übung & kodlama alıştırmaları (11 Şubat hedefi)", "sure": 2.0, "durum": "Bekliyor", "not": ""},
-          {"id": "wb_18", "gun": "Cuma", "saatAraligi": "14:30 - 16:30", "ders": "ET 1", "kategori": "Alttan Ders", "icerik": "Çıkmış Klausur soruları & zor devreler", "sure": 2.0, "durum": "Bekliyor", "not": ""},
-          {"id": "wb_19", "gun": "Cuma", "saatAraligi": "17:00 - 19:00", "ders": "MMET", "kategori": "Alttan Ders", "icerik": "Zayıf konu kapatma & zaman tutarak soru çözümü (Cuma Blok 2/2)", "sure": 2.0, "durum": "Bekliyor", "not": ""},
-          {"id": "wb_20", "gun": "Cumartesi", "saatAraligi": "09:00 - 11:00", "ders": "ET 1", "kategori": "Alttan Ders", "icerik": "Haftalık karma tekrar & yanlış soru defteri", "sure": 2.0, "durum": "Bekliyor", "not": ""},
-          {"id": "wb_21", "gun": "Cumartesi", "saatAraligi": "11:30 - 13:30", "ders": "İNFO 1", "kategori": "Alttan Ders", "icerik": "Haftalık genel tekrar & deneme çözümü", "sure": 2.0, "durum": "Bekliyor", "not": ""},
-          {"id": "wb_22", "gun": "Cumartesi", "saatAraligi": "14:30 - 16:30", "ders": "ET 3", "kategori": "Dönem Dersi", "icerik": "Übung & KGÜ soruları, haftalık pekiştirme (MMET yok)", "sure": 2.0, "durum": "Bekliyor", "not": ""},
-          {"id": "wb_23", "gun": "Pazar", "saatAraligi": "Tam Gün", "ders": "BOŞ GÜN / TAMPON GÜN", "kategori": "Boş / Tampon Gün", "icerik": "Hafta içi 1 gün aksarsa telafi; aksamadıysa tam dinlenme", "sure": 0.0, "durum": "Bekliyor", "not": "Haftada 1 boş gün kuralı"}
+        weeklyBlocks: [
+          {"id": "wb_1", "gun": "Pazartesi", "saatAraligi": "09:00 - 11:00", "ders": "ET 1", "kategori": "Alttan Ders", "metot": "Vorlesung çalış", "icerik": "Vorlesung notları & devre analizi temelleri (Alttan ders önceliği)", "sure": 2.0, "durum": "Bekliyor", "not": ""},
+          {"id": "wb_2", "gun": "Pazartesi", "saatAraligi": "14:00 - 16:00", "ders": "HÖMA 3", "kategori": "Dönem Dersi", "metot": "Vorlesung çalış", "icerik": "Perşembe öncesi HÖMA 3 Blok 1/3 — Skript & temel kavramlar", "sure": 2.0, "durum": "Bekliyor", "not": ""},
+          {"id": "wb_3", "gun": "Salı", "saatAraligi": "09:00 - 11:00", "ders": "ET 3", "kategori": "Dönem Dersi", "metot": "Vorlesung çalış", "icerik": "Haftalık Vorlesung slaytları & sinyal-sistem özeti (MMET yok)", "sure": 2.0, "durum": "Bekliyor", "not": ""},
+          {"id": "wb_4", "gun": "Salı", "saatAraligi": "11:15 - 13:15", "ders": "HÖMA 3", "kategori": "Dönem Dersi", "metot": "Übung çöz", "icerik": "Perşembe öncesi HÖMA 3 Blok 2/3 — Globalübung (Teil A) soru çözümü", "sure": 2.0, "durum": "Bekliyor", "not": ""},
+          {"id": "wb_5", "gun": "Salı", "saatAraligi": "13:45 - 15:45", "ders": "ELEKTRO PRAKTİKUM 2", "kategori": "Sabit Lab", "metot": "", "icerik": "Her hafta Salı zorunlu laboratuvar (sınavsız)", "sure": 0.0, "durum": "Bekliyor", "not": "Sabit 2,0s Lab (bireysel çalışma dışı)"},
+          {"id": "wb_6", "gun": "Çarşamba", "saatAraligi": "09:00 - 11:00", "ders": "HÖMA 3", "kategori": "Dönem Dersi", "metot": "KGÜ çöz", "icerik": "Perşembe öncesi HÖMA 3 Blok 3/3 — KGÜ (Teil B) ile haftalık kapanış", "sure": 2.0, "durum": "Bekliyor", "not": "Haftalık HÖMA 3 burada biter"},
+          {"id": "wb_7", "gun": "Çarşamba", "saatAraligi": "11:30 - 13:30", "ders": "MMET", "kategori": "Alttan Ders", "metot": "Vorlesung çalış", "icerik": "En erken Klausur (10 Şubat) — Vorlesung özeti & temel mekanik (ET 3 yok)", "sure": 2.0, "durum": "Bekliyor", "not": ""},
+          {"id": "wb_8", "gun": "Çarşamba", "saatAraligi": "14:30 - 16:30", "ders": "PRAKTİKUM İNFO", "kategori": "Alttan Ders", "metot": "Übung çöz", "icerik": "Alttan praktikum görevleri, kodlama & teslim hazırlığı", "sure": 2.0, "durum": "Bekliyor", "not": ""},
+          {"id": "wb_9", "gun": "Perşembe", "saatAraligi": "09:00 - 11:00", "ders": "ET 1", "kategori": "Alttan Ders", "metot": "Übung çöz", "icerik": "Übung föyleri & adım adım devre analizi çözümü", "sure": 2.0, "durum": "Bekliyor", "not": ""},
+          {"id": "wb_10", "gun": "Perşembe", "saatAraligi": "11:30 - 13:30", "ders": "ET 3 (LSK Hazırlık)", "kategori": "LSK (Bonus Quiz)", "metot": "KGÜ çöz", "icerik": "14 Ocak ET 3 LSK için KGÜ soru pratiği (MMET yok)", "sure": 2.0, "durum": "Bekliyor", "not": ""},
+          {"id": "wb_11", "gun": "Perşembe", "saatAraligi": "14:30 - 16:30", "ders": "PRAKTİKUM 3", "kategori": "Praktikum", "metot": "Übung çöz", "icerik": "Haftalık 2 saatlik Praktikum 3 uygulama & çalışma bloğu", "sure": 2.0, "durum": "Bekliyor", "not": "Sınavsız — haftada 2s yeterli"},
+          {"id": "wb_12", "gun": "Cuma", "saatAraligi": "09:00 - 11:00", "ders": "MMET", "kategori": "Alttan Ders", "metot": "Übung çöz", "icerik": "Übung problem setleri & formül uygulaması (10 Şubat hedefi, ET 3 yok)", "sure": 2.0, "durum": "Bekliyor", "not": ""},
+          {"id": "wb_13", "gun": "Cuma", "saatAraligi": "11:30 - 13:30", "ders": "İNFO 1", "kategori": "Alttan Ders", "metot": "Vorlesung çalış", "icerik": "Vorlesung konuları: algoritma, veri yapıları & temel kavramlar", "sure": 2.0, "durum": "Bekliyor", "not": ""},
+          {"id": "wb_14", "gun": "Cumartesi", "saatAraligi": "09:00 - 11:00", "ders": "ET 1 (LSK Hazırlık)", "kategori": "LSK (Bonus Quiz)", "metot": "Tekrar yap", "icerik": "ET 1 LSK (25.11 / 13.01 / 03.02) haftalık karma tekrar & özet", "sure": 2.0, "durum": "Bekliyor", "not": ""},
+          {"id": "wb_15", "gun": "Cumartesi", "saatAraligi": "11:30 - 13:30", "ders": "İNFO 1", "kategori": "Alttan Ders", "metot": "KGÜ çöz", "icerik": "KGÜ kodlama alıştırmaları & hata analizi (11 Şubat hedefi)", "sure": 2.0, "durum": "Bekliyor", "not": ""},
+          {"id": "wb_16", "gun": "Pazar", "saatAraligi": "Tam Gün", "ders": "BOŞ GÜN / TAMPON GÜN", "kategori": "Boş / Tampon Gün", "metot": "", "icerik": "Hafta içi 1 blok aksarsa telafi; aksamadıysa tam dinlenme", "sure": 0.0, "durum": "Bekliyor", "not": "Haftada 1 boş gün kuralı"}
         ],
         dailyLogs: buildInitialDailyLogs(),
         timerSessions: []
@@ -1424,12 +1729,15 @@
        ======================================================================== */
     let state = null;
     let activeTab = 'dailyPlan';
+    let migrationNotice = '';
 
     const uiFilters = {
       selectedDay: JS_DAY_TO_TR[new Date().getDay()] || 'Çarşamba',
+      dailyMethod: 'Tümü',
       weeklyView: 'cards', // 'cards' | 'table'
       weeklyCategory: 'Tümü',
       weeklyCourse: 'Tümü',
+      weeklyMethod: 'Tümü',
       examSearch: '',
       examCategory: 'Tümü',
       examType: 'Tümü',
@@ -1550,6 +1858,231 @@
       return { ok: conflictDays.length === 0, conflictDays };
     }
 
+    function normalizeTrAscii(str) {
+      return String(str || '')
+        .toLocaleLowerCase('tr')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/ı/g, 'i');
+    }
+
+    function isPraktikumBlock(block) {
+      if (!block) return false;
+      if (block.kategori === 'Praktikum' || block.kategori === 'Sabit Lab') return true;
+      const norm = normalizeTrAscii(block.ders);
+      return norm.includes('praktikum') || norm.includes('praktik');
+    }
+
+    function isRestBlock(block) {
+      if (!block) return true;
+      return block.kategori === 'Boş / Tampon Gün' || (block.kategori !== 'Sabit Lab' && (Number(block.sure) || 0) <= 0);
+    }
+
+    function getDayCourseLimitStats(blocks, day) {
+      const dayBlocks = (blocks || []).filter(b => b.gun === day && !isRestBlock(b));
+      let normalCount = 0;
+      let prakCount = 0;
+      dayBlocks.forEach(b => {
+        if (isPraktikumBlock(b)) prakCount += 1;
+        else normalCount += 1;
+      });
+      const totalCount = normalCount + prakCount;
+      const maxTotal = prakCount > 0 ? MAX_TOTAL_WITH_PRAKTIKUM : MAX_NORMAL_COURSES_PER_DAY;
+      const ok = normalCount <= MAX_NORMAL_COURSES_PER_DAY && totalCount <= maxTotal;
+      return { day, normalCount, prakCount, totalCount, maxTotal, ok };
+    }
+
+    function checkDailyLimitRule(blocks) {
+      const list = blocks || (state ? state.weeklyBlocks : []);
+      const byDay = {};
+      const violations = [];
+      DAYS_ORDER.forEach(day => {
+        const info = getDayCourseLimitStats(list, day);
+        byDay[day] = info;
+        if (!info.ok) violations.push(info);
+      });
+      return { ok: violations.length === 0, violations, byDay };
+    }
+
+    function wouldExceedDailyLimit(targetDay, candidateBlock, excludeBlockId) {
+      if (isRestBlock(candidateBlock)) {
+        const info = getDayCourseLimitStats(state.weeklyBlocks.filter(b => b.id !== excludeBlockId), targetDay);
+        return { exceeded: !info.ok, ...info };
+      }
+      const simulated = state.weeklyBlocks
+        .filter(b => b.id !== excludeBlockId)
+        .concat([{ ...candidateBlock, gun: targetDay }]);
+      const info = getDayCourseLimitStats(simulated, targetDay);
+      return { exceeded: !info.ok, ...info };
+    }
+
+    function inferStudyMethod(block) {
+      if (!block || isRestBlock(block) || block.kategori === 'Sabit Lab') return '';
+      if (block.metot && STUDY_METHODS.includes(block.metot)) return block.metot;
+      const text = normalizeTrAscii(`${block.metot || ''} ${block.icerik || ''} ${block.ders || ''}`);
+      if (text.includes('kgu')) return 'KGÜ çöz';
+      if (text.includes('ubung') || text.includes('problem') || text.includes('soru') || text.includes('kod') || text.includes('praktikum') || text.includes('praktik')) {
+        return 'Übung çöz';
+      }
+      if (text.includes('tekrar') || text.includes('lsk') || text.includes('ozet') || text.includes('deneme') || text.includes('mock')) {
+        return 'Tekrar yap';
+      }
+      return 'Vorlesung çalış';
+    }
+
+    function getMethodBadgeClass(metot) {
+      if (metot === 'Vorlesung çalış') return 'badge-method-vorlesung';
+      if (metot === 'Übung çöz') return 'badge-method-ubung';
+      if (metot === 'KGÜ çöz') return 'badge-method-kgu';
+      if (metot === 'Tekrar yap') return 'badge-method-tekrar';
+      return 'badge-method';
+    }
+
+    function enforceDailyLimitOnBlocks(blocks) {
+      const kept = [];
+      let trimmedCount = 0;
+      const restBlocks = [];
+      const byDay = {};
+      DAYS_ORDER.forEach(d => { byDay[d] = []; });
+
+      (blocks || []).forEach(b => {
+        if (isRestBlock(b) || !byDay[b.gun]) {
+          restBlocks.push(b);
+        } else {
+          byDay[b.gun].push(b);
+        }
+      });
+
+      DAYS_ORDER.forEach(day => {
+        const list = byDay[day];
+        const labsAndPrak = list.filter(b => isPraktikumBlock(b));
+        const normals = list.filter(b => !isPraktikumBlock(b));
+
+        const chosenPrak = labsAndPrak.slice(0, MAX_TOTAL_WITH_PRAKTIKUM);
+        const maxNormals = Math.min(MAX_NORMAL_COURSES_PER_DAY, (chosenPrak.length > 0 ? MAX_TOTAL_WITH_PRAKTIKUM : MAX_NORMAL_COURSES_PER_DAY) - chosenPrak.length);
+        const chosenNormals = normals.slice(0, Math.max(0, maxNormals));
+
+        const chosenSet = new Set([...chosenNormals, ...chosenPrak]);
+        list.forEach(b => {
+          if (chosenSet.has(b)) kept.push(b);
+          else trimmedCount += 1;
+        });
+      });
+
+      return { blocks: kept.concat(restBlocks), trimmedCount };
+    }
+
+    function migrateAndNormalizeState(rawState, opts) {
+      const options = opts || {};
+      const defaults = createDefaultState();
+      const target = rawState && typeof rawState === 'object' ? rawState : defaults;
+      let changed = false;
+      let notice = '';
+
+      if (!target.meta || typeof target.meta !== 'object') {
+        target.meta = { version: 3, schemaRevision: 0, savedAt: new Date().toISOString() };
+        changed = true;
+      }
+      if (!Array.isArray(target.exams) || !target.exams.length) {
+        target.exams = defaults.exams;
+        changed = true;
+      }
+      if (!Array.isArray(target.weeklyBlocks) || !target.weeklyBlocks.length) {
+        target.weeklyBlocks = defaults.weeklyBlocks;
+        changed = true;
+      }
+      if (!Array.isArray(target.dailyLogs) || !target.dailyLogs.length) {
+        target.dailyLogs = defaults.dailyLogs;
+        changed = true;
+      }
+      if (!Array.isArray(target.timerSessions)) {
+        target.timerSessions = [];
+        changed = true;
+      }
+      if (!target.theme) {
+        target.theme = 'light';
+        changed = true;
+      }
+
+      const prevRev = Number(target.meta.schemaRevision) || 0;
+      const limitCheck = checkDailyLimitRule(target.weeklyBlocks);
+
+      if (!options.fromImport && (prevRev < SCHEMA_REVISION || !limitCheck.ok)) {
+        // Migrate old 3-4 course/day cache safely to revised v3 schedule while keeping exams, timerSessions, theme & logged daily hours
+        if (!limitCheck.ok) {
+          const oldMap = new Map();
+          target.weeklyBlocks.forEach(b => {
+            const key = `${b.gun}::${extractCourseName(b.ders).toLocaleLowerCase('tr')}`;
+            if (!oldMap.has(key)) oldMap.set(key, b);
+          });
+          target.weeklyBlocks = defaults.weeklyBlocks.map(defBlk => {
+            const copy = { ...defBlk };
+            const key = `${copy.gun}::${extractCourseName(copy.ders).toLocaleLowerCase('tr')}`;
+            const prev = oldMap.get(key);
+            if (prev) {
+              if (BLOCK_STATUSES.includes(prev.durum)) copy.durum = prev.durum;
+              if (prev.not && !copy.not) copy.not = prev.not;
+            }
+            return copy;
+          });
+
+          // Refresh default unlogged daily focus texts while keeping all logged hours & custom notes
+          const defLogByDate = new Map(defaults.dailyLogs.map(l => [l.tarih, l]));
+          const defFocusByDay = {
+            'Pazartesi': 'ET 1 + HÖMA 3 (2 × 2s • ET 3 YOK)',
+            'Salı': 'ET 3 + HÖMA 3 (2 × 2s • MMET YOK) + 13:45 Sabit Lab',
+            'Çarşamba': 'HÖMA 3 + MMET + Praktikum İnfo (2 Ders + Pr. • ET 3 YOK)',
+            'Perşembe': 'ET 1 + ET 3 LSK + Praktikum 3 (2 Ders + Pr. • HÖMA 3 & MMET YOK)',
+            'Cuma': 'MMET + İNFO 1 (2 × 2s • HÖMA 3 & ET 3 YOK)',
+            'Cumartesi': 'ET 1 LSK + İNFO 1 (2 × 2s • HÖMA 3 & MMET YOK)',
+            'Pazar': 'Boş / Tampon Gün (Dinlenme veya Telafi)'
+          };
+          target.dailyLogs.forEach(row => {
+            const looksLikeOldDefault = /(4\s*×\s*2s|3\s*×\s*2s|HÖMA 3 Kapanış)/i.test(row.odak || '');
+            if (looksLikeOldDefault || (Number(row.gerceklesen) === 0 && !row.not && defLogByDate.has(row.tarih))) {
+              const defRow = defLogByDate.get(row.tarih);
+              row.odak = defRow ? defRow.odak : (defFocusByDay[row.gun] || row.odak);
+            }
+          });
+
+          notice = 'Eski 3–4 dersli önbellek güvenli biçimde yeni günlük limite (maks. 2 ders + Praktikum) ve 4 çalışma metoduna güncellendi.';
+        }
+        target.meta.schemaRevision = SCHEMA_REVISION;
+        changed = true;
+      } else if (options.fromImport && !limitCheck.ok) {
+        const enforced = enforceDailyLimitOnBlocks(target.weeklyBlocks);
+        target.weeklyBlocks = enforced.blocks;
+        target.meta.schemaRevision = SCHEMA_REVISION;
+        changed = true;
+        if (enforced.trimmedCount > 0) {
+          notice = `Günlük ders limiti (maks. 2 ders + Praktikum) gereği ${enforced.trimmedCount} fazla blok temizlendi.`;
+        }
+      }
+
+      // Normalize all blocks to strictly use the 4 allowed study methods and clean legacy wording
+      target.weeklyBlocks.forEach(b => {
+        const expectedMethod = inferStudyMethod(b);
+        if (b.metot !== expectedMethod) {
+          b.metot = expectedMethod;
+          changed = true;
+        }
+        if (typeof b.icerik === 'string' && /deneme|mock\s*exam/i.test(b.icerik)) {
+          b.icerik = b.icerik
+            .replace(/&\s*deneme\s*çözümü/gi, '& konu tekrarı')
+            .replace(/deneme\s*çözümü/gi, 'konu tekrarı')
+            .replace(/mock\s*exam/gi, 'tekrar');
+          changed = true;
+        }
+      });
+
+      if ((Number(target.meta.schemaRevision) || 0) < SCHEMA_REVISION) {
+        target.meta.schemaRevision = SCHEMA_REVISION;
+        changed = true;
+      }
+
+      return { state: target, changed, notice };
+    }
+
     function isAlttanCourseBlock(block) {
       if (block.kategori === 'Alttan Ders') return true;
       if (block.kategori === 'LSK (Bonus Quiz)') {
@@ -1644,7 +2177,7 @@
     }
 
     /* ========================================================================
-       PERSISTENCE (localStorage + Embedded State Synchronization)
+       PERSISTENCE (localStorage + Embedded State Synchronization + Migration)
        ======================================================================== */
     function loadState() {
       let embedded = null;
@@ -1673,21 +2206,45 @@
         console.warn('localStorage unavailable:', e);
       }
 
+      let candidate = null;
       if (embedded && stored) {
+        const strRev = Number(stored.meta && stored.meta.schemaRevision) || 0;
+        const embRev = Number(embedded.meta && embedded.meta.schemaRevision) || 0;
         const embTime = Date.parse(embedded.meta && embedded.meta.savedAt ? embedded.meta.savedAt : 0) || 0;
         const strTime = Date.parse(stored.meta && stored.meta.savedAt ? stored.meta.savedAt : 0) || 0;
-        state = embTime > strTime ? embedded : stored;
+        if (strRev < SCHEMA_REVISION) {
+          // Prefer stored so we migrate it without losing user's exams, daily log actuals, or timer sessions
+          candidate = stored;
+        } else {
+          candidate = (embRev >= strRev && embTime > strTime) ? embedded : stored;
+        }
       } else if (stored) {
-        state = stored;
+        candidate = stored;
       } else if (embedded) {
-        state = embedded;
+        candidate = embedded;
       } else {
-        state = createDefaultState();
+        candidate = createDefaultState();
       }
 
-      if (!Array.isArray(state.timerSessions)) state.timerSessions = [];
-      if (!state.meta) state.meta = { version: 3, savedAt: new Date().toISOString() };
-      if (!state.theme) state.theme = 'light';
+      const migrated = migrateAndNormalizeState(candidate, { fromImport: false });
+      state = migrated.state;
+      migrationNotice = migrated.notice || '';
+
+      try {
+        const hubTheme = localStorage.getItem(HUB_THEME_KEY);
+        if (hubTheme === 'dark' || hubTheme === 'light') {
+          state.theme = hubTheme;
+        }
+      } catch (e) {}
+
+      if (migrated.changed || !stored) {
+        saveState();
+      }
+
+      const activeBlocks = state.weeklyBlocks.filter(b => !isRestBlock(b) && b.kategori !== 'Sabit Lab');
+      if (!activeBlocks.some(b => b.id === timer.selectedBlockId)) {
+        timer.selectedBlockId = activeBlocks[0] ? activeBlocks[0].id : 'custom';
+      }
 
       const todayISO = getTodayISO();
       const hasToday = state.dailyLogs.some(d => d.tarih === todayISO);
@@ -1697,6 +2254,7 @@
     function saveState() {
       try {
         state.meta.version = 3;
+        state.meta.schemaRevision = SCHEMA_REVISION;
         state.meta.savedAt = new Date().toISOString();
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
@@ -1705,15 +2263,37 @@
     }
 
     function applyTheme() {
-      document.documentElement.setAttribute('data-theme', state.theme === 'dark' ? 'dark' : 'light');
+      const isDark = state.theme === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
       const icon = document.getElementById('theme-icon');
       if (icon) {
-        if (state.theme === 'dark') {
+        if (isDark) {
           icon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
         } else {
           icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
         }
       }
+      const modeLbl = document.getElementById('theme-mode-label');
+      if (modeLbl) {
+        modeLbl.textContent = isDark ? 'Karanlık' : 'Aydınlık';
+      }
+    }
+
+    function setSettingsMenuOpen(isOpen) {
+      const popover = document.getElementById('settings-popover');
+      const fab = document.getElementById('settings-fab-btn');
+      if (!popover || !fab) return;
+      popover.classList.toggle('open', !!isOpen);
+      popover.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+      fab.classList.toggle('open', !!isOpen);
+      fab.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    function updateHeaderHoursPill() {
+      const pill = document.getElementById('header-hours-pill');
+      if (!pill || !state) return;
+      const stats = computeWeeklyStats();
+      pill.textContent = `${fmtNum(stats.totalHours, 0)}s/Hafta • Maks. 2 Ders/Gün (+Pr.)`;
     }
 
     /* ========================================================================
@@ -1790,6 +2370,17 @@
           modalEl.setAttribute('aria-hidden', 'true');
         }
 
+        const popoverEl = clone.querySelector('#settings-popover');
+        if (popoverEl) {
+          popoverEl.classList.remove('open');
+          popoverEl.setAttribute('aria-hidden', 'true');
+        }
+        const fabEl = clone.querySelector('#settings-fab-btn');
+        if (fabEl) {
+          fabEl.classList.remove('open');
+          fabEl.setAttribute('aria-expanded', 'false');
+        }
+
         const viewEl = clone.querySelector('#tab-content');
         if (viewEl) viewEl.innerHTML = '';
 
@@ -1799,6 +2390,23 @@
         const stateEl = clone.querySelector('#embedded-state');
         const safeJson = JSON.stringify(state).replace(/<\/script/gi, '<\\/script');
         if (stateEl) stateEl.textContent = safeJson;
+
+        const pwaInstallBtn = clone.querySelector('#btn-install-pwa');
+        if (pwaInstallBtn) pwaInstallBtn.style.display = 'none';
+        const pwaInstallDiv = clone.querySelector('#pwa-install-divider');
+        if (pwaInstallDiv) pwaInstallDiv.style.display = 'none';
+
+        const brandSvg = clone.querySelector('#rwth-brand-svg');
+        if (brandSvg) {
+          const svgDataUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(brandSvg.outerHTML);
+          clone.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"], link[rel="manifest"]').forEach(el => el.remove());
+          const iconLink = document.createElement('link');
+          iconLink.setAttribute('rel', 'icon');
+          iconLink.setAttribute('type', 'image/svg+xml');
+          iconLink.setAttribute('href', svgDataUri);
+          const headEl = clone.querySelector('head');
+          if (headEl) headEl.appendChild(iconLink);
+        }
 
         const fullHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
         const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
@@ -1831,13 +2439,13 @@
             showToast('Geçersiz JSON yedek formatı.', 'error');
             return;
           }
-          state = parsed;
-          if (!Array.isArray(state.timerSessions)) state.timerSessions = [];
-          if (!state.meta) state.meta = { version: 3, savedAt: new Date().toISOString() };
+          const migrated = migrateAndNormalizeState(parsed, { fromImport: true });
+          state = migrated.state;
           saveState();
+          try { localStorage.setItem(HUB_THEME_KEY, state.theme === 'dark' ? 'dark' : 'light'); } catch (e) {}
           applyTheme();
           renderActiveTab();
-          showToast('JSON yedeği başarıyla yüklendi!', 'success');
+          showToast(migrated.notice ? `JSON yedeği yüklendi. ${migrated.notice}` : 'JSON yedeği başarıyla yüklendi!', migrated.notice ? 'warn' : 'success');
         } catch (err) {
           showToast('JSON dosyası okunamadı.', 'error');
         }
@@ -1870,9 +2478,9 @@
           });
         } else {
           filename = `Gunluk_ve_Haftalik_2s_Plan_${getTodayISO()}.csv`;
-          lines.push(['Gün', 'Saat Aralığı', 'Ders', 'Kategori', 'Çalışma İçeriği', 'Süre (Saat)', 'Durum', 'Not'].map(csvCell).join(';'));
+          lines.push(['Gün', 'Saat Aralığı', 'Ders', 'Kategori', 'Çalışma Metodu', 'Çalışma İçeriği', 'Süre (Saat)', 'Durum', 'Not'].map(csvCell).join(';'));
           getSortedWeeklyBlocks().forEach(b => {
-            lines.push([b.gun, b.saatAraligi, b.ders, b.kategori, b.icerik, fmtNum(b.sure, 1), b.durum, b.not].map(csvCell).join(';'));
+            lines.push([b.gun, b.saatAraligi, b.ders, b.kategori, b.metot || '-', b.icerik, fmtNum(b.sure, 1), b.durum, b.not].map(csvCell).join(';'));
           });
         }
 
@@ -2136,14 +2744,19 @@
       const todayTR = getTodayWeekdayTR();
       const selDay = DAYS_ORDER.includes(uiFilters.selectedDay) ? uiFilters.selectedDay : todayTR;
 
-      const dayBlocks = getSortedWeeklyBlocks().filter(b => b.gun === selDay);
+      const allDayBlocks = getSortedWeeklyBlocks().filter(b => b.gun === selDay);
+      const dayBlocks = allDayBlocks.filter(b => {
+        if (uiFilters.dailyMethod === 'Tümü') return true;
+        return b.metot === uiFilters.dailyMethod;
+      });
       const dayTotalHours = stats.days[selDay] || 0;
       const dayDoneHours = stats.dayCompletedHours[selDay] || 0;
       const dayPct = dayTotalHours > 0 ? Math.min(100, (dayDoneHours / dayTotalHours) * 100) : 0;
       const hasLab = !!stats.dayLab[selDay];
+      const limitInfo = getDayCourseLimitStats(state.weeklyBlocks, selDay);
 
       // HÖMA 3 rule indicator for selected day
-      const homaOnDay = dayBlocks.filter(b => isHoma3Text(b.ders));
+      const homaOnDay = allDayBlocks.filter(b => isHoma3Text(b.ders));
       const isForbiddenDay = isHoma3ForbiddenDay(selDay);
       let homaStatusHtml = '';
       if (isForbiddenDay) {
@@ -2156,6 +2769,13 @@
         homaStatusHtml = `<span class="badge badge-donem">HÖMA 3 Penceresi (Pzt–Çar) &bull; Bugün ${homaOnDay.length} blok (${fmtNum(homaOnDay.reduce((s, x) => s + (Number(x.sure) || 0), 0), 1)}s)</span>`;
       }
 
+      const limitBadgeHtml = limitInfo.totalCount === 0
+        ? ''
+        : (limitInfo.ok
+            ? `<span class="rule-banner-ok">&#10003; Günlük Limit: ${limitInfo.normalCount}/2 Ders${limitInfo.prakCount > 0 ? ` + ${limitInfo.prakCount} Praktikum (${limitInfo.totalCount}/3)` : ''}</span>`
+            : `<span class="rule-banner-warn">&#9888; Günlük Limit Aşıldı: ${limitInfo.normalCount} Ders${limitInfo.prakCount > 0 ? ` + ${limitInfo.prakCount} Pr.` : ''}</span>`
+          );
+
       const dayPillsHtml = DAYS_ORDER.map(d => {
         const hrs = stats.days[d] || 0;
         const cnt = stats.dayBlocksCount[d] || 0;
@@ -2163,6 +2783,7 @@
         const lab = stats.dayLab[d];
         const isToday = d === todayTR;
         const isActive = d === selDay;
+        const dLimit = getDayCourseLimitStats(state.weeklyBlocks, d);
         return `
           <button type="button" class="day-pill-card ${isActive ? 'active' : ''}" data-select-day="${d}">
             <div class="day-pill-top">
@@ -2173,9 +2794,19 @@
               ${hrs > 0 ? `${fmtNum(hrs, 0)}s (${done}/${cnt} blok)` : 'Boş / Tampon'}
               ${lab ? ' +Lab' : ''}
             </div>
+            ${dLimit.totalCount > 0 ? `<div style="font-size:0.68rem;color:var(--text-muted);">${dLimit.normalCount} ders${dLimit.prakCount > 0 ? ` + ${dLimit.prakCount} Pr.` : ''}</div>` : ''}
           </button>
         `;
       }).join('');
+
+      const methodFilterHtml = `
+        <div class="filter-pills" style="margin:12px 0 0;" aria-label="Çalışma Metodu Filtresi">
+          <button type="button" class="pill-btn ${uiFilters.dailyMethod === 'Tümü' ? 'active' : ''}" data-dp-method="Tümü">Tüm Metotlar</button>
+          ${STUDY_METHODS.map(m => `
+            <button type="button" class="pill-btn ${uiFilters.dailyMethod === m ? 'active' : ''}" data-dp-method="${escapeHtml(m)}">${escapeHtml(m)}</button>
+          `).join('')}
+        </div>
+      `;
 
       const cardsHtml = dayBlocks.length
         ? dayBlocks.map(b => {
@@ -2204,6 +2835,7 @@
                   <div class="tl-header-row">
                     <span class="tl-course ${isDone ? 'done-strike' : ''}">${escapeHtml(b.ders)}</span>
                     <span class="badge ${getCategoryBadgeClass(b.kategori)}">${escapeHtml(b.kategori)}</span>
+                    ${b.metot ? `<span class="badge ${getMethodBadgeClass(b.metot)}">${escapeHtml(b.metot)}</span>` : ''}
                     ${homaViolation ? '<span class="badge badge-alttan">&#9888; Perşembe Sonrası HÖMA 3!</span>' : ''}
                   </div>
                   <p class="tl-desc">${escapeHtml(b.icerik)}</p>
@@ -2237,7 +2869,7 @@
               </article>
             `;
           }).join('')
-        : `<div class="card" style="text-align:center;padding:34px;color:var(--text-muted);">Bu gün için kayıtlı çalışma bloğu yok.</div>`;
+        : `<div class="card" style="text-align:center;padding:34px;color:var(--text-muted);">${uiFilters.dailyMethod !== 'Tümü' ? `"${escapeHtml(uiFilters.dailyMethod)}" metodunda bu gün için kayıtlı çalışma bloğu yok.` : 'Bu gün için kayıtlı çalışma bloğu yok.'}</div>`;
 
       return `
         <!-- 7-DAY SELECTOR PILLS -->
@@ -2261,6 +2893,7 @@
               </p>
             </div>
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              ${limitBadgeHtml}
               ${homaStatusHtml}
               <button type="button" class="btn btn-primary btn-sm" id="btn-dp-add-block">+ 2s Blok Ekle</button>
             </div>
@@ -2268,6 +2901,7 @@
           <div class="progress-track">
             <div class="progress-fill" style="width:${dayPct.toFixed(1)}%;"></div>
           </div>
+          ${methodFilterHtml}
         </section>
 
         <!-- 2-HOUR TIMELINE CARDS -->
@@ -2281,6 +2915,13 @@
       document.querySelectorAll('[data-select-day]').forEach(btn => {
         btn.addEventListener('click', () => {
           uiFilters.selectedDay = btn.getAttribute('data-select-day');
+          renderActiveTab();
+        });
+      });
+
+      document.querySelectorAll('[data-dp-method]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          uiFilters.dailyMethod = btn.getAttribute('data-dp-method');
           renderActiveTab();
         });
       });
@@ -2356,8 +2997,9 @@
     function renderWeekly() {
       const stats = computeWeeklyStats();
       const pct = stats.totalHours > 0 ? Math.min(100, (stats.completedHours / stats.totalHours) * 100) : 0;
-      const homaCheck = checkHoma3Rule();
+      const homaCheck = checkHoma3Rule();
       const et3MmetCheck = checkEt3MmetRule();
+      const limitCheck = checkDailyLimitRule();
 
       const allBlocks = getSortedWeeklyBlocks();
       const uniqueCourses = Array.from(new Set(
@@ -2367,18 +3009,28 @@
       const filtered = allBlocks.filter(b => {
         if (uiFilters.weeklyCategory !== 'Tümü' && b.kategori !== uiFilters.weeklyCategory) return false;
         if (uiFilters.weeklyCourse !== 'Tümü' && extractCourseName(b.ders) !== uiFilters.weeklyCourse) return false;
+        if (uiFilters.weeklyMethod !== 'Tümü' && b.metot !== uiFilters.weeklyMethod) return false;
         return true;
       });
+
+      const hasActiveFilter = uiFilters.weeklyCategory !== 'Tümü' || uiFilters.weeklyCourse !== 'Tümü' || uiFilters.weeklyMethod !== 'Tümü';
+      const shortLabels = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+      const dailyHoursSummary = DAYS_ORDER.map((d, idx) => {
+        const h = stats.days[d] || 0;
+        const labTag = stats.dayLab[d] ? ' (+2s Lab)' : '';
+        return `${shortLabels[idx]} ${fmtNum(h, 0)}s${labTag}`;
+      }).join(' &bull; ');
 
       const cardsHtml = `
         <div class="week-cards-grid">
           ${DAYS_ORDER.map(day => {
             const dayBlocks = filtered.filter(b => b.gun === day);
-            if (!dayBlocks.length && (uiFilters.weeklyCategory !== 'Tümü' || uiFilters.weeklyCourse !== 'Tümü')) return '';
+            if (!dayBlocks.length && hasActiveFilter) return '';
             const hrs = stats.days[day] || 0;
             const hasLab = !!stats.dayLab[day];
             const isForbidden = isHoma3ForbiddenDay(day);
             const hasHomaViolation = dayBlocks.some(b => isHoma3Text(b.ders) && isForbidden);
+            const dLimit = limitCheck.byDay[day];
 
             return `
               <div class="day-card">
@@ -2386,6 +3038,7 @@
                   <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                     <strong style="font-size:0.95rem;">${day}</strong>
                     ${hasLab ? '<span class="badge badge-lab">+2s Lab</span>' : ''}
+                    ${dLimit && dLimit.totalCount > 0 ? `<span class="badge ${dLimit.ok ? 'badge-bos' : 'badge-alttan'}" style="font-size:0.67rem;">${dLimit.normalCount} ders${dLimit.prakCount > 0 ? ` + ${dLimit.prakCount} Pr.` : ''}</span>` : ''}
                     ${hasHomaViolation ? '<span class="badge badge-alttan">HÖMA 3 UYARI</span>' : (isForbidden ? '<span class="badge badge-bos" style="font-size:0.67rem;">HÖMA 3 Yok</span>' : '')}
                   </div>
                   <span class="badge ${hrs > 0 ? 'badge-done' : 'badge-bos'}">
@@ -2397,11 +3050,14 @@
                   const isRest = b.kategori === 'Boş / Tampon Gün' || (!isLab && Number(b.sure) === 0);
                   return `
                     <div class="block-mini-card ${getCategoryCardClass(b.kategori)}" data-block-id="${b.id}">
-                      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
                         <span style="font-size:0.74rem;font-weight:700;color:var(--text-muted);font-variant-numeric:tabular-nums;">${escapeHtml(b.saatAraligi)}</span>
                         <span class="badge ${getCategoryBadgeClass(b.kategori)}">${isLab ? 'Sabit 2s Lab' : `${escapeHtml(b.kategori)} • ${fmtNum(b.sure, 0)}s`}</span>
                       </div>
-                      <div style="font-weight:800;font-size:0.88rem;color:var(--text-primary);">${escapeHtml(b.ders)}</div>
+                      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                        <span style="font-weight:800;font-size:0.88rem;color:var(--text-primary);">${escapeHtml(b.ders)}</span>
+                        ${b.metot ? `<span class="badge ${getMethodBadgeClass(b.metot)}" style="padding:2px 8px;font-size:0.69rem;">${escapeHtml(b.metot)}</span>` : ''}
+                      </div>
                       <div style="font-size:0.78rem;color:var(--text-secondary);">${escapeHtml(b.icerik)}</div>
                       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:4px;">
                         <button type="button" class="badge badge-clickable ${getStatusBadgeClass(b.durum)} wb-cycle-status" title="Durumu değiştirmek için tıkla">${escapeHtml(b.durum)}</button>
@@ -2433,6 +3089,7 @@
                   <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">${escapeHtml(b.icerik)}</div>
                 </td>
                 <td><span class="badge ${getCategoryBadgeClass(b.kategori)}">${escapeHtml(b.kategori)}</span></td>
+                <td>${b.metot ? `<span class="badge ${getMethodBadgeClass(b.metot)}">${escapeHtml(b.metot)}</span>` : '<span style="color:var(--text-muted);font-size:0.78rem;">—</span>'}</td>
                 <td class="num-right">${isLab ? '<span class="badge badge-lab">Sabit 2,0s Lab</span>' : `<strong>${fmtNum(b.sure, 1)} s</strong>`}</td>
                 <td class="num-center">
                   <button type="button" class="badge badge-clickable ${getStatusBadgeClass(b.durum)} wb-cycle-status">${escapeHtml(b.durum)}</button>
@@ -2448,7 +3105,7 @@
               </tr>
             `;
           }).join('')
-        : `<tr><td colspan="8" style="text-align:center;padding:28px;color:var(--text-muted);">Filtreye uygun çalışma bloğu bulunamadı.</td></tr>`;
+        : `<tr><td colspan="9" style="text-align:center;padding:28px;color:var(--text-muted);">Filtreye uygun çalışma bloğu bulunamadı.</td></tr>`;
 
       return `
         <div class="card" style="margin-bottom:16px;">
@@ -2457,7 +3114,8 @@
               <h2 class="card-title">Haftalık Plan — 2 Saatlik Bloklar (${fmtNum(stats.totalHours, 1)}s / Hafta)</h2>
               <p class="card-subtitle">
                 Tamamlanan: <strong>${fmtNum(stats.completedHours, 1)} / ${fmtNum(stats.totalHours, 1)} s</strong> (${stats.completedBlocks}/${stats.totalBlocks} blok &bull; %${fmtNum(pct, 1)})
-                &bull; ${homaCheck.ok ? '<strong style="color:var(--badge-done-fg);">HÖMA 3 Kuralı: Pzt–Çar &#10003;</strong>' : `<strong style="color:var(--badge-alttan-fg);">HÖMA 3 Uyarısı: ${homaCheck.violations.length} ihlal!</strong>`}
+                &bull; ${limitCheck.ok ? '<strong style="color:var(--badge-done-fg);">Günlük Limit: Maks. 2 Ders (+Pr. 3) &#10003;</strong>' : `<strong style="color:var(--badge-alttan-fg);">Günlük Limit İhlali: ${limitCheck.violations.length} gün!</strong>`}
+                &bull; ${homaCheck.ok ? '<strong style="color:var(--badge-done-fg);">HÖMA 3: Pzt–Çar &#10003;</strong>' : `<strong style="color:var(--badge-alttan-fg);">HÖMA 3 Uyarısı: ${homaCheck.violations.length} ihlal!</strong>`}
               </p>
             </div>
             <div class="toolbar-group">
@@ -2489,8 +3147,14 @@
                 <option value="Tümü" ${uiFilters.weeklyCourse === 'Tümü' ? 'selected' : ''}>Tüm Dersler</option>
                 ${uniqueCourses.map(c => `<option value="${escapeHtml(c)}" ${uiFilters.weeklyCourse === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}
               </select>
+
+              <label for="wb-method-filter" style="font-size:0.8rem;font-weight:700;color:var(--text-muted);">Metot:</label>
+              <select id="wb-method-filter" class="cell-select" style="width:auto;">
+                <option value="Tümü" ${uiFilters.weeklyMethod === 'Tümü' ? 'selected' : ''}>Tüm Metotlar</option>
+                ${STUDY_METHODS.map(m => `<option value="${escapeHtml(m)}" ${uiFilters.weeklyMethod === m ? 'selected' : ''}>${escapeHtml(m)}</option>`).join('')}
+              </select>
             </div>
-            <span style="font-size:0.8rem;color:var(--text-muted);">Pzt 8s &bull; Sal 6s (+2s Lab) &bull; Çar 8s &bull; Per 6s &bull; Cum 8s &bull; Cmt 6s &bull; Paz 0s</span>
+            <span style="font-size:0.8rem;color:var(--text-muted);">${dailyHoursSummary}</span>
           </div>
 
           ${uiFilters.weeklyView === 'cards' ? cardsHtml : `
@@ -2502,6 +3166,7 @@
                     <th>Saat</th>
                     <th>Ders &amp; Çalışma İçeriği</th>
                     <th>Kategori</th>
+                    <th>Metot</th>
                     <th class="num-right">Süre</th>
                     <th class="num-center">Durum</th>
                     <th>Not</th>
@@ -2520,16 +3185,27 @@
       const isEdit = !!existingBlock;
       const b = existingBlock || {
         gun: defaultDay || 'Pazartesi',
-        saatAraligi: '19:30 - 21:30',
+        saatAraligi: '14:00 - 16:00',
         ders: '',
         kategori: 'Alttan Ders',
+        metot: STUDY_METHODS[0],
         icerik: '',
         sure: 2.0,
         durum: 'Bekliyor',
         not: ''
       };
+      const initialMethod = STUDY_METHODS.includes(b.metot) ? b.metot : STUDY_METHODS[0];
+      const isInitialNonStudy = b.kategori === 'Sabit Lab' || b.kategori === 'Boş / Tampon Gün';
 
       const checkWarningDisplay = (dersVal, gunVal) => (isHoma3Text(dersVal) && isHoma3ForbiddenDay(gunVal));
+      const checkLimitCandidate = (gunVal, dersVal, katVal, sureVal) => {
+        return wouldExceedDailyLimit(
+          gunVal,
+          { gun: gunVal, ders: dersVal, kategori: katVal, sure: Math.max(0, parseFloat(sureVal) || 0) },
+          isEdit ? existingBlock.id : null
+        );
+      };
+      const initLimitCheck = checkLimitCandidate(b.gun, b.ders || 'Ders', b.kategori, b.sure);
 
       openModal(
         isEdit ? '2 Saatlik Bloğu Düzenle' : 'Yeni 2 Saatlik Blok Ekle',
@@ -2553,6 +3229,9 @@
           <div id="homa-rule-modal-warn" class="danger-box" style="display:${checkWarningDisplay(b.ders, b.gun) ? 'block' : 'none'};">
             &#9888; <strong>HÖMA 3 Kuralı Uyarısı:</strong> HÖMA 3 yalnızca <strong>Perşembe öncesi (Pazartesi, Salı, Çarşamba)</strong> çalışılmalıdır! Perşembe–Pazar günlerine HÖMA 3 eklemen önerilmez.
           </div>
+          <div id="daily-limit-modal-warn" class="danger-box" style="display:${initLimitCheck.exceeded ? 'block' : 'none'};">
+            &#9888; <strong>Günlük Limit Kuralı:</strong> Her günde en fazla <strong>2 ders</strong> yer alabilir. Yalnızca o günde <strong>Praktikum</strong> varsa toplam en fazla <strong>3</strong> olabilir (normal ders yine 2'yi geçemez).
+          </div>
           <div class="form-row-2">
             <div class="form-field">
               <label for="m-wb-kat">Kategori</label>
@@ -2561,25 +3240,31 @@
               </select>
             </div>
             <div class="form-field">
+              <label for="m-wb-metot">Çalışma Metodu</label>
+              <select id="m-wb-metot" class="cell-select" ${isInitialNonStudy ? 'disabled' : ''}>
+                ${STUDY_METHODS.map(m => `<option value="${escapeHtml(m)}" ${initialMethod === m ? 'selected' : ''}>${escapeHtml(m)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-field">
               <label for="m-wb-sure">Süre (Saat)</label>
               <input id="m-wb-sure" type="number" step="0.5" min="0" max="6" class="cell-input" value="${b.sure}" />
             </div>
-          </div>
-          <div class="form-field">
-            <label for="m-wb-icerik">Çalışma İçeriği / Odak</label>
-            <input id="m-wb-icerik" class="cell-input" value="${escapeHtml(b.icerik)}" placeholder="Örn: Übung soruları ve formül özeti" />
-          </div>
-          <div class="form-row-2">
             <div class="form-field">
               <label for="m-wb-durum">Durum</label>
               <select id="m-wb-durum" class="cell-select">
                 ${BLOCK_STATUSES.map(s => `<option value="${s}" ${b.durum === s ? 'selected' : ''}>${s}</option>`).join('')}
               </select>
             </div>
-            <div class="form-field">
-              <label for="m-wb-not">Kişisel Not</label>
-              <input id="m-wb-not" class="cell-input" value="${escapeHtml(b.not)}" placeholder="İsteğe bağlı not" />
-            </div>
+          </div>
+          <div class="form-field">
+            <label for="m-wb-icerik">Çalışma İçeriği / Odak</label>
+            <input id="m-wb-icerik" class="cell-input" value="${escapeHtml(b.icerik)}" placeholder="Örn: Kap. 2 konu notları, Übung föyü veya KGÜ soruları" />
+          </div>
+          <div class="form-field">
+            <label for="m-wb-not">Kişisel Not</label>
+            <input id="m-wb-not" class="cell-input" value="${escapeHtml(b.not)}" placeholder="İsteğe bağlı not" />
           </div>
         `,
         [
@@ -2590,17 +3275,29 @@
             onClick: () => {
               const ders = document.getElementById('m-wb-ders').value.trim();
               const gun = document.getElementById('m-wb-gun').value;
+              const kategori = document.getElementById('m-wb-kat').value;
+              const sure = Math.max(0, parseFloat(document.getElementById('m-wb-sure').value) || 0);
+              const metotSelVal = document.getElementById('m-wb-metot').value;
+              const isNonStudy = kategori === 'Sabit Lab' || kategori === 'Boş / Tampon Gün' || sure <= 0;
+              const metot = isNonStudy ? '' : (STUDY_METHODS.includes(metotSelVal) ? metotSelVal : STUDY_METHODS[0]);
+
               if (!ders) {
                 showToast('Lütfen ders adını gir.', 'warn');
+                return;
+              }
+              const limitRes = checkLimitCandidate(gun, ders, kategori, sure);
+              if (limitRes.exceeded) {
+                showToast(`${gun} dolu: Günde en fazla 2 ders (Praktikum varsa toplam en fazla 3) eklenebilir.`, 'error');
                 return;
               }
               const payload = {
                 gun,
                 saatAraligi: document.getElementById('m-wb-saat').value.trim() || 'Tam Gün',
                 ders,
-                kategori: document.getElementById('m-wb-kat').value,
+                kategori,
+                metot,
                 icerik: document.getElementById('m-wb-icerik').value.trim(),
-                sure: Math.max(0, parseFloat(document.getElementById('m-wb-sure').value) || 0),
+                sure,
                 durum: document.getElementById('m-wb-durum').value,
                 not: document.getElementById('m-wb-not').value.trim()
               };
@@ -2624,12 +3321,27 @@
 
       const dersInp = document.getElementById('m-wb-ders');
       const gunSel = document.getElementById('m-wb-gun');
+      const katSel = document.getElementById('m-wb-kat');
+      const sureInp = document.getElementById('m-wb-sure');
+      const metotSel = document.getElementById('m-wb-metot');
       const warnBox = document.getElementById('homa-rule-modal-warn');
+      const limitWarnBox = document.getElementById('daily-limit-modal-warn');
       const syncWarn = () => {
         if (warnBox) warnBox.style.display = checkWarningDisplay(dersInp.value, gunSel.value) ? 'block' : 'none';
+        const katVal = katSel ? katSel.value : 'Alttan Ders';
+        const sureVal = sureInp ? sureInp.value : 2;
+        if (metotSel) {
+          metotSel.disabled = (katVal === 'Sabit Lab' || katVal === 'Boş / Tampon Gün');
+        }
+        if (limitWarnBox) {
+          const chk = checkLimitCandidate(gunSel.value, dersInp.value.trim() || 'Ders', katVal, sureVal);
+          limitWarnBox.style.display = chk.exceeded ? 'block' : 'none';
+        }
       };
       if (dersInp) dersInp.addEventListener('input', syncWarn);
       if (gunSel) gunSel.addEventListener('change', syncWarn);
+      if (katSel) katSel.addEventListener('change', syncWarn);
+      if (sureInp) sureInp.addEventListener('input', syncWarn);
     }
 
     function bindWeeklyEvents() {
@@ -2645,6 +3357,9 @@
 
       const crsEl = document.getElementById('wb-course-filter');
       if (crsEl) crsEl.addEventListener('change', (e) => { uiFilters.weeklyCourse = e.target.value; renderActiveTab(); });
+
+      const methodEl = document.getElementById('wb-method-filter');
+      if (methodEl) methodEl.addEventListener('change', (e) => { uiFilters.weeklyMethod = e.target.value; renderActiveTab(); });
 
       document.querySelectorAll('.wb-cycle-status').forEach(btn => {
         btn.addEventListener('click', (e) => {
@@ -2764,6 +3479,17 @@
                 className: 'btn btn-primary',
                 onClick: () => {
                   const targetDay = document.getElementById('m-swap-day').value;
+                  const simulated = state.weeklyBlocks.map(b => {
+                    if (b.kategori === 'Sabit Lab') return b;
+                    if (b.gun === currentRestDay) return { ...b, gun: targetDay };
+                    if (b.gun === targetDay) return { ...b, gun: currentRestDay };
+                    return b;
+                  });
+                  const simCheck = checkDailyLimitRule(simulated);
+                  if (!simCheck.ok) {
+                    showToast('Bu takas Salı Sabit Lab ile birlikte günlük ders limitini (maks. 3) aşar. Başka bir gün seç.', 'error');
+                    return;
+                  }
                   const homaWarned = wouldViolateHoma(targetDay);
                   state.weeklyBlocks.forEach(b => {
                     if (b.kategori === 'Sabit Lab') return;
@@ -2807,6 +3533,7 @@
     function renderDashboard() {
       const stats = computeWeeklyStats();
       const homaCheck = checkHoma3Rule();
+      const limitCheck = checkDailyLimitRule();
       const alerts = findConsecutiveExamAlerts();
 
       const upcomingExams = state.exams
@@ -2816,6 +3543,20 @@
 
       const top5 = upcomingExams.slice(0, 5);
       const catKeys = ['Alttan Ders', 'Dönem Dersi', 'LSK (Bonus Quiz)', 'Praktikum'];
+
+      const alttanSummaryText = stats.courseList
+        .filter(c => c.isAlttan)
+        .map(c => `${c.name} (${fmtNum(c.hours, 0)}s)`)
+        .join(', ') || 'Alttan ders bloğu yok';
+
+      const methodCounts = {};
+      STUDY_METHODS.forEach(m => { methodCounts[m] = 0; });
+      state.weeklyBlocks.forEach(b => {
+        if (b.metot && methodCounts[b.metot] !== undefined) methodCounts[b.metot] += 1;
+      });
+      const methodPillsHtml = STUDY_METHODS.map(m =>
+        `<span class="badge ${getMethodBadgeClass(m)}">${escapeHtml(m)}: ${methodCounts[m]}</span>`
+      ).join('');
 
       const catRows = catKeys.map(cat => {
         const c = stats.categories[cat] || { count: 0, hours: 0 };
@@ -2836,6 +3577,7 @@
         const hasLab = !!stats.dayLab[day];
         const isForbidden = isHoma3ForbiddenDay(day);
         const homaHere = state.weeklyBlocks.some(b => b.gun === day && isHoma3Text(b.ders));
+        const dLimit = limitCheck.byDay[day];
 
         return `
           <tr class="${hrs === 0 ? 'row-rest' : ''}">
@@ -2845,6 +3587,12 @@
             </td>
             <td class="num-center">${cnt > 0 ? `${cnt} × 2s` : '-'}</td>
             <td class="num-right"><strong>${fmtNum(hrs, 1)} s</strong></td>
+            <td>
+              ${dLimit && dLimit.totalCount > 0
+                ? `<span class="badge ${dLimit.ok ? 'badge-done' : 'badge-alttan'}">${dLimit.normalCount} ders${dLimit.prakCount > 0 ? ` + ${dLimit.prakCount} Pr.` : ''} ${dLimit.ok ? '&#10003;' : '&#9888;'}</span>`
+                : '<span class="badge badge-bos">Boş / Tampon</span>'
+              }
+            </td>
             <td>
               ${hrs === 0
                 ? '<span class="badge badge-bos">Boş / Tampon</span>'
@@ -2930,7 +3678,7 @@
               <span class="kpi-value">${fmtNum(stats.alttanCombinedHours, 1)} s</span>
               <span class="kpi-unit">/ %${fmtNum(stats.alttanPct, 1)}</span>
             </div>
-            <div class="kpi-foot">ET 1 (10s), MMET (8s), İNFO 1 (8s), Praktikum İnfo (2s)</div>
+            <div class="kpi-foot">${escapeHtml(alttanSummaryText)}</div>
           </div>
 
           <div class="kpi-card" style="--kpi-accent:#D97706;">
@@ -2945,15 +3693,15 @@
             <div class="kpi-foot">${top5.length ? `En yakın: <strong>${top5[0].pr.days === 0 ? 'BUGÜN!' : top5[0].pr.days + ' gün'}</strong> (${escapeHtml(top5[0].ex.ders)})` : 'Yaklaşan sınav yok'}</div>
           </div>
 
-          <div class="kpi-card" style="--kpi-accent:${homaCheck.ok ? '#16A34A' : '#E11D48'};">
+          <div class="kpi-card" style="--kpi-accent:${homaCheck.ok && limitCheck.ok ? '#16A34A' : '#E11D48'};">
             <div class="kpi-label">
-              <span>HÖMA 3 Kural Durumu</span>
-              <span class="badge ${homaCheck.ok ? 'badge-done' : 'badge-alttan'}">${homaCheck.ok ? 'Uygun' : 'İhlal'}</span>
+              <span>Program Kuralları</span>
+              <span class="badge ${homaCheck.ok && limitCheck.ok ? 'badge-done' : 'badge-alttan'}">${homaCheck.ok && limitCheck.ok ? 'Uygun' : 'İhlal'}</span>
             </div>
             <div class="kpi-value-row">
-              <span class="kpi-value">${homaCheck.ok ? 'Pzt–Çar ✓' : `${homaCheck.violations.length} İhlal`}</span>
+              <span class="kpi-value">${homaCheck.ok && limitCheck.ok ? 'Maks. 2 + Pr. ✓' : 'Kontrol Gerekli'}</span>
             </div>
-            <div class="kpi-foot">${homaCheck.ok ? 'Perşembe–Pazar sıfır HÖMA 3 bloğu (3 × 2s = 6s)' : 'Perşembe sonrası HÖMA 3 bloğunu Pzt–Çar içine taşı!'}</div>
+            <div class="kpi-foot">${homaCheck.ok ? 'HÖMA 3: Pzt–Çar (3 × 2s = 6s)' : `${homaCheck.violations.length} HÖMA 3 ihlali`} &bull; ${limitCheck.ok ? 'Tüm günler limit içinde' : `${limitCheck.violations.length} gün limit dışı`}</div>
           </div>
         </section>
 
@@ -2973,7 +3721,7 @@
             <div class="card-header">
               <div>
                 <h2 class="card-title">Günlere Göre 2 Saatlik Blok Dağılımı</h2>
-                <p class="card-subtitle">Haftalık 42,0s net (Ort. 7,0s/gün) &bull; Salı Sabit 2s Lab ayrıca gösterilir</p>
+                <p class="card-subtitle">Haftalık ${fmtNum(stats.totalHours, 1)}s net (Ort. ${fmtNum(stats.dailyAvg, 1)}s/gün) &bull; Günde en fazla 2 ders (+Praktikum 3)</p>
               </div>
             </div>
             ${renderDailyBarChartSvg(stats)}
@@ -2984,7 +3732,7 @@
         <section class="grid-2">
           <div class="card">
             <div class="card-header">
-              <h2 class="card-title">Kategori Dağılım Tablosu</h2>
+              <h2 class="card-title">Kategori &amp; Çalışma Metodu Dağılımı</h2>
             </div>
             <div class="table-wrap">
               <table>
@@ -3007,11 +3755,14 @@
                 </tfoot>
               </table>
             </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;">
+              ${methodPillsHtml}
+            </div>
           </div>
 
           <div class="card">
             <div class="card-header">
-              <h2 class="card-title">Günlük Blok &amp; HÖMA 3 Kural Kontrolü</h2>
+              <h2 class="card-title">Günlük Limit &amp; HÖMA 3 Kural Kontrolü</h2>
             </div>
             <div class="table-wrap">
               <table>
@@ -3020,7 +3771,8 @@
                     <th>Gün</th>
                     <th class="num-center">Bloklar</th>
                     <th class="num-right">Net Saat</th>
-                    <th>HÖMA 3 Kontrol</th>
+                    <th>Günlük Limit</th>
+                    <th>HÖMA 3</th>
                   </tr>
                 </thead>
                 <tbody>${dayRows}</tbody>
@@ -3037,7 +3789,7 @@
                 <h2 class="card-title">En Yakın 5 Sınav &amp; LSK</h2>
                 <p class="card-subtitle">Tarihe göre en acil hedefler</p>
               </div>
-              <button type="button" class="btn btn-soft btn-sm" data-goto-tab="exams">Tüm Takvim (9)</button>
+              <button type="button" class="btn btn-soft btn-sm" data-goto-tab="exams">Tüm Takvim (${state.exams.length})</button>
             </div>
             <div class="upcoming-list">${upcomingHtml}</div>
           </div>
@@ -3060,9 +3812,9 @@
               <div class="prak-card-item">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
                   <strong>PRAKTİKUM İNFO</strong>
-                  <span class="badge badge-alttan">Alttan Ders &bull; Salı 16:30–18:30 (2s)</span>
+                  <span class="badge badge-alttan">Alttan Ders &bull; Çarşamba 14:30–16:30 (2s)</span>
                 </div>
-                <p style="font-size:0.81rem;color:var(--text-secondary);">Alttan verilen uygulama dersi — hafta başında 2 saatlik kodlama/teslim bloğu ayrıldı.</p>
+                <p style="font-size:0.81rem;color:var(--text-secondary);">Alttan verilen uygulama dersi — günlük limit kuralına uygun şekilde Çarşamba'ya 2 saatlik blok olarak yerleştirildi.</p>
               </div>
               <div class="prak-card-item">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
@@ -3418,13 +4170,17 @@
         `;
       }).join('');
 
+      const weeklyStats = computeWeeklyStats();
+      const shortDayNames = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+      const dailyTargetSummary = DAYS_ORDER.map((d, idx) => `${shortDayNames[idx]} <strong>${fmtNum(weeklyStats.days[d] || 0, 0)}s</strong>`).join(', ');
+
       return `
         <div class="card" style="margin-bottom:16px;">
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px;">
             <div>
               <h2 class="card-title">Günlük Takip Çizelgesi (${state.dailyLogs.length} Gün)</h2>
               <p class="card-subtitle">
-                Günlük hedefler otomatik planlanır (Pzt/Çar/Cum <strong>8s</strong>, Sal/Per/Cmt <strong>6s</strong>, Paz <strong>0s</strong>) &bull;
+                Günlük hedefler otomatik planlanır (${dailyTargetSummary}) &bull;
                 Gerçekleşen: <strong>${fmtNum(totalActual, 2)} / ${fmtNum(totalTarget, 1)} s</strong>
               </p>
             </div>
@@ -3715,7 +4471,7 @@
         const dayBlocks = activeBlocks.filter(b => b.gun === day);
         if (!dayBlocks.length) return '';
         return `<optgroup label="${day}">` +
-          dayBlocks.map(b => `<option value="${b.id}" ${timer.selectedBlockId === b.id ? 'selected' : ''}>${escapeHtml(b.saatAraligi)} — ${escapeHtml(b.ders)} (${fmtNum(b.sure, 0)}s)</option>`).join('') +
+          dayBlocks.map(b => `<option value="${b.id}" ${timer.selectedBlockId === b.id ? 'selected' : ''}>${escapeHtml(b.saatAraligi)} — ${escapeHtml(b.ders)}${b.metot ? ` [${escapeHtml(b.metot)}]` : ''} (${fmtNum(b.sure, 0)}s)</option>`).join('') +
           `</optgroup>`;
       }).join('');
 
@@ -3805,8 +4561,11 @@
 
                 ${selectedBlock ? `
                   <div style="padding:11px 13px;background:var(--bg-subtle);border-radius:var(--radius-sm);border:1px solid var(--border-color);font-size:0.83rem;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;">
-                      <span class="badge ${getCategoryBadgeClass(selectedBlock.kategori)}">${escapeHtml(selectedBlock.kategori)}</span>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
+                      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                        <span class="badge ${getCategoryBadgeClass(selectedBlock.kategori)}">${escapeHtml(selectedBlock.kategori)}</span>
+                        ${selectedBlock.metot ? `<span class="badge ${getMethodBadgeClass(selectedBlock.metot)}">${escapeHtml(selectedBlock.metot)}</span>` : ''}
+                      </div>
                       <span class="badge ${getStatusBadgeClass(selectedBlock.durum)}">${escapeHtml(selectedBlock.durum)}</span>
                     </div>
                     <div style="font-weight:800;">${escapeHtml(selectedBlock.gun)} (${escapeHtml(selectedBlock.saatAraligi)}) — ${escapeHtml(selectedBlock.ders)}</div>
@@ -3964,6 +4723,8 @@
       const container = document.getElementById('tab-content');
       if (!container) return;
 
+      updateHeaderHoursPill();
+
       if (activeTab === 'dailyPlan') {
         container.innerHTML = renderDailyPlan();
         bindDailyPlanEvents();
@@ -3990,21 +4751,53 @@
         btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
       });
 
-      document.getElementById('btn-download-html').addEventListener('click', downloadStandaloneHtml);
-      document.getElementById('btn-export-csv').addEventListener('click', exportActiveCsv);
-      document.getElementById('btn-export-json').addEventListener('click', exportJsonBackup);
+      const settingsWidget = document.getElementById('settings-widget');
+      const settingsFab = document.getElementById('settings-fab-btn');
+      const settingsPopover = document.getElementById('settings-popover');
+
+      if (settingsFab && settingsPopover) {
+        settingsFab.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = settingsPopover.classList.contains('open');
+          setSettingsMenuOpen(!isOpen);
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        if (!settingsPopover || !settingsPopover.classList.contains('open')) return;
+        if (settingsWidget && !settingsWidget.contains(e.target)) {
+          setSettingsMenuOpen(false);
+        }
+      });
+
+      document.getElementById('btn-download-html').addEventListener('click', () => {
+        setSettingsMenuOpen(false);
+        downloadStandaloneHtml();
+      });
+      document.getElementById('btn-export-csv').addEventListener('click', () => {
+        setSettingsMenuOpen(false);
+        exportActiveCsv();
+      });
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        setSettingsMenuOpen(false);
+        exportJsonBackup();
+      });
 
       const fileInput = document.getElementById('json-file-input');
-      document.getElementById('btn-import-json').addEventListener('click', () => fileInput.click());
+      document.getElementById('btn-import-json').addEventListener('click', () => {
+        setSettingsMenuOpen(false);
+        fileInput.click();
+      });
       fileInput.addEventListener('change', (e) => {
         handleJsonImport(e.target.files[0]);
         e.target.value = '';
       });
 
       document.getElementById('btn-reset-default').addEventListener('click', () => {
+        setSettingsMenuOpen(false);
         openModal(
           'Varsayılan v3 Programına Sıfırla',
-          `<p style="color:var(--text-secondary);">Tüm 2 saatlik bloklar (42s/hafta), 4 alttan ders (<strong>ET 1, İNFO 1, MMET, PRAKTİKUM İNFO</strong>), <strong>HÖMA 3 (sadece Pzt–Çar)</strong> kuralı ve 9 kesin sınav/LSK tarihi varsayılan haline döndürülecek. Onaylıyor musun?</p>`,
+          `<p style="color:var(--text-secondary);">Tüm 2 saatlik bloklar (28s/hafta; günde <strong>en fazla 2 ders</strong>, Praktikum varsa toplam <strong>en fazla 3</strong>), 4 çalışma metodu (<strong>Vorlesung çalış, Übung çöz, KGÜ çöz, Tekrar yap</strong>), <strong>HÖMA 3 (Pzt–Çar)</strong> kuralı ve 9 kesin sınav/LSK tarihi varsayılan haline döndürülecek. Onaylıyor musun?</p>`,
           [
             { label: 'Vazgeç', className: 'btn btn-outline', onClick: closeModal },
             {
@@ -4017,7 +4810,7 @@
                 saveState();
                 closeModal();
                 renderActiveTab();
-                showToast('v3 2 saatlik blok programı varsayılan haline sıfırlandı!', 'success');
+                showToast('v3 programı (günde maks. 2 ders + Praktikum) varsayılan haline sıfırlandı!', 'success');
               }
             }
           ]
@@ -4028,18 +4821,81 @@
         state.theme = state.theme === 'dark' ? 'light' : 'dark';
         applyTheme();
         saveState();
+        try { localStorage.setItem(HUB_THEME_KEY, state.theme); } catch (e) {}
       });
 
       document.getElementById('modal-close-btn').addEventListener('click', closeModal);
       document.getElementById('app-modal').addEventListener('click', (e) => { if (e.target.id === 'app-modal') closeModal(); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          setSettingsMenuOpen(false);
+          closeModal();
+        }
+      });
+    }
+
+    function initPwaSupport() {
+      const loc = window.location;
+      const isPwaHost =
+        loc.protocol === 'https:' ||
+        loc.hostname === 'localhost' ||
+        loc.hostname === '127.0.0.1' ||
+        loc.hostname === '[::1]';
+      if (!isPwaHost) return;
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {});
+        });
+      }
+
+      const installBtn = document.getElementById('btn-install-pwa');
+      const installDivider = document.getElementById('pwa-install-divider');
+      if (!installBtn) return;
+
+      let deferredPrompt = null;
+      const setInstallVisible = (visible) => {
+        const disp = visible ? '' : 'none';
+        installBtn.style.display = disp;
+        if (installDivider) installDivider.style.display = disp;
+      };
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        setInstallVisible(true);
+      });
+
+      installBtn.addEventListener('click', () => {
+        setSettingsMenuOpen(false);
+        if (!deferredPrompt) return;
+        const promptEvent = deferredPrompt;
+        deferredPrompt = null;
+        setInstallVisible(false);
+        try {
+          promptEvent.prompt();
+          if (promptEvent.userChoice && typeof promptEvent.userChoice.then === 'function') {
+            promptEvent.userChoice.catch(() => {});
+          }
+        } catch (err) {}
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredPrompt = null;
+        setInstallVisible(false);
+      });
     }
 
     function init() {
       loadState();
       applyTheme();
       bindGlobalEvents();
+      initPwaSupport();
       renderActiveTab();
+      if (migrationNotice) {
+        showToast(migrationNotice, 'info');
+        migrationNotice = '';
+      }
     }
 
     if (document.readyState === 'loading') {

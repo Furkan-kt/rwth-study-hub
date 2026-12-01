@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0F17" />
+  <title>Soru Tarzları &amp; Çözüm Reçeteleri — RWTH Study Hub</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <script id="rwth-theme-init">(function(){try{if(localStorage.getItem('rwth_hub_theme_v1')==='dark')document.documentElement.classList.add('dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="../shared/math.css" />
+  <link rel="stylesheet" href="../shared/study-ui.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="strat-topbar">
+    <div class="strat-topbar-inner">
+      <div class="strat-brand">
+        <img class="strat-brand-logo" src="../assets/icon.svg" alt="RWTH Study Hub" width="32" height="32" />
+        <div class="brand-badge">REÇETELER</div>
+        <div>
+          <div class="strat-brand-title">Soru Tarzları &amp; Çözüm Reçeteleri</div>
+          <div class="strat-brand-sub">ET3 · HÖMA 3 · GET1 — Gerçek RWTH Müfredatı</div>
+        </div>
+      </div>
+      <div class="strat-topbar-actions">
+        <a class="top-hub-link" href="../index.html">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          Study Hub
+        </a>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Tema Değiştir">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <span>Gece</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="strat-container">
+    <section class="strat-intro" aria-labelledby="stratHeading">
+      <div class="strat-eyebrow">Bu Soru Tarzını Gördüğünde Şunu Yap</div>
+      <h1 id="stratHeading">Soru Tarzları &amp; Çözüm Reçeteleri</h1>
+      <p>Sınavda soruyu görür görmez hangi yönteme gireceğini netleştirmek için <strong>ET3</strong>, <strong>HÖMA 3</strong> ve <strong>GET1</strong> derslerinin gerçek müfredatındaki soru kalıplarını tek sütunlu akordeon reçeteler halinde topladık. Bir kalıba tıkladığında soru işareti, 1–2–3 çözüm algoritması, tuzak/kontrol uyarısı ve ilgili Vorlesung/Übung/KGÜ bağlantısı açılır.</p>
+    </section>
+
+    <section class="filter-panel" aria-label="Ders ve Konu Filtresi">
+      <div class="filter-primary-row">
+        <div class="course-tabs" id="courseTabs" role="tablist" aria-label="Ders Sekmeleri"></div>
+        <div class="topic-select-wrap" id="topicSelectWrap">
+          <label class="topic-select-label" for="topicSelect">Konu:</label>
+          <select class="topic-select" id="topicSelect" aria-label="Konu Filtresi"></select>
+        </div>
+      </div>
+      <div class="topic-pills is-hidden" id="topicPills" role="group" aria-label="Konu Filtresi"></div>
+    </section>
+
+    <section class="recipe-list" id="recipeList" aria-live="polite"></section>
+
+    <footer class="strat-footer">
+      RWTH Aachen Study Hub · ET3 (V01–V12, Übung 1.1–4.27, KGÜ 1.1–6.7) · HÖMA 3 (Kap. 1–4 &amp; 7–9, Blatt 1–5 + Teil 1) · GET1 (M1, M2, Z1, Kap. 02–05)
+    </footer>
+  </main>
+
+  <script src="../shared/math-render.js"></script>
+  <script src="recipes.js"></script>
+  <script src="app.js"></script>
+  <script src="../shared/pwa.js"></script>
+</body>
+</html>

@@ -6,9 +6,9 @@ window.SECTIONS = window.SECTIONS || {};
 window.SECTIONS['sec-linalg-vec'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">📐 G1 M2 V1.1 • Folie 1–17 & 36</span>
-    <span class="hero-tag">➡️ Vektörler, Skalarprodukt, Kreuzprodukt</span>
-    <span class="hero-tag">⚡ Devre → Matris Köprüsü</span>
+    <span class="hero-tag">G1 M2 V1.1 • Folie 1–17 & 36</span>
+    <span class="hero-tag">Vektörler, Skalarprodukt, Kreuzprodukt</span>
+    <span class="hero-tag">Devre → Matris Köprüsü</span>
   </div>
   <h1>Lineare Algebra I — Vektoren (Vektörler) & Devre Girişi</h1>
   <p><code>G1 M2 V1.1</code> PDF'indeki ilk 17 slayt ve Folie 36 (Kochrezept) eksiksiz anlatılır: paralel devrenin 3×3 matris formuna dönüştürülmesi, vektör uzunluğu, birim vektör, toplama/çıkarma geometrisi, skaler çarpım (açı), 3D vektörel çarpım (Merkregel) ve slayttaki tüm örnek çözümler.</p>
@@ -271,9 +271,9 @@ window.SECTIONS['sec-linalg-vec'] = String.raw`
 window.SECTIONS['sec-linalg-mat'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">📐 G1 M2 V1.1 • Folie 18–41</span>
-    <span class="hero-tag">📐 G1 Z1 V4 • Folie 14–15</span>
-    <span class="hero-tag">🔢 Falk Şeması, Sarrus & Laplace</span>
+    <span class="hero-tag">G1 M2 V1.1 • Folie 18–41</span>
+    <span class="hero-tag">G1 Z1 V4 • Folie 14–15</span>
+    <span class="hero-tag">Falk Şeması, Sarrus & Laplace</span>
   </div>
   <h1>Lineare Algebra II — Matrizen, Çarpma, Ters & Determinantlar</h1>
   <p>Matris boyutları, 6×6 pasif direnç devresi ispatı, özel matrisler, çarpım sırası tuzakları, Falk Şeması, 2×2 ters formülü, 3×3 Sarrus ve 4×4 / \(n\times n\) Laplace determinant açılımı — hiçbir slayt ve örnek atlanmadan!</p>
@@ -433,7 +433,7 @@ window.SECTIONS['sec-linalg-mat'] = String.raw`
     M_{1,4}=\begin{pmatrix}a_{2,1}&a_{2,2}&a_{2,3}\\a_{3,1}&a_{3,2}&a_{3,3}\\a_{4,1}&a_{4,2}&a_{4,3}\end{pmatrix}\).
   </div>
   <div class="callout warn">
-    <div class="callout-title">♟️ Sınav Hızlandırma Tüyosu: En Çok SIFIR İçeren Satır/Sütunu Seç + Satranç Tahtası İşaret Kuralı!</div>
+    <div class="callout-title">Sınav Hızlandırma Tüyosu: En Çok SIFIR İçeren Satır/Sütunu Seç + Satranç Tahtası İşaret Kuralı!</div>
     Her zaman <strong>en fazla 0</strong> barındıran satır veya sütuna göre aç! İşaret faktörü \((-1)^{i+j}\) satranç tahtası gibidir:
     \(\begin{pmatrix}+&-&+&-\\-&+&-&+\\+&-&+&-\\-&+&-&+\end{pmatrix}\). (Bir 4×4 matriste bir sütunda üç tane 0 varsa tek bir 3×3 determinantla iş biter!)
   </div>
@@ -446,9 +446,9 @@ window.SECTIONS['sec-linalg-mat'] = String.raw`
 window.SECTIONS['sec-linalg-gauss'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">📐 G1 Z1 V4 • Folie 1–20 Eksiksiz</span>
-    <span class="hero-tag">📐 G1 M2 V1.1 • Folie 42–46 Eksiksiz</span>
-    <span class="hero-tag">🎛️ İnteraktif 16 Adımlı Gauß-Jordan Görselleştirici</span>
+    <span class="hero-tag">G1 Z1 V4 • Folie 1–20 Eksiksiz</span>
+    <span class="hero-tag">G1 M2 V1.1 • Folie 42–46 Eksiksiz</span>
+    <span class="hero-tag">İnteraktif 16 Adımlı Gauß-Jordan Görselleştirici</span>
   </div>
   <h1>Lineare Algebra III — Gauß-Jordan Eleme & Matris Tersleme</h1>
   <p><code>G1 Z1 V4</code> PDF'indeki <strong>16 adımlı 4×4 Gauß eliminasyonunun</strong> her bir kesir hesabı interaktif adım-adım görselleştiriciyle! Ayrıca her iki <strong>3×3 Gauß-Jordan matris tersleme</strong> örneği (Z1 F.13–19 & M2 F.42–46) ve Falk Şeması sağlamaları tek bir işlem atlanmadan burada.</p>
@@ -516,7 +516,7 @@ window.SECTIONS['sec-linalg-gauss'] = String.raw`
   </div>
 
   <div class="callout success">
-    <div class="callout-title">✅ Adım 16: Sonuç ve Probe (Folie 11)</div>
+    <div class="callout-title">✓ Adım 16: Sonuç ve Probe (Folie 11)</div>
     Sol taraf birim matris \(I_4\) olduğunda sağ sütun doğrudan çözümdür: \(\mathbf{a = 0,\; b = -5,\; c = -17,\; d = 9}\).<br>
     • \(-20(-5) - 5(-17) - 21(9) = 100 + 85 - 189 = -4\) ✓<br>
     • \(4(0) + 5(-17) = -85\) ✓<br>

@@ -32,7 +32,8 @@
 
   /* ---------- 3. NAVIGATION, PROGRESS, THEME & SEARCH ---------- */
   const STORAGE_DONE = 'rwth_get1_lsk_done_v1';
-  const STORAGE_THEME = 'rwth_get1_lsk_theme_v1';
+  const STORAGE_THEME = 'rwth_hub_theme_v1';
+  const STORAGE_SIDEBAR = 'rwth_sidebar_collapsed_v1';
   function safeGet(k, fb) { try { return localStorage.getItem(k) || fb; } catch (e) { return fb; } }
   function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   let doneSet = new Set(JSON.parse(safeGet(STORAGE_DONE, '[]')));
@@ -58,7 +59,7 @@
     if (pb) pb.style.width = `${Math.round((count / Math.max(total, 1)) * 100)}%`;
   }
 
-  window.goSec = function (id) {
+  window.goSec = function (id, anchorId) {
     document.querySelectorAll('.section-view').forEach((s) => s.classList.remove('active'));
     document.querySelectorAll('.nav-item').forEach((n) => n.classList.remove('active'));
     const sec = document.getElementById(id);
@@ -70,8 +71,27 @@
     if (nav) nav.classList.add('active');
     const sb = document.getElementById('sidebar');
     if (sb) sb.classList.remove('open');
+    if (anchorId) {
+      setTimeout(() => {
+        const anchor = document.getElementById(anchorId);
+        if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 40);
+      return;
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  function applyHashRoute() {
+    const raw = (window.location.hash || '').replace(/^#/, '');
+    if (!raw) return;
+    const parts = raw.split('/');
+    const secId = decodeURIComponent(parts[0] || '');
+    const anchorId = parts[1] ? decodeURIComponent(parts[1]) : '';
+    const sec = document.getElementById(secId);
+    if (sec && sec.classList.contains('section-view')) {
+      window.goSec(secId, anchorId || undefined);
+    }
+  }
 
   function initChrome() {
     // Nav clicks
@@ -88,24 +108,80 @@
       safeSet(STORAGE_DONE, JSON.stringify([...doneSet]));
       updateProgressUI();
     });
-    // Mobile menu
+    // Desktop & Mobile sidebar controls
     const menuBtn = document.getElementById('menuBtn');
     const sidebar = document.getElementById('sidebar');
-    if (menuBtn && sidebar) {
-      menuBtn.addEventListener('click', () => sidebar.classList.toggle('open'));
+    const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
+    const sidebarCollapseBtn = document.getElementById('sidebarCollapseBtn');
+    const syncSidebarUI = () => {
+      const collapsed = document.documentElement.classList.contains('sidebar-collapsed');
+      if (sidebarToggleBtn) {
+        sidebarToggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        sidebarToggleBtn.setAttribute('title', collapsed ? 'Sol Paneli Göster' : 'Sol Paneli Gizle');
+      }
+    };
+    const setSidebarCollapsed = (next) => {
+      document.documentElement.classList.toggle('sidebar-collapsed', next);
+      safeSet(STORAGE_SIDEBAR, next ? '1' : '0');
+      syncSidebarUI();
+    };
+    if (safeGet(STORAGE_SIDEBAR, '0') === '1') {
+      document.documentElement.classList.add('sidebar-collapsed');
     }
+    syncSidebarUI();
+    if (sidebarToggleBtn) {
+      sidebarToggleBtn.addEventListener('click', () => {
+        setSidebarCollapsed(!document.documentElement.classList.contains('sidebar-collapsed'));
+      });
+    }
+    if (sidebarCollapseBtn) {
+      sidebarCollapseBtn.addEventListener('click', () => {
+        if (window.innerWidth <= 960) {
+          if (sidebar) sidebar.classList.remove('open');
+        } else {
+          setSidebarCollapsed(true);
+        }
+      });
+    }
+    if (menuBtn && sidebar) {
+      menuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sidebar.classList.toggle('open');
+      });
+      document.addEventListener('click', (e) => {
+        if (sidebar.classList.contains('open') && !sidebar.contains(e.target) && !menuBtn.contains(e.target)) {
+          sidebar.classList.remove('open');
+        }
+      });
+    }
+    const syncHeaderHeight = () => {
+      const tb = document.querySelector('.topbar');
+      if (!tb) return;
+      const h = Math.ceil(tb.getBoundingClientRect().height);
+      if (h > 0) document.documentElement.style.setProperty('--header-h', `${h}px`);
+    };
+    syncHeaderHeight();
+    window.addEventListener('resize', syncHeaderHeight);
     // Theme toggle
     const themeBtn = document.getElementById('themeBtn');
-    const savedTheme = safeGet(STORAGE_THEME, 'light');
-    if (savedTheme === 'dark') document.body.classList.add('dark');
+    const ICON_SUN = '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line><line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line></svg>';
+    const ICON_MOON = '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+    const isDarkInit = document.documentElement.classList.contains('dark') || safeGet(STORAGE_THEME, 'light') === 'dark';
+    document.documentElement.classList.toggle('dark', isDarkInit);
+    document.body.classList.toggle('dark', isDarkInit);
     const syncThemeBtn = () => {
-      if (themeBtn) themeBtn.textContent = document.body.classList.contains('dark') ? '☀️ Gündüz Modu' : '🌙 Gece Modu';
+      if (!themeBtn) return;
+      const dark = document.documentElement.classList.contains('dark');
+      themeBtn.innerHTML = dark ? `${ICON_SUN}<span>Gündüz</span>` : `${ICON_MOON}<span>Gece</span>`;
+      themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
     };
     syncThemeBtn();
     if (themeBtn) {
       themeBtn.addEventListener('click', () => {
-        document.body.classList.toggle('dark');
-        safeSet(STORAGE_THEME, document.body.classList.contains('dark') ? 'dark' : 'light');
+        const nextDark = !document.documentElement.classList.contains('dark');
+        document.documentElement.classList.toggle('dark', nextDark);
+        document.body.classList.toggle('dark', nextDark);
+        safeSet(STORAGE_THEME, nextDark ? 'dark' : 'light');
         syncThemeBtn();
       });
     }
@@ -201,7 +277,7 @@
     document.getElementById('casioPlay').addEventListener('click', () => {
       if (playTimer) { stopPlay(); return; }
       const pb = document.getElementById('casioPlay');
-      pb.textContent = '⏸ Durdur';
+      pb.textContent = 'Durdur';
       playTimer = setInterval(() => {
         const max = window.CASIO_SCENARIOS[curScIdx].steps.length - 1;
         if (curStepIdx < max) { curStepIdx++; renderCasio(); }
@@ -343,7 +419,7 @@
 
     toggleBtn.addEventListener('click', () => {
       running = !running;
-      toggleBtn.textContent = running ? '⏸ Durdur / Başlat' : '▶ Devam Et';
+      toggleBtn.textContent = running ? 'Durdur / Başlat' : '▶ Devam Et';
     });
     phiSlider.addEventListener('input', () => {
       document.getElementById('phasorPhiVal').textContent = `${phiSlider.value}°`;
@@ -528,7 +604,7 @@
               </div>`;
             }).join('')}
             <div class="quiz-feedback" style="display:${answered ? 'block' : 'none'};background:${chosen === item.ans ? 'var(--accent-green-bg)' : 'var(--accent-red-bg)'};border-left:4px solid ${chosen === item.ans ? 'var(--accent-green)' : 'var(--accent-red)'}">
-              <strong>${chosen === item.ans ? '✅ Doğru!' : '❌ Yanlış!'}</strong> ${item.exp}
+              <strong>${chosen === item.ans ? '✓ Doğru!' : '✗ Yanlış!'}</strong> ${item.exp}
             </div>
           </div>
         `;
@@ -624,9 +700,9 @@
       const back = document.getElementById('fcBack');
       back.style.display = flipped ? 'block' : 'none';
       back.innerHTML = `
-        <div class="fc-de">🇩🇪 ${it.de}</div>
-        <div class="fc-tr">🇹🇷 ${it.tr}</div>
-        <div class="fc-note">💡 ${it.note}</div>
+        <div class="fc-de">DE · ${it.de}</div>
+        <div class="fc-tr">TR · ${it.tr}</div>
+        <div class="fc-note">${it.note}</div>
       `;
     }
 
@@ -668,6 +744,8 @@
     initGaussStepper();
     init8Trees();
     initQuiz();
+    applyHashRoute();
+    window.addEventListener('hashchange', applyHashRoute);
 
     // Wait for deferred KaTeX auto-render (max 25 retries, then stop cleanly if offline/pre-rendered)
     let mathTries = 0;

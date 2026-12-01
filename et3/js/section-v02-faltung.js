@@ -7,9 +7,9 @@ window.SECTIONS = window.SECTIONS || {};
 window.SECTIONS['sec-et3-v02-faltung'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">🌊 V01 F.39–49 &amp; V02 F.1–20</span>
+    <span class="hero-tag">V01 F.39–49 &amp; V02 F.1–20</span>
     <span class="hero-tag">∫ Faltungsintegral &amp; Cebir</span>
-    <span class="hero-tag">🧪 Lab 3: Canlı Konvolüsyon</span>
+    <span class="hero-tag">Lab 3: Canlı Konvolüsyon</span>
   </div>
   <h1>V02A — Faltung (Konvolüsyon), Grafiksel Yöntem &amp; Faltungsalgebra</h1>
   <p>LTI sistemlerin kalbi: Merdiven yaklaşımından Faltungsintegral'in doğuşu, RC devresine dikdörtgen darbe uygulanması (3 aralık + teğet kuralı), grafiksel <code>rect * rect</code> bulmacası ve tüm Faltungsalgebra ispatları.</p>
@@ -25,7 +25,7 @@ window.SECTIONS['sec-et3-v02-faltung'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Herhangi bir sinyali çok dar dikdörtgen dilimlere (merdiven basamaklarına) bölersen, sistemimiz <strong>LTI</strong> olduğu için çıkış da bu dilimlere verilen tepkilerin toplamı olur! Dilim genişliği \(T_0 \to 0\) yapıldığında her dilim bir <span class="de-term" data-tr="Genişliği sıfıra giderken alanı daima 1 kalan ideal birim darbe δ(t).">Dirac-Impuls</span>'a, sistemin ona verdiği cevap ise <span class="de-term" data-tr="Sisteme t=0'da birim Dirac darbesi δ(t) verildiğinde elde edilen karakteristik çıkış h(t).">Impulsantwort</span> (İmpuls Yanıtı) \(h(t)\)'ye dönüşür ve toplam sembolü integrale evrilir!</p>
   </div>
 
@@ -57,7 +57,7 @@ window.SECTIONS['sec-et3-v02-faltung'] = String.raw`
       <!-- Smooth curve overlay -->
       <path d="M 310 130 C 345 110, 390 52, 430 48 C 470 44, 520 98, 595 130" fill="none" stroke="var(--rwth-blue)" stroke-width="2.6" stroke-dasharray="5,3" />
       <text x="430" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="var(--rwth-blue)">s(t)</text>
-      <text x="468" y="158" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">nT₀ → τ,   T₀ → dτ,   ∑ → ∫</text>
+      <text x="468" y="158" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">nT₀ → τ, T₀ → dτ, ∑ → ∫</text>
     </svg>
   </div>
 
@@ -89,7 +89,7 @@ window.SECTIONS['sec-et3-v02-faltung'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Faltungsintegral \(\int s(\tau)h(t-\tau)\,d\tau\) içinde integral değişkeni \(\tau\)'dur, \(t\) ise sadece sabit bir kaydırma parametresidir! Yani \(\tau\) ekseninde \(s(\tau)\) yerinde sabit dururken, \(h(\tau)\)'yı önce aynalarız (\(h(-\tau)\)), sonra \(t\) kadar sağa sürükleyip kesiştikleri aralıkta çarpımın alanını hesaplarız.</p>
   </div>
 
@@ -145,7 +145,7 @@ window.SECTIONS['sec-et3-v02-faltung'] = String.raw`
       \[ = \frac{a}{RC}e^{-t/(RC)} \left[ RC\, e^{\tau/(RC)} \right]_0^t = a\, e^{-t/(RC)} \bigl(e^{t/(RC)} - 1\bigr) = \mathbf{a\left(1 - e^{-t/(RC)}\right)} \]
       <p><strong>Önemli Bağlantı:</strong> Bu ifade, V01 F.33'teki ölçeklenmiş Basamak Yanıtı \(a\cdot h_\varepsilon(t)\) ile birebir aynıdır!</p>
     </div>
-    <div class="step-item" data-step-title="Aralık 3 (t > T₀): Tam Dikdörtgen Üzerinden Örtüşme [0, T₀]">
+    <div class="step-item" data-step-title="Aralık 3 (t >T₀): Tam Dikdörtgen Üzerinden Örtüşme [0, T₀]">
       <p>\(t > T_0\) olduğunda dikdörtgenin tamamı \(h(t-\tau)\)'nın kuyruğu altında kalır; integral sınırları artık \([0, T_0]\) sabitlenir:</p>
       \[ g(t) = \int_0^{T_0} a \cdot \frac{1}{RC} e^{-(t-\tau)/(RC)}\,d\tau = \frac{a}{RC}e^{-t/(RC)} \left[ RC\, e^{\tau/(RC)} \right]_0^{T_0} = \mathbf{a\left(e^{T_0/(RC)} - 1\right) e^{-t/(RC)}} \]
     </div>
@@ -193,7 +193,7 @@ window.SECTIONS['sec-et3-v02-faltung'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Yüksekliği \(1\) olan iki dikdörtgeni konvolüsyona soktuğunda integral yalnızca <strong>kesişim bölgesinin uzunluğu</strong>na eşittir! İki eşit genişlikli dikdörtgen \(\longrightarrow\) <strong>Üçgen (\(\Lambda\))</strong> üretir; farklı genişlikli iki dikdörtgen \(\longrightarrow\) <strong>Yamuk (Trapez)</strong> üretir! Alt kural: Çıktının başlangıç noktası <code>sol_s + sol_h</code>, bitiş noktası <code>sağ_s + sağ_h</code>'dir!</p>
   </div>
 
@@ -270,7 +270,7 @@ window.SECTIONS['sec-et3-v02-faltung'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Zaman alanında <span class="de-term" data-tr="s(t) * h(t) biçimindeki konvolüsyon işlemi.">Faltungsprodukt</span> (<code>*</code>) çarpma işlemine çok benzer kurallara uyar! Dirac darbesi \(\delta(t)\) çarpmadaki "1" (birim eleman) gibidir. İki LTI sistemi art arda (<span class="de-term" data-tr="Seri bağlantı: h₁(t) * h₂(t).">Reihenschaltung</span>) bağlamak konvolüsyon almak, paralel (<span class="de-term" data-tr="Paralel bağlantı: h₁(t) + h₂(t).">Parallelschaltung</span>) bağlamak ise toplamaktır.</p>
   </div>
 
@@ -386,9 +386,9 @@ window.SECTIONS['sec-et3-v02-faltung'] = String.raw`
 window.SECTIONS['sec-et3-v02v03-dirac'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">💥 V02 F.21–26 &amp; V03 F.1–18</span>
-    <span class="hero-tag">🎯 δ(bt) = δ(t)/|b| &amp; Siebeigenschaft</span>
-    <span class="hero-tag">🛡️ Kausalität &amp; BIBO</span>
+    <span class="hero-tag">V02 F.21–26 &amp; V03 F.1–18</span>
+    <span class="hero-tag">δ(bt) = δ(t)/|b| &amp; Siebeigenschaft</span>
+    <span class="hero-tag">Kausalität &amp; BIBO</span>
   </div>
   <h1>V02B–V03A — Dirac Darbesi, İntegral, Türev, Nedensellik &amp; BIBO Stabilitesi</h1>
   <p>Sınavların mutlak favorisi Dirac darbesinin tüm işlem kuralları ve tam ispatları, genelleştirilmiş türev ile RC impuls yanıtı türetimi, Differentiator \(\delta'(t)\) ve neden BIBO-instabil olduğunun çift ispatı.</p>
@@ -404,7 +404,7 @@ window.SECTIONS['sec-et3-v02v03-dirac'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p><span class="de-term" data-tr="Sadece t=0'da sonsuz yüksekliğe ve sıfır genişliğe gidip toplam alanı 1 kalan ideal birim darbe dağılımı.">Dirac-Impuls</span> \(\delta(t)\) klasik bir fonksiyon değildir; yalnızca <strong>integral / konvolüsyon içinde</strong> tanımlanan bir matematiksel araçtır. İki süper gücü vardır: ① Çarpım içindeyken sadece vurduğu anı seçip alır (<span class="de-term" data-tr="Dirac darbesinin çarpıldığı fonksiyonun yalnızca darbe anındaki değerini süzüp alması: s(t)δ(t-T) = s(T)δ(t-T).">Siebeigenschaft</span>), ② Zaman ekseninde gerilirse alanı değiştiği için önüne mutlaka \(\frac{1}{|b|}\) katsayısı gelir!</p>
   </div>
 
@@ -421,7 +421,7 @@ window.SECTIONS['sec-et3-v02v03-dirac'] = String.raw`
 
   <h3>B) Ölçeklenmiş Dirac (<span class="de-term" data-tr="Zaman ekseni b kat ölçeklenmiş Dirac darbesi δ(bt).">Gedehnter Dirac-Impuls</span>) — KRİTİK! <span class="badge">(1.46)–(1.48)</span></h3>
   <div class="trap-box">
-    <div class="trap-title">🚨 SINAVIN EN BÜYÜK DIRAC TUZAĞI: Mutlak Değer \(|b|\)!</div>
+    <div class="trap-title">SINAVIN EN BÜYÜK DIRAC TUZAĞI: Mutlak Değer \(|b|\)!</div>
     <p>\(\delta(-3t)\) yazıldığında sonuç \(-\frac{1}{3}\delta(t)\) DEĞİLDİR! Doğrusu <strong>\(+\frac{1}{|-3|}\delta(t) = +\frac{1}{3}\delta(t)\)</strong> olur! Çünkü zamanı \(-1\) ile çarpmak dikey eksene göre simetri alır ve pozitif olan alanı ASLA negatife çevirmez!</p>
   </div>
 
@@ -430,7 +430,7 @@ window.SECTIONS['sec-et3-v02v03-dirac'] = String.raw`
       <p>\(\theta = b\tau\) diyelim; buradan \(\tau = \frac{\theta}{b}\) ve \(d\tau = \frac{1}{b}\,d\theta\) olur:</p>
       \[ \delta(bt) * s(t) = \int_{-\infty}^{\infty} \delta(\underbrace{b\tau}_{\theta})\, s\Bigl(t - \underbrace{\tau}_{\theta/b}\Bigr)\,\underbrace{d\tau}_{\frac{1}{b}d\theta} \]
     </div>
-    <div class="step-item" data-step-title="İspat Adım 2: b > 0 Durumu (Sınırlar Aynı Kalır)">
+    <div class="step-item" data-step-title="İspat Adım 2: b >0 Durumu (Sınırlar Aynı Kalır)">
       <p>\(b > 0\) iken \(\tau = -\infty \implies \theta = -\infty\) ve \(\tau = +\infty \implies \theta = +\infty\) olduğu için sınırlar değişmez:</p>
       \[ \text{Für } b > 0: \quad \frac{1}{b}\int_{-\infty}^{+\infty} \delta(\theta)s(t - \theta/b)\,d\theta = \frac{1}{b}\, s(t) \]
     </div>
@@ -481,7 +481,7 @@ window.SECTIONS['sec-et3-v02v03-dirac'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Bir fonksiyonun süreksiz sıçrama yaptığı yerde klasik lise türevi "tanımsız" der — oysa ET3'te <span class="de-term" data-tr="Süreksiz fonksiyonların atlama noktalarında Dirac darbesi üreten türev tanımı.">Verallgemeinerte Differentiation</span> (genelleştirilmiş türev) kullanırız: Sıçrama yüksekliği \(a\) ise türevinde tam o noktada \(a\cdot \delta(t - t_0)\) doğar! Bu sayede \(h_\varepsilon(t)\)'nin türevini alıp \(h(t)\)'ye anında geçeriz.</p>
   </div>
 
@@ -539,7 +539,7 @@ window.SECTIONS['sec-et3-v02v03-dirac'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Integrator (\(\varepsilon(t)\)) ile Differentiator (\(d/dt\)) birbirini sıfırlayan ters işlemlerdir! LTI sistemler seri bağlandığında sırayı değiştirebildiğimize göre (Komütativite), Differentiator'ın impuls yanıtı \(\delta'(t)\) olmalı ki \(\delta'(t) * s(t) = s'(t)\) çıksın. Dikdörtgen yaklaşımının türevini alınca solda yukarı (\(+\)), sağda aşağı (\(-\)) ok olan bir <strong>Doppelimpuls</strong> ortaya çıkar!</p>
   </div>
 
@@ -650,7 +650,7 @@ window.SECTIONS['sec-et3-v02v03-dirac'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Gerçek dünyadaki hiçbir devre henüz düğmeye basmadan tepki veremez (<span class="de-term" data-tr="Nedensellik: Sistem çıkışının gelecekteki giriş değerlerine bağlı olmaması (LTI için h(t) = 0, t < 0).">Kausalität</span>). Ayrıca sağlıklı bir sistem, sınırlı bir giriş verildiğinde sonsuza patlamamalıdır (<span class="de-term" data-tr="Bounded Input, Bounded Output: Sınırlı her giriş için sınırlı çıkış üreten sistem özelliği.">BIBO-Stabilität</span>).</p>
   </div>
 
@@ -688,26 +688,26 @@ window.SECTIONS['sec-et3-v02v03-dirac'] = String.raw`
           <td><strong>RC-Tiefpass</strong></td>
           <td>\(\frac{1}{RC}e^{-t/(RC)}\varepsilon(t)\)</td>
           <td>\(\int_0^{\infty} \frac{1}{RC}e^{-\tau/(RC)}\,d\tau = \left[-e^{-\tau/(RC)}\right]_0^{\infty} = 0 - (-1) = \mathbf{1} < \infty\)</td>
-          <td>✅ <strong>BIBO-Stabil</strong></td>
+          <td>✓ <strong>BIBO-Stabil</strong></td>
         </tr>
         <tr>
           <td><strong>Integrator</strong></td>
           <td>\(\varepsilon(t)\)</td>
           <td>\(\int_0^{\infty} |\varepsilon(\tau)|\,d\tau = \int_0^{\infty} 1\,d\tau = \mathbf{\infty}\)</td>
-          <td>❌ <strong>Instabil</strong> (\(s(t)=\varepsilon(t) \to g(t)=t\varepsilon(t)\to\infty\))</td>
+          <td>✗ <strong>Instabil</strong> (\(s(t)=\varepsilon(t) \to g(t)=t\varepsilon(t)\to\infty\))</td>
         </tr>
         <tr>
           <td><strong>Differentiator</strong></td>
           <td>\(\delta'(t)\)</td>
           <td>\(\delta'(t)\) mutlak integrallenebilir değildir! (Aşağıdaki 2 kesin karşı-örneğe bak!)</td>
-          <td>❌ <strong>Instabil!</strong></td>
+          <td>✗ <strong>Instabil!</strong></td>
         </tr>
       </tbody>
     </table>
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">🔥 V03 F.18 DERS SORUSU: "Ist der Differentiator ein stabiles System? Gilt die BIBO-Eigenschaft?"</div>
+    <div class="trap-title">V03 F.18 DERS SORUSU: "Ist der Differentiator ein stabiles System? Gilt die BIBO-Eigenschaft?"</div>
     <p><strong>KESİN CEVAP: HAYIR! Differentiator (<span class="de-term" data-tr="Çıkışı girişinin türevi olan sistem g(t) = s'(t); yüksek frekansları sonsuz büyüttüğü için BIBO-kararsızdır.">Differentiator</span>) BIBO-STABİL DEĞİLDİR (INSTABİL)!</strong></p>
     <p>Bunu sınavda kanıtlamak için şu <strong>iki klasik karşı-örneği</strong> (birini veya ikisini birden) yazabilirsin:</p>
     <ol>

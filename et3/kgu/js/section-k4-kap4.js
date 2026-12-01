@@ -3,10 +3,10 @@ window.KGU_SECTIONS = window.KGU_SECTIONS || {};
 window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">📡 Kapitel 4 • Aufgabe 4.1 – 4.19 (19 Tam Çözüm)</span>
-    <span class="hero-tag">📄 Kitap S. 11–15 (PDF S. 17–21)</span>
-    <span class="hero-tag">✅ Çözüm Kitap S. 40–51 (PDF S. 46–57)</span>
-    <span class="hero-tag">🎯 5 Soru Tipi (KT-13 … KT-17) • Sıfır Ön Bilgi</span>
+    <span class="hero-tag">Kapitel 4 • Aufgabe 4.1 – 4.19 (19 Tam Çözüm)</span>
+    <span class="hero-tag">Kitap S. 11–15 (PDF S. 17–21)</span>
+    <span class="hero-tag">✓ Çözüm Kitap S. 40–51 (PDF S. 46–57)</span>
+    <span class="hero-tag">5 Soru Tipi (KT-13 … KT-17) • Sıfır Ön Bilgi</span>
   </div>
   <h1>Kapitel 4 — Abtastung (Örnekleme), Ayrık Zaman Sistemleri, DFT, \(z\)-Dönüşümü &amp; Allpass</h1>
   <p>Bu bölümde sürekli analog sinyalleri sayısal dünyaya taşıyan <strong>Abtastung</strong> (örnekleme) teoreminden başlayıp bant geçiren örneklemeye, üçgen <strong>Aliasing</strong> (spektral örtüşme) eğrisine, çarpım/konvolüsyon bant genişliklerine, ayrık zaman periyodikliğine (özellikle \(\cos(\frac{\pi}{8}n^2) \to M=8\) tuzağına!), ayrık konvolüsyon ve dekonvolüsyona, <strong>DFT</strong> (<em>Diskrete Fourier-Transformation</em>), <strong>\(z\)-Transformation</strong> ve <strong>Allpass</strong> filtrelerine kadar tüm 19 görevi sıfır ön bilgiyle ve tek bir cebirsel adım atlamadan çözüyoruz.</p>
@@ -37,19 +37,19 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
 </div>
 
 <!-- ====================================================================== -->
-<!-- SIFIR ÖN BİLGİ TEMELİ, KISALTMALAR, SEMBOL TABLOSU & ZİHİN HARİTASI    -->
+<!-- SIFIR ÖN BİLGİ TEMELİ, KISALTMALAR, SEMBOL TABLOSU & ZİHİN HARİTASI -->
 <!-- ====================================================================== -->
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">🧭 Başlamadan Önce: Sıfır Ön Bilgi Temeli, Kısaltmalar, Semboller &amp; Zihin Haritası</div>
+      <div class="card-title">Başlamadan Önce: Sıfır Ön Bilgi Temeli, Kısaltmalar, Semboller &amp; Zihin Haritası</div>
       <div style="font-size:13px;color:var(--text-muted)">Aufgabe 4.1–4.11 boyunca kullanacağımız her kavramı, kısaltmayı ve matematik kuralını ilk kez görüyormuşsun gibi en temelden kuruyoruz.</div>
     </div>
     <span class="page-ref">Hazırlık • Sıfır Ön Bilgi</span>
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🎬 Gündelik Benzetme: Kesintisiz Bir Ses Dalgasını Fotoğraf Karelerine Bölüp Bilgisayara Vermek</div>
+    <div class="intuition-title">Gündelik Benzetme: Kesintisiz Bir Ses Dalgasını Fotoğraf Karelerine Bölüp Bilgisayara Vermek</div>
     <p>Mikrofondan gelen gerçek bir ses dalgası \(s(t)\), zaman ekseninin her kesirli anında (\(t = 0{,}001\,\mathrm{s}\), \(0{,}0010001\,\mathrm{s}\), …) bir gerilim değeri taşır — yani <strong>sonsuz</strong> sayıda veri noktası vardır. Bir bilgisayar sonsuz veri saklayamayacağı için her \(T\) saniyede bir anlık ölçüm alır: \(s(0),\, s(T),\, s(2T), \dots\). Bu işleme <span class="de-term" data-tr="Örnekleme — sürekli zamanlı bir sinyalin eşit zaman aralıklarıyla anlık değerlerinin ölçülmesi">Abtastung</span> denir. Yeterince hızlı fotoğraf çekersen (saniyede \(r = 1/T\) adet), aradaki tüm anları matematiksel olarak <strong>tek bir damla bilgi kaybetmeden</strong> geri oluşturabilirsin. Çok yavaş çekersen, sinemada hızla dönen bir araba tekerleğinin geriye dönüyormuş gibi görünmesine benzeyen <span class="de-term" data-tr="Spektral örtüşme / takma ad etkisi — yetersiz örnekleme nedeniyle yüksek frekansların sahte düşük frekanslara dönüşmesi">Aliasing</span> olayı gerçekleşir!</p>
   </div>
 
@@ -194,10 +194,10 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
 </div>
 
 <!-- ====================================================================== -->
-<!-- SORU TİPİ KT-13: AUFGABE 4.1 – 4.5                                     -->
+<!-- SORU TİPİ KT-13: AUFGABE 4.1 – 4.5 -->
 <!-- ====================================================================== -->
 <div class="rezept-box" id="kt13-rezept">
-  <div class="rezept-title">🧪 SORU TİPİ KT-13 (Aufgabe 4.1 – 4.5) — Çözüm Tarifi (Rezept): Bandpass &amp; Temel Bant Örnekleme, Aliasing Eğrisi \(f_A(F)\), Çarpım/Konvolüsyon Bandı</div>
+  <div class="rezept-title">SORU TİPİ KT-13 (Aufgabe 4.1 – 4.5) — Çözüm Tarifi (Rezept): Bandpass &amp; Temel Bant Örnekleme, Aliasing Eğrisi \(f_A(F)\), Çarpım/Konvolüsyon Bandı</div>
   <p><strong>Sınavda nasıl tanırsın?</strong> Soruda <em>abgetastet</em> (örneklenmiş), <em>Abtastrate</em> \(r\), <em>Abtastabstand</em> \(T = 1/r\), <em>Bandpasssignal</em>, <em>Aliasing</em>, <em>fehlerfreie Rekonstruktion</em> (hatasız yeniden oluşturma) veya iki bant-sınırlı sinyalin çarpımı / konvolüsyonu geçiyorsa bu 5 adımlı tarifi uygula:</p>
   <ol>
     <li><strong>Temel Spektrumu ve Destek Aralığını Bul:</strong> Örneklenmeden önce elindeki sinyalin Fourier dönüşümü \(S(f)\) hangi frekans aralığında sıfırdan farklı? (Temel bant için \(|f| < f_{\mathrm{g}}\); bant geçiren için \(f_1 < |f| < f_2\).)</li>
@@ -219,7 +219,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
 </div>
 
 <!-- ====================================================================== -->
-<!-- AUFGABE 4.1                                                            -->
+<!-- AUFGABE 4.1 -->
 <!-- ====================================================================== -->
 <article class="aufgabe-card" id="k4-1">
   <div class="aufgabe-head">
@@ -231,7 +231,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: Boş Koltuklara Kopya Yerleştirmek (Yapboz Mantığı!)</div>
+    <div class="intuition-title">Sıfırdan Sezgi: Boş Koltuklara Kopya Yerleştirmek (Yapboz Mantığı!)</div>
     <p>En yüksek frekansı \(2f_0\) olan bir sinyal görünce refleksle “Nyquist hızı \(2 \cdot 2f_0 = 4f_0\) olmalı, \(r = 2f_0\) yetmez!” demek çok doğaldır. Ama burada bir sürpriz var: sinyalin spektrumu \(-f_0\) ile \(+f_0\) arasında <strong>tamamen boş</strong>! Yani frekans ekseninde koca bir boş koridor duruyor. Sinyali \(r = 2f_0\) hızıyla örneklediğimizde ortaya çıkan spektral kopyalar, orijinal bantların üstüne binmek yerine tam bu boş koridorlara <strong>yapboz parçaları gibi sıfır boşluk ve sıfır örtüşmeyle</strong> oturur!</p>
   </div>
 
@@ -395,17 +395,17 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>Sinyalin pozitif tek yanlı bant genişliği \(B = 2f_0 - f_0 = f_0\)'dır. Bant geçiren örneklemede teorik alt sınır (toplam dolu spektrum genişliği kadar) \(r_{\min} = 2B = 2f_0\)'dır. Üstelik burada üst sınır \(2f_0\), bant genişliği \(B = f_0\)'ın tam sayı katıdır (\(2f_0 / f_0 = 2 \in \mathbb{N}\)), bu yüzden kopyalar tüm ekseni boşluksuz ve örtüşmesiz döşer. Birim kontrolü: \(S_{\mathrm{a}}(f)\) içinde \(2f_0\) (\(\mathrm{Hz}\)) çarpanı, \(H(f)\) içinde \(T = \frac{1}{2f_0}\) (\(\mathrm{s}\)) çarpanı var; \(\mathrm{Hz}\cdot\mathrm{s} = 1\) (boyutsuz ✓).</p>
   </div>
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): Sakın Alçak Geçiren Filtre (TP) Yazma!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): Sakın Alçak Geçiren Filtre (TP) Yazma!</div>
     <p>Eğer \(( -f_0, +f_0 )\) aralığını kesen bir alçak geçiren filtre (TP) seçersen, çıkışta orijinal yüksek frekanslı \(s(t)\) sinyali değil, \(k = \pm 1\) kopyalarının ters dönmüş (<em>Kehrlage</em>) taban bant kopyasını alırsın! Orijinal bandpass sinyali geri kazanmak için mutlaka \(f_0 < |f| < 2f_0\) penceresini seçen <strong>ideal Bandpass</strong> filtre yazılmalı ve \(\operatorname{rect}\) içindeki kaydırmanın \(\pm \frac{3}{2}\) (merkez \(1{,}5 f_0\), genişlik \(f_0\)) olduğu kontrol edilmelidir.</p>
   </div>
 </article>
 
 <!-- ====================================================================== -->
-<!-- AUFGABE 4.2 (a–d)                                                      -->
+<!-- AUFGABE 4.2 (a–d) -->
 <!-- ====================================================================== -->
 <article class="aufgabe-card" id="k4-2">
   <div class="aufgabe-head">
@@ -422,7 +422,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: Neden \(\operatorname{si}^2(\pi t)\) Hiç Negatif Olmaz ve Spektrumu Üçgendir?</div>
+    <div class="intuition-title">Sıfırdan Sezgi: Neden \(\operatorname{si}^2(\pi t)\) Hiç Negatif Olmaz ve Spektrumu Üçgendir?</div>
     <p>Bir sayının karesi her zaman \(0\) veya pozitiftir — bu yüzden \(\operatorname{si}^2(\pi t)\) zaman ekseninin <strong>asla altına inmez</strong>, sıfırlara teğet olarak zıplayan küçük tepeler çizer. Frekans tarafında ise zamanda iki \(\operatorname{si}(\pi t)\)'yi çarpmak, frekansta iki dikdörtgen \(\operatorname{rect}(f)\)'yi konvolüsyona sokmak demektir; eşit genişlikteki iki dikdörtgenin konvolüsyonu daima bir <strong>üçgen \(\Lambda(f)\)</strong> verir! Üçgenin ucu \(f = \pm 1\)'de tam sıfıra indiği için tam Nyquist sınırında (\(r = 2\)) bile komşu üçgenler sorun çıkarmadan uç uca oturur.</p>
   </div>
 
@@ -580,17 +580,17 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>Zaman sinyali alanıyla spektrum sıfır noktasını kontrol edelim: \(\int_{-\infty}^{\infty} s(t)\,dt = S(0) = \Lambda(0) = 1\). Ayrıca Parseval teoremiyle \(\int_{-\infty}^{\infty} \operatorname{si}^2(\pi t)\,dt = \int_{-\infty}^{\infty} |\operatorname{rect}(f)|^2\,df = 1\) ✓! Ayrık dizide toplam kontrolü: \(\sum_{n=-\infty}^{\infty} s(n) = 1 + 2\sum_{m=0}^{\infty}\frac{4}{\pi^2(2m+1)^2} = 1 + \frac{8}{\pi^2}\cdot\frac{\pi^2}{8} = 2 = S_{\mathrm{a}}(0)\) ✓!</p>
   </div>
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): \(\operatorname{rect}(f/2)\) Genişliği 2'dir, Kesim Frekansı 1'dir!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): \(\operatorname{rect}(f/2)\) Genişliği 2'dir, Kesim Frekansı 1'dir!</div>
     <p>Öğrenciler \(\operatorname{rect}\!\left(\frac{f}{2}\right)\) görünce sıkça “\(f_{\mathrm{g}} = 2\)” sanır — <strong>YANLIŞ!</strong> \(\operatorname{rect}(x)\) \([-1/2, +1/2]\) aralığında tanımlı olduğundan, \(\operatorname{rect}\!\left(\frac{f}{B}\right)\) toplam genişliği \(B\), tek yanlı kesim frekansı ise \(f_{\mathrm{g}} = \frac{B}{2}\) olan penceredir! Burada \(B = 2 \implies f_{\mathrm{g}} = 1\).</p>
   </div>
 </article>
 
 <!-- ====================================================================== -->
-<!-- AUFGABE 4.3                                                            -->
+<!-- AUFGABE 4.3 -->
 <!-- ====================================================================== -->
 <article class="aufgabe-card" id="k4-3">
   <div class="aufgabe-head">
@@ -602,7 +602,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: Akordeon Gibi Katlanan Frekans Ekseninde Dönüşen Tekerlek</div>
+    <div class="intuition-title">Sıfırdan Sezgi: Akordeon Gibi Katlanan Frekans Ekseninde Dönüşen Tekerlek</div>
     <p>Saniyede yalnızca \(r = 1\) fotoğraf çekiyorsun (\(T = 1\,\mathrm{s}\)). Bir çark saniyede \(F = 0{,}2\) tur atıyorsa onu doğru görürsün (\(f_A = 0{,}2\)). Saniyede tam \(F = 1\) tur atıyorsa her fotoğraf çektiğinde tekerlek <strong>aynı noktada duruyormuş gibi</strong> görünür (\(f_A = 0\), DC sabit!). Saniyede \(F = 0{,}8\) tur atıyorsa her fotoğrafta \(0{,}2\) tur geriye gitmiş gibi görünür — kosinüs çift fonksiyon (\(\cos(-\alpha) = \cos(\alpha)\)) olduğundan gözümüz onu \(f_A = 0{,}2\) frekanslı kosinüs olarak okur! Frekans yükseldikçe çıkış frekansı \(0\) ile \(0{,}5\) arasında zikzak (üçgen) çizer.</p>
   </div>
 
@@ -630,7 +630,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
       \begin{aligned}
       S_{\mathrm{a}}(f) &= \frac{1}{2}\big[\delta(f + F) + \delta(f - F)\big] * \sum_{k=-\infty}^{\infty}\delta(f - k) \\
                         &= \frac{1}{2}\sum_{k=-\infty}^{\infty}\Big[\delta(f - k + F) + \delta(f - k - F)\Big] \\
-      G(f)              &= S_{\mathrm{a}}(f) \cdot \operatorname{rect}(f)
+      G(f) &= S_{\mathrm{a}}(f) \cdot \operatorname{rect}(f)
       \end{aligned}
       \]
       <div class="why-note"><strong>Neden bu adımı yaptık?</strong> \(S_{\mathrm{a}}(f)\) iki sonsuz Dirac tarak ailesinden oluşur: biri \(f = k - F\) konumlarında, diğeri \(f = k + F\) konumlarında (\(k \in \mathbb{Z}\)). Şimdi bunlardan hangilerinin \(\left(-\frac{1}{2},\, +\frac{1}{2}\right)\) penceresine girdiğine bakacağız!</div>
@@ -686,7 +686,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
       <!-- scale top: 1 unit = 160 px, center 410 -->
       <!-- rect(f) window: -0.5 to +0.5 => 330..490 -->
       <rect x="330" y="54" width="160" height="60" fill="var(--accent-green)" fill-opacity="0.14" stroke="var(--accent-green)" stroke-width="2.2" stroke-dasharray="6,3" />
-      <text x="410" y="49" text-anchor="middle" font-size="10.2" font-weight="800" fill="var(--accent-green)">H(f) = rect(f)  [−½, +½]</text>
+      <text x="410" y="49" text-anchor="middle" font-size="10.2" font-weight="800" fill="var(--accent-green)">H(f) = rect(f) [−½, +½]</text>
       <!-- Example F = 0.28 => 45 px from integer centers: k=-1 (250), k=0 (410), k=+1 (570), k=+2 (730), k=-2 (90) -->
       <!-- k=0: +-F => 365, 455 -->
       <line x1="365" y1="114" x2="365" y2="66" stroke="var(--accent-red)" stroke-width="2.5" /><polygon points="365,60 361,68 369,68" fill="var(--accent-red)" />
@@ -752,20 +752,20 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
     <div class="diagram-caption">Şekil 3 (Aufgabe 4.3): \(F\) değeri \(0{,}5\)'i aştığı anda \(k = \pm 1\) kopyaları pencereye girer ve çıkış frekansı \(f_A(F)\) geri dönerek \(0\) ile \(\frac{1}{2}\) arasında periyodik üçgen dalga çizer.</div>
   </div>
 
-  <p style="margin:10px 0"><button type="button" class="step-btn primary" onclick="goKguSec('sec-k-labs-quiz','klab-aliasing-curve');return false">🧪 Bu Eğriyi Canlı Lab K2’de Sürgüyle Dene ▶</button></p>
+  <p style="margin:10px 0"><button type="button" class="step-btn primary" onclick="goKguSec('sec-k-labs-quiz','klab-aliasing-curve');return false">Bu Eğriyi Canlı Lab K2’de Sürgüyle Dene ▶</button></p>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>Çıkış filtresi \(|f| < \frac{1}{2}\) aralığını geçirdiği için çıkış frekansı \(f_A(F)\) hiçbir koşulda \(\frac{1}{2}\)'yi aşamaz ve fiziksel bir frekans olarak \(0\)'ın altına inemez: \(0 \le f_A(F) \le \frac{1}{2}\) ✓! Ayrıca \(F\)'yi \(1\) artırmak örneklerde \(\cos(2\pi(F+1)n) = \cos(2\pi Fn + 2\pi n) = \cos(2\pi Fn)\) yaptığından \(f_A(F+1) = f_A(F)\) periyodikliği zorunludur ✓!</p>
   </div>
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): Testere Dişi (Sawtooth) Değil, Üçgen (Dreieck)!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): Testere Dişi (Sawtooth) Değil, Üçgen (Dreieck)!</div>
     <p>Eğer kompleks üstel \(e^{j2\pi Ft}\) örnekleseydik, frekans \(+\frac{1}{2}\)'den \(-\frac{1}{2}\)'ye sıçrardı (testere dişi). Ama gerçel \(\cos(2\pi F t)\) <strong>çift fonksiyon</strong> olduğu için negatif frekans \(f = -(1-F)\) ile pozitif frekans \(f = +(1-F)\) aynı kosinüsü üretir; dolayısıyla eğri \(F = \frac{1}{2}\)'den sonra aşağı doğru <strong>simetrik olarak iner</strong> (üçgen şekli)!</p>
   </div>
 </article>
 
 <!-- ====================================================================== -->
-<!-- AUFGABE 4.4                                                            -->
+<!-- AUFGABE 4.4 -->
 <!-- ====================================================================== -->
 <article class="aufgabe-card" id="k4-4">
   <div class="aufgabe-head">
@@ -777,7 +777,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: İki Dalgayı Çarpmak Daha Hızlı Titreşim Doğurur!</div>
+    <div class="intuition-title">Sıfırdan Sezgi: İki Dalgayı Çarpmak Daha Hızlı Titreşim Doğurur!</div>
     <p>İki kosinüsü çarpınca ne olur? Trigonometride \(\cos(2\pi f_1 t)\cdot \cos(2\pi f_2 t) = \frac{1}{2}\cos(2\pi(f_1+f_2)t) + \frac{1}{2}\cos(2\pi(f_1-f_2)t)\) çıkar! Gördüğün gibi girişlerin biri en fazla \(f_1\), diğeri en fazla \(f_2\) hızında titreşirken, çarpımları <strong>\(f_1 + f_2\)</strong> frekansına kadar yeni, daha hızlı titreşimler üretir! Daha hızlı titreşen bir sinyali yakalamak için de fotoğraf çekme aralığını (\(T\)) küçültmek, yani daha sık örnek almak zorundayız.</p>
   </div>
 
@@ -890,23 +890,23 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
       <text x="615" y="123" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--accent-purple)">W(f) = S₁(f) * S₂(f)</text>
       <text x="522" y="201" text-anchor="middle" font-size="10" font-weight="800" fill="var(--accent-purple)">−(f₁ + f₂)</text>
       <text x="708" y="201" text-anchor="middle" font-size="10" font-weight="800" fill="var(--accent-purple)">+(f₁ + f₂)</text>
-      <text x="615" y="216" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-green)">r ≥ 2(f₁ + f₂)  ⇒  T_max = 1 / (2f₁ + 2f₂)</text>
+      <text x="615" y="216" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-green)">r ≥ 2(f₁ + f₂) ⇒ T_max = 1 / (2f₁ + 2f₂)</text>
     </svg>
     <div class="diagram-caption">Şekil 4 (Aufgabe 4.4): Abb. 4.1 sistemi ve frekansta konvolüsyonun destek aralığını \([-(f_1+f_2),\, +(f_1+f_2)]\) genişliğine çıkarması.</div>
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>Özel bir durum deneyelim: \(s_1(t) = s_2(t) = \operatorname{si}(\pi t)\) (\(f_1 = f_2 = \frac{1}{2}\)). O hâlde çarpım \(w(t) = \operatorname{si}^2(\pi t)\) olur — yani tam Aufgabe 4.2'deki sinyal! Formülümüz \(f_{\mathrm{g}} = \frac{1}{2} + \frac{1}{2} = 1\) ve \(T_{\max} = \frac{1}{2 \cdot 1} = \frac{1}{2}\) (\(r = 2\)) veriyor; Aufgabe 4.2 ile birebir örtüşüyor ✓! Birim kontrolü: \(f_1, f_2\) \(\mathrm{Hz} = \mathrm{s}^{-1}\) ise \(T_{\max} = \frac{1}{2f_1+2f_2}\) birimi \(\mathrm{s}\) ✓!</p>
   </div>
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): \(s^2(t)\) Karesini Alınca Bant Genişliği 2 Katına Çıkar!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): \(s^2(t)\) Karesini Alınca Bant Genişliği 2 Katına Çıkar!</div>
     <p>Sınavda bazen tek bir sinyal \(s(t)\) (kesim frekansı \(f_1\)) verilip \(w(t) = s^2(t)\) veya \(s^3(t)\) sorulur. Aynı formülle: \(s^2(t) \implies f_{\mathrm{g}} = 2f_1\), \(s^3(t) \implies f_{\mathrm{g}} = 3f_1\), yani \(n\)-inci kuvvet bant genişliğini \(n\) katına çıkarır!</p>
   </div>
 </article>
 
 <!-- ====================================================================== -->
-<!-- AUFGABE 4.5                                                            -->
+<!-- AUFGABE 4.5 -->
 <!-- ====================================================================== -->
 <article class="aufgabe-card" id="k4-5">
   <div class="aufgabe-head">
@@ -918,7 +918,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: İki Süzgeçten Geçen Su — Daha Dar Olan Belirler!</div>
+    <div class="intuition-title">Sıfırdan Sezgi: İki Süzgeçten Geçen Su — Daha Dar Olan Belirler!</div>
     <p>Zaman alanında konvolüsyon \(s_1(t) * s_2(t)\), bir sinyali diğerini dürtü yanıtı kabul eden bir filtreden geçirmek gibidir! Frekans alanında bu işlem <strong>noktasal çarpma</strong> \(S_1(f)\cdot S_2(f)\) olur. Bir çarpım işleminde çarpanlardan biri \(0\) olduğu anda sonuç \(0\)'dır: \(500\) frekansının üstünde \(S_1(f) = 0\) olduğu için, \(S_2(f)\) \(1000\)'e kadar dolu olsa bile \(500\) ile \(1000\) arası \(0\) ile çarpılıp tamamen silinir! Yani konvolüsyon bandı <strong>daraltır</strong> (minimumunu alır).</p>
   </div>
 
@@ -975,21 +975,21 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>\(s_1(t)\)'yi kesim frekansı \(500\,\mathrm{Hz}\) olan bir alçak geçiren filtrenin dürtü yanıtı gibi düşün: \(1000\,\mathrm{Hz}\)'lik \(s_2(t)\) sinyalini \(500\,\mathrm{Hz}\)'lik filtreden geçirirsen çıkış elbette en fazla \(500\,\mathrm{Hz}\) olabilir! \(2 \cdot 500 = 1000\,\mathrm{Hz}\) hızıyla saniyede 1000 örnek, yani her \(1\,\mathrm{ms}\)'de (\(10^{-3}\,\mathrm{s}\)) bir örnek yeterlidir ✓!</p>
   </div>
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): 500 + 1000 = 1500 veya max = 1000 Yazma!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): 500 + 1000 = 1500 veya max = 1000 Yazma!</div>
     <p>Aufgabe 4.4 ve 4.5 kitapçıkta bilerek arka arkaya koyulmuş bir tuzak çiftidir: 4.4'te \(f_1 + f_2\) bulduktan sonra el alışkanlığıyla 4.5'te de \(500 + 1000 = 1500\) yazan öğrenciler tüm puanı kaybeder. Her soruda ilk saniyede şu soruyu sor: <strong>“Zamanda işlem çarpma mı (\(\cdot\)), yoksa konvolüsyon mu (\(*\))?”</strong></p>
   </div>
 </article>
 
 <!-- ====================================================================== -->
-<!-- ÖZGÜN PRATİK SORUSU 13 (KT-13)                                         -->
+<!-- ÖZGÜN PRATİK SORUSU 13 (KT-13) -->
 <!-- ====================================================================== -->
 <div class="practice-card" id="kt13-pratik">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik Sorusu 13 (Soru Tipi KT-13 — 1'e 1 Sınav Provası)</div>
+    <div class="practice-title">Özgün Pratik Sorusu 13 (Soru Tipi KT-13 — 1'e 1 Sınav Provası)</div>
     <span class="badge purple">Bandpass Örnekleme • Aliasing f_A(F) • Çarpım vs Konvolüsyon</span>
   </div>
   <p><strong>a)</strong> Spektrumu yalnızca \(2f_0 < |f| < 3f_0\) aralığında sıfırdan farklı olan bir bant geçiren sinyal, \(r = 2f_0\) örnekleme hızıyla ideal olarak örneklenmektedir. Kopyaların örtüşüp örtüşmediğini \(k = 0, \pm 1, \pm 2\) için kontrol ederek gösteriniz ve sinyali hatasız geri kazanacak ideal bant geçiren filtre \(H(f)\)'yi kapalı biçimde yazınız.<br />
@@ -997,16 +997,16 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   <strong>c)</strong> Kesim frekansları \(f_{\mathrm{g}1} = 300\,\mathrm{Hz}\) ve \(f_{\mathrm{g}2} = 700\,\mathrm{Hz}\) olan iki sinyalin hem <strong>çarpımı</strong> \(w(t) = s_1(t)\cdot s_2(t)\) hem de <strong>konvolüsyonu</strong> \(g(t) = s_1(t)*s_2(t)\) ayrı ayrı ideal olarak örnekleniyor. Her iki durum için hatasız geri kazanımı sağlayan en büyük örnekleme aralığı \(T_{\max}\) değerlerini (\(\mathrm{ms}\) cinsinden) bulunuz.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">📐 İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara Kontrol Değerleri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değerleri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">(a) Sol kanat \((-3f_0, -2f_0)\) ve sağ kanat \((2f_0, 3f_0)\) aralıklarına sırasıyla \(0,\, \pm 2f_0,\, \pm 4f_0\) ekleyip kesişim olup olmadığına bak. (b) \(F\)'ye en yakın \(r = 4\,\mathrm{kHz}\) tam katını (\(0, 4, 8, \dots\)) bulup mutlak farkını al. (c) Çarpımda bant genişler, konvolüsyonda daralır!</div>
   <div class="hint-panel" data-hint-panel="2">(a) \(S_{\mathrm{a}}(f) = 2f_0 \sum S(f - 2kf_0)\) ve \(H(f) = T\big[\operatorname{rect}(\frac{f - f_{\mathrm{m}}}{B}) + \operatorname{rect}(\frac{f + f_{\mathrm{m}}}{B})\big]\), burada \(f_{\mathrm{m}} = \frac{5}{2}f_0\), \(B = f_0\), \(T = \frac{1}{2f_0}\). (b) \(f_A(F) = |k_0 r - F|\) (\(\le r/2 = 2\,\mathrm{kHz}\)). (c) Çarpım: \(f_{\mathrm{g}} = f_{\mathrm{g}1} + f_{\mathrm{g}2}\); Konvolüsyon: \(f_{\mathrm{g}} = \min(f_{\mathrm{g}1}, f_{\mathrm{g}2})\); \(T_{\max} = \frac{1}{2f_{\mathrm{g}}}\).</div>
   <div class="hint-panel" data-hint-panel="3">Kontrol değerleri: (a) Örtüşme YOK! Merkezler \(\pm \frac{5}{2}f_0\). (b) (i) \(0{,}8\,\mathrm{kHz}\), (ii) \(1{,}5\,\mathrm{kHz}\). (c) Çarpım: \(T_{\max} = 0{,}5\,\mathrm{ms}\); Konvolüsyon: \(T_{\max} = \frac{1}{600}\,\mathrm{s} \approx 1{,}667\,\mathrm{ms}\).</div>
 
   <details class="sol-box">
-    <summary>✅ Adım Adım Tam Çözümü Göster (Pratik 13)</summary>
+    <summary>✓ Adım Adım Tam Çözümü Göster (Pratik 13)</summary>
     <div class="sol-body">
       <p><strong>a) Bandpass Örnekleme (\(2f_0 < |f| < 3f_0\), \(r = 2f_0\)):</strong></p>
       <p>\(T = \frac{1}{2f_0}\) ve \(S_{\mathrm{a}}(f) = 2f_0 \sum_{k=-\infty}^{\infty} S(f - 2kf_0)\). Orijinal kanatlar \(I_- = (-3f_0,-2f_0)\) ve \(I_+ = (+2f_0,+3f_0)\):</p>
@@ -1039,10 +1039,10 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
 </div>
 
 <!-- ====================================================================== -->
-<!-- SORU TİPİ KT-14: AUFGABE 4.6 – 4.10                                    -->
+<!-- SORU TİPİ KT-14: AUFGABE 4.6 – 4.10 -->
 <!-- ====================================================================== -->
 <div class="rezept-box" id="kt14-rezept">
-  <div class="rezept-title">🧪 SORU TİPİ KT-14 (Aufgabe 4.6 – 4.10) — Çözüm Tarifi (Rezept): Ayrık Zaman Sinyalleri, Periyodiklik, Kaskad LSI, Ayrık Faltung &amp; Dekonvolüsyon</div>
+  <div class="rezept-title">SORU TİPİ KT-14 (Aufgabe 4.6 – 4.10) — Çözüm Tarifi (Rezept): Ayrık Zaman Sinyalleri, Periyodiklik, Kaskad LSI, Ayrık Faltung &amp; Dekonvolüsyon</div>
   <p><strong>Sınavda nasıl tanırsın?</strong> Soruda zaman indisi tam sayı \(n \in \mathbb{Z}\), ayrık birim darbe \(\delta(n)\), birim basamak \(\varepsilon(n)\), <em>Periodenlänge</em> \(M\), seri bağlı (<em>Reihenschaltung</em>) LSI blokları, ayrık konvolüsyon \(s(n)*h(n)\) veya toplam dürtü yanıtından bilinmeyen alt bloğu bulma (<em>Dekonvolution / Entfaltung</em>) varsa bu 5 adımlı tarifi izle:</p>
   <ol>
     <li><strong>Ayrık Dizi / Basamak Dönüşümü (4.6):</strong> Sonsuz \(\sum \delta(n - \dots)\) toplamının hangi \(n\) indekslerinde \(1\) verdiğini tek tek listele; ardından \(\varepsilon(u) = 1 \iff u \ge 0\) eşitsizliğiyle \(Mn - n_0 \ge 0\) biçimine eşitle (eksi işaretine dikkat!).</li>
@@ -1061,7 +1061,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
 </div>
 
 <!-- ====================================================================== -->
-<!-- AUFGABE 4.6                                                            -->
+<!-- AUFGABE 4.6 -->
 <!-- ====================================================================== -->
 <article class="aufgabe-card" id="k4-6">
   <div class="aufgabe-head">
@@ -1075,7 +1075,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: Sonsuz Bir Çit Dizisinden \(n = 4\)'ten İtibaren Tüm Direkleri Sökmek</div>
+    <div class="intuition-title">Sıfırdan Sezgi: Sonsuz Bir Çit Dizisinden \(n = 4\)'ten İtibaren Tüm Direkleri Sökmek</div>
     <p>Başlangıçta her tam sayı \(n\)'de yüksekliği \(1\) olan sonsuz bir dizi var (\(1\)). Sonra \(\sum_{k=3}^{\infty}\delta(n-1-k)\) toplamı bize “\(n = 4, 5, 6, \dots\) noktalarının her birinden \(1\) çıkar!” diyor. Geriye ne kalır? \(n \le 3\) için tüm değerler \(1\), \(n \ge 4\) için tüm değerler \(0\)! Yani sola doğru sonsuz uzanan, \(n = 3\)'te biten bir <strong>ters dönmüş birim basamak</strong> \(\varepsilon(3 - n)\)!</p>
   </div>
 
@@ -1136,20 +1136,20 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>Bulduğumuz \(M = -1\) ve \(n_0 = -3\) değerlerini tekrar \(\varepsilon(Mn - n_0)\) içine koyup sınır noktalarını test edelim:
     \(n = 3 \implies \varepsilon((-1)\cdot 3 - (-3)) = \varepsilon(-3 + 3) = \varepsilon(0) = 1\) ✓!
     \(n = 4 \implies \varepsilon((-1)\cdot 4 - (-3)) = \varepsilon(-4 + 3) = \varepsilon(-1) = 0\) ✓!
     <em>Not:</em> Aslında herhangi bir pozitif sabit \(c > 0\) için \(c(3-n) \ge 0 \iff 3-n \ge 0\) olduğundan \(M=-c,\, n_0=-3c\) de aynı basamağı üretir; ancak standart en sade gösterim \(|M| = 1\), yani \(M = -1,\, n_0 = -3\)'tür (resmi çözüm S. 42).</p>
   </div>
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): \(n_0 = +3\) Yazma ve Sürekli/Ayrık Farkını Karıştırma!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): \(n_0 = +3\) Yazma ve Sürekli/Ayrık Farkını Karıştırma!</div>
     <p>Ayrık zamanda \(1 - \varepsilon(n - 4) = \varepsilon(3 - n)\)'dir — dikkat et, <strong>\(\varepsilon(4 - n)\) DEĞİLDİR!</strong> Çünkü \(n = 4\) noktasında \(\varepsilon(4 - 4) = \varepsilon(0) = 1\) olurdu, oysa \(1 - \varepsilon(0) = 0\) olmalı! Ayrık zamanda basamağı \(1\)'den çıkarınca sınır indeksi tam \(1\) birim kayar: \(1 - \varepsilon(n - N) = \varepsilon(N - 1 - n)\)!</p>
   </div>
 </article>
 
 <!-- ====================================================================== -->
-<!-- AUFGABE 4.7 (a–b)                                                      -->
+<!-- AUFGABE 4.7 (a–b) -->
 <!-- ====================================================================== -->
 <article class="aufgabe-card" id="k4-7">
   <div class="aufgabe-head">
@@ -1164,7 +1164,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: İki Gecikme-Toplama Makinesini Art Arda Takmak</div>
+    <div class="intuition-title">Sıfırdan Sezgi: İki Gecikme-Toplama Makinesini Art Arda Takmak</div>
     <p>Birinci makine (\(\mathcal{L}_1\)), eline gelen sayının \(2\) katıyla \(1\) adım önceki sayının \(4\) katını topluyor. İkinci makine (\(\mathcal{L}_2\)) ise kendine gelen diziyi önce \(2\) adım, sonra \(3\) adım geciktirip ağırlıklı topluyor. Her iki makine de doğrusal ve zaman kaydırmasına duyarsız (LSI) olduğu için, önce 1'den sonra 2'den geçirmekle önce 2'den sonra 1'den geçirmek matematiksel olarak <strong>polinom çarpmasında \(P_1\cdot P_2 = P_2\cdot P_1\)</strong> yapmakla birebir aynıdır!</p>
   </div>
 
@@ -1257,7 +1257,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
       <text x="415" y="79" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--accent-green)">g(n)</text>
 
       <!-- Equal symbol -->
-      <text x="225" y="122" text-anchor="middle" font-size="13" font-weight="900" fill="var(--accent-purple)">≡  h₁(n) * h₂(n) = h₂(n) * h₁(n)  ≡</text>
+      <text x="225" y="122" text-anchor="middle" font-size="13" font-weight="900" fill="var(--accent-purple)">≡ h₁(n) * h₂(n) = h₂(n) * h₁(n) ≡</text>
 
       <!-- Row 2: L2 -> L1 -->
       <text x="24" y="164" font-size="11.5" font-weight="700" fill="var(--text)">s(n)</text>
@@ -1313,17 +1313,17 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>DC (sabit giriş \(s(n) \equiv 1\)) kazanç kontrolü yapalım! \(\mathcal{L}_1\)'in katsayı toplamı \(2 + 4 = 6\). \(\mathcal{L}_2\)'nin katsayı toplamı \(1 + \frac{1}{2} = \frac{3}{2}\). Seri bağlantının toplam DC kazancı \(6 \times \frac{3}{2} = 9\) olmalıdır. Bulduğumuz \(h(n)\)'nin katsayı toplamı: \(2 + 5 + 2 = 9\) ✓! Destek aralığı kontrolü: \([0,1] + [2,3] = [2,4]\) ✓!</p>
   </div>
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): Sistemler LSI Değilse Sıra Değiştirilemez!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): Sistemler LSI Değilse Sıra Değiştirilemez!</div>
     <p>Aufgabe 4.7(b) cevabının “değişmez” olmasının tek nedeni soruda açıkça <strong>LSI</strong> sistem verilmiş olmasıdır! Eğer bloklardan biri doğrusal olmayan (örneğin \(g = s^2\)) veya kaymayla değişen (örneğin \(g(n) = n\cdot s(n)\)) bir sistem olsaydı, sırayı değiştirmek çıkışı tamamen değiştirirdi!</p>
   </div>
 </article>
 
 <!-- ====================================================================== -->
-<!-- AUFGABE 4.8 (a–e)                                                      -->
+<!-- AUFGABE 4.8 (a–e) -->
 <!-- ====================================================================== -->
 <article class="aufgabe-card" id="k4-8">
   <div class="aufgabe-head">
@@ -1340,7 +1340,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: Sürekli Kosinüs Hep Periyodiktir Ama Ayrık Kosinüs DEĞİLDİR!</div>
+    <div class="intuition-title">Sıfırdan Sezgi: Sürekli Kosinüs Hep Periyodiktir Ama Ayrık Kosinüs DEĞİLDİR!</div>
     <p>Sürekli zamanda \(t\) herhangi bir kesirli sayı olabildiği için \(\cos(t/8)\) her \(T = 16\pi\) saniyede bir tam tura tamamlanır. Ama ayrık zamanda \(n\) <strong>sadece tam sayılara basabilir</strong>! Bir dairenin çevresinde her adımda \(1/8\) radyan yürüyorsan, \(2\pi\) irrasyonel olduğu için tam başlangıç noktasına bir daha <strong>asla</strong> ayak basamazsın (4.8b)! Öte yandan 4.8(c)'deki \(n^2\) terimi sürekli zamanda periyodik olmadığı hâlde, ayrık tam sayılarda \(M=8\) adım sonra tam sayı katı \(2\pi\)'ye denk gelip mucizevi biçimde periyodik olur!</p>
   </div>
 
@@ -1454,17 +1454,17 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>4.8(a)'da \(M = 7\) adım sonra faz artışı \(\frac{6\pi}{7}\cdot 7 = 6\pi = 3 \cdot 2\pi\) (tam 3 tur ✓). 4.8(c)'de \(n=0 \to 8\) için \(s(8)=\cos(8\pi)=1=s(0)\) ve \(n=1 \to 9\) için \(s(9)=\cos(\frac{81\pi}{8}) = \cos(10\pi + \frac{\pi}{8}) = \cos(\frac{\pi}{8}) = s(1)\) ✓! 4.8(e)'de üç bileşen de \(M=16\) sonunda tam tur atar (\(4\pi,\, 2\pi,\, 8\pi\)) ✓!</p>
   </div>
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): \(\cos(\frac{\pi}{8}n^2)\) İçin \(M = 4\) veya “Periyodik Değil” Yazma!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): \(\cos(\frac{\pi}{8}n^2)\) İçin \(M = 4\) veya “Periyodik Değil” Yazma!</div>
     <p>Aufgabe 4.8(c) RWTH ET3 sınavlarında en çok puan eleyen sorulardan biridir. Aklında şu iki kuralı tut: (1) Sürekli \(\cos(\frac{\pi}{8}t^2)\) (chirp sinyali) periyodik <strong>değildir</strong>, fakat ayrık \(\cos(\frac{\pi}{8}n^2)\) tam sayılarda \(M=8\) ile <strong>PERİYODİKTİR</strong>! (2) Sadece \(n=0\) için \(\frac{M^2}{16} \in \mathbb{Z}\) bakıp \(M=4\) dersen \(-\frac{nM}{8}\) teriminin yarım kalacağını kaçırırsın — mutlaka <strong>her iki terimin de</strong> tam sayı olduğunu kontrol et!</p>
   </div>
 </article>
 
 <!-- ====================================================================== -->
-<!-- AUFGABE 4.9 (a–c)                                                      -->
+<!-- AUFGABE 4.9 (a–c) -->
 <!-- ====================================================================== -->
 <article class="aufgabe-card" id="k4-9">
   <div class="aufgabe-head">
@@ -1481,7 +1481,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: Ayrık Konvolüsyon = Polinom Çarpması Gibi Dağıtma!</div>
+    <div class="intuition-title">Sıfırdan Sezgi: Ayrık Konvolüsyon = Polinom Çarpması Gibi Dağıtma!</div>
     <p>Sonlu uzunluklu iki ayrık diziyi \(\delta(n - k)\) cinsinden yazdıysan, konvolüsyon gözünde hiç büyümesin! Tek kural şu: <strong>katsayıları çarp, gecikmeleri topla!</strong> Yani \(a\,\delta(n - n_1) * b\,\delta(n - n_2) = (ab)\,\delta\big(n - (n_1 + n_2)\big)\). Örneğin \(h(n)\) içinde \(+1\) (yani \(n_2 = -1\), 1 birim sola) ve \(-1\) (\(n_2 = +1\), 1 birim sağa) olduğuna göre, \(g_1(n)\) basitçe \(s(n)\)'nin \(2\) katının 1 birim sola kaymış hâli ile 1 birim sağa kaymış hâlinin toplamıdır!</p>
   </div>
 
@@ -1597,7 +1597,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
       <line x1="410" y1="20" x2="410" y2="215" stroke="var(--border)" stroke-dasharray="4,4" />
 
       <!-- Right: g2(n) = g3(n) = g1(n+2) -->
-      <text x="615" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent-purple)">b) &amp; c) g₂(n) = g₃(n) = g₁(n + 2)  (2 birim SOLA kaymış!)</text>
+      <text x="615" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent-purple)">b) &amp; c) g₂(n) = g₃(n) = g₁(n + 2) (2 birim SOLA kaymış!)</text>
       <line x1="432" y1="150" x2="788" y2="150" stroke="var(--text-muted)" stroke-width="1.5" />
       <polygon points="793,150 784,146 784,154" fill="var(--text-muted)" />
       <line x1="624" y1="44" x2="624" y2="205" stroke="var(--text-muted)" stroke-width="1.4" />
@@ -1621,18 +1621,18 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p><strong>1) Toplam Kontrolü:</strong> \(\sum s(n) = 1 + 2 - 1 = 2\), \(\sum h(n) = 2 + 2 = 4\). Konvolüsyon elemanlarının toplamı daima iki dizinin toplamlarının çarpımına eşittir: \(2 \times 4 = 8\). Kontrol: \(g_1\) toplamı \(= 2 + 4 + 2 + 2 + 0 + (-2) = 8\) ✓!<br />
     <strong>2) Destek Aralığı Kontrolü:</strong> \(s\) desteği \([0, 3]\), \(h\) desteği \([-1, +1] \implies g_1\) desteği \([0+(-1),\; 3+1] = [-1, +4]\) ✓! \(g_2, g_3\) desteği 2 sola kayıp \([-3, +2]\) ✓!</p>
   </div>
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): \(g_1(n + 2)\) Sola Kayar, Sağa Değil!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): \(g_1(n + 2)\) Sola Kayar, Sağa Değil!</div>
     <p>İçerideki \(+2\) işaretini görüp grafiği sağa kaydırmak en sık yapılan işaretsel hatadır! Hızlı kontrol: \(g_1\)'in en büyük değeri olan \(4\), \(n = 0\) indeksindeydi. \(g_1(n + 2)\) içinde \(n + 2 = 0 \iff n = -2\)! Demek ki tepe noktası \(n = 0\)'dan \(n = -2\)'ye (yani <strong>2 birim SOLA</strong>) taşınmıştır!</p>
   </div>
 </article>
 
 <!-- ====================================================================== -->
-<!-- AUFGABE 4.10 (a–b)                                                     -->
+<!-- AUFGABE 4.10 (a–b) -->
 <!-- ====================================================================== -->
 <article class="aufgabe-card" id="k4-10">
   <div class="aufgabe-head">
@@ -1646,7 +1646,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: Domino Taşları Gibi Baştan Sona Çözen Ters Konvolüsyon (Dekonvolüsyon)</div>
+    <div class="intuition-title">Sıfırdan Sezgi: Domino Taşları Gibi Baştan Sona Çözen Ters Konvolüsyon (Dekonvolüsyon)</div>
     <p>Elinde 3'lü bir zincir var ve toplam çıkış \(h(n)\) ile son iki bloğun aynı \(h_2(n)\) olduğu biliniyor; ilk blok \(h_1(n)\) gizli! Önce iki özdeş \(h_2\)'yi tek bir blokta birleştiriyoruz: \(h_2 * h_2 = [1, 2, 1]\). Bu bize her \(n\) için \(h(n) = h_1(n) + 2h_1(n-1) + h_1(n-2)\) denklemini veriyor. Kausalite sayesinde \(n < 0\)'da her şey sıfır olduğu için, \(n = 0\)'dan başlayarak her adımda <strong>sadece 1 tane bilinmeyen</strong> kalıyor — domino taşları gibi teker teker dökülüyor!</p>
   </div>
 
@@ -1734,7 +1734,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
     <svg id="k4a-svg-4-10" viewBox="0 0 820 355" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aufgabe 4.10 Kaskad Sistemi ve Ayrık Stem Grafikleri">
       <rect x="6" y="6" width="808" height="343" rx="12" fill="var(--surface-alt)" stroke="var(--border)" />
       <!-- Top banner: 3-block cascade Abb. 4.2(i) -->
-      <text x="410" y="26" text-anchor="middle" font-size="12" font-weight="800" fill="var(--rwth-blue)">Abb. 4.2(i): 3'lü LSI Kaskad Zinciri  (h = h₁ * h₂ * h₂)</text>
+      <text x="410" y="26" text-anchor="middle" font-size="12" font-weight="800" fill="var(--rwth-blue)">Abb. 4.2(i): 3'lü LSI Kaskad Zinciri (h = h₁ * h₂ * h₂)</text>
       <text x="86" y="62" font-size="11.5" font-weight="700" fill="var(--text)">s(n)</text>
       <line x1="114" y1="58" x2="162" y2="58" stroke="var(--rwth-blue)" stroke-width="2" /><polygon points="166,58 158,54 158,62" fill="var(--rwth-blue)" />
       <rect x="168" y="39" width="118" height="38" rx="8" fill="var(--surface)" stroke="var(--accent-green)" stroke-width="2.2" />
@@ -1827,23 +1827,23 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p><strong>a) Şıkkı Toplam Kontrolü:</strong> \(\sum h_2 = 1 + 1 = 2 \implies \sum (h_2*h_2) = 2 \cdot 2 = 4\). Gözlenen \(\sum h = 1 + 5 + 10 + 11 + 8 + 4 + 1 = 40\). Bulduğumuz \(\sum h_1 = 1 + 3 + 3 + 2 + 1 = 10\). Kontrol: \(10 \times 4 = 40\) ✓!<br />
     <strong>b) Şıkkı Toplam Kontrolü:</strong> \(\sum s(n) = 1 - 1 = 0 \implies \sum g(n) = 0 \cdot 40 = 0\) olmalıdır. Kontrol: \((1 + 4 + 5 + 1) + (-3 - 4 - 3 - 1) = +11 - 11 = 0\) ✓!</p>
   </div>
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): \(h_2\) Bloğundan İKİ Tane Var ve \(g(7) = -1\)'i Unutma!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): \(h_2\) Bloğundan İKİ Tane Var ve \(g(7) = -1\)'i Unutma!</div>
     <p>1) Abb. 4.2(i)'ye hızlı bakıp \(h_2\)'yi tek kez konvolüsyona sokanlar tamamen yanlış \(h_1\) bulur — kaskadta <strong>iki adet \(h_2\)</strong> (\(h_2 * h_2 = [1, 2, 1]\)) var!<br />
     2) b) şıkkında \(h(n)\) \(n = 6\)'da bittiği için \(n = 6\)'da duran öğrenciler son değer \(g(7) = 0 - h(6) = -1\)'i unutur — oysa \(\sum g(n) = 0\) kontrolü hemen \(11 - 10 = +1 \neq 0\) diyerek eksik \(-1\)'i yakalar!</p>
   </div>
 </article>
 
 <!-- ====================================================================== -->
-<!-- ÖZGÜN PRATİK SORUSU 14 (KT-14)                                         -->
+<!-- ÖZGÜN PRATİK SORUSU 14 (KT-14) -->
 <!-- ====================================================================== -->
 <div class="practice-card" id="kt14-pratik">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik Sorusu 14 (Soru Tipi KT-14 — 1'e 1 Sınav Provası)</div>
+    <div class="practice-title">Özgün Pratik Sorusu 14 (Soru Tipi KT-14 — 1'e 1 Sınav Provası)</div>
     <span class="badge purple">ε(Mn − n₀) • n² Periyodiklik • Dekonvolüsyon</span>
   </div>
   <p><strong>a)</strong> \(s(n) = 1 - \sum_{k=4}^{\infty} \delta(n + 2 - k)\) ayrık sinyalini \(s(n) = \varepsilon(Mn - n_0)\) biçiminde yazarak \(M\) ve \(n_0\) değerlerini bulunuz.<br />
@@ -1852,16 +1852,16 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   <strong>c)</strong> Seri bağlı iki kausal LSI sistemden \(h_2(n) = \delta(n) + 2\delta(n - 1)\) ve toplam dürtü yanıtı \(h(n) = 2\delta(n) + 5\delta(n - 1) + 5\delta(n - 2) + 6\delta(n - 3)\) olarak veriliyor. Bilinmeyen \(h_1(n)\) dürtü yanıtını dekonvolüsyonla bulunuz ve toplam kontrolünü yapınız.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">📐 İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara Kontrol Değerleri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değerleri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">(a) \(\delta(n + 2 - k) = 1 \iff n = k - 2\); \(k = 4, 5, \dots\) için \(n\) hangi değerden başlıyor? (b)(i) \(\frac{\pi}{12}(n-M)^2 = \frac{\pi}{12}n^2 + 2\pi k\) denklemini açıp \(k(n)\)'yi çek! (c) \(h(n) = h_1(n) + 2h_1(n-1)\) bağıntısından \(n = 0, 1, 2, 3\) için sırayla çöz.</div>
   <div class="hint-panel" data-hint-panel="2">(a) \(1 - \varepsilon(n - N) = \varepsilon(N - 1 - n)\). (b)(i) \(k = \frac{M^2}{24} - \frac{nM}{12} \in \mathbb{Z}\) her \(n \in \mathbb{Z}\) için! (b)(ii) \(M_1\) ve \(M_2\)'yi ayrı bulup \(\operatorname{kgV}(M_1, M_2)\) al. (c) \(h_1(n) = h(n) - 2h_1(n - 1)\) ve kausalite \(h_1(n)=0\) (\(n < 0\)).</div>
   <div class="hint-panel" data-hint-panel="3">Kontrol değerleri: (a) \(s(n) = \varepsilon(1 - n) \implies M = -1,\, n_0 = -1\). (b) (i) \(M = 12\) (\(M=6\) çalışmaz!), (ii) \(M = \operatorname{kgV}(9, 6) = 18\). (c) \(h_1 = [2, 1, 3]\) (\(\sum h_1 = 6\), \(6 \times 3 = 18 = \sum h\)).</div>
 
   <details class="sol-box">
-    <summary>✅ Adım Adım Tam Çözümü Göster (Pratik 14)</summary>
+    <summary>✓ Adım Adım Tam Çözümü Göster (Pratik 14)</summary>
     <div class="sol-body">
       <p><strong>a) Ayrık Basamak Dönüşümü:</strong></p>
       <p>\(\delta(n + 2 - k) = 1 \iff n + 2 - k = 0 \iff n = k - 2\). Toplam \(k = 4, 5, 6, \dots\) üzerinden gittiğinden \(n = 2, 3, 4, \dots\) indekslerinde \(1\) verir; yani \(\sum_{k=4}^{\infty}\delta(n+2-k) = \varepsilon(n - 2)\). \(1\)'den çıkarırsak \(s(n) = 1\) (\(n \le 1\)), \(s(n) = 0\) (\(n \ge 2\)) olur:</p>
@@ -1895,7 +1895,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
 <!-- SORU TİPİ KT-15 REZEPT + AUFGABE 4.11 (4B'DE 4.12 + PRATİK 15 İLE DEVAM)-->
 <!-- ====================================================================== -->
 <div class="rezept-box" id="kt15-rezept">
-  <div class="rezept-title">🧪 SORU TİPİ KT-15 (Aufgabe 4.11 – 4.12) — Çözüm Tarifi (Rezept): Ayrık Fourier Dönüşümü (DFT) &amp; 8 Klasik \(z\)-Dönüşümü (PN + Dairesel KB/ROC)</div>
+  <div class="rezept-title">SORU TİPİ KT-15 (Aufgabe 4.11 – 4.12) — Çözüm Tarifi (Rezept): Ayrık Fourier Dönüşümü (DFT) &amp; 8 Klasik \(z\)-Dönüşümü (PN + Dairesel KB/ROC)</div>
   <p><strong>Sınavda nasıl tanırsın?</strong> Soruda \(0 \le n < M\) için <em>diskrete Fourier-Transformierte (DFT)</em> \(S_d(k)\) hesaplanması (4.11) veya bir ayrık dizinin kapalı biçimde <em>\(z\)-Transformierte</em> \(S(z)\), <em>Pol-/Nullstellendiagramm</em> (PN) ve dairesel <em>Konvergenzbereich</em> (KB/ROC) çizimi (4.12 — hemen aşağıda!) isteniyorsa bu tarifi uygula:</p>
   <ol>
     <li><strong>DFT Hesabı (Aufgabe 4.11):</strong>
@@ -1916,7 +1916,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
 </div>
 
 <!-- ====================================================================== -->
-<!-- AUFGABE 4.11 (a–b)                                                     -->
+<!-- AUFGABE 4.11 (a–b) -->
 <!-- ====================================================================== -->
 <article class="aufgabe-card" id="k4-11">
   <div class="aufgabe-head">
@@ -1930,7 +1930,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: DFT Neden Bilgisayarların Kullandığı Gerçek Fourier Dönüşümüdür?</div>
+    <div class="intuition-title">Sıfırdan Sezgi: DFT Neden Bilgisayarların Kullandığı Gerçek Fourier Dönüşümüdür?</div>
     <p>Sürekli FT ve DTFT'nin frekans ekseni \(f\) sürekli (sonsuz noktalı) olduğu için bir bilgisayar belleğinde doğrudan saklanamaz. <span class="de-term" data-tr="Ayrık Fourier Dönüşümü">DFT (Diskrete Fourier-Transformation)</span> ise hem zamanda \(M\) tane örnek (\(n = 0, 1, \dots, M-1\)) hem de frekansta \(M\) tane ayrık frekans kutusu (\(k = 0, 1, \dots, M-1\)) kullanır! Her frekans kutusu \(k\), birim çember üzerinde \(\frac{2\pi}{M}k\) açısına oturan bir dönen fazör \(e^{-j\frac{2\pi}{M}kn}\) ile sinyali çarpıp toplar. Tek bir başlangıç darbesi \(\delta(n)\) tüm frekans kutularını \(1\) genliğinde eşit uyarır; \(m\) adım gecikmiş ikinci darbe ise frekansta faz döndüren bir tarak girişimi (\(1 - a e^{-j\frac{2\pi}{M}km}\)) yaratır!</p>
   </div>
 
@@ -1981,20 +1981,20 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>Üç hızlı sınır testi yapalım:<br />
     1) \(a = 0\) koy: \(s_d(n) = \delta(n)\) olur; formül \(S_d(k) = 1 - 0 = 1\) (a şıkkıyla tutarlı ✓!).<br />
     2) \(m = 0\) koy: \(s_d(n) = (1 - a)\delta(n)\); formül \(S_d(k) = 1 - a e^0 = 1 - a\) ✓!<br />
     3) \(k = 0\) (DC kutusu = dizideki tüm elemanların toplamı): \(\sum_{n=0}^{M-1} s_d(n) = 1 - a\); formül \(S_d(0) = 1 - a e^0 = 1 - a\) ✓!</p>
   </div>
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): Üstteki İşaret Eksidir (\(e^{-j\frac{2\pi}{M}km}\)) ve \(k = 0, \dots, M-1\) Aralığını Yaz!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): Üstteki İşaret Eksidir (\(e^{-j\frac{2\pi}{M}km}\)) ve \(k = 0, \dots, M-1\) Aralığını Yaz!</div>
     <p>İleri DFT'de üstelde <strong>eksi</strong> (\(e^{-j\frac{2\pi}{M}kn}\)), ters DFT'de ise <strong>artı ve \(\frac{1}{M}\)</strong> (\(\frac{1}{M}\sum_{k=0}^{M-1} S_d(k) e^{+j\frac{2\pi}{M}kn}\)) vardır. Ayrıca sınavda sadece formülü yazıp \(k = 0, \dots, M-1\) tanım aralığını unutmak yarım puan kaybettirebilir!</p>
   </div>
 </article>
 
 <!-- ====================================================================== -->
-<!-- AUFGABE 4.12 (KT-15 DEVAMI: 8 KLASİK z-DÖNÜŞÜMÜ, PN & DAİRESEL KB)     -->
+<!-- AUFGABE 4.12 (KT-15 DEVAMI: 8 KLASİK z-DÖNÜŞÜMÜ, PN & DAİRESEL KB) -->
 <!-- ====================================================================== -->
 <article class="aufgabe-card" id="k4-12">
   <div class="aufgabe-head">
@@ -2023,7 +2023,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   <div class="card" style="margin:12px 0">
     <div class="card-header">
       <div>
-        <div class="card-title">📋 Aufgabe 4.12 Sembol ve Kısaltma Tablosu (Sıfırdan Tanımlar)</div>
+        <div class="card-title">Aufgabe 4.12 Sembol ve Kısaltma Tablosu (Sıfırdan Tanımlar)</div>
         <div style="font-size:13px;color:var(--text-muted)">Bu görevdeki her formül ve diyagramda geçen semboller, Almanca adları, Türkçe anlamları ve SI (Système International d’Unités — Uluslararası Birim Sistemi) birimleri</div>
       </div>
       <span class="page-ref">Sıfır Ön Bilgi • z-Tablosu</span>
@@ -2049,7 +2049,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: 8 Şıkkın Hepsini Çözen Tek Motor — Sonsuz Geometrik Seri!</div>
+    <div class="intuition-title">Sıfırdan Sezgi: 8 Şıkkın Hepsini Çözen Tek Motor — Sonsuz Geometrik Seri!</div>
     <p>Bu 8 şık gözünü hiç korkutmasın; hepsi tek bir temel matematik kuralının farklı kılıklarıdır! Herhangi bir kompleks sayı \(q \in \mathbb{C}\) için sonsuz toplam \(\sum_{k=0}^{\infty} q^k = 1 + q + q^2 + q^3 + \dots\) yalnızca \(|q| < 1\) koşulu sağlandığında sonlu bir sayıya yaklaşır ve tam değeri \(\frac{1}{1 - q}\) olur. Her şıkta yapacağımız üç hamle hep aynıdır:</p>
     <ol>
       <li><strong>Basamak sınırını oku:</strong> \(\varepsilon(\text{ifade}) = 1 \iff \text{ifade} \ge 0\). Böylece sonsuz toplamın başlangıç ve bitiş indeksini buluruz.</li>
@@ -2396,23 +2396,23 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık ve Sayısal Kontrol (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık ve Sayısal Kontrol (Plausibilitätsprüfung)</div>
     <p><strong>4.12(g) için \(z = 1\) testi:</strong> Birim çember \(|z| = 1\) halkanın içinde olduğundan \(S(1) = \sum_{n=-\infty}^{\infty} s(n)\) olmalıdır! Kapalı formülümüzden: \(S(1) = -\frac{7}{4}\cdot\frac{1}{(1 - 1/4)(1 - 2)} = -\frac{7}{4}\cdot\frac{1}{(3/4)(-1)} = +\frac{7}{3}\). Doğrudan seri toplamından: \(\sum_{n=-\infty}^{0} 2^n + \sum_{n=1}^{\infty}\left(\frac{1}{4}\right)^n = \frac{1}{1 - 1/2} + \frac{1/4}{1 - 1/4} = 2 + \frac{1}{3} = \frac{7}{3}\) ✓! Birebir örtüştü!<br />
     <strong>4.12(h) için \(z = 1\) testi:</strong> Kapalı form: \(S(1) = \frac{1}{1 \cdot (1 - 1/3)} = \frac{3}{2}\). Doğrudan toplam: \(\sum_{n=2}^{\infty} \left(\frac{1}{3}\right)^{n-2} = \sum_{k=0}^{\infty}\left(\frac{1}{3}\right)^k = \frac{1}{2/3} = \frac{3}{2}\) ✓!</p>
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): \(z^{-1}\) Biçiminde Bırakıp \(z = 0\) Kutup/Sıfırlarını Unutma!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): \(z^{-1}\) Biçiminde Bırakıp \(z = 0\) Kutup/Sıfırlarını Unutma!</div>
     <p>4.12(d)’de \(\dfrac{4z^3}{1 - \frac{1}{2}z^{-1}}\) ifadesine bakıp "orijinde 3-katlı sıfır var" demek çok sık yapılan bir hatadır — <strong>YANLIŞ!</strong> Pay ve paydayı \(z\) ile çarpınca \(\dfrac{4z^4}{z - \frac{1}{2}}\) olur; yani orijinde <strong>4-katlı sıfır</strong> vardır! Kutup ve sıfır okumadan önce daima tüm negatif \(z^{-k}\) kuvvetlerini temizleyip pozitif \(z\) polinom oranına geç!</p>
   </div>
 </article>
 
 <!-- ====================================================================== -->
-<!-- KT-15 ÖZGÜN PRATİK KARTI (DFT + z-TRANSFORMATION & HALKA KB)           -->
+<!-- KT-15 ÖZGÜN PRATİK KARTI (DFT + z-TRANSFORMATION & HALKA KB) -->
 <!-- ====================================================================== -->
 <div class="practice-card" id="kt15-pratik">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik Sorusu KT-15 (Aufgabe 4.11–4.12 — 1’e 1 Sınav Provası)</div>
+    <div class="practice-title">Özgün Pratik Sorusu KT-15 (Aufgabe 4.11–4.12 — 1’e 1 Sınav Provası)</div>
     <span class="badge purple">DFT (M = 6) • Çift Yanlı z-Dönüşümü • PN &amp; Halka KB</span>
   </div>
   <p>KT-15’in iki ayağını (<strong>DFT</strong> — <em>Diskrete Fourier-Transformation</em> ve <strong>z-Dönüşümü</strong>) birlikte test et:<br />
@@ -2420,16 +2420,16 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   <strong>b)</strong> Çift yanlı \(s(n) = 3^n\,\varepsilon(-n) + \left(\dfrac{1}{2}\right)^n \varepsilon(n - 1)\) dizisinin kapalı form \(S(z)\) dönüşümünü, \(S_0\) ön çarpanını, tüm kutup/sıfırlarını, yakınsama bölgesini (KB) ve <strong>DTFT</strong>’sinin varlığını belirleyiniz.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">📐 İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara Kontrol Değerleri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değerleri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">(a) DFT toplamında \(S_d(k) = \sum_{n=0}^{5} s_d(n)\,e^{-j\frac{2\pi}{6}kn}\) yaz; \(\delta(n)\) yalnızca \(n = 0\)’ı, \(\delta(n - 2)\) yalnızca \(n = 2\)’yi seçer! (b) Diziyi sol yanlı \(s_1(n) = 3^n\varepsilon(-n)\) ve sağ yanlı \(s_2(n) = (1/2)^n\varepsilon(n-1)\) diye ikiye böl; her ikisinin ayrı KB’sini bulup kesiştir!</div>
   <div class="hint-panel" data-hint-panel="2">(a) \(e^{-j2\pi k \cdot 2 / 6} = e^{-j2\pi k / 3}\) ve Euler: \(e^{-j2\pi/3} = \cos(2\pi/3) - j\sin(2\pi/3) = -\frac{1}{2} - j\frac{\sqrt{3}}{2}\). (b) Sol yanlıda \(m = -n\) ile \(\sum_{m=0}^{\infty} \left(\frac{1}{3}z\right)^m = \frac{1}{1 - \frac{1}{3}z} = \frac{-3}{z - 3}\) (\(|z| < 3\)); sağ yanlıda \(\frac{1/2}{z - 1/2}\) (\(|z| > 1/2\)).</div>
   <div class="hint-panel" data-hint-panel="3">Kontrol değerleri: (a) \(S_d(0) = 5\), \(S_d(3) = 5\), \(S_d(1) = \frac{1}{2} - j\frac{3\sqrt{3}}{2}\). (b) \(S(z) = -\frac{5}{2}\frac{z}{(z - 1/2)(z - 3)}\), KB: \(\frac{1}{2} < |z| < 3\), \(S(1) = \frac{5}{2}\).</div>
 
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster (Pratik KT-15)</summary>
+    <summary>Adım Adım Tam Çözümü Göster (Pratik KT-15)</summary>
     <div class="sol-body">
       <p><strong>a) DFT Hesabı (\(M = 6\)):</strong> Tanımı doğrudan yazıp darbe eleme özelliğini kullanalım:</p>
       \[
@@ -2472,7 +2472,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
      Aufgabe 4.13, 4.14, 4.15 + Özgün Pratik Kartı KT-16
      ====================================================================== -->
 <div class="rezept-box" id="kt-16">
-  <div class="rezept-title">🧪 SORU TİPİ KT-16 (Aufgabe 4.13, 4.14, 4.15) — Çözüm Tarifi (Rezept): Ters z-Dönüşümü (PBZ &amp; Çift Kutup), z-Alanında Konvolüsyon &amp; PN’den S(z) Sentezi</div>
+  <div class="rezept-title">SORU TİPİ KT-16 (Aufgabe 4.13, 4.14, 4.15) — Çözüm Tarifi (Rezept): Ters z-Dönüşümü (PBZ &amp; Çift Kutup), z-Alanında Konvolüsyon &amp; PN’den S(z) Sentezi</div>
   <p><strong>Sınavda nasıl tanırsın?</strong> Soruda kapalı formda bir \(S(z)\) ve yanında bir <strong>KB</strong> (<em>Konvergenzbereich</em> — Yakınsama Bölgesi) verilip zaman dizisi \(s(n)\) isteniyorsa (<strong>4.13</strong>), iki sonsuz dizinin konvolüsyonu (<span class="de-term" data-tr="Konvolüsyon / Katlama: İki ayrık dizinin toplam çarpımı g(n) = ∑ s(m)h(n−m)">Faltung</span>) hem zaman hem \(z\)-alanında isteniyorsa (<strong>4.14</strong>), ya da kutup–sıfır ve tek bir değer \(S(1)\) verilip \(S(z)\)’nin kendisi sentezleniyorsa (<strong>4.15</strong>) şu 5 adımlı reçeteyi izle:</p>
   <ol>
     <li><strong>Pay ve Payda Derecesini Kontrol Et (Önce Polinom Bölmesi Gerekebilir!):</strong> \(w = z^{-1}\) cinsinden payın derecesi paydanın derecesine eşit veya büyükse (örneğin 4.13c–d: \(\frac{z^{-1} - 1/2}{1 - \frac{1}{2}z^{-1}}\)), ya önce <strong>polinom bölmesi</strong> ile sabit \(A_0\) terimini ayır (zaman alanında \(A_0\,\delta(n)\) olur!) ya da payı parçalayıp kaydırma teoremi (\(z^{-1} \leftrightarrow \delta(n-1)\) ile konvolüsyon) uygula.</li>
@@ -2495,7 +2495,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">📋 Soru Tipi KT-16 Sembol ve Kısaltma Tablosu (Aufgabe 4.13, 4.14, 4.15)</div>
+      <div class="card-title">Soru Tipi KT-16 Sembol ve Kısaltma Tablosu (Aufgabe 4.13, 4.14, 4.15)</div>
       <div style="font-size:13px;color:var(--text-muted)">Ters z-dönüşümü, çift kutup, z-alanında konvolüsyon ve PN sentezindeki tüm sembollerin sıfırdan tanımları</div>
     </div>
     <span class="page-ref">Sıfır Ön Bilgi • KT-16</span>
@@ -2519,7 +2519,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
 </div>
 
 <!-- ====================================================================== -->
-<!-- AUFGABE 4.13 (6 TERS z-DÖNÜŞÜMÜ + PDF BASKI HATASI #1!)                -->
+<!-- AUFGABE 4.13 (6 TERS z-DÖNÜŞÜMÜ + PDF BASKI HATASI #1!) -->
 <!-- ====================================================================== -->
 <article class="aufgabe-card" id="k4-13">
   <div class="aufgabe-head">
@@ -2544,7 +2544,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: 3 İkiz Çift (a–b, c–d, e–f) ve Çift Kutbun Türev Sırrı!</div>
+    <div class="intuition-title">Sıfırdan Sezgi: 3 İkiz Çift (a–b, c–d, e–f) ve Çift Kutbun Türev Sırrı!</div>
     <p>Dikkat et: Bu 6 şık aslında yalnızca <strong>3 farklı kesirden</strong> oluşuyor; her kesir bir kez <strong>dış bölge \(|z| > \frac{1}{2}\)</strong> (sağ yanlı), bir kez de <strong>iç bölge \(|z| < \frac{1}{2}\)</strong> (sol yanlı) için soruluyor! Yani cebirsel ayrıştırmayı yalnızca 3 kez yapıp 6 cevabı çıkaracağız. Üstelik (e) ve (f) şıklarındaki çift kutup \(\left(1 - \frac{1}{2}z^{-1}\right)^2\) hiç korkutucu değil: temel seri \(\sum a^n z^{-n} = \frac{1}{1 - a z^{-1}}\) ifadesinin \(z\)’ye göre türevini aldığında paydaya kendiliğinden karesi gelir ve içeriye bir \(n\) çarpanı düşer! Hemen Adım 1’de bunu sıfırdan kanıtlayalım.</p>
   </div>
 
@@ -2576,7 +2576,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Ezber yapmak yerine \(-z\,\frac{\mathrm{d}}{\mathrm{d}z}\) türev özelliğini tek satırda ispatladık; böylece çift kutup gördüğünde payda neden \(a z^{-1}\) aramamız gerektiğini kalıcı olarak kavramış oldun.</div>
     </div>
 
-    <div class="step-item" data-step-title="Adım 2 — 4.13(a): S(z) = (1 − z⁻¹)/(1 − 1/4 z⁻²), |z| > 1/2 (PBZ + Alternatif Bölme)">
+    <div class="step-item" data-step-title="Adım 2 — 4.13(a): S(z) = (1 − z⁻¹)/(1 − 1/4 z⁻²), |z| >1/2 (PBZ + Alternatif Bölme)">
       <p>Paydada iki kare farkı \(x^2 - y^2 = (x - y)(x + y)\) uygulayalım (\(x = 1\), \(y = \frac{1}{2}z^{-1}\)):</p>
       \[
       1 - \frac{1}{4}z^{-2} = \left(1 - \frac{1}{2}z^{-1}\right)\left(1 + \frac{1}{2}z^{-1}\right)
@@ -2624,7 +2624,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sol yanlı ters dönüşümdeki eksi işareti ilk terimdeki \(-\frac{1}{2}\) ile çarpılıp \(+\frac{1}{2}\) oldu, ikinci terimdeki \(+\frac{3}{2}\) ile çarpılıp \(-\frac{3}{2}\) oldu.</div>
     </div>
 
-    <div class="step-item" data-step-title="Adım 4 — 4.13(c): S(z) = (z⁻¹ − 1/2)/(1 − 1/2 z⁻¹), |z| > 1/2 (2 Yöntem + PDF Baskı Hatası!)">
+    <div class="step-item" data-step-title="Adım 4 — 4.13(c): S(z) = (z⁻¹ − 1/2)/(1 − 1/2 z⁻¹), |z| >1/2 (2 Yöntem + PDF Baskı Hatası!)">
       <p><strong>Yöntem 1 (Payı İki Terime Ayırıp Kaydırma Uygulamak):</strong></p>
       \[
       S(z) = \frac{z^{-1} - \frac{1}{2}}{1 - \frac{1}{2}z^{-1}} = z^{-1}\cdot\frac{1}{1 - \frac{1}{2}z^{-1}} - \frac{1}{2}\cdot\frac{1}{1 - \frac{1}{2}z^{-1}}, \qquad |z| > \frac{1}{2}
@@ -2674,7 +2674,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(\delta(n - 1)\) ile konvolüsyonda \(n\) yerine \(n - 1\) yazdığımızda \(-(n - 1) - 1 = -n\) oldu; böylece \(n = 0\) anında yalnızca ilk terim hayatta kalıp tam olarak \(-2\,\delta(n)\) değerini üretti!</div>
     </div>
 
-    <div class="step-item" data-step-title="Adım 6 — 4.13(e): S(z) = (z⁻¹ − 1/2)/(1 − 1/2 z⁻¹)², |z| > 1/2 (Çift Kutup, Sağ Yanlı!)">
+    <div class="step-item" data-step-title="Adım 6 — 4.13(e): S(z) = (z⁻¹ − 1/2)/(1 − 1/2 z⁻¹)², |z| >1/2 (Çift Kutup, Sağ Yanlı!)">
       <p>Paydada \(a = \frac{1}{2}\) için çift kutup \(\left(1 - \frac{1}{2}z^{-1}\right)^2\) görüyoruz! Adım 1’de ispatladığımız standart kalıp \(\dfrac{\frac{1}{2}z^{-1}}{\left(1 - \frac{1}{2}z^{-1}\right)^2}\) biçimindedir. Verilen paydaki her iki terimi (\(z^{-1}\) ve \(-\frac{1}{2}\)) tam bu kalıba benzetelim:</p>
       <ul>
         <li>\(z^{-1} = 2 \cdot \left(\frac{1}{2}z^{-1}\right)\) (sadece \(2\) ile çarpılmış!).</li>
@@ -2720,7 +2720,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
 
   <!-- CRITICAL PDF TYPO BOX #1: KGÜ 4.13(c) -->
   <div class="trap-box">
-    <div class="trap-title">🚨 KRİTİK RESMİ PDF BASKI HATASI #1 — KGÜ 4.13(c) (Çözüm Kitap S. 47 / PDF s. 53)!</div>
+    <div class="trap-title">KRİTİK RESMİ PDF BASKI HATASI #1 — KGÜ 4.13(c) (Çözüm Kitap S. 47 / PDF s. 53)!</div>
     <p>Resmi KGÜ 2025 çözüm kitapçığında (PDF s. 53, <em>Lösung 4.13c</em>) ilk satırda <strong>doğru</strong> olarak \(-\frac{1}{2}\left(\frac{1}{2}\right)^n \varepsilon(n)\) yazılmış, ancak hemen bir alt satırda \(\frac{1}{2}\) çarpanı üssün içine alınırken <strong>eksi işareti yanlışlıkla parantezin içine kaçmış</strong> ve şöyle basılmıştır:</p>
     \[
     \text{Resmi PDF’deki HATALI satır:} \quad s_{\text{PDF}}(n) = \left(\frac{1}{2}\right)^{n-1}\varepsilon(n - 1) - \left(\mathbf{-\frac{1}{2}}\right)^{n+1}\varepsilon(n) \quad \text{✗ YANLIŞ!}
@@ -2740,13 +2740,13 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık ve Sayısal Kontrol (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık ve Sayısal Kontrol (Plausibilitätsprüfung)</div>
     <p><strong>4.13(e) için \(z = 1\) testi:</strong> \(|z| = 1 > \frac{1}{2}\) KB içindedir! Kapalı kesirde \(z = 1\) koyalım: \(S(1) = \frac{1 - 1/2}{(1 - 1/2)^2} = \frac{1/2}{1/4} = 2\). Bulduğumuz dizi \(s(n) = \frac{3n - 1}{2}\left(\frac{1}{2}\right)^n\varepsilon(n)\) için ilk terimler: \(s(0) = -0.5,\; s(1) = +0.5,\; s(2) = +0.625,\; s(3) = +0.5,\; s(4) = +0.34375,\dots\) ve sonsuz toplamı \(\frac{3}{2}\sum_{n=0}^{\infty} n(1/2)^n - \frac{1}{2}\sum_{n=0}^{\infty}(1/2)^n = \frac{3}{2}\cdot 2 - \frac{1}{2}\cdot 2 = 3 - 1 = 2\) ✓! Birebir doğrulandı!</p>
   </div>
 </article>
 
 <!-- ====================================================================== -->
-<!-- AUFGABE 4.14 (DİREKT & z-ALANI KONVOLÜSYON + ÇİZİM)                    -->
+<!-- AUFGABE 4.14 (DİREKT & z-ALANI KONVOLÜSYON + ÇİZİM) -->
 <!-- ====================================================================== -->
 <article class="aufgabe-card" id="k4-14">
   <div class="aufgabe-head">
@@ -2762,7 +2762,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: Sol Yanlı Bir Kuyruğu Adım Adım Biriktirmek (Yürüyen Toplam)!</div>
+    <div class="intuition-title">Sıfırdan Sezgi: Sol Yanlı Bir Kuyruğu Adım Adım Biriktirmek (Yürüyen Toplam)!</div>
     <p>Önce \(s(n)\)’yi sadeleştirelim: \(\left(\frac{1}{3}\right)^{-n} = (3^{-1})^{-n} = 3^{+n}\)! Yani \(s(n) = 3^n\,\varepsilon(-n - 1)\) dizisi yalnızca <strong>negatif indekslerde</strong> (\(n = -1, -2, -3, \dots\)) sıfırdan farklıdır: \(s(-1) = \frac{1}{3},\; s(-2) = \frac{1}{9},\; s(-3) = \frac{1}{27},\dots\) — sol tarafa doğru hızla sönümlenen bir kuyruk! Diğer sinyal \(h(n) = \varepsilon(n - 1)\) ise 1 adım gecikmiş birim basamaktır. Bir sinyali \(\varepsilon(n)\) ile konvolüsyon yapmak onun <strong>yürüyen toplamını</strong> (<span class="de-term" data-tr="Yürüyen toplama / akümülatör: −∞’dan o anki n’ye kadar tüm örnekleri biriktirme işlemi">laufende Akkumulation</span>) almak demektir! \(n\) ilerledikçe kuyruğun daha fazlasını toplarız; \(n = -1\)’e gelince tüm kuyruk bitmiş olur ve toplam sonsuza kadar sabit \(\frac{1}{2}\) değerinde kalır! Sonra \(h(n) = \varepsilon(n - 1)\) yüzünden bu grafiği sadece 1 adım sağa kaydırırız!</p>
   </div>
 
@@ -2954,18 +2954,18 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>\(g(0)\) değerini doğrudan konvolüsyon tanımından doğrulayalım: \(g(0) = \sum_{m=-\infty}^{\infty} s(m)\,h(0 - m) = \sum_{m=-\infty}^{\infty} s(m)\,\varepsilon(-m - 1) = \sum_{m=-\infty}^{-1} 3^m = \frac{1}{3} + \frac{1}{9} + \frac{1}{27} + \dots = \frac{1/3}{1 - 1/3} = \frac{1}{2}\) ✓! Peki \(g(-1)\)? \(h(-1 - m) = \varepsilon(-m - 2)\) yalnızca \(m \le -2\) için \(1\) olduğundan \(g(-1) = \frac{1}{9} + \frac{1}{27} + \dots = \frac{1/9}{2/3} = \frac{1}{6} = \frac{3^{-1}}{2}\) ✓!</p>
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): \(G(z)\)’nin Halka KB’sini Belirtmeden PBZ’den Ters Dönüşüm Alma!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): \(G(z)\)’nin Halka KB’sini Belirtmeden PBZ’den Ters Dönüşüm Alma!</div>
     <p>4.14(b)’de \(G(z) = \frac{-z^{-1}}{(1 - 3z^{-1})(1 - z^{-1})}\) kesrini gören bir öğrenci refleksle "her ikisi de sağ yanlı olsun" derse \(|z| > 3\) bölgesini seçmiş olur ve <strong>bambaşka bir dizi</strong> bulur! Oysa \(S(z)\)’nin KB’si \(|z| < 3\), \(H(z)\)’nin KB’si \(|z| > 1\) olduğundan \(G(z)\)’nin KB’si zorunlu olarak <strong>\(1 < |z| < 3\) halkasıdır</strong>; dolayısıyla \(z_{\text{P1}} = 3\) mutlaka sol yanlı, \(z_{\text{P2}} = 1\) mutlaka sağ yanlı açılmalıdır!</p>
   </div>
 </article>
 
 <!-- ====================================================================== -->
-<!-- AUFGABE 4.15 (PN DİYAGRAMINDAN S(z) SENTEZİ + SVG)                     -->
+<!-- AUFGABE 4.15 (PN DİYAGRAMINDAN S(z) SENTEZİ + SVG) -->
 <!-- ====================================================================== -->
 <article class="aufgabe-card" id="k4-15">
   <div class="aufgabe-head">
@@ -2984,7 +2984,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: 5 İpucunu Birleştiren Bir Dedektif Bulmacası!</div>
+    <div class="intuition-title">Sıfırdan Sezgi: 5 İpucunu Birleştiren Bir Dedektif Bulmacası!</div>
     <p>Rasyonel bir \(z\)-dönüşümü yalnızca <strong>kutupları</strong>, <strong>sıfırları</strong> ve tek bir <strong>ön ölçek katsayısı \(A\)</strong> tarafından tamamen belirlenir! Soruda bize neredeyse tüm parçalar verilmiş, sadece iki gizli kuralı fark etmemiz isteniyor: (1) Sinyal reel olduğu için reel eksenin üstündeki bir kutbun mutlaka ayna görüntüsü olan <strong>kompleks eşleniği</strong> aşağıda bulunmalıdır; (2) Sinyal sağ yanlı olduğu için yakınsama bölgesi en dıştaki kutbun <strong>dışında</strong> uzanmalıdır!</p>
   </div>
 
@@ -3131,23 +3131,23 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>Bulduğumuz \(S(z) = \dfrac{2z^2}{z^2 - \frac{1}{2}z + \frac{1}{4}}\) fonksiyonunu 5 koşulun tamamında test edelim:<br />
     (a) Tüm katsayılar reel (\(2, 1, -1/2, 1/4\)) ve KB \(|z| > \frac{1}{2}\) sağ yanlı ✓; (b) Payda 2. derece \(\implies\) 2 kutup ✓; (c) Pay \(2z^2 \implies\) orijinde 2-katlı sıfır ✓; (d) \(z = \frac{1}{2}e^{j\pi/3} \implies z^2 = \frac{1}{4}e^{j2\pi/3} = -\frac{1}{8} + j\frac{\sqrt{3}}{8}\), \(-\frac{1}{2}z = -\frac{1}{8} - j\frac{\sqrt{3}}{8}\), toplam \(-\frac{1}{4} + \frac{1}{4} = 0\) ✓; (e) \(S(1) = \frac{2}{1 - 1/2 + 1/4} = \frac{2}{3/4} = \frac{8}{3}\) ✓!</p>
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): \(S(z)\)’nin Önündeki \(A\) Kazancını \(1\) Varsayma!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): \(S(z)\)’nin Önündeki \(A\) Kazancını \(1\) Varsayma!</div>
     <p>Kutup ve sıfırlar bir rasyonel fonksiyonu yalnızca <strong>sabit bir çarpan \(A\) farkına kadar</strong> belirler! (e) şıkkındaki \(S(1) = \frac{8}{3}\) verilmesinin tek nedeni bu \(A\) sabitini sabitlemektir. Ayrıca kompleks kutbu \(z_{\text{P1}}\) verip ikinci kutbu gizlemek RWTH sınavlarının klasik testidir: "<em>reellwertig</em>" kelimesini gördüğün anda otomatik olarak \(z_{\text{P2}} = z_{\text{P1}}^*\) ekle!</p>
   </div>
 </article>
 
 <!-- ====================================================================== -->
-<!-- KT-16 ÖZGÜN PRATİK KARTI (ÇİFT KUTUP TERS z + PN SENTEZİ)              -->
+<!-- KT-16 ÖZGÜN PRATİK KARTI (ÇİFT KUTUP TERS z + PN SENTEZİ) -->
 <!-- ====================================================================== -->
 <div class="practice-card" id="kt16-pratik">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik Sorusu KT-16 (Aufgabe 4.13–4.15 — 1’e 1 Sınav Provası)</div>
+    <div class="practice-title">Özgün Pratik Sorusu KT-16 (Aufgabe 4.13–4.15 — 1’e 1 Sınav Provası)</div>
     <span class="badge purple">Çift Kutup Ters z (2 KB) • Reel PN’den X(z) Sentezi</span>
   </div>
   <p>Aufgabe 4.13 ve 4.15’in tüm becerilerini tek bir sınav provasında dene:<br />
@@ -3156,16 +3156,16 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   <strong>b)</strong> Reel değerli ve sağ yanlı bir \(x(n)\) dizisinin \(z\)-dönüşümü \(X(z)\) toplam 2 kutba ve orijinde 2-katlı sıfıra sahiptir. Kutuplardan biri \(z_{\text{P1}} = j\dfrac{1}{3} = \dfrac{1}{3}e^{j\frac{\pi}{2}}\) noktasında olup \(X(1) = \dfrac{9}{5}\)’tir. \(X(z)\) ifadesini ve KB’sini bulunuz.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">📐 İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara Kontrol Değerleri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değerleri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">(a) Paydaki \(1 + 2z^{-1}\) terimlerini standart çift kutup kalıbı \(\frac{\frac{1}{3}z^{-1}}{(1 - \frac{1}{3}z^{-1})^2}\) cinsinden yaz: \(1 = 3z\cdot(\frac{1}{3}z^{-1})\) ve \(2z^{-1} = 6\cdot(\frac{1}{3}z^{-1})\)! (b) Reel dizi olduğu için \(z_{\text{P1}} = +j\frac{1}{3}\) kutbunun eşleniği \(z_{\text{P2}} = -j\frac{1}{3}\) olmak zorundadır.</div>
   <div class="hint-panel" data-hint-panel="2">(a) \(\frac{a z^{-1}}{(1 - a z^{-1})^2} \leftrightarrow n a^n\varepsilon(n)\) (\(|z| > |a|\)) ve \(-n a^n\varepsilon(-n - 1)\) (\(|z| < |a|\)); \(\cdot z\) çarpanı zaman ekseninde \(*\delta(n + 1)\) (1 adım sola kaydırma) demektir. (b) \((z - j\frac{1}{3})(z + j\frac{1}{3}) = z^2 + \frac{1}{9}\).</div>
   <div class="hint-panel" data-hint-panel="3">Kontrol değerleri: (a)(i) \(s(n) = (7n + 1)\left(\frac{1}{3}\right)^n \varepsilon(n)\) (kontrol: \(s(0) = 1,\; s(1) = \frac{8}{3}\)); (a)(ii) \(s(n) = -(7n + 1)\left(\frac{1}{3}\right)^n \varepsilon(-n - 1)\) (kontrol: \(s(-1) = 18\)); (b) \(A = 2\), \(X(z) = \frac{2z^2}{z^2 + 1/9}\), KB: \(|z| > \frac{1}{3}\).</div>
 
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster (Pratik KT-16)</summary>
+    <summary>Adım Adım Tam Çözümü Göster (Pratik KT-16)</summary>
     <div class="sol-body">
       <p><strong>a) Çift Kutuplu Ters z-Dönüşümü (\(a = \frac{1}{3}\)):</strong> Önce \(S(z)\)’yi standart \(\dfrac{\frac{1}{3}z^{-1}}{\left(1 - \frac{1}{3}z^{-1}\right)^2}\) kalıbına dönüştürelim:</p>
       \[
@@ -3214,7 +3214,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
      Aufgabe 4.16, 4.17, 4.18, 4.19 + Özgün Pratik Kartı KT-17
      ====================================================================== -->
 <div class="rezept-box" id="kt-17">
-  <div class="rezept-title">🧪 SORU TİPİ KT-17 (Aufgabe 4.16, 4.17, 4.18, 4.19) — Çözüm Tarifi (Rezept): IIR Kaskad Gerçekleme, Çift Dizi Ayna Kökleri, Kausalite Derece Testi &amp; Ayrık Allpass</div>
+  <div class="rezept-title">SORU TİPİ KT-17 (Aufgabe 4.16, 4.17, 4.18, 4.19) — Çözüm Tarifi (Rezept): IIR Kaskad Gerçekleme, Çift Dizi Ayna Kökleri, Kausalite Derece Testi &amp; Ayrık Allpass</div>
   <p><strong>Sınavda nasıl tanırsın?</strong> Yüksek dereceli bir <strong>IIR</strong> (<em>Infinite Impulse Response</em> — Sonsuz Dürtü Yanıtlı Filtre) transfer fonksiyonundan fark denklemi ve kaskad blok diyagramı çıkarılması (<strong>4.16</strong>), çift simetrik bir dizinin (\(s(-n) = s(n)\)) kutup/sıfır simetrisinin kanıtlanması (<strong>4.17</strong>), dört rasyonel sistemin <strong>kausal LSI</strong> (<em>Linear Shift-Invariant</em> — Doğrusal ve Kaydırmayla Değişmeyen Sistem) olarak gerçeklenebilirlik testi (<strong>4.18</strong>) veya kutup–sıfır diyagramından <strong>Allpass</strong> (<span class="de-term" data-tr="Tüm geçiren filtre: Tüm frekanslarda genliği |H(f)| sabit olup yalnızca fazı değiştiren sistem">Allpass-System</span>) ispatı (<strong>4.19</strong>) isteniyorsa şu 4 anahtar ilkeyi uygula:</p>
   <ol>
     <li><strong>IIR Fark Denklemi &amp; Kaskad Kuralı (4.16):</strong> RWTH IENT standart notasyonu
@@ -3231,7 +3231,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">📋 Soru Tipi KT-17 Sembol ve Kısaltma Tablosu (Aufgabe 4.16, 4.17, 4.18, 4.19)</div>
+      <div class="card-title">Soru Tipi KT-17 Sembol ve Kısaltma Tablosu (Aufgabe 4.16, 4.17, 4.18, 4.19)</div>
       <div style="font-size:13px;color:var(--text-muted)">IIR/FIR filtre yapıları, fark denklemleri, kausalite testi ve Allpass sistemlerinde geçen tüm semboller</div>
     </div>
     <span class="page-ref">Sıfır Ön Bilgi • KT-17</span>
@@ -3256,7 +3256,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
 </div>
 
 <!-- ====================================================================== -->
-<!-- AUFGABE 4.16 (2 ADET 4. DERECE IIR KASKAD AYRIŞTIRMA + SVG)            -->
+<!-- AUFGABE 4.16 (2 ADET 4. DERECE IIR KASKAD AYRIŞTIRMA + SVG) -->
 <!-- ====================================================================== -->
 <article class="aufgabe-card" id="k4-16">
   <div class="aufgabe-head">
@@ -3276,7 +3276,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: Büyük Bir 4. Derece Makineyi Küçük Modüler Dişlilere Parçalamak!</div>
+    <div class="intuition-title">Sıfırdan Sezgi: Büyük Bir 4. Derece Makineyi Küçük Modüler Dişlilere Parçalamak!</div>
     <p>Gerçek sayısal işlemcilerde (DSP) 4. derece tek bir devasa geri besleme döngüsü kurmak yuvarlama hatalarına çok duyarlıdır. Bunun yerine mühendisler \(H(z) = H_A(z)\cdot H_B(z)\) çarpımını <strong>iki küçük 2. derece (\(P = 2\)) bloğu seri bağlayarak</strong> (biquad kaskadı!) veya mümkünse dört tane minik 1. derece (\(P = 1\)) bloğu seri bağlayarak kurar. Ancak \(P = 1\) bloğu \(1 / (1 - b_1 z^{-1})\) yalnızca <strong>reel katsayı \(b_1 \in \mathbb{R}\)</strong> ile çalışacaksa, ilgili kutbun mutlaka gerçel eksende oturması gerekir! Bir kutup kompleks ise tek başına gerçek bir donanım çarpıcısıyla (\(b_1 \in \mathbb{C}\)!) kurulamaz; kompleks eşleniğiyle el ele verip reel bir \(P = 2\) bloğunda yaşamak zorundadır!</p>
   </div>
 
@@ -3580,20 +3580,20 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>Polinom çarpmamızı \(z = 1\) (\(z^{-1} = 1\)) koyarak saniyeler içinde doğrulayalım!<br />
     <strong>System 1:</strong> Çarpım formu: \(\left(1 - 1 + \frac{1}{4}\right)\left(1 - \frac{2}{3} + \frac{1}{9}\right) = \frac{1}{4}\cdot\frac{4}{9} = \frac{1}{9}\). Açık polinomumuz: \(1 - \frac{5}{3} + \frac{37}{36} - \frac{5}{18} + \frac{1}{36} = \frac{36 - 60 + 37 - 10 + 1}{36} = \frac{4}{36} = \frac{1}{9}\) ✓!<br />
     <strong>System 2:</strong> Çarpım formu: \(\left(1 - 1 + \frac{1}{2}\right)\left(1 - \frac{1}{2} + 1\right) = \frac{1}{2}\cdot\frac{3}{2} = \frac{3}{4}\). Açık polinomumuz: \(1 - \frac{3}{2} + 2 - \frac{5}{4} + \frac{1}{2} = \frac{4 - 6 + 8 - 5 + 2}{4} = \frac{3}{4}\) ✓!</p>
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): \(b_p\) Katsayılarının İşaretini Ters Yazma!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): \(b_p\) Katsayılarının İşaretini Ters Yazma!</div>
     <p>Paydada \(1 - z^{-1} + \frac{1}{4}z^{-2}\) görünce \(b_{11} = -1,\; b_{21} = +\frac{1}{4}\) yazmak en sık puan kaybettiren hatadır! Standart IIR formülü \(1 - \sum_{p=1}^{P} b_p z^{-p}\) olduğundan daima <strong>paydadaki \(z^{-p}\) katsayısının eksilisini</strong> al: \(b_{11} = +1,\; b_{21} = -\frac{1}{4}\). Hızlı kontrol: Fark denkleminde \(g(n)\)’i yalnız bıraktığında \(g(n) = s(n) + b_1 g(n - 1) + b_2 g(n - 2)\) sağ tarafındaki katsayılar doğrudan \(b_p\)’dir!</p>
   </div>
 </article>
 
 <!-- ====================================================================== -->
-<!-- AUFGABE 4.17 (ÇİFT DİZİ AYNA KÖKLERİ + PDF BASKI HATASI #2!)           -->
+<!-- AUFGABE 4.17 (ÇİFT DİZİ AYNA KÖKLERİ + PDF BASKI HATASI #2!) -->
 <!-- ====================================================================== -->
 <article class="aufgabe-card" id="k4-17">
   <div class="aufgabe-head">
@@ -3613,7 +3613,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: Zamanı Tersine Çevirmek, z-Düzleminde Birim Çemberden İç-Dış Aynalamak Demektir!</div>
+    <div class="intuition-title">Sıfırdan Sezgi: Zamanı Tersine Çevirmek, z-Düzleminde Birim Çemberden İç-Dış Aynalamak Demektir!</div>
     <p>\(z\)-Dönüşümünde \(s(-n)\) (zamanı aynalama) işlemini yapmak, formülde \(z\) yerine \(z^{-1} = \frac{1}{z}\) koymaya eşdeğerdir. Eğer bir dizi zaman ekseninde <strong>sağdan ve soldan tamamen aynıysa</strong> (\(s(-n) = s(n)\)), o zaman \(z\) ile \(\frac{1}{z}\) arasında hiçbir fark kalmaz: \(S(z) = S(1/z)\)! Bunun geometrik sonucu muhteşemdir: Birim çemberin içindeki \(r = \frac{1}{2}\) noktasında bir sıfır varsa, dışındaki \(1/r = 2\) noktasında da ikizi olmak zorundadır! Aynı kural orijin (\(0\)) ile sonsuz (\(\infty\)) arasında da işler (\(1/0 = \infty\))!</p>
   </div>
 
@@ -3704,7 +3704,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
 
   <!-- CRITICAL PDF TYPO BOX #2: KGÜ 4.17(c)(ii) -->
   <div class="trap-box">
-    <div class="trap-title">🚨 KRİTİK RESMİ PDF BASKI HATASI #2 — KGÜ 4.17(c)(ii) (Çözüm Kitap S. 50 / PDF s. 56)!</div>
+    <div class="trap-title">KRİTİK RESMİ PDF BASKI HATASI #2 — KGÜ 4.17(c)(ii) (Çözüm Kitap S. 50 / PDF s. 56)!</div>
     <p>Resmi KGÜ 2025 çözüm kitapçığında (PDF s. 56, <em>Lösung 4.17c ii</em>) \(S_2(z) = z - \frac{5}{2} + z^{-1} = \dfrac{1 - \frac{5}{2}z + z^2}{z}\) doğru yazıldığı hâlde hemen bir alt satırda <strong>sıfırların işaretleri yanlışlıkla eksi basılmıştır</strong>:</p>
     \[
     \text{Resmi PDF’deki HATALI satır:} \quad z_{\text{N1}} = -\frac{1}{2},\;\; z_{\text{N2}} = -2 \quad \text{✗ YANLIŞ!}
@@ -3722,13 +3722,13 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>\(z = 1\)’de kontrol: \(S_2(1) = 1 - \frac{5}{2} + 1 = -\frac{1}{2}\). Çarpanlara ayrılmış formumuzda \(z = 1\): \(\frac{(1 - 1/2)(1 - 2)}{1} = \frac{(+1/2)(-1)}{1} = -\frac{1}{2}\) ✓! (Hatalı PDF kökleriyle \((1 + 1/2)(1 + 2)/1 = +\frac{9}{2}\) çıkardı — kesin uyumsuzluk!)</p>
   </div>
 </article>
 
 <!-- ====================================================================== -->
-<!-- AUFGABE 4.18 (4 SİSTEM KAUSALİTE TESTİ & DERECE KURALI)                -->
+<!-- AUFGABE 4.18 (4 SİSTEM KAUSALİTE TESTİ & DERECE KURALI) -->
 <!-- ====================================================================== -->
 <article class="aufgabe-card" id="k4-18">
   <div class="aufgabe-head">
@@ -3748,7 +3748,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: Geleceği Görebilen Bir Devre Kurabilir misin? (z⁺¹ = 1 Adım Gelecek!)</div>
+    <div class="intuition-title">Sıfırdan Sezgi: Geleceği Görebilen Bir Devre Kurabilir misin? (z⁺¹ = 1 Adım Gelecek!)</div>
     <p>Ayrık bir sistemin dürtü yanıtı \(h(n)\)’nin \(z\)-dönüşümü \(H(z) = \sum_{n=-\infty}^{\infty} h(n)\,z^{-n}\) biçimindedir. Sistemin <strong>kausal</strong> (nedensel) olması, henüz giriş uygulanmadan tepki vermemesi yani her \(n < 0\) için \(h(n) = 0\) olması demektir:</p>
     \[
     \text{Kausal} \iff H(z) = \sum_{n=0}^{\infty} h(n)\,z^{-n} = h(0) + h(1)\,z^{-1} + h(2)\,z^{-2} + h(3)\,z^{-3} + \dots
@@ -3839,7 +3839,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung): \(\lim_{z\to\infty} H(z)\) Hızlı Testi!</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung): \(\lim_{z\to\infty} H(z)\) Hızlı Testi!</div>
     <p>Başlangıç değeri teoremine göre kausal bir sistemde \(\lim_{z\to\infty} H(z) = h(0)\) mutlaka <strong>sonlu</strong> olmalıdır:<br />
     • \(\lim_{z\to\infty} H_1(z) = \frac{(1-0)^2}{1-0} = 1\) (sonlu ✓ \(\to\) kausal)<br />
     • \(\lim_{z\to\infty} H_2(z) = \lim \frac{z^2}{z} = \infty\) (sonsuz ✗ \(\to\) kausal değil!)<br />
@@ -3848,13 +3848,13 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): Kausalite ile Kararlılığı (BIBO) Karıştırma!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): Kausalite ile Kararlılığı (BIBO) Karıştırma!</div>
     <p>Soru metninde parantez içinde özellikle <em>"(jedoch nicht notwendigerweise stabile)"</em> — "ancak kararlı olması zorunlu değil" denmiştir! <strong>Kausalite</strong> yalnızca pay–payda derecelerine (\(\deg_z(N) \le \deg_z(D)\)) ve KB’nin dış bölge seçilmesine bağlıdır; kutupların birim çemberin içinde mi dışında mı olduğuna bağlı <strong>değildir</strong>! Örneğin \(H(z) = \frac{1}{1 - 2z^{-1}}\) (\(|z| > 2\)) kararsızdır ama tamamen kausaldır (\(h(n) = 2^n\varepsilon(n)\))!</p>
   </div>
 </article>
 
 <!-- ====================================================================== -->
-<!-- AUFGABE 4.19 (AYRIK ALLPASS İSPATI + SVG)                              -->
+<!-- AUFGABE 4.19 (AYRIK ALLPASS İSPATI + SVG) -->
 <!-- ====================================================================== -->
 <article class="aufgabe-card" id="k4-19">
   <div class="aufgabe-head">
@@ -3867,7 +3867,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: Genliğe Hiç Dokunmadan Yalnızca Fazı Büken "Şeffaf Mercek"!</div>
+    <div class="intuition-title">Sıfırdan Sezgi: Genliğe Hiç Dokunmadan Yalnızca Fazı Büken "Şeffaf Mercek"!</div>
     <p>Bir alçak geçiren filtre yüksek frekansları kısar, bir yüksek geçiren filtre alçak frekansları kısar. Peki <strong>Allpass</strong> (<em>Tüm Geçiren</em>) filtre ne yapar? <strong>Hiçbir frekansın ses yüksekliğini (genliğini) değiştirmez</strong> — her frekansı aynı sabit kazançla \(|H_a(f)| = |A|\) geçirir, ama farklı frekansları farklı sürelerde geciktirerek (faz kaydırarak) sinyalin faz bozulmasını düzeltir! Bunu yapabilmesi için kutup (\(a\)) birim çemberin ne kadar içindeyse, sıfır (\(1/a\)) birim çemberin tam o oranda dışında (çarpmaya göre tersi!) oturmalıdır; böylece birim çemberin neresinde dolaşırsan dolaş, sıfıra olan mesafenin kutba olan mesafeye oranı şaşırtıcı biçimde <strong>hep sabit</strong> kalır!</p>
   </div>
 
@@ -3901,7 +3901,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Resmi PDF çözümünün doğrudan yazdığı \(A\,\frac{z^{-1} - a}{1 - a z^{-1}}\) formunun \(C\,\frac{z - 1/a}{z - a}\) çarpımından nasıl çıktığını 3 satırda gösterdik; \(z\) çarpanı sadeleşip \(-\frac{C}{a}\) sabiti \(A\) adını aldı.</div>
     </div>
 
-    <div class="step-item" data-step-title="Adım 2: Yakınsama Bölgesi |z| > a ve Birim Çember (DTFT) Geçişi z = e^{j2πf}">
+    <div class="step-item" data-step-title="Adım 2: Yakınsama Bölgesi |z| >a ve Birim Çember (DTFT) Geçişi z = e^{j2πf}">
       <p>Kausal ve kararlı sistem için tek kutup \(z_{\text{P}} = a\) (\(0 < a < 1\)) olduğundan yakınsama bölgesi:</p>
       \[
       \text{KB: } |z| > a
@@ -4036,7 +4036,7 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık ve Uç Frekans Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık ve Uç Frekans Kontrolü (Plausibilitätsprüfung)</div>
     <p>\(H_a(f) = A\,\dfrac{e^{-j2\pi f} - a}{1 - a\,e^{-j2\pi f}}\) ifadesini üç kritik frekansta deneyelim (örneğin \(a = 0.5\)):<br />
     • <strong>DC (\(f = 0 \implies e^{-j0} = +1\)):</strong> \(H_a(0) = A\,\frac{1 - a}{1 - a} = +A \implies |H_a(0)| = |A|\) ✓ (faz \(0^\circ\))!<br />
     • <strong>Nyquist (\(f = \frac{1}{2} \implies e^{-j\pi} = -1\)):</strong> \(H_a(\frac{1}{2}) = A\,\frac{-1 - a}{1 + a} = -A \implies |H_a(\frac{1}{2})| = |A|\) ✓ (faz \(-180^\circ\))!<br />
@@ -4044,17 +4044,17 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): Kompleks Allpass Kutbunda Ayna \(1/z_{\text{P}}\) Değil \(1/z_{\text{P}}^*\)’dir!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): Kompleks Allpass Kutbunda Ayna \(1/z_{\text{P}}\) Değil \(1/z_{\text{P}}^*\)’dir!</div>
     <p>Aufgabe 4.19’da kutup \(a\) <strong>reel</strong> olduğu için \(a^* = a\) oldu ve ayna sıfır \(1/a\) çıktı. Eğer bir sınav sorusunda kutup <strong>kompleks</strong> \(z_{\text{P}} = r\,e^{j\varphi}\) verilirse, aynı açıdaki ayna sıfır <strong>\(z_{\text{N}} = \dfrac{1}{z_{\text{P}}^*} = \dfrac{1}{r}\,e^{+j\varphi}\)</strong> noktasındadır (aynı yarıçap ışını üzerinde, birim çemberin dışına yansıtılmış!). Ayrıca dikkat: \(z_{\text{P}} = e^{p_{\text{P}} T}\) dönüşümünde Laplace’taki \(-p_{\text{P}}^*\) noktası tam olarak \(e^{-p_{\text{P}}^* T} = 1 / z_{\text{P}}^*\) noktasına eşlenir!</p>
   </div>
 </article>
 
 <!-- ====================================================================== -->
-<!-- KT-17 ÖZGÜN PRATİK KARTI (IIR KASKAD + KAUSALİTE + ALLPASS)            -->
+<!-- KT-17 ÖZGÜN PRATİK KARTI (IIR KASKAD + KAUSALİTE + ALLPASS) -->
 <!-- ====================================================================== -->
 <div class="practice-card" id="kt17-pratik">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik Sorusu KT-17 (Aufgabe 4.16–4.19 — 1’e 1 Sınav Provası)</div>
+    <div class="practice-title">Özgün Pratik Sorusu KT-17 (Aufgabe 4.16–4.19 — 1’e 1 Sınav Provası)</div>
     <span class="badge purple">IIR Reel P=1 Testi • Kausalite Derece Kuralı • Ayrık Allpass Tasarımı</span>
   </div>
   <p>Aufgabe 4.16, 4.17, 4.18 ve 4.19’un sınav çekirdeğini tek seferde pekiştir:<br />
@@ -4063,16 +4063,16 @@ window.KGU_SECTIONS['sec-k-kap4'] = String.raw`
   <strong>c)</strong> Kausal bir 1. derece ayrık <strong>Allpass</strong> filtrenin kutbu \(z_{\text{P}} = -\dfrac{3}{4}\) noktasındadır ve genlik yanıtı \(|H_a(f)| = 1\) olarak normalize edilmiştir. Sıfır noktasını \(z_{\text{N}}\), transfer fonksiyonu \(H(z)\)’yi, yakınsama bölgesini (KB) ve fark denklemini yazınız; \(f = 0\) ile \(f = \frac{1}{2}\) frekanslarında \(|H_a(f)| = 1\) olduğunu doğrulayınız.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">📐 İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara Kontrol Değerleri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değerleri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">(a) 1. çarpanı toplamı \(\frac{5}{6}\), çarpımı \(\frac{1}{6}\) olan iki sayı ile ayır (\(\frac{1}{2}\) ve \(\frac{1}{3}\)!); 2. çarpanda \(z^2 + \frac{1}{4} = 0\) köklerine bak. (b) Pay ve paydadaki en yüksek \(z\) kuvvetlerini parantez dışına çek! (c) Allpass’ta \(z_{\text{N}} = 1/z_{\text{P}}\) ve \(H(z) = \frac{z^{-1} - a}{1 - a z^{-1}}\) formülünde \(a = -\frac{3}{4}\) koy!</div>
   <div class="hint-panel" data-hint-panel="2">(a) Reel \(P = 1\) kaskad ancak 4 kutbun tamamı reel ise mümkündür. (b) Kausalite şartı: \(\deg_z(\text{Pay}) \le \deg_z(\text{Payda})\), yani bölmede pozitif \(z^{+k}\) kalmamalıdır. (c) \(a = -\frac{3}{4}\) için \(H(z) = \frac{z^{-1} + \frac{3}{4}}{1 + \frac{3}{4}z^{-1}}\); içler dışlar çarpımıyla fark denklemini çıkar.</div>
   <div class="hint-panel" data-hint-panel="3">Kontrol değerleri: (a) 1. çarpan \(b_1 = \frac{1}{2},\; b_2 = \frac{1}{3}\) (reel); 2. çarpan kutupları \(\pm j\frac{1}{2}\) (kompleks \(\implies\) 4×reel \(P=1\) mümkün değil!). (b) \(H_A\): kausal değil (\(z^{+1}\) çıkar); \(H_B\): kausal (\(z^{-1}\) çıkar). (c) \(z_{\text{N}} = -\frac{4}{3}\), KB: \(|z| > \frac{3}{4}\), \(H_a(0) = +1\), \(H_a(\frac{1}{2}) = -1\).</div>
 
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster (Pratik KT-17)</summary>
+    <summary>Adım Adım Tam Çözümü Göster (Pratik KT-17)</summary>
     <div class="sol-body">
       <p><strong>a) IIR Reel \(P = 1\) Ayrıştırılabilirlik Testi:</strong></p>
       <ul>

@@ -3,10 +3,10 @@ window.UEBUNG_SECTIONS = window.UEBUNG_SECTIONS || {};
 window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">📘 Kapitel 4A • Aufgabe 4.1 – 4.13</span>
-    <span class="hero-tag">📄 PDF S. 21–23 (Kitap S. 15–17)</span>
-    <span class="hero-tag">✅ Çözüm PDF S. 61–65 (Kitap S. 55–59)</span>
-    <span class="hero-tag">🎯 Soru Tipi 17 – 20 (4 Özgün Pratik)</span>
+    <span class="hero-tag">Kapitel 4A • Aufgabe 4.1 – 4.13</span>
+    <span class="hero-tag">PDF S. 21–23 (Kitap S. 15–17)</span>
+    <span class="hero-tag">✓ Çözüm PDF S. 61–65 (Kitap S. 55–59)</span>
+    <span class="hero-tag">Soru Tipi 17 – 20 (4 Özgün Pratik)</span>
   </div>
   <h1>Kapitel 4A — Abtastung (Örnekleme), Zaman-Ayrık Sinyaller, FIR/IIR &amp; DTFT</h1>
   <p>Sürekli analog dünyadan bilgisayarın anladığı ayrık sayılar dünyasına geçişi sıfır ön bilgiyle kuruyoruz: ideal örneklemenin neden zamanla değişen olduğu, <em>Aliasing</em> (spektral örtüşme) ve sonlu eğimli filtre tasarımı, <em>Treppenkurve</em> (basamak eğrisi) denkleştirmesi, 10 şıklı ayrık rampa dönüşümleri, ayrık konvolüsyon, fark denklemleriyle FIR/IIR blokları ve 9 şıklı <em>Zeitdiskrete Fourier-Transformation</em> (DTFT) ispatları.</p>
@@ -36,14 +36,14 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">🧭 Başlamadan Önce: Sıfır Ön Bilgi Temeli, Kısaltmalar &amp; Semboller</div>
+      <div class="card-title">Başlamadan Önce: Sıfır Ön Bilgi Temeli, Kısaltmalar &amp; Semboller</div>
       <div style="font-size:13px;color:var(--text-muted)">Kapitel 4A boyunca karşılaşacağın her terim, kısaltma ve matematik kuralı ilk kez görüyormuşsun gibi burada tanımlanır.</div>
     </div>
     <span class="page-ref">Hazırlık • Sıfır Ön Bilgi</span>
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🎬 Gündelik Benzetme: Sürekli Video Yerine Fotoğraf Kareleri Çekmek</div>
+    <div class="intuition-title">Gündelik Benzetme: Sürekli Video Yerine Fotoğraf Kareleri Çekmek</div>
     <p>Gerçek hayattaki bir ses dalgası veya elektrik gerilimi \(s(t)\), zamanın her kesirli anında bir değere sahiptir (sonsuz veri). Bir bilgisayar sonsuz veriyi saklayamadığı için her \(T\) saniyede bir "fotoğraf" çeker: \(s(0), s(T), s(2T), \dots\). Bu işleme <span class="de-term" data-tr="Örnekleme — sürekli sinyalin eşit zaman aralıklarıyla anlık değerlerinin alınması">Abtastung</span> denir. Yeterince sık fotoğraf çekersek (Nyquist hızından hızlı), arada kalan tüm anları matematiksel olarak <strong>sıfır kayıpla</strong> geri oluşturabiliriz; çok yavaş çekersek dönen bir araba tekerleğinin filmde geri dönüyormuş gibi görünmesine benzeyen <span class="de-term" data-tr="Spektral örtüşme — yetersiz örnekleme nedeniyle yüksek frekansların sahte düşük frekanslara bürünmesi">Aliasing</span> oluşur!</p>
   </div>
 
@@ -137,9 +137,9 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
       <text x="310" y="43" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">ST 18 • 4.6, 4.7, 4.9</text>
       <text x="310" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">Ayrık Sinyal &amp; Faltung</text>
       <text x="232" y="94" font-size="10.5" fill="var(--text-muted)">• 4.6 (a–j): 10 dönüşüm</text>
-      <text x="232" y="112" font-size="10.5" fill="var(--text-muted)">  s(1−n), s(2n), s(n/2)</text>
+      <text x="232" y="112" font-size="10.5" fill="var(--text-muted)"> s(1−n), s(2n), s(n/2)</text>
       <text x="232" y="130" font-size="10.5" fill="var(--text-muted)">• 4.7: 2 dikdörtgen → yamuk</text>
-      <text x="232" y="148" font-size="10.5" fill="var(--text-muted)">  M₁=2, M₂=5 (tepe 5)</text>
+      <text x="232" y="148" font-size="10.5" fill="var(--text-muted)"> M₁=2, M₂=5 (tepe 5)</text>
       <text x="232" y="166" font-size="10.5" fill="var(--text-muted)">• 4.9: Kaydırma g₁ = g₂</text>
 
       <!-- Box 3: ST 19 -->
@@ -151,7 +151,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
       <text x="434" y="112" font-size="10.5" fill="var(--text-muted)">• 4.10: IIR tersi = FIR!</text>
       <text x="434" y="130" font-size="10.5" fill="var(--text-muted)">• 4.11: 1. derece (1/4)^n ε(n)</text>
       <text x="434" y="148" font-size="10.5" fill="var(--text-muted)">• 4.12: FIR+IIR kaskad</text>
-      <text x="434" y="166" font-size="10.5" fill="var(--text-muted)">  h(n) = 2^n[ε(n)+½ε(n−2)]</text>
+      <text x="434" y="166" font-size="10.5" fill="var(--text-muted)"> h(n) = 2^n[ε(n)+½ε(n−2)]</text>
 
       <!-- Box 4: ST 20 -->
       <rect x="626" y="24" width="176" height="164" rx="10" fill="var(--surface)" stroke="var(--accent-green)" stroke-width="2" />
@@ -172,7 +172,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
 <!-- SORU TİPİ 17: AUFGABE 4.1 – 4.5 -->
 <!-- ====================================================================== -->
 <div class="rezept-box">
-  <div class="rezept-title">🧪 SORU TİPİ 17 (Aufgabe 4.1 – 4.5) — Çözüm Tarifi (Rezept): İdeal Örnekleme, Aliasing, Sonlu Eğimli Filtre &amp; ZOH</div>
+  <div class="rezept-title">SORU TİPİ 17 (Aufgabe 4.1 – 4.5) — Çözüm Tarifi (Rezept): İdeal Örnekleme, Aliasing, Sonlu Eğimli Filtre &amp; ZOH</div>
   <p><strong>Sınavda nasıl tanırsın?</strong> Soruda \(s_{\mathrm{a}}(t) = s(t)\cdot \sum \delta(t-nT)\), örnekleme hızı \(r = 1/T\), Nyquist hızı \(r_{\mathrm{N}} = 2f_{\mathrm{g}}\), yeniden oluşturma filtresi \(H_{\mathrm{Rek}}(f)\) veya basamak eğrisi (<span class="de-term" data-tr="Basamak eğrisi — Sıfırıncı Derece Tutucu (ZOH) çıkışı">Treppenkurve</span>) \(s_{\mathrm{Tre}}(t)\) geçiyorsa bu tarif uygulanır:</p>
   <ol>
     <li><strong>Temel Spektrumu Bul:</strong> Önce örneklenmemiş sinyalin \(S(f)\) spektrumunu ve en yüksek frekansı \(f_{\mathrm{g}}\)'yi yaz.</li>
@@ -196,7 +196,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: Sabit Saatle Çalışan Fotoğraf Makinesi</div>
+    <div class="intuition-title">Sıfırdan Sezgi: Sabit Saatle Çalışan Fotoğraf Makinesi</div>
     <p>Sistemin girişi \(s(t)\), saniye başı tam \(t = 0, T, 2T, \dots\) anlarında açılan bir kamera deklanşörüyle çarpılıyor. İki sinyali toplayıp fotoğrafını çekersen, toplamın fotoğrafı ayrı fotoğrafların toplamıdır (doğrusallık). Ama bir sinyali yarım periyot (\(T/2\)) kaydırırsan, kamera <strong>hâlâ eski saatte</strong> (\(t=nT\)) fotoğraf çeker; yani sinyalin bambaşka noktalarını yakalar! Çıkış sadece kaymamış, içerik olarak değişmiştir.</p>
   </div>
 
@@ -289,11 +289,11 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>Zamanla değişmez olmayan bir sistemin tek bir transfer fonksiyonu \(H(f)\) olamaz; girişteki tek bir frekans \(f_0\), çıkışta yeni frekanslar (\(f_0 \pm nr\)) üretebilir! Gerçekten de örnekleme yeni spektral kopyalar oluşturur — bu da LTI olmamasının doğal sonucudur.</p>
   </div>
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): "Periyodik Zamanla Değişmez" Tuzağı!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): "Periyodik Zamanla Değişmez"Tuzağı!</div>
     <p>Sınavda bazı öğrenciler \(t_0 = T\) için \(m(t - T) = m(t)\) olduğunu görüp "zamanla değişmez" yazar — <strong>YANLIŞ!</strong> Zamanla değişmezlik, <em>her</em> reel \(t_0 \in \mathbb{R}\) için geçerli olmalıdır. Yalnızca \(t_0 = kT\) için tutması yetmez.</p>
   </div>
 </article>
@@ -393,7 +393,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
 
       <!-- PANEL 1: r1 = 3/4 F (center x=390, scale: 1F = 150px => 0.25F = 37.5px, 1.2F = 180px, 1.5F = 225px) -->
       <rect x="8" y="44" width="764" height="128" rx="9" fill="var(--surface-alt)" stroke="var(--border)" />
-      <text x="22" y="64" font-size="12" font-weight="800" fill="var(--text)">1) r₁ = (3/4)F = 0.75F   |   Ağırlık = (3/8)F   |   3 Çift İçeride: ±F/4, ±F/2, ±F</text>
+      <text x="22" y="64" font-size="12" font-weight="800" fill="var(--text)">1) r₁ = (3/4)F = 0.75F | Ağırlık = (3/8)F | 3 Çift İçeride: ±F/4, ±F/2, ±F</text>
       <!-- Lowpass box [-1.2F, +1.2F] = [210, 570] -->
       <rect x="210" y="74" width="360" height="68" fill="var(--accent-green-bg)" fill-opacity="0.55" stroke="var(--accent-green)" stroke-width="1.8" stroke-dasharray="5,3" />
       <line x1="70" y1="142" x2="710" y2="142" stroke="var(--text-muted)" stroke-width="1.4" />
@@ -427,7 +427,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
 
       <!-- PANEL 2: r2 = 5/4 F -->
       <rect x="8" y="180" width="764" height="128" rx="9" fill="var(--surface-alt)" stroke="var(--border)" />
-      <text x="22" y="200" font-size="12" font-weight="800" fill="var(--text)">2) r₂ = (5/4)F = 1.25F   |   Ağırlık = (5/8)F   |   2 Çift İçeride: ±F/4, ±F</text>
+      <text x="22" y="200" font-size="12" font-weight="800" fill="var(--text)">2) r₂ = (5/4)F = 1.25F | Ağırlık = (5/8)F | 2 Çift İçeride: ±F/4, ±F</text>
       <rect x="210" y="210" width="360" height="68" fill="var(--accent-green-bg)" fill-opacity="0.55" stroke="var(--accent-green)" stroke-width="1.8" stroke-dasharray="5,3" />
       <line x1="70" y1="278" x2="710" y2="278" stroke="var(--text-muted)" stroke-width="1.4" />
       <polygon points="714,278 706,274 706,282" fill="var(--text-muted)" />
@@ -452,7 +452,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
 
       <!-- PANEL 3: r3 = 9/4 F -->
       <rect x="8" y="316" width="764" height="128" rx="9" fill="var(--surface-alt)" stroke="var(--border)" />
-      <text x="22" y="336" font-size="12" font-weight="800" fill="var(--accent-green)">3) r₃ = (9/4)F = 2.25F   |   Ağırlık = (9/8)F   |   Yalnızca ±F İçeride → HATASIZ REKONSTRÜKSİYON!</text>
+      <text x="22" y="336" font-size="12" font-weight="800" fill="var(--accent-green)">3) r₃ = (9/4)F = 2.25F | Ağırlık = (9/8)F | Yalnızca ±F İçeride → HATASIZ REKONSTRÜKSİYON!</text>
       <rect x="210" y="346" width="360" height="68" fill="var(--accent-green-bg)" fill-opacity="0.55" stroke="var(--accent-green)" stroke-width="1.8" stroke-dasharray="5,3" />
       <line x1="70" y1="414" x2="710" y2="414" stroke="var(--text-muted)" stroke-width="1.4" />
       <polygon points="714,414 706,410 706,418" fill="var(--text-muted)" />
@@ -475,11 +475,11 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>\(r_1 &lt; r_2 &lt; r_3\) hızı arttıkça kopyalar birbirinden uzaklaşır: önce 2 alias çifti (\(\pm F/4, \pm F/2\)), sonra 1 alias çifti (\(\pm F/4\)), sonunda \(r_3 = 2.25F &gt; 2.2F\) ile 0 alias kalır! Ayrıca \(r_3 = 2.25F\) değerinin c) şıkkında bulduğumuz \(r &gt; 2.2F\) sınırını kıl payı aşması iki şıkkın kendi kendini doğruladığını gösterir.</p>
   </div>
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): \(r &gt; 2F\) Yazıp Geçme!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): \(r &gt; 2F\) Yazıp Geçme!</div>
     <p>Nyquist teoremi \(r &gt; 2F\) der ama bu yalnızca <strong>kesim frekansı tam \(f_{\mathrm{g}} = F\)</strong> seçilen ideal filtre için geçerlidir! Filtre \(f_{\mathrm{g}} = 1.2F\) olarak sabit verildiyse mutlaka \(r - F &gt; f_{\mathrm{g}} \implies r &gt; 2.2F\) eşitsizliğini kur!</p>
   </div>
 </article>
@@ -572,7 +572,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>Filtre ideal olmaya yaklaşırsa (\(f_2 \to f_1 = f_{\mathrm{g}}\)), bulduğumuz \(r_{\min} = f_2 + f_{\mathrm{g}}\) formülü \(r_{\min} \to 2f_{\mathrm{g}} = r_{\mathrm{N}}\) limitine iner! Gerçek ses CD'lerinin \(f_{\mathrm{g}} = 20\,\mathrm{kHz}\) için \(40\,\mathrm{kHz}\) yerine \(r = 44.1\,\mathrm{kHz}\) kullanması tam da bu \(f_2 = 24.1\,\mathrm{kHz}\) geçiş bandını yaratmak içindir.</p>
   </div>
 </article>
@@ -591,7 +591,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: Tam Sıfır Noktalarına Denk Gelen Örnekler!</div>
+    <div class="intuition-title">Sıfırdan Sezgi: Tam Sıfır Noktalarına Denk Gelen Örnekler!</div>
     <p>\(\operatorname{si}(2\pi f_{\mathrm{g}} t)\) fonksiyonunun sıfırları \(t = \pm\frac{1}{2f_{\mathrm{g}}}, \pm\frac{2}{2f_{\mathrm{g}}}, \dots\) anlarındadır. Eğer tam \(T_1 = \frac{1}{2f_{\mathrm{g}}}\) aralıkla örneklersen, \(n=0\) dışındaki <strong>tüm</strong> örnekler sıfır geçişlerine basar — yani örneklenmiş sinyal tek bir Dirac darbesine indirgenir! Hızı iki katına çıkarırsan (\(T_2 = \frac{1}{4f_{\mathrm{g}}}\)) aradaki tepelerden de örnek toplarsın ve artık tek değil sonsuz \(\operatorname{si}\)-eğrisinin toplamı orijinal eğriyi örer.</p>
   </div>
 
@@ -679,7 +679,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>Her iki durumda da çıkışta <strong>birebir aynı</strong> \(s(t) = 2f_{\mathrm{g}}\operatorname{si}(2\pi f_{\mathrm{g}} t)\) elde edilir! Çünkü her iki hızda da (\(2f_{\mathrm{g}}\) ve \(4f_{\mathrm{g}}\)) örnekleme teoremi sağlanır; \(4f_{\mathrm{g}}\)'deki yüksek genlik (\(4f_{\mathrm{g}}\)), yeniden oluşturma filtresinin \(\frac{1}{4f_{\mathrm{g}}}\) kazancıyla çarpılıp tam \(1\)'e dengelenir.</p>
   </div>
 </article>
@@ -698,7 +698,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: Sayısal-Analog Çeviricinin (DAC) "Merdiven" Kusurunu Nasıl Düzeltiriz?</div>
+    <div class="intuition-title">Sıfırdan Sezgi: Sayısal-Analog Çeviricinin (DAC) "Merdiven"Kusurunu Nasıl Düzeltiriz?</div>
     <p>Gerçek bir DAC (Sayısal-Analog Çevirici) sonsuz dar Dirac darbeleri üretemez; bunun yerine her yeni örnek gelene kadar voltajı \(T\) boyunca sabit tutarak merdiven biçimli bir <strong>ZOH (Zero-Order Hold)</strong> basamak eğrisi çıkarır. Bu basamaklama, yüksek frekansları \(\operatorname{si}(\pi f T)\) eğrisiyle biraz bastırır (kenarda \(2/\pi \approx 0.637\)'ye düşer). Bunu düzeltmek için taban bantta \(\frac{1}{\operatorname{si}(\pi f T)}\) kazancıyla telafi eden bir <span class="de-term" data-tr="Denkleştirici filtre — frekans çökmesini tersine çevirip düzleştiren filtre">Entzerrungsfilter</span> gerekir — ve c) şıkkında bu karmaşık eğriyi basit bir geri besleme döngüsüyle kurmanın dahiyane yolunu ispatlıyoruz!</p>
   </div>
 
@@ -818,17 +818,17 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
       <!-- Return wire to summer bottom -->
       <polyline points="626,162 614,162 614,113" fill="none" stroke="var(--text)" stroke-width="2" />
       <polygon points="614,107 610,115 618,115" fill="var(--text)" />
-      <text x="571" y="204" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-muted)">H_R(f) = 1 − si(πfT)   ●─∘   h_R(t) = δ(t) − (1/T) rect(t/T)</text>
+      <text x="571" y="204" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-muted)">H_R(f) = 1 − si(πfT) ●─∘ h_R(t) = δ(t) − (1/T) rect(t/T)</text>
     </svg>
     <div class="diagram-caption">Şekil 5 (Aufgabe 4.5): Sol grafikte \(\operatorname{si}(\pi f T)\) düşüşü ve \(1/\operatorname{si}(\pi f T)\) telafisi; sağda ise bu denkleştirmeyi gerçekleştiren pozitif geri besleme döngüsü.</div>
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>DC'de (\(f=0\)) \(\operatorname{si}(0)=1 \implies H_{\mathrm{R}}(0)=0\) (geri besleme yok, kazanç \(1\)). Geçirme bandı kenarı \(f=f_{\mathrm{g}}=\frac{1}{2T}\)'de \(H_{\mathrm{R}}(f_{\mathrm{g}}) = 1 - \frac{2}{\pi} \approx 0.363 &lt; 1\) olduğundan döngü kazancı daima \(1\)'den küçüktür ve pozitif geri besleme <strong>kararlı</strong> kalır: \(\frac{1}{1 - 0.363} \approx 1.571 = \frac{\pi}{2}\)!</p>
   </div>
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): Geri Besleme İşaretine Dikkat!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): Geri Besleme İşaretine Dikkat!</div>
     <p>Kontrol mühendisliğinde alışkanlıkla \(\frac{1}{1 + H_{\mathrm{R}}(f)}\) yazma! Şekildeki toplayıcıda <strong>eksi işareti yok</strong>, pozitif geri besleme (<code>+</code>) var; bu yüzden formül \(\frac{1}{1 - H_{\mathrm{R}}(f)}\) olur! Ayrıca \(\operatorname{si}(\pi f T)\)'nin ters FT'sinde \(\frac{1}{T}\) çarpanını unutma.</p>
   </div>
 </article>
@@ -836,7 +836,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
 <!-- ÖZGÜN PRATİK SORUSU 17 -->
 <div class="practice-card" id="st17-pratik">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik Sorusu 17 (Soru Tipi 17 — 1'e 1 Sınav Provası)</div>
+    <div class="practice-title">Özgün Pratik Sorusu 17 (Soru Tipi 17 — 1'e 1 Sınav Provası)</div>
     <span class="badge purple">Örnekleme • Sonlu Eğimli TP • ZOH</span>
   </div>
   <p><strong>a)</strong> \(s(t) = \cos(2\pi F t)\) (\(F = 10\,\mathrm{kHz}\)) sinyali \(r = \frac{7}{4}F = 17.5\,\mathrm{kHz}\) hızıyla ideal olarak örneklenip kesim frekansı \(f_{\mathrm{g}} = 1.1 F = 11\,\mathrm{kHz}\) (kazanç \(1\)) olan ideal bir alçak geçiren filtreden geçiriliyor. Çıkış sinyali \(g(t)\)'yi ve hatasız yeniden oluşturma için gereken minimum \(r_{\min}\) hızını bulunuz.<br />
@@ -844,16 +844,16 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   <strong>c)</strong> ZOH basamak eğrisi uygulandığında \(f = \frac{1}{4T}\) frekansında \(\operatorname{si}(\pi f T)\) sönümlemesini ve Aufgabe 4.5(c)'deki geri besleme filtresi \(H_{\mathrm{R}}\!\left(\frac{1}{4T}\right)\) değerini hesaplayınız.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">📐 İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara Kontrol Değerleri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değerleri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">(a) \(n=0, \pm 1, \pm 2\) için \(nr \pm F\) konumlarını hesapla ve hangilerinin \([-1.1F, +1.1F]\) içine düştüğünü işaretle. (b) İlk spektral kopyanın sol kenarı \(r - f_{\mathrm{g}}\) en az \(f_2\) olmalıdır.</div>
   <div class="hint-panel" data-hint-panel="2">(a) \(S_{\mathrm{a}}(f) = \frac{1}{2T}\sum [\delta(f-(nr-F))+\delta(f-(nr+F))]\) ve alias sınır koşulu \(r - F &gt; f_{\mathrm{g}}\). (b) \(r_{\min} = f_2 + f_{\mathrm{g}}\). (c) \(\operatorname{si}(x) = \frac{\sin x}{x}\) ve \(H_{\mathrm{R}}(f) = 1 - \operatorname{si}(\pi f T)\).</div>
   <div class="hint-panel" data-hint-panel="3">Kontrol değerleri: (a) \(r_1 - F = +0.75F\) içeride, \(r_{\min} &gt; 21\,\mathrm{kHz}\). (b) \(r_{\min} = 15\,\mathrm{kHz}\). (c) \(\operatorname{si}(\pi/4) = \frac{2\sqrt{2}}{\pi} \approx 0.9003\).</div>
 
   <details class="sol-box">
-    <summary>✅ Adım Adım Tam Çözümü Göster (Pratik 17)</summary>
+    <summary>✓ Adım Adım Tam Çözümü Göster (Pratik 17)</summary>
     <div class="sol-body">
       <p><strong>a)</strong> \(r = 1.75F\) için darbe konumları (\(nr \pm F\)):</p>
       <ul>
@@ -878,7 +878,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
 <!-- SORU TİPİ 18: AUFGABE 4.6 (a-j), 4.7, 4.9 -->
 <!-- ====================================================================== -->
 <div class="rezept-box">
-  <div class="rezept-title">🧪 SORU TİPİ 18 (Aufgabe 4.6 a–j, 4.7, 4.9) — Çözüm Tarifi (Rezept): Zaman-Ayrık Sinyal Dönüşümleri &amp; Ayrık Konvolüsyon</div>
+  <div class="rezept-title">SORU TİPİ 18 (Aufgabe 4.6 a–j, 4.7, 4.9) — Çözüm Tarifi (Rezept): Zaman-Ayrık Sinyal Dönüşümleri &amp; Ayrık Konvolüsyon</div>
   <p><strong>Sınavda nasıl tanırsın?</strong> Ayrık diziler \(s(n)\), \(\varepsilon(n)\), \(\delta(n)\) üzerinde kaydırma/yansıtma/dezimation/genişletme/fark/akümülasyon çizimi veya \(g(n) = s_1(n) * s_2(n)\) ayrık konvolüsyonu isteniyorsa şu tarifi uygula:</p>
   <ol>
     <li><strong>Değer Tablosu Çıkar (Asla Ezbere Çizme!):</strong> Önce özgün dizinin sıfırdan farklı olduğu indeksleri tablo hâlinde yaz: örneğin \(s(1)=1, s(2)=2, s(3)=3, s(4)=4\).</li>
@@ -1217,11 +1217,11 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>i) şıkkının tüm değerlerini toplarsak \(1 + 1 + 1 + 1 + (-4) = 0\) çıkar! Çünkü sonlu bir sinyalin geriye farklarının toplamı (teleskop toplamı) daima başlangıç ve bitiş sıfır olduğu için \(0\) olmalıdır.</p>
   </div>
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): En Sık Puan Kaybedilen 3 Şık</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): En Sık Puan Kaybedilen 3 Şık</div>
     <p>1) <strong>d) \(s(1-n)\):</strong> Sola değil <em>sağa</em> 1 birim kaydır! 2) <strong>h) Akümülasyon:</strong> \(n \ge 5\)'te sıfıra düşmez, 10 değerinde sonsuza dek kalır! 3) <strong>i) Ayrık Fark:</strong> \(n=5\)'teki \(0 - 4 = -4\) düşüş darbesini asla unutma!</p>
   </div>
 </article>
@@ -1355,7 +1355,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>1) <strong>Uzunluk kontrolü:</strong> \(L_g = L_1 + L_2 - 1 = 5 + 11 - 1 = 15\) örnek (\(-7\)'den \(+7\)'ye tam 15 tam sayı ✓).<br />
     2) <strong>Toplam kuralı (Summensatz):</strong> \(\left(\sum s_1\right)\cdot\left(\sum s_2\right) = 5 \cdot 11 = 55\). Yamuğun tüm değerlerinin toplamı: \(2\cdot(1+2+3+4) + 7\cdot 5 = 20 + 35 = 55\) ✓!</p>
   </div>
@@ -1442,7 +1442,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>Toplam kuralı: \(\sum s(n) = 1 + 2 - 1 = 2\), \(\sum h(n+2) = 2 + 2 = 4 \implies\) beklenen toplam \(2 \cdot 4 = 8\). Bulduğumuz \(g_1(n)\) toplamı: \(2 + 4 + 2 + 2 + 0 + (-2) = 8\) ✓! En sol indeks: \(0 + (-3) = -3\); en sağ indeks: \(3 + (-1) = +2\) ✓!</p>
   </div>
 </article>
@@ -1450,7 +1450,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
 <!-- ÖZGÜN PRATİK SORUSU 18 -->
 <div class="practice-card" id="st18-pratik">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik Sorusu 18 (Soru Tipi 18 — 1'e 1 Sınav Provası)</div>
+    <div class="practice-title">Özgün Pratik Sorusu 18 (Soru Tipi 18 — 1'e 1 Sınav Provası)</div>
     <span class="badge purple">Ayrık Dönüşümler • Ayrık Konvolüsyon</span>
   </div>
   <p><strong>a)</strong> \(x(n) = (4 - n)\,[\varepsilon(n) - \varepsilon(n - 4)]\) dizisi için şu dört dizinin sıfırdan farklı tüm değerlerini bulunuz:<br />
@@ -1458,16 +1458,16 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   <strong>b)</strong> \(s(n) = 2\delta(n) - \delta(n - 1) + \delta(n - 2)\) ve \(h(n) = \delta(n + 1) + 3\delta(n)\) için \(g(n) = s(n - 1) * h(n)\) dizisini hesaplayıp toplam kuralıyla doğrulayınız.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">📐 İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara Kontrol Değerleri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değerleri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">(a) Önce \(\varepsilon(n) - \varepsilon(n - 4)\) penceresinin \(n \in \{0, 1, 2, 3\}\) üzerinde \(1\) olduğunu belirle. (b) Önce \(s(n - 1)\) ifadesindeki tüm indeksleri 1 sağa kaydır: \(2\delta(n-1) - \delta(n-2) + \delta(n-3)\).</div>
   <div class="hint-panel" data-hint-panel="2">(a)(ii) \(2 - n \in \{0,1,2,3\}\) şartını çözen \(n\) tam sayılarını bul. (a)(iv) \(n = 0\) (yükselen kenar) ve \(n = 4\) (düşen kenar) değerlerini unutma! (b) \(\delta(n-a)*\delta(n-b) = \delta(n-a-b)\) dağılma kuralını uygula.</div>
   <div class="hint-panel" data-hint-panel="3">Ara kontroller: (a)(iii) \(x(2n)\) yalnızca \(n=0, 1\)'de sıfırdan farklıdır. (a)(iv) \(\sum d(n) = 0\) çıkmalıdır! (b) \(\sum g(n) = (2-1+1)\cdot(1+3) = 8\).</div>
 
   <details class="sol-box">
-    <summary>✅ Adım Adım Tam Çözümü Göster (Pratik 18)</summary>
+    <summary>✓ Adım Adım Tam Çözümü Göster (Pratik 18)</summary>
     <div class="sol-body">
       <p><strong>a)(i) \(x(n)\):</strong> Pencere \(n \in \{0,1,2,3\}\) için \(1\): \(x(0)=4,\; x(1)=3,\; x(2)=2,\; x(3)=1\) (diğer tüm \(n\)'lerde \(0\)).</p>
       <p><strong>a)(ii) \(x(2 - n)\):</strong> \(2 - n \in \{0,1,2,3\} \iff n \in \{2, 1, 0, -1\}\):</p>
@@ -1501,7 +1501,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
 <!-- SORU TİPİ 19: AUFGABE 4.8, 4.10, 4.11, 4.12 -->
 <!-- ====================================================================== -->
 <div class="rezept-box">
-  <div class="rezept-title">🧪 SORU TİPİ 19 (Aufgabe 4.8, 4.10, 4.11, 4.12) — Çözüm Tarifi (Rezept): Fark Denklemleri, FIR/IIR Blok Şemaları &amp; Ters Filtre</div>
+  <div class="rezept-title">SORU TİPİ 19 (Aufgabe 4.8, 4.10, 4.11, 4.12) — Çözüm Tarifi (Rezept): Fark Denklemleri, FIR/IIR Blok Şemaları &amp; Ters Filtre</div>
   <p><strong>Sınavda nasıl tanırsın?</strong> Blok şemada \(\delta(n-1)\) gecikme kutuları, fark denklemi (<span class="de-term" data-tr="Fark denklemi">Differenzengleichung</span>), \(h(n)*h_1(n)=\delta(n)\) ters filtre (<span class="de-term" data-tr="Evrişim tersi sistem">faltungsinverses System</span>) veya <span class="de-term" data-tr="Genlik kararlılığı (BIBO)">Amplitudenstabilität</span> soruluyorsa şu 5 adımı izle:</p>
   <ol>
     <li><strong>Blok Şemadan Fark Denklemini Oku:</strong> Çıkış \(g(n)\)'yi yalnız bırak. \(\delta(n-1)\) kutusundan geçen her sinyal \(1\) adım gecikir (\(x(n) \to x(n-1)\)).</li>
@@ -1635,11 +1635,11 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>Sınırlı bir giriş olan birim basamak \(\varepsilon(n)\) (her yerde \(\le 1\)) verildiğinde çıkış \(g(n) = n\varepsilon(n) \to \infty\) olarak sınırsız büyüyor! Bu da \(\sum |h(n)| = \sum_{n=1}^{\infty} 1 = \infty\) olduğundan sistemin BIBO-kararsız oluşuyla birebir örtüşür.</p>
   </div>
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): \(\varepsilon(n)\) vs. \(\varepsilon(n-1)\) Farkı!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): \(\varepsilon(n)\) vs. \(\varepsilon(n-1)\) Farkı!</div>
     <p>Standart akümülatörde gecikme yalnızca geri besleme kolundadır (\(g(n) = s(n) + g(n-1) \implies h(n) = \varepsilon(n)\)). Aufgabe 4.8'de ise gecikme ileri koldadır — \(h(0) = 0\) çıktığı için impuls cevabı <strong>\(\varepsilon(n-1)\)</strong> olur!</p>
   </div>
 </article>
@@ -1758,7 +1758,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>DC kazancı kontrolü: IIR filtresinin DC kazancı \(\sum h(n) = \frac{5}{4}\); ters FIR filtresinin DC kazancı \(\sum h_1(n) = 1 - \frac{1}{5} = \frac{4}{5}\). Çarpımları \(\frac{5}{4} \cdot \frac{4}{5} = 1 = \sum \delta(n)\) — kusursuz terslik!</p>
   </div>
 </article>
@@ -1800,7 +1800,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>Denklemde yerine koyalım: \(h(n) - \frac{1}{4}h(n-1) = \left(\frac{1}{4}\right)^n[\delta(n)+\varepsilon(n-1)] - \frac{1}{4}\left(\frac{1}{4}\right)^{n-1}\varepsilon(n-1) = \delta(n)\) ✓! Ayrıca \(\sum_{n=0}^{\infty}|h(n)| = \frac{1}{1 - 1/4} = \frac{4}{3} &lt; \infty \implies\) BIBO-kararlı.</p>
   </div>
 </article>
@@ -1948,7 +1948,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): \(2 \cdot 2^{n-2}\) Sadeleştirmesini Yanlış Yapma!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): \(2 \cdot 2^{n-2}\) Sadeleştirmesini Yanlış Yapma!</div>
     <p>\(\delta(n-2) * 2^n\varepsilon(n) = 2^{n-2}\varepsilon(n-2)\) ifadesi, önündeki \(2\) katsayısıyla çarpılınca \(2^{n-1}\varepsilon(n-2) = \frac{1}{2}\cdot 2^n\varepsilon(n-2)\) olur! Üstteki \(-2\) kaymasını unutarak \(2^n[\varepsilon(n)+2\varepsilon(n-2)]\) yazmak en yaygın sınav hatasıdır — her zaman \(h(2)=6\) özyineleme kontrolüyle yakala!</p>
   </div>
 </article>
@@ -1956,7 +1956,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
 <!-- ÖZGÜN PRATİK SORUSU 19 -->
 <div class="practice-card" id="st19-pratik">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik Sorusu 19 (Soru Tipi 19 — 1'e 1 Sınav Provası)</div>
+    <div class="practice-title">Özgün Pratik Sorusu 19 (Soru Tipi 19 — 1'e 1 Sınav Provası)</div>
     <span class="badge purple">FIR+IIR Fark Denklemi • BIBO • Ters Filtre</span>
   </div>
   <p>Nedensel bir LSI sistemi şu fark denklemiyle tanımlanmaktadır:</p>
@@ -1966,16 +1966,16 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   <strong>c)</strong> Yalnızca IIR parçasının (\(h_{\mathrm{IIR}}(n) = \left(-\frac{1}{3}\right)^n \varepsilon(n)\)) evrişim tersi sistemi \(h_{\mathrm{inv}}(n)\) nedir?</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">📐 İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara Kontrol Değerleri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değerleri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">Önce \(g(n)\)'yi yalnız bırak: \(g(n) = s(n) - 3s(n-1) - \frac{1}{3}g(n-1)\). Geri besleme katsayısının <strong>negatif</strong> (\(b = -\frac{1}{3}\)) olduğuna dikkat et!</div>
   <div class="hint-panel" data-hint-panel="2">\(h_1(n) = \delta(n) - 3\delta(n-1)\) ve \(h_2(n) = \left(-\frac{1}{3}\right)^n \varepsilon(n)\) yazıp \(h = h_1 * h_2\) al. \(\left(-\frac{1}{3}\right)^{n-1} = -3\left(-\frac{1}{3}\right)^n\) özdeşliğini kullan!</div>
   <div class="hint-panel" data-hint-panel="3">Ara kontrol: \(h(0) = 1\), \(h(1) = -\frac{10}{3}\), \(h(2) = +\frac{10}{9}\). Mutlak değer toplamı \(\sum_{n=0}^{\infty}|h(n)| = 6 &lt; \infty\)!</div>
 
   <details class="sol-box">
-    <summary>✅ Adım Adım Tam Çözümü Göster (Pratik 19)</summary>
+    <summary>✓ Adım Adım Tam Çözümü Göster (Pratik 19)</summary>
     <div class="sol-body">
       <p><strong>a)</strong> \(g(n) = \underbrace{s(n) - 3s(n-1)}_{\text{FIR}} \underbrace{- \frac{1}{3}g(n-1)}_{\text{IIR}}\). Dolayısıyla \(h_1(n) = \delta(n) - 3\delta(n-1)\) ve \(h_2(n) = \left(-\frac{1}{3}\right)^n \varepsilon(n)\).</p>
       \[
@@ -1997,7 +1997,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
 <!-- SORU TİPİ 20: AUFGABE 4.13 (a-i) -->
 <!-- ====================================================================== -->
 <div class="rezept-box">
-  <div class="rezept-title">🧪 SORU TİPİ 20 (Aufgabe 4.13 a–i) — Çözüm Tarifi (Rezept): Zeitdiskrete Fourier-Transformation (DTFT) &amp; Özellikleri</div>
+  <div class="rezept-title">SORU TİPİ 20 (Aufgabe 4.13 a–i) — Çözüm Tarifi (Rezept): Zeitdiskrete Fourier-Transformation (DTFT) &amp; Özellikleri</div>
   <p><strong>Sınavda nasıl tanırsın?</strong> Zaman-ayrık bir dizinin \(S_{\mathrm{a}}(f)\) spektrumu (\(T=1\) normalize frekansla, periyot \(1\)) istendiğinde şu 4 adımı izle:</p>
   <ol>
     <li><strong>Tanım Denklemini Yaz (Gl. 4.38):</strong> \(S_{\mathrm{a}}(f) = \sum_{n=-\infty}^{\infty} s(n)\,e^{-j2\pi f n}\).</li>
@@ -2210,12 +2210,12 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık Kontrolü (Plausibilitätsprüfung)</div>
     <p>1) Tüm 9 DTFT sonucu daima <strong>1-periyodiktir</strong> (\(S_{\mathrm{a}}(f + 1) = S_{\mathrm{a}}(f)\)), çünkü \(e^{-j2\pi(f+1)n} = e^{-j2\pi f n}\cdot e^{-j2\pi n} = e^{-j2\pi f n}\)!<br />
     2) 4.13(e)'de \(a = 0\) koyarsak \(s(n) = \delta(n)\) ve formül \(\frac{1-0}{1+0-0} = 1\) verir ✓! \(f=0.5\)'te \(\cos(\pi)=-1 \implies \frac{1-a^2}{(1+a)^2} = \frac{1-a}{1+a}\), ki bu da \(1 + 2\sum_{k=1}^\infty (-a)^k\) almaşık serisine birebir eşittir ✓!</p>
   </div>
   <div class="trap-box">
-    <div class="trap-title">⚠️ Sınav Tuzağı (Klausur-Tipp): İki Klasik DTFT Hatası!</div>
+    <div class="trap-title">Sınav Tuzağı (Klausur-Tipp): İki Klasik DTFT Hatası!</div>
     <p>1) <strong>4.13(e)'de \(n=0\)'ı iki kez sayma!</strong> \(\frac{1}{1-a e^{-j2\pi f}} + \frac{1}{1-a e^{j2\pi f}}\) yazarsan \(n=0\) terimi 2 kez eklenir ve pay \(2 - 2a\cos(2\pi f)\) çıkar — mutlaka \(1\) çıkar (yani ikinci toplamı \(k=1\)'den başlat)!<br />
     2) <strong>4.13(h)'de eksi-artı tuzağı:</strong> \(\frac{1}{-j2\pi} = \mathbf{+}\frac{j}{2\pi}\) olur, eksi değil!</p>
   </div>
@@ -2224,7 +2224,7 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
 <!-- ÖZGÜN PRATİK SORUSU 20 -->
 <div class="practice-card" id="st20-pratik">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik Sorusu 20 (Soru Tipi 20 — 1'e 1 Sınav Provası)</div>
+    <div class="practice-title">Özgün Pratik Sorusu 20 (Soru Tipi 20 — 1'e 1 Sınav Provası)</div>
     <span class="badge purple">DTFT • Çift Taraflı Üstel • Frekansta Türev</span>
   </div>
   <p>Aşağıdaki üç zaman-ayrık dizinin DTFT'sini \(S_{\mathrm{a}}(f) = \sum_{n=-\infty}^{\infty} s(n)\,e^{-j2\pi f n}\) adım adım hesaplayınız ve her sonucu \(f=0\) noktasında kontrol ediniz:<br />
@@ -2233,16 +2233,16 @@ window.UEBUNG_SECTIONS['sec-u-kap4a'] = String.raw`
   <strong>c)</strong> \(s_3(n) = n\cdot \left(\frac{1}{2}\right)^n \varepsilon(n)\) (4.13(h) frekansta türev özelliğini kullanarak!)</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">📐 İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara Kontrol Değerleri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değerleri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">(a) Her \(\delta(n-n_0)\) terimini \(e^{-j2\pi f n_0}\) yap ve \(e^{+j2\pi f}+e^{-j2\pi f}=2\cos(2\pi f)\) ile topla. (b) 4.13(e) sonucuna \(a = \frac{1}{3}\) koy ve pay-paydayı \(9\) ile genişlet. (c) Önce \(x(n)=(1/2)^n\varepsilon(n)\) için \(X_{\mathrm{a}}(f)\)'yi yaz, sonra \(f\)'ye göre zincir kuralıyla türevini al!</div>
   <div class="hint-panel" data-hint-panel="2">(c) İçin \(X_{\mathrm{a}}(f) = \left(1 - \frac{1}{2}e^{-j2\pi f}\right)^{-1}\) yazıp \(\frac{\mathrm{d}}{\mathrm{d}f}\big(u^{-1}\big) = -u^{-2}\cdot u'\) uygula; ardından sonucu \(\frac{j}{2\pi}\) ile çarp (\(j\cdot(-j) = +1\))!</div>
   <div class="hint-panel" data-hint-panel="3">Kontrol değerleri (\(f=0\)): (a) \(S_{1,\mathrm{a}}(0) = 4\), (b) \(S_{2,\mathrm{a}}(0) = 2\), (c) \(S_{3,\mathrm{a}}(0) = 2\) (ve \(f=0.5\)'te \(S_{3,\mathrm{a}}(0.5) = -\frac{2}{9}\)).</div>
 
   <details class="sol-box">
-    <summary>✅ Adım Adım Tam Çözümü Göster (Pratik 20)</summary>
+    <summary>✓ Adım Adım Tam Çözümü Göster (Pratik 20)</summary>
     <div class="sol-body">
       <p><strong>a)</strong> \(S_{1,\mathrm{a}}(f) = 3e^{+j2\pi f} - 2e^{0} + 3e^{-j2\pi f} = 3(e^{+j2\pi f}+e^{-j2\pi f}) - 2 = 6\cos(2\pi f) - 2\).<br />
       <em>Kontrol (\(f=0\)):</em> \(6(1) - 2 = 4 = 3 - 2 + 3\) ✓!</p>

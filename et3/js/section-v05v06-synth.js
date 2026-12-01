@@ -6,17 +6,17 @@ window.SECTIONS = window.SECTIONS || {};
 window.SECTIONS['sec-et3-v05-laplace-stab'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">📘 V05 F.25–39 (Tam Kapsam)</span>
-    <span class="hero-tag">🧩 2 Pol / 2 Sıfır, Tekrarlı Kutup &amp; Eşlenik Çift</span>
-    <span class="hero-tag">⚖️ Koeffizientenvergleich</span>
-    <span class="hero-tag">🛡️ \(p\)-Düzleminde Stabilite</span>
+    <span class="hero-tag">V05 F.25–39 (Tam Kapsam)</span>
+    <span class="hero-tag">2 Pol / 2 Sıfır, Tekrarlı Kutup &amp; Eşlenik Çift</span>
+    <span class="hero-tag">Koeffizientenvergleich</span>
+    <span class="hero-tag">\(p\)-Düzleminde Stabilite</span>
   </div>
   <h1>V05: İleri PBZ, Tekrarlı Kutup (\(k\)-ten Grades) &amp; \(p\)-Düzlemi Stabilitesi</h1>
   <p>V04'te basit kutuplar için <span class="de-term" data-tr="Kısmi kesirlere ayırma">Partialbruchzerlegung (PBZ)</span> yöntemini gördük. Şimdi sınavların en belirleyici senaryolarına geçiyoruz: pay/payda derecesi eşitken (\(Q=P\)) oluşan \(\delta(t)\) darbesi, çakışan (<span class="de-term" data-tr="k-ıncı dereceden / k katlı kutup">Polstelle k-ten Grades</span>) kutuplar, <span class="de-term" data-tr="Katsayı karşılaştırma yöntemi">Koeffizientenvergleich</span>, eşlenik karmaşık kutuplardan doğrudan \(\cos/\sin\) üretimi ve sağ yarı düzlemde patlayan kararsız sistemler!</p>
 </div>
 
 <div class="callout">
-  <div class="callout-title">🌉 V04 → V05 Hızlı Köprü (V05 F.2–24 Özeti)</div>
+  <div class="callout-title">V04 → V05 Hızlı Köprü (V05 F.2–24 Özeti)</div>
   <p>V05'in ilk 24 slaytı V04'teki temelleri özetler: (1) Tekil basit kutuplu rasyonel fonksiyonlarda \(H(p) = A_0 + \sum_{i=1}^P \frac{A_i}{p - p_{\text{P},i}}\) (\(2.30\)), \(A_i = \lim_{p\to p_{\text{P},i}}[H(p)(p - p_{\text{P},i})]\) (\(2.31\)); (2) RLC kutupları \(p_{\text{P},1/2} = -a \pm b\); (3) Genel stabilite koşulu olarak KB'nin \(j2\pi f\)-eksenini içermesi gerekir. Şimdi bunun ötesindeki <strong>tüm yeni V05 durumlarını</strong> sıfırdan kuruyoruz.</p>
 </div>
 
@@ -30,7 +30,7 @@ window.SECTIONS['sec-et3-v05-laplace-stab'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <strong>🧠 10 Saniyede Sezgi:</strong> V04'teki RLC devresinde payda derecesi \(P=2\), pay derecesi \(Q=0\) olduğu için \(p \to \infty\)'da \(H(p) \to 0\) gidiyor ve \(A_0 = 0\) çıkıyordu. Peki payın ve paydanın derecesi <strong>eşitse (\(Q = P\))</strong>? O zaman \(p \to \infty\)'da en büyük kuvvetler sadeleşir, geriye <strong>\(A_0 = H_0 \neq 0\)</strong> kalır! Sabit bir \(A_0\) sayısının ters Laplace dönüşümü ise zaman alanında \(t=0\) anında bir <strong>\(A_0\,\delta(t)\)</strong> Dirac dürtüsüdür (sistem girişten çıkışa doğrudan geçiş yoluna sahiptir!).
+    <strong>10 Saniyede Sezgi:</strong> V04'teki RLC devresinde payda derecesi \(P=2\), pay derecesi \(Q=0\) olduğu için \(p \to \infty\)'da \(H(p) \to 0\) gidiyor ve \(A_0 = 0\) çıkıyordu. Peki payın ve paydanın derecesi <strong>eşitse (\(Q = P\))</strong>? O zaman \(p \to \infty\)'da en büyük kuvvetler sadeleşir, geriye <strong>\(A_0 = H_0 \neq 0\)</strong> kalır! Sabit bir \(A_0\) sayısının ters Laplace dönüşümü ise zaman alanında \(t=0\) anında bir <strong>\(A_0\,\delta(t)\)</strong> Dirac dürtüsüdür (sistem girişten çıkışa doğrudan geçiş yoluna sahiptir!).
   </div>
 
   <div class="formula-card">
@@ -39,11 +39,11 @@ window.SECTIONS['sec-et3-v05-laplace-stab'] = String.raw`
   </div>
 
   <div class="stepper">
-    <div class="step-item" data-step-title="Adım 1: A₀ Limitinin İspatı (p²'ye Bölme) ve Q > P Uyarısı">
+    <div class="step-item" data-step-title="Adım 1: A₀ Limitinin İspatı (p²'ye Bölme) ve Q >P Uyarısı">
       <p>Pay ve paydayı \(p^2\)'ye bölerek (yani her parantezi \(p\)'ye bölerek) \(p \to \infty\) limitini alalım:</p>
       \[ A_0 = \lim_{p\to\infty} H(p) = \lim_{p\to\infty} H_0\,\frac{(1 - p_{\text{N},1}/p)(1 - p_{\text{N},2}/p)}{(1 - p_{\text{P},1}/p)(1 - p_{\text{P},2}/p)} = H_0\,\frac{(1-0)(1-0)}{(1-0)(1-0)} = H_0 \]
       <div class="trap-box">
-        <strong>🚨 V05 F.25 Kırmızı Uyarı — Achtung: Für \(Q > P\): \(A_0 \to \infty\)!</strong>
+        <strong>V05 F.25 Kırmızı Uyarı — Achtung: Für \(Q > P\): \(A_0 \to \infty\)!</strong>
         Eğer pay polinomunun derecesi paydadan büyükse (\(Q > P\), örn. \(H(p) = \frac{p^3+\dots}{p^2+\dots}\)), \(p \to \infty\) iken \(H(p)\) sonsuza gider ve sabit bir \(A_0\) ile ayrılamaz — polinom bölmesi yapıldığında \(p, p^2, \dots\) gibi saf türevlendirici (<span class="de-term" data-tr="Türev alıcı elemanlar: Fiziksel olarak yüksek frekans gürültüsünü sonsuza büyüten ideal elemanlar">Differentiatoren</span> \(\delta'(t), \delta''(t)\)) terimleri kalır!
       </div>
     </div>
@@ -72,7 +72,7 @@ window.SECTIONS['sec-et3-v05-laplace-stab'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <strong>🧠 10 Saniyede Sezgi:</strong> Eğer paydada \((p - p_{\text{P},i})^2\) veya genel olarak \((p - p_{\text{P},i})^k\) varsa, sadece \(\frac{A_{i,1}}{p - p_{\text{P},i}}\) yazmak yetmez! Tıpkı payda eşitlemede olduğu gibi, \(1\)'den \(k\)'ya kadar <strong>tüm üsler için</strong> birer kesir açmalıyız: \(\frac{A_{i,1}}{p-p_{\text{P},i}} + \frac{A_{i,2}}{(p-p_{\text{P},i})^2} + \dots + \frac{A_{i,k}}{(p-p_{\text{P},i})^k}\). En büyük kuvvet \(A_{i,k}\) normal kapatma yöntemiyle bulunur; alt katmanlardaki \(A_{i,j}\)'lere ulaşmak için ise polinomdaki üst katmanları <strong>türev alarak</strong> aşağı indiririz!
+    <strong>10 Saniyede Sezgi:</strong> Eğer paydada \((p - p_{\text{P},i})^2\) veya genel olarak \((p - p_{\text{P},i})^k\) varsa, sadece \(\frac{A_{i,1}}{p - p_{\text{P},i}}\) yazmak yetmez! Tıpkı payda eşitlemede olduğu gibi, \(1\)'den \(k\)'ya kadar <strong>tüm üsler için</strong> birer kesir açmalıyız: \(\frac{A_{i,1}}{p-p_{\text{P},i}} + \frac{A_{i,2}}{(p-p_{\text{P},i})^2} + \dots + \frac{A_{i,k}}{(p-p_{\text{P},i})^k}\). En büyük kuvvet \(A_{i,k}\) normal kapatma yöntemiyle bulunur; alt katmanlardaki \(A_{i,j}\)'lere ulaşmak için ise polinomdaki üst katmanları <strong>türev alarak</strong> aşağı indiririz!
   </div>
 
   <div class="formula-card">
@@ -152,11 +152,11 @@ window.SECTIONS['sec-et3-v05-laplace-stab'] = String.raw`
   </div>
 
   <div class="casio-tip">
-    <strong>🧮 Casio fx-991ES Plus 2nd Edition ile PBZ &amp; Koeffizientenvergleich Doğrulama:</strong>
+    <strong>Casio fx-991ES Plus 2nd Edition ile PBZ &amp; Koeffizientenvergleich Doğrulama:</strong>
     Zuhaltemethode kalıntı hesabını <code>CALC</code> ile tek adımda kontrol edebilir veya katsayı karşılaştırmasından çıkan 2×2 denklemi <code>MODE 5 → 1</code> ile çözebilirsin:<br>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-      <button class="btn-mini" type="button" onclick="openCasioScenario(3)">🧮 Casio'da Canlı Gör (PBZ CALC)</button>
-      <button class="btn-mini" type="button" onclick="openCasioScenario(4)">🧮 Casio'da Canlı Gör (2×2 Denklem)</button>
+      <button class="btn-mini" type="button" onclick="openCasioScenario(3)">Casio'da Canlı Gör (PBZ CALC)</button>
+      <button class="btn-mini" type="button" onclick="openCasioScenario(4)">Casio'da Canlı Gör (2×2 Denklem)</button>
     </div>
   </div>
 </div>
@@ -171,7 +171,7 @@ window.SECTIONS['sec-et3-v05-laplace-stab'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <strong>🧠 10 Saniyede Sezgi:</strong> Sağ yanlı (kausal) bir üstel terim \(e^{p\tau} = e^{\sigma\tau}e^{j\omega\tau}\) için BIBO kararlılık şartı \(\int_0^\infty |h(\tau)|d\tau < \infty\)'dır. Salınım kısmı \(|e^{j\omega\tau}|=1\) olduğundan, alanın sonlu kalması için zarfın sönmesi yani <strong>\(\sigma < 0\) (sol yarı düzlem)</strong> şarttır! Kutup tam sanal eksendeyse (\(\sigma = 0\), örn. kayıpsız \(R=0\) RLC osilatörü), rezonans frekansında \(\omega_0\) uyarılırsa genlik sonsuza tırmanır — dolayısıyla <strong>osilatör de BIBO-instabildir!</strong>
+    <strong>10 Saniyede Sezgi:</strong> Sağ yanlı (kausal) bir üstel terim \(e^{p\tau} = e^{\sigma\tau}e^{j\omega\tau}\) için BIBO kararlılık şartı \(\int_0^\infty |h(\tau)|d\tau < \infty\)'dır. Salınım kısmı \(|e^{j\omega\tau}|=1\) olduğundan, alanın sonlu kalması için zarfın sönmesi yani <strong>\(\sigma < 0\) (sol yarı düzlem)</strong> şarttır! Kutup tam sanal eksendeyse (\(\sigma = 0\), örn. kayıpsız \(R=0\) RLC osilatörü), rezonans frekansında \(\omega_0\) uyarılırsa genlik sonsuza tırmanır — dolayısıyla <strong>osilatör de BIBO-instabildir!</strong>
   </div>
 
   <div class="formula-card">
@@ -243,7 +243,7 @@ window.SECTIONS['sec-et3-v05-laplace-stab'] = String.raw`
   </div>
 
   <details class="sol-box">
-    <summary>📝 V05 Sınav Pratiği: \(H(p) = \frac{2p^2 + 7p + 4}{(p+1)^2(p+2)}\) İçin Tekrarlı Kutup PBZ &amp; \(h(t)\)</summary>
+    <summary>V05 Sınav Pratiği: \(H(p) = \frac{2p^2 + 7p + 4}{(p+1)^2(p+2)}\) İçin Tekrarlı Kutup PBZ &amp; \(h(t)\)</summary>
     <div class="sol-body">
       <ol>
         <li><strong>Yapı:</strong> Payda derecesi \(P=3 > Q=2 \implies A_0 = 0\). \(p=-1\) çift kutup (\(k=2\)), \(p=-2\) basit kutup:
@@ -272,17 +272,17 @@ window.SECTIONS['sec-et3-v05-laplace-stab'] = String.raw`
 window.SECTIONS['sec-et3-v06-synth-opamp'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">📘 V05 F.40–45 • V06 F.9–32 • V07 F.53–54</span>
-    <span class="hero-tag">🔁 Rückkopplung, Direkt / Kaskaden / Parallelform</span>
-    <span class="hero-tag">🔺 OpAmp &amp; Butterworth Filtreleri</span>
-    <span class="hero-tag">🧪 Lab 6 İnteraktif OpAmp &amp; Butterworth</span>
+    <span class="hero-tag">V05 F.40–45 • V06 F.9–32 • V07 F.53–54</span>
+    <span class="hero-tag">Rückkopplung, Direkt / Kaskaden / Parallelform</span>
+    <span class="hero-tag">OpAmp &amp; Butterworth Filtreleri</span>
+    <span class="hero-tag">Lab 6 İnteraktif OpAmp &amp; Butterworth</span>
   </div>
   <h1>V06A: Systemsentez, 3 Realisierungsformen, OpAmp &amp; Butterworth-Filter</h1>
   <p>Elimizde bir \(H(p)\) transfer fonksiyonu var — peki onu gerçek dünyada <strong>nasıl inşa ederiz?</strong> Geri besleme (<span class="de-term" data-tr="Negatif geri besleme">Rückkopplung</span>) formülünden Direkt/Kaskad/Paralel yapılara, türev alıcıları yok etme hilesine, <span class="de-term" data-tr="Kısa süreli hareketli ortalama integratörü">Kurzzeit-Integrator</span> kutup-sıfır iptaline, tüm <span class="de-term" data-tr="İşlemsel yükselteç (Op-Amp)">Operationsverstärker (OpAmp)</span> devrelerine ve \(P=1,2,3\) Butterworth filtre tasarımına kadar her adımı eksiksiz öğreniyoruz.</p>
 </div>
 
 <div class="callout">
-  <div class="callout-title">🌉 V05 → V06 Hızlı Köprü (V06 F.2–8 Özeti)</div>
+  <div class="callout-title">V05 → V06 Hızlı Köprü (V06 F.2–8 Özeti)</div>
   <p>V06'nın F.2–8 slaytları V05'teki stabilite analizini (\(\sigma < 0\) kausal LHE kuralı, \(H(p) = \frac{1}{p-2}\) ve \(\xi \le 0\) örnekleri) tekrarlar. Şimdi doğrudan <strong>V05 F.40–45 &amp; V06 F.9+</strong> sistem sentezi ve devre gerçekleştirme konusuna geçiyoruz!</p>
 </div>
 
@@ -296,7 +296,7 @@ window.SECTIONS['sec-et3-v06-synth-opamp'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <strong>🧠 10 Saniyede Sezgi — Neden Differentiator Yerine Integrator Kullanırız?:</strong> Aynı \(H(p) = \frac{1}{p+b}\) sistemini bir integratör (\(1/p\)) + geri besleme kazancı \(b\) ile de kurabilirsin, kazanç \(1/b\) + geri beslemede türevlendirici (\(p\)) ile de! Ancak gerçek devrelerde türevlendiriciler yüksek frekanslı gürültüyü \(j2\pi f\) ile çarpıp sistemi doyuma sokar. Bu yüzden elektronik ve sistem sentezinde tüm blok diyagramları daima <strong>yalnızca integratör (\(1/p\)), kazanç ve toplayıcılardan</strong> kurarız!
+    <strong>10 Saniyede Sezgi — Neden Differentiator Yerine Integrator Kullanırız?:</strong> Aynı \(H(p) = \frac{1}{p+b}\) sistemini bir integratör (\(1/p\)) + geri besleme kazancı \(b\) ile de kurabilirsin, kazanç \(1/b\) + geri beslemede türevlendirici (\(p\)) ile de! Ancak gerçek devrelerde türevlendiriciler yüksek frekanslı gürültüyü \(j2\pi f\) ile çarpıp sistemi doyuma sokar. Bu yüzden elektronik ve sistem sentezinde tüm blok diyagramları daima <strong>yalnızca integratör (\(1/p\)), kazanç ve toplayıcılardan</strong> kurarız!
   </div>
 
   <div class="formula-card">
@@ -512,7 +512,7 @@ window.SECTIONS['sec-et3-v06-synth-opamp'] = String.raw`
       \[ \frac{G_1(p)}{S(p)} = \frac{1}{H_2(p)} \;\Longrightarrow\; \ddot g_1 + b_1 \dot g_1 + b_0 g_1 = s(t), \qquad \frac{G(p)}{G_1(p)} = H_1(p) \;\Longrightarrow\; a_2\ddot g_1 + a_1\dot g_1 + a_0 g_1 = g(t) \]
       <p>Soldaki \(1/H_2(p)\) zincirinde \(\ddot g_1\) (1. integratör girişi), \(\dot g_1\) (iki integratör arası) ve \(g_1\) (2. integratör çıkışı) <strong>zaten üretildiği için</strong>, sağdaki \(H_1(p)\) türevlendiricileri tamamen atılır ve sadece \(a_2, a_1, a_0\) kazançlarıyla yukarıda toplanır!</p>
       <div class="trap-box">
-        <strong>🚨 V06 F.19 Kritik Sınır Şartı (Sınav Sorusu!):</strong>
+        <strong>V06 F.19 Kritik Sınır Şartı (Sınav Sorusu!):</strong>
         <em>"Geht nicht, wenn Grad des Zählerpolynoms größer als Grad des Nennerpolynoms!"</em><br>
         Yani <strong>\(Q > P\)</strong> ise bu sadeleştirme <strong>YAPILAMAZ!</strong> Çünkü \(P\) adet integratör en fazla \(P\). mertebeye kadar ara türev sinyali sunar; \(Q > P\) olduğunda dışarıda yok edilemeyen gerçek bir \(p\) (Differentiator) kalır ve sistem fiziksel olarak nedensel/gerçekleştirilebilir olmaz!
       </div>
@@ -629,7 +629,7 @@ window.SECTIONS['sec-et3-v06-synth-opamp'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <strong>🧠 10 Saniyede Sezgi — İdeal OpAmp'ın 2 Altın Kuralı:</strong> Açık çevrim kazancı \(v_0 \to \infty\) olduğu için çıkış \(U_2\) sınırlı kaldığında iki giriş ucu arasındaki gerilim \(U_1 = U_2/v_0 \to 0\) (<strong>sanal kısa devre: \(U_{1+} \approx U_{1-}\)</strong>) ve giriş akımları \(I_{1+} = I_{1-} \approx 0\)'dır! Bu iki kural sayesinde Laplace empedansları \(\vec{Z}_R = R\), \(\vec{Z}_C = \frac{1}{pC}\), \(\vec{Z}_L = pL\) ile bobin (\(L\)) kullanmadan yüksek dereceli aktif filtreler tasarlayabiliriz!
+    <strong>10 Saniyede Sezgi — İdeal OpAmp'ın 2 Altın Kuralı:</strong> Açık çevrim kazancı \(v_0 \to \infty\) olduğu için çıkış \(U_2\) sınırlı kaldığında iki giriş ucu arasındaki gerilim \(U_1 = U_2/v_0 \to 0\) (<strong>sanal kısa devre: \(U_{1+} \approx U_{1-}\)</strong>) ve giriş akımları \(I_{1+} = I_{1-} \approx 0\)'dır! Bu iki kural sayesinde Laplace empedansları \(\vec{Z}_R = R\), \(\vec{Z}_C = \frac{1}{pC}\), \(\vec{Z}_L = pL\) ile bobin (\(L\)) kullanmadan yüksek dereceli aktif filtreler tasarlayabiliriz!
   </div>
 
   <div class="formula-card">
@@ -786,7 +786,7 @@ window.SECTIONS['sec-et3-v06-synth-opamp'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <strong>🧠 10 Saniyede Sezgi:</strong> İdeal alçak geçiren filtre imkansız (non-kausal) olduğundan gerçek dünyada geçirme bandında mümkün olduğunca <strong>düz</strong> (dalgalanmasız) kalan en ünlü filtre <span class="de-term" data-tr="Geçirme bandında maksimum düz genlik yanıtına sahip alçak geçiren filtre">Butterworth-Tiefpassfilter</span>'dir. Kuralı sihirli derecede basittir: Tüm sıfırları \(\infty\)'a at, <strong>\(P\) adet kutbu da sol yarı düzlemdeki \(\omega_{\text{g}}\) yarıçaplı yarım çembere eşit açılarla diz!</strong> (Her \(P\) derecesi için geçiş noktası \(\omega = \omega_{\text{g}}\)'da \(|H(j\omega_{\text{g}})| = 1/\sqrt{2} \approx -3\,\text{dB}\) olur!)
+    <strong>10 Saniyede Sezgi:</strong> İdeal alçak geçiren filtre imkansız (non-kausal) olduğundan gerçek dünyada geçirme bandında mümkün olduğunca <strong>düz</strong> (dalgalanmasız) kalan en ünlü filtre <span class="de-term" data-tr="Geçirme bandında maksimum düz genlik yanıtına sahip alçak geçiren filtre">Butterworth-Tiefpassfilter</span>'dir. Kuralı sihirli derecede basittir: Tüm sıfırları \(\infty\)'a at, <strong>\(P\) adet kutbu da sol yarı düzlemdeki \(\omega_{\text{g}}\) yarıçaplı yarım çembere eşit açılarla diz!</strong> (Her \(P\) derecesi için geçiş noktası \(\omega = \omega_{\text{g}}\)'da \(|H(j\omega_{\text{g}})| = 1/\sqrt{2} \approx -3\,\text{dB}\) olur!)
   </div>
 
   <div class="formula-card">
@@ -850,12 +850,12 @@ window.SECTIONS['sec-et3-v06-synth-opamp'] = String.raw`
   </div>
 
   <div class="casio-tip">
-    <strong>🧮 Casio ile Butterworth \(P=2, 3\) Kutup Doğrulaması (<code>MODE 5 → 3</code>):</strong>
+    <strong>Casio ile Butterworth \(P=2, 3\) Kutup Doğrulaması (<code>MODE 5 → 3</code>):</strong>
     Örneğin \(\omega_{\text{g}} = 10\,\text{rad/s}\) için \(p^2 + \sqrt{2}\cdot 10\,p + 100 = 0\) katsayılarını girdiğinde \(p_{1,2} \approx -7{,}07 \pm 7{,}07i\) çıkar; mutlak değeri \(|p| = \sqrt{7{,}07^2+7{,}07^2} = 10 = \omega_{\text{g}}\) doğrulanır!
-    <div style="margin-top:8px"><button class="btn-mini" type="button" onclick="openCasioScenario(2)">🧮 Casio'da Canlı Gör (EQN Kökler)</button></div>
+    <div style="margin-top:8px"><button class="btn-mini" type="button" onclick="openCasioScenario(2)">Casio'da Canlı Gör (EQN Kökler)</button></div>
   </div>
 
-  <h3>🧪 Lab 6: İnteraktif OpAmp &amp; Butterworth (\(P = 1, 2, 3\)) Laboratuvarı</h3>
+  <h3>Lab 6: İnteraktif OpAmp &amp; Butterworth (\(P = 1, 2, 3\)) Laboratuvarı</h3>
   <p>Sekmeler arasında geçiş yaparak hem 4 OpAmp devresini bileşen değerleriyle şematik üzerinde gör hem de \(P = 1, 2, 3\) Butterworth kutup yarım çemberi ile \(|H(j\omega)|\) süzgeç eğrilerini karşılaştır:</p>
   <div id="lab-opamp-butterworth" class="lab-mount"></div>
 

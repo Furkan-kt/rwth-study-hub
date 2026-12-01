@@ -6,9 +6,9 @@ window.SECTIONS = window.SECTIONS || {};
 window.SECTIONS['sec-et3-practice'] = String.raw`
 <div class="section-hero hero">
   <div class="tag-row">
-    <span class="hero-tag">🧮 Casio fx-991ES Plus 2nd Edition (10 Senaryo)</span>
-    <span class="hero-tag">📝 14 Adım Adım Klasik Sınav Problemi (V01–V12)</span>
-    <span class="hero-tag">🎲 11 Kalıplı Canlı Rastgele Soru Üreteci</span>
+    <span class="hero-tag">Casio fx-991ES Plus 2nd Edition (10 Senaryo)</span>
+    <span class="hero-tag">14 Adım Adım Klasik Sınav Problemi (V01–V12)</span>
+    <span class="hero-tag">11 Kalıplı Canlı Rastgele Soru Üreteci</span>
   </div>
   <h1>Pratik Kampı: Casio Rehberi, 14 Tam Çözüm &amp; Rastgele Soru Üreteci</h1>
   <p>Sadece konu okumak yetmez — şimdi kalemi eline alma vakti! Aşağıda önce <strong>Casio fx-991ES Plus 2nd Ed.</strong> canlı simülatörüne hızlı geçiş kartını, ardından V01'den V12'ye kadar tüm 14.01.2027 LSK konularına yayılan <strong>14 klasik sınav sorusunu</strong> (<span class="de-term" data-tr="Adım Adım Çözüm Rehberi">Stepper</span>), en altta ise <strong>11 farklı kalıptan sınırsız sayı üreten canlı soru üretecini</strong> bulacaksın.</p>
@@ -18,17 +18,17 @@ window.SECTIONS['sec-et3-practice'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">🧮 Casio fx-991ES Plus 2nd Edition — ET3 Süper Kısayol Kartı</div>
+      <div class="card-title">Casio fx-991ES Plus 2nd Edition — ET3 Süper Kısayol Kartı</div>
       <div style="font-size:13px;color:var(--text-muted)">LSK (14 Ocak) ve Asıl Sınavda (17 Mart) izinli tek hesap makinesi için altın tuşlar</div>
     </div>
     <span class="slide-badge">CASIO SERBEST</span>
   </div>
 
   <div class="casio-tip callout casio">
-    <div class="callout-title">⚠️ İlk 5 Saniye Kontrolü: <code>R</code> (Radyan) vs <code>D</code> (Derece) + Görsel Simülatör</div>
+    <div class="callout-title">İlk 5 Saniye Kontrolü: <code>R</code> (Radyan) vs <code>D</code> (Derece) + Görsel Simülatör</div>
     ET3'te faz grafiği \(\varphi(f) \in (-\pi, \pi]\) radyan ve \(\cos(2\pi Ft)\), \(\operatorname{si}(\pi Tf)\) hep <strong>Radyan (<code>R</code>)</strong> ister (<span class="key shift">SHIFT</span> <span class="key mode">MODE</span> <span class="key">4</span>)! Sadece derece (\(^\circ\)) sorulduğunda <code>3:Deg</code> yap. Hangi tuşa basacağını canlı görmek için simülatörü aç:
     <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
-      <button type="button" class="btn primary" onclick="openCasioScenario(0)">🧮 Casio Simülatörünü Canlı Başlat (H(f)) →</button>
+      <button type="button" class="btn primary" onclick="openCasioScenario(0)">Casio Simülatörünü Canlı Başlat (H(f)) →</button>
       <button type="button" class="btn-mini" onclick="openCasioScenario(1)">▶ 4-Bölge Pol()</button>
       <button type="button" class="btn-mini" onclick="openCasioScenario(2)">▶ EQN Kök Bulma</button>
       <button type="button" class="btn-mini" onclick="openCasioScenario(3)">▶ CALC Zuhalte</button>
@@ -82,7 +82,7 @@ window.SECTIONS['sec-et3-practice'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">📝 14 Tam Çözümlü Klasik ET3 Sınav Sorusu (V01–V12 • Aşamalı Stepper)</div>
+      <div class="card-title">14 Tam Çözümlü Klasik ET3 Sınav Sorusu (V01–V12 • Aşamalı Stepper)</div>
       <div style="font-size:13px;color:var(--text-muted)">Önce kendin dene, takıldıkça "Sonraki Adım" butonuna bas! (1–10: V01–V08 • 11–14: V09–V12)</div>
     </div>
     <span class="slide-badge">14 KLASİK PROBLEM</span>
@@ -325,7 +325,7 @@ window.SECTIONS['sec-et3-practice'] = String.raw`
       \[ \varphi(f) = \theta_1 - \theta_2 = \mathbf{\pi - 2\arctan\!\left(\frac{2\pi f}{a}\right)} \quad (f > 0). \]
       (\(f \to 0^+\): \(+\pi\); \(2\pi f = a\): \(+\pi/2\); \(f \to \infty\): \(0\).)
     </div>
-    <div class="step-item" data-step-title="(b) Aliasing Hesabı: F₁ = 600 Hz > R/2 = 400 Hz (V10 F.34–39)">
+    <div class="step-item" data-step-title="(b) Aliasing Hesabı: F₁ = 600 Hz >R/2 = 400 Hz (V10 F.34–39)">
       Nyquist sınırı \(R/2 = 400\,\text{Hz}\). \(F_1 = 600\,\text{Hz} > 400\,\text{Hz}\) olduğu için spektrum kopyaları üst üste biner! Geçirme bandına \([-400, 400]\,\text{Hz}\) düşen alias frekansı:
       \[ \tilde{F}_1 = |R - F_1| = |800 - 600| = \mathbf{200\,\text{Hz}} \implies \tilde{s}(t) = \cos(2\pi\cdot 200 t)! \]
     </div>
@@ -379,7 +379,7 @@ window.SECTIONS['sec-et3-practice'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">🎲 Canlı Rastgele Sınav Sorusu Üreteci (11 Kalıp • Sınırsız Pratik)</div>
+      <div class="card-title">Canlı Rastgele Sınav Sorusu Üreteci (11 Kalıp • Sınırsız Pratik)</div>
       <div style="font-size:13px;color:var(--text-muted)">V01–V12 tüm kalıplardan yeni sayılarla tekrar tekrar çöz, adım adım çözümle kendini doğrula!</div>
     </div>
     <span class="slide-badge">11 KALIP ÜRETEÇ</span>
@@ -398,9 +398,9 @@ window.SECTIONS['sec-et3-practice'] = String.raw`
 window.SECTIONS['sec-et3-quiz'] = String.raw`
 <div class="section-hero hero">
   <div class="tag-row">
-    <span class="hero-tag">🏆 35 Soruluk ET3 LSK Simülatörü (V01–V12)</span>
-    <span class="hero-tag">⏱️ 50 Dakika Canlı Sayaç</span>
-    <span class="hero-tag">✅ %100 Bölüm 1–4 (14.01.2027 LSK) Kapsamı</span>
+    <span class="hero-tag">35 Soruluk ET3 LSK Simülatörü (V01–V12)</span>
+    <span class="hero-tag">50 Dakika Canlı Sayaç</span>
+    <span class="hero-tag">✓ %100 Bölüm 1–4 (14.01.2027 LSK) Kapsamı</span>
   </div>
   <h1>Zamanlı ET3 LSK Deneme Sınavı (V01–V12 Tam Kapsam)</h1>
   <p><strong>14.01.2027 Dynexite LSK</strong> (Bölüm 1–4) ve 17 Mart Hauptklausur öncesi gerçek sınav temposunu test et! Süreyi başlat, <strong>35 klasik ET3 sorusunu</strong> Casio fx-991ES Plus 2nd Ed. ve kaleminle çöz. V01 zaman dönüşümlerinden V06 OpAmp/Butterworth'e, V09 Hilbert/STFT ve V10 PN-Bode/Aliasing'den V11–V12 LSI/FIR/IIR, DTFT, DFT ve FFT'ye kadar her soru anında tuzak analiziyle açıklanmıştır.</p>
@@ -409,7 +409,7 @@ window.SECTIONS['sec-et3-quiz'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">📝 ET3 LSK Sınav Simülasyonu (35 Soru • 50 Dakika)</div>
+      <div class="card-title">ET3 LSK Sınav Simülasyonu (35 Soru • 50 Dakika)</div>
       <div style="font-size:13px;color:var(--text-muted)">V01–V12 Tüm Konular • Yanlışları Filtrele • Anında Puan &amp; Tuzak Analizi</div>
     </div>
     <span class="slide-badge">35 SORU • V01–V12</span>

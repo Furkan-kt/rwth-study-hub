@@ -1,3 +1,4 @@
+import base64
 import importlib.util
 import os
 import re
@@ -6,6 +7,8 @@ import sys
 kgu_root = r'C:\Users\hp victus\.gemini\antigravity\scratch\rwth-study-hub\et3\kgu'
 et3_root = os.path.normpath(os.path.join(kgu_root, '..'))
 shared_math_css_path = os.path.normpath(os.path.join(et3_root, '..', 'shared', 'math.css'))
+shared_study_ui_css_path = os.path.normpath(os.path.join(et3_root, '..', 'shared', 'study-ui.css'))
+brand_icon_svg_path = os.path.normpath(os.path.join(et3_root, '..', 'assets', 'icon.svg'))
 et3_css_path = os.path.join(et3_root, 'styles.css')
 uebung_css_path = os.path.join(et3_root, 'uebung', 'uebung.css')
 et3_build_path = os.path.join(et3_root, 'build.py')
@@ -100,11 +103,18 @@ def main():
         f'Section mismatch! html:{html_secs} nav:{nav_secs} js:{js_secs}'
     )
     assert not leftover_cmds, f'Leftover raw \\command after convert_all_math: {sorted(leftover_cmds)}'
-    assert not banned_hits, f'Banned ders-anlatim-neon phrases detected: {banned_hits}'
+    assert not banned_hits, f'Banned didactic phrases detected: {banned_hits}'
+
+    assert os.path.isfile(brand_icon_svg_path), f'Missing brand icon SVG: {brand_icon_svg_path}'
+    assert os.path.isfile(shared_study_ui_css_path), f'Missing shared study UI CSS: {shared_study_ui_css_path}'
+    icon_data_uri = 'data:image/svg+xml;base64,' + base64.b64encode(
+        open(brand_icon_svg_path, 'rb').read()
+    ).decode('ascii')
 
     math_css = open(shared_math_css_path, encoding='utf-8').read()
     et3_css = open(et3_css_path, encoding='utf-8').read()
     uebung_css = open(uebung_css_path, encoding='utf-8').read()
+    study_ui_css = open(shared_study_ui_css_path, encoding='utf-8').read()
 
     m_body = re.search(r'<body>(.*?)<!-- Modular content scripts', idx_html, re.S)
     assert m_body, 'Could not locate "<!-- Modular content scripts" marker in kgu/index.html'
@@ -112,18 +122,24 @@ def main():
     # Rewrite relative links for standalone file residing in et3/ (order matters: specific ../ paths BEFORE ../../!)
     body_inner = body_inner.replace('href="../uebung/index.html"', 'href="ET3-Uebung-Master.html"')
     body_inner = body_inner.replace('href="../index.html"', 'href="ET3-Master.html"')
+    body_inner = body_inner.replace('href="../../strategies/index.html', 'href="../strategies/index.html')
     body_inner = body_inner.replace('href="../../index.html"', 'href="../index.html"')
+    body_inner = body_inner.replace('src="../../assets/icon.svg"', f'src="{icon_data_uri}"')
 
     final_html = f"""<!DOCTYPE html>
 <html lang="tr" data-build="et3-kgu-master-v1-s1s19">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RWTH Aachen ET3 KGÜ — Aufgabe 1.1–6.7 (S. 1–19) Sıfırdan Çözümler &amp; Pratik (ders-anlatim-neon)</title>
+  <meta name="theme-color" content="#0B0F17" />
+  <title>RWTH Aachen ET3 KGÜ — Aufgabe 1.1–6.7 (S. 1–19) Adım Adım Çözümler &amp; Pratik</title>
+  <link rel="icon" type="image/svg+xml" href="{icon_data_uri}" />
+  <script id="rwth-theme-init">(function(){{try{{var d=document.documentElement;if(localStorage.getItem('rwth_hub_theme_v1')==='dark')d.classList.add('dark');if(localStorage.getItem('rwth_sidebar_collapsed_v1')==='1')d.classList.add('sidebar-collapsed');}}catch(e){{}}}})();</script>
   <style>
 {math_css}
 {et3_css}
 {uebung_css}
+{study_ui_css}
   </style>
 </head>
 <body>
@@ -138,7 +154,7 @@ def main():
 
     ext_refs = re.findall(r'<(?:script|link)\b[^>]*(?:src|href)\s*=\s*["\']https?://', final_html, re.I)
     assert not ext_refs, f'External http/https <script> or <link> detected: {ext_refs}'
-    assert final_html.count('<script>') == 1 and final_html.count('</script>') == 1, 'Expected single bundled <script> tag'
+    assert final_html.count('<script>') == 1 and final_html.count('<script id="rwth-theme-init">') == 1 and final_html.count('</script>') == 2, 'Expected 1 head init script + 1 bundled <script> tag'
     assert '<!-- artifact-status -->' in final_html, 'Missing <!-- artifact-status --> marker'
 
     os.makedirs(os.path.dirname(artifact_path), exist_ok=True)

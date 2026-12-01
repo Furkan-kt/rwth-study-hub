@@ -8,10 +8,10 @@ window.SECTIONS = window.SECTIONS || {};
 window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">📘 Kap. 4.1 – 4.2 • Skript S. 31–34</span>
-    <span class="hero-tag">🌀 2D Stokes (Green) &amp; 2D Gauß</span>
-    <span class="hero-tag">📐 Planimeter &amp; 2. Hauptsatz</span>
-    <span class="hero-tag">🧪 Canlı Lab: 2D Stokes &amp; Gauß</span>
+    <span class="hero-tag">Kap. 4.1 – 4.2 • Skript S. 31–34</span>
+    <span class="hero-tag">2D Stokes (Green) &amp; 2D Gauß</span>
+    <span class="hero-tag">Planimeter &amp; 2. Hauptsatz</span>
+    <span class="hero-tag">Canlı Lab: 2D Stokes &amp; Gauß</span>
   </div>
   <h1>Kap. 4 — Düzlemde İntegral Teoremleri: Stokes, Green, Gauß &amp; 2. Temel Teorem</h1>
   <p>İç bölgedeki mikroskobik girdapların veya kaynakların toplamını yalnızca dış sınır eğrisine indiren 2D Stokes (Green) ve 2D Gauß teoremleri, Planimeter alan formülü, delikli bölgelerde yönlendirme kuralı ve basit bağlantılı bölgelerde 2. Temel Teorem — tek adım atlanmadan!</p>
@@ -20,7 +20,7 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">📖 Kısaltmalar &amp; Temel Semboller</div>
+      <div class="card-title">Kısaltmalar &amp; Temel Semboller</div>
     </div>
     <span class="badge cyan">Skript S. 31–34</span>
   </div>
@@ -44,7 +44,7 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi — "Sol El Kuralı"</div>
+    <div class="intuition-title">10 Saniyede Sezgi — "Sol El Kuralı"</div>
     <p>Bir bölgenin sınır çitleri boyunca yürüdüğünü hayal et. Eğer yürürken <strong>bölgenin içi (çimenlik alan) her zaman SOL elinin tarafında</strong> kalıyorsa, o sınır <strong>pozitif yönlendirilmiştir</strong>! Deliksiz bir bahçenin (dairenin) çevresinde bu saat yönünün tersi (CCW) demektir. Ama bahçenin ortasında bir süs havuzu (delik) varsa, havuzun kenarında yürürken çimenliği sol elinde tutmak için havuzun etrafında <strong>saat yönünde (CW)</strong> dönmelisin!</p>
   </div>
 
@@ -94,7 +94,7 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
 
       <text x="520" y="122" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="700">Delik</text>
       <text x="572" y="122" text-anchor="middle" fill="var(--accent-cyan)" font-size="12.5" font-weight="800">D</text>
-      <text x="520" y="208" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">Dış: CCW (mavi)  •  İç delik: CW (kırmızı!)</text>
+      <text x="520" y="208" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">Dış: CCW (mavi) • İç delik: CW (kırmızı!)</text>
     </svg>
     <div class="diagram-caption">Beispiel 4.2: Her iki şekilde de ok yönünde yürürken taralı \(D\) bölgesi daima <strong>sol</strong> tarafta kalır.</div>
   </div>
@@ -131,7 +131,7 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
     </table>
   </div>
 
-  <h3>Skript S. 31'deki "(warum?)" Sorusu: Neden Tek Bir Regulärer Normalbereich Yeterlidir?</h3>
+  <h3>Skript S. 31'deki "(warum?)"Sorusu: Neden Tek Bir Regulärer Normalbereich Yeterlidir?</h3>
   <p>Bemerkung 3.20 gereği her düzenli bölge \(D\), en fazla kenarları boyunca temas eden sonlu sayıda düzenli normal bölgenin \(D = D_1 \cup \dots \cup D_N\) birleşimidir. Her \(D_j\)'ye pozitif yönlendirme (sol el kuralı) verildiğinde, iki komşu parça \(D_j\) ve \(D_k\)'nin paylaştığı <strong>ortak iç kesit eğrisi</strong> bir parçada yukarı doğru taranırken komşusunda tam tersine aşağı doğru taranır! İki zıt yönlü çizgi integrali birbirini sıfırladığı (\(\int_{\gamma} + \int_{\gamma^{-1}} = 0\)) için tüm iç kesitler yok olur ve geriye yalnızca dış sınır \(\partial D\) kalır!</p>
 
   <div class="diagram-box">
@@ -219,7 +219,7 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
   </div>
 
   <div class="callout warn">
-    <div class="callout-title">🔍 Nazik Skript S. 32 Baskı Hatası Düzeltme Notu</div>
+    <div class="callout-title">Nazik Skript S. 32 Baskı Hatası Düzeltme Notu</div>
     <p>Skript S. 32'deki ispatta iki küçük basım/işaret kayması mevcuttur: (1) Yatay üst ve alt kenarların parametrizasyonlarında <code>x₂(x) = (x, d), y ∈ [α(d), β(d)]</code> ve <code>x₄(x) = (x, c), y ∈ [β(c), α(c)]</code> yazılmış; aralık değişkeni \(y\) değil <strong>\(x\)</strong> olmalıdır. (2) Skript'te kenar yönleri saat yönünde (CW) yazılmış ve son çıkarma satırında eksi işareti \(P(\beta)\beta'\) ile \(P(\alpha)\alpha'\) üzerine dağıtılmamıştır. Yukarıdaki 4 adımlı ispatta hem \(x\) parametresi hem de pozitif (CCW) yönlendirme ve tüm işaretler tamamen düzeltilmiş ve tutarlı hâlde verilmiştir!</p>
   </div>
 </div>
@@ -234,7 +234,7 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Stokes teoremi sınır boyunca <strong>teğet</strong> (\(\mathbf{\tau}\)) bileşeni ölçer ("çitin kenarı boyunca ne kadar dönme var?"). Gauß teoremi ise sınıra <strong>dik dışa bakan normal</strong> (\(\mathbf{\nu}\)) bileşeni ölçer ("çitten dışarı ne kadar sıvı fışkırıyor?"). İki boyutta teğet ve normal arasında yalnızca <strong>90°'lik bir döndürme</strong> vardır — bu yüzden 2D Stokes ve 2D Gauß aslında tek ve aynı teoremin 90° çevrilmiş iki yüzüdür!</p>
   </div>
 
@@ -303,7 +303,7 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Eski haritacılar bir gölün harita üzerindeki alanını ölçmek için <span class="de-term" data-tr="Planimetre — bir bölgenin yalnızca dış sınırını kalemle dolaşarak alanını mekanik olarak ölçen alet.">Planimeter</span> adlı mekanik bir aletle sadece gölün <em>kıyısını</em> gezerdi — içine hiç girmeden alan çıkardı! Bunun sırrı Green formülünde \(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = 1\) sağlayan bir alan seçmektir!</p>
   </div>
 
@@ -341,7 +341,7 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>Kap. 2'de yıldız bölgelerde (<span class="de-term" data-tr="İçinde tüm noktaları doğrudan düz çizgiyle görebilen bir merkez noktası bulunan bölge.">Sterngebiet</span>) Poincaré Lemması'nı görmüştük. Şimdi 2D Stokes teoremiyle bunu çok daha geniş bir aileye, yani "deliksiz" tüm düzlemsel bölgelere (<span class="de-term" data-tr="Basit bağlantılı bölge — 2D'de içinde hiçbir delik barındırmayan, her kapalı eğrisi içeride kalan bir alt bölgenin sınırı olan bölge.">einfach zusammenhängend</span>) taşıyoruz! Kısacası 2D'de: <strong>Delik yoksa</strong>, \(\operatorname{rot}\mathbf{F} = 0\) olması \(\mathbf{F}\)'nin konservatif (gradyan alanı) olması için <strong>hem gerek hem yeter</strong> şarttır!</p>
   </div>
 
@@ -349,9 +349,9 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
     <h4>Definition 4.9 — Einfach zusammenhängend in \(\mathbb{R}^2\) (Skript S. 34)</h4>
     <p>Bir \(G \subset \mathbb{R}^2\) bölgesindeki (<span class="de-term" data-tr="Açık ve yol-bağlantılı küme.">Gebiet</span>) her kapalı ve basit (kendini kesmeyen) düzenli \(\Gamma \subset G\) eğrisi, tamamen \(G\) içinde kalan bir \(G' \subset G\) alt bölgesinin sınırı ise, \(G\)'ye <strong>einfach zusammenhängend</strong> (basit bağlantılı) denir.</p>
     <ul>
-      <li>✅ <strong>Basit bağlantılı:</strong> \(\mathbb{R}^2\), diskler, tüm yıldız bölgeler (Sterngebiete) ve <strong>geschlitzte Ebene</strong> \(\mathbb{R}^2 \setminus \{(x, 0) : x \le 0\}\).</li>
-      <li>❌ <strong>Basit bağlantılı DEĞİL:</strong> Halka bölgeleri (Ringgebiete) ve delinmiş düzlem (<span class="de-term" data-tr="Orijini çıkarılmış düzlem ℝ² \ {0} — orijini saran kapalı eğriler içeride büzülemez.">punktierte Ebene</span>) \(\mathbb{R}^2 \setminus \{\mathbf{0}\}\).</li>
-      <li>⚠️ <strong>3D Uyarısı (Skript S. 34):</strong> Genel \(n \ge 2\) tanımı "her kapalı eğri \(G\) içinde tek bir noktaya sürekli büzülebilir" şeklindedir. Ancak \(n \ge 3\)'te bu artık "delik olmamasıyla" aynı şey değildir! (Örn. \(\mathbb{R}^3 \setminus \{\mathbf{0}\}\)'da bir lastik halka orijinin etrafından kaydırılıp büzülebildiği için basit bağlantılıdır!)</li>
+      <li>✓ <strong>Basit bağlantılı:</strong> \(\mathbb{R}^2\), diskler, tüm yıldız bölgeler (Sterngebiete) ve <strong>geschlitzte Ebene</strong> \(\mathbb{R}^2 \setminus \{(x, 0) : x \le 0\}\).</li>
+      <li>✗ <strong>Basit bağlantılı DEĞİL:</strong> Halka bölgeleri (Ringgebiete) ve delinmiş düzlem (<span class="de-term" data-tr="Orijini çıkarılmış düzlem ℝ² \ {0} — orijini saran kapalı eğriler içeride büzülemez.">punktierte Ebene</span>) \(\mathbb{R}^2 \setminus \{\mathbf{0}\}\).</li>
+      <li><strong>3D Uyarısı (Skript S. 34):</strong> Genel \(n \ge 2\) tanımı "her kapalı eğri \(G\) içinde tek bir noktaya sürekli büzülebilir" şeklindedir. Ancak \(n \ge 3\)'te bu artık "delik olmamasıyla" aynı şey değildir! (Örn. \(\mathbb{R}^3 \setminus \{\mathbf{0}\}\)'da bir lastik halka orijinin etrafından kaydırılıp büzülebildiği için basit bağlantılıdır!)</li>
     </ul>
   </div>
 
@@ -394,7 +394,7 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
   <div id="lab-hm3-stokes2d" class="lab-mount"></div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Kap. 4'ün 3 Büyük Klausur Tuzağı</div>
+    <div class="trap-title">Kap. 4'ün 3 Büyük Klausur Tuzağı</div>
     <ol>
       <li><strong>Sınır yönü ters verilmişse eksi koy!</strong> Soru \(\partial D\)'yi <em>saat yönünde (CW)</em> verip dış çizgi integralini istiyorsa, 2D Stokes sonucu \(-\int_D \operatorname{rot}\mathbf{F}\,dx\,dy\) olur!</li>
       <li><strong>Delik varsa Stokes'u körü körüne uygulama!</strong> Eğer vektör alanı \(\mathbf{F}\) bölgenin içindeki bir noktada tekilse (ör. \((0,0)\)'da \(1/(x^2+y^2)\)), o noktayı küçük bir delikle kesip çıkarman gerekir — bu durumda \(\partial D\) iki çemberden oluşur (dış CCW + iç CW)!</li>
@@ -405,7 +405,7 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
 
 <!-- 6. REZEPT + 1-TO-1 PRACTICE CARDS -->
 <div class="rezept-box">
-  <div class="rezept-title">🧭 Soru Tipi 1 (Kap. 4.1): Kapalı Eğri İntegralini 2D Stokes (Green) İle Çözme — Çözüm Tarifi</div>
+  <div class="rezept-title">Soru Tipi 1 (Kap. 4.1): Kapalı Eğri İntegralini 2D Stokes (Green) İle Çözme — Çözüm Tarifi</div>
   <p><strong>Sınavda nereden tanırsın?</strong> Kapalı bir poligon, üçgen, daire veya elips boyunca \(\oint_{\partial D} (P\,dx + Q\,dy)\) sorulur ve özellikle \(P\) içinde korkutucu bir \(x\)-fonksiyonu (ör. \(e^{x^3}\)) ile \(Q\) içinde korkutucu bir \(y\)-fonksiyonu (ör. \(\cos(y^2)\)) bulunur.</p>
   <ol>
     <li><strong>Koşul &amp; Yön Kontrolü:</strong> \(\mathbf{F} \in C^1\) tüm \(D\) içinde (deliksiz!) geçerli mi? Eğri pozitif (CCW) mi, negatif (CW) mi? Negatifse öne eksi koy.</li>
@@ -416,15 +416,15 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
 
 <div class="practice-card">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik 4.1 — Üçgen Çevresinde Green Formülü ile Çizgi İntegrali</div>
+    <div class="practice-title">Özgün Pratik 4.1 — Üçgen Çevresinde Green Formülü ile Çizgi İntegrali</div>
     <span class="badge purple">1'e 1 Uygulama • 2D Stokes / Green</span>
   </div>
   <p>\(D \subset \mathbb{R}^2\), köşeleri \((0, 0)\), \((2, 0)\) ve \((2, 2)\) olan kapalı üçgen olsun. \(\partial D\) pozitif (saat yönünün tersi) yönlendirilmiş üçgen sınırı olmak üzere şu çizgi integralini hesaplayınız:</p>
   \[ I = \oint_{\partial D} \Bigl(\bigl(e^{x^3} - y^2\bigr)\,dx + \bigl(2xy + x^2 + \cos(y^2)\bigr)\,dy\Bigr). \]
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">🧭 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">Doğrudan parametrizasyon yaparsan \(\int e^{x^3}\,dx\) ve \(\int \cos(y^2)\,dy\) elemanter değildir! \(\mathbf{F}\) tüm \(\mathbb{R}^2\)'de \(C^1\) olduğu için Satz 4.3 / Bem 4.4 (Green) uygula.</div>
   <div class="hint-panel" data-hint-panel="2">\(P(x,y) = e^{x^3} - y^2 \implies \frac{\partial P}{\partial y} = -2y\) ve \(Q(x,y) = 2xy + x^2 + \cos(y^2) \implies \frac{\partial Q}{\partial x} = 2y + 2x\). Farkları \(\operatorname{rot}\mathbf{F} = 2x + 4y\) olur!</div>
@@ -444,7 +444,7 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
 </div>
 
 <div class="rezept-box">
-  <div class="rezept-title">🧭 Soru Tipi 2 (Kap. 4.1): 2D Gauß Teoremi ile Halka/Bölge Akı Hesabı — Çözüm Tarifi</div>
+  <div class="rezept-title">Soru Tipi 2 (Kap. 4.1): 2D Gauß Teoremi ile Halka/Bölge Akı Hesabı — Çözüm Tarifi</div>
   <p><strong>Sınavda nereden tanırsın?</strong> Kapalı (hatta delikli!) bir bölgenin sınırından dışarı çıkan akı \(\int_{\partial D} \mathbf{F} \cdot \mathbf{\nu}\,ds\) sorulur.</p>
   <ol>
     <li><strong>Normal Yönünü Kontrol Et:</strong> \(\mathbf{\nu}\) bölgenin dışına mı bakıyor? (Halka bölgesinde dış çemberde dışarı, iç delik çemberinde merkeze — yani yine bölgenin dışına! — bakar.)</li>
@@ -455,14 +455,14 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
 
 <div class="practice-card">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik 4.2 — Halka Bölgesinde 2D Gauß Akı Hesabı</div>
+    <div class="practice-title">Özgün Pratik 4.2 — Halka Bölgesinde 2D Gauß Akı Hesabı</div>
     <span class="badge purple">1'e 1 Uygulama • 2D Gauß</span>
   </div>
   <p>\(D = \{(x, y) \in \mathbb{R}^2 : 1 \le x^2 + y^2 \le 9\}\) halka bölgesi ve \(\mathbf{F}(x, y) = \begin{pmatrix} 3x + \cos(y^2) \\ 2y - \sin(x^3) \end{pmatrix}\) vektör alanı veriliyor. \(\mathbf{\nu}\) dışa bakan birim normal olmak üzere, tüm sınır \(\partial D\) (hem dış \(R=3\) hem iç \(r=1\) çemberi!) boyunca toplam akıyı \(\int_{\partial D} \mathbf{F} \cdot \mathbf{\nu}\,ds\) hesaplayınız.</p>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">🧭 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">\(\mathbf{F}\) tüm \(\mathbb{R}^2\)'de (dolayısıyla \(D\) halka bölgesinin bir komşuluğunda) \(C^1\)'dir ve \(D\) bir regulärer Bereich'tir.</div>
   <div class="hint-panel" data-hint-panel="2">Satz 4.7 (2D Gauß) uygula: \(\operatorname{div}\mathbf{F} = \frac{\partial}{\partial x}(3x + \cos(y^2)) + \frac{\partial}{\partial y}(2y - \sin(x^3)) = 3 + 2 = 5\).</div>
@@ -485,7 +485,7 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">✅ Anlama Kontrolü — Mini Quiz (Kap. 4)</div>
+      <div class="card-title">✓ Anlama Kontrolü — Mini Quiz (Kap. 4)</div>
     </div>
     <span class="badge success">Anında Geri Bildirim</span>
   </div>

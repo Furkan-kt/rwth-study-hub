@@ -6,9 +6,9 @@ window.SECTIONS = window.SECTIONS || {};
 window.SECTIONS['sec-et-kap2'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">⚡ ET1 • Kapitel 02 (Sayfa 2–7)</span>
-    <span class="hero-tag">📏 Aufgaben 1, 2, 3 Eksiksiz</span>
-    <span class="hero-tag">🗣️ Termini Technici & Boyut Analizi</span>
+    <span class="hero-tag">ET1 • Kapitel 02 (Sayfa 2–7)</span>
+    <span class="hero-tag">Aufgaben 1, 2, 3 Eksiksiz</span>
+    <span class="hero-tag">Termini Technici & Boyut Analizi</span>
   </div>
   <h1>ET1 — Kapitel 02: SI-Einheiten, Birim Hesabı & Termini Technici</h1>
   <p>Elektroteknikte tüm hesapların temeli: SI birim sistemi, birim önekleri (f'den G'ye), boyut analizi tuzakları, hesap makinesiz sadeleştirme teknikleri ve RWTH elektroteknik dili.</p>
@@ -17,7 +17,7 @@ window.SECTIONS['sec-et-kap2'] = String.raw`
 <!-- KONU ANLATIMI -->
 <div class="card">
   <div class="card-header">
-    <div><div class="card-title">📚 Konu Anlatımı — SI Sistemi, Önekler & Boyut Analizi</div></div>
+    <div><div class="card-title">Konu Anlatımı — SI Sistemi, Önekler & Boyut Analizi</div></div>
     <div style="display:flex;gap:8px;align-items:center">
       <span class="slide-badge">Teori • Kap. 02</span>
       <button class="done-toggle" data-done="sec-et-kap2">☐ Tamamlandı</button>
@@ -31,7 +31,7 @@ window.SECTIONS['sec-et-kap2'] = String.raw`
     </table>
   </div>
   <div class="callout warn">
-    <div class="callout-title">⚠️ Birim Hesabında 4 Altın Kural</div>
+    <div class="callout-title">Birim Hesabında 4 Altın Kural</div>
     <ol style="margin-bottom:0">
       <li><strong>Önek birimin parçasıdır ve üs alırken o da üssü alır!</strong> \((125\,\text{kA})^2 = 125^2 \cdot (10^3)^2\,\text{A}^2 = 15625\cdot 10^6\,\text{A}^2\).</li>
       <li><strong>Toplama/çıkarma yalnız AYNI boyuttaki birimlerde yapılır!</strong> Farklı birimleri toplayamazsın; aynı boyutta ama farklı önekteyse önce aynı öneke çevir!</li>
@@ -44,7 +44,7 @@ window.SECTIONS['sec-et-kap2'] = String.raw`
 <!-- AUFGABE 1 -->
 <div class="card">
   <div class="card-header">
-    <div class="card-title">📝 Aufgabe 1: SI-Einheiten (Sayfa 2–3)</div>
+    <div class="card-title">Aufgabe 1: SI-Einheiten (Sayfa 2–3)</div>
     <span class="slide-badge">A. 1.1 – 1.3</span>
   </div>
   <p><strong>1.1. SI nedir?</strong> Uluslararası Birimler Sistemi (<em>Système international d’unités</em>); fiziksel büyüklüklerin ölçülmesi için 7 temel birim ve doğa sabitlerine dayanan, bilimde ve mühendislikte evrensel olarak kabul edilen tutarlı birim sistemidir.</p>
@@ -88,13 +88,13 @@ window.SECTIONS['sec-et-kap2'] = String.raw`
 <!-- AUFGABE 2 -->
 <div class="card">
   <div class="card-header">
-    <div class="card-title">📝 Aufgabe 2: Rechnen mit Einheiten (Sayfa 4–5 — Tüm 9 Soru Eksiksiz!)</div>
+    <div class="card-title">Aufgabe 2: Rechnen mit Einheiten (Sayfa 4–5 — Tüm 9 Soru Eksiksiz!)</div>
     <span class="slide-badge">A. 2.1 – 2.9</span>
   </div>
 
   <div class="formula-box">
     <p><strong>2.1.</strong> \(\displaystyle \frac{1\,\text{kV}}{5\,\text{nV}} = \frac{1\cdot 10^{3}\,\cancel{\text{V}}}{5\cdot 10^{-9}\,\cancel{\text{V}}} = \frac{1}{5}\cdot 10^{3-(-9)} = 0{,}2\cdot 10^{12} = \mathbf{2\cdot 10^{11}}\)<br>
-    <em>⚠️ DİKKAT:</em> Volt birimi sadeleşti! Sonuç <strong>boyutsuz</strong> bir sayıdır; asla "200 G" yazma (birim olmadan önek yazılmaz!).</p>
+    <em> DİKKAT:</em> Volt birimi sadeleşti! Sonuç <strong>boyutsuz</strong> bir sayıdır; asla "200 G" yazma (birim olmadan önek yazılmaz!).</p>
 
     <p><strong>2.2.</strong> \(\displaystyle \frac{99\,\text{mV}}{33\,\text{nA}} = \frac{99\cdot 10^{-3}\,\text{V}}{33\cdot 10^{-9}\,\text{A}} = 3\cdot 10^{-3-(-9)}\,\frac{\text{V}}{\text{A}} = 3\cdot 10^{6}\,\Omega = \mathbf{3\,\text{M}\Omega}\)</p>
 
@@ -109,7 +109,7 @@ window.SECTIONS['sec-et-kap2'] = String.raw`
     Önce her terimi SI temel birimlerine açalım:<br>
     • 1. Terim: \(1\,\text{N}\cdot 1\,\text{C} = 1\,\frac{\text{kg}\cdot\text{m}}{\text{s}^2}\cdot 1\,\text{A}\cdot\text{s} = 1\,\frac{\text{kg}\cdot\text{m}\cdot\text{A}}{\text{s}}\)<br>
     • 2. Terim: \(1\,\text{Wb}\cdot 3\,\text{s} = 3\,\frac{\text{kg}\cdot\text{m}^2}{\text{s}^2\cdot\text{A}}\cdot\text{s} = 3\,\frac{\text{kg}\cdot\text{m}^2}{\text{s}\cdot\text{A}}\)<br>
-    <strong>🚨 SONUÇ: TOPLANAMAZ (Nicht addierbar)!</strong> İki terimin fiziksel birimleri tamamen farklıdır (elma ile armut toplanmaz!). Klasik Prof. Sauer tuzağı!</p>
+    <strong>SONUÇ: TOPLANAMAZ (Nicht addierbar)!</strong> İki terimin fiziksel birimleri tamamen farklıdır (elma ile armut toplanmaz!). Klasik Prof. Sauer tuzağı!</p>
 
     <p><strong>2.7.</strong> Verilenler: \(s = 23{,}809\,\text{mm} = 23{,}809\cdot 10^{-3}\,\text{m}\), \(B = 1414\,\text{mT} = 1{,}414\,\text{T}\), \(F = 1\,\text{N}\), \(\alpha = 45^\circ\).<br>
     \(F = I\cdot s\cdot B\cdot \sin(\alpha) \;\Longrightarrow\; I = \dfrac{F}{s\cdot B\cdot \sin(\alpha)}\)<br>
@@ -159,57 +159,57 @@ window.SECTIONS['sec-et-kap2'] = String.raw`
 <!-- AUFGABE 3 -->
 <div class="card">
   <div class="card-header">
-    <div class="card-title">📝 Aufgabe 3: Termini Technici — Elektroteknik Dili (Sayfa 6–7 Eksiksiz!)</div>
+    <div class="card-title">Aufgabe 3: Termini Technici — Elektroteknik Dili (Sayfa 6–7 Eksiksiz!)</div>
     <span class="slide-badge">A. 3.1 – 3.6</span>
   </div>
   <div class="grid-2">
     <div class="step-card">
       <h4 style="margin-top:0">3.1. Elektrischer Strom</h4>
       <ul style="list-style:none;margin-left:0">
-        <li>✅ <strong>Doğru:</strong> André-Marie Ampère Fransız fizikçi ve matematikçiydi.</li>
-        <li>✅ <strong>Doğru:</strong> Akımın SI birimi onun adıyla anılır.</li>
-        <li>❌ <strong>Yanlış:</strong> SI birimi Almanca/SI'da aksansız <strong>Ampere</strong> yazılır!</li>
-        <li>❌ <strong>Yanlış:</strong> <em>"Stromabfall"</em> YANLIŞTIR! Akım düşmez, akar!</li>
-        <li>✅ <strong>Doğru:</strong> <em>"Stromfluss durch ein Bauteil"</em> kısaca "Strom" denir.</li>
+        <li>✓ <strong>Doğru:</strong> André-Marie Ampère Fransız fizikçi ve matematikçiydi.</li>
+        <li>✓ <strong>Doğru:</strong> Akımın SI birimi onun adıyla anılır.</li>
+        <li>✗ <strong>Yanlış:</strong> SI birimi Almanca/SI'da aksansız <strong>Ampere</strong> yazılır!</li>
+        <li>✗ <strong>Yanlış:</strong> <em>"Stromabfall"</em> YANLIŞTIR! Akım düşmez, akar!</li>
+        <li>✓ <strong>Doğru:</strong> <em>"Stromfluss durch ein Bauteil"</em> kısaca "Strom" denir.</li>
       </ul>
       <h4>3.2. Elektrische Spannung</h4>
       <ul style="list-style:none;margin-left:0">
-        <li>✅ <strong>Doğru:</strong> Alessandro Volta İtalyan fizikçiydi.</li>
-        <li>✅ <strong>Doğru:</strong> Gerilimin SI birimi Volt onun adıyla anılır.</li>
-        <li>❌ <strong>Yanlış:</strong> \(U\) tam da <em>Unterschied</em> (iki potansiyel arasındaki fark!) olarak yorumlanır!</li>
-        <li>✅ <strong>Doğru:</strong> İngilizcedeki \(V\) sembolü Volt biriminden gelir.</li>
-        <li>❌ <strong>Yanlış:</strong> <em>"Spannungsfluss"</em> YANLIŞTIR! Gerilim akmaz, düşer / uygulanır!</li>
+        <li>✓ <strong>Doğru:</strong> Alessandro Volta İtalyan fizikçiydi.</li>
+        <li>✓ <strong>Doğru:</strong> Gerilimin SI birimi Volt onun adıyla anılır.</li>
+        <li>✗ <strong>Yanlış:</strong> \(U\) tam da <em>Unterschied</em> (iki potansiyel arasındaki fark!) olarak yorumlanır!</li>
+        <li>✓ <strong>Doğru:</strong> İngilizcedeki \(V\) sembolü Volt biriminden gelir.</li>
+        <li>✗ <strong>Yanlış:</strong> <em>"Spannungsfluss"</em> YANLIŞTIR! Gerilim akmaz, düşer / uygulanır!</li>
       </ul>
       <h4>3.3. Widerstand und Leitwert</h4>
       <ul style="list-style:none;margin-left:0">
-        <li>✅ <strong>Doğru:</strong> Georg Simon Ohm Alman fizikçi ve matematikçiydi.</li>
-        <li>✅ <strong>Doğru:</strong> Direncin birimi Ohm onun adıyla anılır.</li>
-        <li>✅ <strong>Doğru:</strong> Siemens, Ernst Werner Siemens'ten gelir.</li>
-        <li>❌ <strong>Yanlış:</strong> Siemens direnç (\(R\)) için değil, <strong>iletkenlik (Leitwert \(G = 1/R\))</strong> içindir!</li>
-        <li>✅ <strong>Doğru:</strong> Mho (\(\mho\)), "Ohm"un tersten yazılışıdır ve iletkenliğin eski birimidir.</li>
+        <li>✓ <strong>Doğru:</strong> Georg Simon Ohm Alman fizikçi ve matematikçiydi.</li>
+        <li>✓ <strong>Doğru:</strong> Direncin birimi Ohm onun adıyla anılır.</li>
+        <li>✓ <strong>Doğru:</strong> Siemens, Ernst Werner Siemens'ten gelir.</li>
+        <li>✗ <strong>Yanlış:</strong> Siemens direnç (\(R\)) için değil, <strong>iletkenlik (Leitwert \(G = 1/R\))</strong> içindir!</li>
+        <li>✓ <strong>Doğru:</strong> Mho (\(\mho\)), "Ohm"un tersten yazılışıdır ve iletkenliğin eski birimidir.</li>
       </ul>
     </div>
     <div class="step-card">
       <h4 style="margin-top:0">3.4. Elektrische Leistung</h4>
       <ul style="list-style:none;margin-left:0">
-        <li>✅ <strong>Doğru:</strong> James Watt İskoç mucit ve makine mühendisiydi.</li>
-        <li>✅ <strong>Doğru:</strong> Gücün SI birimi Watt onun adıyla anılır.</li>
-        <li>❌ <strong>Yanlış:</strong> Pozitif güç <em>veren (abgibt)</em> iki uçlu tüketici (Verbraucher) değil, <strong>üreteçtir (Erzeuger)</strong>!</li>
-        <li>✅ <strong>Doğru:</strong> Akım ve gerilim aynı fazdaysa (VZS'de aynı işaretli) elektrik gücü harcanır (ısıya dönüşür).</li>
+        <li>✓ <strong>Doğru:</strong> James Watt İskoç mucit ve makine mühendisiydi.</li>
+        <li>✓ <strong>Doğru:</strong> Gücün SI birimi Watt onun adıyla anılır.</li>
+        <li>✗ <strong>Yanlış:</strong> Pozitif güç <em>veren (abgibt)</em> iki uçlu tüketici (Verbraucher) değil, <strong>üreteçtir (Erzeuger)</strong>!</li>
+        <li>✓ <strong>Doğru:</strong> Akım ve gerilim aynı fazdaysa (VZS'de aynı işaretli) elektrik gücü harcanır (ısıya dönüşür).</li>
       </ul>
       <h4>3.5. Ladung</h4>
       <ul style="list-style:none;margin-left:0">
-        <li>❌ <strong>Yanlış:</strong> <em>"Fällt ... ein Strom ab"</em> ifadesi YANLIŞTIR (akım düşmez, akar!).</li>
-        <li>✅ <strong>Doğru:</strong> Sabit \(I\) akımı \(t\) süresince akarsa \(Q = I\cdot t\) yük taşınır.</li>
-        <li>✅ <strong>Doğru:</strong> \(1\,\text{C} = 1\,\text{A}\cdot\text{s}\).</li>
-        <li>❌ <strong>Yanlış:</strong> \(\text{C} \leftrightarrow \text{Ah}\) dönüşümü <strong>mümkündür</strong>: \(1\,\text{Ah} = 3600\,\text{A}\cdot\text{s} = 3600\,\text{C}\)!</li>
-        <li>❌ <strong>Yanlış:</strong> E-Bike akülerindeki \(\text{Wh}\) (enerji!) gerilimden bağımsız enerji kıyaslaması sağladığı için <strong>çok yararlıdır</strong>!</li>
+        <li>✗ <strong>Yanlış:</strong> <em>"Fällt ... ein Strom ab"</em> ifadesi YANLIŞTIR (akım düşmez, akar!).</li>
+        <li>✓ <strong>Doğru:</strong> Sabit \(I\) akımı \(t\) süresince akarsa \(Q = I\cdot t\) yük taşınır.</li>
+        <li>✓ <strong>Doğru:</strong> \(1\,\text{C} = 1\,\text{A}\cdot\text{s}\).</li>
+        <li>✗ <strong>Yanlış:</strong> \(\text{C} \leftrightarrow \text{Ah}\) dönüşümü <strong>mümkündür</strong>: \(1\,\text{Ah} = 3600\,\text{A}\cdot\text{s} = 3600\,\text{C}\)!</li>
+        <li>✗ <strong>Yanlış:</strong> E-Bike akülerindeki \(\text{Wh}\) (enerji!) gerilimden bağımsız enerji kıyaslaması sağladığı için <strong>çok yararlıdır</strong>!</li>
       </ul>
       <h4>3.6. Strom oder Spannung?</h4>
       <ul style="list-style:none;margin-left:0">
-        <li>✅ <strong>Doğru:</strong> Avukatlar ve tur acenteleri sıkça "Stromspannung" der.</li>
-        <li>✅ <strong>Doğru:</strong> Bununla gittikleri ülkedeki şebeke gerilimini kastederler.</li>
-        <li>✅ <strong>Doğru:</strong> <strong>Elektroteknikçiler bu kelimeyi ASLA KULLANMAZ!</strong></li>
+        <li>✓ <strong>Doğru:</strong> Avukatlar ve tur acenteleri sıkça "Stromspannung" der.</li>
+        <li>✓ <strong>Doğru:</strong> Bununla gittikleri ülkedeki şebeke gerilimini kastederler.</li>
+        <li>✓ <strong>Doğru:</strong> <strong>Elektroteknikçiler bu kelimeyi ASLA KULLANMAZ!</strong></li>
       </ul>
     </div>
   </div>
@@ -222,9 +222,9 @@ window.SECTIONS['sec-et-kap2'] = String.raw`
 window.SECTIONS['sec-et-kap3'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">⚡ ET1 • Kapitel 03 (Sayfa 8–12)</span>
-    <span class="hero-tag">🔋 Aufgaben 4, 5, 6, 7 Eksiksiz</span>
-    <span class="hero-tag">📐 Alan/Eşpotansiyel Çizimleri & Gerilim Bölücü</span>
+    <span class="hero-tag">ET1 • Kapitel 03 (Sayfa 8–12)</span>
+    <span class="hero-tag">Aufgaben 4, 5, 6, 7 Eksiksiz</span>
+    <span class="hero-tag">Alan/Eşpotansiyel Çizimleri & Gerilim Bölücü</span>
   </div>
   <h1>ET1 — Kapitel 03: Elektrisches Feld, Potential & Spannungsteiler</h1>
   <p>Elektrik alanı \(\vec{E}\), potansiyel \(\Phi\), gerilim oku kuralı, 3 alan/eşpotansiyel çiziminin detaylı fiziksel analizi, düğüm potansiyeli hesapları ve yüksüz/yüklü gerilim bölücü türetmeleri.</p>
@@ -233,7 +233,7 @@ window.SECTIONS['sec-et-kap3'] = String.raw`
 <!-- KONU ANLATIMI -->
 <div class="card">
   <div class="card-header">
-    <div><div class="card-title">📚 Konu Anlatımı — Elektrik Alanı, Potansiyel & Gerilim Oku Kuralı</div></div>
+    <div><div class="card-title">Konu Anlatımı — Elektrik Alanı, Potansiyel & Gerilim Oku Kuralı</div></div>
     <div style="display:flex;gap:8px;align-items:center">
       <span class="slide-badge">Teori • Kap. 03</span>
       <button class="done-toggle" data-done="sec-et-kap3">☐ Tamamlandı</button>
@@ -262,7 +262,7 @@ window.SECTIONS['sec-et-kap3'] = String.raw`
 <!-- AUFGABE 4 -->
 <div class="card">
   <div class="card-header">
-    <div class="card-title">📝 Aufgabe 4: Einführung Potential und Spannung (Sayfa 8–9)</div>
+    <div class="card-title">Aufgabe 4: Einführung Potential und Spannung (Sayfa 8–9)</div>
     <span class="slide-badge">A. 4.1 – 4.8</span>
   </div>
   <ol>
@@ -384,7 +384,7 @@ window.SECTIONS['sec-et-kap3'] = String.raw`
 <!-- AUFGABE 5 -->
 <div class="card">
   <div class="card-header">
-    <div class="card-title">📝 Aufgabe 5: Potential 2 — Gerilim & Akım Kaynaklı Ağlarda Potansiyel (Sayfa 10)</div>
+    <div class="card-title">Aufgabe 5: Potential 2 — Gerilim & Akım Kaynaklı Ağlarda Potansiyel (Sayfa 10)</div>
     <span class="slide-badge">A. 5.1 – 5.2</span>
   </div>
 
@@ -480,7 +480,7 @@ window.SECTIONS['sec-et-kap3'] = String.raw`
 <!-- AUFGABE 6 & 7 -->
 <div class="card">
   <div class="card-header">
-    <div class="card-title">📝 Aufgabe 6 (Spannungsteiler — S.11) & Aufgabe 7 (Potential 4 — S.12)</div>
+    <div class="card-title">Aufgabe 6 (Spannungsteiler — S.11) & Aufgabe 7 (Potential 4 — S.12)</div>
     <span class="slide-badge">A. 6.1–6.5 & 7.1–7.2</span>
   </div>
 
@@ -496,7 +496,7 @@ window.SECTIONS['sec-et-kap3'] = String.raw`
       </li>
       <li><strong>6.3.</strong> \(\phi_B = -3\,\text{V}\) verilmiş! \(U_1 = \phi_A - \phi_B \Rightarrow \mathbf{\phi_A} = \phi_B + U_1 = -3 + 9 = \mathbf{+6\,\text{V}}\).<br>
         \(U_2 = \phi_B - \phi_C \Rightarrow \mathbf{\phi_C} = \phi_B - U_2 = -3 - 27 = \mathbf{-30\,\text{V}}\). <em>(Kontrol: \(\phi_A - \phi_C = 6-(-30)=36\,\text{V}=U_0\) ✓!)</em></li>
-      <li><strong>6.4. 🚨 KLASİK TUZAK — \(R_3=18\,\text{k}\Omega\) A ile C arasına bağlanırsa:</strong><br>
+      <li><strong>6.4. KLASİK TUZAK — \(R_3=18\,\text{k}\Omega\) A ile C arasına bağlanırsa:</strong><br>
         A ve C uçları doğrudan <strong>ideal gerilim kaynağı \(U_0\)</strong>'a bağlıdır! \(R_3\) kaynağa paraleldir, bu yüzden \(U_{AC} = U_0 = 36\,\text{V}\) sabit kalır! Dolayısıyla \(R_1\) ve \(R_2\) kolundaki hiçbir gerilim/potansiyel <strong>DEĞİŞMEZ:</strong><br>
         \(\mathbf{U_1 = 9\,\text{V},\;\; U_2 = 27\,\text{V},\;\; \phi_A = +6\,\text{V},\;\; \phi_C = -30\,\text{V}}\)! <em>(Sadece kaynak akımı \(I_0 = 3\,\text{mA} + \frac{36\,\text{V}}{18\,\text{k}\Omega} = 5\,\text{mA}\) olur.)</em></li>
       <li><strong>6.5. Yüklü Gerilim Bölücü (Belasteter Spannungsteiler) — \(R_3=18\,\text{k}\Omega\) B ile C arasına bağlanırsa:</strong><br>
@@ -511,7 +511,7 @@ window.SECTIONS['sec-et-kap3'] = String.raw`
   <h3>Aufgabe 7: Potential 4 — Anahtar \(S_1\) ile Düğüm Analizi (Sayfa 12)</h3>
   <p>Verilenler: \(U_{01}=7\,\text{V}\) (ok <strong>YUKARI</strong>: \(0\to 1\)), \(U_{20}=3\,\text{V}\) (ok <strong>AŞAĞI</strong>: \(2\to 0\)), \(R_1=5\,\text{k}\Omega,\; R_2=20\,\text{k}\Omega,\; R_3=6\,\text{k}\Omega\).</p>
   <div class="callout danger">
-    <div class="callout-title">⚠️ Düğüm 1 ve Düğüm 2 Potansiyellerine Dikkat!</div>
+    <div class="callout-title">Düğüm 1 ve Düğüm 2 Potansiyellerine Dikkat!</div>
     • \(U_{01} = \Phi_0 - \Phi_1 = 0 - \Phi_1 = 7\,\text{V} \;\Longrightarrow\; \mathbf{\Phi_1 = -7\,\text{V}}\)! (Ok yukarı baktığı için düğüm 1 toprağın ALTINDADIR!)<br>
     • \(U_{20} = \Phi_2 - \Phi_0 = \Phi_2 - 0 = 3\,\text{V} \;\Longrightarrow\; \mathbf{\Phi_2 = +3\,\text{V}}\)!
   </div>
@@ -535,9 +535,9 @@ window.SECTIONS['sec-et-kap3'] = String.raw`
 window.SECTIONS['sec-et-kap4'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">⚡ ET1 • Kapitel 04 (Sayfa 13–16)</span>
-    <span class="hero-tag">🔋 Aufgaben 8 & 9 Eksiksiz</span>
-    <span class="hero-tag">📈 RC Şarj/Deşarj & Sabit Akım Grafikleri</span>
+    <span class="hero-tag">ET1 • Kapitel 04 (Sayfa 13–16)</span>
+    <span class="hero-tag">Aufgaben 8 & 9 Eksiksiz</span>
+    <span class="hero-tag">RC Şarj/Deşarj & Sabit Akım Grafikleri</span>
   </div>
   <h1>ET1 — Kapitel 04: Kondensatoren (Kondansatörler & RC Dinamiği)</h1>
   <p>Elektrik alanı, plaka kondansatör, depolanan enerji, kondansatör ağlarında zihinden tahmin tekniği, CR2032 RC şarj/deşarj eğrileri (Aufgabe 9.5) ve sabit akım kaynağı ile doğrusal şarj (Aufgabe 9.6).</p>
@@ -546,7 +546,7 @@ window.SECTIONS['sec-et-kap4'] = String.raw`
 <!-- KONU ANLATIMI -->
 <div class="card">
   <div class="card-header">
-    <div><div class="card-title">📚 Konu Anlatımı — Kondansatör Formülleri & Davranış Yasaları</div></div>
+    <div><div class="card-title">Konu Anlatımı — Kondansatör Formülleri & Davranış Yasaları</div></div>
     <div style="display:flex;gap:8px;align-items:center">
       <span class="slide-badge">Teori • Kap. 04</span>
       <button class="done-toggle" data-done="sec-et-kap4">☐ Tamamlandı</button>
@@ -579,7 +579,7 @@ window.SECTIONS['sec-et-kap4'] = String.raw`
 <!-- AUFGABE 8 -->
 <div class="card">
   <div class="card-header">
-    <div class="card-title">📝 Aufgabe 8: Kondensator 1 — Alan, MOSFET, Priz & Potansiyel Grafiği (S.13–14)</div>
+    <div class="card-title">Aufgabe 8: Kondensator 1 — Alan, MOSFET, Priz & Potansiyel Grafiği (S.13–14)</div>
     <span class="slide-badge">A. 8.1 – 8.5</span>
   </div>
   <div class="formula-box">
@@ -597,7 +597,7 @@ window.SECTIONS['sec-et-kap4'] = String.raw`
         • Alan şiddeti: \(E = \dfrac{U}{d} = \dfrac{1\,\text{V}}{1\cdot 10^{-3}\,\text{m}} = \mathbf{1000\,\text{V/m} = 1\,\text{kV/m}}\) (\(+x\) yönünde, soldan sağa).<br>
         • Potansiyel fonksiyonu: \(\Phi(x) = U\left(1 - \dfrac{x}{d}\right) = 1\,\text{V} - 1000\,\frac{\text{V}}{\text{m}}\cdot x\) (\(0\le x\le d\)).<br>
         • <strong>Elektrona Etkiyen Kuvvet:</strong> \(|F| = q\cdot E = 1{,}602\cdot 10^{-19}\,\text{C}\cdot 1000\,\frac{\text{V}}{\text{m}} = \mathbf{1{,}602\cdot 10^{-16}\,\text{N} = 0{,}1602\,\text{fN}}\).<br>
-        <strong>🚨 YÖN TUZAĞI:</strong> Elektron <strong>negatif</strong> yüklü (\(q_e = -q\)) olduğundan \(\vec{F} = -q\vec{E}\) <strong>\(-x\) yönünde</strong> (sola, \(+U\) plakasına doğru!) etkir!
+        <strong>YÖN TUZAĞI:</strong> Elektron <strong>negatif</strong> yüklü (\(q_e = -q\)) olduğundan \(\vec{F} = -q\vec{E}\) <strong>\(-x\) yönünde</strong> (sola, \(+U\) plakasına doğru!) etkir!
       </li>
     </ul>
   </div>
@@ -619,7 +619,7 @@ window.SECTIONS['sec-et-kap4'] = String.raw`
       <text x="52" y="49" text-anchor="end" font-size="12" font-weight="700" fill="#00549f">+U (1V)</text>
       <text x="60" y="158" text-anchor="middle" font-size="12" font-weight="700">0</text>
       <text x="290" y="158" text-anchor="middle" font-size="12" font-weight="700">d (1 mm)</text>
-      <text x="195" y="75" font-size="11.5" font-weight="700" fill="#00549f">Φ(x) = U·(1 − x/d)  (Eğim = −E)</text>
+      <text x="195" y="75" font-size="11.5" font-weight="700" fill="#00549f">Φ(x) = U·(1 − x/d) (Eğim = −E)</text>
       <!-- Electron force note -->
       <circle cx="220" cy="110" r="6" fill="#dc2626"/><text x="220" y="114" text-anchor="middle" font-size="10" fill="#fff" font-weight="800">e⁻</text>
       <line x1="212" y1="110" x2="165" y2="110" stroke="#dc2626" stroke-width="2.2" marker-end="url(#f8)"/>
@@ -632,7 +632,7 @@ window.SECTIONS['sec-et-kap4'] = String.raw`
 <!-- AUFGABE 9 -->
 <div class="card">
   <div class="card-header">
-    <div class="card-title">📝 Aufgabe 9: Kondensator 2 — Kapasitans Ağı, CR2032 RC Eğrileri & Sabit Akım (S.15–16)</div>
+    <div class="card-title">Aufgabe 9: Kondensator 2 — Kapasitans Ağı, CR2032 RC Eğrileri & Sabit Akım (S.15–16)</div>
     <span class="slide-badge">A. 9.1 – 9.6</span>
   </div>
 

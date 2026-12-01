@@ -3,17 +3,17 @@ window.UEBUNG_SECTIONS = window.UEBUNG_SECTIONS || {};
 window.UEBUNG_SECTIONS['sec-u-overview'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">📝 ET3 Übung • Ausgabe 2025 (IENT)</span>
-    <span class="hero-tag">🎯 Aufgabe 1.1 – 4.27 (66 Tam Çözüm)</span>
-    <span class="hero-tag">✍️ 25 Soru Tipi • 25 Özgün Pratik</span>
-    <span class="hero-tag">🚀 Sıfırdan z-Transformation Köprüsü</span>
+    <span class="hero-tag">ET3 Übung • Ausgabe 2025 (IENT)</span>
+    <span class="hero-tag">Aufgabe 1.1 – 4.27 (66 Tam Çözüm)</span>
+    <span class="hero-tag">25 Soru Tipi • 25 Özgün Pratik</span>
+    <span class="hero-tag">Sıfırdan z-Transformation Köprüsü</span>
   </div>
   <h1>ET3 Übung Master Rehberi — Aufgabe 1.1’den 4.27’ye Sıfır Ön Bilgiyle Adım Adım Çözümler</h1>
   <p>Bu portal, <strong>Prof. Dr.-Ing. Alexander Raake</strong> ve <strong>Prof. Dr.-Ing. Jens-Rainer Ohm</strong> (<strong>IENT</strong> — <em>Institut für Nachrichtentechnik / İletişim Tekniği Enstitüsü</em>) tarafından hazırlanan <em>Aufgaben und Lösungen zu Grundgebiete der Elektrotechnik 3 (Ausgabe 2025)</em> kitabının <strong>Kapitel 1–4</strong> arasındaki <strong>66 sorusunun tamamını</strong> hiçbir cebirsel adım atlamadan, her kısaltmayı açarak ve 25 farklı soru tipi için 1’e 1 özgün pratik sorularla öğretir.</p>
 </div>
 
 <div class="intuition-box">
-  <div class="intuition-title">🧠 Bu Portalı Nasıl Kullanmalısın? (ders-anlatim-neon Çalışma Akışı)</div>
+  <div class="intuition-title">Bu Portalı Nasıl Kullanmalısın? (Adım Adım Çalışma Akışı)</div>
   <p>Her bölümde önce <strong>Çözüm Tarifi (Rezept)</strong> kutusunu oku — bu kutu sana sınavda o soru tipini hangi kelimeden/sembollerden tanıyacağını ve hangi sırayla çözeceğini verir. Sonra her <strong>Aufgabe</strong> kartındaki <strong>Sonraki Adım ▶</strong> butonuyla tek tek ilerle; her satırın altındaki <em>“Bu adımda ne yaptık ve neden?”</em> açıklamasını gör. Her soru tipinin sonundaki mor <strong>Sana Özel Özgün Alıştırma</strong> kartında önce kendi başına dene, takılırsan <strong>İpucu 1 → 2 → 3</strong> butonlarını aç!</p>
 </div>
 
@@ -21,7 +21,7 @@ window.UEBUNG_SECTIONS['sec-u-overview'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">🗺️ ET3 Übung (Kapitel 1–4) Görsel Zihin Haritası</div>
+      <div class="card-title">ET3 Übung (Kapitel 1–4) Görsel Zihin Haritası</div>
       <div style="font-size:13px;color:var(--text-muted)">Tüm 66 sorunun büyük resimdeki yeri ve dönüşüm alanları arasındaki bağlantılar</div>
     </div>
     <span class="slide-badge">4 BÖLÜM • 66 AUFGABE</span>
@@ -89,15 +89,15 @@ window.UEBUNG_SECTIONS['sec-u-overview'] = String.raw`
       <!-- Bottom bridge bar -->
       <rect x="75" y="164" width="710" height="66" rx="12" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5" />
       <text x="430" y="188" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--rwth-blue)">Altın Bağlantı: Sürekli Alan ↔ Ayrık Alan Paralelliği</text>
-      <text x="430" y="208" text-anchor="middle" font-size="11.2" fill="var(--text)">Laplace (p = σ + j2πf, imajiner eksen σ=0 = FT)  ⟷  z-Transformation (z = r·e^(j2πf), birim çember |z|=1 = DTFT)</text>
-      <text x="430" y="223" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Kausal &amp; Stabil: p-düzleminde Re{p_P} &lt; 0 (Sol Yarı Düzlem)  ⟷  z-düzleminde |z_P| &lt; 1 (Birim Çember İçi)</text>
+      <text x="430" y="208" text-anchor="middle" font-size="11.2" fill="var(--text)">Laplace (p = σ + j2πf, imajiner eksen σ=0 = FT) ⟷ z-Transformation (z = r·e^(j2πf), birim çember |z|=1 = DTFT)</text>
+      <text x="430" y="223" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Kausal &amp; Stabil: p-düzleminde Re{p_P} &lt; 0 (Sol Yarı Düzlem) ⟷ z-düzleminde |z_P| &lt; 1 (Birim Çember İçi)</text>
     </svg>
   </div>
 </div>
 
 <!-- OFFICIAL PDF ERRATA & KLAUSUR-TIPP -->
 <div class="trap-box">
-  <div class="trap-title">⚠️ Resmi IENT Çözüm Föyünde (Ausgabe 2025) Yakaladığımız 5 Kritik Yazım Hatası &amp; Sınav Tuzağı</div>
+  <div class="trap-title">Resmi IENT Çözüm Föyünde (Ausgabe 2025) Yakaladığımız 5 Kritik Yazım Hatası &amp; Sınav Tuzağı</div>
   <p>Çözümleri satır satır doğrularken resmi çözüm kitapçığındaki şu 5 küçük baskı/yazım hatasını tespit ettik ve ilgili çözümlerde 100% doğru cebirle gösterdik:</p>
   <ul>
     <li><strong>Aufgabe 2.11 (PDF s.53, denklem 11 → 1 geçişi):</strong> Kitapçık sol tarafta yanlışlıkla \(U_1(p)\) yazmış (doğrusu \(U_0(p)\)); ayrıca (8)’de \(pC_2(p)\) yerine \(pC_2\) olmalı. Nihai \(H(p)\) sonucu doğrudur.</li>
@@ -112,7 +112,7 @@ window.UEBUNG_SECTIONS['sec-u-overview'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">🧭 25 Soru Tipi (Aufgabentypen) Hızlı Atlama Rehberi</div>
+      <div class="card-title">25 Soru Tipi (Aufgabentypen) Hızlı Atlama Rehberi</div>
       <div style="font-size:13px;color:var(--text-muted)">Herhangi bir soru tipine tıkla — doğrudan ilgili Übung çözümlerine ve 1’e 1 özgün pratiğine zıpla</div>
     </div>
     <span class="slide-badge">66 AUFGABE → 25 TİP</span>
@@ -163,12 +163,12 @@ window.UEBUNG_SECTIONS['sec-u-overview'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">📖 Sabit Kısaltma &amp; Teknik Terim Sözlüğü (ders-anlatim-neon Kuralı)</div>
+      <div class="card-title">Sabit Kısaltma &amp; Teknik Terim Sözlüğü</div>
       <div style="font-size:13px;color:var(--text-muted)">Übung boyunca geçen her kısaltmanın orijinal açılımı ve sıfırdan Türkçe anlamı</div>
     </div>
     <span class="slide-badge">28 KISALTMA • ANLIK ARAMA</span>
   </div>
-  <input type="search" id="abbrFilter" class="sidebar-search" placeholder="🔎 Kısaltma veya terim filtrele (örn. PBZ, ZOH, BIBO, DTFT, MFB)..." />
+  <input type="search" id="abbrFilter" class="sidebar-search" placeholder="Kısaltma veya terim filtrele (örn. PBZ, ZOH, BIBO, DTFT, MFB)..." />
   <div class="abbr-grid" id="abbrGrid">
     <div class="abbr-chip"><strong>ET3</strong> — <em>Grundgebiete der Elektrotechnik 3</em> (Elektrik Mühendisliğinin Temelleri 3: Sinyaller ve Sistemler).</div>
     <div class="abbr-chip"><strong>IENT</strong> — <em>Institut für Nachrichtentechnik</em> (RWTH Aachen İletişim Tekniği Enstitüsü).</div>

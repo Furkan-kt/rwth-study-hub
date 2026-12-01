@@ -7,10 +7,10 @@ window.HM3_UK_SECTIONS = window.HM3_UK_SECTIONS || {};
 window.HM3_UK_SECTIONS['sec-huk-b1'] = String.raw`
 <div class="section-hero section-header">
   <div class="tag-row">
-    <span class="hero-tag">📘 Übungsblatt 1 • 12.10.2026</span>
+    <span class="hero-tag">Übungsblatt 1 • 12.10.2026</span>
     <span class="teil-badge teil-a">Teil A · Globalübung (A1–A4)</span>
-    <span class="hero-tag">🧭 Vektoranalysis Temelleri</span>
-    <span class="hero-tag">✍️ 4 Görev + 4 Özgün Pratik + 2 Mini-Quiz</span>
+    <span class="hero-tag">Vektoranalysis Temelleri</span>
+    <span class="hero-tag">4 Görev + 4 Özgün Pratik + 2 Mini-Quiz</span>
   </div>
   <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap">
     <div>
@@ -35,7 +35,7 @@ window.HM3_UK_SECTIONS['sec-huk-b1'] = String.raw`
 
 <div class="card">
   <div class="card-header">
-    <div class="card-title">📖 Blatt 1 Kısaltmalar &amp; Operatör Özeti (Sıfırdan Başlangıç)</div>
+    <div class="card-title">Blatt 1 Kısaltmalar &amp; Operatör Özeti (Sıfırdan Başlangıç)</div>
     <span class="badge cyan">Tüm Kısaltmalar Açık</span>
   </div>
   <div class="abbr-grid">
@@ -62,16 +62,16 @@ window.HM3_UK_SECTIONS['sec-huk-b1'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong><br />
+    <p><strong>DE · Orijinal Metin:</strong><br />
     <em>(a) Sei \(U \subset \mathbb{R}^n\) offen und \(\mathbf{f} = (f_1, \dots, f_m)^T : U \to \mathbb{R}^m\) stetig differenzierbar. Begründen Sie, dass \(D\mathbf{f}(\mathbf{x}) = \bigl((\nabla f_1(\mathbf{x}))^T;\; \dots;\; (\nabla f_m(\mathbf{x}))^T\bigr)\) (satırlar hâlinde), und folgern Sie für \(\mathbf{v} \in \mathbb{R}^n\), dass \(D\mathbf{f}(\mathbf{x})\mathbf{v} = (\nabla f_1(\mathbf{x}) \cdot \mathbf{v},\; \dots,\; \nabla f_m(\mathbf{x}) \cdot \mathbf{v})^T\).</em><br />
     <em>(b) Berechnen Sie die Jacobimatrix, die Divergenz und die Rotation des Vektorfeldes \(\mathbf{F} : \mathbb{R}^3 \to \mathbb{R}^3\), \(\mathbf{F}(x_1, x_2, x_3) = (x_1,\; x_2 x_3,\; 2x_3^2)^T\). Wie lassen sich die Divergenz und die Rotation aus der Jacobimatrix ablesen?</em></p>
-    <p><strong>🇹🇷 Türkçe:</strong><br />
+    <p><strong>Türkçe:</strong><br />
     (a) Açık \(U \subset \mathbb{R}^n\) üzerinde sürekli türevlenebilir (\(C^1\)) \(\mathbf{f} = (f_1,\dots,f_m)^T\) için Jacobi matrisi \(D\mathbf{f}(\mathbf{x})\)'in satırlarının \((\nabla f_i(\mathbf{x}))^T\) olduğunu gerekçelendiriniz ve her \(\mathbf{v}\in\mathbb{R}^n\) için \(D\mathbf{f}(\mathbf{x})\mathbf{v}\) çarpımının bileşenlerinin \(\nabla f_i(\mathbf{x})\cdot\mathbf{v}\) olduğunu gösteriniz.<br />
     (b) \(\mathbf{F}(x_1, x_2, x_3) = (x_1,\; x_2 x_3,\; 2x_3^2)^T\) alanının Jacobi matrisini, diverjansını ve rotasyonelini hesaplayınız. Diverjans ve rotasyonel doğrudan Jacobi matrisinden nasıl okunur?</p>
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p><span class="de-term" data-tr="Jacobi matrisi: m çıktılı, n girdili bir dönüşümün tüm 1. mertebe kısmi türevlerini satır=çıktı, sütun=girdi kuralıyla toplayan m×n matrisi.">Jacobimatrix</span> \(D\mathbf{F}\), bir vektör alanının tüm yerel türev bilgisini taşıyan ana kontrol panelidir! Bu \(3\times 3\) tablonun <strong>ana köşegen elemanlarını toplarsan</strong> sana doğrudan <span class="de-term" data-tr="Iraksama (Diverjans): yerel kaynak yoğunluğu, Jacobi matrisinin izi (köşegen toplamı).">Divergenz</span>'i verir; <strong>köşegen dışındaki simetrik çiftleri birbirinden çıkarırsan</strong> sana doğrudan <span class="de-term" data-tr="Rotasyonel: yerel girdap yoğunluğu, Jacobi matrisinin köşegen dışı ters simetrik farklarından okunur.">Rotation</span>'u verir!</p>
   </div>
 
@@ -179,12 +179,12 @@ window.HM3_UK_SECTIONS['sec-huk-b1'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (Elle Sağlama)</div>
-    <p>\(\operatorname{div}(\operatorname{rot}\mathbf{F}) = \frac{\partial(-x_2)}{\partial x_1} + \frac{\partial(0)}{\partial x_2} + \frac{\partial(0)}{\partial x_3} = 0 + 0 + 0 = 0\) ✅ (A 2(c) özdeşliğini anında sağladı!). Ayrıca \(D\mathbf{F}\) üst üçgen bir matris olup tek sıfır dışı köşegen-dışı elemanı \(J_{23} = x_2\)'dir; bu yüzden sadece \((3,2)-(2,3)\) farkını içeren 1. bileşenin sıfırdan farklı (\(-x_2\)) çıkması tamamen mantıklıdır!</p>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (Elle Sağlama)</div>
+    <p>\(\operatorname{div}(\operatorname{rot}\mathbf{F}) = \frac{\partial(-x_2)}{\partial x_1} + \frac{\partial(0)}{\partial x_2} + \frac{\partial(0)}{\partial x_3} = 0 + 0 + 0 = 0\) ✓ (A 2(c) özdeşliğini anında sağladı!). Ayrıca \(D\mathbf{F}\) üst üçgen bir matris olup tek sıfır dışı köşegen-dışı elemanı \(J_{23} = x_2\)'dir; bu yüzden sadece \((3,2)-(2,3)\) farkını içeren 1. bileşenin sıfırdan farklı (\(-x_2\)) çıkması tamamen mantıklıdır!</p>
   </div>
 
   <div class="rezept-box">
-    <div class="rezept-title">🧭 Sınav Tarifi (Rezept) — Jacobimatrix'ten Tek Hamlede div &amp; rot Okuma</div>
+    <div class="rezept-title">Sınav Tarifi (Rezept) — Jacobimatrix'ten Tek Hamlede div &amp; rot Okuma</div>
     <ol>
       <li>Her bileşen \(F_i\)'nin gradientini satır olarak yazıp \(J = D\mathbf{F}\) matrisini kur (satır = bileşen \(F_i\), sütun = türev değişkeni \(x_j\)).</li>
       <li><strong>Divergenz:</strong> Köşegeni topla: \(J_{11} + J_{22} + J_{33}\).</li>
@@ -197,15 +197,15 @@ window.HM3_UK_SECTIONS['sec-huk-b1'] = String.raw`
 <!-- PRATİK 1 (A 1) -->
 <div class="practice-card" id="prac-b1-1">
   <div class="practice-head">
-    <div class="practice-title">✍️ 1'e 1 Özgün Alıştırma 1 (A 1 Paraleli — Jacobimatrix, div &amp; rot)</div>
+    <div class="practice-title">1'e 1 Özgün Alıştırma 1 (A 1 Paraleli — Jacobimatrix, div &amp; rot)</div>
     <span class="badge purple">Paralel Pratik</span>
   </div>
   <p>\(\mathbf{G} : \mathbb{R}^3 \to \mathbb{R}^3\), \(\mathbf{G}(x_1, x_2, x_3) = (x_1 x_2,\;\; 3x_2^2,\;\; x_1 + x_2 x_3)^T\) vektör alanının Jacobi matrisi \(D\mathbf{G}(\mathbf{x})\)'i hesaplayınız ve bu matristen doğrudan \(\operatorname{div}\mathbf{G}(\mathbf{x})\) ile \(\operatorname{rot}\mathbf{G}(\mathbf{x})\)'i okuyunuz.</p>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Ara kontrol değeri</button>
-    <button type="button" class="hint-btn" data-hint="sol">👁️ Adım Adım Tam Çözüm</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="sol">Adım Adım Tam Çözüm</button>
   </div>
   <div class="hint-panel" data-hint-panel="1"><p>Üç satırı sırayla hesapla: 1. satır \(\nabla(x_1 x_2)^T\), 2. satır \(\nabla(3x_2^2)^T\), 3. satır \(\nabla(x_1 + x_2 x_3)^T\).</p></div>
   <div class="hint-panel" data-hint-panel="2"><p>Köşegenden \(\operatorname{div}\mathbf{G} = J_{11}+J_{22}+J_{33}\) ve köşegen dışı farklardan \(\operatorname{rot}\mathbf{G} = (J_{32}-J_{23},\; J_{13}-J_{31},\; J_{21}-J_{12})^T\) değerlerini oku.</p></div>
@@ -216,7 +216,7 @@ window.HM3_UK_SECTIONS['sec-huk-b1'] = String.raw`
     <p><strong>2. Divergenz (İz):</strong> \(\operatorname{div}\mathbf{G}(\mathbf{x}) = J_{11} + J_{22} + J_{33} = x_2 + 6x_2 + x_2 = \boxed{8x_2}\).</p>
     <p><strong>3. Rotation (Köşegen Dışı Farklar):</strong></p>
     \[ \operatorname{rot}\mathbf{G}(\mathbf{x}) = \begin{pmatrix} J_{32} - J_{23} \\ J_{13} - J_{31} \\ J_{21} - J_{12} \end{pmatrix} = \begin{pmatrix} x_3 - 0 \\ 0 - 1 \\ 0 - x_1 \end{pmatrix} = \boxed{\begin{pmatrix} x_3 \\ -1 \\ -x_1 \end{pmatrix}} \]
-    <p><strong>Sağlama:</strong> \(\operatorname{div}(\operatorname{rot}\mathbf{G}) = \partial_1(x_3) + \partial_2(-1) + \partial_3(-x_1) = 0 + 0 + 0 = 0\) ✅.</p>
+    <p><strong>Sağlama:</strong> \(\operatorname{div}(\operatorname{rot}\mathbf{G}) = \partial_1(x_3) + \partial_2(-1) + \partial_3(-x_1) = 0 + 0 + 0 = 0\) ✓.</p>
   </div>
 </div>
 
@@ -232,11 +232,11 @@ window.HM3_UK_SECTIONS['sec-huk-b1'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong><br />
+    <p><strong>DE · Orijinal Metin:</strong><br />
     <em>(a) Seien \(\phi : \mathbb{R}^3 \to \mathbb{R}\) und \(\mathbf{F} : \mathbb{R}^3 \to \mathbb{R}^3\) stetig differenzierbar. Zeigen Sie \(\operatorname{div}(\phi\mathbf{F}) = \nabla\phi \cdot \mathbf{F} + \phi\operatorname{div}\mathbf{F}\) und \(\operatorname{rot}(\phi\mathbf{F}) = \nabla\phi \times \mathbf{F} + \phi\operatorname{rot}\mathbf{F}\).</em><br />
     <em>(b) Seien \(\mathbf{c}, \mathbf{d} \in \mathbb{R}^3\) konstant und \(h : \mathbb{R} \to \mathbb{R}\) stetig differenzierbar. Berechnen Sie \(\nabla\bigl(h(\mathbf{c}\cdot\mathbf{x})\bigr)\), \(\operatorname{div}\bigl(h(\mathbf{c}\cdot\mathbf{x})\mathbf{d}\bigr)\) ve \(\operatorname{rot}\bigl(h(\mathbf{c}\cdot\mathbf{x})\mathbf{d}\bigr)\).</em><br />
     <em>(c) Zeigen Sie für zweimal stetig differenzierbare Funktionen \(\phi : \mathbb{R}^3 \to \mathbb{R}\) und Vektorfelder \(\mathbf{F} : \mathbb{R}^3 \to \mathbb{R}^3\): \(\operatorname{rot}(\nabla\phi) = \mathbf{0}\) und \(\operatorname{div}(\operatorname{rot}\mathbf{F}) = 0\).</em></p>
-    <p><strong>🇹🇷 Türkçe:</strong><br />
+    <p><strong>Türkçe:</strong><br />
     (a) \(C^1\) skaler \(\phi\) ve vektör alanı \(\mathbf{F}\) için \(\operatorname{div}(\phi\mathbf{F})\) ve \(\operatorname{rot}(\phi\mathbf{F})\) çarpım kurallarını bileşen bileşen kanıtlayınız.<br />
     (b) Sabit \(\mathbf{c}, \mathbf{d}\in\mathbb{R}^3\) ve \(h \in C^1(\mathbb{R})\) için düzlem dalga biçimli fonksiyonun gradientini, \(\mathbf{d}\) ile çarpımının diverjansını ve rotasyonelini hesaplayınız.<br />
     (c) \(C^2\) düzenli \(\phi\) ve \(\mathbf{F}\) için \(\operatorname{rot}(\nabla\phi) = \mathbf{0}\) ve \(\operatorname{div}(\operatorname{rot}\mathbf{F}) = 0\) özdeşliklerini Schwarz teoremiyle açıkça kanıtlayınız.</p>
@@ -307,12 +307,12 @@ window.HM3_UK_SECTIONS['sec-huk-b1'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (Özel Durum Kontrolü)</div>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (Özel Durum Kontrolü)</div>
     <p>(b) şıkkında \(\mathbf{c} = \mathbf{d}\) seçersek \(\mathbf{c}\times\mathbf{c} = \mathbf{0}\) olduğundan \(\operatorname{rot}(h(\mathbf{c}\cdot\mathbf{x})\mathbf{c}) = \mathbf{0}\) çıkar! Bu beklenen sonuçtur; çünkü \(H'(s) = h(s)\) ilkel fonksiyonuyla \(h(\mathbf{c}\cdot\mathbf{x})\mathbf{c} = \nabla(H(\mathbf{c}\cdot\mathbf{x}))\) tam bir gradient alanıdır ve (c) gereği rotasyonu sıfır olmak zorundadır!</p>
   </div>
 
   <div class="rezept-box">
-    <div class="rezept-title">🧭 Sınav Tarifi (Rezept) — Çarpım &amp; Düzlem Dalga Operatörleri</div>
+    <div class="rezept-title">Sınav Tarifi (Rezept) — Çarpım &amp; Düzlem Dalga Operatörleri</div>
     <ol>
       <li>\(\phi\mathbf{F}\) çarpımı gördüğünde önce (a) çarpım kurallarıyla ayır; sabit vektör \(\mathbf{d}\) varsa \(\operatorname{div}\mathbf{d}=0\), \(\operatorname{rot}\mathbf{d}=\mathbf{0}\) anında düşer!</li>
       <li>\(h(\mathbf{c}\cdot\mathbf{x})\) yapısında \(\nabla\) sadece \(h'\) türevi alıp yanına \(\mathbf{c}\) vektörünü düşürür; sonra \(\mathbf{d}\) ile iç çarpım (\(\operatorname{div}\)) veya çapraz çarpım (\(\operatorname{rot}\)) yapılır.</li>
@@ -324,15 +324,15 @@ window.HM3_UK_SECTIONS['sec-huk-b1'] = String.raw`
 <!-- PRATİK 2 (A 2) -->
 <div class="practice-card" id="prac-b1-2">
   <div class="practice-head">
-    <div class="practice-title">✍️ 1'e 1 Özgün Alıştırma 2 (A 2b Paraleli — Düzlem Dalga Üstel Alan)</div>
+    <div class="practice-title">1'e 1 Özgün Alıştırma 2 (A 2b Paraleli — Düzlem Dalga Üstel Alan)</div>
     <span class="badge purple">Paralel Pratik</span>
   </div>
   <p>Sabit vektörler \(\mathbf{c} = (1, -2, 2)^T\), \(\mathbf{d} = (3, 1, 0)^T\) ve \(h(s) = e^{2s}\) veriliyor. \(\nabla\bigl(e^{2\mathbf{c}\cdot\mathbf{x}}\bigr)\), \(\operatorname{div}\bigl(e^{2\mathbf{c}\cdot\mathbf{x}}\mathbf{d}\bigr)\) ve \(\operatorname{rot}\bigl(e^{2\mathbf{c}\cdot\mathbf{x}}\mathbf{d}\bigr)\) ifadelerini hesaplayınız.</p>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Ara kontrol değeri</button>
-    <button type="button" class="hint-btn" data-hint="sol">👁️ Adım Adım Tam Çözüm</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="sol">Adım Adım Tam Çözüm</button>
   </div>
   <div class="hint-panel" data-hint-panel="1"><p>Önce \(h'(s) = 2e^{2s}\) türevini, \(\mathbf{c}\cdot\mathbf{d}\) iç çarpımını ve \(\mathbf{c}\times\mathbf{d}\) çapraz çarpımını ayrı ayrı hesapla.</p></div>
   <div class="hint-panel" data-hint-panel="2"><p>A 2(b) formüllerini doğrudan uygula: \(\nabla = h'\mathbf{c}\), \(\operatorname{div} = h'(\mathbf{c}\cdot\mathbf{d})\), \(\operatorname{rot} = h'(\mathbf{c}\times\mathbf{d})\).</p></div>
@@ -344,7 +344,7 @@ window.HM3_UK_SECTIONS['sec-huk-b1'] = String.raw`
       <li>\(\mathbf{c}\cdot\mathbf{d} = 1\cdot 3 + (-2)\cdot 1 + 2\cdot 0 = 3 - 2 + 0 = 1 \implies \operatorname{div}(e^{2\mathbf{c}\cdot\mathbf{x}}\mathbf{d}) = \boxed{2e^{2(x_1 - 2x_2 + 2x_3)}}\).</li>
       <li>\(\mathbf{c}\times\mathbf{d} = \bigl((-2)\cdot 0 - 2\cdot 1,\;\; 2\cdot 3 - 1\cdot 0,\;\; 1\cdot 1 - (-2)\cdot 3\bigr)^T = (-2,\; 6,\; 7)^T \implies \operatorname{rot}(e^{2\mathbf{c}\cdot\mathbf{x}}\mathbf{d}) = \boxed{2e^{2(x_1 - 2x_2 + 2x_3)}(-2,\; 6,\; 7)^T}\).</li>
     </ul>
-    <p><strong>Sağlama:</strong> Çapraz çarpım her iki vektöre dik olmalı: \(\mathbf{c}\cdot(\mathbf{c}\times\mathbf{d}) = 1(-2)+(-2)(6)+2(7) = -2-12+14 = 0\) ✅, \(\mathbf{d}\cdot(\mathbf{c}\times\mathbf{d}) = 3(-2)+1(6)+0(7) = 0\) ✅.</p>
+    <p><strong>Sağlama:</strong> Çapraz çarpım her iki vektöre dik olmalı: \(\mathbf{c}\cdot(\mathbf{c}\times\mathbf{d}) = 1(-2)+(-2)(6)+2(7) = -2-12+14 = 0\) ✓, \(\mathbf{d}\cdot(\mathbf{c}\times\mathbf{d}) = 3(-2)+1(6)+0(7) = 0\) ✓.</p>
   </div>
 </div>
 
@@ -360,12 +360,12 @@ window.HM3_UK_SECTIONS['sec-huk-b1'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong><br />
+    <p><strong>DE · Orijinal Metin:</strong><br />
     <em>Sei \(n \ge 2\) und \(\Omega = \mathbb{R}^n \setminus \{\mathbf{0}\}\). Wir setzen \(r(\mathbf{x}) = |\mathbf{x}|\), \(\hat{\mathbf{e}}_r(\mathbf{x}) = \mathbf{x}/|\mathbf{x}|\). Die Identität \(\nabla r = \hat{\mathbf{e}}_r\) ist gegeben.</em><br />
     <em>(a) Berechnen Sie \(\operatorname{div}\hat{\mathbf{e}}_r\).</em><br />
     <em>(b) Sei \(h : (0,\infty) \to \mathbb{R}\) zweimal stetig differenzierbar und \(f(\mathbf{x}) = h(|\mathbf{x}|)\). Verwenden Sie \(\nabla f(\mathbf{x}) = h'(r)\hat{\mathbf{e}}_r(\mathbf{x})\), um zu zeigen, dass \(\Delta f(\mathbf{x}) = h''(r) + \frac{n-1}{r}h'(r)\).</em><br />
     <em>(c) Berechnen Sie \(\Delta|\mathbf{x}|^\alpha\) für \(\alpha \in \mathbb{R}\). Für welche Werte von \(\alpha\) ist diese Funktion auf \(\Omega\) harmonisch (\(\Delta|\mathbf{x}|^\alpha = 0\))?</em></p>
-    <p><strong>🇹🇷 Türkçe:</strong><br />
+    <p><strong>Türkçe:</strong><br />
     \(n \ge 2\) ve \(\Omega = \mathbb{R}^n \setminus \{\mathbf{0}\}\) üzerinde \(r(\mathbf{x}) = |\mathbf{x}|\), \(\hat{\mathbf{e}}_r = \mathbf{x}/|\mathbf{x}|\) ve \(\nabla r = \hat{\mathbf{e}}_r\) veriliyor.<br />
     (a) \(\operatorname{div}\hat{\mathbf{e}}_r\) ifadesini hesaplayınız.<br />
     (b) \(h \in C^2((0,\infty))\) ve \(f(\mathbf{x}) = h(|\mathbf{x}|)\) için \(\nabla f = h'(r)\hat{\mathbf{e}}_r\) formülünden hareketle radyal Laplace formülü \(\Delta f(\mathbf{x}) = h''(r) + \frac{n-1}{r}h'(r)\)'yi kanıtlayınız.<br />
@@ -433,12 +433,12 @@ window.HM3_UK_SECTIONS['sec-huk-b1'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (\(\alpha = 2\) Kontrolü)</div>
-    <p>\(\alpha = 2\) için \(|\mathbf{x}|^2 = x_1^2 + \dots + x_n^2\). Doğrudan kısmi türevlerle \(\partial_j^2(x_j^2) = 2 \implies \Delta|\mathbf{x}|^2 = 2n\). Formülümüz: \(\alpha(\alpha + n - 2)|\mathbf{x}|^0 = 2(2 + n - 2)\cdot 1 = 2n\) — birebir tuttu! ✅</p>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (\(\alpha = 2\) Kontrolü)</div>
+    <p>\(\alpha = 2\) için \(|\mathbf{x}|^2 = x_1^2 + \dots + x_n^2\). Doğrudan kısmi türevlerle \(\partial_j^2(x_j^2) = 2 \implies \Delta|\mathbf{x}|^2 = 2n\). Formülümüz: \(\alpha(\alpha + n - 2)|\mathbf{x}|^0 = 2(2 + n - 2)\cdot 1 = 2n\) — birebir tuttu! ✓</p>
   </div>
 
   <div class="rezept-box">
-    <div class="rezept-title">🧭 Sınav Tarifi (Rezept) — Radyal Fonksiyonların Laplace'ı</div>
+    <div class="rezept-title">Sınav Tarifi (Rezept) — Radyal Fonksiyonların Laplace'ı</div>
     <ol>
       <li>Fonksiyon sadece \(r = |\mathbf{x}|\) içeriyorsa asla \(n\) adet kartezyen ikinci türevle uğraşma!</li>
       <li>Hemen A 3(b) formülünü yaz: \(\Delta h(r) = h''(r) + \frac{n-1}{r}h'(r)\) (boyut \(n\)'yi sorudan mutlaka kontrol et!).</li>
@@ -450,15 +450,15 @@ window.HM3_UK_SECTIONS['sec-huk-b1'] = String.raw`
 <!-- PRATİK 3 (A 3) -->
 <div class="practice-card" id="prac-b1-3">
   <div class="practice-head">
-    <div class="practice-title">✍️ 1'e 1 Özgün Alıştırma 3 (A 3 Paraleli — 2D Logaritma &amp; 3D Üstel Radyal Laplace)</div>
+    <div class="practice-title">1'e 1 Özgün Alıştırma 3 (A 3 Paraleli — 2D Logaritma &amp; 3D Üstel Radyal Laplace)</div>
     <span class="badge purple">Paralel Pratik</span>
   </div>
   <p>A 3(b) radyal Laplace formülünü kullanarak: (1) \(\mathbb{R}^2 \setminus \{\mathbf{0}\}\) üzerinde \(f(\mathbf{x}) = \ln(|\mathbf{x}|)\) fonksiyonunun harmonik (\(\Delta f = 0\)) olduğunu gösteriniz; (2) \(\mathbb{R}^3 \setminus \{\mathbf{0}\}\) üzerinde \(g(\mathbf{x}) = e^{-|\mathbf{x}|}\) için \(\Delta g(\mathbf{x})\)'i hesaplayınız.</p>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Ara kontrol değeri</button>
-    <button type="button" class="hint-btn" data-hint="sol">👁️ Adım Adım Tam Çözüm</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="sol">Adım Adım Tam Çözüm</button>
   </div>
   <div class="hint-panel" data-hint-panel="1"><p>(1) için \(n = 2,\; h(r) = \ln r\); (2) için \(n = 3,\; h(r) = e^{-r}\) seç ve \(h'(r), h''(r)\) türevlerini al.</p></div>
   <div class="hint-panel" data-hint-panel="2"><p>A 3(b): \(\Delta h(r) = h''(r) + \frac{n-1}{r}h'(r)\) formülünde \(n=2\) için \(\frac{1}{r}\), \(n=3\) için \(\frac{2}{r}\) katsayısını koy.</p></div>
@@ -485,11 +485,11 @@ window.HM3_UK_SECTIONS['sec-huk-b1'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong><br />
+    <p><strong>DE · Orijinal Metin:</strong><br />
     <em>Seien \(a \in \mathbb{R} \setminus \{0\}\) und \(\mathbf{m} \in \mathbb{R}^3\) konstant.</em><br />
     <em>(a) Zeigen Sie, dass das Vektorfeld \(\mathbf{F} : \mathbb{R}^3 \to \mathbb{R}^3\), \(\mathbf{F}(\mathbf{x}) = \frac{1}{2a}(\mathbf{m} \times \mathbf{x})\) die Gleichung \(a\operatorname{rot}\mathbf{F} = \mathbf{m}\) auf \(\mathbb{R}^3\) löst.</em><br />
     <em>(b) Ist diese Lösung eindeutig? Begründen Sie Ihre Antwort.</em></p>
-    <p><strong>🇹🇷 Türkçe:</strong><br />
+    <p><strong>Türkçe:</strong><br />
     \(a \in \mathbb{R}\setminus\{0\}\) ve \(\mathbf{m} \in \mathbb{R}^3\) sabit olsun.<br />
     (a) \(\mathbf{F}(\mathbf{x}) = \frac{1}{2a}(\mathbf{m} \times \mathbf{x})\) vektör alanının \(\mathbb{R}^3\) üzerinde \(a\operatorname{rot}\mathbf{F} = \mathbf{m}\) denklemini çözdüğünü gösteriniz.<br />
     (b) Bu çözüm tek midir? Cevabınızı gerekçelendiriniz.</p>
@@ -543,12 +543,12 @@ window.HM3_UK_SECTIONS['sec-huk-b1'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (Özel Durum \(\mathbf{m} = \hat{\mathbf{e}}_3, a = 1\))</div>
-    <p>\(\mathbf{m} = (0,0,1)^T, a = 1\) için \(\mathbf{F} = \frac{1}{2}(-x_2, x_1, 0)^T\). 2D girdap formülü \(\partial_1 F_2 - \partial_2 F_1 = \frac{1}{2} - (-\frac{1}{2}) = 1\), yani \(\operatorname{rot}\mathbf{F} = (0,0,1)^T = \mathbf{m}\) ✅! Önündeki \(\frac{1}{2}\) çarpanı olmasaydı \(2\mathbf{m}\) çıkardı.</p>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (Özel Durum \(\mathbf{m} = \hat{\mathbf{e}}_3, a = 1\))</div>
+    <p>\(\mathbf{m} = (0,0,1)^T, a = 1\) için \(\mathbf{F} = \frac{1}{2}(-x_2, x_1, 0)^T\). 2D girdap formülü \(\partial_1 F_2 - \partial_2 F_1 = \frac{1}{2} - (-\frac{1}{2}) = 1\), yani \(\operatorname{rot}\mathbf{F} = (0,0,1)^T = \mathbf{m}\) ✓! Önündeki \(\frac{1}{2}\) çarpanı olmasaydı \(2\mathbf{m}\) çıkardı.</p>
   </div>
 
   <div class="rezept-box">
-    <div class="rezept-title">🧭 Sınav Tarifi (Rezept) — Sabit Rotasyonlu Vektör Potansiyeli Kurma</div>
+    <div class="rezept-title">Sınav Tarifi (Rezept) — Sabit Rotasyonlu Vektör Potansiyeli Kurma</div>
     <ol>
       <li>Sabit (veya sadece \(t\)'ye bağlı!) bir \(\mathbf{B}\) alanına \(\operatorname{rot}\mathbf{A} = \mathbf{B}\) sağlayan vektör potansiyeli istendiğinde hemen A 4'ü hatırla: \(\mathbf{A}(\mathbf{x}) = \frac{1}{2}(\mathbf{B} \times \mathbf{x})\)!</li>
       <li>"Eindeutig?" (Tek mi?) sorusuna <strong>HAYIR</strong> de, A 2(c)'den \(\mathbf{F} + \nabla\phi\) yaz ve somut bir \(\nabla\phi \neq \mathbf{0}\) (ör. sabit vektör \(\mathbf{c} = \nabla(\mathbf{c}\cdot\mathbf{x})\)!) ekle!</li>
@@ -559,15 +559,15 @@ window.HM3_UK_SECTIONS['sec-huk-b1'] = String.raw`
 <!-- PRATİK 4 (A 4) -->
 <div class="practice-card" id="prac-b1-4">
   <div class="practice-head">
-    <div class="practice-title">✍️ 1'e 1 Özgün Alıştırma 4 (A 4 Paraleli — 3 rot F = (0, 6, −12)ᵀ)</div>
+    <div class="practice-title">1'e 1 Özgün Alıştırma 4 (A 4 Paraleli — 3 rot F = (0, 6, −12)ᵀ)</div>
     <span class="badge purple">Paralel Pratik</span>
   </div>
   <p>\(\mathbb{R}^3\) üzerinde \(3\operatorname{rot}\mathbf{F} = (0,\; 6,\; -12)^T\) denkleminin A 4 formülüyle bir özel çözümünü \(\mathbf{F}(x_1, x_2, x_3)\) açıkça yazınız, rotasyonelini alarak doğrulayınız ve bundan farklı ikinci bir çözüm \(\tilde{\mathbf{F}}\) veriniz.</p>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Ara kontrol değeri</button>
-    <button type="button" class="hint-btn" data-hint="sol">👁️ Adım Adım Tam Çözüm</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="sol">Adım Adım Tam Çözüm</button>
   </div>
   <div class="hint-panel" data-hint-panel="1"><p>\(a = 3\) ve \(\mathbf{m} = (0, 6, -12)^T\) belirle; \(\frac{1}{2a}\mathbf{m} = \frac{1}{6}(0, 6, -12)^T = (0, 1, -2)^T\) olur.</p></div>
   <div class="hint-panel" data-hint-panel="2"><p>\(\mathbf{F}(\mathbf{x}) = (0, 1, -2)^T \times (x_1, x_2, x_3)^T\) çapraz çarpımını aç; ikinci çözüm için herhangi bir \(\nabla\phi\) (ör. \(\nabla(x_1 x_2) = (x_2, x_1, 0)^T\)) ekle.</p></div>
@@ -575,7 +575,7 @@ window.HM3_UK_SECTIONS['sec-huk-b1'] = String.raw`
   <div class="hint-panel" data-hint-panel="sol">
     <p><strong>1. Özel Çözüm:</strong> \(\frac{1}{2a}\mathbf{m} = \frac{1}{6}(0, 6, -12)^T = (0, 1, -2)^T\).</p>
     \[ \mathbf{F}(\mathbf{x}) = \begin{pmatrix} 0 \\ 1 \\ -2 \end{pmatrix} \times \begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix} = \begin{pmatrix} 1\cdot x_3 - (-2)\cdot x_2 \\ (-2)\cdot x_1 - 0\cdot x_3 \\ 0\cdot x_2 - 1\cdot x_1 \end{pmatrix} = \boxed{\begin{pmatrix} x_3 + 2x_2 \\ -2x_1 \\ -x_1 \end{pmatrix}} \]
-    <p><strong>2. Doğrulama:</strong> \(\operatorname{rot}\mathbf{F} = \bigl(\partial_2(-x_1)-\partial_3(-2x_1),\;\; \partial_3(x_3+2x_2)-\partial_1(-x_1),\;\; \partial_1(-2x_1)-\partial_2(x_3+2x_2)\bigr)^T = (0,\;\; 1 - (-1),\;\; -2 - 2)^T = (0, 2, -4)^T\). \(3\operatorname{rot}\mathbf{F} = (0, 6, -12)^T\) ✅.</p>
+    <p><strong>2. Doğrulama:</strong> \(\operatorname{rot}\mathbf{F} = \bigl(\partial_2(-x_1)-\partial_3(-2x_1),\;\; \partial_3(x_3+2x_2)-\partial_1(-x_1),\;\; \partial_1(-2x_1)-\partial_2(x_3+2x_2)\bigr)^T = (0,\;\; 1 - (-1),\;\; -2 - 2)^T = (0, 2, -4)^T\). \(3\operatorname{rot}\mathbf{F} = (0, 6, -12)^T\) ✓.</p>
     <p><strong>3. Farklı Çözüm:</strong> \(\phi(\mathbf{x}) = x_1 x_2 \implies \nabla\phi = (x_2, x_1, 0)^T\) eklersek \(\tilde{\mathbf{F}}(\mathbf{x}) = (x_3 + 3x_2,\; -x_1,\; -x_1)^T\) de aynı denklemi çözer!</p>
   </div>
 </div>
@@ -583,7 +583,7 @@ window.HM3_UK_SECTIONS['sec-huk-b1'] = String.raw`
 <!-- BLATT 1 MINI QUIZ -->
 <div class="card" id="mq-b1">
   <div class="card-header">
-    <div class="card-title">✅ Anlama Kontrolü — Übungsblatt 1 Mini Quiz</div>
+    <div class="card-title">✓ Anlama Kontrolü — Übungsblatt 1 Mini Quiz</div>
     <span class="badge success">Anında Geri Bildirim</span>
   </div>
 
@@ -595,7 +595,7 @@ window.HM3_UK_SECTIONS['sec-huk-b1'] = String.raw`
       <button type="button" class="mq-opt" data-idx="2" data-correct="false">C) \(\alpha = -2\)</button>
       <button type="button" class="mq-opt" data-idx="3" data-correct="false">D) \(\alpha = -1\)</button>
     </div>
-    <div class="mq-fb" data-fb-correct="✅ Doğru! A 3(c) formülüne göre Δ|x|^α = α(α + n − 2)|x|^(α−2) = 0 ⇔ α = 0 veya α = 2 − n. n = 5 için α = 2 − 5 = −3 olur!" data-fb-wrong="❌ Dikkat! Harmonik üs α = −n değil, α = 2 − n şeklindedir (n=3'te −1, n=5'te 2−5 = −3)."></div>
+    <div class="mq-fb" data-fb-correct="✓ Doğru! A 3(c) formülüne göre Δ|x|^α = α(α + n − 2)|x|^(α−2) = 0 ⇔ α = 0 veya α = 2 − n. n = 5 için α = 2 − 5 = −3 olur!" data-fb-wrong="✗ Dikkat! Harmonik üs α = −n değil, α = 2 − n şeklindedir (n=3'te −1, n=5'te 2−5 = −3)."></div>
   </div>
 
   <div class="mini-quiz" data-ans="2">
@@ -606,7 +606,7 @@ window.HM3_UK_SECTIONS['sec-huk-b1'] = String.raw`
       <button type="button" class="mq-opt" data-idx="2" data-correct="true">C) \(\operatorname{div}\mathbf{F} = 0\) ve \(\operatorname{rot}\mathbf{F} = \mathbf{0}\)</button>
       <button type="button" class="mq-opt" data-idx="3" data-correct="false">D) \(\operatorname{div}\mathbf{F} = 2\) ve \(\operatorname{rot}\mathbf{F} = (2, -5, 3)^T\)</button>
     </div>
-    <div class="mq-fb" data-fb-correct="✅ Tam isabet! İz: div F = 2 + (−5) + 3 = 0. Matris simetrik (J_ij = J_ji) olduğu için tüm köşegen dışı farklar J₃₂−J₂₃ = 0 vb. sıfırdır → rot F = 0!" data-fb-wrong="❌ A 1(b) kuralını hatırla: div F = köşegen toplamı = 2−5+3 = 0; matris simetrik olduğundan tüm köşegen dışı farklar sıfırdır → rot F = 0!"></div>
+    <div class="mq-fb" data-fb-correct="✓ Tam isabet! İz: div F = 2 + (−5) + 3 = 0. Matris simetrik (J_ij = J_ji) olduğu için tüm köşegen dışı farklar J₃₂−J₂₃ = 0 vb. sıfırdır → rot F = 0!" data-fb-wrong="✗ A 1(b) kuralını hatırla: div F = köşegen toplamı = 2−5+3 = 0; matris simetrik olduğundan tüm köşegen dışı farklar sıfırdır → rot F = 0!"></div>
   </div>
 
   <div style="text-align:right;margin-top:16px">
@@ -618,15 +618,15 @@ window.HM3_UK_SECTIONS['sec-huk-b1'] = String.raw`
 /* ============================================================================
    HÖMA 3 ÜBUNG & KGÜ — ÜBUNGSBLATT 2 (WS 2026/27, 16.10.2026)
    Teil A (Globalübung): Aufgabe A 5, A 6, A 7, A 8
-   Teil B (KGÜ):         Aufgabe B 1, B 2, B 3
+   Teil B (KGÜ): Aufgabe B 1, B 2, B 3
    ============================================================================ */
 window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
 <div class="section-hero section-header">
   <div class="tag-row">
-    <span class="hero-tag">📘 Übungsblatt 2 • 16.10.2026</span>
+    <span class="hero-tag">Übungsblatt 2 • 16.10.2026</span>
     <span class="teil-badge teil-a">Teil A · Globalübung (A5–A8)</span>
     <span class="teil-badge teil-b">Teil B · KGÜ (B1–B3)</span>
-    <span class="hero-tag">✍️ 7 Görev + 5 Özgün Pratik + 2 Mini-Quiz</span>
+    <span class="hero-tag">7 Görev + 5 Özgün Pratik + 2 Mini-Quiz</span>
   </div>
   <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap">
     <div>
@@ -666,12 +666,12 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong><br />
+    <p><strong>DE · Orijinal Metin:</strong><br />
     <em>Laut Vorlesung sind die Levi-Civita Symbole gegeben durch \(\varepsilon_{ijk} := \det(\mathbf{e}_i \mid \mathbf{e}_j \mid \mathbf{e}_k)\) und das Kronecker-Symbol durch \(\delta_{ij} = 1\) (\(i=j\)), \(0\) (\(i\neq j\)). Zeigen Sie:</em><br />
     <em>(a) \(\sum_{k=1}^3 \varepsilon_{ijk}\varepsilon_{kmn} = \delta_{im}\delta_{jn} - \delta_{in}\delta_{jm}\).</em><br />
     <em>(b) Die Graßmann-Identität \(\mathbf{a}\times(\mathbf{b}\times\mathbf{c}) = \mathbf{b}(\mathbf{a}\cdot\mathbf{c}) - \mathbf{c}(\mathbf{a}\cdot\mathbf{b})\).</em><br />
     <em>(c) Folgern Sie die Jacobi-Identität (Ersatz für das Assoziativgesetz) für \(\mathbf{a},\mathbf{b},\mathbf{c}\in\mathbb{R}^3\): \(\mathbf{a}\times(\mathbf{b}\times\mathbf{c}) + \mathbf{c}\times(\mathbf{a}\times\mathbf{b}) + \mathbf{b}\times(\mathbf{c}\times\mathbf{a}) = \mathbf{0}\).</em></p>
-    <p><strong>🇹🇷 Türkçe:</strong><br />
+    <p><strong>Türkçe:</strong><br />
     (a) Levi-Civita büzülme özdeşliğini \(\sum_{k=1}^3 \varepsilon_{ijk}\varepsilon_{kmn} = \delta_{im}\delta_{jn} - \delta_{in}\delta_{jm}\) eksiksiz durum analiziyle kanıtlayınız.<br />
     (b) (a)'yı kullanarak Graßmann (BAC − CAB) özdeşliğini kanıtlayınız.<br />
     (c) (b)'den yararlanarak çapraz çarpımda birleşme özelliğinin yerini tutan Jacobi özdeşliğini çıkarınız.</p>
@@ -710,9 +710,9 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
     <div class="step-item" data-step-title="Adım 2 — (a) Durum 2 (i ≠ j): Tüm 3 Alt Durum">
       <p>\(i \neq j\) iken \(\{1, 2, 3\} \setminus \{i, j\}\) kümesinde tam olarak <strong>tek bir</strong> üçüncü indeks \(k^*\) kalır! \(k \neq k^*\) değerlerinde \(\varepsilon_{ijk} = 0\) olduğu için toplam tek bir terime düşer: \(\text{Sol} = \varepsilon_{ijk^*}\,\varepsilon_{mnk^*}\).</p>
       <ul>
-        <li><strong>Alt Durum 2a — \((m, n) = (i, j)\):</strong> \(\text{Sol} = \varepsilon_{ijk^*}\varepsilon_{ijk^*} = (\pm 1)^2 = +1\). Sağda \(i\neq j\) olduğundan \(\delta_{ij} = \delta_{ji} = 0\) ve \(\delta_{ii} = \delta_{jj} = 1 \implies \text{Sağ} = 1\cdot 1 - 0\cdot 0 = +1\). ✅</li>
-        <li><strong>Alt Durum 2b — \((m, n) = (j, i)\):</strong> İki sütunun yeri değiştiğinden \(\varepsilon_{jik^*} = -\varepsilon_{ijk^*} \implies \text{Sol} = -(\varepsilon_{ijk^*})^2 = -1\). Sağda \(\text{Sağ} = \delta_{ij}\delta_{ji} - \delta_{ii}\delta_{jj} = 0\cdot 0 - 1\cdot 1 = -1\). ✅</li>
-        <li><strong>Alt Durum 2c — \(\{m, n\} \neq \{i, j\}\):</strong> Bu durumda ya \(m = n\) olur ya da \(m, n\)'den en az biri \(k^*\) ile çakışır; her iki hâlde de \(\varepsilon_{mnk^*} = 0 \implies \text{Sol} = 0\). Sağda da \((m,n) \neq (i,j)\) olduğu için \(\delta_{im}\delta_{jn} = 0\) ve \((m,n) \neq (j,i)\) olduğu için \(\delta_{in}\delta_{jm} = 0 \implies \text{Sağ} = 0\). ✅</li>
+        <li><strong>Alt Durum 2a — \((m, n) = (i, j)\):</strong> \(\text{Sol} = \varepsilon_{ijk^*}\varepsilon_{ijk^*} = (\pm 1)^2 = +1\). Sağda \(i\neq j\) olduğundan \(\delta_{ij} = \delta_{ji} = 0\) ve \(\delta_{ii} = \delta_{jj} = 1 \implies \text{Sağ} = 1\cdot 1 - 0\cdot 0 = +1\). ✓</li>
+        <li><strong>Alt Durum 2b — \((m, n) = (j, i)\):</strong> İki sütunun yeri değiştiğinden \(\varepsilon_{jik^*} = -\varepsilon_{ijk^*} \implies \text{Sol} = -(\varepsilon_{ijk^*})^2 = -1\). Sağda \(\text{Sağ} = \delta_{ij}\delta_{ji} - \delta_{ii}\delta_{jj} = 0\cdot 0 - 1\cdot 1 = -1\). ✓</li>
+        <li><strong>Alt Durum 2c — \(\{m, n\} \neq \{i, j\}\):</strong> Bu durumda ya \(m = n\) olur ya da \(m, n\)'den en az biri \(k^*\) ile çakışır; her iki hâlde de \(\varepsilon_{mnk^*} = 0 \implies \text{Sol} = 0\). Sağda da \((m,n) \neq (i,j)\) olduğu için \(\delta_{im}\delta_{jn} = 0\) ve \((m,n) \neq (j,i)\) olduğu için \(\delta_{in}\delta_{jm} = 0 \implies \text{Sağ} = 0\). ✓</li>
       </ul>
       <p>Böylece tüm \((i, j, m, n) \in \{1,2,3\}^4\) için \(\boxed{\sum_{k=1}^3 \varepsilon_{ijk}\varepsilon_{kmn} = \delta_{im}\delta_{jn} - \delta_{in}\delta_{jm}}\) kanıtlandı!</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> 81 kombinasyonu tek tek denemek yerine \(i=j\) ve \(i\neq j\)'nin 3 mantıksal alt durumuyla tüm uzayı %100 kapsayan sıkı bir matematiksel ispat kurduk.</div>
@@ -735,12 +735,12 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (Birim Vektör Testi)</div>
-    <p>\(\mathbf{a} = \mathbf{e}_1,\; \mathbf{b} = \mathbf{e}_1,\; \mathbf{c} = \mathbf{e}_2\) alalım: Sol \(\mathbf{e}_1\times(\mathbf{e}_1\times\mathbf{e}_2) = \mathbf{e}_1\times\mathbf{e}_3 = -\mathbf{e}_2\). Graßmann sağ tarafı: \(\mathbf{e}_1(\mathbf{e}_1\cdot\mathbf{e}_2) - \mathbf{e}_2(\mathbf{e}_1\cdot\mathbf{e}_1) = \mathbf{0} - \mathbf{e}_2(1) = -\mathbf{e}_2\) ✅! (Ayrıca \((\mathbf{e}_1\times\mathbf{e}_1)\times\mathbf{e}_2 = \mathbf{0} \neq -\mathbf{e}_2\) olduğundan birleşme özelliğinin gerçekten bozulduğunu da görmüş olduk!)</p>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (Birim Vektör Testi)</div>
+    <p>\(\mathbf{a} = \mathbf{e}_1,\; \mathbf{b} = \mathbf{e}_1,\; \mathbf{c} = \mathbf{e}_2\) alalım: Sol \(\mathbf{e}_1\times(\mathbf{e}_1\times\mathbf{e}_2) = \mathbf{e}_1\times\mathbf{e}_3 = -\mathbf{e}_2\). Graßmann sağ tarafı: \(\mathbf{e}_1(\mathbf{e}_1\cdot\mathbf{e}_2) - \mathbf{e}_2(\mathbf{e}_1\cdot\mathbf{e}_1) = \mathbf{0} - \mathbf{e}_2(1) = -\mathbf{e}_2\) ✓! (Ayrıca \((\mathbf{e}_1\times\mathbf{e}_1)\times\mathbf{e}_2 = \mathbf{0} \neq -\mathbf{e}_2\) olduğundan birleşme özelliğinin gerçekten bozulduğunu da görmüş olduk!)</p>
   </div>
 
   <div class="rezept-box">
-    <div class="rezept-title">🧭 Sınav Tarifi (Rezept) — Levi-Civita Hesap Tekniği</div>
+    <div class="rezept-title">Sınav Tarifi (Rezept) — Levi-Civita Hesap Tekniği</div>
     <ol>
       <li>Her \(\mathbf{u}\times\mathbf{v}\) gördüğünde \(i\)-inci bileşeni \(\sum_{j,k}\varepsilon_{ijk}u_j v_k\) yaz.</li>
       <li>İki \(\varepsilon\) çarpımında ortak indisi aynı pozisyona (ör. ikisinde de 1. veya 3. sıraya) döngüsel kaydırmayla getir: \(\varepsilon_{ijk}=\varepsilon_{jki}=\varepsilon_{kij}\) (işaret değişmez!).</li>
@@ -761,11 +761,11 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong><br />
+    <p><strong>DE · Orijinal Metin:</strong><br />
     <em>Seien \(\mathbf{E}, \mathbf{B} : \mathbb{R}^3 \to \mathbb{R}^3\) stetig differenzierbar.</em><br />
     <em>(a) Zeigen Sie \(\operatorname{div}(\mathbf{E} \times \mathbf{F}) = \mathbf{F} \cdot \operatorname{rot}(\mathbf{E}) - \mathbf{E} \cdot \operatorname{rot}(\mathbf{F})\). (Not: Orijinal PDF'in (a) şıkkında \(\mathbf{B}\) yerine sehven \(\mathbf{F}\) harfi basılmıştır; matematiksel olarak birebir aynı özdeşliktir!)</em><br />
     <em>(b) Zeigen Sie \(\operatorname{rot}(\mathbf{E} \times \mathbf{B}) = \mathbf{E}\operatorname{div}\mathbf{B} - \mathbf{B}\operatorname{div}\mathbf{E} + (\mathbf{B}\cdot\nabla)\mathbf{E} - (\mathbf{E}\cdot\nabla)\mathbf{B}\).</em></p>
-    <p><strong>🇹🇷 Türkçe:</strong><br />
+    <p><strong>Türkçe:</strong><br />
     \(C^1\) düzenli \(\mathbf{E}, \mathbf{B} : \mathbb{R}^3 \to \mathbb{R}^3\) vektör alanları için (a) \(\operatorname{div}(\mathbf{E}\times\mathbf{B})\) (PDF'te \(\mathbf{F}\) harfiyle) ve (b) \(\operatorname{rot}(\mathbf{E}\times\mathbf{B})\) özdeşliklerini Levi-Civita sembolleri ve A 5(a) ile kanıtlayınız.</p>
   </div>
 
@@ -816,12 +816,12 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (Antisimetri Testi: \(\mathbf{E} \leftrightarrow \mathbf{B}\))</div>
-    <p>\(\mathbf{E}\times\mathbf{B} = -(\mathbf{B}\times\mathbf{E})\) olduğundan, hem (a) hem (b) formülünde \(\mathbf{E}\) ile \(\mathbf{B}\)'yi yer değiştirdiğimizde tüm sağ tarafın işareti tersine dönmelidir! Kontrol edelim: (a)'da \(\mathbf{E}\cdot\operatorname{rot}\mathbf{B} - \mathbf{B}\cdot\operatorname{rot}\mathbf{E} = -(\text{orijinal})\) ✅; (b)'de \(\mathbf{B}\operatorname{div}\mathbf{E} - \mathbf{E}\operatorname{div}\mathbf{B} + (\mathbf{E}\cdot\nabla)\mathbf{B} - (\mathbf{B}\cdot\nabla)\mathbf{E} = -(\text{orijinal})\) ✅!</p>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (Antisimetri Testi: \(\mathbf{E} \leftrightarrow \mathbf{B}\))</div>
+    <p>\(\mathbf{E}\times\mathbf{B} = -(\mathbf{B}\times\mathbf{E})\) olduğundan, hem (a) hem (b) formülünde \(\mathbf{E}\) ile \(\mathbf{B}\)'yi yer değiştirdiğimizde tüm sağ tarafın işareti tersine dönmelidir! Kontrol edelim: (a)'da \(\mathbf{E}\cdot\operatorname{rot}\mathbf{B} - \mathbf{B}\cdot\operatorname{rot}\mathbf{E} = -(\text{orijinal})\) ✓; (b)'de \(\mathbf{B}\operatorname{div}\mathbf{E} - \mathbf{E}\operatorname{div}\mathbf{B} + (\mathbf{E}\cdot\nabla)\mathbf{B} - (\mathbf{B}\cdot\nabla)\mathbf{E} = -(\text{orijinal})\) ✓!</p>
   </div>
 
   <div class="rezept-box">
-    <div class="rezept-title">🧭 Sınav Tarifi (Rezept) — Çapraz Çarpım Türev Kuralları</div>
+    <div class="rezept-title">Sınav Tarifi (Rezept) — Çapraz Çarpım Türev Kuralları</div>
     <ol>
       <li>\(\operatorname{div}(\mathbf{E}\times\mathbf{B})\) veya \(\operatorname{rot}(\mathbf{E}\times\mathbf{B})\) kanıtında asla 3×3 determinant açmaya çalışma — doğrudan Levi-Civita \(\varepsilon_{ijk}\) ile başla!</li>
       <li>Önce sabit \(\varepsilon_{ijk}\)'ları A 5(a) ile \(\delta\)'lara çevir, <strong>EN SON</strong> çarpım türevini \(\partial_j(E_m B_n)\) aç!</li>
@@ -833,15 +833,15 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
 <!-- PRATİK 5 (A 5 & A 6) -->
 <div class="practice-card" id="prac-b2-5">
   <div class="practice-head">
-    <div class="practice-title">✍️ 1'e 1 Özgün Alıştırma 5 (A 6 Uygulaması — \(\mathbf{x}\times\mathbf{c}\) İçin div ve rot)</div>
+    <div class="practice-title">1'e 1 Özgün Alıştırma 5 (A 6 Uygulaması — \(\mathbf{x}\times\mathbf{c}\) İçin div ve rot)</div>
     <span class="badge purple">Paralel Pratik</span>
   </div>
   <p>Sabit bir \(\mathbf{c} \in \mathbb{R}^3\) vektörü için A 6(a) ve A 6(b) formüllerini kullanarak \(\operatorname{div}(\mathbf{x}\times\mathbf{c})\) ve \(\operatorname{rot}(\mathbf{x}\times\mathbf{c})\) değerlerini bileşen açmadan hesaplayınız ve sonucu A 4 ile karşılaştırınız.</p>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Ara kontrol değeri</button>
-    <button type="button" class="hint-btn" data-hint="sol">👁️ Adım Adım Tam Çözüm</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="sol">Adım Adım Tam Çözüm</button>
   </div>
   <div class="hint-panel" data-hint-panel="1"><p>\(\mathbf{E}(\mathbf{x}) = \mathbf{x}\) ve \(\mathbf{B}(\mathbf{x}) = \mathbf{c}\) (sabit!) koy. \(\operatorname{div}\mathbf{x} = 3\), \(\operatorname{rot}\mathbf{x} = \mathbf{0}\), \(\operatorname{div}\mathbf{c} = 0\), \(\operatorname{rot}\mathbf{c} = \mathbf{0}\).</p></div>
   <div class="hint-panel" data-hint-panel="2"><p>A 6(b)'deki \((\mathbf{c}\cdot\nabla)\mathbf{x}\) teriminin \(i\)-inci bileşeni \(\sum_{j=1}^3 c_j \partial_j x_i = \sum_j c_j \delta_{ij} = c_i\), yani \((\mathbf{c}\cdot\nabla)\mathbf{x} = \mathbf{c}\)!</p></div>
@@ -851,7 +851,7 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
       <li><strong>Divergenz (A 6a):</strong> \(\operatorname{div}(\mathbf{x}\times\mathbf{c}) = \mathbf{c}\cdot\underbrace{\operatorname{rot}\mathbf{x}}_{=\mathbf{0}} - \mathbf{x}\cdot\underbrace{\operatorname{rot}\mathbf{c}}_{=\mathbf{0}} = \boxed{0}\).</li>
       <li><strong>Rotation (A 6b):</strong> \(\operatorname{rot}(\mathbf{x}\times\mathbf{c}) = \mathbf{x}\underbrace{\operatorname{div}\mathbf{c}}_{=0} - \mathbf{c}\underbrace{\operatorname{div}\mathbf{x}}_{=3} + \underbrace{(\mathbf{c}\cdot\nabla)\mathbf{x}}_{=\mathbf{c}} - \underbrace{(\mathbf{x}\cdot\nabla)\mathbf{c}}_{=\mathbf{0}} = -3\mathbf{c} + \mathbf{c} = \boxed{-2\mathbf{c}}\).</li>
     </ul>
-    <p><strong>A 4 Karşılaştırması:</strong> \(\mathbf{x}\times\mathbf{c} = -(\mathbf{c}\times\mathbf{x})\) olduğundan \(\operatorname{rot}(\mathbf{c}\times\mathbf{x}) = +2\mathbf{c}\) — A 4(a)'daki sonuçla birebir örtüşür! ✅</p>
+    <p><strong>A 4 Karşılaştırması:</strong> \(\mathbf{x}\times\mathbf{c} = -(\mathbf{c}\times\mathbf{x})\) olduğundan \(\operatorname{rot}(\mathbf{c}\times\mathbf{x}) = +2\mathbf{c}\) — A 4(a)'daki sonuçla birebir örtüşür! ✓</p>
   </div>
 </div>
 
@@ -867,14 +867,14 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong><br />
+    <p><strong>DE · Orijinal Metin:</strong><br />
     <em>Zeigen Sie, dass für \(F\) und \(G\), gegeben durch \(F(t) := \int_{-\infty}^\infty e^{-x^2}\cos(xt)\,dx\) und \(G(t) := \int_{-\infty}^\infty e^{-x^2} x\sin(xt)\,dx\), die Beziehung \(F'(t) = -G(t)\) richtig ist. Nutzen Sie diese Identität, um eine integralfreie Darstellung für \(F\) herzuleiten.</em></p>
-    <p><strong>🇹🇷 Türkçe:</strong><br />
+    <p><strong>Türkçe:</strong><br />
     \(F(t) := \int_{-\infty}^\infty e^{-x^2}\cos(xt)\,dx\) ve \(G(t) := \int_{-\infty}^\infty e^{-x^2} x\sin(xt)\,dx\) fonksiyonları için \(F'(t) = -G(t)\) bağıntısının geçerli olduğunu (türev-integral takasını gerekçelendirerek) gösteriniz ve bu özdeşliği kullanarak \(F(t)\) için integral içermeyen kapalı bir ifade türetiniz.</p>
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi</div>
+    <div class="intuition-title">10 Saniyede Sezgi</div>
     <p>\(e^{-x^2}\cos(xt)\)'nin temel fonksiyonlarla belirsiz integrali yoktur — ama \(t\) parametresine göre türev alıp sonra kısmi integral (<span class="de-term" data-tr="Kısmi integral: ∫ u' v dx = [u v] − ∫ u v' dx.">partielle Integration</span>) yaptığımızda sihir gerçekleşir: \(F'(t)\) tekrar \(F(t)\)'nin kendisinin katına dönüşür! Yani \(F(t)\) basit bir 1. mertebe diferansiyel denklem (\(F' = -\frac{t}{2}F\)) çözer ve cevabı integrali hiç hesaplamadan buluruz!</p>
   </div>
 
@@ -940,16 +940,16 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (Çiftlik, Azalma &amp; \(t=0\) Kontrolü)</div>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (Çiftlik, Azalma &amp; \(t=0\) Kontrolü)</div>
     <ul>
-      <li><strong>Çift fonksiyon:</strong> \(\cos(-xt) = \cos(xt) \implies F(-t) = F(t)\). Sonucumuz \(\sqrt{\pi}e^{-(-t)^2/4} = F(t)\) çift! ✅</li>
-      <li><strong>Üst sınır:</strong> \(|F(t)| \le \int_{-\infty}^\infty e^{-x^2}dx = \sqrt{\pi}\). Sonucumuz \(\sqrt{\pi}e^{-t^2/4} \le \sqrt{\pi}\) (maksimum \(t=0\)'da)! ✅</li>
-      <li><strong>Riemann-Lebesgue sezgi:</strong> \(|t| \to \infty\) iken \(\cos(xt)\) çok hızlı salınır ve artı/eksi alanlar birbirini söndürür \(\implies F(t) \to 0\). Gerçekten \(e^{-t^2/4} \to 0\)! ✅</li>
+      <li><strong>Çift fonksiyon:</strong> \(\cos(-xt) = \cos(xt) \implies F(-t) = F(t)\). Sonucumuz \(\sqrt{\pi}e^{-(-t)^2/4} = F(t)\) çift! ✓</li>
+      <li><strong>Üst sınır:</strong> \(|F(t)| \le \int_{-\infty}^\infty e^{-x^2}dx = \sqrt{\pi}\). Sonucumuz \(\sqrt{\pi}e^{-t^2/4} \le \sqrt{\pi}\) (maksimum \(t=0\)'da)! ✓</li>
+      <li><strong>Riemann-Lebesgue sezgi:</strong> \(|t| \to \infty\) iken \(\cos(xt)\) çok hızlı salınır ve artı/eksi alanlar birbirini söndürür \(\implies F(t) \to 0\). Gerçekten \(e^{-t^2/4} \to 0\)! ✓</li>
     </ul>
   </div>
 
   <div class="rezept-box">
-    <div class="rezept-title">🧭 Sınav Tarifi (Rezept) — "Türev Al → Kısmi İntegral → DGL Çöz" Yöntemi</div>
+    <div class="rezept-title">Sınav Tarifi (Rezept) — "Türev Al → Kısmi İntegral → DGL Çöz"Yöntemi</div>
     <ol>
       <li>Parametreye göre türev almadan önce <strong>mutlaka \(t\)'den bağımsız bir \(g \in L^1\) majorantı</strong> yaz ve integralinin sonlu olduğunu göster!</li>
       <li>Kısmi integralde \(x e^{-\alpha x^2}\)'yi \(u'\) olarak seç (\(u = -\frac{1}{2\alpha}e^{-\alpha x^2}\)), sınır terimlerinin \(0\)'a gittiğini açıkça belirt.</li>
@@ -970,10 +970,10 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong><br />
+    <p><strong>DE · Orijinal Metin:</strong><br />
     <em>(a) Sei \(f : \mathbb{R} \to \mathbb{R}\) stetig differenzierbar. Zeigen Sie, dass \(y : [0, \infty) \to \mathbb{R}\) mit \(y(t) = \frac{1}{k}\int_0^t f(s)\sin\bigl(k(t - s)\bigr)\,ds\) (\(k \neq 0\)) die Differentialgleichung \(y'' + k^2 y = f\) unter den Anfangsbedingungen \(y(0) = y'(0) = 0\) löst.</em><br />
     <em>(b) Sei \(\alpha > 0\) fest und \(I(\beta) = \int_0^\infty e^{-\alpha x^2}\cos(\beta x)\,dx\). Berechnen Sie \(I(\beta)\): (1) Zeigen Sie \(I'(\beta) = -\frac{\beta}{2\alpha}I(\beta)\) und folgern Sie \(I(\beta) = C e^{-\beta^2/(4\alpha)}\); (2) Bestimmen Sie \(C\) mit \(\int_0^\infty e^{-\alpha x^2}dx = \frac{1}{2}\sqrt{\pi/\alpha}\).</em></p>
-    <p><strong>🇹🇷 Türkçe:</strong><br />
+    <p><strong>Türkçe:</strong><br />
     (a) \(f \in C^1(\mathbb{R})\) ve \(k \neq 0\) için \(y(t) = \frac{1}{k}\int_0^t f(s)\sin(k(t-s))\,ds\) fonksiyonunun \(y(0) = y'(0) = 0\) başlangıç koşullarıyla \(y'' + k^2 y = f\) diferansiyel denklemini çözdüğünü gösteriniz.<br />
     (b) Sabit \(\alpha > 0\) için \(I(\beta) = \int_0^\infty e^{-\alpha x^2}\cos(\beta x)\,dx\) integralini (1) \(I'(\beta) = -\frac{\beta}{2\alpha}I(\beta)\) denklemini kurarak ve (2) \(I(0) = \frac{1}{2}\sqrt{\pi/\alpha}\) değerini kullanarak hesaplayınız.</p>
   </div>
@@ -1035,12 +1035,12 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (A 8a Somut Fonksiyon Testi: \(f(s) = 1\))</div>
-    <p>\(f(s) \equiv 1\) seçelim: \(y(t) = \frac{1}{k}\int_0^t \sin(k(t-s))\,ds = \frac{1}{k}\left[\frac{1}{k}\cos(k(t-s))\right]_{s=0}^{s=t} = \frac{1 - \cos(kt)}{k^2}\). Türevleri: \(y(0) = 0\), \(y'(t) = \frac{\sin(kt)}{k}\) (\(y'(0)=0\)), \(y''(t) = \cos(kt)\). O hâlde \(y'' + k^2 y = \cos(kt) + (1 - \cos(kt)) = 1 = f(t)\) ✅!</p>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (A 8a Somut Fonksiyon Testi: \(f(s) = 1\))</div>
+    <p>\(f(s) \equiv 1\) seçelim: \(y(t) = \frac{1}{k}\int_0^t \sin(k(t-s))\,ds = \frac{1}{k}\left[\frac{1}{k}\cos(k(t-s))\right]_{s=0}^{s=t} = \frac{1 - \cos(kt)}{k^2}\). Türevleri: \(y(0) = 0\), \(y'(t) = \frac{\sin(kt)}{k}\) (\(y'(0)=0\)), \(y''(t) = \cos(kt)\). O hâlde \(y'' + k^2 y = \cos(kt) + (1 - \cos(kt)) = 1 = f(t)\) ✓!</p>
   </div>
 
   <div class="rezept-box">
-    <div class="rezept-title">🧭 Sınav Tarifi (Rezept) — Değişken Sınırlı Leibniz Kuralı (A 8a Tipi)</div>
+    <div class="rezept-title">Sınav Tarifi (Rezept) — Değişken Sınırlı Leibniz Kuralı (A 8a Tipi)</div>
     <ol>
       <li>\(\int_{a(t)}^{b(t)} \Phi(t, s)\,ds\) türevinde her zaman <strong>3 parça</strong> yaz: \(+\Phi(t, b(t))b'(t) - \Phi(t, a(t))a'(t) + \int_{a(t)}^{b(t)}\partial_t\Phi(t,s)\,ds\).</li>
       <li>\(y(0), y'(0)\) değerlerini integral sınırları çakıştığı için \(\int_0^0 = 0\) kuralıyla anında doğrula.</li>
@@ -1052,15 +1052,15 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
 <!-- PRATİK 6 & 7 (A 8a ve A 7/A 8b) -->
 <div class="practice-card" id="prac-b2-6">
   <div class="practice-head">
-    <div class="practice-title">✍️ 1'e 1 Özgün Alıştırma 6 (A 8a Paraleli — 1. Mertebe Leibniz DGL)</div>
+    <div class="practice-title">1'e 1 Özgün Alıştırma 6 (A 8a Paraleli — 1. Mertebe Leibniz DGL)</div>
     <span class="badge purple">Paralel Pratik</span>
   </div>
   <p>\(g : \mathbb{R} \to \mathbb{R}\) sürekli ve \(\lambda > 0\) sabit olsun. \(z(t) := \int_0^t e^{-\lambda(t - s)}\,g(s)\,ds\) (\(t \ge 0\)) fonksiyonunun \(z(0) = 0\) başlangıç koşuluyla \(z'(t) + \lambda z(t) = g(t)\) denklemini çözdüğünü Leibniz kuralıyla kanıtlayınız.</p>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Ara kontrol değeri</button>
-    <button type="button" class="hint-btn" data-hint="sol">👁️ Adım Adım Tam Çözüm</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="sol">Adım Adım Tam Çözüm</button>
   </div>
   <div class="hint-panel" data-hint-panel="1"><p>\(\Phi(t, s) = e^{-\lambda(t-s)}g(s)\) tanımla; üst sınır \(s = t\)'de \(e^{-\lambda(t-t)} = e^0 = 1\) olur.</p></div>
   <div class="hint-panel" data-hint-panel="2"><p>Leibniz kuralı: \(z'(t) = \Phi(t, t)\cdot 1 + \int_0^t \partial_t\Phi(t, s)\,ds\). Burada \(\partial_t\Phi = -\lambda e^{-\lambda(t-s)}g(s) = -\lambda\Phi(t, s)\).</p></div>
@@ -1071,22 +1071,22 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
       <li><strong>Leibniz kuralı:</strong> \(\Phi(t, s) = e^{-\lambda(t-s)}g(s)\) için \(\Phi(t, t) = e^0 g(t) = g(t)\) ve \(\partial_t\Phi(t, s) = -\lambda e^{-\lambda(t-s)}g(s)\).
         \[ z'(t) = g(t)\cdot 1 + \int_0^t \bigl(-\lambda e^{-\lambda(t-s)}g(s)\bigr)\,ds = g(t) - \lambda z(t) \implies \boxed{z'(t) + \lambda z(t) = g(t)} \]
       </li>
-      <li><strong>Elle sağlama (\(g \equiv 1, \lambda = 1\)):</strong> \(z(t) = 1 - e^{-t} \implies z(0)=0,\; z'(t)+z(t) = e^{-t} + (1 - e^{-t}) = 1\) ✅!</li>
+      <li><strong>Elle sağlama (\(g \equiv 1, \lambda = 1\)):</strong> \(z(t) = 1 - e^{-t} \implies z(0)=0,\; z'(t)+z(t) = e^{-t} + (1 - e^{-t}) = 1\) ✓!</li>
     </ul>
   </div>
 </div>
 
 <div class="practice-card" id="prac-b2-7">
   <div class="practice-head">
-    <div class="practice-title">✍️ 1'e 1 Özgün Alıştırma 7 (A 7 / A 8b Paraleli — Parametreye Göre Türev Hilesi)</div>
+    <div class="practice-title">1'e 1 Özgün Alıştırma 7 (A 7 / A 8b Paraleli — Parametreye Göre Türev Hilesi)</div>
     <span class="badge purple">Paralel Pratik</span>
   </div>
   <p>(1) A 8(b) sonucunu kullanarak \(J(t) = \int_0^\infty e^{-2x^2}\cos(4tx)\,dx\) integralini hesaplayınız. (2) \(K(\alpha) := \int_{-\infty}^\infty e^{-\alpha x^2}\,dx = \sqrt{\frac{\pi}{\alpha}}\) (\(\alpha > 0\)) özdeşliğinin \(\alpha\)'ya göre türevini alarak \(\int_{-\infty}^\infty x^2 e^{-x^2}\,dx\) değerini bulunuz.</p>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Ara kontrol değeri</button>
-    <button type="button" class="hint-btn" data-hint="sol">👁️ Adım Adım Tam Çözüm</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="sol">Adım Adım Tam Çözüm</button>
   </div>
   <div class="hint-panel" data-hint-panel="1"><p>(1)'de \(\alpha = 2\) ve \(\beta = 4t\) yerleştir. (2)'de \(\partial_\alpha(e^{-\alpha x^2}) = -x^2 e^{-\alpha x^2}\) olduğunu gör!</p></div>
   <div class="hint-panel" data-hint-panel="2"><p>(2)'de \(\alpha \ge \frac{1}{2}\) aralığında majorant \(x^2 e^{-x^2/2} \in L^1(\mathbb{R})\) ile \(K'(\alpha) = -\int_{-\infty}^\infty x^2 e^{-\alpha x^2}\,dx\) yaz ve sağ tarafın \((\sqrt{\pi}\alpha^{-1/2})'\) türevine eşitle!</p></div>
@@ -1115,10 +1115,10 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong><br />
+    <p><strong>DE · Orijinal Metin:</strong><br />
     <em>(a) Zeigen Sie \(\Delta(fg) = f\Delta g + g\Delta f + 2\nabla f \cdot \nabla g\) für zweimal differenzierbare Funktionen \(f, g : \mathbb{R}^3 \to \mathbb{R}\).</em><br />
     <em>(b) Zeigen Sie \(\operatorname{div}(\mathbf{F}^\perp) = -\operatorname{rot}(\mathbf{F})\) und \(\operatorname{rot}(\mathbf{F}^\perp) = \operatorname{div}(\mathbf{F})\), wobei \(\mathbf{F} = (F_1, F_2)^T : \mathbb{R}^2 \to \mathbb{R}^2\) differenzierbar und \(\mathbf{F}^\perp = (-F_2, F_1)^T\) ist.</em></p>
-    <p><strong>🇹🇷 Türkçe:</strong><br />
+    <p><strong>Türkçe:</strong><br />
     (a) İki kez türevlenebilir \(f, g : \mathbb{R}^3 \to \mathbb{R}\) için Laplace çarpım kuralı \(\Delta(fg) = f\Delta g + g\Delta f + 2\nabla f\cdot\nabla g\)'yi kanıtlayınız.<br />
     (b) 2D'de saat yönünün tersine \(90^\circ\) döndürülmüş \(\mathbf{F}^\perp = (-F_2, F_1)^T\) alanı için \(\operatorname{div}(\mathbf{F}^\perp) = -\operatorname{rot}\mathbf{F}\) ve \(\operatorname{rot}(\mathbf{F}^\perp) = \operatorname{div}\mathbf{F}\) bağıntılarını kanıtlayınız.</p>
   </div>
@@ -1166,12 +1166,12 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (B 1a İçin \(f = g = x_1\) Testi)</div>
-    <p>\(f = g = x_1\) ise \(fg = x_1^2 \implies \Delta(fg) = 2\). Formülümüz: \(x_1(0) + x_1(0) + 2(1,0,0)^T\cdot(1,0,0)^T = 0 + 0 + 2 = 2\) ✅! (Dikkat: \(2\nabla f\cdot\nabla g\) terimini unutsaydın \(0\) bulup yanılırdın — iki harmonik fonksiyonun çarpımı genelde harmonik DEĞİLDİR!)</p>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (B 1a İçin \(f = g = x_1\) Testi)</div>
+    <p>\(f = g = x_1\) ise \(fg = x_1^2 \implies \Delta(fg) = 2\). Formülümüz: \(x_1(0) + x_1(0) + 2(1,0,0)^T\cdot(1,0,0)^T = 0 + 0 + 2 = 2\) ✓! (Dikkat: \(2\nabla f\cdot\nabla g\) terimini unutsaydın \(0\) bulup yanılırdın — iki harmonik fonksiyonun çarpımı genelde harmonik DEĞİLDİR!)</p>
   </div>
 
   <div class="rezept-box">
-    <div class="rezept-title">🧭 Sınav Tarifi (Rezept) — Çarpımların Laplace'ı &amp; 2D Döndürme</div>
+    <div class="rezept-title">Sınav Tarifi (Rezept) — Çarpımların Laplace'ı &amp; 2D Döndürme</div>
     <ol>
       <li>\(\Delta(fg)\) istendiğinde tek boyuttaki \((fg)'' = f''g + 2f'g' + fg''\) kalıbını hatırla ve \(2f'g'\) yerine \(2\nabla f\cdot\nabla g\) yaz!</li>
       <li>2D'de hangi bağıntıda eksi işareti olduğunu karıştırırsan hemen \(\mathbf{F}=(x,y)^T\) (kaynak, \(\operatorname{div}=2\)) ile test et: \(\mathbf{F}^\perp=(-y,x)^T\) (CCW girdap, \(\operatorname{rot}=+2\)) \(\implies \operatorname{rot}(\mathbf{F}^\perp) = +\operatorname{div}\mathbf{F}\)!</li>
@@ -1191,9 +1191,9 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong><br />
+    <p><strong>DE · Orijinal Metin:</strong><br />
     <em>Berechnen Sie \(\operatorname{rot}\bigl(f(|\mathbf{x}|)\mathbf{x}\bigr)\) für \(f : (0, \infty) \to \mathbb{R}\) stetig differenzierbar, \(\mathbf{x} \in \mathbb{R}^3\), \(\mathbf{x} \neq \mathbf{0}\).</em></p>
-    <p><strong>🇹🇷 Türkçe:</strong><br />
+    <p><strong>Türkçe:</strong><br />
     \(f \in C^1((0,\infty))\) ve \(\mathbf{x} \in \mathbb{R}^3 \setminus \{\mathbf{0}\}\) için radyal simetrik \(f(|\mathbf{x}|)\mathbf{x}\) vektör alanının rotasyonelini hesaplayınız.</p>
   </div>
 
@@ -1240,12 +1240,12 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (Fiziksel Yorum)</div>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (Fiziksel Yorum)</div>
     <p>Radyal simetrik bir akışta (ör. küresel bir patlama veya Coulomb alanı) tüm oklar merkezden dışarı doğru uzanır; hiçbir noktada "dönme/girdap" oluşturacak teğetsel bileşen yoktur, dolayısıyla \(\operatorname{rot} = \mathbf{0}\) olması fiziksel olarak kaçınılmazdır!</p>
   </div>
 
   <div class="rezept-box">
-    <div class="rezept-title">🧭 Sınav Tarifi (Rezept) — Radyal Alanların Rotasyonu</div>
+    <div class="rezept-title">Sınav Tarifi (Rezept) — Radyal Alanların Rotasyonu</div>
     <ol>
       <li>\(\mathbf{F}(\mathbf{x}) = f(r)\mathbf{x}\) veya \(g(r)\hat{\mathbf{e}}_r\) görür görmez A 2(a) ürün kuralıyla \(\nabla(f(r))\times\mathbf{x} + f(r)\operatorname{rot}\mathbf{x} = \mathbf{0}\) yaz!</li>
       <li>Dikkat: Eğer katsayı \(r\)'ye değil de açıya/koordinata bağlıysa (ör. \(x_1 \mathbf{x}\)), \(\nabla(x_1) = \mathbf{e}_1\) vektörü \(\mathbf{x}\)'e paralel değildir ve rotasyonel artık sıfır <strong>ÇIKMAZ</strong>!</li>
@@ -1256,15 +1256,15 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
 <!-- PRATİK 8 (B 1 & B 2) -->
 <div class="practice-card" id="prac-b2-8">
   <div class="practice-head">
-    <div class="practice-title">✍️ 1'e 1 Özgün Alıştırma 8 (B 1 &amp; B 2 Paraleli — Δ(x₁²e^{x₂}) ve Radyal vs. Radyal Olmayan Rotasyon)</div>
+    <div class="practice-title">1'e 1 Özgün Alıştırma 8 (B 1 &amp; B 2 Paraleli — Δ(x₁²e^{x₂}) ve Radyal vs. Radyal Olmayan Rotasyon)</div>
     <span class="badge purple">Paralel Pratik</span>
   </div>
   <p>(1) B 1(a) kuralını kullanarak \(\Delta(x_1^2 e^{x_2})\) ifadesini hesaplayınız. (2) \(\mathbb{R}^3 \setminus \{\mathbf{0}\}\) üzerinde \(\mathbf{U}(\mathbf{x}) = \frac{\sin|\mathbf{x}|}{|\mathbf{x}|^2}\mathbf{x}\) ve \(\mathbf{V}(\mathbf{x}) = x_1 \mathbf{x}\) alanlarının rotasyonellerini karşılaştırınız.</p>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Ara kontrol değeri</button>
-    <button type="button" class="hint-btn" data-hint="sol">👁️ Adım Adım Tam Çözüm</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="sol">Adım Adım Tam Çözüm</button>
   </div>
   <div class="hint-panel" data-hint-panel="1"><p>(1)'de \(f = x_1^2,\; g = e^{x_2}\) seç; \(\nabla f\) yalnızca 1. bileşende, \(\nabla g\) yalnızca 2. bileşende sıfırdan farklıdır!</p></div>
   <div class="hint-panel" data-hint-panel="2"><p>(2)'de \(\mathbf{U}\) tam olarak B 2 kalıbındadır (\(f(r) = \frac{\sin r}{r^2}\)). \(\mathbf{V} = x_1\mathbf{x}\) ise radyal simetrik DEĞİLDİR; A 2(a) ile \(\nabla(x_1)\times\mathbf{x} = \mathbf{e}_1\times\mathbf{x}\) hesapla!</p></div>
@@ -1292,13 +1292,13 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
   </div>
 
   <div class="aufgabe-prompt">
-    <p><strong>🇩🇪 Orijinal Metin:</strong><br />
+    <p><strong>DE · Orijinal Metin:</strong><br />
     <em>Gegeben sei das zeitabhängige Magnetfeld \(\mathbf{B}(t) = (0, 0, bt)^T\), \(b \in \mathbb{R}\).</em><br />
     <em>(a) Bestimmen Sie ein Vektorpotential \(\mathbf{A}(\mathbf{x}, t)\) mit \(\operatorname{rot}\mathbf{A} = \mathbf{B}\). (Hinweis: Aufgabe A 4)</em><br />
     <em>(b) Berechnen Sie das elektrische Feld \(\mathbf{E} = -\partial_t\mathbf{A}\).</em><br />
     <em>(c) Verifizieren Sie durch explizite Berechnung alle vier Maxwell-Gleichungen im ladungs- und stromfreien Vakuum: \(\operatorname{div}\mathbf{E} = 0\), \(\operatorname{div}\mathbf{B} = 0\), \(\operatorname{rot}\mathbf{E} = -\partial_t\mathbf{B}\), \(\operatorname{rot}\mathbf{B} = \frac{1}{c^2}\partial_t\mathbf{E}\).</em><br />
     <em>(d) Für welche \(\mathbf{f} \in C^2(\mathbb{R}^3 \times [0, \infty); \mathbb{R}^3)\) liefert \(\mathbf{A}'(\mathbf{x}, t) = \mathbf{A}(\mathbf{x}, t) + \mathbf{f}(\mathbf{x}, t)\) die gleichen Felder \(\mathbf{B}(\mathbf{x}, t), \mathbf{E}(\mathbf{x}, t)\) wie \(\mathbf{A}(\mathbf{x}, t)\)?</em></p>
-    <p><strong>🇹🇷 Türkçe:</strong><br />
+    <p><strong>Türkçe:</strong><br />
     Zamanla doğrusal artan homojen manyetik alan \(\mathbf{B}(t) = (0, 0, bt)^T\) (\(b \in \mathbb{R}\)) veriliyor.<br />
     (a) A 4 ipucunu kullanarak \(\operatorname{rot}\mathbf{A} = \mathbf{B}\) sağlayan bir vektör potansiyeli \(\mathbf{A}(\mathbf{x}, t)\) bulunuz.<br />
     (b) \(\mathbf{E} = -\partial_t\mathbf{A}\) elektrik alanını hesaplayınız.<br />
@@ -1307,7 +1307,7 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 10 Saniyede Sezgi (Faraday İndüksiyonu!)</div>
+    <div class="intuition-title">10 Saniyede Sezgi (Faraday İndüksiyonu!)</div>
     <p>Zamanla yukarı (\(+z\)) yönünde giderek güçlenen bir manyetik alan \(\mathbf{B}(t) = (0, 0, bt)^T\) düşün. Faraday yasasına (\(\operatorname{rot}\mathbf{E} = -\partial_t\mathbf{B}\)) göre değişen bir manyetik alan, etrafında <strong>kapalı halkalar çizen bir elektrik girdap alanı</strong> \(\mathbf{E}\) indükler! Üstelik \(\mathbf{B}(t)\) sabit hızla (\(b = \text{sabit}\)) arttığı için indüklenen \(\mathbf{E}(\mathbf{x})\) zamanla <strong>sabit</strong> kalır (\(\partial_t\mathbf{E} = \mathbf{0}\)) ve böylece 4. Maxwell denklemi de kendiliğinden sağlanır!</p>
   </div>
 
@@ -1341,10 +1341,10 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
       <!-- Right: 4 Maxwell checks box -->
       <rect x="330" y="28" width="310" height="162" rx="12" fill="var(--surface-alt)" stroke="var(--accent-purple)" stroke-width="1.8" />
       <text x="348" y="52" font-size="12.5" font-weight="800" fill="var(--accent-purple)">4 Vakum Maxwell Denklemi (c):</text>
-      <text x="348" y="78" font-size="12" font-weight="700" fill="var(--accent-green)">1) div E = 0 + 0 + 0 = 0  ✓</text>
-      <text x="348" y="102" font-size="12" font-weight="700" fill="var(--accent-green)">2) div B = 0 + 0 + 0 = 0  ✓</text>
-      <text x="348" y="126" font-size="12" font-weight="700" fill="var(--accent-green)">3) rot E = (0, 0, −b)ᵀ = −∂ₜB  ✓</text>
-      <text x="348" y="150" font-size="12" font-weight="700" fill="var(--accent-green)">4) rot B = 0 = (1/c²) ∂ₜE  ✓</text>
+      <text x="348" y="78" font-size="12" font-weight="700" fill="var(--accent-green)">1) div E = 0 + 0 + 0 = 0 ✓</text>
+      <text x="348" y="102" font-size="12" font-weight="700" fill="var(--accent-green)">2) div B = 0 + 0 + 0 = 0 ✓</text>
+      <text x="348" y="126" font-size="12" font-weight="700" fill="var(--accent-green)">3) rot E = (0, 0, −b)ᵀ = −∂ₜB ✓</text>
+      <text x="348" y="150" font-size="12" font-weight="700" fill="var(--accent-green)">4) rot B = 0 = (1/c²) ∂ₜE ✓</text>
       <text x="348" y="176" font-size="11" fill="var(--text-muted)">Ayar (d): f(x,t) = ∇φ(x) (t'den bağımsız!)</text>
     </svg>
   </div>
@@ -1388,12 +1388,12 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
     </div>
     <div class="step-item" data-step-title="Adım 3 — (c) Tüm 4 Vakum Maxwell Denkleminin Açık Doğrulaması">
       <ol>
-        <li><strong>1. Maxwell (Gauss Elektrik):</strong> \(\operatorname{div}\mathbf{E} = \frac{\partial}{\partial x}\left(\frac{b}{2}y\right) + \frac{\partial}{\partial y}\left(-\frac{b}{2}x\right) + \frac{\partial}{\partial z}(0) = 0 + 0 + 0 = \mathbf{0}\). ✅</li>
-        <li><strong>2. Maxwell (Gauss Manyetik):</strong> \(\operatorname{div}\mathbf{B} = \frac{\partial}{\partial x}(0) + \frac{\partial}{\partial y}(0) + \frac{\partial}{\partial z}(bt) = 0 + 0 + 0 = \mathbf{0}\). ✅</li>
+        <li><strong>1. Maxwell (Gauss Elektrik):</strong> \(\operatorname{div}\mathbf{E} = \frac{\partial}{\partial x}\left(\frac{b}{2}y\right) + \frac{\partial}{\partial y}\left(-\frac{b}{2}x\right) + \frac{\partial}{\partial z}(0) = 0 + 0 + 0 = \mathbf{0}\). ✓</li>
+        <li><strong>2. Maxwell (Gauss Manyetik):</strong> \(\operatorname{div}\mathbf{B} = \frac{\partial}{\partial x}(0) + \frac{\partial}{\partial y}(0) + \frac{\partial}{\partial z}(bt) = 0 + 0 + 0 = \mathbf{0}\). ✓</li>
         <li><strong>3. Maxwell (Faraday İndüksiyonu):</strong>
           \[ \operatorname{rot}\mathbf{E} = \begin{pmatrix} \partial_y(0) - \partial_z(-\frac{b}{2}x) \\ \partial_z(\frac{b}{2}y) - \partial_x(0) \\ \partial_x(-\frac{b}{2}x) - \partial_y(\frac{b}{2}y) \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ -\frac{b}{2} - \frac{b}{2} \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ -b \end{pmatrix} \]
-          Diğer taraf: \(-\partial_t\mathbf{B}(t) = -\partial_t(0, 0, bt)^T = (0, 0, -b)^T\). İki taraf birebir eşit: \(\operatorname{rot}\mathbf{E} = -\partial_t\mathbf{B}\)! ✅</li>
-        <li><strong>4. Maxwell (Ampère-Maxwell):</strong> \(\mathbf{B}(t)\) uzay koordinatlarına \((x, y, z)\) bağlı olmadığından \(\operatorname{rot}\mathbf{B} = \mathbf{0}\). Öte yandan \(\mathbf{E}(\mathbf{x})\) zamana bağlı olmadığından \(\frac{1}{c^2}\partial_t\mathbf{E} = \frac{1}{c^2}\mathbf{0} = \mathbf{0}\). Dolayısıyla \(\operatorname{rot}\mathbf{B} = \frac{1}{c^2}\partial_t\mathbf{E}\)! ✅</li>
+          Diğer taraf: \(-\partial_t\mathbf{B}(t) = -\partial_t(0, 0, bt)^T = (0, 0, -b)^T\). İki taraf birebir eşit: \(\operatorname{rot}\mathbf{E} = -\partial_t\mathbf{B}\)! ✓</li>
+        <li><strong>4. Maxwell (Ampère-Maxwell):</strong> \(\mathbf{B}(t)\) uzay koordinatlarına \((x, y, z)\) bağlı olmadığından \(\operatorname{rot}\mathbf{B} = \mathbf{0}\). Öte yandan \(\mathbf{E}(\mathbf{x})\) zamana bağlı olmadığından \(\frac{1}{c^2}\partial_t\mathbf{E} = \frac{1}{c^2}\mathbf{0} = \mathbf{0}\). Dolayısıyla \(\operatorname{rot}\mathbf{B} = \frac{1}{c^2}\partial_t\mathbf{E}\)! ✓</li>
       </ol>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sorunun istediği gibi hiçbir denklemi "sağlanır" diye geçiştirmeden dört denklemin her iki tarafını ayrı ayrı açık hesapla eşitledik.</div>
     </div>
@@ -1411,12 +1411,12 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Plausibilitätsprüfung (Birim &amp; Coulomb-Eichung Kontrolü)</div>
-    <p>Ayrıca bulduğumuz \(\mathbf{A} = \frac{bt}{2}(-y, x, 0)^T\) alanı kendiliğinden \(\operatorname{div}\mathbf{A} = 0 + 0 + 0 = 0\) yani <strong>Coulomb ayarındadır</strong>! Ve \(b = 0\) (manyetik alan sıfır) konduğunda \(\mathbf{B} = \mathbf{0},\; \mathbf{A} = \mathbf{0},\; \mathbf{E} = \mathbf{0}\) olup tüm denklemler triviyal sağlanır ✅.</p>
+    <div class="plaus-title">✓ Plausibilitätsprüfung (Birim &amp; Coulomb-Eichung Kontrolü)</div>
+    <p>Ayrıca bulduğumuz \(\mathbf{A} = \frac{bt}{2}(-y, x, 0)^T\) alanı kendiliğinden \(\operatorname{div}\mathbf{A} = 0 + 0 + 0 = 0\) yani <strong>Coulomb ayarındadır</strong>! Ve \(b = 0\) (manyetik alan sıfır) konduğunda \(\mathbf{B} = \mathbf{0},\; \mathbf{A} = \mathbf{0},\; \mathbf{E} = \mathbf{0}\) olup tüm denklemler triviyal sağlanır ✓.</p>
   </div>
 
   <div class="rezept-box">
-    <div class="rezept-title">🧭 Sınav Tarifi (Rezept) — Elektromanyetik Potansiyel &amp; Ayar Soruları</div>
+    <div class="rezept-title">Sınav Tarifi (Rezept) — Elektromanyetik Potansiyel &amp; Ayar Soruları</div>
     <ol>
       <li>Homojen (yalnızca \(t\)'ye bağlı) \(\mathbf{B}(t)\) için anında \(\mathbf{A}(\mathbf{x}, t) = \frac{1}{2}(\mathbf{B}(t)\times\mathbf{x})\) yaz ve \(\operatorname{rot}\mathbf{A} = \mathbf{B}\) doğrula.</li>
       <li>\(\mathbf{E} = -\partial_t\mathbf{A}\) alırken önündeki <strong>eksi işaretini</strong> sakın unutma!</li>
@@ -1428,15 +1428,15 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
 <!-- PRATİK 9 (B 3) -->
 <div class="practice-card" id="prac-b2-9">
   <div class="practice-head">
-    <div class="practice-title">✍️ 1'e 1 Özgün Alıştırma 9 (B 3 Paraleli — x-Ekseninde Manyetik Alan &amp; Ayar Testi)</div>
+    <div class="practice-title">1'e 1 Özgün Alıştırma 9 (B 3 Paraleli — x-Ekseninde Manyetik Alan &amp; Ayar Testi)</div>
     <span class="badge purple">Paralel Pratik</span>
   </div>
   <p>Bu kez manyetik alan \(x\)-ekseni boyunca olsun: \(\mathbf{B}(t) = (bt,\; 0,\; 0)^T\) (\(b \in \mathbb{R}\)). (1) \(\mathbf{A}(\mathbf{x}, t) = \frac{1}{2}(\mathbf{B}(t)\times\mathbf{x})\) ve \(\mathbf{E} = -\partial_t\mathbf{A}\) alanlarını bulup Faraday yasasını (\(\operatorname{rot}\mathbf{E} = -\partial_t\mathbf{B}\)) doğrulayınız. (2) \(\mathbf{f}_1(\mathbf{x}, t) = (2x, 2y, 2z)^T\) ve \(\mathbf{f}_2(\mathbf{x}, t) = (t, 0, 0)^T\) alanlarından hangisi geçerli bir ayar eklemesidir?</p>
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">💡 İpucu 2: Hangi formül/yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">💡 İpucu 3: Ara kontrol değeri</button>
-    <button type="button" class="hint-btn" data-hint="sol">👁️ Adım Adım Tam Çözüm</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
+    <button type="button" class="hint-btn" data-hint="sol">Adım Adım Tam Çözüm</button>
   </div>
   <div class="hint-panel" data-hint-panel="1"><p>\((bt, 0, 0)^T \times (x, y, z)^T = (0,\; -btz,\; bty)^T\) çapraz çarpımının işaretlerine dikkat et!</p></div>
   <div class="hint-panel" data-hint-panel="2"><p>Geçerli ayar eklemesi için hem \(\operatorname{rot}\mathbf{f} = \mathbf{0}\) hem \(\partial_t\mathbf{f} = \mathbf{0}\) gerekir.</p></div>
@@ -1444,11 +1444,11 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
   <div class="hint-panel" data-hint-panel="sol">
     <p><strong>(1) \(\mathbf{A}\), \(\mathbf{E}\) ve Faraday Kontrolü:</strong></p>
     \[ \mathbf{A}(\mathbf{x}, t) = \frac{1}{2}\begin{pmatrix} bt \\ 0 \\ 0 \end{pmatrix} \times \begin{pmatrix} x \\ y \\ z \end{pmatrix} = \frac{bt}{2}\begin{pmatrix} 0 \\ -z \\ y \end{pmatrix}, \qquad \mathbf{E}(\mathbf{x}, t) = -\partial_t\mathbf{A} = \frac{b}{2}\begin{pmatrix} 0 \\ z \\ -y \end{pmatrix} \]
-    <p>Doğrulama: \(\operatorname{rot}\mathbf{A} = (\frac{bt}{2}-(-\frac{bt}{2}), 0, 0)^T = (bt, 0, 0)^T = \mathbf{B}(t)\) ✅ ve \(\operatorname{rot}\mathbf{E} = (-\frac{b}{2}-\frac{b}{2}, 0, 0)^T = (-b, 0, 0)^T = -\partial_t\mathbf{B}\) ✅.</p>
+    <p>Doğrulama: \(\operatorname{rot}\mathbf{A} = (\frac{bt}{2}-(-\frac{bt}{2}), 0, 0)^T = (bt, 0, 0)^T = \mathbf{B}(t)\) ✓ ve \(\operatorname{rot}\mathbf{E} = (-\frac{b}{2}-\frac{b}{2}, 0, 0)^T = (-b, 0, 0)^T = -\partial_t\mathbf{B}\) ✓.</p>
     <p><strong>(2) Ayar Testi:</strong></p>
     <ul>
-      <li>\(\mathbf{f}_1 = (2x, 2y, 2z)^T = \nabla(x^2 + y^2 + z^2)\): \(\operatorname{rot}\mathbf{f}_1 = \mathbf{0}\) ve \(\partial_t\mathbf{f}_1 = \mathbf{0}\) \(\implies\) <strong>GEÇERLİ!</strong> ✅</li>
-      <li>\(\mathbf{f}_2 = (t, 0, 0)^T\): \(\operatorname{rot}\mathbf{f}_2 = \mathbf{0}\) olsa da \(\partial_t\mathbf{f}_2 = (1, 0, 0)^T \neq \mathbf{0}\) olduğu için \(\mathbf{E}\)'yi değiştirir \(\implies\) <strong>GEÇERSİZ!</strong> ❌</li>
+      <li>\(\mathbf{f}_1 = (2x, 2y, 2z)^T = \nabla(x^2 + y^2 + z^2)\): \(\operatorname{rot}\mathbf{f}_1 = \mathbf{0}\) ve \(\partial_t\mathbf{f}_1 = \mathbf{0}\) \(\implies\) <strong>GEÇERLİ!</strong> ✓</li>
+      <li>\(\mathbf{f}_2 = (t, 0, 0)^T\): \(\operatorname{rot}\mathbf{f}_2 = \mathbf{0}\) olsa da \(\partial_t\mathbf{f}_2 = (1, 0, 0)^T \neq \mathbf{0}\) olduğu için \(\mathbf{E}\)'yi değiştirir \(\implies\) <strong>GEÇERSİZ!</strong> ✗</li>
     </ul>
   </div>
 </div>
@@ -1456,7 +1456,7 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
 <!-- BLATT 2 MINI QUIZ -->
 <div class="card" id="mq-b2">
   <div class="card-header">
-    <div class="card-title">✅ Anlama Kontrolü — Übungsblatt 2 Mini Quiz</div>
+    <div class="card-title">✓ Anlama Kontrolü — Übungsblatt 2 Mini Quiz</div>
     <span class="badge success">Anında Geri Bildirim</span>
   </div>
 
@@ -1468,7 +1468,7 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
       <button type="button" class="mq-opt" data-idx="2" data-correct="false">C) \(\frac{\sqrt{\pi}}{4}\,e^{-2}\)</button>
       <button type="button" class="mq-opt" data-idx="3" data-correct="true">D) \(\frac{\sqrt{\pi}}{4}\,e^{-1}\)</button>
     </div>
-    <div class="mq-fb" data-fb-correct="✅ Mükemmel! α = 4 ve β = 4 yerleştir: ön katsayı ½√(π/4) = √π/4, üs −β²/(4α) = −16/(4·4) = −1 → (√π/4)e⁻¹!" data-fb-wrong="❌ Sayıları dikkatli yerleştir: α = 4, β = 4 için ½√(π/4) = ½·(√π/2) = √π/4 ve üs −4²/(4·4) = −16/16 = −1 olur!"></div>
+    <div class="mq-fb" data-fb-correct="✓ Mükemmel! α = 4 ve β = 4 yerleştir: ön katsayı ½√(π/4) = √π/4, üs −β²/(4α) = −16/(4·4) = −1 → (√π/4)e⁻¹!" data-fb-wrong="✗ Sayıları dikkatli yerleştir: α = 4, β = 4 için ½√(π/4) = ½·(√π/2) = √π/4 ve üs −4²/(4·4) = −16/16 = −1 olur!"></div>
   </div>
 
   <div class="mini-quiz" data-ans="1">
@@ -1479,7 +1479,7 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
       <button type="button" class="mq-opt" data-idx="2" data-correct="false">C) \(\mathbf{f}(\mathbf{x}, t) = \operatorname{rot}\mathbf{g}(\mathbf{x})\) (herhangi bir vektör alanı \(\mathbf{g}\) için)</button>
       <button type="button" class="mq-opt" data-idx="3" data-correct="false">D) Yalnızca \(\mathbf{f} \equiv \mathbf{0}\) mümkündür</button>
     </div>
-    <div class="mq-fb" data-fb-correct="✅ Tam isabet! rot f = 0 (B değişmesin) VE ∂ₜf = 0 (E = −∂ₜA değişmesin) → f zamandan bağımsızdır ve ℝ³ basit bağlantılı olduğundan f(x) = ∇ϕ(x) (ϕ ∈ C³) olur!" data-fb-wrong="❌ İki koşul birden gerekli: sadece rot f = 0 yetmez, çünkü zamana bağlı bir ∇ϕ(x,t) elektrik alanı E = −∂ₜA'yı değiştirir! ∂ₜf = 0 şartıyla ϕ zamandan bağımsız olmalıdır."></div>
+    <div class="mq-fb" data-fb-correct="✓ Tam isabet! rot f = 0 (B değişmesin) VE ∂ₜf = 0 (E = −∂ₜA değişmesin) → f zamandan bağımsızdır ve ℝ³ basit bağlantılı olduğundan f(x) = ∇ϕ(x) (ϕ ∈ C³) olur!" data-fb-wrong="✗ İki koşul birden gerekli: sadece rot f = 0 yetmez, çünkü zamana bağlı bir ∇ϕ(x,t) elektrik alanı E = −∂ₜA'yı değiştirir! ∂ₜf = 0 şartıyla ϕ zamandan bağımsız olmalıdır."></div>
   </div>
 
   <div style="text-align:right;margin-top:16px">

@@ -8,10 +8,10 @@ window.UEBUNG_SECTIONS = window.UEBUNG_SECTIONS || {};
 window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
 <div class="section-hero">
   <div class="tag-row">
-    <span class="hero-tag">📘 Kapitel 3 • Aufgabe 3.1 – 3.15</span>
-    <span class="hero-tag">📄 Kitap S. 9–14 (PDF s. 15–20) • Çözüm S. 48–54 (PDF s. 54–60)</span>
-    <span class="hero-tag">🎯 Soru Tipleri ST 12 – ST 16</span>
-    <span class="hero-tag">✍️ 5 Özgün 1’e 1 Pratik Sorusu</span>
+    <span class="hero-tag">Kapitel 3 • Aufgabe 3.1 – 3.15</span>
+    <span class="hero-tag">Kitap S. 9–14 (PDF s. 15–20) • Çözüm S. 48–54 (PDF s. 54–60)</span>
+    <span class="hero-tag">Soru Tipleri ST 12 – ST 16</span>
+    <span class="hero-tag">5 Özgün 1’e 1 Pratik Sorusu</span>
   </div>
   <h1>Kapitel 3 — Fourier Serisi (FR), Fourier Dönüşümü (FT) &amp; Hilbert-Transformation (HT)</h1>
   <p>Bu bölümde önce çok frekanslı periyodik bir sinyalin bir <strong>RL</strong> <em>(Resistor-Inductor / Direnç-Bobin)</em> yüksek geçiren filtreden nasıl geçtiğini ve kompleks sinyallerin eşlenik simetriyle nasıl ayrıştırıldığını (<strong>3.1–3.2</strong>) sıfırdan öğreniyoruz. Ardından periyodik sinyallerin <span class="de-term" data-tr="Fourier Serisi: T periyotlu bir sinyali temel frekans F=1/T ve tam sayı katları kF cinsinden ayrık harmoniklerin toplamı olarak yazan açılım.">Fourier-Reihe</span> simetri ispatları, zaman kaydırması, Parseval güç teoremi (<strong>3.3–3.9</strong>), aperiyodik sinyallerin <span class="de-term" data-tr="Fourier Dönüşümü: Aperiyodik zaman sinyalini sürekli frekans spektrumuna S(f) eşleyen integral dönüşümü.">Fourier-Transformation</span> hesapları, ortogonalite (<strong>3.10–3.14</strong>) ve son olarak <span class="de-term" data-tr="Hilbert Dönüşümü: Tüm pozitif frekanslara -90° ve negatif frekanslara +90° faz kaydıran, zamanda 1/(πt) ile konvolüsyon işlemi.">Hilbert-Transformation</span> (<strong>3.15</strong>) çözümlerini hiçbir cebirsel adım atlamadan tamamlıyoruz.</p>
@@ -45,7 +45,7 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">🧱 Başlamadan Önce: Kapitel 3 Temel Kısaltmaları, Sembolleri ve IENT Notasyonu</div>
+      <div class="card-title">Başlamadan Önce: Kapitel 3 Temel Kısaltmaları, Sembolleri ve IENT Notasyonu</div>
       <div style="font-size:13px;color:var(--text-muted)">Sıfır ön bilgi kuralı: Bu bölümde karşılaşacağın her harf, her kısaltma ve RWTH ET3’e özgü tüm işaret kuralları</div>
     </div>
     <span class="slide-badge">SIFIR ÖN BİLGİ</span>
@@ -90,7 +90,7 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ RWTH ET3’e Özgü 2 Kritik Notasyon Uyarısı (Sınavda Karıştırma!)</div>
+    <div class="trap-title">RWTH ET3’e Özgü 2 Kritik Notasyon Uyarısı (Sınavda Karıştırma!)</div>
     <ul>
       <li><strong>1) Reel Fourier Serisinde Eksi İşareti ve \(2\) Çarpanı:</strong> ET3 ders kitabında \(a_k = \Re\{S_p(k)\}\) ve \(b_k = \Im\{S_p(k)\}\) tanımlandığı için reel seri açılımı
         \[ s_p(t) = S_p(0) + 2\sum_{k=1}^{\infty}\bigl[a_k\cos(2\pi kFt) - b_k\sin(2\pi kFt)\bigr] \]
@@ -105,7 +105,7 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
      Aufgabe 3.1 ve Aufgabe 3.2
      ========================================================================== -->
 <div class="rezept-box" id="st-12">
-  <div class="rezept-title">🧪 SORU TİPİ 12 (Aufgabe 3.1, 3.2) — Çok Frekanslı LTI Yanıtı &amp; Çift/Tek (Kompleks Dahil) Sinyal Ayrıştırma Tarifi (Rezept)</div>
+  <div class="rezept-title">SORU TİPİ 12 (Aufgabe 3.1, 3.2) — Çok Frekanslı LTI Yanıtı &amp; Çift/Tek (Kompleks Dahil) Sinyal Ayrıştırma Tarifi (Rezept)</div>
   <p><strong>Sınavda Nasıl Tanırsın?</strong> (i) Girişte birden fazla frekanslı kosinüs/DC toplamı (\(u_1(t) = U_0 + \hat{u}_1\cos(2\pi Ft) + \cdots\)) ve bir \(RL/RC\) devresi verilip çıkış \(u_2(t)\) ve sınır durumu (\(F \gg 1/T\)) soruluyorsa; veya (ii) bir \(s(t)\) sinyali (gerçel ya da \(j\)’li kompleks!) verilip \(s_g(t)\) ile \(s_u(t)\) bileşenlerinin çizimi isteniyorsa bu soru tipindesin!</p>
   <ol>
     <li><strong>Çok Frekanslı LTI Yanıtı İçin:</strong> Önce devrenin <span class="de-term" data-tr="Transfer fonksiyonu: Kompleks harmonik girişin çıkışa oranını veren H(f) fonksiyonu.">Übertragungsfunktion</span> \(H(f)\) ifadesini ve zaman sabitini (\(T=L/R\) veya \(T=RC\)) yaz.</li>
@@ -134,7 +134,7 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: Bobin (Induktivität) Frekansa Nasıl Tepki Verir?</div>
+    <div class="intuition-title">Sıfırdan Sezgi: Bobin (Induktivität) Frekansa Nasıl Tepki Verir?</div>
     <p>Bir bobinin alternatif akıma karşı gösterdiği direnç (empedans) \(Z_L = j 2\pi f L\)’dir. Frekans \(f = 0\) (doğru akım, <strong>DC</strong>) olduğunda \(Z_L = 0\,\Omega\) olur; yani bobin düz bir tel (kısa devre) gibi davranır ve çıkış gerilimi \(u_2\) sıfıra çöker! Frekans yükseldikçe \(|Z_L| = 2\pi f L\) büyür, gerilimin neredeyse tamamı bobin üzerinde kalır (\(|H|\to 1\)). Bu yüzden seri \(R\) – çıkışta \(L\) devresi bir <span class="de-term" data-tr="Yüksek geçiren filtre: Düşük frekansları (ve DC'yi) zayıflatıp yüksek frekansları geçiren sistem.">Hochpass</span> (yüksek geçiren filtre) işlevi görür!</p>
   </div>
 
@@ -262,13 +262,13 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
   </div>
 
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık &amp; Birim Kontrolü (Plausibilitätsprüfung)</div>
+    <div class="plaus-title">✓ Mantık &amp; Birim Kontrolü (Plausibilitätsprüfung)</div>
     <p>1) \(|H(F)| = 0{,}532 &lt; |H(3F)| = 0{,}883 &lt; 1\): Pasif yüksek geçiren filtrede genlik asla \(1\)’i geçemez ve frekans arttıkça \(1\)’e yaklaşır. ✓<br />
     2) \(2\pi F T\) boyutsuzdur (\(\text{s}^{-1}\cdot\text{s} = 1\)); \(t_0 = -\varphi/(2\pi F)\) birimi \(\text{rad}/\text{s}^{-1} = \text{s}\) çıkar. ✓</p>
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ Klausur-Tipp: Derece–Radyan Tuzağı!</div>
+    <div class="trap-title">Klausur-Tipp: Derece–Radyan Tuzağı!</div>
     <p>\(t_0 = -\frac{\varphi(F)}{2\pi F}\) hesabında \(\varphi(F)\) yerine \(57{,}85^\circ\) yazarsan sonuç \(57{,}3\) kat yanlış çıkar! Zaman kayması hesabında faz daima <strong>radyan</strong> (\(\text{rad}\)) olarak girilmelidir (\(57{,}85^\circ = 1{,}0097\,\text{rad}\)).</p>
   </div>
 </article>
@@ -288,7 +288,7 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: Kompleks Sinyallerde Neden Eşlenik (\(s^*(-t)\)) Alınır?</div>
+    <div class="intuition-title">Sıfırdan Sezgi: Kompleks Sinyallerde Neden Eşlenik (\(s^*(-t)\)) Alınır?</div>
     <p>Gerçel bir sinyali ayna simetrik (çift, \(s_g(-t)=s_g(t)\)) ve orijin simetrik (tek, \(s_u(-t)=-s_u(t)\)) iki parçaya bölmek için \(s(t)\) ile onun zaman aynası \(s(-t)\)’yi toplar/çıkarırız. Ancak sinyal <strong>kompleks</strong> (\(s(t) \in \mathbb{C}\)) olduğunda, Fourier dönüşümünün \(\Re\{S(f)\}\) (gerçel kısım) ile \(j\Im\{S(f)\}\) (sanal kısım) eşleşmesinin bozulmaması için zaman aynalamasının yanına bir de <strong>kompleks eşlenik</strong> (\(*\), yani \(j \to -j\)) eklenir! Buna <span class="de-term" data-tr="Eşlenik çift (Hermityen) bileşen: s_g(-t) = s_g*(t) özelliğini sağlayan parça; gerçel kısmı çift, sanal kısmı geometrik olarak tek görünür!">konjugiert gerade</span> (\(s_g\)) ve <span class="de-term" data-tr="Eşlenik tek (Antihermityen) bileşen: s_u(-t) = -s_u*(t) özelliğini sağlayan parça; gerçel kısmı tek, sanal kısmı geometrik olarak çift görünür!">konjugiert ungerade</span> (\(s_u\)) denir:</p>
     \[ s_g(t) = \frac{1}{2}\bigl[s(t) + s^*(-t)\bigr], \qquad s_u(t) = \frac{1}{2}\bigl[s(t) - s^*(-t)\bigr] \]
     <p>Kontrol et: \(s_g(t) + s_u(t) = \frac{1}{2}s(t) + \frac{1}{2}s^*(-t) + \frac{1}{2}s(t) - \frac{1}{2}s^*(-t) = s(t)\) daima tutar!</p>
@@ -440,7 +440,7 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
 <!-- ==================== ÖZGÜN PRATİK SORUSU 12 ==================== -->
 <div class="practice-card" id="p3-12">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik Sorusu 12 (Soru Tipi 12 — 1’e 1 Pratik)</div>
+    <div class="practice-title">Özgün Pratik Sorusu 12 (Soru Tipi 12 — 1’e 1 Pratik)</div>
     <span class="badge purple">Kendi Başına Dene • 3 Kademeli İpucu</span>
   </div>
   <p><strong>Bölüm A:</strong> Bir <strong>RC-Tiefpass</strong> (alçak geçiren filtre: seri \(R = 1\,\text{k}\Omega\), çıkışta paralel \(C = 1\,\mu\text{F}\), dolayısıyla \(T = RC = 1\,\text{ms}\) ve \(H(f) = \frac{1}{1+j2\pi fT}\)) girişine \(F = \frac{1}{2\pi T} \approx 159{,}15\,\text{Hz}\) temel frekanslı
@@ -449,9 +449,9 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
   <strong>Bölüm B:</strong> Kompleks \(s(t) = (1 + j)\cdot\operatorname{rect}\!\left(\frac{t}{T} - \frac{1}{2}\right)\) sinyalini eşlenik genel tanıma göre \(s_g(t)\) ve \(s_u(t)\) bileşenlerine ayırınız.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">🔧 İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara Kontrol Değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">Bölüm A’da 3 frekansı ayır: \(f_0 = 0\) (DC), \(f_1 = F\) ve \(f_2 = 2F\) (çünkü \(4\pi Ft = 2\pi(2F)t\)). Dikkat: Alçak geçiren filtre DC’yi <strong>geçirir</strong> (\(H(0)=1\))! Bölüm B’de önce \(s(-t)\)’yi yaz, sonra \((1+j)^* = 1 - j\) eşleniğini al.</div>
   <div class="hint-panel" data-hint-panel="2">RC alçak geçirende \(|H(f)| = \frac{1}{\sqrt{1+(2\pi fT)^2}}\) ve \(\varphi(f) = -\arctan(2\pi fT)\) (negatif faz = gecikme!). Verilen \(F = \frac{1}{2\pi T}\) sayesinde \(2\pi F T = 1\) ve \(2\pi(2F)T = 2\) sadeleşir. Bölüm B’de \(s_g(t)=\frac{1}{2}[s(t)+s^*(-t)]\) ve \(s_u(t)=\frac{1}{2}[s(t)-s^*(-t)]\).</div>
@@ -483,7 +483,7 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
      Aufgabe 3.3, 3.4, 3.5, 3.6, 3.7
      ========================================================================== -->
 <div class="rezept-box" id="st-13">
-  <div class="rezept-title">🧪 SORU TİPİ 13 (Aufgabe 3.3–3.7) — Fourier Serisi (FR), Simetri İspatları &amp; Zaman Kaydırması Tarifi (Rezept)</div>
+  <div class="rezept-title">SORU TİPİ 13 (Aufgabe 3.3–3.7) — Fourier Serisi (FR), Simetri İspatları &amp; Zaman Kaydırması Tarifi (Rezept)</div>
   <p><strong>Sınavda Nasıl Tanırsın?</strong> Periyodik bir dalga şekli (dikdörtgen, testere dişi, üçgen) verilip <em>“reelle Fourier-Reihe”</em>, <em>“Beweisen Sie, dass Imaginärteile / Realteile / gerade Koeffizienten verschwinden”</em> veya <em>“um \(T/2\) bzw. \(T/4\) verschobene Funktion + Verschiebesatz”</em> isteniyorsa!</p>
   <ol>
     <li><strong>Önce Simetri Taraması Yap (Bedava Kontrol!):</strong>
@@ -1024,7 +1024,7 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
 <!-- ==================== ÖZGÜN PRATİK SORUSU 13 ==================== -->
 <div class="practice-card" id="p3-13">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik Sorusu 13 (Soru Tipi 13 — 1’e 1 Pratik)</div>
+    <div class="practice-title">Özgün Pratik Sorusu 13 (Soru Tipi 13 — 1’e 1 Pratik)</div>
     <span class="badge purple">Kendi Başına Dene • 3 Kademeli İpucu</span>
   </div>
   <p>\(T\) periyotlu simetrik kare dalga \(x_p(t)\), \(0 &lt; t &lt; \frac{T}{2}\) aralığında \(+2\) ve \(-\frac{T}{2} &lt; t &lt; 0\) aralığında \(-2\) değerini alıyor.<br />
@@ -1033,9 +1033,9 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
   <strong>c)</strong> Verschiebesatz kullanarak \(\frac{T}{4}\) <strong>sola</strong> kaydırılmış \(x_{p1}(t) = x_p\bigl(t + \frac{T}{4}\bigr)\) sinyalinin \(X_{p1}(k)\) katsayılarını bulunuz ve simetriyle doğrulayınız.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">🔧 İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara Kontrol Değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">İki simetriyi aynı anda kontrol et: (1) \(x_p(-t) \stackrel{?}{=} -x_p(t)\), (2) \(x_p(t + T/2) \stackrel{?}{=} -x_p(t)\). İkisi birden sağlanıyorsa hem tüm \(a_k\)’lar hem de tüm çift \(k\)’lar elenir!</div>
   <div class="hint-panel" data-hint-panel="2">\(X_p(k) = \frac{1}{T}\int_{-T/2}^{0}(-2)e^{-j2\pi kFt}dt + \frac{1}{T}\int_{0}^{T/2}(+2)e^{-j2\pi kFt}dt\). Sola kaydırma \(x_p(t + t_0) = x_p(t - (-t_0))\) için Verschiebesatz çarpanı <strong>artı</strong> üslü \(e^{+j2\pi kF(T/4)} = e^{+j\pi k/2}\) olur!</div>
@@ -1062,7 +1062,7 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
      Aufgabe 3.8 ve Aufgabe 3.9
      ========================================================================== -->
 <div class="rezept-box" id="st-14">
-  <div class="rezept-title">🧪 SORU TİPİ 14 (Aufgabe 3.8, 3.9) — Bilinen Seriden İkame, Parseval Güç/RMS &amp; Periyodik LTI Yanıtı Tarifi (Rezept)</div>
+  <div class="rezept-title">SORU TİPİ 14 (Aufgabe 3.8, 3.9) — Bilinen Seriden İkame, Parseval Güç/RMS &amp; Periyodik LTI Yanıtı Tarifi (Rezept)</div>
   <p><strong>Sınavda Nasıl Tanırsın?</strong> (i) Standart bir \(f(t)\) serisi ve \(\sum_{n=1}^{\infty}\frac{1}{n^4}=\frac{\pi^4}{90}\) benzeri bir toplam ipucu verilip ölçeklenmiş \(s_p(t)\)’nin \(S_p(k)\) ve <span class="de-term" data-tr="Etkin değer (RMS): Periyodik sinyalin ortalama gücünün karekökü S_eff = √L_s.">Effektivwert</span> \(S_{\mathrm{eff}}\) değeri soruluyorsa; veya (ii) periyodik darbe dizisi bir \(RL/RC\) filtresinden geçirilip \(g_p(t)\) isteniyorsa!</p>
   <ol>
     <li><strong>İkame Yöntemi (Substitution):</strong> Hedef \(s_p(t)\)’yi bilinen \(f(u)\) cinsinden \(s_p(t) = c\cdot f(\lambda t)\) yaz (\(u = \pm\pi \iff t = \pm\frac{T}{2}\) eşleşmesinden \(\lambda = \frac{2\pi}{T} = 2\pi F\) çıkar!).</li>
@@ -1170,7 +1170,7 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">⚠️ ÇOK ÖNEMLİ DİKKAT (PDF s. 17 vs. s. 57): Toplam Effektivwert mi, Yalnız Wechselanteil-Effektivwert mi?</div>
+    <div class="trap-title">ÇOK ÖNEMLİ DİKKAT (PDF s. 17 vs. s. 57): Toplam Effektivwert mi, Yalnız Wechselanteil-Effektivwert mi?</div>
     <p>Aufgabe 3.8(d) soru metni (PDF s. 17) parantez içinde <em>“(Wechselanteil-)Effektivwert \(S_{\mathrm{eff}} = \sqrt{L_s}\)”</em> yazsa da, resmi IENT çözümü (PDF s. 57) \(S_p(0)^2 = \frac{1}{9}\) DC terimini de katarak <strong>toplam</strong> efektif değeri hesaplamıştır:</p>
     <ul>
       <li><strong>Toplam Effektivwert (Resmi PDF s. 57 sonucu, DC dâhil):</strong> \(L_{s,\mathrm{ges}} = \frac{1}{9} + \frac{4}{45} = \frac{9}{45} = \frac{1}{5} \implies \mathbf{S_{\mathrm{eff,ges}} = \frac{1}{\sqrt{5}} \approx 0{,}4472}\).</li>
@@ -1266,16 +1266,16 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
 <!-- ==================== ÖZGÜN PRATİK SORUSU 14 ==================== -->
 <div class="practice-card" id="p3-14">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik Sorusu 14 (Soru Tipi 14 — 1’e 1 Pratik)</div>
+    <div class="practice-title">Özgün Pratik Sorusu 14 (Soru Tipi 14 — 1’e 1 Pratik)</div>
     <span class="badge purple">Kendi Başına Dene • 3 Kademeli İpucu</span>
   </div>
   <p><strong>Bölüm A:</strong> \(T\) periyotlu gerçel bir \(x_p(t)\) sinyalinin Fourier katsayıları \(X_p(0) = \frac{1}{2}\) ve \(k \neq 0\) için \(X_p(k) = \frac{3}{\pi^2 k^2}\) olarak veriliyor. Parseval teoremi ve \(\sum_{k=1}^{\infty}\frac{1}{k^4} = \frac{\pi^4}{90}\) ipucunu kullanarak <strong>hem</strong> yalnız Wechselanteil (AC) efektif değerini \(X_{\mathrm{eff},\sim}\) <strong>hem de</strong> toplam efektif değeri \(X_{\mathrm{eff,ges}}\) hesaplayınız.<br />
   <strong>Bölüm B:</strong> Görev oranı \(\frac{T_b}{T} = \frac{1}{2}\) olan Aufgabe 3.3 dikdörtgen darbe dizisi (\(S_p(k) = \frac{1}{2}\operatorname{si}(\frac{\pi k}{2})\)), zaman sabiti \(RC = T = \frac{1}{F}\) olan bir <strong>RC-Tiefpass</strong> (\(H(f) = \frac{1}{1+j2\pi fT}\)) filtresinden geçiriliyor. Çıkış katsayıları \(G_p(0)\), \(a_k = \Re\{G_p(k)\}\), \(b_k = \Im\{G_p(k)\}\) ifadelerini bulunuz ve \(G_p(2)\)’nin neden sıfır olduğunu açıklayınız.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">🔧 İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara Kontrol Değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">Bölüm A’da önce AC gücü \(L_{\sim} = 2\sum_{k=1}^{\infty}|X_p(k)|^2\) hesapla (negatif \(k\)’lar için \(2\) çarpanını unutma!), sonra toplam güç için \(X_p(0)^2 = \frac{1}{4}\) ekle. Bölüm B’de \(H(kF) = \frac{1}{1+j2\pi k}\) kesrini \((1 - j2\pi k)\) ile genişlet.</div>
   <div class="hint-panel" data-hint-panel="2">Bölüm A: \(|X_p(k)|^2 = \frac{9}{\pi^4 k^4}\). Bölüm B: \(G_p(k) = S_p(k)\cdot\frac{1 - j2\pi k}{1 + 4\pi^2 k^2}\), alçak geçirende \(H(0) = 1\) (DC geçer!).</div>
@@ -1304,7 +1304,7 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
      Aufgabe 3.10, 3.11, 3.12, 3.13, 3.14
      ========================================================================== -->
 <div class="rezept-box" id="st-15">
-  <div class="rezept-title">🧪 SORU TİPİ 15 (Aufgabe 3.10–3.14) — Fourier Dönüşümü (FT), FT→FR Geçişi, Alan/Enerji &amp; Ortogonalite Tarifi (Rezept)</div>
+  <div class="rezept-title">SORU TİPİ 15 (Aufgabe 3.10–3.14) — Fourier Dönüşümü (FT), FT→FR Geçişi, Alan/Enerji &amp; Ortogonalite Tarifi (Rezept)</div>
   <p><strong>Sınavda Nasıl Tanırsın?</strong> Aperiyodik darbe (\(\Lambda(t)\), \(\operatorname{rect}(t)\), rampa) için \(S(f)\) soruluyorsa, darbe \(T\) ile periyodikleştirilip \(S_p(k) = \frac{1}{T}S(kF)\) isteniyorsa, \(S(f)\)’den \(s(t)\)/alan/enerji soruluyorsa veya fonksiyon sistemlerinin ortogonalite / ortonormallik ve Parseval ispatı isteniyorsa!</p>
   <ol>
     <li><strong>FT ve IFT İntegralleri:</strong> \(S(f) = \int_{-\infty}^{\infty} s(t)e^{-j2\pi ft}\,dt\) (eksi üs!) ve \(s(t) = \int_{-\infty}^{\infty} S(f)e^{+j2\pi ft}\,df\) (artı üs!).</li>
@@ -1660,7 +1660,7 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
 <!-- ==================== ÖZGÜN PRATİK SORUSU 15 ==================== -->
 <div class="practice-card" id="p3-15">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik Sorusu 15 (Soru Tipi 15 — 1’e 1 Pratik)</div>
+    <div class="practice-title">Özgün Pratik Sorusu 15 (Soru Tipi 15 — 1’e 1 Pratik)</div>
     <span class="badge purple">Kendi Başına Dene • 3 Kademeli İpucu</span>
   </div>
   <p><strong>Bölüm A:</strong> Bir sinyalin Fourier spektrumu \(S(f) = 2\operatorname{rect}\!\left(\frac{f}{4}\right)\) (\(-2 \le f \le 2\) aralığında yüksekliği \(2\)) olarak veriliyor.<br />
@@ -1669,9 +1669,9 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
   <strong>Bölüm B:</strong> \(w(t) = \operatorname{rect}\!\left(\frac{t}{2}\right)\) darbesi \(T = 4\) periyoduyla tekrarlanarak \(w_p(t)\) elde ediliyor. Önce \(W(f)\)’yi, sonra FT → FR kuralıyla \(W_p(k)\) katsayılarını bulunuz.</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">🔧 İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara Kontrol Değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">Bölüm A’da IFT integrali \(\int_{-2}^{2} 2\,e^{+j2\pi ft}\,df\) olarak kurulur; alan \(S(0)\) ve enerji \(\int_{-2}^{2}|S(f)|^2\,df\) ile anında gelir!</div>
   <div class="hint-panel" data-hint-panel="2">Bölüm B’de zaman ölçeklemesi \(\operatorname{rect}(t/a) \fcorr |a|\operatorname{si}(\pi a f)\) (\(a=2\)) ve periyodikleştirme \(W_p(k) = \frac{1}{T}W(kF)\) (\(T=4,\; F=\frac{1}{4}\)) kullanılır.</div>
@@ -1698,7 +1698,7 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
      Aufgabe 3.15 (a–d) + Özgün Pratik Sorusu 16
      ========================================================================== -->
 <div class="rezept-box" id="st-16">
-  <div class="rezept-title">🧪 SORU TİPİ 16 (Aufgabe 3.15 a–d) — Hilbert-Transformation (HT) Tarifi (Rezept) &amp; Zaman / Frekans Seçim Matrisi</div>
+  <div class="rezept-title">SORU TİPİ 16 (Aufgabe 3.15 a–d) — Hilbert-Transformation (HT) Tarifi (Rezept) &amp; Zaman / Frekans Seçim Matrisi</div>
   <p><strong>Sınavda Nasıl Tanırsın?</strong> Bir zaman sinyali \(s(t)\) verilip bunun <span class="de-term" data-tr="Hilbert Dönüşümü: Bir sinyalin tüm pozitif frekans bileşenlerini −90°, negatif frekans bileşenlerini +90° faz kaydıran ve DC (f=0) bileşenini sıfırlayan doğrusal dönüşüm.">Hilbert-Transformierte</span> (Hilbert dönüşümü — \(\hat{s}(t) = s(t) \ast \frac{1}{\pi t}\)) veya buna bağlı <span class="de-term" data-tr="Analitik Sinyal: Negatif frekansları sıfırlanmış, s_+(t) = ½ s(t) + (j/2)·[s(t) * 1/(πt)] biçimindeki karmaşık sinyal.">Analytisches Signal</span> soruluyorsa bu soru tipindesin!</p>
 
   <p><strong>Başlamadan Önce Kısaltmaların Açılımı:</strong> <strong>HT</strong> <em>(Hilbert-Transformation — Hilbert Dönüşümü)</em>, <strong>FT</strong> <em>(Fourier-Transformation — Fourier Dönüşümü)</em>, <strong>IFT</strong> <em>(Inverse Fourier-Transformation — Ters Fourier Dönüşümü)</em>, <strong>PV</strong> <em>(Cauchy Principal Value / Cauchyscher Hauptwert — Cauchy Esas Değeri)</em>, <strong>LTI</strong> <em>(Linear Time-Invariant / Linear zeitinvariant — Doğrusal ve Zamanla Değişmeyen)</em>, <strong>DC</strong> <em>(Direct Current / Gleichanteil — Doğru Akım / Sabit Ortalama Bileşen)</em>, <strong>SSB</strong> <em>(Single Sideband / Einseitenband — Tek Yan Bant modülasyonu)</em>, <strong>SI</strong> <em>(Système International d'Unités — Uluslararası Birim Sistemi)</em>, <strong>IENT</strong> <em>(Institut für Nachrichtentechnik — RWTH Aachen İletişim Tekniği Enstitüsü)</em>.</p>
@@ -1763,7 +1763,7 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
   </div>
 
   <div class="intuition-box">
-    <div class="intuition-title">🧠 Sıfırdan Sezgi: Hilbert Dönüşümü Bir Sinyale Fiziksel Olarak Ne Yapar?</div>
+    <div class="intuition-title">Sıfırdan Sezgi: Hilbert Dönüşümü Bir Sinyale Fiziksel Olarak Ne Yapar?</div>
     <p>Bir müzik parçasındaki her notayı (her frekansı) ses şiddetini <strong>hiç değiştirmeden</strong> yalnızca tam <strong>çeyrek periyot (\(90^\circ\)) geciktiren</strong> ideal bir ses kutusu hayal et; üstelik sabit düz bir voltaj (<strong>DC</strong>, \(f = 0\)) gelirse onu tamamen susturuyor. İşte <strong>Hilbert dönüştürücüsü</strong> tam olarak budur! Bu yüzden yumuşak bir kosinüs dalgası \(\cos(2\pi Ft)\) çeyrek periyot kayınca doğrudan \(\sin(2\pi Ft)\) olur. Peki ya \(\operatorname{rect}(t)\) gibi \(t = \pm\frac{1}{2}\) anlarında bıçak gibi aniden sıçrayan bir kare darbe gelirse? O keskin sıçramalar sonsuz yüksek frekanslar içerdiği için hepsi \(90^\circ\) döndürüldüğünde kenarlarda üst üste yığılır ve Hilbert dönüşümü \(t = \pm\frac{1}{2}\) noktalarında logaritmik olarak \(\pm\infty\)’a fırlar! Haberleşmede <strong>SSB</strong> <em>(Single Sideband — Tek Yan Bant)</em> modülasyonu ve anlık genlik/zarf çıkarımı tam bu dönüşüm üzerine kuruludur.</p>
   </div>
 
@@ -2023,7 +2023,7 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
 
   <!-- KLAUSUR-TIPP / SINAV TUZAKLARI -->
   <div class="trap-box">
-    <div class="trap-title">⚠️ Klausur-Tipp &amp; Resmi Çözüm PDF s. 60 (Kitap S. 54) Kritik Uyarıları!</div>
+    <div class="trap-title">Klausur-Tipp &amp; Resmi Çözüm PDF s. 60 (Kitap S. 54) Kritik Uyarıları!</div>
     <ul>
       <li><strong>1) Resmi Çözüm PDF s. 60’taki Baskı Hatası (Aufgabe 3.15b!):</strong> Resmi çözüm föyünde (Kitap S. 54 / PDF s. 60) ilk satırda \(\mathcal{F}\{\operatorname{si}(\pi t)\ast\frac{1}{\pi t}\} = \operatorname{rect}(f)\cdot(-j\operatorname{sgn}(f))\) doğru yazıldığı hâlde, <strong>ikinci satırdaki IFT integraline geçerken \(-j\) katsayısı baskı hatasıyla düşmüştür!</strong> Bu yüzden ara satırda \(\frac{1}{j\pi t}(\cos(\pi t) - 1)\) görünür ve en son satırda gizlice \(-j\) ile çarpılıp doğru cevap olan \(\frac{1}{\pi t}(1 - \cos(\pi t))\) yazılır. Sen sınavda baştaki \(-j\) çarpanını her satırda koru:
         \[ (-j)\cdot\frac{1}{j\pi t}\bigl(\cos(\pi t) - 1\bigr) = (-1)\cdot\frac{1}{\pi t}\bigl(\cos(\pi t) - 1\bigr) = \frac{1}{\pi t}\bigl(1 - \cos(\pi t)\bigr) \]
@@ -2036,7 +2036,7 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
 
   <!-- MANTIK & BİRİM KONTROLÜ (PLAUSIBILITÄTSPRÜFUNG) -->
   <div class="plaus-box">
-    <div class="plaus-title">✅ Mantık &amp; Birim Kontrolü (Plausibilitätsprüfung — Aufgabe 3.15 a–d)</div>
+    <div class="plaus-title">✓ Mantık &amp; Birim Kontrolü (Plausibilitätsprüfung — Aufgabe 3.15 a–d)</div>
     <ul>
       <li><strong>SI Birim Kontrolü:</strong> \(\hat{s}(t) = \int s(\tau)\,\frac{1}{\pi(t-\tau)}\,d\tau\) ifadesinde \(\left[\frac{1}{t-\tau}\right] = \text{s}^{-1}\) ve \([d\tau] = \text{s}\) çarpımı boyutsuz (\(1\)) olduğundan \([\hat{s}(t)] = [s(t)]\) — Hilbert dönüşümü sinyalin fiziksel birimini değiştirmez! ✓</li>
       <li><strong>Çift/Tek Parite Kontrolü:</strong> (a) \(\operatorname{rect}(t)\), (b) \(\operatorname{si}(\pi t)\) ve (c) \(\cos(2\pi Ft)\) üçü de gerçel <strong>çift</strong> sinyallerdir. Bulduğumuz üç dönüşüm de <strong>tek</strong> çıktı:
@@ -2053,7 +2053,7 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
 <!-- ==================== ÖZGÜN PRATİK SORUSU 16 ==================== -->
 <div class="practice-card" id="p3-16">
   <div class="practice-head">
-    <div class="practice-title">✍️ Özgün Pratik Sorusu 16 (Soru Tipi 16 — 1’e 1 Pratik)</div>
+    <div class="practice-title">Özgün Pratik Sorusu 16 (Soru Tipi 16 — 1’e 1 Pratik)</div>
     <span class="badge purple">Kendi Başına Dene • 3 Kademeli İpucu</span>
   </div>
   <p>Aşağıdaki üç özgün sinyalin Hilbert dönüşümlerini (\(\hat{s}_i(t) = s_i(t) \ast \frac{1}{\pi t}\)) uygun alanı (zaman veya frekans) seçerek hiçbir cebirsel adım atlamadan hesaplayınız:<br />
@@ -2062,9 +2062,9 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
   <strong>Bölüm C:</strong> \(s_3(t) = 5 + 4\sin(2\pi F_0 t)\) (\(F_0 > 0\), frekans alanında Dirac süzmesiyle; sabit \(5\) terimine dikkat!).</p>
 
   <div class="hint-row">
-    <button type="button" class="hint-btn" data-hint="1">💡 İpucu 1: Nereden Başlanır?</button>
-    <button type="button" class="hint-btn" data-hint="2">🔧 İpucu 2: Hangi Formül / Yöntem?</button>
-    <button type="button" class="hint-btn" data-hint="3">🔎 İpucu 3: Ara Kontrol Değeri</button>
+    <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden Başlanır?</button>
+    <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi Formül / Yöntem?</button>
+    <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara Kontrol Değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">
     <strong>Bölüm A</strong>’da \(\operatorname{rect}\bigl(\frac{t}{4}\bigr) = 1 \iff \left|\frac{t}{4}\right| \le \frac{1}{2} \iff -2 \le t \le 2\); sınırlar \([-2, 2]\) olduğu için zaman alanı integrali \(\frac{2}{\pi}\int_{-2}^{2}\frac{d\tau}{t-\tau}\) kurulur.<br />
@@ -2084,7 +2084,7 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
   </div>
 
   <details class="sol-box">
-    <summary>👁️ Adım Adım Tam Çözümü Göster</summary>
+    <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
       <p><strong>Bölüm A Çözümü — \(s_1(t) = 2\operatorname{rect}\bigl(\frac{t}{4}\bigr)\) (Zaman Alanı + Cauchy PV):</strong></p>
       <p>1) Destek aralığını bulalım: \(\left|\frac{\tau}{4}\right| \le \frac{1}{2} \iff |\tau| \le 2 \iff -2 \le \tau \le 2\). Bu aralıkta \(s_1(\tau) = 2\), dışında \(0\)’dır:</p>
@@ -2116,7 +2116,7 @@ window.UEBUNG_SECTIONS['sec-u-kap3'] = String.raw`
       \[ \hat{S}_3(f) = -2\bigl[\delta(f + F_0) + \delta(f - F_0)\bigr] = -4\cdot\underbrace{\frac{1}{2}\bigl[\delta(f + F_0) + \delta(f - F_0)\bigr]}_{\rcorr\,\cos(2\pi F_0 t)} \;\rcorr\; \mathbf{\hat{s}_3(t) = -4\cos(2\pi F_0 t)} \]
 
       <div class="plaus-box">
-        <div class="plaus-title">✅ Mantık &amp; Çapraz Kontrol (Plausibilitätsprüfung — Pratik Sorusu 16)</div>
+        <div class="plaus-title">✓ Mantık &amp; Çapraz Kontrol (Plausibilitätsprüfung — Pratik Sorusu 16)</div>
         <ul>
           <li><strong>Ölçekleme Kuralı Çapraz Kontrolü (\(\mathcal{H}\{x(at)\} = \operatorname{sgn}(a)\hat{x}(at)\)):</strong>
             <br />• Bölüm A’da \(a = \frac{1}{4} > 0\): \(2\cdot\hat{s}_{\text{3.15a}}\bigl(\frac{t}{4}\bigr) = \frac{2}{\pi}\ln\left|\frac{t/4 + 1/2}{t/4 - 1/2}\right| = \frac{2}{\pi}\ln\left|\frac{t + 2}{t - 2}\right|\). Birebir aynı! ✓
