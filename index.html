@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#0B1026" />
   <title>RWTH Aachen Study Hub — Mühendislik Ders, Planlama &amp; Sınav Platformu</title>
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="icon" type="image/x-icon" href="assets/icon.ico" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.webmanifest" />
@@ -134,12 +135,41 @@
       gap: 12px;
     }
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-home-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 4px 10px 4px 4px;
+      margin: -4px 0 -4px -4px;
+      border-radius: 11px;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 160ms ease, border-color 160ms ease, transform 140ms ease;
+    }
+    .brand-home-btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--border);
+    }
+    .brand-home-btn:active {
+      transform: scale(0.98);
+    }
+    .brand-home-btn:focus-visible {
+      outline: 2px solid var(--rwth-blue);
+      outline-offset: 2px;
+    }
     .brand-logo {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
+      width: 34px;
+      height: 34px;
       flex-shrink: 0;
       display: block;
+      transition: transform 180ms ease, filter 180ms ease;
+    }
+    .brand-home-btn:hover .brand-logo {
+      transform: scale(1.05);
+      filter: drop-shadow(0 0 8px rgba(96, 165, 250, 0.35));
     }
     .brand-text { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex-wrap: wrap; }
     .brand-title {
@@ -746,13 +776,38 @@
       }
     }
 
+    .cosmic-emblem-wrap {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cosmic-emblem-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -26px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, rgba(59, 130, 246, 0.28) 0%, rgba(99, 102, 241, 0.14) 42%, rgba(11, 16, 38, 0) 72%);
+      filter: blur(8px);
+      pointer-events: none;
+      animation: cosmicEmblemGlow 5.6s ease-in-out infinite;
+    }
+    @keyframes cosmicEmblemGlow {
+      0%, 100% { transform: scale(0.96); opacity: 0.78; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
     .cosmic-emblem {
-      width: 56px;
-      height: 56px;
-      border-radius: 13px;
-      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
       display: block;
-      opacity: 0.94;
+      overflow: visible;
+      filter: drop-shadow(0 10px 26px rgba(37, 99, 235, 0.28)) drop-shadow(0 0 14px rgba(129, 140, 248, 0.22));
     }
 
     .cosmic-headline {
@@ -997,6 +1052,7 @@
       .cosmic-actions,
       .cosmic-cue,
       .cosmic-cta-sound,
+      .cosmic-emblem-wrap::before,
       .cosmic-sound-bars i {
         animation: none !important;
         opacity: 1 !important;
@@ -1011,6 +1067,10 @@
       .courses-grid { grid-template-columns: 1fr; }
       .planner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+    @media (max-width: 860px) {
+      .cosmic-audio-btn { top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); }
+      .cosmic-emblem-wrap { width: 92px; height: 92px; margin-bottom: 18px; }
+    }
     @media (max-width: 680px) {
       .topbar-inner { padding: 10px 14px; }
       .brand-term { display: none; }
@@ -1020,11 +1080,7 @@
       .planner-grid { grid-template-columns: 1fr; }
       .footer { justify-content: center; text-align: center; }
       .cosmic-audio-btn { top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); }
-      .cosmic-emblem { width: 48px; height: 48px; margin-bottom: 18px; }
-    }
-    @media (max-width: 860px) {
-      .cosmic-audio-btn { top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); }
-      .cosmic-emblem { width: 48px; height: 48px; margin-bottom: 18px; }
+      .cosmic-emblem-wrap { width: 82px; height: 82px; margin-bottom: 16px; }
     }
   </style>
 </head>
@@ -1054,7 +1110,93 @@
     </button>
 
     <div class="cosmic-center">
-      <img class="cosmic-emblem" src="assets/icon.svg" alt="" width="56" height="56" aria-hidden="true" />
+      <div class="cosmic-emblem-wrap" aria-hidden="true">
+        <svg class="cosmic-emblem" xmlns="http://www.w3.org/2000/svg" viewBox="46 46 420 420" width="108" height="108" aria-hidden="true">
+          <defs>
+            <radialGradient id="introCoreAura" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#2563EB" stop-opacity="0.34" />
+              <stop offset="48%" stop-color="#1E1B4B" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#05060D" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="introOrbitA" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F8FAFC" stop-opacity="0.96" />
+              <stop offset="36%" stop-color="#93C5FD" stop-opacity="0.92" />
+              <stop offset="70%" stop-color="#3B82F6" stop-opacity="0.65" />
+              <stop offset="100%" stop-color="#818CF8" stop-opacity="0.90" />
+            </linearGradient>
+            <linearGradient id="introOrbitB" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#E2E8F0" stop-opacity="0.95" />
+              <stop offset="40%" stop-color="#818CF8" stop-opacity="0.88" />
+              <stop offset="75%" stop-color="#2563EB" stop-opacity="0.60" />
+              <stop offset="100%" stop-color="#CBD5E1" stop-opacity="0.92" />
+            </linearGradient>
+            <linearGradient id="introHexStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="45%" stop-color="#93C5FD" />
+              <stop offset="100%" stop-color="#6366F1" />
+            </linearGradient>
+            <linearGradient id="introHexFill" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#132357" stop-opacity="0.92" />
+              <stop offset="55%" stop-color="#09112D" stop-opacity="0.90" />
+              <stop offset="100%" stop-color="#0F0C2B" stop-opacity="0.94" />
+            </linearGradient>
+            <linearGradient id="introSilverLetter" x1="15%" y1="0%" x2="85%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="48%" stop-color="#E2E8F0" />
+              <stop offset="100%" stop-color="#94A3B8" />
+            </linearGradient>
+            <linearGradient id="introCobaltAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#38BDF8" />
+              <stop offset="50%" stop-color="#60A5FA" />
+              <stop offset="100%" stop-color="#818CF8" />
+            </linearGradient>
+            <filter id="introOrbitGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="5.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <!-- Soft Feathered Cosmic Backdrop (Zero Hard Frame) -->
+          <circle cx="256" cy="256" r="206" fill="url(#introCoreAura)" />
+          <!-- Subtle Precision Engineering Dial -->
+          <circle cx="256" cy="256" r="190" fill="none" stroke="#94A3B8" stroke-width="1.35" stroke-opacity="0.20" />
+          <circle cx="256" cy="256" r="154" fill="none" stroke="#60A5FA" stroke-width="1.1" stroke-dasharray="4 8" stroke-opacity="0.24" />
+          <g stroke="#CBD5E1" stroke-linecap="round" stroke-opacity="0.40">
+            <line x1="256" y1="58" x2="256" y2="74" stroke-width="2.2" />
+            <line x1="256" y1="438" x2="256" y2="454" stroke-width="2.2" />
+            <line x1="58" y1="256" x2="74" y2="256" stroke-width="2.2" />
+            <line x1="438" y1="256" x2="454" y2="256" stroke-width="2.2" />
+          </g>
+          <g stroke="#93C5FD" stroke-linecap="round" stroke-opacity="0.26">
+            <line x1="121.6" y1="121.6" x2="130.1" y2="130.1" stroke-width="1.8" />
+            <line x1="390.4" y1="121.6" x2="381.9" y2="130.1" stroke-width="1.8" />
+            <line x1="121.6" y1="390.4" x2="130.1" y2="381.9" stroke-width="1.8" />
+            <line x1="390.4" y1="390.4" x2="381.9" y2="381.9" stroke-width="1.8" />
+          </g>
+          <!-- Luminous Twin Precision Orbitals -->
+          <g filter="url(#introOrbitGlow)" opacity="0.52">
+            <ellipse cx="256" cy="256" rx="178" ry="74" fill="none" stroke="#60A5FA" stroke-width="8" transform="rotate(-30 256 256)" />
+            <ellipse cx="256" cy="256" rx="178" ry="74" fill="none" stroke="#818CF8" stroke-width="8" transform="rotate(30 256 256)" />
+          </g>
+          <ellipse cx="256" cy="256" rx="178" ry="74" fill="none" stroke="url(#introOrbitA)" stroke-width="7.5" transform="rotate(-30 256 256)" />
+          <ellipse cx="256" cy="256" rx="178" ry="74" fill="none" stroke="url(#introOrbitB)" stroke-width="7.5" transform="rotate(30 256 256)" />
+          <!-- Orbital Nodes -->
+          <circle cx="410.2" cy="167" r="16" fill="#60A5FA" fill-opacity="0.30" />
+          <circle cx="410.2" cy="167" r="7" fill="#FFFFFF" />
+          <circle cx="101.8" cy="167" r="14" fill="#818CF8" fill-opacity="0.30" />
+          <circle cx="101.8" cy="167" r="6" fill="#F1F5F9" />
+          <circle cx="101.8" cy="345" r="5.5" fill="#93C5FD" />
+          <circle cx="410.2" cy="345" r="5.5" fill="#A5B4FC" />
+          <!-- Central Architectural Hexagonal Core -->
+          <polygon points="256,142 354.7,199 354.7,313 256,370 157.3,313 157.3,199" fill="url(#introHexFill)" stroke="url(#introHexStroke)" stroke-width="4.5" stroke-linejoin="round" />
+          <polygon points="256,155 343.5,205.5 343.5,306.5 256,357 168.5,306.5 168.5,205.5" fill="none" stroke="#CBD5E1" stroke-width="1.25" stroke-opacity="0.24" stroke-linejoin="round" />
+          <!-- Precision Geometric "R" Monogram -->
+          <path fill="url(#introSilverLetter)" fill-rule="evenodd" d="M 202 190 L 266 190 C 293 190 309 205 309 227 C 309 245 298 257 281 262 L 313 309 L 284 309 L 255 265 L 228 265 L 228 309 L 202 309 Z M 228 212 L 228 243 L 263 243 C 276 243 283 237 283 227.5 C 283 218 276 212 263 212 Z" />
+          <rect x="218" y="323" width="76" height="5.5" rx="2.75" fill="url(#introCobaltAccent)" />
+        </svg>
+      </div>
       <h1 class="cosmic-headline">RWTH STUDY HUB'a Hoş Geldiniz</h1>
       <p class="cosmic-author">made by Furkan Kahraman</p>
       <div class="cosmic-actions">
@@ -1093,13 +1235,13 @@
   <div id="hubShell">
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
-        <img class="brand-logo" src="assets/icon.svg" alt="RWTH Study Hub" width="32" height="32" />
+      <button class="brand brand-home-btn" id="brandIntroBtn" type="button" title="Hoş Geldiniz Ekranına Dön" aria-label="RWTH Study Hub — Hoş Geldiniz Ekranına Dön">
+        <img class="brand-logo" src="assets/icon.svg" alt="RWTH Study Hub" width="34" height="34" />
         <div class="brand-text">
           <div class="brand-title">RWTH Study Hub</div>
           <span class="brand-term">WS 2026/27</span>
         </div>
-      </div>
+      </button>
       <div class="topbar-actions">
         <a class="nav-pill" href="strategies/index.html" title="Soru Reçeteleri">
           <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
@@ -1350,6 +1492,7 @@
       var soundExploreBtnEl = document.getElementById('cosmicSoundExploreBtn');
       var soundExploreLabelEl = document.getElementById('cosmicSoundExploreLabel');
       var enterHubBtnEl = document.getElementById('cosmicEnterHubBtn');
+      var brandIntroBtn = document.getElementById('brandIntroBtn');
       var replayIntroBtn = document.getElementById('replayIntroBtn');
 
       var reducedMotionQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -2314,21 +2457,34 @@
         }, cleanupDelay);
       }
 
-      function startIntroExperience(fromReplay) {
+      function startIntroExperience(fromReplay, smoothEnter) {
         if (!introEl || !canvasEl || !hubShellEl) return;
         if (cleanupTimer) {
           clearTimeout(cleanupTimer);
           cleanupTimer = null;
         }
         document.documentElement.classList.remove('intro-skipped');
-        introEl.classList.remove('is-gone', 'is-leaving');
+        introActive = true;
+        introLeaving = false;
+
+        if (smoothEnter && !prefersReducedMotion) {
+          introEl.classList.remove('is-gone');
+          introEl.classList.add('is-leaving');
+          void introEl.offsetWidth;
+          window.requestAnimationFrame(function () {
+            if (introActive && !introLeaving && introEl) {
+              introEl.classList.remove('is-leaving');
+            }
+          });
+        } else {
+          introEl.classList.remove('is-gone', 'is-leaving');
+        }
+
         hubShellEl.classList.remove('hub-visible');
         hubShellEl.setAttribute('inert', '');
         hubShellEl.setAttribute('aria-hidden', 'true');
         document.body.classList.add('intro-lock');
 
-        introActive = true;
-        introLeaving = false;
         audioState.userMuted = false;
         audioState.autoplayBlocked = !fromReplay;
         ensureSilentAudioBridge();
@@ -2464,12 +2620,21 @@
         }
       });
 
+      // Top-left hub brand button -> return smoothly to welcome screen
+      if (brandIntroBtn) {
+        brandIntroBtn.addEventListener('click', function () {
+          try { sessionStorage.removeItem(INTRO_SEEN_KEY); } catch (e) {}
+          window.scrollTo({ top: 0, behavior: 'auto' });
+          startIntroExperience(false, true);
+        });
+      }
+
       // Replay intro button in footer (user-initiated gesture unlocks Web Audio immediately!)
       if (replayIntroBtn) {
         replayIntroBtn.addEventListener('click', function () {
           try { sessionStorage.removeItem(INTRO_SEEN_KEY); } catch (e) {}
           window.scrollTo({ top: 0, behavior: 'auto' });
-          startIntroExperience(true);
+          startIntroExperience(true, true);
         });
       }
 

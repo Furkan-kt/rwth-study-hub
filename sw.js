@@ -6,8 +6,8 @@
 
 'use strict';
 
-const SHELL_CACHE = 'rwth-hub-shell-v8';
-const RUNTIME_CACHE = 'rwth-hub-runtime-v8';
+const SHELL_CACHE = 'rwth-hub-shell-v9';
+const RUNTIME_CACHE = 'rwth-hub-runtime-v9';
 
 const PRECACHE_PATHS = [
   './',
@@ -15,6 +15,7 @@ const PRECACHE_PATHS = [
   './manifest.webmanifest',
 
   './assets/icon.svg',
+  './assets/icon.ico',
   './assets/icon-192.png',
   './assets/icon-512.png',
   './assets/apple-touch-icon.png',
