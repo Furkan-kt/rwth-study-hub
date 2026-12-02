@@ -130,6 +130,7 @@ def main():
     body_inner = (
         m_body.group(1)
         .replace('href="uebung-kgu/index.html"', 'href="HOMA3-Uebung-KGU-Master.html"')
+        .replace('href="izlenecekler/index.html"', 'href="HOMA3-Izlenecekler-Master.html"')
         .replace('src="../assets/icon.svg"', f'src="{icon_data_uri}"')
     )
 

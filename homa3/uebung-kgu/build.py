@@ -217,6 +217,7 @@ def main():
 
     # Rewrite relative links for standalone file residing in homa3/
     body_inner = body_inner.replace('href="../index.html"', 'href="HOMA3-Master.html"')
+    body_inner = body_inner.replace('href="../izlenecekler/index.html"', 'href="HOMA3-Izlenecekler-Master.html"')
     body_inner = body_inner.replace('href="../../strategies/index.html', 'href="../strategies/index.html')
     body_inner = body_inner.replace('href="../../index.html"', 'href="../index.html"')
     body_inner = body_inner.replace('src="../../assets/icon.svg"', f'src="{icon_data_uri}"')

@@ -6,8 +6,8 @@
 
 'use strict';
 
-const SHELL_CACHE = 'rwth-hub-shell-v10';
-const RUNTIME_CACHE = 'rwth-hub-runtime-v10';
+const SHELL_CACHE = 'rwth-hub-shell-v11';
+const RUNTIME_CACHE = 'rwth-hub-runtime-v11';
 
 const PRECACHE_PATHS = [
   './',
@@ -104,6 +104,12 @@ const PRECACHE_PATHS = [
   './homa3/uebung-kgu/js/section-uk2-blatt34.js',
   './homa3/uebung-kgu/js/section-uk3-blatt5-t1.js',
   './homa3/uebung-kgu/js/section-uk4-labs-quiz.js',
+
+  './homa3/izlenecekler/',
+  './homa3/izlenecekler/index.html',
+  './homa3/izlenecekler/izlenecekler.css',
+  './homa3/izlenecekler/js/data.js',
+  './homa3/izlenecekler/js/app.js',
 
   './get1/',
   './get1/index.html',
