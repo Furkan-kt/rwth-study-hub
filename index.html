@@ -134,7 +134,7 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
     .brand-home-btn {
       appearance: none;
       -webkit-appearance: none;
@@ -142,7 +142,7 @@
       border: 1px solid transparent;
       padding: 4px 10px 4px 4px;
       margin: -4px 0 -4px -4px;
-      border-radius: 11px;
+      border-radius: 12px;
       color: inherit;
       font: inherit;
       cursor: pointer;
@@ -161,35 +161,81 @@
       outline-offset: 2px;
     }
     .brand-logo {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       flex-shrink: 0;
       display: block;
+      filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.14));
       transition: transform 180ms ease, filter 180ms ease;
     }
-    .brand-home-btn:hover .brand-logo {
-      transform: scale(1.05);
-      filter: drop-shadow(0 0 8px rgba(96, 165, 250, 0.35));
+    html.dark .brand-logo,
+    body.dark .brand-logo {
+      filter: drop-shadow(0 2px 10px rgba(59, 130, 246, 0.18));
     }
-    .brand-text { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex-wrap: wrap; }
+    .brand-home-btn:hover .brand-logo {
+      transform: scale(1.04);
+      filter: drop-shadow(0 0 10px rgba(96, 165, 250, 0.38));
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 3px;
+      min-width: 0;
+    }
     .brand-title {
-      font-family: var(--font-cosmic-display);
+      font-family: var(--font-sans);
       font-weight: 700;
-      font-size: 15.5px;
-      letter-spacing: 0.02em;
-      line-height: 1.2;
+      font-size: 14.8px;
+      letter-spacing: -0.018em;
+      line-height: 1.1;
+      color: var(--text);
       white-space: nowrap;
     }
     .brand-term {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      line-height: 1;
       white-space: nowrap;
+    }
+    .brand-term-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #00549F 0%, #3B82F6 100%);
+      box-shadow: 0 0 0 2.5px rgba(0, 84, 159, 0.14);
+    }
+    html.dark .brand-term-dot,
+    body.dark .brand-term-dot {
+      background: linear-gradient(135deg, #60A5FA 0%, #818CF8 100%);
+      box-shadow: 0 0 0 2.5px rgba(96, 165, 250, 0.16), 0 0 8px rgba(96, 165, 250, 0.42);
+    }
+    .brand-term-label {
+      font-family: var(--font-sans);
+      font-size: 10.2px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--rwth-blue);
+    }
+    html.dark .brand-term-label,
+    body.dark .brand-term-label {
+      color: #93C5FD;
+    }
+    .brand-term-year {
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+    }
+    html.dark .brand-term-year,
+    body.dark .brand-term-year {
+      color: rgba(203, 213, 225, 0.72);
     }
 
     .topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
@@ -372,85 +418,87 @@
     .mod-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 12px;
       background: var(--surface-alt);
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 4px 6px 4px 4px;
-      transition: border-color 150ms ease, background-color 150ms ease;
+      border-radius: 10px;
+      padding: 11px 12px 11px 14px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
     }
     .mod-row:hover {
       border-color: var(--course-accent, var(--rwth-blue));
       background: var(--surface);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+    html.dark .mod-row:hover,
+    body.dark .mod-row:hover {
+      background: var(--surface-elevated);
+    }
+    .mod-row:active {
+      transform: translateY(0) scale(0.992);
+    }
+    .mod-row:focus-visible {
+      outline: 2px solid var(--course-accent, var(--rwth-blue));
+      outline-offset: 2px;
     }
     .mod-main {
       flex: 1;
       min-width: 0;
       display: flex;
       flex-direction: column;
-      padding: 6px 8px;
-      border-radius: 6px;
-      text-decoration: none;
-      color: var(--text);
     }
     .mod-name {
-      font-size: 13.6px;
+      font-size: 13.8px;
       font-weight: 700;
       line-height: 1.25;
       color: var(--text);
       display: flex;
       align-items: center;
       gap: 6px;
+      transition: color 150ms ease;
     }
     .mod-row:hover .mod-name { color: var(--course-accent, var(--rwth-blue)); }
     .mod-meta {
-      font-size: 11.8px;
+      font-size: 11.9px;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 3px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .mod-master {
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 5px 9px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-muted);
-      font-size: 11.5px;
-      font-weight: 600;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
-    }
-    .mod-master:hover {
-      border-color: var(--course-accent, var(--rwth-blue));
-      color: var(--course-accent, var(--rwth-blue));
-      background: var(--course-accent-bg, var(--rwth-blue-light));
-    }
     .mod-row.recipe-row {
       background: transparent;
       border-style: dashed;
-      padding: 2px 6px 2px 4px;
+      padding: 10px 12px 10px 14px;
     }
     .mod-row.recipe-row:hover {
       border-style: solid;
       background: var(--course-accent-bg, var(--rwth-blue-light));
     }
     .mod-chevron {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      flex-shrink: 0;
       color: var(--text-muted);
-      padding-right: 4px;
+      opacity: 0.65;
       display: inline-flex;
       align-items: center;
-      transition: transform 150ms ease, color 150ms ease;
+      justify-content: center;
+      transition: transform 160ms ease, color 160ms ease, background-color 160ms ease, opacity 160ms ease;
     }
     .mod-row:hover .mod-chevron {
+      opacity: 1;
       transform: translateX(2px);
       color: var(--course-accent, var(--rwth-blue));
+      background: var(--course-accent-bg, var(--rwth-blue-light));
+    }
+    .mod-row.recipe-row:hover .mod-chevron {
+      background: transparent;
     }
 
     /* OPTIONAL COLLAPSIBLE COURSE SCOPE */
@@ -1073,7 +1121,10 @@
     }
     @media (max-width: 680px) {
       .topbar-inner { padding: 10px 14px; }
-      .brand-term { display: none; }
+      .brand { gap: 9px; }
+      .brand-logo { width: 32px; height: 32px; }
+      .brand-title { font-size: 13.8px; }
+      .brand-term-label, .brand-term-year { font-size: 9.8px; }
       .nav-pill span, .theme-btn span { display: none; }
       .nav-pill, .theme-btn { padding: 6px 9px; }
       .container { padding: 20px 14px 48px; }
@@ -1236,10 +1287,14 @@
   <header class="topbar">
     <div class="topbar-inner">
       <button class="brand brand-home-btn" id="brandIntroBtn" type="button" title="Hoş Geldiniz Ekranına Dön" aria-label="RWTH Study Hub — Hoş Geldiniz Ekranına Dön">
-        <img class="brand-logo" src="assets/icon.svg" alt="RWTH Study Hub" width="34" height="34" />
+        <img class="brand-logo" src="assets/icon.svg" alt="RWTH Study Hub" width="36" height="36" />
         <div class="brand-text">
-          <div class="brand-title">RWTH Study Hub</div>
-          <span class="brand-term">WS 2026/27</span>
+          <span class="brand-title">RWTH Study Hub</span>
+          <span class="brand-term">
+            <span class="brand-term-dot" aria-hidden="true"></span>
+            <span class="brand-term-label">WS</span>
+            <span class="brand-term-year">2026/27</span>
+          </span>
         </div>
       </button>
       <div class="topbar-actions">
@@ -1284,48 +1339,45 @@
         </div>
 
         <div class="mod-list">
-          <div class="mod-row">
-            <a class="mod-main" href="et3/index.html">
+          <a class="mod-row" href="et3/index.html">
+            <span class="mod-main">
               <span class="mod-name">Vorlesung</span>
               <span class="mod-meta">V01–V12 · 22 Modül · 11 Lab</span>
-            </a>
-            <a class="mod-master" href="et3/ET3-Master.html" title="Tek Dosya Offline Paket">
-              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-              Tek Dosya
-            </a>
-          </div>
-
-          <div class="mod-row">
-            <a class="mod-main" href="et3/uebung/index.html">
-              <span class="mod-name">Übung</span>
-              <span class="mod-meta">Aufg. 1.1–4.27 · 66 Çözüm · 4 Lab</span>
-            </a>
-            <a class="mod-master" href="et3/ET3-Uebung-Master.html" title="Tek Dosya Offline Paket">
-              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-              Tek Dosya
-            </a>
-          </div>
-
-          <div class="mod-row">
-            <a class="mod-main" href="et3/kgu/index.html">
-              <span class="mod-name">KGÜ (Kleingruppenübung)</span>
-              <span class="mod-meta">S. 1–19 · 68 Çözüm · 4 Lab</span>
-            </a>
-            <a class="mod-master" href="et3/ET3-KGU-Master.html" title="Tek Dosya Offline Paket">
-              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-              Tek Dosya
-            </a>
-          </div>
-
-          <div class="mod-row recipe-row">
-            <a class="mod-main" href="strategies/index.html?course=et3">
-              <span class="mod-name">ET3 Soru Reçeteleri</span>
-              <span class="mod-meta">18 sınav soru kalıbı · Casio fx-991ES &amp; tuzaklar</span>
-            </a>
+            </span>
             <span class="mod-chevron" aria-hidden="true">
               <svg class="ui-icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </span>
-          </div>
+          </a>
+
+          <a class="mod-row" href="et3/uebung/index.html">
+            <span class="mod-main">
+              <span class="mod-name">Übung</span>
+              <span class="mod-meta">Aufg. 1.1–4.27 · 66 Çözüm · 4 Lab</span>
+            </span>
+            <span class="mod-chevron" aria-hidden="true">
+              <svg class="ui-icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </span>
+          </a>
+
+          <a class="mod-row" href="et3/kgu/index.html">
+            <span class="mod-main">
+              <span class="mod-name">KGÜ (Kleingruppenübung)</span>
+              <span class="mod-meta">S. 1–19 · 68 Çözüm · 4 Lab</span>
+            </span>
+            <span class="mod-chevron" aria-hidden="true">
+              <svg class="ui-icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </span>
+          </a>
+
+          <a class="mod-row recipe-row" href="strategies/index.html?course=et3">
+            <span class="mod-main">
+              <span class="mod-name">ET3 Soru Reçeteleri</span>
+              <span class="mod-meta">18 sınav soru kalıbı · Casio fx-991ES &amp; tuzaklar</span>
+            </span>
+            <span class="mod-chevron" aria-hidden="true">
+              <svg class="ui-icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </span>
+          </a>
         </div>
 
         <details class="course-scope">
@@ -1349,37 +1401,35 @@
         </div>
 
         <div class="mod-list">
-          <div class="mod-row">
-            <a class="mod-main" href="homa3/index.html">
+          <a class="mod-row" href="homa3/index.html">
+            <span class="mod-main">
               <span class="mod-name">Vorlesung / Skript</span>
               <span class="mod-meta">Kap. 1–4 &amp; 7–9 · 19 Modül · 8 Lab</span>
-            </a>
-            <a class="mod-master" href="homa3/HOMA3-Master.html" title="Tek Dosya Offline Paket">
-              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-              Tek Dosya
-            </a>
-          </div>
-
-          <div class="mod-row">
-            <a class="mod-main" href="homa3/uebung-kgu/index.html">
-              <span class="mod-name">Übung &amp; KGÜ (Birleşik)</span>
-              <span class="mod-meta">Blatt 1–5 + Teil 1 · 36 Görev · 3 Lab</span>
-            </a>
-            <a class="mod-master" href="homa3/HOMA3-Uebung-KGU-Master.html" title="Tek Dosya Offline Paket">
-              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-              Tek Dosya
-            </a>
-          </div>
-
-          <div class="mod-row recipe-row">
-            <a class="mod-main" href="strategies/index.html?course=homa3">
-              <span class="mod-name">HÖMA 3 Soru Reçeteleri</span>
-              <span class="mod-meta">16 sınav kalıbı · El ile çözüm algoritmaları</span>
-            </a>
+            </span>
             <span class="mod-chevron" aria-hidden="true">
               <svg class="ui-icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </span>
-          </div>
+          </a>
+
+          <a class="mod-row" href="homa3/uebung-kgu/index.html">
+            <span class="mod-main">
+              <span class="mod-name">Übung &amp; KGÜ (Birleşik)</span>
+              <span class="mod-meta">Blatt 1–5 + Teil 1 · 36 Görev · 3 Lab</span>
+            </span>
+            <span class="mod-chevron" aria-hidden="true">
+              <svg class="ui-icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </span>
+          </a>
+
+          <a class="mod-row recipe-row" href="strategies/index.html?course=homa3">
+            <span class="mod-main">
+              <span class="mod-name">HÖMA 3 Soru Reçeteleri</span>
+              <span class="mod-meta">16 sınav kalıbı · El ile çözüm algoritmaları</span>
+            </span>
+            <span class="mod-chevron" aria-hidden="true">
+              <svg class="ui-icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </span>
+          </a>
         </div>
 
         <details class="course-scope">
@@ -1403,26 +1453,25 @@
         </div>
 
         <div class="mod-list">
-          <div class="mod-row">
-            <a class="mod-main" href="get1/index.html">
+          <a class="mod-row" href="get1/index.html">
+            <span class="mod-main">
               <span class="mod-name">LSK &amp; Konu Modülleri</span>
               <span class="mod-meta">Kap. 02–05 + Mat. · 17 Modül</span>
-            </a>
-            <a class="mod-master" href="get1/GET1-LSK-Master.html" title="Tek Dosya Offline Paket">
-              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-              Tek Dosya
-            </a>
-          </div>
-
-          <div class="mod-row recipe-row">
-            <a class="mod-main" href="strategies/index.html?course=get1">
-              <span class="mod-name">GET1 Soru Reçeteleri</span>
-              <span class="mod-meta">12 sınav kalıbı · VZS/EZS &amp; çevre akımları</span>
-            </a>
+            </span>
             <span class="mod-chevron" aria-hidden="true">
               <svg class="ui-icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </span>
-          </div>
+          </a>
+
+          <a class="mod-row recipe-row" href="strategies/index.html?course=get1">
+            <span class="mod-main">
+              <span class="mod-name">GET1 Soru Reçeteleri</span>
+              <span class="mod-meta">12 sınav kalıbı · VZS/EZS &amp; çevre akımları</span>
+            </span>
+            <span class="mod-chevron" aria-hidden="true">
+              <svg class="ui-icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </span>
+          </a>
         </div>
 
         <details class="course-scope">
