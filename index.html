@@ -267,6 +267,56 @@
       background: var(--accent-teal-bg);
       color: var(--accent-teal);
     }
+    .nav-pill.srs-accent {
+      background: var(--rwth-blue-light);
+      border-color: transparent;
+      color: var(--rwth-blue);
+    }
+    .nav-pill.srs-accent:hover {
+      border-color: var(--rwth-blue);
+      background: var(--rwth-blue-light);
+      color: var(--rwth-blue);
+    }
+    .srs-hub-weights {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .srs-hub-chip {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--chip-color, var(--rwth-blue));
+      border-radius: 9px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .srs-hub-chip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .srs-hub-chip-pct {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--chip-color, var(--rwth-blue));
+    }
+    .srs-hub-chip-meta {
+      font-size: 11.2px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    @media (max-width: 1024px) {
+      .srs-hub-weights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .srs-hub-weights { grid-template-columns: 1fr; }
+    }
 
     .theme-btn {
       display: inline-flex;
@@ -1298,6 +1348,10 @@
         </div>
       </button>
       <div class="topbar-actions">
+        <a class="nav-pill srs-accent" href="srs/index.html" title="Akıllı Tekrar & Dinamik Ağırlık Merkezi (Smart SRS Hub)">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 15"></polyline></svg>
+          <span>Akıllı Tekrar (SRS)</span>
+        </a>
         <a class="nav-pill" href="strategies/index.html" title="Soru Reçeteleri">
           <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
           <span>Reçeteler</span>
@@ -1513,6 +1567,26 @@
         </div>
       </div>
       <div class="planner-grid" id="plannerExamGrid"></div>
+    </section>
+
+    <!-- SMART SRS & DYNAMIC WEIGHTING PANEL -->
+    <section class="hub-panel" id="srsHubSection" aria-labelledby="srsHubTitle">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title-group">
+            <h2 id="srsHubTitle">Akıllı Tekrar &amp; Dinamik Ağırlık Merkezi (Smart SRS)</h2>
+            <span class="status-badge" id="srsDueBadge">FSRS · 5 Ders</span>
+          </div>
+          <div class="panel-sub" id="srsHubSub">FSRS aralıklı tekrar, Kırmızı Alarm (Error Log), Interleaving &amp; sınava göre otomatik ağırlık dağılımı</div>
+        </div>
+        <div class="panel-actions">
+          <a class="btn primary" href="srs/index.html">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 15"></polyline></svg>
+            Akıllı Tekrarı Aç
+          </a>
+        </div>
+      </div>
+      <div class="srs-hub-weights" id="srsHubWeightsGrid"></div>
     </section>
 
     <!-- QUESTION RECIPES COMPACT BAR -->
@@ -2903,10 +2977,116 @@
 
       renderPlannerSummary();
 
+      var SRS_KEY = 'rwth_smart_srs_v1';
+      var SRS_DEFAULTS = [
+        { id: 'MMET',  shortName: 'MMET',   examDate: '2027-02-10', difficultyMultiplier: 1.25, masteryScore: 0.46, color: '#D97706' },
+        { id: 'INFO1', shortName: 'İNFO 1', examDate: '2027-02-11', difficultyMultiplier: 1.00, masteryScore: 0.50, color: '#15803D' },
+        { id: 'ET1',   shortName: 'ET 1',   examDate: '2027-02-17', difficultyMultiplier: 1.10, masteryScore: 0.56, color: '#0F766E' },
+        { id: 'HOMA3', shortName: 'HÖMA 3', examDate: '2027-02-22', difficultyMultiplier: 1.20, masteryScore: 0.52, color: '#5B21B6' },
+        { id: 'ET3',   shortName: 'ET 3',   examDate: '2027-03-17', difficultyMultiplier: 1.30, masteryScore: 0.44, color: '#00549F' }
+      ];
+
+      function renderSrsSummary() {
+        var grid = document.getElementById('srsHubWeightsGrid');
+        var badge = document.getElementById('srsDueBadge');
+        var sub = document.getElementById('srsHubSub');
+        if (!grid) return;
+
+        var courses = SRS_DEFAULTS.map(function (c) { return Object.assign({}, c); });
+        var dueCount = 12;
+        var errorCount = 5;
+        var weeklyHours = 24;
+        var fromSrsStorage = false;
+
+        var today = new Date();
+        today.setHours(0, 0, 0, 0);
+        var todayIso = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+
+        try {
+          var rawSrs = localStorage.getItem(SRS_KEY);
+          if (rawSrs) {
+            var parsedSrs = JSON.parse(rawSrs);
+            if (parsedSrs && Array.isArray(parsedSrs.courses) && parsedSrs.courses.length) {
+              fromSrsStorage = true;
+              weeklyHours = Number(parsedSrs.weeklyHours) || 24;
+              var mapById = {};
+              parsedSrs.courses.forEach(function (sc) { mapById[sc.id] = sc; });
+              courses.forEach(function (c) {
+                var sc = mapById[c.id];
+                if (sc) {
+                  c.examDate = sc.examDate || c.examDate;
+                  if (typeof sc.difficultyMultiplier === 'number') c.difficultyMultiplier = sc.difficultyMultiplier;
+                  if (typeof sc.masteryScore === 'number') c.masteryScore = sc.masteryScore;
+                }
+              });
+            }
+            if (parsedSrs && Array.isArray(parsedSrs.topics)) {
+              dueCount = parsedSrs.topics.filter(function (t) {
+                return (t.nextReviewAt && t.nextReviewAt <= todayIso) || t.isErrorLogItem;
+              }).length;
+              errorCount = parsedSrs.topics.filter(function (t) { return !!t.isErrorLogItem; }).length;
+            }
+          }
+        } catch (e) {}
+
+        var rawTotal = 0;
+        var rows = courses.map(function (c) {
+          var dt = parseLocalDate(c.examDate);
+          var d = dt ? Math.round((dt.getTime() - today.getTime()) / 86400000) : 60;
+          var phaseMul = d < 0 ? 0 : (d <= 3 ? 3.0 : (d <= 14 ? 2.5 : (d <= 30 ? 1.5 : 1.0)));
+          var phaseLbl = d < 0 ? 'Tamamlandı' : (d <= 3 ? 'Son Düzlük' : (d <= 14 ? 'Kritik Kamp' : (d <= 30 ? 'Yoğunlaşma' : 'Dönem İçi')));
+          var w = d < 0 ? 0 : ((10 / (d + 1)) * (1 - c.masteryScore + 0.2) * c.difficultyMultiplier * phaseMul);
+          rawTotal += w;
+          return { c: c, d: d, phaseLbl: phaseLbl, w: w, pct: 0 };
+        });
+
+        var hasSprint = rows.some(function (r) { return r.d >= 0 && r.d <= 3; });
+        rows.forEach(function (r) {
+          r.pct = rawTotal > 0 ? (r.w / rawTotal) * 100 : 20;
+        });
+        if (!hasSprint) {
+          var guarded = rows.filter(function (r) { return r.d >= 0 && r.pct < 5; });
+          if (guarded.length) {
+            guarded.forEach(function (r) { r.pct = 5; });
+            var free = rows.filter(function (r) { return r.d >= 0 && r.pct > 5; });
+            var freeW = free.reduce(function (acc, r) { return acc + r.w; }, 0);
+            var remPct = Math.max(0, 100 - guarded.length * 5);
+            free.forEach(function (r) { r.pct = freeW > 0 ? (r.w / freeW) * remPct : 0; });
+          }
+        }
+
+        if (badge) {
+          badge.textContent = fromSrsStorage ? (dueCount + ' Tekrar · ' + errorCount + ' Alarm') : 'FSRS · 5 Ders Hazır';
+        }
+        if (sub) {
+          sub.textContent = 'Bugün ' + dueCount + ' tekrar kartı & ' + errorCount + ' Kırmızı Alarm · Dinamik ' + weeklyHours + 's/hafta dağılımı (Praktikumlar hariç)';
+        }
+
+        grid.innerHTML = rows.map(function (r) {
+          var pctStr = (Math.round(r.pct * 10) / 10).toFixed(1).replace('.', ',');
+          var hrsStr = (Math.round((r.pct / 100) * weeklyHours * 10) / 10).toFixed(1).replace('.', ',');
+          var dStr = r.d < 0 ? 'Geçti' : (r.d + 'g');
+          return (
+            '<div class="srs-hub-chip" style="--chip-color:' + r.c.color + '">' +
+              '<div class="srs-hub-chip-top">' +
+                '<span>' + esc(r.c.shortName) + '</span>' +
+                '<span class="srs-hub-chip-pct">%' + pctStr + '</span>' +
+              '</div>' +
+              '<div class="srs-hub-chip-meta">' + hrsStr + 's/hf · ' + dStr + ' · ' + esc(r.phaseLbl) + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      renderSrsSummary();
+
       window.addEventListener('storage', function (ev) {
         if (!ev) return;
         if (ev.key === PLAN_KEY) {
           renderPlannerSummary();
+          renderSrsSummary();
+        } else if (ev.key === SRS_KEY) {
+          renderSrsSummary();
         } else if (ev.key === THEME_KEY) {
           var nextDark = ev.newValue === 'dark';
           document.documentElement.classList.toggle('dark', nextDark);

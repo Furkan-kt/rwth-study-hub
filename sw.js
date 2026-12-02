@@ -6,8 +6,8 @@
 
 'use strict';
 
-const SHELL_CACHE = 'rwth-hub-shell-v11';
-const RUNTIME_CACHE = 'rwth-hub-runtime-v11';
+const SHELL_CACHE = 'rwth-hub-shell-v12';
+const RUNTIME_CACHE = 'rwth-hub-runtime-v12';
 
 const PRECACHE_PATHS = [
   './',
@@ -32,6 +32,13 @@ const PRECACHE_PATHS = [
 
   './planner/',
   './planner/index.html',
+
+  './srs/',
+  './srs/index.html',
+  './srs/styles.css',
+  './srs/engine.js',
+  './srs/data.js',
+  './srs/app.js',
 
   './strategies/',
   './strategies/index.html',
