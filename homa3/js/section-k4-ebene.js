@@ -185,36 +185,43 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
   </div>
 
   <h4>Satz 4.3 Tam İspatı — Regulärer Normalbereich Üzerinde (Skript S. 31–32)</h4>
-  <p>Tip I bir düzenli normal bölge \(D = \{(x, y) \in \mathbb{R}^2 : \alpha(y) \le x \le \beta(y),\; c \le y \le d\}\) alalım (\(\alpha, \beta \in C^1([c, d])\)).</p>
+  <p>Önce Tip I bir düzenli normal bölge \(D = \{(x, y) \in \mathbb{R}^2 : \alpha(y) \le x \le \beta(y),\; c \le y \le d\}\) alalım (\(\alpha, \beta \in C^1([c, d])\)).</p>
   <div class="stepper">
     <div class="step-item" data-step-title="Adım 1: ∂Q/∂x İntegrali — Analizin Temel Teoremi (HDI)">
-      <p>Satz 3.18 (Normalbereich üzerinde integral, alan \(|D| = \int_D 1\,dx\,dy\) ve tahmin \(\left|\int_D f\right| \le \sup_D |f|\cdot |D|\)) ile bölge integralini iterasyonlu yazıp içteki \(x\)-integralini HDI ile doğrudan çözelim:</p>
-      \[ \int_D \frac{\partial Q}{\partial x}(x, y)\,dx\,dy = \int_c^d \left(\int_{\alpha(y)}^{\beta(y)} \frac{\partial Q}{\partial x}(x, y)\,dx\right)dy = \int_c^d Q\bigl(\beta(y), y\bigr)\,dy - \int_c^d Q\bigl(\alpha(y), y\bigr)\,dy. \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(\frac{\partial Q}{\partial x}\)'in \(x\)'e göre ilkel fonksiyonu doğrudan \(Q(x, y)\) olduğu için çift integral tek hamlede iki tek katlı sınır integraline dönüştü!</div>
+      <p>Satz 3.18 (Normalbereich üzerinde integral, alan \(|D| = \int_D 1\,dx\,dy\) ve tahmin \(\left|\int_D f\right| \le \sup_D |f|\cdot |D|\)) ile bölge integralini iterasyonlu yazıp içteki \(x\)-integralini (\(y\) sabitken) HDI ile doğrudan çözelim:</p>
+      \[ \begin{aligned} \int_D \frac{\partial Q}{\partial x}(x, y)\,dx\,dy &= \int_c^d \left(\int_{\alpha(y)}^{\beta(y)} \frac{\partial Q}{\partial x}(x, y)\,dx\right)dy \\ &= \int_c^d \Bigl[Q(x, y)\Bigr]_{x=\alpha(y)}^{x=\beta(y)}\,dy \\ &= \int_c^d \Bigl(Q\bigl(\beta(y), y\bigr) - Q\bigl(\alpha(y), y\bigr)\Bigr)\,dy \\ &= \int_c^d Q\bigl(\beta(y), y\bigr)\,dy - \int_c^d Q\bigl(\alpha(y), y\bigr)\,dy. \end{aligned} \]
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(\frac{\partial Q}{\partial x}\)'in \(x\)'e göre ilkel fonksiyonu doğrudan \(Q(x, y)\) olduğu için üst sınır \(x = \beta(y)\) eksi alt sınır \(x = \alpha(y)\) ile çift integral iki tek katlı sınır integraline dönüştü!</div>
     </div>
     <div class="step-item" data-step-title="Adım 2: ∂P/∂y İntegrali — Leibniz Kuralı (Satz 3.3 — Leibniz kuralı: d/dy ∫_{α(y)}^{β(y)} f(x,y) dx = ∫ ∂_y f dx + f(β(y),y)β′(y) − f(α(y),y)α′(y))">
       <p>Burada türev \(y\)'ye göre ama iç integral \(x\)'e göredir! İşte Satz 3.3 (Leibnizregel) devreye girer:</p>
       \[ \frac{d}{dy}\left(\int_{\alpha(y)}^{\beta(y)} P(x, y)\,dx\right) = \int_{\alpha(y)}^{\beta(y)} \frac{\partial P}{\partial y}(x, y)\,dx + P\bigl(\beta(y), y\bigr)\beta'(y) - P\bigl(\alpha(y), y\bigr)\alpha'(y). \]
-      <p>İçteki \(\int \frac{\partial P}{\partial y}\,dx\) terimini yalnız bırakıp \(y \in [c, d]\) üzerinden integre edelim ve HDI uygulayalım:</p>
-      \[ \begin{aligned} \int_D \frac{\partial P}{\partial y}(x, y)\,dx\,dy &= \int_c^d \left(\frac{d}{dy}\int_{\alpha(y)}^{\beta(y)} P(x, y)\,dx - P\bigl(\beta(y), y\bigr)\beta'(y) + P\bigl(\alpha(y), y\bigr)\alpha'(y)\right)dy \\ &= \left[\int_{\alpha(y)}^{\beta(y)} P(x, y)\,dx\right]_{y=c}^{y=d} - \int_c^d P\bigl(\beta(y), y\bigr)\beta'(y)\,dy + \int_c^d P\bigl(\alpha(y), y\bigr)\alpha'(y)\,dy. \end{aligned} \]
+      <p>Sınır terimlerini sol tarafa (işaretleri ters çevirerek) atıp içteki \(\int_{\alpha(y)}^{\beta(y)} \frac{\partial P}{\partial y}(x, y)\,dx\) ifadesini yalnız bırakalım:</p>
+      \[ \int_{\alpha(y)}^{\beta(y)} \frac{\partial P}{\partial y}(x, y)\,dx = \frac{d}{dy}\left(\int_{\alpha(y)}^{\beta(y)} P(x, y)\,dx\right) - P\bigl(\beta(y), y\bigr)\beta'(y) + P\bigl(\alpha(y), y\bigr)\alpha'(y). \]
+      <p>Şimdi iki tarafı \(y \in [c, d]\) üzerinden integre edip ilk terime 1D HDI (\(\int_c^d H'(y)\,dy = H(d) - H(c)\)) uygulayalım:</p>
+      \[ \begin{aligned} \int_D \frac{\partial P}{\partial y}(x, y)\,dx\,dy &= \int_c^d \left(\frac{d}{dy}\int_{\alpha(y)}^{\beta(y)} P(x, y)\,dx\right)dy - \int_c^d P\bigl(\beta(y), y\bigr)\beta'(y)\,dy + \int_c^d P\bigl(\alpha(y), y\bigr)\alpha'(y)\,dy \\ &= \left[\int_{\alpha(y)}^{\beta(y)} P(x, y)\,dx\right]_{y=c}^{y=d} - \int_c^d P\bigl(\beta(y), y\bigr)\beta'(y)\,dy + \int_c^d P\bigl(\alpha(y), y\bigr)\alpha'(y)\,dy \\ &= \int_{\alpha(d)}^{\beta(d)} P(x, d)\,dx - \int_{\alpha(c)}^{\beta(c)} P(x, c)\,dx - \int_c^d P\bigl(\beta(y), y\bigr)\beta'(y)\,dy + \int_c^d P\bigl(\alpha(y), y\bigr)\alpha'(y)\,dy. \end{aligned} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(\partial P / \partial y\)'nin \(y\) integralini doğrudan alamadık çünkü \(x\)-sınırları \(y\)'ye bağlıydı. Leibniz kuralı, türevi dışarı çıkarıp aradaki farkı tam da kenar eğrileri boyunca iki çizgi integrali olarak verdi!</div>
     </div>
     <div class="step-item" data-step-title="Adım 3: İki Katkıyı Çıkar (∫ ∂Q/∂x − ∫ ∂P/∂y) — Eksi İşaretini Dağıt!">
-      <p>Adım 1'den Adım 2'yi çıkaralım (Adım 2'deki <strong>üç terimin tamamının</strong> işareti değişir!):</p>
-      \[ \begin{aligned} \int_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dx\,dy &= \int_c^d Q(\beta(y), y)\,dy - \int_c^d Q(\alpha(y), y)\,dy \\ &\quad + \int_{\alpha(c)}^{\beta(c)} P(x, c)\,dx - \int_{\alpha(d)}^{\beta(d)} P(x, d)\,dx \\ &\quad + \int_c^d P(\beta(y), y)\beta'(y)\,dy - \int_c^d P(\alpha(y), y)\alpha'(y)\,dy. \end{aligned} \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Köşeli parantez \(-\bigl[\int_{\alpha(y)}^{\beta(y)} P\,dx\bigr]_c^d = +\int_{\alpha(c)}^{\beta(c)} P(x,c)\,dx - \int_{\alpha(d)}^{\beta(d)} P(x,d)\,dx\) şeklinde açıldı ve sağ kenardaki \(P(\beta)\beta'\) artı, sol kenardaki \(P(\alpha)\alpha'\) eksi oldu.</div>
+      <p>Adım 1'den Adım 2'yi çıkaralım. Eksi işareti Adım 2'deki <strong>dört terimin tamamının</strong> işaretini ters çevirir:</p>
+      \[ \begin{aligned} \int_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dx\,dy &= \left(\int_c^d Q(\beta(y), y)\,dy - \int_c^d Q(\alpha(y), y)\,dy\right) \\ &\quad - \left(\int_{\alpha(d)}^{\beta(d)} P(x, d)\,dx - \int_{\alpha(c)}^{\beta(c)} P(x, c)\,dx - \int_c^d P(\beta(y), y)\beta'(y)\,dy + \int_c^d P(\alpha(y), y)\alpha'(y)\,dy\right) \\ &= \int_{\alpha(c)}^{\beta(c)} P(x, c)\,dx + \int_c^d \Bigl(P(\beta(y), y)\beta'(y) + Q(\beta(y), y)\Bigr)\,dy \\ &\quad - \int_{\alpha(d)}^{\beta(d)} P(x, d)\,dx - \int_c^d \Bigl(P(\alpha(y), y)\alpha'(y) + Q(\alpha(y), y)\Bigr)\,dy. \end{aligned} \]
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Dört terimin işaretini eksiksiz dağıttık: \(-\left(-\int_{\alpha(c)}^{\beta(c)} P(x,c)\,dx\right) = +\int_{\alpha(c)}^{\beta(c)} P(x,c)\,dx\), \(-\left(-\int_c^d P(\beta)\beta'\,dy\right) = +\int_c^d P(\beta)\beta'\,dy\) oldu; üst kenar ve sol kenar terimleri ise eksi işareti aldı.</div>
     </div>
-    <div class="step-item" data-step-title="Adım 4: Pozitif (CCW) 4 Kenar Parametrizasyonu Γ₁, Γ₂, Γ₃, Γ₄ ile Eşleştir">
-      <p>\(\partial D = \Gamma_1 + \Gamma_2 + \Gamma_3 + \Gamma_4\) pozitif yönlü (bölge solda, CCW) kenarlarını tek tek yazıp \(\int_{\Gamma_i} \mathbf{F}\cdot d\mathbf{x} = \int_{\Gamma_i} (P\,dx + Q\,dy)\) hesaplayalım:</p>
+    <div class="step-item" data-step-title="Adım 4: Pozitif (CCW) 4 Kenar Parametrizasyonu Γ₁, Γ₂, Γ₃, Γ₄ ile Eşleştir (+ Tip II Notu)">
+      <p>\(\partial D = \Gamma_1 + \Gamma_2 + \Gamma_3 + \Gamma_4\) pozitif yönlü (bölge solda, CCW) kenarlarını \(\int_{\Gamma_i} \mathbf{F}\cdot d\mathbf{x} = \int \mathbf{F}(\mathbf{x}_i(t))\cdot \dot{\mathbf{x}}_i(t)\,dt\) tanımıyla tek tek açalım:</p>
       <ul>
-        <li><strong>\(\Gamma_1\) (Alt kenar, soldan sağa):</strong> \(\mathbf{x}_1(x) = (x, c)\), \(x \in [\alpha(c), \beta(c)]\), \(\dot{\mathbf{x}}_1 = (1, 0)^T \implies \int_{\Gamma_1} \mathbf{F}\cdot d\mathbf{x} = +\int_{\alpha(c)}^{\beta(c)} P(x, c)\,dx\).</li>
-        <li><strong>\(\Gamma_2\) (Sağ kenar, aşağıdan yukarıya):</strong> \(\mathbf{x}_2(y) = (\beta(y), y)\), \(y \in [c, d]\), \(\dot{\mathbf{x}}_2 = (\beta'(y), 1)^T \implies \int_{\Gamma_2} \mathbf{F}\cdot d\mathbf{x} = +\int_c^d \bigl(P(\beta(y), y)\beta'(y) + Q(\beta(y), y)\bigr)\,dy\).</li>
-        <li><strong>\(\Gamma_3\) (Üst kenar, sağdan sola):</strong> \(\mathbf{x}_3(x) = (x, d)\), \(x : \beta(d) \to \alpha(d)\) \(\implies \int_{\Gamma_3} \mathbf{F}\cdot d\mathbf{x} = \int_{\beta(d)}^{\alpha(d)} P(x, d)\,dx = -\int_{\alpha(d)}^{\beta(d)} P(x, d)\,dx\).</li>
-        <li><strong>\(\Gamma_4\) (Sol kenar, yukarıdan aşağıya):</strong> \(\mathbf{x}_4(y) = (\alpha(y), y)\), \(y : d \to c\) \(\implies \int_{\Gamma_4} \mathbf{F}\cdot d\mathbf{x} = -\int_c^d \bigl(P(\alpha(y), y)\alpha'(y) + Q(\alpha(y), y)\bigr)\,dy\).</li>
+        <li><strong>\(\Gamma_1\) (Alt yatay kenar, soldan sağa):</strong> \(\mathbf{x}_1(x) = \begin{pmatrix} x \\ c \end{pmatrix}\), \(x \in [\alpha(c), \beta(c)]\), \(\dot{\mathbf{x}}_1(x) = \begin{pmatrix} 1 \\ 0 \end{pmatrix}\) (\(y = c\) sabit \(\implies dy = 0\), \(Q\) terimi sıfırlanır):
+          \[ \int_{\Gamma_1} \mathbf{F}\cdot d\mathbf{x} = \int_{\alpha(c)}^{\beta(c)} \begin{pmatrix} P(x, c) \\ Q(x, c) \end{pmatrix}\cdot\begin{pmatrix} 1 \\ 0 \end{pmatrix}dx = \int_{\alpha(c)}^{\beta(c)} \bigl(P(x, c)\cdot 1 + Q(x, c)\cdot 0\bigr)\,dx = +\int_{\alpha(c)}^{\beta(c)} P(x, c)\,dx. \]</li>
+        <li><strong>\(\Gamma_2\) (Sağ kenar, aşağıdan yukarıya):</strong> \(\mathbf{x}_2(y) = \begin{pmatrix} \beta(y) \\ y \end{pmatrix}\), \(y \in [c, d]\), \(\dot{\mathbf{x}}_2(y) = \begin{pmatrix} \beta'(y) \\ 1 \end{pmatrix}\):
+          \[ \int_{\Gamma_2} \mathbf{F}\cdot d\mathbf{x} = \int_c^d \begin{pmatrix} P(\beta(y), y) \\ Q(\beta(y), y) \end{pmatrix}\cdot\begin{pmatrix} \beta'(y) \\ 1 \end{pmatrix}dy = +\int_c^d \Bigl(P\bigl(\beta(y), y\bigr)\beta'(y) + Q\bigl(\beta(y), y\bigr)\Bigr)\,dy. \]</li>
+        <li><strong>\(\Gamma_3\) (Üst yatay kenar, sağdan sola):</strong> Soldan sağa giden \(\widetilde{\Gamma}_3 : \tilde{\mathbf{x}}_3(x) = (x, d)^T,\; x \in [\alpha(d), \beta(d)]\) eğrisinin tam tersi (\(\Gamma_3 = (\widetilde{\Gamma}_3)^{-1}\)) olduğundan yön ters çevirme kuralı (\(\int_{\gamma^{-1}} = -\int_\gamma\)) ile (ve \(y = d\) sabit \(\implies dy = 0\)):
+          \[ \int_{\Gamma_3} \mathbf{F}\cdot d\mathbf{x} = -\int_{\widetilde{\Gamma}_3} \mathbf{F}\cdot d\mathbf{x} = -\int_{\alpha(d)}^{\beta(d)} \begin{pmatrix} P(x, d) \\ Q(x, d) \end{pmatrix}\cdot\begin{pmatrix} 1 \\ 0 \end{pmatrix}dx = -\int_{\alpha(d)}^{\beta(d)} P(x, d)\,dx. \]</li>
+        <li><strong>\(\Gamma_4\) (Sol kenar, yukarıdan aşağıya):</strong> Aşağıdan yukarıya giden \(\widetilde{\Gamma}_4 : \tilde{\mathbf{x}}_4(y) = (\alpha(y), y)^T,\; y \in [c, d]\), \(\dot{\tilde{\mathbf{x}}}_4(y) = (\alpha'(y), 1)^T\) eğrisinin tam tersi (\(\Gamma_4 = (\widetilde{\Gamma}_4)^{-1}\)) olduğundan:
+          \[ \int_{\Gamma_4} \mathbf{F}\cdot d\mathbf{x} = -\int_{\widetilde{\Gamma}_4} \mathbf{F}\cdot d\mathbf{x} = -\int_c^d \begin{pmatrix} P(\alpha(y), y) \\ Q(\alpha(y), y) \end{pmatrix}\cdot\begin{pmatrix} \alpha'(y) \\ 1 \end{pmatrix}dy = -\int_c^d \Bigl(P\bigl(\alpha(y), y\bigr)\alpha'(y) + Q\bigl(\alpha(y), y\bigr)\Bigr)\,dy. \]</li>
       </ul>
-      <p>Dört kenarın toplamı, Adım 3'teki altı terimle <strong>işaret işarete birebir eşleşir</strong>:</p>
+      <p>Dört kenarın toplamı, Adım 3'teki son satırla <strong>terim terime ve işaret işarete birebir eşleşir</strong>:</p>
       \[ \int_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dx\,dy = \sum_{i=1}^4 \int_{\Gamma_i} \mathbf{F}\cdot d\mathbf{x} = \int_{\partial D} \mathbf{F}\cdot d\mathbf{x}. \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Her bir terimin tam olarak hangi kenardan ve hangi işaretle geldiğini netleştirdik; böylece 2D Stokes / Green teoremi eksiksiz ispatlandı!</div>
+      <p><strong>Tip II Normalbereich (\(a \le x \le b,\; \gamma(x) \le y \le \delta(x)\)) için simetrik durum:</strong> Roller tamamen yer değiştirir: bu kez \(-\frac{\partial P}{\partial y}\) iç \(y\)-integralinde doğrudan HDI ile \(-\bigl(P(x, \delta(x)) - P(x, \gamma(x))\bigr) = P(x, \gamma(x)) - P(x, \delta(x))\) verir (alt eğri soldan sağa \(+\), üst eğri sağdan sola \(-\)); \(\frac{\partial Q}{\partial x}\) ise Leibniz kuralıyla sağ dikey duvarda \(+\int_{\gamma(b)}^{\delta(b)} Q(b, y)\,dy\), sol dikey duvarda \(-\int_{\gamma(a)}^{\delta(a)} Q(a, y)\,dy\) (dikey duvarlarda \(dx = 0\) olduğundan \(P\,dx\) sıfırlanır!) ve alt/üst eğrilerde \(Q(\gamma)\gamma',\; -Q(\delta)\delta'\) katkılarını üreterek yine \(\int_{\partial D} (P\,dx + Q\,dy)\) sonucunu verir.</p>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Her bir terimin tam olarak hangi kenardan, hangi teğet vektör nokta çarpımından (\(\dot{\mathbf{x}}_i\)) ve hangi yön ters çevirmesinden (\(\gamma^{-1}\)) geldiğini hem Tip I hem Tip II için sıfır boşlukla kanıtladık!</div>
     </div>
   </div>
 
@@ -240,14 +247,14 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
 
   <div class="formula-card">
     <h4>Definition 4.5 &amp; Bemerkung 4.6 — Birim Teğet \(\mathbf{\tau}\) &amp; Dış Birim Normal \(\mathbf{\nu}\)</h4>
-    <p>Pozitif yönlü sınır \(\partial D\)'nin düzenli bir parametrizasyonu \(\gamma(t)\) olsun:</p>
+    <p>Pozitif yönlü sınır \(\partial D\)'nin düzenli bir parametrizasyonu \(\gamma(t) = (x(t), y(t))^T\) olsun:</p>
     <ul>
-      <li><strong>Orientiertes Einheitstangentenfeld (Birim teğet alanı):</strong> \(\mathbf{\tau}(\gamma(t)) := \dfrac{\dot{\gamma}(t)}{|\dot{\gamma}(t)|}\).</li>
-      <li><strong>Äußeres Einheitsnormalenfeld (Dışa bakan birim normal):</strong> 90° saat yönünün tersine döndürme \(\mathbf{v}^\perp := (-v_2, v_1)^T\) olmak üzere, \(\mathbf{\nu}\) vektörü
-        \[ \mathbf{\tau} = \mathbf{\nu}^\perp = \begin{pmatrix} -\nu_2 \\ \nu_1 \end{pmatrix} \qquad \Longleftrightarrow \qquad \mathbf{\nu} = -\mathbf{\tau}^\perp = \begin{pmatrix} \tau_2 \\ -\tau_1 \end{pmatrix} \]
-        bağıntısıyla benzersiz belirlenir.</li>
+      <li><strong>Orientiertes Einheitstangentenfeld (Birim teğet alanı):</strong> \(\mathbf{\tau}(\gamma(t)) := \dfrac{\dot{\gamma}(t)}{|\dot{\gamma}(t)|} = \begin{pmatrix} \tau_1 \\ \tau_2 \end{pmatrix}\).</li>
+      <li><strong>Äußeres Einheitsnormalenfeld (Dışa bakan birim normal):</strong> 90° saat yönünün tersine döndürme \(\mathbf{v}^\perp := (-v_2, v_1)^T\) olmak üzere, \(\mathbf{\nu} = (\nu_1, \nu_2)^T\) vektörü \(\mathbf{\tau} = \mathbf{\nu}^\perp\) bağıntısıyla benzersiz belirlenir. Bileşenleri eşitleyelim (\(\tau_1 = -\nu_2 \implies \nu_2 = -\tau_1\) ve \(\tau_2 = \nu_1 \implies \nu_1 = \tau_2\)):
+        \[ \mathbf{\tau} = \mathbf{\nu}^\perp = \begin{pmatrix} -\nu_2 \\ \nu_1 \end{pmatrix} \qquad \Longleftrightarrow \qquad \mathbf{\nu} = \begin{pmatrix} \tau_2 \\ -\tau_1 \end{pmatrix} = -\begin{pmatrix} -\tau_2 \\ \tau_1 \end{pmatrix} = -\mathbf{\tau}^\perp. \]
+        (Kontrol: \(\mathbf{\tau}\cdot\mathbf{\nu} = (-\nu_2)\nu_1 + \nu_1\nu_2 = 0\) dik ve \(|\mathbf{\nu}| = \sqrt{\tau_2^2 + (-\tau_1)^2} = |\mathbf{\tau}| = 1\) birim boyludur!)</li>
       <li><strong>Bemerkung 4.6:</strong> İki kez 90° döndürmek 180° döndürmek (ters çevirmek) demektir:
-        \[ (\mathbf{\nu}^\perp)^\perp = (-\nu_1, -\nu_2)^T = -\mathbf{\nu}. \]</li>
+        \[ (\mathbf{\nu}^\perp)^\perp = \begin{pmatrix} -\nu_2 \\ \nu_1 \end{pmatrix}^\perp = \begin{pmatrix} -\nu_1 \\ -\nu_2 \end{pmatrix} = -\mathbf{\nu}. \]</li>
     </ul>
   </div>
 
@@ -257,23 +264,25 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
     \[ \int_D \operatorname{div}\mathbf{F}(\mathbf{x})\,d\mathbf{x} = \int_{\partial D} \mathbf{F} \cdot \mathbf{\nu}\,ds. \]
   </div>
 
-  <h4>2D Stokes ile 2D Gauß'un Eşdeğerlik İspatı (3 Satırda Sıfır Eksik!)</h4>
+  <h4>2D Stokes ile 2D Gauß'un Eşdeğerlik İspatı (Satır Satır, Sıfır Eksik!)</h4>
   <div class="stepper">
     <div class="step-item" data-step-title="Adım 1: Vektör Alanını 90° Döndür — G := F^⊥ = (−F₂, F₁)^T">
-      <p>\(\mathbf{F} = (F_1, F_2)^T\) alanı için döndürülmüş yardımcı alan \(\mathbf{G} := \mathbf{F}^\perp = (-F_2, F_1)^T\) tanımlayalım. 2D rotasyonunu hesaplayalım (Lemma 1.18 — 2B 90° döndürme köprüsü: \(\mathbf{F}^\perp = (-F_2, F_1)^T\) için \(\operatorname{div}\mathbf{F} = \operatorname{rot}\mathbf{F}^\perp\) ve \(\operatorname{div}\mathbf{F}^\perp = -\operatorname{rot}\mathbf{F}\)):</p>
-      \[ \operatorname{rot}\mathbf{G} = \frac{\partial G_2}{\partial x_1} - \frac{\partial G_1}{\partial x_2} = \frac{\partial F_1}{\partial x_1} - \frac{\partial (-F_2)}{\partial x_2} = \frac{\partial F_1}{\partial x_1} + \frac{\partial F_2}{\partial x_2} = \operatorname{div}\mathbf{F}. \]
+      <p>\(\mathbf{F} = (F_1, F_2)^T\) alanı için 90° saat yönünün tersine döndürülmüş yardımcı alan \(\mathbf{G} := \mathbf{F}^\perp = \begin{pmatrix} G_1 \\ G_2 \end{pmatrix} = \begin{pmatrix} -F_2 \\ F_1 \end{pmatrix}\) tanımlayalım. 2D rotasyonunu bileşen bileşen hesaplayalım (Lemma 1.18 — 2B 90° döndürme köprüsü: \(\mathbf{F}^\perp = (-F_2, F_1)^T\) için \(\operatorname{div}\mathbf{F} = \operatorname{rot}\mathbf{F}^\perp\) ve \(\operatorname{div}\mathbf{F}^\perp = -\operatorname{rot}\mathbf{F}\)):</p>
+      \[ \begin{aligned} \operatorname{rot}\mathbf{G} &= \frac{\partial G_2}{\partial x_1} - \frac{\partial G_1}{\partial x_2} \\ &= \frac{\partial F_1}{\partial x_1} - \frac{\partial (-F_2)}{\partial x_2} \\ &= \frac{\partial F_1}{\partial x_1} + \frac{\partial F_2}{\partial x_2} = \operatorname{div}\mathbf{F}. \end{aligned} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> 90° döndürülmüş alanın girdabı (\(\operatorname{rot}\mathbf{G}\)), orijinal alanın kaynağına (\(\operatorname{div}\mathbf{F}\)) tam olarak eşittir!</div>
     </div>
-    <div class="step-item" data-step-title="Adım 2: Sınır Nokta Çarpımını Hesapla — G · τ = F · ν">
-      <p>\(\mathbf{\tau} = \mathbf{\nu}^\perp = (-\nu_2, \nu_1)^T\) olduğunu kullanarak \(\mathbf{G} \cdot \mathbf{\tau}\) iç çarpımını açalım:</p>
-      \[ \mathbf{G} \cdot \mathbf{\tau} = (-F_2)(-\nu_2) + F_1 \nu_1 = F_1 \nu_1 + F_2 \nu_2 = \mathbf{F} \cdot \mathbf{\nu}. \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İki vektörü aynı anda 90° döndürünce aralarındaki açı ve boyları değişmez; bu yüzden skaler çarpımları da birebir aynı kalır!</div>
+    <div class="step-item" data-step-title="Adım 2: Sınır Nokta Çarpımı ve Diferansiyel Form — G · τ ds = F · ν ds = −F₂ dx + F₁ dy">
+      <p>Önce \(\mathbf{\tau} = \mathbf{\nu}^\perp = (-\nu_2, \nu_1)^T\) olduğunu kullanarak \(\mathbf{G} \cdot \mathbf{\tau}\) iç çarpımını açalım:</p>
+      \[ \begin{aligned} \mathbf{G} \cdot \mathbf{\tau} &= \begin{pmatrix} -F_2 \\ F_1 \end{pmatrix}\cdot\begin{pmatrix} -\nu_2 \\ \nu_1 \end{pmatrix} \\ &= (-F_2)(-\nu_2) + F_1 \nu_1 = F_1 \nu_1 + F_2 \nu_2 = \mathbf{F} \cdot \mathbf{\nu}. \end{aligned} \]
+      <p><strong>Aynı eşitliği açıkça \(dx, dy\) diferansiyel formunda da görelim:</strong> \(\gamma(t) = (x(t), y(t))^T\) parametrizasyonunda \(ds = |\dot{\gamma}(t)|\,dt\) ve \(\mathbf{\tau}\,ds = \frac{\dot{\gamma}(t)}{|\dot{\gamma}(t)|}|\dot{\gamma}(t)|\,dt = \begin{pmatrix} \dot{x}(t) \\ \dot{y}(t) \end{pmatrix}dt = \begin{pmatrix} dx \\ dy \end{pmatrix}\) olur. Def 4.5'teki \(\mathbf{\nu} = (\tau_2, -\tau_1)^T\) bağıntısından \(\mathbf{\nu}\,ds = \begin{pmatrix} \dot{y}(t) \\ -\dot{x}(t) \end{pmatrix}dt = \begin{pmatrix} dy \\ -dx \end{pmatrix}\) çıkar. İç çarpımı alalım:</p>
+      \[ \begin{aligned} \mathbf{F} \cdot \mathbf{\nu}\,ds &= \begin{pmatrix} F_1 \\ F_2 \end{pmatrix}\cdot\begin{pmatrix} dy \\ -dx \end{pmatrix} = F_1\,dy - F_2\,dx \\ &= (-F_2)\,dx + F_1\,dy = \begin{pmatrix} -F_2 \\ F_1 \end{pmatrix}\cdot\begin{pmatrix} dx \\ dy \end{pmatrix} = \mathbf{G}\cdot d\mathbf{x}. \end{aligned} \]
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Hem vektörel (\(\mathbf{G}\cdot\mathbf{\tau} = \mathbf{F}\cdot\mathbf{\nu}\)) hem de koordinat/diferansiyel formda (\(\mathbf{F}\cdot\mathbf{\nu}\,ds = -F_2\,dx + F_1\,dy\)) iki sınır integralinin birebir aynı olduğunu açıkça kanıtladık!</div>
     </div>
-    <div class="step-item" data-step-title="Adım 3: G'ye 2D Stokes (Satz 4.3 — düzlemde Stokes teoremi: ∬_D rot F dx dy = ∮_{∂D} F·dx) Uygula → 2D Gauß Çıkar!">
-      <p>Satz 4.3'ü \(\mathbf{G}\) alanına uygulayıp \(\int_{\partial D} \mathbf{G}\cdot d\mathbf{x} = \int_{\partial D} \mathbf{G}\cdot \mathbf{\tau}\,ds\) (Def 2.6) yazalım:</p>
-      \[ \int_D \operatorname{div}\mathbf{F}\,d\mathbf{x} = \int_D \operatorname{rot}\mathbf{G}\,d\mathbf{x} = \int_{\partial D} \mathbf{G} \cdot \mathbf{\tau}\,ds = \int_{\partial D} \mathbf{F} \cdot \mathbf{\nu}\,ds. \]
-      <p>Tersi yönde de Bem 4.6 (\((\mathbf{\nu}^\perp)^\perp = -\mathbf{\nu}\)) ile \(\mathbf{F} = -\mathbf{G}^\perp\) seçilerek Gauß'tan Stokes'a geçilir — yani iki teorem tamamen <strong>eşdeğerdir</strong>!</p>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Tek bir 90° döndürme, bütün bir Gauß teoremini yeniden ispatlamadan doğrudan Stokes'tan türetmemizi sağladı.</div>
+    <div class="step-item" data-step-title="Adım 3: G'ye 2D Stokes (Satz 4.3 — düzlemde Stokes teoremi: ∬_D rot F dx dy = ∮_{∂D} F·dx) Uygula → 2D Gauß (+ Ters Yön)">
+      <p>Satz 4.3'ü \(\mathbf{G} = \mathbf{F}^\perp\) alanına uygulayıp Def 2.6 (\(\int_{\partial D} \mathbf{G}\cdot d\mathbf{x} = \int_{\partial D} \mathbf{G}\cdot \mathbf{\tau}\,ds\)) ile Adım 1 ve Adım 2'yi birleştirelim:</p>
+      \[ \begin{aligned} \int_D \operatorname{div}\mathbf{F}\,d\mathbf{x} &\stackrel{\text{Adım 1}}{=} \int_D \operatorname{rot}\mathbf{G}\,d\mathbf{x} \\ &\stackrel{\text{Satz 4.3}}{=} \int_{\partial D} \mathbf{G}\cdot d\mathbf{x} = \int_{\partial D} \mathbf{G}\cdot\mathbf{\tau}\,ds \\ &\stackrel{\text{Adım 2}}{=} \int_{\partial D} \mathbf{F}\cdot\mathbf{\nu}\,ds. \end{aligned} \]
+      <p><strong>Ters yön (2D Gauß \(\implies\) 2D Stokes):</strong> Herhangi bir \(\mathbf{F} = (F_1, F_2)^T\) için bu kez \(\widetilde{\mathbf{F}} := -\mathbf{F}^\perp = (F_2, -F_1)^T\) seçelim. O hâlde \(\operatorname{div}\widetilde{\mathbf{F}} = \frac{\partial F_2}{\partial x_1} + \frac{\partial (-F_1)}{\partial x_2} = \operatorname{rot}\mathbf{F}\) ve \(\widetilde{\mathbf{F}}\cdot\mathbf{\nu} = F_2 \nu_1 - F_1 \nu_2 = F_1(-\nu_2) + F_2\nu_1 = \mathbf{F}\cdot\mathbf{\nu}^\perp = \mathbf{F}\cdot\mathbf{\tau}\) olur (Bem 4.6: \((\mathbf{\nu}^\perp)^\perp = -\mathbf{\nu}\)). 2D Gauß'u \(\widetilde{\mathbf{F}}\)'ye uygulayınca \(\int_D \operatorname{rot}\mathbf{F}\,d\mathbf{x} = \int_{\partial D} \mathbf{F}\cdot\mathbf{\tau}\,ds\) geri çıkar — yani iki teorem tamamen <strong>eşdeğerdir</strong>!</p>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Tek bir 90° döndürme, bütün bir Gauß teoremini yeniden ispatlamadan doğrudan Stokes'tan (ve tersine Stokes'u Gauß'tan) türetmemizi sağladı.</div>
     </div>
   </div>
 
@@ -309,23 +318,26 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
 
   <div class="formula-card">
     <h4>Beispiel 4.8 — Planimeter-Formel (Sınır İntegraliyle Alan Hesabı)</h4>
-    <p>\(P(x, y) = -\frac{y}{2}\) ve \(Q(x, y) = \frac{x}{2}\) seçelim. Kontrol: \(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = \frac{1}{2} - \left(-\frac{1}{2}\right) = 1\)! Tek bir kapalı düzenli \(\gamma : [a, b] \to \mathbb{R}^2\) eğrisiyle çevrili \(D\) bölgesi için Greensche Formel:</p>
-    \[ |D| = \int_D 1\,dx\,dy = \frac{1}{2}\int_{\partial D} (x\,dy - y\,dx) = \frac{1}{2}\int_a^b \bigl(\gamma_1(t)\dot{\gamma}_2(t) - \gamma_2(t)\dot{\gamma}_1(t)\bigr)\,dt = \frac{1}{2}\int_a^b \det\bigl(\gamma(t) \mid \dot{\gamma}(t)\bigr)\,dt. \]
-    <p><em>Ek Klausur kısayolları:</em> \(P = 0, Q = x\) seçersen \(|D| = \int_{\partial D} x\,dy\); \(P = -y, Q = 0\) seçersen \(|D| = -\int_{\partial D} y\,dx\) olur (üçü de aynı alanı verir!).</p>
+    <p>\(P(x, y) = -\frac{y}{2}\) ve \(Q(x, y) = \frac{x}{2}\) seçelim. Kısmi türevleri açıkça hesaplayalım:</p>
+    \[ \frac{\partial Q}{\partial x} = \frac{\partial}{\partial x}\left(\frac{x}{2}\right) = \frac{1}{2}, \qquad \frac{\partial P}{\partial y} = \frac{\partial}{\partial y}\left(-\frac{y}{2}\right) = -\frac{1}{2} \quad \Longrightarrow \quad \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = \frac{1}{2} - \left(-\frac{1}{2}\right) = \frac{1}{2} + \frac{1}{2} = 1. \]
+    <p>Tek bir pozitif yönlü kapalı düzenli \(\gamma(t) = (\gamma_1(t), \gamma_2(t))^T\) (\(t \in [a, b]\)) eğrisiyle çevrili \(D\) bölgesi için Greensche Formel'de (Bem 4.4) \(dx = \dot{\gamma}_1(t)\,dt\) ve \(dy = \dot{\gamma}_2(t)\,dt\) yerine koyalım:</p>
+    \[ \begin{aligned} |D| &= \int_D 1\,dx\,dy = \int_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dx\,dy \\ &= \int_{\partial D} \left(-\frac{y}{2}\,dx + \frac{x}{2}\,dy\right) = \frac{1}{2}\int_{\partial D} (x\,dy - y\,dx) \\ &= \frac{1}{2}\int_a^b \Bigl(\gamma_1(t)\dot{\gamma}_2(t) - \gamma_2(t)\dot{\gamma}_1(t)\Bigr)\,dt = \frac{1}{2}\int_a^b \det\bigl(\gamma(t) \mid \dot{\gamma}(t)\bigr)\,dt. \end{aligned} \]
+    <p><em>Ek Klausur kısayolları:</em> \(P = 0,\; Q = x\) seçersen \(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = 1 - 0 = 1 \implies |D| = \int_{\partial D} x\,dy\); \(P = -y,\; Q = 0\) seçersen \(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = 0 - (-1) = 1 \implies |D| = -\int_{\partial D} y\,dx\) olur (üçü de aynı alanı verir!).</p>
   </div>
 
   <h4>Uygulama: Elipsin Alanı \(|E| = \pi ab\) ve Çevresi Hakkında Önemli Not</h4>
   <div class="stepper">
-    <div class="step-item" data-step-title="Adım 1: Elipsin Pozitif Yönlü Sınır Parametrizasyonu">
+    <div class="step-item" data-step-title="Adım 1: Elipsin Pozitif Yönlü Sınır Parametrizasyonu ve Türevi">
       <p>\(E = \left\{(x, y) \in \mathbb{R}^2 : \frac{x^2}{a^2} + \frac{y^2}{b^2} \le 1\right\}\) (\(a, b > 0\)) elipsinin sınırı CCW yönde şöyle parametrizelenir:</p>
-      \[ \gamma(t) = \begin{pmatrix} a\cos t \\ b\sin t \end{pmatrix}, \qquad \dot{\gamma}(t) = \begin{pmatrix} -a\sin t \\ b\cos t \end{pmatrix}, \qquad t \in [0, 2\pi]. \]
+      \[ \gamma(t) = \begin{pmatrix} a\cos t \\ b\sin t \end{pmatrix}, \qquad \dot{\gamma}(t) = \begin{pmatrix} (a\cos t)' \\ (b\sin t)' \end{pmatrix} = \begin{pmatrix} -a\sin t \\ b\cos t \end{pmatrix}, \qquad t \in [0, 2\pi]. \]
+      <p>Sınır denklemini doğrulayalım: \(\frac{(a\cos t)^2}{a^2} + \frac{(b\sin t)^2}{b^2} = \frac{a^2\cos^2 t}{a^2} + \frac{b^2\sin^2 t}{b^2} = \cos^2 t + \sin^2 t = 1\).</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(t = 0\)'da \((a, 0)\)'dan başlayıp \(t = \pi/2\)'de \((0, b)\)'ye gittiği için saat yönünün tersi (pozitif) yöndedir.</div>
     </div>
-    <div class="step-item" data-step-title="Adım 2: Determinant ve Planimeter İntegrali">
-      <p>Determinantı açalım ve \(\cos^2 t + \sin^2 t = 1\) özdeşliğini kullanalım:</p>
-      \[ \det\bigl(\gamma(t) \mid \dot{\gamma}(t)\bigr) = \gamma_1(t)\dot{\gamma}_2(t) - \gamma_2(t)\dot{\gamma}_1(t) = (a\cos t)(b\cos t) - (b\sin t)(-a\sin t) = ab(\cos^2 t + \sin^2 t) = ab. \]
-      <p>Planimeter formülüne yerleştirirsek:</p>
-      \[ |E| = \frac{1}{2}\int_0^{2\pi} ab\,dt = \frac{1}{2} \cdot ab \cdot 2\pi = \pi ab. \]
+    <div class="step-item" data-step-title="Adım 2: Determinantın Trigonometrik Açılımı ve Planimeter İntegrali">
+      <p>\(2 \times 2\) determinantı açıkça çarpıp eksi işaretlerini sadeleştirelim ve Pisagor özdeşliği \(\cos^2 t + \sin^2 t = 1\)'i kullanalım:</p>
+      \[ \begin{aligned} \det\bigl(\gamma(t) \mid \dot{\gamma}(t)\bigr) &= \gamma_1(t)\dot{\gamma}_2(t) - \gamma_2(t)\dot{\gamma}_1(t) \\ &= (a\cos t)(b\cos t) - (b\sin t)(-a\sin t) \\ &= ab\cos^2 t - \bigl(-ab\sin^2 t\bigr) \\ &= ab\cos^2 t + ab\sin^2 t = ab\bigl(\cos^2 t + \sin^2 t\bigr) = ab\cdot 1 = ab. \end{aligned} \]
+      <p>Planimeter formülüne yerleştirip sabit \(ab\) çarpanını integral dışına alalım:</p>
+      \[ \begin{aligned} |E| &= \frac{1}{2}\int_0^{2\pi} ab\,dt = \frac{ab}{2}\int_0^{2\pi} 1\,dt \\ &= \frac{ab}{2}\Bigl[t\Bigr]_{t=0}^{t=2\pi} = \frac{ab}{2}\cdot(2\pi - 0) = \pi ab. \end{aligned} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Önündeki \(\frac{1}{2}\) katsayısı \(2\pi\) ile tam sadeleşti ve elips alanı \(\pi ab\) çıktı (sağlama: \(a = b = R\) çemberinde \(\pi R^2\)!). <strong>Skript S. 34 Notu:</strong> Alanı bu kadar sade çıkan elipsin <em>çevresi</em> \(L(\partial E) = \int_0^{2\pi} \sqrt{a^2\sin^2 t + b^2\cos^2 t}\,dt\) ise \(a \neq b\) için elemanter fonksiyonlarla hesaplanamayan <span class="de-term" data-tr="Eliptik integraller — elips yay uzunluğu gibi kareköklü trigonometrik integrallerden doğan ve elemanter ilkel fonksiyonu olmayan özel fonksiyonlar.">elliptische Integrale</span> üretir!</div>
     </div>
   </div>
@@ -365,28 +377,36 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
   <div class="stepper">
     <div class="step-item" data-step-title="Adım 1: Satz 4.10'un (düzlemde 2. Temel Teorem: basit bağlantılı G⊂ℝ²'de F konservatif ⇔ rot F = 0) Stokes ile Kısa ve Kesin İspatı">
       <ul>
-        <li><strong>\((\Longrightarrow)\):</strong> \(\mathbf{F}\) konservatif ise Satz 2.11 (1. Temel Teorem) gereği \(\mathbf{F} = \nabla\varphi\) bir gradyan alanıdır; Schwarz teoremi (Lemma 1.22 — her \(C^2\) gradient alanı rotasyonsuzdur: \(\operatorname{rot}(\nabla\varphi) = \mathbf{0}\)) ile \(\operatorname{rot}\mathbf{F} = \operatorname{rot}(\nabla\varphi) = 0\).</li>
-        <li><strong>\((\Longleftarrow)\):</strong> \(\operatorname{rot}\mathbf{F} = 0\) olsun. Lemma 2.10 (kapalı eğri kriteri: \(\mathbf{F}\text{ konservatif} \iff \text{her kapalı }\Gamma\text{ için }\oint_\Gamma \mathbf{F}\cdot d\mathbf{x} = 0\)) gereği \(\mathbf{F}\)'nin konservatif olması, her kapalı düzenli \(\Gamma \subset G\) eğrisi üzerinde \(\oint_\Gamma \mathbf{F}\cdot d\mathbf{x} = 0\) olmasına eşdeğerdir. Basit kapalı her \(\Gamma \subset G\) için, \(G\) basit bağlantılı olduğundan \(\Gamma = \partial G'\) sağlayan bir \(G' \subset G\) alt bölgesi vardır. Satz 4.3 (2D Stokes) ile:
-          \[ \oint_\Gamma \mathbf{F}\cdot d\mathbf{x} = \int_{G'} \operatorname{rot}\mathbf{F}(\mathbf{x})\,d\mathbf{x} = \int_{G'} 0\,d\mathbf{x} = 0! \]
-          (Kendini kesen kapalı eğriler sonlu sayıda basit kapalı döngüye ayrılıp aynı sonuç toplanır.)</li>
+        <li><strong>\((\Longrightarrow)\):</strong> \(\mathbf{F} = (F_1, F_2)^T \in C^1(G; \mathbb{R}^2)\) konservatif ise Satz 2.11 (1. Temel Teorem) gereği \(\mathbf{F} = \nabla\varphi = (\partial_x \varphi, \partial_y \varphi)^T\) sağlayan bir \(\varphi \in C^2(G)\) potansiyeli vardır. İkinci mertebe karma kısmi türevler sürekli olduğundan Schwarz teoremi (Lemma 1.22 — her \(C^2\) gradient alanı rotasyonsuzdur: \(\operatorname{rot}(\nabla\varphi) = \mathbf{0}\)) gereği:
+          \[ \operatorname{rot}\mathbf{F} = \frac{\partial F_2}{\partial x} - \frac{\partial F_1}{\partial y} = \frac{\partial^2 \varphi}{\partial x\,\partial y} - \frac{\partial^2 \varphi}{\partial y\,\partial x} = 0. \]</li>
+        <li><strong>\((\Longleftarrow)\):</strong> \(\operatorname{rot}\mathbf{F} = 0\) olsun. Lemma 2.10 (kapalı eğri kriteri: \(\mathbf{F}\text{ konservatif} \iff \text{her kapalı }\Gamma\text{ için }\oint_\Gamma \mathbf{F}\cdot d\mathbf{x} = 0\)) gereği \(\mathbf{F}\)'nin konservatif olması, her kapalı düzenli \(\Gamma \subset G\) eğrisi üzerinde \(\oint_\Gamma \mathbf{F}\cdot d\mathbf{x} = 0\) olmasına eşdeğerdir. Basit kapalı her \(\Gamma \subset G\) için, \(G\) basit bağlantılı olduğundan \(\Gamma = \pm\partial G'\) (yönüne göre \(+\) CCW veya \(-\) CW) sağlayan ve tamamen \(G\)'nin içinde kalan bir \(G' \subset G\) alt bölgesi vardır. \(\mathbf{F} \in C^1(G)\) bu \(G'\) üzerinde kusursuz tanımlı olduğundan Satz 4.3 (2D Stokes) uygulanır:
+          \[ \oint_\Gamma \mathbf{F}\cdot d\mathbf{x} = \pm\int_{G'} \operatorname{rot}\mathbf{F}(\mathbf{x})\,d\mathbf{x} = \pm\int_{G'} 0\,d\mathbf{x} = 0! \]
+          (Kendini kesen kapalı eğriler sonlu sayıda basit kapalı döngüye ayrılıp her döngüdeki \(0\) sonuçları toplanır.)</li>
       </ul>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(G' \subset G\) şartı tam da burada kritiktir! Eğer \(G'\)'nin içinde \(G\)'ye ait olmayan bir delik (ör. orijin) varsa \(\mathbf{F}\) o delikte tanımlı olmayacağından Satz 4.3 (düzlemde Stokes teoremi: \(\iint_D \operatorname{rot}\mathbf{F}\,dx\,dy = \oint_{\partial D} \mathbf{F}\cdot d\mathbf{x}\)) uygulanamaz!</div>
     </div>
     <div class="step-item" data-step-title="Adım 2: Delinmiş Düzlem vs. Kesik Düzlem (Geschlitzte Ebene) ve φ(x, y)">
-      <p>Beispiel 2.12'deki (delikli düzlemde girdap alanı: \(\mathbf{F}(x,y) = \frac{1}{x^2+y^2}(-y, x)^T\) üzerinde \(\operatorname{rot}\mathbf{F} = 0\) ama \(\oint_{K_R}\mathbf{F}\cdot d\mathbf{x} = 2\pi \neq 0\)) girdap alanı \(\mathbf{F}(x, y) = \frac{1}{x^2 + y^2}\begin{pmatrix}-y \\ x\end{pmatrix}\) tüm \(\mathbb{R}^2 \setminus \{\mathbf{0}\}\)'da \(\operatorname{rot}\mathbf{F} = 0\) sağlar, fakat orijini saran çemberde \(\oint \mathbf{F}\cdot d\mathbf{x} = 2\pi \neq 0\) olduğundan konservatif değildir. Ancak negatif \(x\)-eksenini kesip çıkarırsak elde edilen <span class="de-term" data-tr="Kesik düzlem — orijinden sola uzanan yarı eksenin çıkarılmasıyla elde edilen basit bağlantılı bölge G = ℝ² \ {(x,0) : x ≤ 0}.">geschlitzte Ebene</span> \(G = \mathbb{R}^2 \setminus \{(x, 0) \in \mathbb{R}^2 : x \le 0\}\) <strong>basit bağlantılıdır</strong>! Bu yüzden Satz 4.10 (düzlemde 2. Temel Teorem: basit bağlantılı \(G\subset\mathbb{R}^2\)'de \(\mathbf{F}\text{ konservatif} \iff \operatorname{rot}\mathbf{F} = 0\)) burada \(\mathbf{F}\)'nin bir potansiyeli olduğunu garanti eder; o potansiyel değerleri \((-\pi, \pi)\) aralığında olan <span class="de-term" data-tr="Argüman (kutup açısı) fonksiyonu — (x,y) noktasının pozitif x-ekseniyle yaptığı (-π, π) aralığındaki açı.">Argumentfunktion</span>'dur:</p>
+      <p>Beispiel 2.12'deki (delikli düzlemde girdap alanı: \(\mathbf{F}(x,y) = \frac{1}{x^2+y^2}(-y, x)^T\) üzerinde \(\operatorname{rot}\mathbf{F} = 0\) ama \(\oint_{K_R}\mathbf{F}\cdot d\mathbf{x} = 2\pi \neq 0\)) girdap alanı \(\mathbf{F}(x, y) = \begin{pmatrix} \frac{-y}{x^2 + y^2} \\ \frac{x}{x^2 + y^2} \end{pmatrix}\) için bölüm kuralıyla \(\operatorname{rot}\mathbf{F} = 0\) olduğunu doğrulayalım (\(r^2 := x^2 + y^2 > 0\)):</p>
+      \[ \begin{aligned} \frac{\partial F_2}{\partial x} &= \frac{1\cdot(x^2 + y^2) - x\cdot(2x)}{(x^2 + y^2)^2} = \frac{y^2 - x^2}{(x^2 + y^2)^2}, \\ \frac{\partial F_1}{\partial y} &= \frac{(-1)\cdot(x^2 + y^2) - (-y)\cdot(2y)}{(x^2 + y^2)^2} = \frac{-x^2 - y^2 + 2y^2}{(x^2 + y^2)^2} = \frac{y^2 - x^2}{(x^2 + y^2)^2}, \\ \operatorname{rot}\mathbf{F} &= \frac{\partial F_2}{\partial x} - \frac{\partial F_1}{\partial y} = \frac{y^2 - x^2}{(x^2 + y^2)^2} - \frac{y^2 - x^2}{(x^2 + y^2)^2} = 0. \end{aligned} \]
+      <p>Tüm \(\mathbb{R}^2 \setminus \{\mathbf{0}\}\)'da \(\operatorname{rot}\mathbf{F} = 0\) sağlanır, fakat orijini saran çemberde \(\oint \mathbf{F}\cdot d\mathbf{x} = 2\pi \neq 0\) olduğundan konservatif değildir. Ancak negatif \(x\)-eksenini kesip çıkarırsak elde edilen <span class="de-term" data-tr="Kesik düzlem — orijinden sola uzanan yarı eksenin çıkarılmasıyla elde edilen basit bağlantılı bölge G = ℝ² \ {(x,0) : x ≤ 0}.">geschlitzte Ebene</span> \(G = \mathbb{R}^2 \setminus \{(x, 0) \in \mathbb{R}^2 : x \le 0\}\) <strong>basit bağlantılıdır</strong>! Bu yüzden Satz 4.10 (düzlemde 2. Temel Teorem: basit bağlantılı \(G\subset\mathbb{R}^2\)'de \(\mathbf{F}\text{ konservatif} \iff \operatorname{rot}\mathbf{F} = 0\)) burada \(\mathbf{F}\)'nin bir potansiyeli olduğunu garanti eder; o potansiyel değerleri \((-\pi, \pi)\) aralığında olan <span class="de-term" data-tr="Argüman (kutup açısı) fonksiyonu — (x,y) noktasının pozitif x-ekseniyle yaptığı (-π, π) aralığındaki açı.">Argumentfunktion</span>'dur:</p>
       \[ \varphi(x, y) = \begin{cases} \arctan\!\left(\dfrac{y}{x}\right), & x > 0 \\ \dfrac{\pi}{2} - \arctan\!\left(\dfrac{x}{y}\right), & x \le 0,\; y > 0 \\ -\dfrac{\pi}{2} - \arctan\!\left(\dfrac{x}{y}\right), & x \le 0,\; y < 0 \end{cases} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Üç parçanın her biri kutup açısını \(-\pi\) ile \(+\pi\) arasında sürekli tanımlar. \(x < 0,\; y = 0\) kesik çizgisinde üstten \(+\pi\), alttan \(-\pi\) limiti geldiği için \(2\pi\) sıçraması yaşanır; bu kesik atılınca \(\varphi \in C^1(G)\) olur!</div>
     </div>
-    <div class="step-item" data-step-title="Adım 3: ∇φ = (1/(x² + y²))(−y, x)^T Doğrulaması (Satır Satır)">
-      <p>\((\arctan u)' = \frac{1}{1 + u^2}\) türev kuralını kullanarak iki bölgeyi kontrol edelim:</p>
+    <div class="step-item" data-step-title="Adım 3: ∇φ = (1/(x² + y²))(−y, x)^T Doğrulaması (Kesir Sadeleştirmeleriyle Satır Satır)">
+      <p>Zincir kuralı ve \((\arctan u)' = \frac{1}{1 + u^2}\) türev kuralını kullanarak her iki bölgeyi payda eşitleyip sadeleştirerek kontrol edelim:</p>
       <ul>
-        <li><strong>\(x > 0\) için:</strong>
-          \[ \frac{\partial \varphi}{\partial x} = \frac{1}{1 + (y/x)^2}\cdot\left(-\frac{y}{x^2}\right) = \frac{-y}{x^2 + y^2}, \qquad \frac{\partial \varphi}{\partial y} = \frac{1}{1 + (y/x)^2}\cdot\frac{1}{x} = \frac{x}{x^2 + y^2}. \]</li>
-        <li><strong>\(x \le 0,\; y \neq 0\) için:</strong> Sabit \(\pm\frac{\pi}{2}\)'nin türevi \(0\)'dır:
-          \[ \frac{\partial \varphi}{\partial x} = -\frac{1}{1 + (x/y)^2}\cdot\frac{1}{y} = \frac{-y}{x^2 + y^2}, \qquad \frac{\partial \varphi}{\partial y} = -\frac{1}{1 + (x/y)^2}\cdot\left(-\frac{x}{y^2}\right) = \frac{x}{x^2 + y^2}. \]</li>
+        <li><strong>1. Bölge (\(x > 0\)):</strong> \(\varphi(x, y) = \arctan(y/x)\), burada \(\frac{\partial}{\partial x}\left(\frac{y}{x}\right) = -\frac{y}{x^2}\) ve \(\frac{\partial}{\partial y}\left(\frac{y}{x}\right) = \frac{1}{x}\). Payda \(1 + \frac{y^2}{x^2} = \frac{x^2 + y^2}{x^2}\) yazılıp ters çevrilir:
+          \[ \begin{aligned} \frac{\partial \varphi}{\partial x} &= \frac{1}{1 + \left(\frac{y}{x}\right)^2}\cdot\left(-\frac{y}{x^2}\right) = \frac{x^2}{x^2 + y^2}\cdot\left(-\frac{y}{x^2}\right) = \frac{-y}{x^2 + y^2}, \\ \frac{\partial \varphi}{\partial y} &= \frac{1}{1 + \left(\frac{y}{x}\right)^2}\cdot\frac{1}{x} = \frac{x^2}{x^2 + y^2}\cdot\frac{1}{x} = \frac{x}{x^2 + y^2}. \end{aligned} \]</li>
+        <li><strong>2. ve 3. Bölge (\(x \le 0,\; y \neq 0\)):</strong> \(\varphi(x, y) = \pm\frac{\pi}{2} - \arctan(x/y)\). Sabit \(\pm\frac{\pi}{2}\)'nin türevi \(0\)'dır; \(\frac{\partial}{\partial x}\left(\frac{x}{y}\right) = \frac{1}{y}\) ve \(\frac{\partial}{\partial y}\left(\frac{x}{y}\right) = -\frac{x}{y^2}\). Payda \(1 + \frac{x^2}{y^2} = \frac{y^2 + x^2}{y^2}\) ters çevrilir:
+          \[ \begin{aligned} \frac{\partial \varphi}{\partial x} &= 0 - \frac{1}{1 + \left(\frac{x}{y}\right)^2}\cdot\frac{1}{y} = -\frac{y^2}{x^2 + y^2}\cdot\frac{1}{y} = \frac{-y}{x^2 + y^2}, \\ \frac{\partial \varphi}{\partial y} &= 0 - \frac{1}{1 + \left(\frac{x}{y}\right)^2}\cdot\left(-\frac{x}{y^2}\right) = +\frac{y^2}{x^2 + y^2}\cdot\frac{x}{y^2} = \frac{x}{x^2 + y^2}. \end{aligned} \]</li>
       </ul>
-      <p>Ayrıca \(x = 0,\; y > 0\) dikiş çizgisinde sağdan \(\lim_{x \searrow 0} \arctan(y/x) = +\frac{\pi}{2}\) ve soldan \(\frac{\pi}{2} - \arctan(0) = +\frac{\pi}{2}\) örtüşür (\(x = 0, y < 0\)'da da her iki taraf \(-\frac{\pi}{2}\) verir). Böylece tüm kesik düzlem \(G\)'de \(\nabla\varphi(x, y) = \frac{1}{x^2 + y^2}\begin{pmatrix}-y \\ x\end{pmatrix}\)!</p>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Pay ve paydayı \(x^2\) (ilk durumda) veya \(y^2\) (ikinci durumda) ile genişleterek her üç parçanın aynı gradyanı verdiğini ve dikiş yerlerinin pürüzsüz birleştiğini kanıtladık.</div>
+      <p><strong>Dikiş çizgilerinde süreklilik (\(x = 0,\; y \neq 0\)):</strong></p>
+      <ul>
+        <li>\(y > 0\) sabitken \(x \searrow 0\) için \(\frac{y}{x} \to +\infty \implies \lim_{x \searrow 0}\arctan\!\left(\frac{y}{x}\right) = +\frac{\pi}{2}\), sol tarafta ise \(\frac{\pi}{2} - \arctan(0) = +\frac{\pi}{2}\) (örtüşür!).</li>
+        <li>\(y < 0\) sabitken \(x \searrow 0\) için \(\frac{y}{x} \to -\infty \implies \lim_{x \searrow 0}\arctan\!\left(\frac{y}{x}\right) = -\frac{\pi}{2}\), sol tarafta ise \(-\frac{\pi}{2} - \arctan(0) = -\frac{\pi}{2}\) (örtüşür!).</li>
+      </ul>
+      <p>Böylece tüm kesik düzlem \(G\)'de \(\varphi \in C^1(G)\) ve \(\nabla\varphi(x, y) = \frac{1}{x^2 + y^2}\begin{pmatrix}-y \\ x\end{pmatrix}\)!</p>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(1 + (y/x)^2 = \frac{x^2+y^2}{x^2}\) ve \(1 + (x/y)^2 = \frac{x^2+y^2}{y^2}\) payda eşitlemelerini açıkça göstererek \(x^2\) ve \(y^2\) sadeleşmelerinin nasıl aynı gradyanı verdiğini ve dikiş çizgisinin pürüzsüz birleştiğini kanıtladık.</div>
     </div>
   </div>
 
@@ -432,13 +452,13 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
   <details class="sol-box">
     <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
-      <p><strong>Adım 1 (Koşullar):</strong> \(P(x,y) = e^{x^3} - y^2\) ve \(Q(x,y) = 2xy + x^2 + \cos(y^2)\) tüm \(\mathbb{R}^2\)'de \(C^\infty\)'dur, \(D\) düzenli bölgedir ve \(\partial D\) pozitif yönlüdür. Bemerkung 4.4 (Greensche Formel) geçerlidir.</p>
-      <p><strong>Adım 2 (\(\operatorname{rot}\mathbf{F}\) Hesabı):</strong></p>
-      \[ \frac{\partial Q}{\partial x} = 2y + 2x, \qquad \frac{\partial P}{\partial y} = -2y \implies \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = (2y + 2x) - (-2y) = 2x + 4y. \]
-      <p><strong>Adım 3 (Üçgen Sınırları — Typ II):</strong> \((0,0) \to (2,0)\) tabanı \(y = 0\), \((0,0) \to (2,2)\) hipotenüsü \(y = x\) ve sağ kenar \(x = 2\) olduğundan \(D = \{(x, y) : 0 \le x \le 2,\; 0 \le y \le x\}\).</p>
-      <p><strong>Adım 4 (Çift İntegral):</strong></p>
-      \[ \begin{aligned} I &= \int_0^2 \left(\int_0^x (2x + 4y)\,dy\right)dx = \int_0^2 \Bigl[2xy + 2y^2\Bigr]_{y=0}^{y=x}\,dx \\ &= \int_0^2 (2x^2 + 2x^2)\,dx = \int_0^2 4x^2\,dx = \left[\frac{4}{3}x^3\right]_0^2 = \frac{4 \cdot 8}{3} = \frac{32}{3}. \end{aligned} \]
-      <p><strong>El İle Sağlama:</strong> Üçgenin alanı \(|D| = \frac{2 \cdot 2}{2} = 2\) ve ağırlık merkezi \((\bar{x}, \bar{y}) = \left(\frac{0+2+2}{3}, \frac{0+0+2}{3}\right) = \left(\frac{4}{3}, \frac{2}{3}\right)\). Lineer bir fonksiyonun üçgen üzerindeki integrali alan çarpı ağırlık merkezindeki değerdir: \(2 \cdot \left(2\cdot\frac{4}{3} + 4\cdot\frac{2}{3}\right) = 2 \cdot \frac{16}{3} = \frac{32}{3}\)! Tam doğrulama!</p>
+      <p><strong>Adım 1 (Koşullar):</strong> \(P(x,y) = e^{x^3} - y^2\) ve \(Q(x,y) = 2xy + x^2 + \cos(y^2)\) tüm \(\mathbb{R}^2\)'de \(C^\infty\)'dur, \(D\) düzenli bölgedir ve \(\partial D\) pozitif (CCW) yönlüdür. Bemerkung 4.4 (Greensche Formel) geçerlidir.</p>
+      <p><strong>Adım 2 (\(\operatorname{rot}\mathbf{F}\) Hesabı):</strong> Kısmi türevlerde \(\cos(y^2)\) ifadesi \(x\)'e göre sabit, \(e^{x^3}\) ifadesi \(y\)'ye göre sabit olduğundan türevleri sıfırlanır:</p>
+      \[ \begin{aligned} \frac{\partial Q}{\partial x} &= \frac{\partial}{\partial x}\Bigl(2xy + x^2 + \cos(y^2)\Bigr) = 2y + 2x + 0 = 2x + 2y, \\ \frac{\partial P}{\partial y} &= \frac{\partial}{\partial y}\Bigl(e^{x^3} - y^2\Bigr) = 0 - 2y = -2y, \\ \operatorname{rot}\mathbf{F} &= \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = (2x + 2y) - (-2y) = 2x + 2y + 2y = 2x + 4y. \end{aligned} \]
+      <p><strong>Adım 3 (Üçgen Sınırları — Typ II):</strong> Alt kenar \((0,0) \to (2,0)\) üzerinde \(y = 0\), sağ dikey kenar \((2,0) \to (2,2)\) üzerinde \(x = 2\), hipotenüs \((0,0) \to (2,2)\) doğrusunun eğimi \(m = \frac{2 - 0}{2 - 0} = 1 \implies y = x\). Dolayısıyla \(D = \{(x, y) : 0 \le x \le 2,\; 0 \le y \le x\}\).</p>
+      <p><strong>Adım 4 (Çift İntegral — İçten Dışa):</strong> Önce \(x\) sabit tutularak \(y\)'ye göre integre edilir (\(\int 2x\,dy = 2xy\) ve \(\int 4y\,dy = 4\cdot\frac{y^2}{2} = 2y^2\)):</p>
+      \[ \begin{aligned} I &= \int_0^2 \left(\int_0^x (2x + 4y)\,dy\right)dx = \int_0^2 \Bigl[2xy + 2y^2\Bigr]_{y=0}^{y=x}\,dx \\ &= \int_0^2 \Bigl(\bigl(2x\cdot x + 2x^2\bigr) - (0 + 0)\Bigr)\,dx = \int_0^2 \bigl(2x^2 + 2x^2\bigr)\,dx \\ &= \int_0^2 4x^2\,dx = \left[4\cdot\frac{x^3}{3}\right]_{x=0}^{x=2} = \frac{4}{3}\bigl(2^3 - 0^3\bigr) = \frac{4 \cdot 8}{3} = \frac{32}{3}. \end{aligned} \]
+      <p><strong>El İle Sağlama:</strong> Üçgenin alanı \(|D| = \frac{2 \cdot 2}{2} = 2\) ve ağırlık merkezi \((\bar{x}, \bar{y}) = \left(\frac{0+2+2}{3}, \frac{0+0+2}{3}\right) = \left(\frac{4}{3}, \frac{2}{3}\right)\). Lineer bir fonksiyonun üçgen üzerindeki integrali alan çarpı ağırlık merkezindeki değerdir: \(2 \cdot \left(2\cdot\frac{4}{3} + 4\cdot\frac{2}{3}\right) = 2 \cdot \left(\frac{8}{3} + \frac{8}{3}\right) = 2 \cdot \frac{16}{3} = \frac{32}{3}\)! Tam doğrulama!</p>
     </div>
   </details>
 </div>
@@ -470,13 +490,13 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
   <details class="sol-box">
     <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
-      <p><strong>Adım 1 (Divergenz):</strong> \(\cos(y^2)\) terimi \(x\)'e göre, \(\sin(x^3)\) terimi \(y\)'ye göre sabittir:</p>
-      \[ \operatorname{div}\mathbf{F}(x, y) = \frac{\partial F_1}{\partial x} + \frac{\partial F_2}{\partial y} = 3 + 2 = 5. \]
-      <p><strong>Adım 2 (Satz 4.7 — 2D Gauß):</strong></p>
-      \[ \int_{\partial D} \mathbf{F}\cdot\mathbf{\nu}\,ds = \int_D \operatorname{div}\mathbf{F}(x, y)\,dx\,dy = \int_D 5\,dx\,dy = 5\,|D|. \]
-      <p><strong>Adım 3 (Halka Alanı):</strong> Dış yarıçap \(R = \sqrt{9} = 3\), iç yarıçap \(r = \sqrt{1} = 1\):</p>
-      \[ |D| = \pi R^2 - \pi r^2 = \pi(9 - 1) = 8\pi \implies \int_{\partial D} \mathbf{F}\cdot\mathbf{\nu}\,ds = 5 \cdot 8\pi = 40\pi. \]
-      <p><strong>Önemli Kontrol:</strong> Bu \(40\pi\) değeri, dış çemberden dışarı çıkan akı (\(\mathbf{\nu}_{\text{dış}} = +\hat{\mathbf{e}}_r\)) ile iç çemberden deliğe doğru çıkan akının (\(\mathbf{\nu}_{\text{iç}} = -\hat{\mathbf{e}}_r\)) <em>toplamıdır</em>! (Halkada dış çember CCW, iç çember CW olduğundan her iki çemberde de \(\mathbf{\tau} = \mathbf{\nu}^\perp\) kuralı otomatik olarak dış normali doğru yönde verir.)</p>
+      <p><strong>Adım 1 (Divergenz):</strong> \(\cos(y^2)\) terimi yalnızca \(y\)'ye bağlı olduğu için \(x\)'e göre türevi \(0\), \(\sin(x^3)\) terimi yalnızca \(x\)'e bağlı olduğu için \(y\)'ye göre türevi \(0\)'dır:</p>
+      \[ \begin{aligned} \frac{\partial F_1}{\partial x} &= \frac{\partial}{\partial x}\Bigl(3x + \cos(y^2)\Bigr) = 3 + 0 = 3, \\ \frac{\partial F_2}{\partial y} &= \frac{\partial}{\partial y}\Bigl(2y - \sin(x^3)\Bigr) = 2 - 0 = 2, \\ \operatorname{div}\mathbf{F}(x, y) &= \frac{\partial F_1}{\partial x} + \frac{\partial F_2}{\partial y} = 3 + 2 = 5. \end{aligned} \]
+      <p><strong>Adım 2 (Satz 4.7 — 2D Gauß):</strong> Sabit \(5\) çarpanı integral dışına alınır ve \(\int_D 1\,dx\,dy = |D|\) (bölgenin alanı) kullanılır:</p>
+      \[ \int_{\partial D} \mathbf{F}\cdot\mathbf{\nu}\,ds = \int_D \operatorname{div}\mathbf{F}(x, y)\,dx\,dy = \int_D 5\,dx\,dy = 5\int_D 1\,dx\,dy = 5\,|D|. \]
+      <p><strong>Adım 3 (Halka Alanı ve Toplam Akı):</strong> \(1 \le x^2 + y^2 \le 9\) eşitsizliğinden dış yarıçap \(R = \sqrt{9} = 3\), iç yarıçap \(r = \sqrt{1} = 1\)'dir. Büyük diskten küçük diski çıkaralım:</p>
+      \[ \begin{aligned} |D| &= \pi R^2 - \pi r^2 = \pi \cdot 3^2 - \pi \cdot 1^2 = 9\pi - \pi = 8\pi, \\ \int_{\partial D} \mathbf{F}\cdot\mathbf{\nu}\,ds &= 5 \cdot 8\pi = 40\pi. \end{aligned} \]
+      <p><strong>Önemli Kontrol:</strong> Bu \(40\pi\) değeri, dış çemberden dışarı çıkan akı (\(\mathbf{\nu}_{\text{dış}} = +\hat{\mathbf{e}}_r\)) ile iç çemberden deliğe doğru çıkan akının (\(\mathbf{\nu}_{\text{iç}} = -\hat{\mathbf{e}}_r\)) <em>toplamıdır</em>! (Halkada dış çember CCW, iç çember CW olduğundan her iki çemberde de \(\mathbf{\tau} = \mathbf{\nu}^\perp\) kuralı otomatik olarak dış normali doğru yönde verir; 2D Gauß sayesinde karmaşık \(\cos(y^2)\) ve \(\sin(x^3)\) terimlerini iki çember üzerinde ayrı ayrı parametrize etmekten tamamen kurtulduk!)</p>
     </div>
   </details>
 </div>

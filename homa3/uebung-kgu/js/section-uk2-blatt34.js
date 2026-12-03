@@ -69,8 +69,8 @@ window.HM3_UK_SECTIONS['sec-huk-b3'] = String.raw`
 
   <div class="stepper">
     <div class="step-item" data-step-title="(a) rot(f ê_r) = ∇f × ê_r İspatı">
-      <p>Önce skaler yarıçap fonksiyonu \(r(\mathbf{x}) = \sqrt{x_1^2 + x_2^2 + x_3^2}\) için kısmi türevi hesaplayalım (\(\mathbf{x} \neq \mathbf{0}\)):</p>
-      \[ \frac{\partial r}{\partial x_k} = \frac{2x_k}{2\sqrt{x_1^2 + x_2^2 + x_3^2}} = \frac{x_k}{r} \implies \nabla r(\mathbf{x}) = \frac{\mathbf{x}}{|\mathbf{x}|} = \hat{\mathbf{e}}_r(\mathbf{x}). \]
+      <p>Önce skaler yarıçap fonksiyonu \(r(\mathbf{x}) = \sqrt{x_1^2 + x_2^2 + x_3^2} = (x_1^2 + x_2^2 + x_3^2)^{1/2}\) için zincir kuralıyla kısmi türevi hesaplayalım (\(\mathbf{x} \neq \mathbf{0}\)):</p>
+      \[ \frac{\partial r}{\partial x_k} = \frac{1}{2}(x_1^2 + x_2^2 + x_3^2)^{-1/2} \cdot \frac{\partial}{\partial x_k}(x_1^2 + x_2^2 + x_3^2) = \frac{2x_k}{2\sqrt{x_1^2 + x_2^2 + x_3^2}} = \frac{x_k}{r} \implies \nabla r(\mathbf{x}) = \frac{\mathbf{x}}{|\mathbf{x}|} = \hat{\mathbf{e}}_r(\mathbf{x}). \]
       <p>\(r \in C^2(\Omega)\) olduğundan Schwarz teoremi (Skript Lemma 1.22 — her \(C^2\) gradient alanı rotasyonsuzdur: \(\operatorname{rot}(\nabla\varphi) = \mathbf{0}\), ayrıca Blatt 2 B2) gereği \(\operatorname{rot}\hat{\mathbf{e}}_r = \operatorname{rot}(\nabla r) = \mathbf{0}\)'dır. Şimdi rotasyon çarpım kuralını (Skript Lemma 1.20 — skaler çarpan ürün kuralları: \(\operatorname{div}(\varphi\mathbf{E}) = \nabla\varphi\cdot\mathbf{E} + \varphi\operatorname{div}\mathbf{E}\) ve \(\operatorname{rot}(\varphi\mathbf{E}) = \nabla\varphi\times\mathbf{E} + \varphi\operatorname{rot}\mathbf{E}\) / Blatt 1 A2a: \(\operatorname{rot}(f\mathbf{E}) = \nabla f \times \mathbf{E} + f\,\operatorname{rot}\mathbf{E}\)) uygulayalım:</p>
       \[ \operatorname{rot}(f\hat{\mathbf{e}}_r) = \nabla f \times \hat{\mathbf{e}}_r + f \cdot \underbrace{\operatorname{rot}\hat{\mathbf{e}}_r}_{=\,\mathbf{0}} = \nabla f \times \hat{\mathbf{e}}_r. \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(\hat{\mathbf{e}}_r\)'nin kendisi bir gradyan (\(\nabla r\)) olduğu için rotasyonu sıfırdır; böylece çarpım kuralındaki ikinci terim tamamen düştü.</div>
@@ -92,8 +92,8 @@ window.HM3_UK_SECTIONS['sec-huk-b3'] = String.raw`
     </div>
     <div class="step-item" data-step-title="(d) Küre Yüzeyinde Sabitlik ⇒ f(x) = g(|x|) (B 6 Köprüsü)">
       <p>Sabit bir \(r > 0\) yarıçapı ve \(|\mathbf{x}| = |\mathbf{y}| = r\) olan herhangi iki nokta \(\mathbf{x}, \mathbf{y} \in \Omega\) seçelim. Aşağıdaki <a href="#auf-b6">Aufgabe B 6</a>'da kanıtlayacağımız gibi, \(S_r(\mathbf{0})\) küre yüzeyi üzerinde \(\mathbf{x}\)'ten \(\mathbf{y}\)'ye giden bir (parçalı) \(C^1\) eğri \(\gamma : [0, 1] \to \Omega\) vardır: \(\gamma(0) = \mathbf{x}\), \(\gamma(1) = \mathbf{y}\) ve \(|\gamma(t)| = r\).</p>
-      <p>\(\gamma(t) \cdot \gamma(t) = |\gamma(t)|^2 = r^2\) sabit eşitliğinin \(t\)'ye göre türevini alalım:</p>
-      \[ 2\,\gamma(t) \cdot \dot{\gamma}(t) = 0 \implies \dot{\gamma}(t) \perp \gamma(t) = r\,\hat{\mathbf{e}}_r(\gamma(t)) \implies \dot{\gamma}(t) \cdot \hat{\mathbf{e}}_r(\gamma(t)) = 0. \]
+      <p>\(\gamma(t) \cdot \gamma(t) = |\gamma(t)|^2 = r^2\) sabit eşitliğinin \(t\)'ye göre türevini iç çarpım çarpım kuralıyla \(\frac{d}{dt}(\mathbf{u}\cdot\mathbf{v}) = \dot{\mathbf{u}}\cdot\mathbf{v} + \mathbf{u}\cdot\dot{\mathbf{v}}\) alalım (\(r^2\) sabit olduğundan türevi \(0\)'dır):</p>
+      \[ \begin{aligned} \frac{d}{dt}\bigl(\gamma(t)\cdot\gamma(t)\bigr) &= \dot{\gamma}(t)\cdot\gamma(t) + \gamma(t)\cdot\dot{\gamma}(t) = 2\,\gamma(t)\cdot\dot{\gamma}(t) = 0 \\ &\implies \gamma(t)\cdot\dot{\gamma}(t) = 0 \implies \frac{\gamma(t)}{r}\cdot\dot{\gamma}(t) = 0 \implies \hat{\mathbf{e}}_r(\gamma(t)) \cdot \dot{\gamma}(t) = 0. \end{aligned} \]
       <p>Şimdi zincir kuralıyla (Satz 1.2 — çok değişkenli zincir kuralı: \(D(f \circ \mathbf{g})(\mathbf{x}) = Df(\mathbf{g}(\mathbf{x}))\,D\mathbf{g}(\mathbf{x})\)) \(t \mapsto f(\gamma(t))\)'nin türevini hesaplayalım ve (c)'deki \(\nabla f = (\nabla f \cdot \hat{\mathbf{e}}_r)\hat{\mathbf{e}}_r\) eşitliğini koyalım:</p>
       \[ \frac{d}{dt}f(\gamma(t)) = \nabla f(\gamma(t)) \cdot \dot{\gamma}(t) = \bigl(\nabla f(\gamma(t)) \cdot \hat{\mathbf{e}}_r(\gamma(t))\bigr)\underbrace{\bigl(\hat{\mathbf{e}}_r(\gamma(t)) \cdot \dot{\gamma}(t)\bigr)}_{=\,0} = 0. \]
       <p>Türevi her alt aralıkta \(0\) ve kendisi sürekli olan \(t \mapsto f(\gamma(t))\) sabittir! Dolayısıyla \(f(\mathbf{x}) = f(\gamma(0)) = f(\gamma(1)) = f(\mathbf{y})\). O hâlde \(g(r) := f(r, 0, 0)\) (\(r > 0\)) tanımlarsak tüm \(\mathbf{x} \in \Omega\) için \(f(\mathbf{x}) = g(|\mathbf{x}|)\) ve \(\mathbf{F}(\mathbf{x}) = g(|\mathbf{x}|)\hat{\mathbf{e}}_r(\mathbf{x})\) olur!</p>
@@ -137,16 +137,16 @@ window.HM3_UK_SECTIONS['sec-huk-b3'] = String.raw`
     </div>
     <div class="step-item" data-step-title="(b) Yay Uzunlukları L(γ₁) ve L(γ₂)">
       <p>Yay uzunluğu tanımı \(\mathcal{L}(\gamma) = \int_a^b |\dot{\gamma}(t)|\,dt\) (Skript Def. 2.6: yay elemanı \(ds = |\dot{\gamma}(t)|\,dt\), birim teğet \(\tau = \dot{\gamma}/|\dot{\gamma}|\) ve eğri uzunluğu \(L(\Gamma) = \int_a^b |\dot{\gamma}(t)|\,dt\)):</p>
-      \[ \mathcal{L}(\gamma_1) = \int_0^{2\pi} |\dot{\gamma}_1(t)|\,dt = \int_0^{2\pi} 1\,dt = \bigl[t\bigr]_0^{2\pi} = 2\pi. \]
-      \[ \mathcal{L}(\gamma_2) = \int_0^{2\pi} |\dot{\gamma}_2(t)|\,dt = \int_0^{2\pi} \sqrt{2}\,dt = \sqrt{2}\bigl[t\bigr]_0^{2\pi} = 2\pi\sqrt{2}. \]
+      \[ \mathcal{L}(\gamma_1) = \int_0^{2\pi} |\dot{\gamma}_1(t)|\,dt = \int_0^{2\pi} 1\,dt = \bigl[t\bigr]_0^{2\pi} = 2\pi - 0 = 2\pi. \]
+      \[ \mathcal{L}(\gamma_2) = \int_0^{2\pi} |\dot{\gamma}_2(t)|\,dt = \int_0^{2\pi} \sqrt{2}\,dt = \sqrt{2}\bigl[t\bigr]_0^{2\pi} = \sqrt{2}(2\pi - 0) = 2\pi\sqrt{2}. \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İki eğrinin de hızı sabit (\(1\) ve \(\sqrt{2}\)) olduğundan integraller doğrudan sabit çarpı aralık uzunluğu \(2\pi\) çıktı.</div>
     </div>
     <div class="step-item" data-step-title="(c) Parametrizasyondan Bağımsızlık İspatı: L(γ ∘ φ) = L(γ)">
       <p>\(\tilde{\gamma}(s) := (\gamma \circ \varphi)(s) = \gamma(\varphi(s))\) (\(s \in [c, d]\)) olsun. \(\varphi : [c, d] \to [a, b]\) kesin artan ve bijektif (birebir ve örten) olduğundan \(\varphi(c) = a\), \(\varphi(d) = b\) ve her \(s \in [c, d]\) için \(\varphi'(s) \ge 0\) geçerlidir.</p>
-      <p>Zincir kuralıyla türevini alalım: \(\dot{\tilde{\gamma}}(s) = \dot{\gamma}(\varphi(s)) \cdot \varphi'(s)\). Skalerin normu mutlak değerle dışarı çıkar ve \(\varphi'(s) \ge 0\) olduğundan \(|\varphi'(s)| = \varphi'(s)\):</p>
-      \[ |\dot{\tilde{\gamma}}(s)| = \bigl|\dot{\gamma}(\varphi(s))\bigr| \cdot |\varphi'(s)| = \bigl|\dot{\gamma}(\varphi(s))\bigr| \cdot \varphi'(s). \]
-      <p>Şimdi \(t = \varphi(s) \implies dt = \varphi'(s)\,ds\) değişken değiştirmesini (<span class="de-term" data-tr="Değişken değiştirme kuralı — integrallerde bileşke türevini t = φ(s) ile sadeleştirme.">Substitutionsregel</span>) uygulayalım:</p>
-      \[ \mathcal{L}(\gamma \circ \varphi) = \int_c^d \bigl|\dot{\gamma}(\varphi(s))\bigr|\,\varphi'(s)\,ds = \int_{\varphi(c)}^{\varphi(d)} |\dot{\gamma}(t)|\,dt = \int_a^b |\dot{\gamma}(t)|\,dt = \mathcal{L}(\gamma). \]
+      <p>Zincir kuralıyla bileşen bileşen türev alalım: \(\dot{\tilde{\gamma}}(s) = \dot{\gamma}(\varphi(s)) \cdot \varphi'(s)\). Bir vektör skalerle çarpıldığında normu skalerin mutlak değeriyle çarpılır (\(|c\mathbf{v}| = |c|\,|\mathbf{v}|\)) ve \(\varphi'(s) \ge 0\) olduğundan \(|\varphi'(s)| = \varphi'(s)\):</p>
+      \[ |\dot{\tilde{\gamma}}(s)| = \bigl|\dot{\gamma}(\varphi(s))\cdot\varphi'(s)\bigr| = \bigl|\dot{\gamma}(\varphi(s))\bigr| \cdot |\varphi'(s)| = \bigl|\dot{\gamma}(\varphi(s))\bigr| \cdot \varphi'(s). \]
+      <p>Şimdi \(t = \varphi(s) \implies dt = \varphi'(s)\,ds\) değişken değiştirmesini (<span class="de-term" data-tr="Değişken değiştirme kuralı — integrallerde bileşke türevini t = φ(s) ile sadeleştirme.">Substitutionsregel</span>; sınırlar: \(s = c \mapsto t = \varphi(c) = a\) ve \(s = d \mapsto t = \varphi(d) = b\)) uygulayalım:</p>
+      \[ \begin{aligned} \mathcal{L}(\gamma \circ \varphi) &= \int_c^d |\dot{\tilde{\gamma}}(s)|\,ds = \int_c^d \bigl|\dot{\gamma}(\varphi(s))\bigr|\,\varphi'(s)\,ds \\ &= \int_{\varphi(c)}^{\varphi(d)} |\dot{\gamma}(t)|\,dt = \int_a^b |\dot{\gamma}(t)|\,dt = \mathcal{L}(\gamma). \end{aligned} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Bir yolu ister yavaş ister hızlı yürü, katettiğin toplam mesafe (yay uzunluğu) değişmez! Kesin artanlık \(\varphi' \ge 0\) sayesinde \(|\varphi'| = \varphi'\) yazabildik (kesin azalan olsaydı \(\varphi' \le 0\) ve sınırlar tersine dönerdi, iki eksi yine birbirini götürüp aynı uzunluğu verirdi!).</div>
     </div>
   </div>
@@ -209,10 +209,10 @@ window.HM3_UK_SECTIONS['sec-huk-b3'] = String.raw`
     <div class="step-item" data-step-title="(a) Integrabilität Kontrolü &amp; Sistematik İntegrasyonla φ(x, y)">
       <p>1. <strong>Gerekli &amp; Yeterli Şart Kontrolü (\(\mathbb{R}^2\) basit bağlantılı):</strong></p>
       \[ \frac{\partial F_1}{\partial y} = \frac{\partial}{\partial y}(2xy + e^x) = 2x, \qquad \frac{\partial F_2}{\partial x} = \frac{\partial}{\partial x}(x^2 + 2y) = 2x \implies \operatorname{rot}\mathbf{F} = 2x - 2x = 0. \]
-      <p>2. Birinci denklemi \(\frac{\partial \varphi}{\partial x} = 2xy + e^x\) ifadesini \(x\)'e göre integre edelim (\(y\) sabit olduğundan entegrasyon sabiti \(y\)'ye bağlı \(c(y)\) olabilir!):</p>
-      \[ \varphi(x, y) = \int (2xy + e^x)\,dx = x^2 y + e^x + c(y). \]
-      <p>3. Şimdi bulduğumuz \(\varphi\)'nin \(y\)'ye göre türevini alıp \(F_2(x, y) = x^2 + 2y\) ile eşitleyelim:</p>
-      \[ \frac{\partial \varphi}{\partial y} = x^2 + 0 + c'(y) \overset{!}{=} x^2 + 2y \implies c'(y) = 2y \implies c(y) = y^2 + C \quad (C \in \mathbb{R}). \]
+      <p>2. Birinci denklemi \(\frac{\partial \varphi}{\partial x} = 2xy + e^x\) ifadesini \(x\)'e göre terim terim integre edelim (\(y\) sabit olduğundan entegrasyon sabiti \(y\)'ye bağlı \(c(y)\) olabilir!):</p>
+      \[ \varphi(x, y) = \int (2xy + e^x)\,dx = 2y\cdot\frac{x^2}{2} + e^x + c(y) = x^2 y + e^x + c(y). \]
+      <p>3. Şimdi bulduğumuz \(\varphi\)'nin \(y\)'ye göre kısmi türevini alıp \(F_2(x, y) = x^2 + 2y\) ile eşitleyelim:</p>
+      \[ \begin{aligned} \frac{\partial \varphi}{\partial y} &= x^2\cdot 1 + 0 + c'(y) = x^2 + c'(y) \overset{!}{=} x^2 + 2y \\ &\implies c'(y) = 2y \implies c(y) = \int 2y\,dy = y^2 + C \quad (C \in \mathbb{R}). \end{aligned} \]
       <p>4. Sonuç (örneğin \(C = 0\) seçilebilir):</p>
       \[ \varphi(x, y) = x^2 y + e^x + y^2 + C. \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(c'(y)\) denkleminde \(x^2\) terimleri tam olarak birbirini götürdü; eğer \(c'(y)\) içinde hâlâ \(x\) kalsaydı potansiyel mevcut değil demekti! Hızlı geri kontrol: \(\nabla\varphi = (2xy + e^x,\; x^2 + 2y)^T = \mathbf{F}\) ✓.</div>
@@ -252,9 +252,13 @@ window.HM3_UK_SECTIONS['sec-huk-b3'] = String.raw`
   <div class="hint-panel" data-hint-panel="3">\(\varphi(x, y) = x^3 y + \cos x + 2y^2\). Dikkat: \(\cos \pi = -1\) ve \(\cos 0 = +1\)! Sonuç \(2\pi^3 + 4\).</div>
   <div class="hint-panel" data-hint-panel="sol">
     <p><strong>1. Kontrol:</strong> \(\partial_y(3x^2 y - \sin x) = 3x^2 = \partial_x(x^3 + 4y)\) tüm \(\mathbb{R}^2\)'de sağlanır.</p>
-    <p><strong>2. Potansiyel:</strong> \(\varphi(x,y) = \int (3x^2 y - \sin x)\,dx = x^3 y + \cos x + c(y)\). Türev: \(\partial_y \varphi = x^3 + c'(y) = x^3 + 4y \implies c'(y) = 4y \implies c(y) = 2y^2\). Yani \(\varphi(x, y) = x^3 y + \cos x + 2y^2\).</p>
+    <p><strong>2. Potansiyel:</strong> Önce \(x\)'e göre integre edelim (\(y\) sabit):</p>
+    \[ \varphi(x, y) = \int (3x^2 y - \sin x)\,dx = 3y\cdot\frac{x^3}{3} + \cos x + c(y) = x^3 y + \cos x + c(y). \]
+    <p>Şimdi \(y\)'ye göre kısmi türev alıp \(F_2 = x^3 + 4y\) ile eşitleyelim:</p>
+    \[ \begin{aligned} \frac{\partial\varphi}{\partial y} &= x^3 + 0 + c'(y) \overset{!}{=} x^3 + 4y \\ &\implies c'(y) = 4y \implies c(y) = \int 4y\,dy = 2y^2 + C. \end{aligned} \]
+    <p>\(C = 0\) seçerek \(\varphi(x, y) = x^3 y + \cos x + 2y^2\).</p>
     <p><strong>3. İntegral (1. Hauptsatz):</strong></p>
-    \[ \varphi(\pi, 2) - \varphi(0, 1) = (2\pi^3 + \cos\pi + 2\cdot 4) - (0 + \cos 0 + 2\cdot 1) = (2\pi^3 - 1 + 8) - (1 + 2) = 2\pi^3 + 7 - 3 = 2\pi^3 + 4. \]
+    \[ \begin{aligned} \int_\gamma \mathbf{F}\cdot d\mathbf{x} &= \varphi(\pi, 2) - \varphi(0, 1) \\ &= \bigl(\pi^3 \cdot 2 + \cos\pi + 2\cdot 2^2\bigr) - \bigl(0^3 \cdot 1 + \cos 0 + 2\cdot 1^2\bigr) \\ &= (2\pi^3 - 1 + 8) - (0 + 1 + 2) = (2\pi^3 + 7) - 3 = 2\pi^3 + 4. \end{aligned} \]
   </div>
 </div>
 
@@ -286,7 +290,9 @@ window.HM3_UK_SECTIONS['sec-huk-b3'] = String.raw`
     <div class="step-item" data-step-title="(b) Maxwell Denklemleriyle ∂_t u + div S = 0">
       <p>Verilen boyutsuz Maxwell denklemlerinden zaman türevlerini yalnız bırakalım:</p>
       \[ \partial_t \mathbf{B} = -\operatorname{rot}\mathbf{E}, \qquad \partial_t \mathbf{E} = +\operatorname{rot}\mathbf{B}. \]
-      <p>\(|\mathbf{E}|^2 = \mathbf{E} \cdot \mathbf{E} = E_1^2 + E_2^2 + E_3^2\) olduğundan zamana göre türev \(\partial_t(|\mathbf{E}|^2) = 2\mathbf{E} \cdot \partial_t\mathbf{E}\) ve \(\partial_t(|\mathbf{B}|^2) = 2\mathbf{B} \cdot \partial_t\mathbf{B}\)'dir. Dolayısıyla enerji yoğunluğu \(u = \frac{1}{2}(|\mathbf{E}|^2 + |\mathbf{B}|^2)\)'nun zaman türevi:</p>
+      <p>\(|\mathbf{E}|^2 = \mathbf{E} \cdot \mathbf{E} = E_1^2 + E_2^2 + E_3^2\) olduğundan zincir kuralıyla zamana göre kısmi türevi bileşen bileşen alalım:</p>
+      \[ \partial_t(|\mathbf{E}|^2) = \partial_t(E_1^2 + E_2^2 + E_3^2) = 2E_1\partial_t E_1 + 2E_2\partial_t E_2 + 2E_3\partial_t E_3 = 2\mathbf{E} \cdot \partial_t\mathbf{E}, \]
+      <p>ve aynı biçimde \(\partial_t(|\mathbf{B}|^2) = 2\mathbf{B} \cdot \partial_t\mathbf{B}\)'dir. Dolayısıyla enerji yoğunluğu \(u = \frac{1}{2}(|\mathbf{E}|^2 + |\mathbf{B}|^2)\)'nun zaman türevi:</p>
       \[ \begin{aligned} \partial_t u &= \frac{1}{2}\bigl(2\mathbf{E} \cdot \partial_t\mathbf{E} + 2\mathbf{B} \cdot \partial_t\mathbf{B}\bigr) = \mathbf{E} \cdot \partial_t\mathbf{E} + \mathbf{B} \cdot \partial_t\mathbf{B} \\ &= \mathbf{E} \cdot (\operatorname{rot}\mathbf{B}) + \mathbf{B} \cdot (-\operatorname{rot}\mathbf{E}) = -\bigl(\mathbf{B}\cdot\operatorname{rot}\mathbf{E} - \mathbf{E}\cdot\operatorname{rot}\mathbf{B}\bigr). \end{aligned} \]
       <p>(a) şıkkına göre parantez içi tam olarak \(\operatorname{div}(\mathbf{E}\times\mathbf{B}) = \operatorname{div}\mathbf{S}\)'dir! O hâlde:</p>
       \[ \partial_t u = -\operatorname{div}\mathbf{S} \implies \partial_t u + \operatorname{div}\mathbf{S} = 0. \]
@@ -367,7 +373,7 @@ window.HM3_UK_SECTIONS['sec-huk-b3'] = String.raw`
           <td>✗ <strong>Hayır</strong></td>
           <td>✓ <strong>Evet</strong></td>
           <td>✓ <strong>Evet</strong></td>
-          <td>\(\gamma_2(0) = (1,0)^T = \gamma_2(\pi)\) (\(0 < \pi < 2\pi\), çemberi <strong>2 kez</strong> döner \(\implies\) basit değil!); \(\gamma_2(0)=\gamma_2(2\pi)\); \(|\dot{\gamma}_2(t)| = \sqrt{4\sin^2 2t + 4\cos^2 2t} = 2 \neq 0\).</td>
+          <td>\(\gamma_2(0) = (1,0)^T = \gamma_2(\pi)\) (\(0 < \pi < 2\pi\), çemberi <strong>2 kez</strong> döner \(\implies\) basit değil!); \(\gamma_2(0)=\gamma_2(2\pi)\); zincir kuralıyla \(\dot{\gamma}_2(t) = (-2\sin 2t,\; 2\cos 2t)^T \implies |\dot{\gamma}_2(t)| = \sqrt{4\sin^2 2t + 4\cos^2 2t} = \sqrt{4} = 2 \neq 0\).</td>
         </tr>
         <tr>
           <td>\(\gamma_3(t) = (t^2, t^3)^T\) \([-1,1]\)</td>
@@ -381,7 +387,7 @@ window.HM3_UK_SECTIONS['sec-huk-b3'] = String.raw`
           <td>✓ <strong>Evet</strong></td>
           <td>✗ <strong>Hayır</strong></td>
           <td>✓ <strong>Evet</strong></td>
-          <td>3. bileşen \(z = t\) birebir olduğundan kendi kendini kesemez; \(\gamma_4(0)=(1,0,0)^T \neq (-1,0,3\pi)^T=\gamma_4(3\pi)\); \(|\dot{\gamma}_4(t)| = \sqrt{2} \neq 0\).</td>
+          <td>3. bileşen \(z = t\) birebir olduğundan kendi kendini kesemez; \(\gamma_4(0)=(1,0,0)^T \neq (-1,0,3\pi)^T=\gamma_4(3\pi)\); \(\dot{\gamma}_4(t) = (-\sin t, \cos t, 1)^T \implies |\dot{\gamma}_4(t)| = \sqrt{\sin^2 t + \cos^2 t + 1^2} = \sqrt{2} \neq 0\).</td>
         </tr>
       </tbody>
     </table>
@@ -409,18 +415,20 @@ window.HM3_UK_SECTIONS['sec-huk-b3'] = String.raw`
   <div class="stepper">
     <div class="step-item" data-step-title="Durum 1 (x ≠ −y): Paydanın Asla Sıfır Olmadığını Kanıtla">
       <p>\(\mathbf{p}(t) := (1 - t)\mathbf{x} + t\mathbf{y}\) (\(t \in [0, 1]\)) doğru parçasının orijinden geçmediğini (\(\mathbf{p}(t) \neq \mathbf{0}\)) çelişkiyle ispatlayalım:</p>
-      <p>Varsayalım bir \(t \in [0, 1]\) için \((1 - t)\mathbf{x} + t\mathbf{y} = \mathbf{0}\) olsun. \(t = 0\) olamaz (yoksa \(\mathbf{x} = \mathbf{0}\), çelişki) ve \(t = 1\) olamaz (yoksa \(\mathbf{y} = \mathbf{0}\), çelişki); dolayısıyla \(t \in (0, 1)\) ve \(1 - t > 0,\; t > 0\)'dır. Eşitliği düzenleyip norm alalım:</p>
-      \[ (1 - t)\mathbf{x} = -t\mathbf{y} \implies (1 - t)|\mathbf{x}| = t|\mathbf{y}| \implies (1 - t)r = t r \implies 1 - t = t \implies t = \frac{1}{2}. \]
+      <p>Varsayalım bir \(t \in [0, 1]\) için \((1 - t)\mathbf{x} + t\mathbf{y} = \mathbf{0}\) olsun. \(t = 0\) olamaz (yoksa \(\mathbf{x} = \mathbf{0}\), çelişki) ve \(t = 1\) olamaz (yoksa \(\mathbf{y} = \mathbf{0}\), çelişki); dolayısıyla \(t \in (0, 1)\) ve \(1 - t > 0,\; t > 0\)'dır. Eşitliği düzenleyip iki tarafın normunu alalım (\(|\mathbf{x}| = |\mathbf{y}| = r > 0\)):</p>
+      \[ \begin{aligned} (1 - t)\mathbf{x} &= -t\mathbf{y} \\ \implies (1 - t)|\mathbf{x}| &= |-t|\,|\mathbf{y}| = t|\mathbf{y}| \\ \implies (1 - t)r &= t r \quad (\text{her iki tarafı } r > 0 \text{ ile böl}) \\ \implies 1 - t &= t \implies 2t = 1 \implies t = \frac{1}{2}. \end{aligned} \]
       <p>\(t = \frac{1}{2}\) değerini yerine koyarsak \(\frac{1}{2}\mathbf{x} = -\frac{1}{2}\mathbf{y} \implies \mathbf{x} = -\mathbf{y}\) çıkar ki bu \(\mathbf{x} \neq -\mathbf{y}\) varsayımıyla <strong>çelişir!</strong></p>
-      <p>Demek ki \(|\mathbf{p}(t)| > 0\) tüm \(t \in [0, 1]\) için geçerlidir! Dolayısıyla \(\gamma(t) = r\frac{\mathbf{p}(t)}{|\mathbf{p}(t)|}\) fonksiyonu \([0, 1]\)'de \(C^\infty\) (dolayısıyla \(C^1\)) olur ve:</p>
+      <p>Demek ki \(|\mathbf{p}(t)| > 0\) tüm \(t \in [0, 1]\) için geçerlidir! Karekök fonksiyonu \((0, \infty)\) üzerinde \(C^\infty\) olduğundan \(|\mathbf{p}(t)| = \sqrt{\mathbf{p}(t)\cdot\mathbf{p}(t)}\) ve dolayısıyla \(\gamma(t) = r\frac{\mathbf{p}(t)}{|\mathbf{p}(t)|}\) fonksiyonu \([0, 1]\)'de \(C^\infty\) (dolayısıyla \(C^1\)) olur ve:</p>
       \[ \gamma(0) = r\frac{\mathbf{x}}{|\mathbf{x}|} = r\frac{\mathbf{x}}{r} = \mathbf{x}, \qquad \gamma(1) = r\frac{\mathbf{y}}{|\mathbf{y}|} = \mathbf{y}, \qquad |\gamma(t)| = r\frac{|\mathbf{p}(t)|}{|\mathbf{p}(t)|} = r. \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Kiriş boyunca yürüyüp her noktayı merkeze göre \(r\) yarıçapına izdüşürdük; kiriş orijinden geçmediği sürece (yani iki nokta kutupsal zıt değilse) bu izdüşüm pürüzsüzdür!</div>
     </div>
     <div class="step-item" data-step-title="Durum 2 (x = −y, Antipodal Noktalar): Ara Durak z ⊥ x Seç!">
       <p>\(\mathbf{x} = -\mathbf{y}\) ise düz kiriş tam \(t = \frac{1}{2}\)'de orijinden geçer, o yüzden doğrudan kullanılamaz. Burada \(n \ge 2\) şartı hayat kurtarır! \(\mathbf{x}\)'e dik ve boyu \(r\) olan bir ara nokta \(\mathbf{z}\) kuralım:</p>
       <p>\(n \ge 2\) olduğundan standart baz vektörleri \(\hat{\mathbf{e}}_1, \dots, \hat{\mathbf{e}}_n\) arasında \(\mathbf{x}\)'e paralel <em>olmayan</em> en az bir \(\hat{\mathbf{e}}_k\) vardır. Gram–Schmidt dikleştirmesiyle:</p>
-      \[ \mathbf{w} := \hat{\mathbf{e}}_k - \frac{\hat{\mathbf{e}}_k \cdot \mathbf{x}}{r^2}\,\mathbf{x} \neq \mathbf{0}, \qquad \mathbf{w} \cdot \mathbf{x} = \hat{\mathbf{e}}_k \cdot \mathbf{x} - \frac{\hat{\mathbf{e}}_k \cdot \mathbf{x}}{r^2}\,r^2 = 0, \qquad \mathbf{z} := r\frac{\mathbf{w}}{|\mathbf{w}|}. \]
-      <p>Artık \(|\mathbf{z}| = r\) ve \(\mathbf{z} \perp \mathbf{x}\), dolayısıyla \(\mathbf{z} \neq -\mathbf{x}\) ve \(\mathbf{z} \neq \mathbf{x} = -\mathbf{y}\)'dir! Durum 1'i iki kez uygularız: \([0, \frac{1}{2}]\) üzerinde \(\mathbf{x} \to \mathbf{z}\) (\(\gamma_1\)) ve \([\frac{1}{2}, 1]\) üzerinde \(\mathbf{z} \to -\mathbf{x}\) (\(\gamma_2\)) eğrilerini uç uca ekleyerek parçalı \(C^1\) bir küre eğrisi elde ederiz!</p>
+      \[ \begin{aligned} \mathbf{w} &:= \hat{\mathbf{e}}_k - \frac{\hat{\mathbf{e}}_k \cdot \mathbf{x}}{r^2}\,\mathbf{x} \neq \mathbf{0} \quad (\text{aksi hâlde } \hat{\mathbf{e}}_k \parallel \mathbf{x}\text{ olurdu, çelişki!}), \\ \mathbf{w} \cdot \mathbf{x} &= \hat{\mathbf{e}}_k \cdot \mathbf{x} - \frac{\hat{\mathbf{e}}_k \cdot \mathbf{x}}{r^2}\,(\underbrace{\mathbf{x}\cdot\mathbf{x}}_{=\,r^2}) = \hat{\mathbf{e}}_k \cdot \mathbf{x} - \hat{\mathbf{e}}_k \cdot \mathbf{x} = 0, \qquad \mathbf{z} := r\frac{\mathbf{w}}{|\mathbf{w}|}. \end{aligned} \]
+      <p>Artık \(|\mathbf{z}| = r\) ve \(\mathbf{z} \perp \mathbf{x}\), dolayısıyla \(\mathbf{z} \neq -\mathbf{x}\) ve \(\mathbf{z} \neq \mathbf{x} = -\mathbf{y}\)'dir! Durum 1'den \(\gamma_1 : [0,1] \to S_r(\mathbf{0})\) (\(\mathbf{x} \to \mathbf{z}\)) ve \(\gamma_2 : [0,1] \to S_r(\mathbf{0})\) (\(\mathbf{z} \to -\mathbf{x}\)) eğrilerini kurup tek bir parçalı \(C^1\) eğride birleştiririz:</p>
+      \[ \gamma(t) := \begin{cases} \gamma_1(2t), & t \in \left[0, \frac{1}{2}\right], \\ \gamma_2(2t - 1), & t \in \left[\frac{1}{2}, 1\right]. \end{cases} \]
+      <p>(\(t = \frac{1}{2}\) noktasında \(\gamma_1(1) = \mathbf{z} = \gamma_2(0)\) sürekli yapışır!)</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Neden \(n \ge 2\) gerekliydi? Çünkü \(n = 1\)'de \(S_r(0) = \{-r, +r\}\) yalnızca iki kopuk noktadır ve birbirine bağlı değildir! \(n \ge 2\)'de ise her zaman bir ekvator ara noktası \(\mathbf{z} \perp \mathbf{x}\) bulunur.</div>
     </div>
     <div class="step-item" data-step-title="Zusatzfrage: Eğri Tamamen C¹ (Hatta C^∞) Seçilebilir mi? EVET!">
@@ -429,9 +437,10 @@ window.HM3_UK_SECTIONS['sec-huk-b3'] = String.raw`
       <p>Tüm şartları kontrol edelim:</p>
       <ul>
         <li>\(\gamma \in C^\infty([0, 1]; \mathbb{R}^n)\) (sinüs ve kosinüs sonsuz kez türevlenebilir!).</li>
-        <li>Uç noktalar: \(\gamma(0) = 1\cdot\mathbf{x} + 0 = \mathbf{x}\), \(\gamma(1) = (-1)\cdot\mathbf{x} + 0 = -\mathbf{x} = \mathbf{y}\).</li>
+        <li>Uç noktalar: \(\gamma(0) = \cos(0)\mathbf{x} + \sin(0)\mathbf{z} = \mathbf{x}\), \(\gamma(1) = \cos(\pi)\mathbf{x} + \sin(\pi)\mathbf{z} = -\mathbf{x} = \mathbf{y}\).</li>
         <li>Küre üzerinde kalma (\(\mathbf{x} \cdot \mathbf{z} = 0\) ve \(|\mathbf{x}| = |\mathbf{z}| = r\)):
-          \[ |\gamma(t)|^2 = \cos^2(\pi t)|\mathbf{x}|^2 + 2\cos(\pi t)\sin(\pi t)\underbrace{(\mathbf{x}\cdot\mathbf{z})}_{=\,0} + \sin^2(\pi t)|\mathbf{z}|^2 = r^2(\cos^2\pi t + \sin^2\pi t) = r^2 \implies |\gamma(t)| = r! \]</li>
+          \[ \begin{aligned} |\gamma(t)|^2 &= \gamma(t)\cdot\gamma(t) = \bigl(\cos(\pi t)\mathbf{x} + \sin(\pi t)\mathbf{z}\bigr)\cdot\bigl(\cos(\pi t)\mathbf{x} + \sin(\pi t)\mathbf{z}\bigr) \\ &= \cos^2(\pi t)|\mathbf{x}|^2 + 2\cos(\pi t)\sin(\pi t)\underbrace{(\mathbf{x}\cdot\mathbf{z})}_{=\,0} + \sin^2(\pi t)|\mathbf{z}|^2 \\ &= r^2\bigl(\cos^2(\pi t) + \sin^2(\pi t)\bigr) = r^2 \implies |\gamma(t)| = r! \end{aligned} \]</li>
+        <li>Hız büyüklüğü (regulär kontrolü): \(\dot{\gamma}(t) = -\pi\sin(\pi t)\mathbf{x} + \pi\cos(\pi t)\mathbf{z} \implies |\dot{\gamma}(t)|^2 = \pi^2 r^2(\sin^2\pi t + \cos^2\pi t) = \pi^2 r^2 \implies |\dot{\gamma}(t)| = \pi r > 0\).</li>
       </ul>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İki parçalı eklemede \(\mathbf{z}\)'de hız yönü kırılma riski olmadan, tek bir kosinüs–sinüs büyük çemberiyle her yerde \(C^\infty\) ve sabit hızlı (\(|\dot{\gamma}(t)| = \pi r\)) mükemmel eğriyi kurduk!</div>
     </div>
@@ -596,8 +605,11 @@ window.HM3_UK_SECTIONS['sec-huk-b4'] = String.raw`
     <div class="step-item" data-step-title="(a) G₁ = Tam Kesik Halka (EVET ✓) ve G₂ = Yarım Kesik Halka (HAYIR ✗)">
       <ul>
         <li><strong>\(G_1\) → EVET (einfach zusammenhängend):</strong> Her \((x, y) \in G_1\) kutupsal koordinatlarla benzersiz biçimde \((r\cos\varphi, r\sin\varphi)\) olarak yazılır; burada \(r \in (1, 3)\) ve negatif \(x\)-ekseni kesildiği için \(\varphi \in (-\pi, \pi)\) olur! Böylece \(G_1\), açık dikdörtgen \((1, 3) \times (-\pi, \pi)\) ile difeomorfiktir (birebir ve pürüzsüz eşleşir). Herhangi bir kapalı eğri \(\gamma(t) = (r(t)\cos\varphi(t), r(t)\sin\varphi(t))^T\) doğrudan \((2, 0)^T\) noktasına şu açık homotopiyle büzülür:
-          \[ H(s, t) = \Bigl(\bigl((1 - s)r(t) + 2s\bigr)\cos\bigl((1 - s)\varphi(t)\bigr),\; \bigl((1 - s)r(t) + 2s\bigr)\sin\bigl((1 - s)\varphi(t)\bigr)\Bigr)^T \in G_1. \]</li>
-        <li><strong>\(G_2\) → HAYIR (NICHT einfach zusammenhängend):</strong> Çıkarılan ışın parçası \(2 \le x \le 3\) yalnızca \(r = 2\)'ye kadar inip durur; iç delik \(\{r \le 1\}\) ile arasında \(1 < r < 2\) genişliğinde kesintisiz bir koridor kalır! Kapalı eğri \(\gamma(t) = \bigl(\frac{3}{2}\cos(2\pi t), \frac{3}{2}\sin(2\pi t)\bigr)^T\) tamamen \(G_2\) içindedir. Girdap alanı \(\mathbf{F}(x, y) = \frac{1}{x^2+y^2}(-y, x)^T\), \(G_2\)'de \(C^1\) ve \(\operatorname{rot}\mathbf{F} = 0\) sağlar, fakat \(\oint_\gamma \mathbf{F}\cdot d\mathbf{x} = 2\pi \neq 0\)! Homotopi değişmezliği (Satz 2.22) gereği \(\gamma\) sabit noktaya büzülemez!</li>
+          \[ H(s, t) = \Bigl(r_s(t)\cos\varphi_s(t),\; r_s(t)\sin\varphi_s(t)\Bigr)^T, \qquad r_s(t) := (1 - s)r(t) + 2s, \quad \varphi_s(t) := (1 - s)\varphi(t). \]
+          <em>Koşul kontrolü:</em> \(H(0, t) = \gamma(t)\), \(H(1, t) = (2\cos 0, 2\sin 0)^T = (2, 0)^T\), \(H(s,0) = H(s,1)\). Ayrıca \(r(t) \in (1, 3)\) ve \(2 \in (1, 3)\) olduğundan konveks birleşim \(r_s(t) \in (1, 3)\); ve \(\varphi(t) \in (-\pi, \pi)\) olduğundan \((1 - s)\varphi(t) \in (-\pi, \pi)\). Dolayısıyla \(H(s, t) \in G_1\) tüm \((s, t) \in [0, 1]^2\) için sağlanır!</li>
+        <li><strong>\(G_2\) → HAYIR (NICHT einfach zusammenhängend):</strong> Çıkarılan ışın parçası \(2 \le x \le 3\) yalnızca \(r = 2\)'ye kadar inip durur; iç delik \(\{r \le 1\}\) ile arasında \(1 < r < 2\) genişliğinde kesintisiz bir koridor kalır! Kapalı eğri \(\gamma(t) = \bigl(\frac{3}{2}\cos(2\pi t), \frac{3}{2}\sin(2\pi t)\bigr)^T\) (\(t \in [0, 1]\)) tamamen \(G_2\) içindedir (\(r = \frac{3}{2} \in (1, 2)\)). Girdap alanı \(\mathbf{F}(x, y) = \frac{1}{x^2+y^2}(-y, x)^T\), \(G_2\)'de \(C^1\) ve \(\operatorname{rot}\mathbf{F} = 0\) sağlar. İntegrali açıkça hesaplayalım (\(\dot{\gamma}(t) = 2\pi\bigl(-\frac{3}{2}\sin(2\pi t), \frac{3}{2}\cos(2\pi t)\bigr)^T\) ve \(x^2 + y^2 = \frac{9}{4}\)):
+          \[ \begin{aligned} \oint_\gamma \mathbf{F}\cdot d\mathbf{x} &= \int_0^1 \frac{1}{9/4}\begin{pmatrix} -\frac{3}{2}\sin(2\pi t) \\ \frac{3}{2}\cos(2\pi t) \end{pmatrix} \cdot 2\pi\begin{pmatrix} -\frac{3}{2}\sin(2\pi t) \\ \frac{3}{2}\cos(2\pi t) \end{pmatrix} dt \\ &= \int_0^1 \frac{4}{9}\cdot 2\pi\cdot\frac{9}{4}\bigl(\sin^2(2\pi t) + \cos^2(2\pi t)\bigr)\,dt = \int_0^1 2\pi\,dt = 2\pi \neq 0! \end{aligned} \]
+          Homotopi değişmezliği (Satz 2.22 — homotopi değişmezliği: \(\operatorname{Rot}\mathbf{F} = 0\) iken homotopik eğrilerde \(\int_{\gamma_0}\mathbf{F}\cdot d\mathbf{x} = \int_{\gamma_1}\mathbf{F}\cdot d\mathbf{x}\)) gereği \(\gamma\) sabit noktaya büzülemez!</li>
       </ul>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> "EVET" demek için açık büzülme / kutupsal dikdörtgen kurduk; "HAYIR" demek için ise kesin dedektörümüz olan girdap alanıyla \(\oint_\gamma \mathbf{F}\cdot d\mathbf{x} = 2\pi \neq 0\) çelişkisini gösterdik!</div>
     </div>
@@ -618,10 +630,12 @@ window.HM3_UK_SECTIONS['sec-huk-b4'] = String.raw`
       <ol>
         <li><strong>Aşama 1 (Radyal İzdüşüm → \(2\mathbb{S}^2\) küresi):</strong>
           \[ H_1(s, t) := \left((1 - s) + s\frac{2}{|\gamma(t)|}\right)\gamma(t), \qquad (s, t) \in [0, 1]^2. \]
-          Normu \(|H_1(s, t)| = (1 - s)|\gamma(t)| + 2s\) olup \(|\gamma(t)| \in (1, 3)\) ve \(2 \in (1, 3)\) sayılarının konveks birleşimi olduğundan daima \((1, 3)\) aralığında kalır! Böylece \(\gamma\), \(r = 2\) küresi üzerindeki \(\tilde{\gamma}(t) := 2\frac{\gamma(t)}{|\gamma(t)|} \in 2\mathbb{S}^2\) eğrisine homotopiktir.</li>
+          Önündeki skaler çarpan \((1 - s) + \frac{2s}{|\gamma(t)|} > 0\) pozitif olduğundan norm dışına aynen çıkar:
+          \[ \bigl|H_1(s, t)\bigr| = \left((1 - s) + \frac{2s}{|\gamma(t)|}\right)|\gamma(t)| = (1 - s)|\gamma(t)| + 2s. \]
+          Bu değer \(|\gamma(t)| \in (1, 3)\) ve \(2 \in (1, 3)\) sayılarının konveks birleşimi olduğundan daima \((1, 3)\) aralığında kalır! Uç değerler: \(H_1(0, t) = \gamma(t)\) ve \(H_1(1, t) = 2\frac{\gamma(t)}{|\gamma(t)|} =: \tilde{\gamma}(t) \in 2\mathbb{S}^2\).</li>
         <li><strong>Aşama 2 (\(\mathbb{S}^2\) İpucu → Sabit Nokta \(-\mathbf{p}\)):</strong> \(\omega(t) := \frac{1}{2}\tilde{\gamma}(t) \in \mathbb{S}^2\) bir \(C^1\) eğridir. Föy ipucu gereği \(\omega\)'nın hiç uğramadığı bir \(\mathbf{p}_0 \in \mathbb{S}^2\) noktası vardır \(\implies \mathbf{p} := 2\mathbf{p}_0 \in 2\mathbb{S}^2\) noktası \(\tilde{\gamma}\)'nın dışındadır! Yani tüm \(t \in [0, 1]\) için \(\tilde{\gamma}(t) \neq \mathbf{p} = -(-\mathbf{p})\). Tıpkı B 6 Durum 1'deki gibi \((1 - s)\tilde{\gamma}(t) + s(-\mathbf{p}) \neq \mathbf{0}\) olur ve
           \[ H_2(s, t) := 2\,\frac{(1 - s)\tilde{\gamma}(t) - s\mathbf{p}}{\bigl|(1 - s)\tilde{\gamma}(t) - s\mathbf{p}\bigr|} \in 2\mathbb{S}^2 \subset H_3 \]
-          homotopisi \(\tilde{\gamma}\)'yı (\(s=0\)) sabit \(-\mathbf{p}\) noktasına (\(s=1\)) büzerek kapatır!</li>
+          homotopisi \(|H_2(s, t)| = 2 \in (1, 3)\) koşulunu koruyarak \(\tilde{\gamma}\)'yı (\(H_2(0, t) = 2\frac{\tilde{\gamma}(t)}{2} = \tilde{\gamma}(t)\)) sabit \(-\mathbf{p}\) noktasına (\(H_2(1, t) = 2\frac{-\mathbf{p}}{2} = -\mathbf{p}\)) büzerek kapatır!</li>
       </ol>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İki aşamalı homotopi (\(H_1\) ardından \(H_2\)) tamamen \(H_3\) içinde kalarak her kapalı \(C^1\) eğriyi tek noktaya büzmüş oldu — sınavda 3D küresel delik sorulursa bu 2 aşamalı kalıp tam puan garantisidir!</div>
     </div>
@@ -660,11 +674,16 @@ window.HM3_UK_SECTIONS['sec-huk-b4'] = String.raw`
     <div class="step-item" data-step-title="(b) Ω₁ (HAYIR ✗) ve Ω₂ (EVET ✓) Uygulaması">
       <ul>
         <li><strong>\(\Omega_1 = \mathbb{R}^2 \setminus \overline{B_1(\mathbf{0})}\) → HAYIR ✗:</strong> Tümleyen \(K = \overline{K_1} = \overline{B_1(\mathbf{0})}\) sınırlıdır (\(|\mathbf{x}| \le 1\)). (a) şıkkının karşıt tersi (Kontraposition) gereği \(\Omega_1\) <strong>einfach zusammenhängend DEĞİLDİR!</strong></li>
-        <li><strong>\(\Omega_2 = \mathbb{R}^2 \setminus \bigl(\overline{B_1(\mathbf{0})} \cup \{(x, y) : x \ge 1\}\bigr)\) → EVET ✓:</strong> Burada birim disk sağ yarı-düzlem \(\{x \ge 1\}\) ile birleşip sonsuza bağlandığı için tek bir sınırsız tümleyen oluşturur! Kesin kanıt (kutupsal koordinat büzülmesi): Her \((x, y) \in \Omega_2\) noktası \(r = \sqrt{x^2+y^2} > 1\) ve \(x = r\cos\varphi < 1 \iff \cos\varphi < \frac{1}{r}\) sağlar. Açıyı \(\varphi \in (0, 2\pi)\) seçersek her sabit \(r > 1\) için geçerli açı aralığı
+        <li><strong>\(\Omega_2 = \mathbb{R}^2 \setminus \bigl(\overline{B_1(\mathbf{0})} \cup \{(x, y) : x \ge 1\}\bigr)\) → EVET ✓:</strong> Burada birim disk sağ yarı-düzlem \(\{x \ge 1\}\) ile birleşip sonsuza bağlandığı için tek bir sınırsız tümleyen oluşturur! Kesin kanıt (2 aşamalı kutupsal büzülme): Her \((x, y) \in \Omega_2\) noktası \(r = \sqrt{x^2+y^2} > 1\) ve \(x = r\cos\varphi < 1 \iff \cos\varphi < \frac{1}{r}\) sağlar. Açıyı \(\varphi \in (0, 2\pi)\) seçersek her sabit \(r > 1\) için geçerli açı aralığı
           \[ \varphi \in \bigl(\arccos(1/r),\; 2\pi - \arccos(1/r)\bigr) \]
-          şeklinde \(\pi\) etrafında simetrik tek bir açık aralıktır! O hâlde herhangi bir kapalı eğri \(\gamma(t) = (r(t)\cos\varphi(t), r(t)\sin\varphi(t))^T \subset \Omega_2\) önce sabit \(r(t) > 1\) ile açısı \(\varphi(t) \to \pi\) yönünde büzülerek negatif \(x\)-eksenine \((-r(t), 0)\) taşınır, ardından \(r(t) \to 2\) ile sabit \((-2, 0)^T \in \Omega_2\) noktasına çekilir:
-          \[ H(s, t) = \Bigl(\bigl((1 - s)r(t) + 2s\bigr)\cos\bigl((1 - s)\varphi(t) + s\pi\bigr),\; \bigl((1 - s)r(t) + 2s\bigr)\sin\bigl((1 - s)\varphi(t) + s\pi\bigr)\Bigr)^T \in \Omega_2! \]
-          (Çünkü her \(s \in [0, 1]\) için \((1-s)r(t)+2s > 1\) ve yeni açı \((1-s)\varphi(t)+s\pi\), \(\pi\)'ye daha yakın olduğundan kosinüsü daha küçüktür: \(x < 1\) daima korunur!)</li>
+          şeklinde \(\pi\) etrafında simetrik tek bir açık aralıktır! O hâlde herhangi bir kapalı eğri \(\gamma(t) = (r(t)\cos\varphi(t), r(t)\sin\varphi(t))^T \subset \Omega_2\) iki güvenli aşamada sabit \((-2, 0)^T \in \Omega_2\) noktasına çekilir:
+          \[ \begin{aligned} H_1(s, t) &= \Bigl(r(t)\cos\bigl((1 - s)\varphi(t) + s\pi\bigr),\; r(t)\sin\bigl((1 - s)\varphi(t) + s\pi\bigr)\Bigr)^T \quad (s \in [0, 1]), \\ H_2(s, t) &= \Bigl(-\bigl((1 - s)r(t) + 2s\bigr),\; 0\Bigr)^T \quad (s \in [0, 1]). \end{aligned} \]
+          <em>Neden her iki aşama da kesinlikle \(\Omega_2\) içinde kalır?</em>
+          <ul>
+            <li><strong>Aşama 1 (\(H_1\)):</strong> Yarıçap \(r(t) > 1\) sabit kalır; açı \(\varphi_s(t) = (1 - s)\varphi(t) + s\pi\), \(\varphi(t)\) ile \(\pi\) arasındadır. \(\cos\) fonksiyonu \((0, \pi]\) üzerinde azalan, \([\pi, 2\pi)\) üzerinde artan olup \(\pi\)'de minimum \(-1\) aldığından \(\cos\varphi_s(t) \le \cos\varphi(t) < \frac{1}{r(t)} \implies x = r(t)\cos\varphi_s(t) < 1\)! Yani \(H_1(s, t) \in \Omega_2\) ve \(H_1(1, t) = (-r(t), 0)^T\) olur.</li>
+            <li><strong>Aşama 2 (\(H_2\)):</strong> Tüm eğri negatif \(x\)-ekseni üzerindedir; \(r_s(t) = (1-s)r(t) + 2s > 1\) olduğundan \(x = -r_s(t) < -1 < 1\) ve \(|H_2(s,t)| = r_s(t) > 1\), yani \(H_2(s, t) \in \Omega_2\) ve \(H_2(1, t) = (-2, 0)^T\) olur!</li>
+          </ul>
+        </li>
       </ul>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> (a) yalnızca tek yönlü bir gereklilik verdiğinden, \(\Omega_2\)'nin basit bağlantılı olduğunu iddia etmek yetmez; açık homotopi \(H(s,t)\) ile \(\Omega_2\)'de her döngünün büzüldüğünü tam ispatladık!</div>
     </div>
@@ -689,8 +708,12 @@ window.HM3_UK_SECTIONS['sec-huk-b4'] = String.raw`
       <p>\(\gamma_0\) elipsi yalnızca \((0,0)\)'ı sarar (çünkü \(x = 2\cos\theta \in [-2, 2]\), \((3,0)\)'a değmez); \(\gamma_1\) çemberi ise yalnızca \((3,0)\)'ı sarar (çünkü \(x = 3 + \cos\theta \in [2, 4]\), \((0,0)\)'ı dışarıda bırakır).</p>
       <p><strong>Kanıt:</strong> Orijin merkezli girdap alanını alalım: \(\mathbf{F}(x, y) = \frac{1}{x^2+y^2}(-y, x)^T\). \(\mathbf{F} \in C^1(\Omega_1)\) ve \(\operatorname{rot}\mathbf{F} = 0\)'dır.</p>
       <ul>
-        <li><strong>\(\gamma_0\) üzerinde:</strong> \(H_0(s, t) = ((2 - s)\cos\theta, \sin\theta)^T\) homotopisi \(x^2+y^2 \ge \cos^2\theta + \sin^2\theta = 1 > 0\) ve \(x \le 2 < 3\) sağladığından \(\gamma_0\)'ı \(\Omega_1\) içinde birim çembere büker \(\implies \oint_{\gamma_0}\mathbf{F}\cdot d\mathbf{x} = \oint_{S^1}\mathbf{F}\cdot d\mathbf{x} = 2\pi\).</li>
-        <li><strong>\(\gamma_1\) üzerinde:</strong> \(\gamma_1\)'in tamamı basit bağlantılı sağ yarı-düzlem \(\{x > 0\}\) içindedir; burada \(\mathbf{F} = \nabla\arctan(y/x)\) global potansiyele sahiptir \(\implies \oint_{\gamma_1}\mathbf{F}\cdot d\mathbf{x} = 0\).</li>
+        <li><strong>\(\gamma_0\) üzerinde:</strong> \(H_0(s, t) = \bigl((2 - s)\cos\theta,\; \sin\theta\bigr)^T\) homotopisinde \(s \in [0, 1] \implies 2 - s \in [1, 2]\) olduğundan:
+          \[ x^2 + y^2 = (2 - s)^2\cos^2\theta + \sin^2\theta \ge 1\cdot\cos^2\theta + \sin^2\theta = 1 > 0 \]
+          ve \(x = (2 - s)\cos\theta \le 2 < 3\) (dolayısıyla ne \((0,0)\)'a ne de \((3,0)\)'a değmez!). Böylece \(\gamma_0\), \(\Omega_1\) içinde birim çembere bükülür \(\implies \oint_{\gamma_0}\mathbf{F}\cdot d\mathbf{x} = \oint_{S^1}\mathbf{F}\cdot d\mathbf{x} = 2\pi\).</li>
+        <li><strong>\(\gamma_1\) üzerinde:</strong> \(\gamma_1\)'in tamamı basit bağlantılı sağ yarı-düzlem \(\{x > 0\}\) içindedir; burada \(\varphi(x, y) := \arctan(y/x)\) global potansiyeldir. Zincir kuralıyla kontrol:
+          \[ \begin{aligned} \partial_x\bigl(\arctan(y/x)\bigr) &= \frac{1}{1 + (y/x)^2}\cdot\left(-\frac{y}{x^2}\right) = \frac{x^2}{x^2 + y^2}\cdot\left(-\frac{y}{x^2}\right) = \frac{-y}{x^2 + y^2} = F_1, \\ \partial_y\bigl(\arctan(y/x)\bigr) &= \frac{1}{1 + (y/x)^2}\cdot\frac{1}{x} = \frac{x^2}{x^2 + y^2}\cdot\frac{1}{x} = \frac{x}{x^2 + y^2} = F_2. \end{aligned} \]
+          Dolayısıyla kapalı \(\gamma_1\) boyunca \(\oint_{\gamma_1}\mathbf{F}\cdot d\mathbf{x} = \varphi(\gamma_1(1)) - \varphi(\gamma_1(0)) = 0\).</li>
       </ul>
       <p>\(2\pi \neq 0\) olduğundan Satz 2.22 (Homotopieinvarianz) gereği \(\gamma_0\) ve \(\gamma_1\), \(\Omega_1\)'de <strong>homotopik değildir!</strong></p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İki delikten birinin etrafına koyduğumuz girdap alanı, \(\gamma_0\) için \(2\pi\), \(\gamma_1\) için \(0\) ölçtü — iki farklı integral değeri homotopiyi anında imkânsız kılar!</div>
@@ -749,7 +772,18 @@ window.HM3_UK_SECTIONS['sec-huk-b4'] = String.raw`
     <div class="step-item" data-step-title="Adım 3: Ω = ℝ² \ {(0, 1)} İçin Neden Geçersizdir (Hinfällig)?">
       <p>\(\Omega = \mathbb{R}^2 \setminus \{(0, 1)\}\) delikli olduğu için <strong>basit bağlantılı değildir</strong>! Somut karşı örnek: \((0, 1)\) merkezli girdap alanı</p>
       \[ \mathbf{F}(x, y) = \frac{1}{x^2 + (y - 1)^2}\begin{pmatrix} -(y - 1) \\ x \end{pmatrix} \]
-      <p>\(\Omega\)'da \(C^1\) ve \(\operatorname{rot}\mathbf{F} = 0\) sağlar. \((0, 0)\)'dan \((0, 2)\)'ye giden iki yarım çember alalım: sağdan dolaşan \(\gamma_R(t) = (\sin t, 1 - \cos t)^T\) (\(t \in [0, \pi]\)) için \(\int_{\gamma_R}\mathbf{F}\cdot d\mathbf{x} = +\pi\), soldan dolaşan \(\gamma_L(t) = (-\sin t, 1 - \cos t)^T\) (\(t \in [0, \pi]\)) için \(\int_{\gamma_L}\mathbf{F}\cdot d\mathbf{x} = -\pi\) çıkar! İki yol farklı sonuç (\(+\pi \neq -\pi\)) verdiği için \(\Phi(\mathbf{x})\) <strong>iyi tanımlı bile değildir</strong> — inşa Adım 1'de çöker!</p>
+      <p>\(\Omega\)'da \(C^1\) ve \(\operatorname{rot}\mathbf{F} = 0\) sağlar. \((0, 0)\)'dan \((0, 2)\)'ye giden iki yarım çember alalım ve her iki çizgi integralini açıkça hesaplayalım:</p>
+      <ul>
+        <li><strong>Sağdan dolaşan \(\gamma_R(t) = (\sin t,\; 1 - \cos t)^T\), \(t \in [0, \pi]\):</strong>
+          \(x = \sin t,\; y - 1 = -\cos t \implies x^2 + (y - 1)^2 = \sin^2 t + \cos^2 t = 1\), \(\dot{\gamma}_R(t) = (\cos t,\; \sin t)^T\) ve \(\mathbf{F}(\gamma_R(t)) = (\cos t,\; \sin t)^T\):
+          \[ \int_{\gamma_R} \mathbf{F}\cdot d\mathbf{x} = \int_0^\pi \begin{pmatrix} \cos t \\ \sin t \end{pmatrix}\cdot\begin{pmatrix} \cos t \\ \sin t \end{pmatrix} dt = \int_0^\pi (\cos^2 t + \sin^2 t)\,dt = \int_0^\pi 1\,dt = +\pi. \]
+        </li>
+        <li><strong>Soldan dolaşan \(\gamma_L(t) = (-\sin t,\; 1 - \cos t)^T\), \(t \in [0, \pi]\):</strong>
+          \(x = -\sin t,\; y - 1 = -\cos t \implies x^2 + (y - 1)^2 = 1\), \(\dot{\gamma}_L(t) = (-\cos t,\; \sin t)^T\) ve \(\mathbf{F}(\gamma_L(t)) = (\cos t,\; -\sin t)^T\):
+          \[ \int_{\gamma_L} \mathbf{F}\cdot d\mathbf{x} = \int_0^\pi \begin{pmatrix} \cos t \\ -\sin t \end{pmatrix}\cdot\begin{pmatrix} -\cos t \\ \sin t \end{pmatrix} dt = \int_0^\pi (-\cos^2 t - \sin^2 t)\,dt = \int_0^\pi (-1)\,dt = -\pi. \]
+        </li>
+      </ul>
+      <p>İki yol farklı sonuç (\(+\pi \neq -\pi\)) verdiği için \(\Phi(\mathbf{x})\) <strong>iyi tanımlı bile değildir</strong> — inşa Adım 1'de çöker!</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Yalnızca "basit bağlantılı değil" deyip bırakmadık; \((0,1)\)'in sağından ve solundan geçen iki somut yolun \(2\pi\) fark ürettiğini gösterdik!</div>
     </div>
   </div>
@@ -825,20 +859,24 @@ window.HM3_UK_SECTIONS['sec-huk-b4'] = String.raw`
 
   <div class="stepper">
     <div class="step-item" data-step-title="(a) Ω = ℝ² → EVET ✓ (Yatay Öteleme)">
-      \[ H(s, t) = (1 - s)\gamma_0(t) + s\gamma_1(t) = \begin{pmatrix} 2s + \cos(2\pi t) \\ \sin(2\pi t) \end{pmatrix}, \qquad (s, t) \in [0, 1]^2. \]
-      <p>Kontrol: \(H(0, t) = \gamma_0(t)\), \(H(1, t) = \gamma_1(t)\), \(H(s, 0) = (2s + 1, 0)^T = H(s, 1)\) ve \(\Omega = \mathbb{R}^2\)'de hiçbir delik yok! (<em>Dikkat:</em> Eğer \(\Omega = \mathbb{R}^2 \setminus \{\mathbf{0}\}\) olsaydı, \(s = \frac{1}{2}, t = \frac{1}{2}\)'de \(H(\frac{1}{2}, \frac{1}{2}) = (1 - 1, 0)^T = (0, 0)^T\) orijine çarpardı ve homotopik olmazlardı!)</p>
+      \[ \begin{aligned} H(s, t) &= (1 - s)\gamma_0(t) + s\gamma_1(t) \\ &= (1 - s)\begin{pmatrix} \cos(2\pi t) \\ \sin(2\pi t) \end{pmatrix} + s\begin{pmatrix} 2 + \cos(2\pi t) \\ \sin(2\pi t) \end{pmatrix} = \begin{pmatrix} 2s + \cos(2\pi t) \\ \sin(2\pi t) \end{pmatrix}, \qquad (s, t) \in [0, 1]^2. \end{aligned} \]
+      <p>Kontrol: \(H(0, t) = \gamma_0(t)\), \(H(1, t) = \gamma_1(t)\), \(H(s, 0) = (2s + 1, 0)^T = H(s, 1)\) ve \(\Omega = \mathbb{R}^2\)'de hiçbir delik yok! (<em>Dikkat:</em> Eğer \(\Omega = \mathbb{R}^2 \setminus \{\mathbf{0}\}\) olsaydı, \(s = \frac{1}{2}, t = \frac{1}{2}\)'de \(H(\frac{1}{2}, \frac{1}{2}) = (1 + \cos\pi, \sin\pi)^T = (0, 0)^T\) orijine çarpardı ve homotopik olmazlardı!)</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(\mathbb{R}^2\) konveks olduğundan iki kapalı eğri arasındaki doğrusal interpolasyon her zaman geçerli bir homotopidir.</div>
     </div>
     <div class="step-item" data-step-title="(b) Ω = ℝ² \ {0}, r = 1 → r = 2 → EVET ✓ (Radyal Büyütme)">
-      \[ H(s, t) = \begin{pmatrix} (1 + s)\cos(2\pi t) \\ (1 + s)\sin(2\pi t) \end{pmatrix}, \qquad (s, t) \in [0, 1]^2. \]
-      <p>Kontrol: \(H(0, t) = \gamma_0(t)\), \(H(1, t) = \gamma_1(t)\), \(H(s, 0) = (1 + s, 0)^T = H(s, 1)\) ve en kritik kontrol: \(|H(s, t)| = 1 + s \in [1, 2]\), yani orijine (\(\mathbf{0}\)) <strong>asla değmez</strong> \(\implies H(s, t) \in \mathbb{R}^2 \setminus \{\mathbf{0}\}\) ✓!</p>
+      \[ \begin{aligned} H(s, t) &= (1 - s)\gamma_0(t) + s\gamma_1(t) \\ &= (1 - s)\begin{pmatrix} \cos(2\pi t) \\ \sin(2\pi t) \end{pmatrix} + s\begin{pmatrix} 2\cos(2\pi t) \\ 2\sin(2\pi t) \end{pmatrix} = \begin{pmatrix} (1 + s)\cos(2\pi t) \\ (1 + s)\sin(2\pi t) \end{pmatrix}, \qquad (s, t) \in [0, 1]^2. \end{aligned} \]
+      <p>Kontrol: \(H(0, t) = \gamma_0(t)\), \(H(1, t) = \gamma_1(t)\), \(H(s, 0) = (1 + s, 0)^T = H(s, 1)\) ve en kritik kontrol: \(|H(s, t)| = \sqrt{(1+s)^2(\cos^2(2\pi t) + \sin^2(2\pi t))} = 1 + s \in [1, 2]\), yani orijine (\(\mathbf{0}\)) <strong>asla değmez</strong> \(\implies H(s, t) \in \mathbb{R}^2 \setminus \{\mathbf{0}\}\) ✓!</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İki çember de orijini aynı yönde (CCW) ve aynı sayıda (1 kez) sardığı için yarıçapı \(1\)'den \(2\)'ye şişirmek orijinden geçmeden deformasyonu tamamlar.</div>
     </div>
     <div class="step-item" data-step-title="(c) Ω = ℝ² \ {0}, CCW vs CW → HAYIR ✗ (Zıt Yön!)">
-      <p>\(\gamma_0\) birim çemberi saat yönünün tersine (CCW), \(\gamma_1\) ise saat yönünde (CW) döner! Orijin merkezli girdap alanı \(\mathbf{F}(x, y) = \frac{1}{x^2+y^2}(-y, x)^T\) (\(\operatorname{rot}\mathbf{F} = 0\) in \(\Omega\)) üzerinde iki integrali hesaplayalım:</p>
+      <p>\(\gamma_0\) birim çemberi saat yönünün tersine (CCW), \(\gamma_1\) ise saat yönünde (CW) döner! Orijin merkezli girdap alanı \(\mathbf{F}(x, y) = \frac{1}{x^2+y^2}(-y, x)^T\) (\(\operatorname{rot}\mathbf{F} = 0\) in \(\Omega\)) üzerinde iki integrali açıkça hesaplayalım (her iki çemberde de \(x^2 + y^2 = \cos^2(2\pi t) + \sin^2(2\pi t) = 1\)):</p>
       <ul>
-        <li>\(\gamma_0\): \(\dot{\gamma}_0(t) = 2\pi(-\sin 2\pi t, \cos 2\pi t)^T\), \(\mathbf{F}(\gamma_0(t)) = (-\sin 2\pi t, \cos 2\pi t)^T \implies \oint_{\gamma_0}\mathbf{F}\cdot d\mathbf{x} = \int_0^1 2\pi\,dt = +2\pi\).</li>
-        <li>\(\gamma_1\): \(\dot{\gamma}_1(t) = 2\pi(-\sin 2\pi t, -\cos 2\pi t)^T\), \(\mathbf{F}(\gamma_1(t)) = (+\sin 2\pi t, \cos 2\pi t)^T \implies \mathbf{F}(\gamma_1)\cdot\dot{\gamma}_1 = 2\pi(-\sin^2 2\pi t - \cos^2 2\pi t) = -2\pi \implies \oint_{\gamma_1}\mathbf{F}\cdot d\mathbf{x} = -2\pi\).</li>
+        <li><strong>\(\gamma_0\) (CCW):</strong> \(\dot{\gamma}_0(t) = 2\pi(-\sin 2\pi t, \cos 2\pi t)^T\), \(\mathbf{F}(\gamma_0(t)) = (-\sin 2\pi t, \cos 2\pi t)^T\):
+          \[ \oint_{\gamma_0}\mathbf{F}\cdot d\mathbf{x} = \int_0^1 2\pi\bigl((-\sin 2\pi t)^2 + (\cos 2\pi t)^2\bigr)\,dt = \int_0^1 2\pi\,dt = +2\pi. \]
+        </li>
+        <li><strong>\(\gamma_1\) (CW):</strong> \(\dot{\gamma}_1(t) = 2\pi(-\sin 2\pi t, -\cos 2\pi t)^T\), \(\mathbf{F}(\gamma_1(t)) = (-y, x)^T = (+\sin 2\pi t, \cos 2\pi t)^T\):
+          \[ \oint_{\gamma_1}\mathbf{F}\cdot d\mathbf{x} = \int_0^1 2\pi\bigl(\sin 2\pi t(-\sin 2\pi t) + \cos 2\pi t(-\cos 2\pi t)\bigr)\,dt = \int_0^1 (-2\pi)\,dt = -2\pi. \]
+        </li>
       </ul>
       <p>\(+2\pi \neq -2\pi\) olduğundan Satz 2.22 (Homotopieinvarianz) gereği \(\gamma_0\) ve \(\gamma_1\), \(\mathbb{R}^2 \setminus \{\mathbf{0}\}\)'da <strong>homotopik değildir!</strong></p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Delikli düzlemde bir çemberin dönüş yönünü (CCW → CW) ters çevirmek için onu düzleştirip orijinin içinden geçirmek gerekir — delik buna izin vermez!</div>
@@ -879,7 +917,9 @@ window.HM3_UK_SECTIONS['sec-huk-b4'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(x, y, z\) entegrasyon boyunca sabit sayılar olduğu için yalnızca \(t^2 \to \frac{1}{3}\) ve \(t \to \frac{1}{2}\) dönüşümü yaptık.</div>
     </div>
     <div class="step-item" data-step-title="(c) Tam Doğrulama: rot A = F (Her 3 Bileşen Eksiksiz!)">
-      <p>\(\operatorname{rot}\mathbf{A} = (\partial_y A_3 - \partial_z A_2,\; \partial_z A_1 - \partial_x A_3,\; \partial_x A_2 - \partial_y A_1)^T\) bileşenlerini tek tek hesaplayalım:</p>
+      <p>Önce parantezleri açarak \(A_1, A_2, A_3\)'ün kısmi türevlerini tek tek okuyalım:</p>
+      \[ \begin{aligned} A_1 &= \frac{1}{3}xy - \frac{2}{3}xz &&\implies \partial_y A_1 = \frac{1}{3}x, \qquad \partial_z A_1 = -\frac{2}{3}x, \\ A_2 &= -\frac{1}{3}x^2 - \frac{2}{3}yz - \frac{1}{3}z^2 - \frac{1}{2}z &&\implies \partial_x A_2 = -\frac{2}{3}x, \qquad \partial_z A_2 = -\frac{2}{3}y - \frac{2}{3}z - \frac{1}{2}, \\ A_3 &= \frac{2}{3}x^2 + \frac{2}{3}y^2 + \frac{1}{3}yz + \frac{1}{2}y &&\implies \partial_x A_3 = \frac{4}{3}x, \qquad \partial_y A_3 = \frac{4}{3}y + \frac{1}{3}z + \frac{1}{2}. \end{aligned} \]
+      <p>Şimdi \(\operatorname{rot}\mathbf{A} = (\partial_y A_3 - \partial_z A_2,\; \partial_z A_1 - \partial_x A_3,\; \partial_x A_2 - \partial_y A_1)^T\) bileşenlerini tek tek hesaplayalım:</p>
       <ul>
         <li><strong>1. bileşen \(\partial_y A_3 - \partial_z A_2\):</strong>
           \[ \left(\frac{4}{3}y + \frac{1}{3}z + \frac{1}{2}\right) - \left(-\frac{2}{3}y - \frac{2}{3}z - \frac{1}{2}\right) = \frac{4+2}{3}y + \frac{1+2}{3}z + \left(\frac{1}{2} + \frac{1}{2}\right) = 2y + z + 1 = F_1 \quad \checkmark \]</li>
@@ -932,9 +972,10 @@ window.HM3_UK_SECTIONS['sec-huk-b4'] = String.raw`
       <li>\(y\)-bileşeni: \(2(tx) - (ty)(tz) = 2tx - t^2 yz\).</li>
       <li>\(z\)-bileşeni: \((ty)(ty) - (-tx)(tx) = t^2(x^2 + y^2)\).</li>
     </ul>
-    <p>\(t \in [0, 1]\) integre edelim (\(\int t^2 = \frac{1}{3},\; \int t = \frac{1}{2}\)):</p>
-    \[ \mathbf{A}(x, y, z) = \begin{pmatrix} -\frac{1}{3}xz - y \\ x - \frac{1}{3}yz \\ \frac{1}{3}(x^2 + y^2) \end{pmatrix}. \]
-    <p><strong>c) Sağlama \(\operatorname{rot}\mathbf{A}\):</strong> \((\partial_y A_3 - \partial_z A_2) = \frac{2}{3}y - (-\frac{1}{3}y) = y = F_1\) ✓; \((\partial_z A_1 - \partial_x A_3) = -\frac{1}{3}x - \frac{2}{3}x = -x = F_2\) ✓; \((\partial_x A_2 - \partial_y A_1) = 1 - (-1) = 2 = F_3\) ✓!</p>
+    <p>\(t \in [0, 1]\) üzerinde integre edelim (\(\int_0^1 t^2\,dt = \frac{1}{3}\) ve \(\int_0^1 t\,dt = \frac{1}{2}\), dolayısıyla \(2\cdot\frac{1}{2} = 1\)):</p>
+    \[ \mathbf{A}(x, y, z) = \begin{pmatrix} -\frac{1}{3}xz - 2\cdot\frac{1}{2}y \\ 2\cdot\frac{1}{2}x - \frac{1}{3}yz \\ \frac{1}{3}(x^2 + y^2) \end{pmatrix} = \begin{pmatrix} -\frac{1}{3}xz - y \\ x - \frac{1}{3}yz \\ \frac{1}{3}(x^2 + y^2) \end{pmatrix}. \]
+    <p><strong>c) Sağlama \(\operatorname{rot}\mathbf{A}\):</strong></p>
+    \[ \begin{aligned} (\operatorname{rot}\mathbf{A})_1 &= \partial_y A_3 - \partial_z A_2 = \frac{2}{3}y - \left(-\frac{1}{3}y\right) = \frac{3}{3}y = y = F_1 \;\checkmark, \\ (\operatorname{rot}\mathbf{A})_2 &= \partial_z A_1 - \partial_x A_3 = \left(-\frac{1}{3}x\right) - \frac{2}{3}x = -\frac{3}{3}x = -x = F_2 \;\checkmark, \\ (\operatorname{rot}\mathbf{A})_3 &= \partial_x A_2 - \partial_y A_1 = 1 - (-1) = 2 = F_3 \;\checkmark! \end{aligned} \]
   </div>
 </div>
 

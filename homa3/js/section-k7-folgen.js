@@ -152,22 +152,30 @@ window.SECTIONS['sec-hm3-k7-konv'] = String.raw`
 
   <h3>Beispiel 7.2 — Klasik Karşı-Örnek: \(f_n(x) = x^n\) üzerinde \([0, 1]\) (Skript S. 53)</h3>
   <div class="stepper">
-    <div class="step-item" data-step-title="Adım 1: Noktasal Limit Fonksiyonu f(x)'i Bul">
-      <p>Her bir \(x \in [0, 1]\) sayısını sabit tutup \(n \to \infty\) limitini alalım:</p>
+    <div class="step-item" data-step-title="Adım 1: Noktasal Limit Fonksiyonu f(x)'i Vaka Vaka Bul">
+      <p>Her bir \(x \in [0, 1]\) sayısını sabit tutup \(n \to \infty\) limitini üç ayrı vakada açıkça hesaplayalım:</p>
       <ul>
-        <li>Eğer \(0 \le x < 1\) ise, \(1\)'den küçük pozitif bir sayının (veya \(0\)'ın) kuvvetleri hızla sıfıra gider: \(\lim_{n\to\infty} x^n = 0\).</li>
-        <li>Eğer \(x = 1\) ise, her \(n\in\mathbb{N}\) için \(1^n = 1\) olduğundan \(\lim_{n\to\infty} 1^n = 1\).</li>
+        <li><strong>Vaka 1 (\(x = 0\)):</strong> Her \(n \in \mathbb{N}\) için \(f_n(0) = 0^n = 0\), dolayısıyla \(\lim_{n\to\infty} 0^n = 0\).</li>
+        <li><strong>Vaka 2 (\(0 < x < 1\)):</strong> \(0 < x < 1 \implies \ln x < 0\) olduğundan \(x^n = e^{n\ln x}\) yazarız. \(n \to \infty\) iken \(n\ln x \to -\infty\) olur ve üstel fonksiyon sıfıra gider:
+          \[ \lim_{n\to\infty} x^n = \lim_{n\to\infty} e^{n\ln x} = 0. \]
+          <em>(Alternatif cebirsel yol: \(h := \frac{1}{x} - 1 > 0\) dersek \(x = \frac{1}{1+h}\) ve Bernoulli eşitsizliği \((1+h)^n \ge 1 + nh\) ile \(0 < x^n = \frac{1}{(1+h)^n} \le \frac{1}{1+nh} \xrightarrow{n\to\infty} 0\).)</em>
+        </li>
+        <li><strong>Vaka 3 (\(x = 1\)):</strong> Her \(n \in \mathbb{N}\) için \(f_n(1) = 1^n = 1\), dolayısıyla \(\lim_{n\to\infty} 1^n = 1\).</li>
       </ul>
       \[ f(x) = \lim_{n\to\infty} x^n = \begin{cases} 0, & 0 \le x < 1 \\ 1, & x = 1 \end{cases} \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Önce noktasal limit fonksiyonu \(f(x)\)'i eksiksiz belirledik; çünkü düzgün yakınsaklık testi mutlaka \(|f_n(x) - f(x)|\) farkının en büyük değerine bakarak yapılır.</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Önce noktasal limit fonksiyonu \(f(x)\)'i her \(x\) için boşluk bırakmadan belirledik; çünkü düzgün yakınsaklık testi mutlaka \(|f_n(x) - f(x)|\) farkının en büyük değerine bakarak yapılır.</div>
     </div>
     <div class="step-item" data-step-title="Adım 2: Supremum Hatasını Hesapla ve Düzgün Olmadığını Kanıtla">
-      <p>Şimdi her sabit \(n \in \mathbb{N}\) için \([0,1]\) aralığındaki en büyük sapmayı (\(\sup\)) bulalım. \(x=1\) noktasında \(|f_n(1)-f(1)| = |1-1| = 0\) iken, \(x \in [0, 1)\) bölgesinde \(|f_n(x)-f(x)| = |x^n - 0| = x^n\) olur:</p>
-      \[ \sup_{x\in[0,1]} |f_n(x) - f(x)| = \sup_{x\in[0,1)} x^n = \lim_{x\nearrow 1} x^n = 1. \]
-      <p>Örneğin her \(n\) için \(x_n := \left(\frac{1}{2}\right)^{1/n} \in (0, 1)\) noktasını seçsek bile \(|f_n(x_n) - f(x_n)| = x_n^n = \frac{1}{2}\) çıkar! Bu nedenle:</p>
+      <p>Şimdi her sabit \(n \in \mathbb{N}\) için hata fonksiyonu \(|f_n(x) - f(x)|\)'i iki parçada yazalım:</p>
+      \[ |f_n(x) - f(x)| = \begin{cases} |x^n - 0| = x^n, & 0 \le x < 1 \\ |1^n - 1| = |1 - 1| = 0, & x = 1 \end{cases}. \]
+      <p>\([0, 1)\) aralığında \(0 \le x^n < 1\) olduğundan \(1\) bir üst sınırdır; ayrıca \(x \mapsto x^n\) sürekli ve artan olduğundan \(x \nearrow 1\) iken \(x^n \to 1^n = 1\) değerine keyfi kadar yaklaşır:</p>
+      \[ \sup_{x\in[0,1]} |f_n(x) - f(x)| = \max\!\left(\sup_{x\in[0,1)} x^n,\; 0\right) = \lim_{x\nearrow 1} x^n = 1. \]
+      <p>Bunu tek bir somut dizi noktasıyla da anında görebiliriz: Her \(n \in \mathbb{N}\) için \(x_n := \left(\frac{1}{2}\right)^{1/n} \in (0, 1)\) seçersek:</p>
+      \[ |f_n(x_n) - f(x_n)| = |x_n^n - 0| = \left(\left(\frac{1}{2}\right)^{1/n}\right)^n = \left(\frac{1}{2}\right)^{n/n} = \frac{1}{2} \not\to 0. \]
+      <p>Dolayısıyla supremum limiti sıfır değildir:</p>
       \[ \lim_{n\to\infty} \sup_{x\in[0,1]} |f_n(x) - f(x)| = \lim_{n\to\infty} 1 = 1 \neq 0. \]
       <p>Sonuç: \(f_n(x) = x^n\) dizisi \([0, 1]\) aralığında <strong>noktasal yakınsar, ancak düzgün yakınsamaz!</strong></p>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sadece \(x=1\)'de hata \(0\) olsa da, \(x=1\)'in hemen solundaki noktalar \(1\)'e keyfi kadar yaklaşabildiği için supremum her \(n\) adımında \(1\) olarak sabit kaldı. (Not: Aralığı \([0, r]\) şeklinde \(0 < r < 1\) ile kırparsak \(\sup_{x\in[0,r]} |x^n - 0| = r^n \to 0\) olur ve <em>düzgün yakınsaklık sağlanır</em>!)</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sadece \(x=1\)'de hata \(0\) olsa da, \(x=1\)'in hemen solundaki noktalar \(1\)'e keyfi kadar yaklaşabildiği için supremum her \(n\) adımında \(1\) olarak sabit kaldı. (Not: Aralığı \(0 < r < 1\) ile \([0, r]\) olarak kırparsak tüm \(x \in [0,r]\) için \(0 \le x^n \le r^n\) olduğundan \(\sup_{x\in[0,r]} |x^n - 0| = r^n \to 0\) olur ve <em>düzgün yakınsaklık sağlanır</em>!)</div>
     </div>
   </div>
 </div>
@@ -194,24 +202,27 @@ window.SECTIONS['sec-hm3-k7-konv'] = String.raw`
 
   <div class="stepper">
     <div class="step-item" data-step-title="Adım 1 (⇒ Gereklilik): Düzgün Yakınsaksa Cauchy Koşulu Sağlanır">
-      <p>Diyelim ki \(f_n \to f\) düzgün yakınsıyor. Verilen bir \(\varepsilon > 0\) için öyle bir \(N(\varepsilon) \in \mathbb{N}\) vardır ki tüm \(k \ge N(\varepsilon)\) ve tüm \(x \in [a,b]\) için \(|f_k(x) - f(x)| < \frac{\varepsilon}{2}\) olur.</p>
-      <p>Şimdi \(f_m(x) - f_n(x)\) ifadesinin içine \(-f(x) + f(x)\) (sıfır ekleme hilesi) koyup <span class="de-term" data-tr="Üçgen eşitsizliği: |A + B| ≤ |A| + |B|.">Dreiecksungleichung</span> (üçgen eşitsizliği) uygulayalım:</p>
-      \[ |f_m(x) - f_n(x)| = |(f_m(x) - f(x)) + (f(x) - f_n(x))| \le |f_m(x) - f(x)| + |f_n(x) - f(x)|. \]
-      <p>Tüm \(m, n \ge N(\varepsilon)\) ve her \(x \in [a,b]\) için sağ taraf \(\frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon\)'dan küçük olduğundan \(\sup_{x\in[a,b]} |f_m(x) - f_n(x)| \le \varepsilon \to 0\) çıkar.</p>
+      <p>Diyelim ki \(f_n \to f\) düzgün yakınsıyor. Verilen herhangi bir \(\varepsilon > 0\) için \(\frac{\varepsilon}{2} > 0\) toleransına karşılık \(x\)'ten bağımsız öyle bir \(N(\varepsilon) \in \mathbb{N}\) vardır ki tüm \(k \ge N(\varepsilon)\) ve tüm \(x \in [a,b]\) için \(|f_k(x) - f(x)| < \frac{\varepsilon}{2}\) olur.</p>
+      <p>Şimdi \(m, n \ge N(\varepsilon)\) ve herhangi bir \(x \in [a,b]\) alalım. \(f_m(x) - f_n(x)\) ifadesinin içine \(-f(x) + f(x) = 0\) ekleyip <span class="de-term" data-tr="Üçgen eşitsizliği: |A + B| ≤ |A| + |B|.">Dreiecksungleichung</span> (üçgen eşitsizliği) ve \(|A - B| = |B - A|\) simetrisini adım adım uygulayalım:</p>
+      \[ \begin{aligned} |f_m(x) - f_n(x)| &= |f_m(x) - f(x) + f(x) - f_n(x)| && \text{(sıfır ekleme: } -f(x) + f(x) = 0\text{)} \\ &= \bigl|(f_m(x) - f(x)) + (f(x) - f_n(x))\bigr| \\ &\le |f_m(x) - f(x)| + |f(x) - f_n(x)| && \text{(üçgen eşitsizliği)} \\ &= |f_m(x) - f(x)| + |f_n(x) - f(x)| && \text{(}|f(x)-f_n(x)| = |-(f_n(x)-f(x))|\text{)} \\ &< \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon. \end{aligned} \]
+      <p>Sağdaki \(\varepsilon\) sayısı \(x\)'ten bağımsız bir üst sınır olduğundan, sol tarafın tüm \(x \in [a,b]\) üzerinden en küçük üst sınırını (supremumunu) aldığımızda keskin \(<\) işareti \(\le\) olur:</p>
+      \[ \sup_{x\in[a,b]} |f_m(x) - f_n(x)| \le \varepsilon \qquad \forall m, n \ge N(\varepsilon) \implies \lim_{m,n\to\infty}\sup_{x\in[a,b]} |f_m(x) - f_n(x)| = 0. \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İki terim de hedef \(f(x)\)'e en fazla \(\varepsilon/2\) uzaktaysa, birbirlerinden en fazla \(\varepsilon\) uzakta olabilirler; üstelik bu sınır \(x\)'ten bağımsız olduğu için supremum alındığında da korunur.</div>
     </div>
     <div class="step-item" data-step-title="Adım 2 (⇐ Yeterlilik): Noktasal Limit f(x)'i Kur">
-      <p>Ters yönde, \(\sup_{x\in[a,b]} |f_m(x) - f_n(x)| \to 0\) olduğunu varsayalım. Herhangi bir \(x \in [a,b]\) noktasını sabitleyelim. O zaman:</p>
-      \[ |f_m(x) - f_n(x)| \le \sup_{y\in[a,b]} |f_m(y) - f_n(y)| \to 0 \qquad (m, n \to \infty). \]
-      <p>Yani sabit \(x\) için \((f_n(x))_{n\in\mathbb{N}}\) bir sayı Cauchy dizisidir! \(\mathbb{R}\) ve \(\mathbb{C}\) tam (<em>vollständig</em>) olduğu için bu sayı dizisinin bir limiti vardır; bu limite \(f(x)\) adını verelim: \(f(x) := \lim_{m\to\infty} f_m(x)\). Böylece \(f_n \to f\) noktasal yakınsaklık elde edilir.</p>
+      <p>Ters yönde, \(\sup_{y\in[a,b]} |f_m(y) - f_n(y)| \to 0\) (\(m, n \to \infty\)) olduğunu varsayalım. Herhangi bir \(x \in [a,b]\) noktasını sabitleyelim. Supremum tanımı gereği her tekil noktanın hatası en büyük hatayı aşamaz:</p>
+      \[ 0 \le |f_m(x) - f_n(x)| \le \sup_{y\in[a,b]} |f_m(y) - f_n(y)| \xrightarrow{m,n\to\infty} 0. \]
+      <p>Sıkıştırma (sandviç) teoremiyle sabit \(x\) için \(|f_m(x) - f_n(x)| \to 0\), yani \((f_n(x))_{n\in\mathbb{N}}\) bir <strong>sayı Cauchy dizisidir</strong>! \(\mathbb{R}\) ve \(\mathbb{C}\) tam (<em>vollständig</em>) olduğu için bu sayı dizisinin tek bir limiti vardır; bu limite \(f(x)\) adını verelim: \(f(x) := \lim_{m\to\infty} f_m(x)\). Böylece her \(x\in[a,b]\) için \(f_n(x) \to f(x)\) noktasal yakınsaklık elde edilir.</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Elimizde henüz bir \(f\) fonksiyonu yoktu; önce her \(x\) noktasında sayı dizileri için Cauchy kriterini kullanarak aday limit fonksiyonu \(f(x)\)'i sıfırdan inşa ettik.</div>
     </div>
     <div class="step-item" data-step-title="Adım 3 (⇐ Yeterlilik): m → ∞ Limitiyle Düzgün Yakınsaklığı Tamamla">
-      <p>Varsayımımız gereği, verilen herhangi bir \(\varepsilon > 0\) için öyle bir \(N = N(\varepsilon) \in \mathbb{N}\) vardır ki:</p>
-      \[ |f_m(x) - f_n(x)| < \varepsilon \qquad \text{für alle } m \ge n \ge N(\varepsilon) \text{ und alle } x \in [a,b]. \]
-      <p>Şimdi \(n \ge N(\varepsilon)\) ve \(x \in [a,b]\)'yi sabit tutup sadece \(m \to \infty\) limitini alalım. Noktasal yakınsaklık \(f_m(x) \to f(x)\) ve mutlak değerin sürekliliği sayesinde (kesin \(<\) işareti limitte \(\le\) olur!):</p>
+      <p>Varsayımımız gereği, verilen herhangi bir \(\varepsilon > 0\) için \(x\)'ten bağımsız öyle bir \(N = N(\varepsilon) \in \mathbb{N}\) vardır ki:</p>
+      \[ |f_m(x) - f_n(x)| < \varepsilon \qquad \text{tüm } m \ge n \ge N(\varepsilon) \text{ ve tüm } x \in [a,b] \text{ için.} \]
+      <p>Şimdi \(n \ge N(\varepsilon)\) ve \(x \in [a,b]\)'yi sabit tutup sadece \(m \to \infty\) limitini alalım. Ters üçgen eşitsizliği \(\bigl||A| - |B|\bigr| \le |A - B|\) gereği:</p>
+      \[ \bigl||f_m(x) - f_n(x)| - |f(x) - f_n(x)|\bigr| \le \bigl|(f_m(x) - f_n(x)) - (f(x) - f_n(x))\bigr| = |f_m(x) - f(x)| \xrightarrow{m\to\infty} 0. \]
+      <p>Yani \(\lim_{m\to\infty} |f_m(x) - f_n(x)| = |f(x) - f_n(x)|\) eşittir; eşitsizlikte limit alındığında \(< \varepsilon\) ifadesi \(\le \varepsilon\) olur:</p>
       \[ |f(x) - f_n(x)| = \lim_{m\to\infty} |f_m(x) - f_n(x)| \le \varepsilon \qquad \forall n \ge N(\varepsilon),\; \forall x \in [a,b]. \]
-      <p>Sağdaki \(\varepsilon\) sınırı \(x\)'ten bağımsız olduğundan \(\sup_{x\in[a,b]} |f(x) - f_n(x)| \le \varepsilon\) olur. Yani \(f_n \to f\) düzgün yakınsar!</p>
+      <p>Sağdaki \(\varepsilon\) sınırı \(x\)'ten bağımsız olduğu için tüm \(x \in [a,b]\) üzerinden supremum aldığımızda \(\sup_{x\in[a,b]} |f(x) - f_n(x)| \le \varepsilon\) (\(\forall n \ge N(\varepsilon)\)) elde edilir — yani \(f_n \to f\) düzgün yakınsar!</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(m\)'yi sonsuza gönderirken \(N(\varepsilon)\) eşiği değişmedi ve \(x\)'e bağlı hâle gelmedi; böylece tek bir \(N(\varepsilon)\) tüm aralıkta \(|f(x)-f_n(x)| \le \varepsilon\) garantisi vermiş oldu.</div>
     </div>
   </div>
@@ -238,22 +249,23 @@ window.SECTIONS['sec-hm3-k7-konv'] = String.raw`
   </div>
 
   <div class="stepper">
-    <div class="step-item" data-step-title="Adım 1: Köprü İndeksi n₀ Seç (İlk ve Son ε/3)">
-      <p>Herhangi bir \(\varepsilon > 0\) verilmiş olsun. \(f_n \to f\) düzgün yakınsadığından, \(\frac{\varepsilon}{3} > 0\) toleransı için öyle bir tek \(n_0 \in \mathbb{N}\) indeksi vardır ki:</p>
-      \[ |f(z) - f_{n_0}(z)| < \frac{\varepsilon}{3} \qquad \forall z \in [a,b]. \]
-      <p>Bu eşitsizliği hem \(z = x\) hem de \(z = y\) için aynı anda kullanabileceğiz!</p>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Bütçemiz toplam \(\varepsilon\); üçgen eşitsizliğiyle 3 parça toplayacağımız için her parçaya \(\varepsilon/3\) bütçe ayırıyoruz. Düzgün yakınsaklık sayesinde tek bir \(n_0\) tüm \(x, y \in [a,b]\) için aynı anda geçerlidir!</div>
+    <div class="step-item" data-step-title="Adım 1: Köprü İndeksi N = n₀ Seç (İlk ve Son ε/3)">
+      <p>Herhangi bir \(x_0 \in [a,b]\) noktasında sürekliliği (hatta keyfi iki \(x, y \in [a,b]\) için düzgün sürekliliği) kanıtlamak üzere keyfi bir \(\varepsilon > 0\) verilsin. \(f_n \to f\) düzgün yakınsadığından, \(\frac{\varepsilon}{3} > 0\) toleransı için \(z\)'den bağımsız tek bir \(N \in \mathbb{N}\) (Skript gösterimiyle \(n_0\)) vardır ki:</p>
+      \[ |f(z) - f_N(z)| < \frac{\varepsilon}{3} \qquad \forall z \in [a,b]. \]
+      <p>Özellikle \(z = x\) ve \(z = x_0\) seçtiğimizde <strong>aynı \(N\) indeksi</strong> için her iki eşitsizlik birden geçerlidir:</p>
+      \[ |f(x) - f_N(x)| < \frac{\varepsilon}{3} \qquad \text{ve} \qquad |f_N(x_0) - f(x_0)| = |f(x_0) - f_N(x_0)| < \frac{\varepsilon}{3}. \]
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Bütçemiz toplam \(\varepsilon\); üçgen eşitsizliğiyle 3 parça toplayacağımız için her parçaya \(\varepsilon/3\) bütçe ayırıyoruz. Düzgün yakınsaklık sayesinde tek bir \(N\) hem \(x\) hem \(x_0\) için aynı anda geçerlidir!</div>
     </div>
-    <div class="step-item" data-step-title="Adım 2: Sabit f(n₀)'ın Sürekliliğini Kullan (Ortadaki ε/3)">
-      <p>Artık \(n_0\) sabit bir doğal sayıdır ve \(f_{n_0} : [a,b] \to \mathbb{C}\) sürekli bir fonksiyondur. Sürekliliğin tanımı gereği (hatta \([a,b]\) kompakt olduğu için düzgün süreklilikle) öyle bir \(\delta > 0\) vardır ki:</p>
-      \[ |x - y| < \delta \implies |f_{n_0}(x) - f_{n_0}(y)| < \frac{\varepsilon}{3}. \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Limit fonksiyonu \(f\)'nin sürekli olduğunu henüz bilmiyoruz; ama \(f_{n_0}\)'ın sürekli olduğunu biliyoruz! \(x\) ile \(y\) arasındaki mesafeyi kontrol eden \(\delta\)'yı \(f_{n_0}\) üzerinden elde ediyoruz.</div>
+    <div class="step-item" data-step-title="Adım 2: Sabit f_N Fonksiyonunun Sürekliliğini Kullan (Ortadaki ε/3)">
+      <p>Artık \(N\) sabit bir doğal sayıdır ve \(f_N : [a,b] \to \mathbb{C}\) sürekli bir fonksiyondur. \(f_N\)'nin \(x_0\) noktasında sürekli olması (hatta \([a,b]\) kompakt olduğu için düzgün sürekli olması) gereği öyle bir \(\delta > 0\) vardır ki tüm \(x \in [a,b]\) için:</p>
+      \[ |x - x_0| < \delta \implies |f_N(x) - f_N(x_0)| < \frac{\varepsilon}{3}. \]
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Limit fonksiyonu \(f\)'nin sürekli olduğunu henüz bilmiyoruz; ama \(f_N\)'nin sürekli olduğunu biliyoruz! \(x\) ile \(x_0\) arasındaki mesafeyi kontrol eden \(\delta\)'yı \(f_N\) üzerinden elde ediyoruz.</div>
     </div>
-    <div class="step-item" data-step-title="Adım 3: Üçgen Eşitsizliğiyle Üç Parçayı Birleştir (ε/3 + ε/3 + ε/3 = ε)">
-      <p>\(|x - y| < \delta\) sağlayan herhangi iki \(x, y \in [a,b]\) için \(f(x) - f(y)\) ifadesine \(-f_{n_0}(x) + f_{n_0}(x) - f_{n_0}(y) + f_{n_0}(y)\) ekleyip çıkararak üçgen eşitsizliğini uygulayalım:</p>
-      \[ \begin{aligned} |f(x) - f(y)| &= \bigl|(f(x) - f_{n_0}(x)) + (f_{n_0}(x) - f_{n_0}(y)) + (f_{n_0}(y) - f(y))\bigr| \\ &\le \underbrace{|f(x) - f_{n_0}(x)|}_{<\,\varepsilon/3} + \underbrace{|f_{n_0}(x) - f_{n_0}(y)|}_{<\,\varepsilon/3} + \underbrace{|f_{n_0}(y) - f(y)|}_{<\,\varepsilon/3} < \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \varepsilon. \end{aligned} \]
-      <p>Dolayısıyla \(f\), \([a,b]\) aralığında süreklidir!</p>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(f(x)\)'ten \(f(y)\)'ye doğrudan geçmek yerine \(f(x) \to f_{n_0}(x) \to f_{n_0}(y) \to f(y)\) üç adımlı köprüsünü kurduk. Her üç adım \(\varepsilon/3\)'ten küçük olduğu için toplam hata \(\varepsilon\)'un altında kaldı.</div>
+    <div class="step-item" data-step-title="Adım 3: f_N(x) ve f_N(x₀) Ekleyip Çıkararak Üçgen Eşitsizliğini Uygula">
+      <p>\(|x - x_0| < \delta\) sağlayan herhangi bir \(x \in [a,b]\) için \(f(x) - f(x_0)\) farkının içine önce \(-f_N(x) + f_N(x) = 0\), ardından \(-f_N(x_0) + f_N(x_0) = 0\) ekleyip çıkararak üçlü gruba ayıralım ve üçgen eşitsizliğini (\(|A+B+C| \le |A|+|B|+|C|\)) uygulayalım:</p>
+      \[ \begin{aligned} |f(x) - f(x_0)| &= \bigl|f(x) - f_N(x) + f_N(x) - f_N(x_0) + f_N(x_0) - f(x_0)\bigr| && \text{(çift sıfır ekleme)} \\ &= \bigl|\bigl(f(x) - f_N(x)\bigr) + \bigl(f_N(x) - f_N(x_0)\bigr) + \bigl(f_N(x_0) - f(x_0)\bigr)\bigr| && \text{(3 parçaya gruplama)} \\ &\le |f(x) - f_N(x)| + |f_N(x) - f_N(x_0)| + |f_N(x_0) - f(x_0)| && \text{(üçgen eşitsizliği)} \\ &= \underbrace{|f(x) - f_N(x)|}_{<\,\varepsilon/3\text{ (Adım 1)}} + \underbrace{|f_N(x) - f_N(x_0)|}_{<\,\varepsilon/3\text{ (Adım 2)}} + \underbrace{|f(x_0) - f_N(x_0)|}_{<\,\varepsilon/3\text{ (Adım 1)}} \\ &< \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \varepsilon. \end{aligned} \]
+      <p>Bu \(x_0 \in [a,b]\) her nokta için geçerli olduğundan (ve \(x_0\) yerine keyfi \(y \in [a,b]\) yazılırsa aynı \(\delta\) çalıştığından) \(f\), \([a,b]\) aralığında süreklidir!</p>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(f(x)\)'ten \(f(x_0)\)'a doğrudan geçmek yerine \(f(x) \to f_N(x) \to f_N(x_0) \to f(x_0)\) üç adımlı köprüsünü kurduk. Son terimde \(|f_N(x_0) - f(x_0)| = |f(x_0) - f_N(x_0)|\) simetrisini kullandık ve üç \(\varepsilon/3\) bütçesi tam olarak \(\varepsilon\) verdi.</div>
     </div>
   </div>
 
@@ -281,9 +293,9 @@ window.SECTIONS['sec-hm3-k7-konv'] = String.raw`
     <h4>Satz 7.6 — <span class="de-term" data-tr="Limit ve integralin yer değiştirebilmesi: Düzgün yakınsaklık varsa limit integralin içine girebilir.">Vertauschbarkeit von Limes und Integral</span> (Skript S. 54–55)</h4>
     <p>\((f_n)_{n\in\mathbb{N}}\), \([a,b]\) üzerinde sürekli fonksiyonların bir dizisi ve \(f_n \to f\) \([a,b]\)'de <strong>düzgün</strong> yakınsak olsun. O hâlde:</p>
     \[ \lim_{n\to\infty} \int_a^b f_n(x)\,dx = \int_a^b \left(\lim_{n\to\infty} f_n(x)\right) dx = \int_a^b f(x)\,dx. \]
-    <p><strong>İspat (3 satırda eksiksiz):</strong> Önce Satz 7.4 (limit fonksiyonunun sürekliliği: sürekli \(f_n \to f\) düzgün yakınsarsa \(f\) de süreklidir) gereği \(f\) süreklidir, dolayısıyla \(\int_a^b f(x)\,dx\) mevcuttur. Verilen her \(\varepsilon > 0\) için düzgün yakınsaklıktan öyle bir \(N(\varepsilon)\) vardır ki tüm \(n \ge N(\varepsilon)\) ve tüm \(x\in[a,b]\) için \(|f(x) - f_n(x)| \le \varepsilon\) olur. İntegralin doğrusallığı ve üçgen eşitsizliği (\(\left|\int g\right| \le \int |g|\)) ile:</p>
-    \[ \left|\int_a^b f(x)\,dx - \int_a^b f_n(x)\,dx\right| = \left|\int_a^b \bigl(f(x) - f_n(x)\bigr)\,dx\right| \le \int_a^b |f(x) - f_n(x)|\,dx \le \int_a^b \varepsilon\,dx = (b - a)\,\varepsilon. \]
-    <p>\(b - a\) sabit sonlu bir sayı olduğundan \(\varepsilon \to 0\) iken \((b-a)\varepsilon \to 0\) olur ve ispat tamamlanır!</p>
+    <p><strong>İspat (Adım Adım Eksiksiz):</strong> Önce Satz 7.4 (limit fonksiyonunun sürekliliği: sürekli \(f_n \to f\) düzgün yakınsarsa \(f\) de süreklidir) gereği \(f\) süreklidir, dolayısıyla \(\int_a^b f(x)\,dx\) mevcuttur. Şimdi \(d_n := \sup_{t\in[a,b]} |f_n(t) - f(t)|\) diyelim. Her \(x \in [a,b]\) için \(|f_n(x) - f(x)| \le d_n\) olduğundan, integralin doğrusallığını ve üçgen eşitsizliğini (\(\left|\int_a^b g\right| \le \int_a^b |g|\)) adım adım uygulayalım:</p>
+    \[ \begin{aligned} \left|\int_a^b f_n(x)\,dx - \int_a^b f(x)\,dx\right| &= \left|\int_a^b \bigl(f_n(x) - f(x)\bigr)\,dx\right| && \text{(integralin doğrusallığı)} \\ &\le \int_a^b |f_n(x) - f(x)|\,dx && \text{(integral üçgen eşitsizliği)} \\ &\le \int_a^b \left(\sup_{t\in[a,b]} |f_n(t) - f(t)|\right) dx && \text{(her } x \text{ için } |f_n(x)-f(x)| \le d_n\text{)} \\ &= \left(\sup_{t\in[a,b]} |f_n(t) - f(t)|\right) \cdot \int_a^b 1\,dx && \text{(supremum } x\text{'ten bağımsız sabit!)} \\ &= (b - a)\,\sup_{t\in[a,b]} |f_n(t) - f(t)|. && \left(\int_a^b 1\,dx = [x]_a^b = b - a\right) \end{aligned} \]
+    <p>\(b - a\) sabit sonlu bir sayı ve düzgün yakınsaklık gereği \(\lim_{n\to\infty} \sup_{t\in[a,b]} |f_n(t) - f(t)| = 0\) olduğundan (her \(\varepsilon > 0\) için \(n \ge N(\varepsilon)\) iken sağ taraf \(\le (b-a)\varepsilon\)), sol taraf da \(0\)'a gider: \(\lim_{n\to\infty}\int_a^b f_n(x)\,dx = \int_a^b f(x)\,dx\)!</p>
   </div>
 
   <div class="formula-card">
@@ -297,10 +309,15 @@ window.SECTIONS['sec-hm3-k7-konv'] = String.raw`
     <p>\([0, 1]\) aralığında pürüzsüz \(f_n(x) = 2n^2 x\,e^{-n^2 x^2}\) dizisini inceleyelim:</p>
     <ul>
       <li><strong>Noktasal Limit:</strong> \(x=0\) için \(f_n(0) = 0 \to 0\). Her sabit \(x \in (0, 1]\) için \(t = n^2 x^2 \to \infty\) dersek \(f_n(x) = \frac{2}{x} \cdot \frac{t}{e^t} \to 0\) (üstel büyüme polinoma baskın gelir). Yani limit fonksiyonu her yerde \(f(x) \equiv 0\) ve <strong>süreklidir</strong>! Dolayısıyla \(\int_0^1 f(x)\,dx = 0\).</li>
-      <li><strong>İntegrallerin Limiti:</strong> \(u = n^2 x^2 \implies du = 2n^2 x\,dx\) değişken değiştirmesiyle:
-        \[ \int_0^1 2n^2 x\,e^{-n^2 x^2}\,dx = \Bigl[-e^{-n^2 x^2}\Bigr]_{x=0}^{x=1} = -e^{-n^2} - (-e^0) = 1 - e^{-n^2} \xrightarrow{n\to\infty} 1 \neq 0! \]
+      <li><strong>İntegrallerin Limiti:</strong> \(u = n^2 x^2 \implies \frac{du}{dx} = 2n^2 x \implies du = 2n^2 x\,dx\) değişken değiştirmesini sınırlarla birlikte (\(x=0 \implies u=0\), \(x=1 \implies u=n^2\)) adım adım uygulayalım:
+        \[ \begin{aligned} \int_0^1 2n^2 x\,e^{-n^2 x^2}\,dx &= \int_0^{n^2} e^{-u}\,du = \Bigl[-e^{-u}\Bigr]_{u=0}^{u=n^2} \\ &= \bigl(-e^{-n^2}\bigr) - \bigl(-e^0\bigr) = 1 - e^{-n^2} \xrightarrow{n\to\infty} 1 - 0 = 1 \neq 0! \end{aligned} \]
       </li>
-      <li><strong>Neden Bozuldu?</strong> \(f_n\)'in tepe noktası \(x_n = \frac{1}{\sqrt{2}\,n}\) noktasında \(f_n(x_n) = \sqrt{2}\,n\,e^{-1/2} \to \infty\) değerine fırlar! Kambur daralırken boyu uzadığı için altındaki alan \(1\) olarak kalır; yakınsaklık düzgün değildir!</li>
+      <li><strong>Neden Bozuldu? (Tepe Noktasını Türevle Bulalım):</strong> Çarpım kuralıyla \(x\)'e göre türev alalım:
+        \[ \begin{aligned} f_n'(x) &= 2n^2 \cdot e^{-n^2 x^2} + 2n^2 x \cdot (-2n^2 x)\,e^{-n^2 x^2} \\ &= 2n^2\bigl(1 - 2n^2 x^2\bigr)\,e^{-n^2 x^2}. \end{aligned} \]
+        \(2n^2 e^{-n^2 x^2} > 0\) olduğundan \(f_n'(x) = 0 \iff 1 - 2n^2 x^2 = 0 \iff x^2 = \frac{1}{2n^2} \iff x_n = \frac{1}{\sqrt{2}\,n} \in (0, 1]\). Bu tepe noktasını \(f_n(x)\)'te yerine koyunca:
+        \[ \sup_{x\in[0,1]} |f_n(x) - 0| = f_n\!\left(\frac{1}{\sqrt{2}\,n}\right) = 2n^2 \cdot \frac{1}{\sqrt{2}\,n} \cdot e^{-n^2 \cdot \frac{1}{2n^2}} = \sqrt{2}\,n\,e^{-1/2} \xrightarrow{n\to\infty} \infty! \]
+        Kambur daralırken boyu sınırsız uzadığı için altındaki alan \(1\) olarak kalır; yakınsaklık kesinlikle düzgün değildir!
+      </li>
     </ul>
   </div>
 
@@ -365,20 +382,21 @@ window.SECTIONS['sec-hm3-k7-konv'] = String.raw`
       \[ f_n(x) = f_n(a) + \int_a^x f_n'(y)\,dy. \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Türev için doğrudan limit teoremimiz yok; ama integral için Satz 7.6 (limit ve integralin yer değiştirmesi: \([a,b]\)'de sürekli \(f_n \to f\) düzgün yakınsaksa \(\lim_{n\to\infty}\int_a^b f_n\,dx = \int_a^b f\,dx\)) elimizde! Bu yüzden \(f_n\)'yi \(f_n'\)'nün integrali olarak yazıp problemi bildiğimiz integral teoremine indirgedik.</div>
     </div>
-    <div class="step-item" data-step-title="Adım 2: fₙ Dizisinin Kendisinin de Düzgün Yakınsadığını Göster">
-      <p>Herhangi \(m, n \in \mathbb{N}\) için \(f_n(x) - f_m(x)\) farkını yazıp üçgen eşitsizliği ve integralin monotonluk özelliğini (\(x \le b\) ve \(|f_n'(y)-f_m'(y)| \ge 0\)) kullanalım:</p>
-      \[ \begin{aligned} |f_n(x) - f_m(x)| &= \left|\bigl(f_n(a) - f_m(a)\bigr) + \int_a^x \bigl(f_n'(y) - f_m'(y)\bigr)\,dy\right| \\ &\le |f_n(a) - f_m(a)| + \int_a^x |f_n'(y) - f_m'(y)|\,dy \\ &\le |f_n(a) - f_m(a)| + \int_a^b |f_n'(y) - f_m'(y)|\,dy. \end{aligned} \]
-      <p>Sağ taraf artık \(x\)'ten bağımsız olduğundan sol tarafın supremumunu alabiliriz:</p>
-      \[ \sup_{x\in[a,b]} |f_n(x) - f_m(x)| \le |f_n(a) - f_m(a)| + (b - a)\sup_{y\in[a,b]} |f_n'(y) - f_m'(y)|. \]
-      <p>\(m, n \to \infty\) iken: \(f_n(a)\) yakınsadığı için \(|f_n(a)-f_m(a)| \to 0\); \((f_n')\) düzgün yakınsadığı için Lemma 7.3 (düzgün yakınsaklık için Cauchy kriteri: \(\sup_{x\in[a,b]}|f_m(x)-f_n(x)| \to 0\) (\(m,n\to\infty\))) gereği \(\sup_{y\in[a,b]} |f_n'(y)-f_m'(y)| \to 0\). Dolayısıyla sol taraf sıfıra gider ve Lemma 7.3 gereği \(f_n \to f\) <strong>düzgün</strong> yakınsar!</p>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sadece \(f_n\)'nin noktasal (hatta tek noktada) yakınsaması ile \(f_n'\)'nün düzgün yakınsamasının birleşimi, \(f_n\)'nin de otomatik olarak düzgün Cauchy dizisi olmasını zorladı.</div>
+    <div class="step-item" data-step-title="Adım 2: fₙ Dizisinin Kendisinin de Düzgün Cauchy Olduğunu Göster">
+      <p>Herhangi \(m, n \in \mathbb{N}\) ve herhangi \(x \in [a,b]\) için Adım 1'deki 1. Temel Teorem eşitliğini \(f_n\) ve \(f_m\) için yazıp taraf tarafa çıkaralım; ardından üçgen eşitsizliği, integral üçgen eşitsizliği ve \(x \le b\) monotonluğunu adım adım uygulayalım:</p>
+      \[ \begin{aligned} |f_n(x) - f_m(x)| &= \left|\left(f_n(a) + \int_a^x f_n'(y)\,dy\right) - \left(f_m(a) + \int_a^x f_m'(y)\,dy\right)\right| \\ &= \left|\bigl(f_n(a) - f_m(a)\bigr) + \int_a^x \bigl(f_n'(y) - f_m'(y)\bigr)\,dy\right| && \text{(integralin doğrusallığı)} \\ &\le |f_n(a) - f_m(a)| + \left|\int_a^x \bigl(f_n'(y) - f_m'(y)\bigr)\,dy\right| && \text{(üçgen eşitsizliği)} \\ &\le |f_n(a) - f_m(a)| + \int_a^x |f_n'(y) - f_m'(y)|\,dy && \text{(integral üçgen eşitsizliği)} \\ &\le |f_n(a) - f_m(a)| + \int_a^b |f_n'(y) - f_m'(y)|\,dy && \text{(} x \le b \text{ ve integrand } \ge 0\text{)} \\ &\le |f_n(a) - f_m(a)| + \int_a^b \left(\sup_{t\in[a,b]} |f_n'(t) - f_m'(t)|\right) dy && \text{(her } y \text{ için } \le \sup_t\text{)} \\ &= |f_n(a) - f_m(a)| + (b - a)\sup_{t\in[a,b]} |f_n'(t) - f_m'(t)|. && \left(\int_a^b 1\,dy = b - a\right) \end{aligned} \]
+      <p>Sağ taraf artık \(x\)'ten bağımsız olduğundan sol tarafın tüm \(x \in [a,b]\) üzerinden supremumunu alabiliriz:</p>
+      \[ \sup_{x\in[a,b]} |f_n(x) - f_m(x)| \le |f_n(a) - f_m(a)| + (b - a)\sup_{t\in[a,b]} |f_n'(t) - f_m'(t)|. \]
+      <p>\(m, n \to \infty\) iken: \(f_n(a)\) sayı dizisi yakınsadığı için Cauchy'dir, yani \(|f_n(a)-f_m(a)| \to 0\); \((f_n')\) düzgün yakınsadığı için Lemma 7.3 (düzgün yakınsaklık için Cauchy kriteri: \(\sup_{x\in[a,b]}|f_m(x)-f_n(x)| \to 0\) (\(m,n\to\infty\))) gereği \(\sup_{t\in[a,b]} |f_n'(t)-f_m'(t)| \to 0\). Dolayısıyla sağ taraf \(0 + (b-a)\cdot 0 = 0\)'a gider ve Lemma 7.3 gereği \((f_n)\) dizisi de \(f\)'ye <strong>düzgün</strong> yakınsar!</p>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sadece \(f_n\)'nin noktasal (hatta tek bir \(x=a\) noktasında) yakınsaması ile \(f_n'\)'nün düzgün yakınsamasının birleşimi, \(f_n\)'nin de otomatik olarak düzgün Cauchy dizisi olmasını zorladı.</div>
     </div>
-    <div class="step-item" data-step-title="Adım 3: İntegralde Limit Al ve 1. Temel Teoremle Türeve Dön">
-      <p>\((f_n')\) sürekli fonksiyonların düzgün yakınsak dizisi olduğuna göre, düzgün limitine \(f^* := \lim_{n\to\infty} f_n'\) diyelim. Satz 7.4 (limit fonksiyonunun sürekliliği: sürekli \(f_n \to f\) düzgün yakınsarsa \(f\) de süreklidir) gereği \(f^*\) süreklidir!</p>
-      <p>Şimdi Adım 1'deki \(f_n(x) = f_n(a) + \int_a^x f_n'(y)\,dy\) eşitliğinde \(n \to \infty\) limitini alalım. Sağdaki integralde \(f_n' \to f^*\) düzgün yakınsadığından Satz 7.6 (limit ve integralin yer değiştirmesi: \([a,b]\)'de sürekli \(f_n \to f\) düzgün yakınsaksa \(\lim_{n\to\infty}\int_a^b f_n\,dx = \int_a^b f\,dx\)) ile limiti integralin içine sokabiliriz:</p>
-      \[ f(x) = f(a) + \int_a^x f^*(y)\,dy \qquad \forall x \in [a,b]. \]
-      <p>İntegrand \(f^*\) sürekli olduğu için 1. Temel Teorem (HSDIR) bize doğrudan şu sonucu verir: \(f\) fonksiyonu \([a,b]\)'de sürekli türevlenebilirdir ve</p>
-      \[ \boxed{f'(x) = f^*(x) = \lim_{n\to\infty} f_n'(x).} \]
+    <div class="step-item" data-step-title="Adım 3: İntegralde Limit Al (Satz 7.6 — limit–integral takası: [a,b]'de fₙ → f düzgün yakınsaksa lim ∫_a^b fₙ dx = ∫_a^b f dx) ve 1. Temel Teoremle Türeve Dön">
+      <p>\((f_n')\) sürekli fonksiyonların düzgün yakınsak dizisi olduğuna göre, düzgün limitine \(f^* := \lim_{n\to\infty} f_n'\) diyelim. Satz 7.4 (limit fonksiyonunun sürekliliği: sürekli \(f_n \to f\) düzgün yakınsarsa \(f\) de süreklidir) gereği \(f^*\) fonksiyonu \([a,b]\) üzerinde süreklidir!</p>
+      <p>Şimdi herhangi bir sabit \(x \in [a,b]\) için Adım 1'deki \(f_n(x) = f_n(a) + \int_a^x f_n'(y)\,dy\) eşitliğinde \(n \to \infty\) limitini adım adım alalım. \(f_n' \to f^*\) tüm \([a,b]\)'de (dolayısıyla alt aralık \([a,x]\)'te de) düzgün yakınsadığından Satz 7.6 (limit ve integralin yer değiştirmesi: \([a,b]\)'de sürekli \(f_n \to f\) düzgün yakınsaksa \(\lim_{n\to\infty}\int_a^b f_n\,dx = \int_a^b f\,dx\)) ile limiti integralin içine sokabiliriz:</p>
+      \[ \begin{aligned} f(x) &= \lim_{n\to\infty} f_n(x) \\ &= \lim_{n\to\infty} \left(f_n(a) + \int_a^x f_n'(y)\,dy\right) && \text{(Adım 1: HSDIR)} \\ &= \lim_{n\to\infty} f_n(a) + \lim_{n\to\infty} \int_a^x f_n'(y)\,dy && \text{(limit toplam kuralı)} \\ &= f(a) + \int_a^x \left(\lim_{n\to\infty} f_n'(y)\right) dy && \text{(Satz 7.6: } f_n' \to f^* \text{ düzgün!)} \\ &= f(a) + \int_a^x f^*(y)\,dy \qquad \forall x \in [a,b]. \end{aligned} \]
+      <p>İntegrand \(f^*\) sürekli olduğu için, 1. Temel Teorem (HSDIR) bize \(x \mapsto f(a) + \int_a^x f^*(y)\,dy\) fonksiyonunun \([a,b]\)'de türevlenebilir olduğunu ve türevinin integranda eşit olduğunu doğrudan verir:</p>
+      \[ \boxed{f'(x) = \frac{d}{dx}\left(f(a) + \int_a^x f^*(y)\,dy\right) = 0 + f^*(x) = \lim_{n\to\infty} f_n'(x).} \]
+      <p>\(f' = f^*\) sürekli olduğu için \(f\) de \([a,b]\) üzerinde sürekli türevlenebilirdir (\(f \in C^1([a,b])\))!</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Önce \(f^*\)'ın sürekliliğini (Satz 7.4 — limit fonksiyonunun sürekliliği: sürekli \(f_n \to f\) düzgün yakınsarsa \(f\) de süreklidir), sonra integral-limit değişimini (Satz 7.6 — limit ve integralin yer değiştirmesi: \([a,b]\)'de sürekli \(f_n \to f\) düzgün yakınsaksa \(\lim_{n\to\infty}\int_a^b f_n\,dx = \int_a^b f\,dx\)), en sonda da sürekli fonksiyonun belirsiz integralinin türevinin kendisi olduğunu (1. Temel Teorem) zincirleyerek ispatı kapattık!</div>
     </div>
   </div>
@@ -439,24 +457,26 @@ window.SECTIONS['sec-hm3-k7-konv'] = String.raw`
     <div class="sol-body">
       <p><strong>1. Noktasal Limit \(f(x)\):</strong></p>
       <ul>
-        <li>\(x = 0\) için: \(f_n(0) = \frac{n \cdot 0}{1 + 0} = 0 \implies \lim_{n\to\infty} f_n(0) = 0\).</li>
-        <li>Sabit \(x \in (0, 1]\) için payı ve paydayı \(n^2\) ile bölelim:
-          \[ f_n(x) = \frac{\frac{x}{n}}{\frac{1}{n^2} + x^2} \xrightarrow{n\to\infty} \frac{0}{0 + x^2} = 0. \]
+        <li>\(x = 0\) için: \(f_n(0) = \frac{n \cdot 0}{1 + n^2 \cdot 0^2} = \frac{0}{1} = 0 \implies \lim_{n\to\infty} f_n(0) = 0\).</li>
+        <li>Sabit \(x \in (0, 1]\) için payı ve paydayı en yüksek \(n\)-kuvveti olan \(n^2\) ile bölelim:
+          \[ \begin{aligned} f_n(x) &= \frac{\frac{nx}{n^2}}{\frac{1 + n^2 x^2}{n^2}} = \frac{\frac{x}{n}}{\frac{1}{n^2} + x^2} \xrightarrow{n\to\infty} \frac{0}{0 + x^2} = 0 \qquad (x^2 > 0). \end{aligned} \]
         </li>
       </ul>
       <p>Yani tüm \(x \in [0, 1]\) için noktasal limit <strong>\(f(x) \equiv 0\)</strong> (sürekli bir fonksiyon!).</p>
 
       <p><strong>2. \(I_1 = [0, 1]\) Üzerinde Düzgün Yakınsaklık Kontrolü:</strong></p>
-      <p>\(x \ge 0\) için \(f_n(x) \ge 0\) olduğundan \(|f_n(x) - f(x)| = f_n(x)\). Bölüm kuralıyla \(x\)'e göre türev alalım:</p>
-      \[ f_n'(x) = \frac{n(1 + n^2 x^2) - (nx)(2n^2 x)}{(1 + n^2 x^2)^2} = \frac{n(1 - n^2 x^2)}{(1 + n^2 x^2)^2}. \]
-      <p>\(f_n'(x) = 0 \iff 1 - n^2 x^2 = 0 \iff x = \frac{1}{n}\) (çünkü \(x \ge 0\)). \(x < \frac{1}{n}\) iken \(f_n'(x) > 0\) (artan) ve \(x > \frac{1}{n}\) iken \(f_n'(x) < 0\) (azalan) olduğundan, \(x_n = \frac{1}{n} \in (0, 1]\) global maksimum noktasıdır! Yerine koyalım:</p>
-      \[ \sup_{x\in[0,1]} |f_n(x) - 0| = f_n\!\left(\frac{1}{n}\right) = \frac{n \cdot \frac{1}{n}}{1 + n^2 \cdot \frac{1}{n^2}} = \frac{1}{1 + 1} = \frac{1}{2}. \]
+      <p>\(x \in [0, 1]\) için \(nx \ge 0\) ve \(1 + n^2 x^2 > 0\) olduğundan \(|f_n(x) - f(x)| = |f_n(x) - 0| = f_n(x)\). Maksimumu bulmak için \(u(x) = nx \implies u'(x) = n\) ve \(v(x) = 1 + n^2 x^2 \implies v'(x) = 2n^2 x\) ile bölüm kuralını \(\left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}\) adım adım uygulayalım:</p>
+      \[ \begin{aligned} f_n'(x) &= \frac{n(1 + n^2 x^2) - (nx)(2n^2 x)}{(1 + n^2 x^2)^2} \\ &= \frac{n + n^3 x^2 - 2n^3 x^2}{(1 + n^2 x^2)^2} && \text{(pay parantezlerini aç!)} \\ &= \frac{n - n^3 x^2}{(1 + n^2 x^2)^2} && \text{(} n^3 x^2 - 2n^3 x^2 = -n^3 x^2 \text{)} \\ &= \frac{n(1 - n^2 x^2)}{(1 + n^2 x^2)^2}. && \text{(} n \text{ ortak çarpanını çek!)} \end{aligned} \]
+      <p>Kritik noktayı bulalım: Payda \((1+n^2 x^2)^2 > 0\) ve \(n > 0\) olduğundan:</p>
+      \[ f_n'(x) = 0 \iff 1 - n^2 x^2 = 0 \iff n^2 x^2 = 1 \iff x^2 = \frac{1}{n^2} \iff x = \pm\frac{1}{n}. \]
+      <p>\(x \in [0, 1]\) aralığında yalnızca \(x_n = \frac{1}{n} \in (0, 1]\) yer alır. İşaret tablosu: \(0 \le x < \frac{1}{n} \implies n^2 x^2 < 1 \implies f_n'(x) > 0\) (artan); \(\frac{1}{n} < x \le 1 \implies n^2 x^2 > 1 \implies f_n'(x) < 0\) (azalan). Uç değerler \(f_n(0)=0\) ve \(f_n(1)=\frac{n}{1+n^2} \le \frac{1}{2}\) olduğundan \(x_n = \frac{1}{n}\) kesinlikle global maksimum noktasıdır! Şimdi \(x_n = \frac{1}{n}\) değerini \(f_n(x)\) içine geri koyalım:</p>
+      \[ \sup_{x\in[0,1]} |f_n(x) - 0| = f_n\!\left(\frac{1}{n}\right) = \frac{n \cdot \frac{1}{n}}{1 + n^2 \cdot \left(\frac{1}{n}\right)^2} = \frac{1}{1 + n^2 \cdot \frac{1}{n^2}} = \frac{1}{1 + 1} = \frac{1}{2}. \]
       <p>\(\lim_{n\to\infty} \frac{1}{2} = \frac{1}{2} \neq 0\) olduğundan \((f_n)\) dizisi \([0, 1]\) üzerinde <strong>düzgün yakınsamaz!</strong> (Gezen tepe noktası \(x_n = 1/n\), \(n\) büyüdükçe \(0\)'a kayar ama yüksekliği hep \(\frac{1}{2}\) kalır.)</p>
 
       <p><strong>3. \(I_2 = [\delta, 1]\) (\(\delta > 0\)) Üzerinde Düzgün Yakınsaklık:</strong></p>
-      <p>Her \(x \in [\delta, 1]\) için paydadaki \(1\) pozitif terimini atarsak payda küçülür, dolayısıyla kesir büyür (\(1 + n^2 x^2 > n^2 x^2\)):</p>
-      \[ 0 \le |f_n(x) - 0| = \frac{nx}{1 + n^2 x^2} < \frac{nx}{n^2 x^2} = \frac{1}{n x} \le \frac{1}{n \delta}. \]
-      <p>Sağ taraf \(x\)'ten bağımsız olduğundan \(\sup_{x\in[\delta, 1]} |f_n(x) - 0| \le \frac{1}{n\delta} \xrightarrow{n\to\infty} 0\) çıkar! Dolayısıyla \(I_2 = [\delta, 1]\) üzerinde yakınsaklık <strong>düzgündür!</strong></p>
+      <p>Her \(x \in [\delta, 1]\) için iki basit pozitif sayı eşitsizliğini zincirleyelim: (a) \(1 + n^2 x^2 > n^2 x^2 > 0 \implies \frac{1}{1+n^2 x^2} < \frac{1}{n^2 x^2}\); (b) \(x \ge \delta > 0 \implies nx \ge n\delta > 0 \implies \frac{1}{nx} \le \frac{1}{n\delta}\):</p>
+      \[ \begin{aligned} 0 \le |f_n(x) - 0| &= \frac{nx}{1 + n^2 x^2} \\ &< \frac{nx}{n^2 x^2} && \text{(paydadan } +1 \text{ atıldı } \Rightarrow \text{ payda küçüldü, kesir büyüdü)} \\ &= \frac{1}{n x} && \text{(} nx \text{ sadeleşti)} \\ &\le \frac{1}{n \delta}. && \text{(} x \ge \delta \implies \frac{1}{x} \le \frac{1}{\delta}\text{)} \end{aligned} \]
+      <p>Sağ taraf \(x\)'ten tamamen bağımsız olduğundan \(\sup_{x\in[\delta, 1]} |f_n(x) - 0| \le \frac{1}{n\delta} \xrightarrow{n\to\infty} 0\) çıkar! Dolayısıyla \(I_2 = [\delta, 1]\) üzerinde yakınsaklık <strong>düzgündür!</strong></p>
 
       <div class="plaus-box">
         <div class="plaus-title">✓ Plausibilitätsprüfung (El İle Sağlama)</div>
@@ -544,16 +564,18 @@ window.SECTIONS['sec-hm3-k7-reihen'] = String.raw`
   </div>
 
   <div class="stepper">
-    <div class="step-item" data-step-title="Adım 1: Kısmi Toplamların Farkını Yaz (m < n)">
-      <p>Lemma 7.3'teki (düzgün Cauchy kriteri) \(\sup_{x\in[a,b]} |f_m(x) - f_n(x)|\) ifadesini \(m < n\) için açalım. İlk \(m+1\) terim (\(k=0, \dots, m\)) birbirini götürür:</p>
-      \[ f_n(x) - f_m(x) = \sum_{k=0}^n g_k(x) - \sum_{k=0}^m g_k(x) = \sum_{k=m+1}^n g_k(x). \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Limit fonksiyonu \(f(x)\)'i bilmediğimiz için doğrudan Cauchy kriterini (Lemma 7.3 — düzgün yakınsaklık için Cauchy kriteri: \(\sup_{x\in[a,b]}|f_m(x)-f_n(x)| \to 0\) (\(m,n\to\infty\))) hedefliyoruz; bu yüzden iki kısmi toplamın farkını sadece "kuyruk terimleri" olarak yazdık.</div>
+    <div class="step-item" data-step-title="Adım 1: Kısmi Toplamların Farkını Kuyruk Olarak Yaz (m > n)">
+      <p>Lemma 7.3'teki (düzgün Cauchy kriteri) \(\sup_{x\in[a,b]} |f_m(x) - f_n(x)|\) ifadesini \(m > n\) için açalım. \(f_m(x)\) toplamını \(k \le n\) ve \(k \ge n+1\) olarak ikiye ayırdığımızda ilk \(n+1\) terim birebir iptal olur:</p>
+      \[ \begin{aligned} f_m(x) - f_n(x) &= \sum_{k=0}^m g_k(x) - \sum_{k=0}^n g_k(x) \\ &= \left(\sum_{k=0}^n g_k(x) + \sum_{k=n+1}^m g_k(x)\right) - \sum_{k=0}^n g_k(x) \\ &= \sum_{k=n+1}^m g_k(x). \end{aligned} \]
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Limit fonksiyonu \(f(x)\)'i önceden bilmediğimiz için doğrudan Cauchy kriterini (Lemma 7.3 — düzgün yakınsaklık için Cauchy kriteri: \(\sup_{x\in[a,b]}|f_m(x)-f_n(x)| \to 0\) (\(m,n\to\infty\))) hedefliyoruz; bu yüzden iki kısmi toplamın farkını sadece \(n+1\)'den \(m\)'ye kadar olan "kuyruk terimleri" olarak yazdık.</div>
     </div>
-    <div class="step-item" data-step-title="Adım 2: Üçgen Eşitsizliği ve Mₖ Sınırını Uygula">
-      <p>Sonlu toplamda üçgen eşitsizliği \(\left|\sum g_k(x)\right| \le \sum |g_k(x)|\) ve hipotezimiz \(|g_k(x)| \le M_k\) ile:</p>
-      \[ \sup_{x\in[a,b]} |f_m(x) - f_n(x)| = \sup_{x\in[a,b]} \left|\sum_{k=m+1}^n g_k(x)\right| \le \sum_{k=m+1}^n M_k \le \sum_{k=m+1}^\infty M_k. \]
-      <p>Sayı serisi \(\sum_{k=0}^\infty M_k < \infty\) yakınsak olduğundan, bu serinin kuyruğu \(m \to \infty\) iken sıfıra gider: \(\sum_{k=m+1}^\infty M_k \to 0\). Dolayısıyla Lemma 7.3 gereği \((f_n)\) düzgün yakınsar!</p>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Her \(|g_k(x)|\)'i sabit \(M_k\) ile üstten sınırlandırınca \(x\) değişkeni eşitsizliğin sağ tarafından tamamen yok oldu; böylece supremum otomatik olarak yakınsak sayı serisinin sıfıra giden kuyruğuyla sınırlandı.</div>
+    <div class="step-item" data-step-title="Adım 2: Üçgen Eşitsizliği, Mₖ Sınırı ve Kuyruk Limiti">
+      <p>Herhangi bir \(x \in [a,b]\) için sonlu toplamda üçgen eşitsizliği, hipotez \(|g_k(x)| \le M_k\) ve \(M_k \ge 0\) pozitifliğini adım adım uygulayalım:</p>
+      \[ \begin{aligned} |f_m(x) - f_n(x)| &= \left|\sum_{k=n+1}^m g_k(x)\right| \\ &\le \sum_{k=n+1}^m |g_k(x)| && \text{(üçgen eşitsizliği)} \\ &\le \sum_{k=n+1}^m M_k && \text{(hipotez: } |g_k(x)| \le M_k\text{)} \\ &\le \sum_{k=n+1}^\infty M_k. && \text{(} M_k \ge 0 \text{ olduğundan sonsuz kuyruk } \ge \text{ sonlu parça)} \end{aligned} \]
+      <p>Sağ taraf \(x\)'ten tamamen bağımsız olduğundan tüm \(x \in [a,b]\) üzerinden supremum aldığımızda \(\sup_{x\in[a,b]} |f_m(x) - f_n(x)| \le \sum_{k=n+1}^\infty M_k\) elde edilir. Peki bu sonsuz kuyruk neden sıfıra gider? Kısmi toplamları \(S_n := \sum_{k=0}^n M_k\) ve sonlu toplamı \(S := \sum_{k=0}^\infty M_k < \infty\) olarak yazarsak:</p>
+      \[ \sum_{k=n+1}^\infty M_k = S - S_n \xrightarrow{n\to\infty} S - S = 0. \]
+      <p>Dolayısıyla \(m, n \to \infty\) iken \(\sup_{x\in[a,b]} |f_m(x) - f_n(x)| \to 0\) olur ve Lemma 7.3 (düzgün yakınsaklık için Cauchy kriteri: \(\sup_{x\in[a,b]}|f_m(x)-f_n(x)| \to 0\) (\(m,n\to\infty\))) gereği \((f_n)\) düzgün yakınsar!</p>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Her \(|g_k(x)|\)'i sabit \(M_k\) ile üstten sınırlandırınca \(x\) değişkeni eşitsizliğin sağ tarafından tamamen yok oldu; böylece supremum otomatik olarak yakınsak sayı serisinin \(S - S_n \to 0\) kuyruğuyla sınırlandı.</div>
     </div>
   </div>
 </div>
@@ -646,15 +668,27 @@ window.SECTIONS['sec-hm3-k7-reihen'] = String.raw`
   <div class="formula-card">
     <h4>Satz 7.10 — Kuvvet Serilerinin Düzgün Yakınsaklığı ve Sürekliliği (Skript S. 57)</h4>
     <p>\(\sum_{k=0}^\infty a_k (x-x_0)^k\) kuvvet serisinin yakınsaklık yarıçapı \(R > 0\) ve \(0 < r < R\) olsun. O hâlde kısmi toplamlar dizisi \(f_n(x) = \sum_{k=0}^n a_k (x-x_0)^k\), tüm \(|x-x_0| \le r\) için <strong>düzgün yakınsar</strong>. Dolayısıyla kuvvet serisi, açık aralık/disk \(|x-x_0| < R\) içinde <strong>sürekli</strong> bir fonksiyon tanımlar. (Aynı sonuç ve ispat karmaşık \(\sum_{k=0}^\infty c_k(z-z_0)^k\) için birebir geçerlidir!)</p>
-    <p><strong>İspat (M-Testi ile 3 satır):</strong> \(|x-x_0| \le r < R\) için her terimi üstten sınırlandıralım:</p>
-    \[ |g_k(x)| = |a_k (x - x_0)^k| = |a_k|\,|x - x_0|^k \le |a_k|\,r^k =: M_k. \]
-    <p>\(r < R\) olduğundan yakınsaklık yarıçapı tanımı gereği \(\sum_{k=0}^\infty M_k = \sum_{k=0}^\infty |a_k|\,r^k < \infty\) sağlanır. Satz 7.9 (Weierstraß M-Testi) ile seri \(|x-x_0| \le r\) üzerinde düzgün yakınsar. Her kısmi toplam \(f_n\) bir polinom (sürekli) olduğundan Satz 7.4 gereği limit fonksiyonu \(|x-x_0| \le r\) üzerinde süreklidir. \(r\), \(R\)'ye keyfi kadar yakın seçilebildiği için süreklilik tüm açık bölge \(|x-x_0| < R\)'de geçerlidir!</p>
+    <p><strong>İspat (Geometrik / Kök Karşılaştırması + M-Testi):</strong></p>
+    <ol>
+      <li><strong>Majorant Kurma:</strong> \(|x - x_0| \le r\) bölgesindeki her \(x\) için \(|x - x_0|^k \le r^k\) olduğundan:
+        \[ |g_k(x)| = \bigl|a_k (x - x_0)^k\bigr| = |a_k|\,|x - x_0|^k \le |a_k|\,r^k =: M_k. \]
+      </li>
+      <li><strong>\(\sum_{k=0}^\infty M_k < \infty\) Neden Yakınsar? (Kök / Geometrik Karşılaştırma):</strong> Cauchy-Hadamard formülü gereği \(L := \limsup_{k\to\infty} \sqrt[k]{|a_k|} = \frac{1}{R}\). Hipotezimiz \(r < R \implies L \cdot r = \frac{r}{R} < 1\) olduğundan, \(\frac{r}{R}\) ile \(1\) arasında kesin bir sayı seçebiliriz (örneğin \(q := \frac{1 + r/R}{2} \in (\frac{r}{R}, 1)\)). \(\limsup\) tanımı gereği öyle bir \(K \in \mathbb{N}\) vardır ki tüm \(k \ge K\) için:
+        \[ \sqrt[k]{|a_k|} \cdot r \le q < 1 \iff \bigl(\sqrt[k]{|a_k|}\,r\bigr)^k \le q^k \iff M_k = |a_k|\,r^k \le q^k. \]
+        \(0 < q < 1\) için geometrik seri \(\sum_{k=K}^\infty q^k = \frac{q^K}{1-q} < \infty\) yakınsak olduğundan, karşılaştırma (majorant) kriteriyle \(\sum_{k=0}^\infty M_k = \sum_{k=0}^{K-1} M_k + \sum_{k=K}^\infty M_k < \infty\) sağlanır!
+      </li>
+      <li><strong>M-Testi &amp; Süreklilik:</strong> Satz 7.9 (Weierstraß M-Testi) ile seri \(|x-x_0| \le r\) üzerinde düzgün yakınsar. Her kısmi toplam \(f_n\) bir polinom (sürekli) olduğundan Satz 7.4 (limit fonksiyonunun sürekliliği: sürekli \(f_n \to f\) düzgün yakınsarsa \(f\) de süreklidir) gereği limit fonksiyonu \(|x-x_0| \le r\) üzerinde süreklidir. \(r\), \(R\)'ye keyfi kadar yakın seçilebildiği için süreklilik tüm açık bölge \(|x-x_0| < R\)'de geçerlidir!</li>
+    </ol>
   </div>
 
   <div class="formula-card">
     <h4>Kuvvet Serilerinin Türevlenebilirliği — \(C^\infty\) Pürüzsüzlük (Skript S. 57)</h4>
-    <p>\(f(x) = \sum_{k=0}^\infty a_k (x-x_0)^k\) serisinin yakınsaklık yarıçapı \(R > 0\) olsun. Terim terim türevle elde edilen formal türev serisi \(\sum_{k=1}^\infty k a_k (x-x_0)^{k-1}\) de <strong>tam olarak aynı yakınsaklık yarıçapına \(R\)</strong> sahiptir! <em>Neden?</em> Çünkü \(\lim_{k\to\infty} \sqrt[k]{k} = \lim_{k\to\infty} e^{(\ln k)/k} = e^0 = 1\) olduğundan:</p>
-    \[ \limsup_{k\to\infty} \sqrt[k]{|k a_k|} = \left(\lim_{k\to\infty} \sqrt[k]{k}\right) \cdot \limsup_{k\to\infty} \sqrt[k]{|a_k|} = 1 \cdot \frac{1}{R} = \frac{1}{R}. \]
+    <p>\(f(x) = \sum_{k=0}^\infty a_k (x-x_0)^k\) serisinin yakınsaklık yarıçapı \(R > 0\) olsun. \(k = 0\) sabit teriminin türevi \(\frac{d}{dx}(a_0) = 0\) olduğundan, terim terim türevle elde edilen formal türev serisi \(k = 1\)'den başlar ve \(j = k - 1\) indis kaydırmasıyla standart kuvvet serisi biçimine gelir:</p>
+    \[ \sum_{k=1}^\infty k a_k (x-x_0)^{k-1} = \sum_{j=0}^\infty (j + 1) a_{j+1} (x - x_0)^j. \]
+    <p>Bu türev serisi de <strong>tam olarak aynı yakınsaklık yarıçapına \(R\)</strong> sahiptir! <em>Neden?</em> \(b_j := (j+1)a_{j+1}\) katsayılarına Cauchy-Hadamard uygulayıp üsleri adım adım düzenleyelim:</p>
+    \[ \begin{aligned} \sqrt[j]{|b_j|} &= \sqrt[j]{(j+1)\,|a_{j+1}|} = (j+1)^{1/j} \cdot |a_{j+1}|^{1/j} \\ &= (j+1)^{1/j} \cdot \left(|a_{j+1}|^{\frac{1}{j+1}}\right)^{\frac{j+1}{j}}. && \left(\frac{1}{j} = \frac{1}{j+1}\cdot\frac{j+1}{j}\right) \end{aligned} \]
+    <p>\(j \to \infty\) iken \((j+1)^{1/j} = e^{\frac{\ln(j+1)}{j}} \to e^0 = 1\) (logaritma lineerden yavaş büyür) ve \(\frac{j+1}{j} = 1 + \frac{1}{j} \to 1\) olduğundan:</p>
+    \[ \limsup_{j\to\infty} \sqrt[j]{|(j+1)a_{j+1}|} = 1 \cdot \left(\limsup_{j\to\infty} \sqrt[j+1]{|a_{j+1}|}\right)^1 = \frac{1}{R} \implies R_{\text{türev}} = R. \]
     <p>Dolayısıyla türev serisi de her \(|x-x_0| \le r < R\) aralığında düzgün yakınsar (Satz 7.10). Artık Satz 7.8 (türev-limit değişimi) devrededir: \(f\), \(|x-x_0| < R\) içinde sürekli türevlenebilirdir ve:</p>
     \[ f'(x) = \frac{d}{dx}\left[\sum_{k=0}^\infty a_k (x-x_0)^k\right] = \sum_{k=1}^\infty k a_k (x-x_0)^{k-1} \qquad (|x - x_0| < R). \]
     <p>Aynı argüman \(f'\), \(f''\), \(f'''\), \(\dots\) için tümevarımla (<em>induktiv</em>) sonsuz kez tekrarlanabildiğinden, kuvvet serileri yakınsaklık yarıçapları içinde <strong>sonsuz kez türevlenebilir (\(C^\infty\), beliebig glatt)</strong> fonksiyonlardır!</p>
@@ -729,7 +763,9 @@ window.SECTIONS['sec-hm3-k7-reihen'] = String.raw`
     <ul>
       <li><strong>Def. 7.12 (\(L^2\)-Konvergenz):</strong> \((f_n), f \in \mathcal{R}([a,b];\mathbb{C})\) için \(f_n \to f\) <em>karesel ortalamada yakınsar</em> \(\iff\)
         \[ \lim_{n\to\infty} \int_a^b |f_n(x) - f(x)|^2\,dx = 0. \]
-        <em>(Bem. 7.13: Düzgün yakınsaklık \(\implies L^2\)-yakınsaklık, çünkü \(\int_a^b |f_n-f|^2\,dx \le (b-a)\|f_n-f\|_{\sup}^2 \to 0\); ancak tersi doğru değildir!)</em>
+        <em>(Bem. 7.13: Düzgün yakınsaklık \(\implies L^2\)-yakınsaklık, çünkü her \(x\in[a,b]\) için \(|f_n(x)-f(x)| \le \|f_n-f\|_{\sup}\) olduğundan:)</em>
+        \[ \int_a^b |f_n(x) - f(x)|^2\,dx \le \int_a^b \|f_n - f\|_{\sup}^2\,dx = \|f_n - f\|_{\sup}^2 \int_a^b 1\,dx = (b - a)\,\|f_n - f\|_{\sup}^2 \xrightarrow{n\to\infty} 0; \]
+        <em>ancak tersi doğru değildir!</em>
       </li>
       <li><strong>Hermitesches Skalarprodukt (<span class="de-term" data-tr="Hermitik iç çarpım: İkinci fonksiyona karmaşık eşlenik uygulanarak tanımlanan fonksiyon iç çarpımı ⟨f,g⟩.">Hermitesches Skalarprodukt</span>) &amp; \(L^2\)-Normu:</strong>
         \[ \langle f, g \rangle := \frac{1}{b-a} \int_a^b f(x)\,\overline{g(x)}\,dx, \qquad \|f\|_2^2 := \langle f, f \rangle = \frac{1}{b-a} \int_a^b |f(x)|^2\,dx. \]
@@ -741,11 +777,24 @@ window.SECTIONS['sec-hm3-k7-reihen'] = String.raw`
   <div class="formula-card">
     <h4>Lemma 7.15, Lemma 7.16 &amp; Hilbertraum \(L^2((a,b);\mathbb{C})\) (Skript S. 59–60)</h4>
     <ul>
-      <li><strong>Lemma 7.15:</strong> Tüm \(f, g \in \mathcal{R}([a,b];\mathbb{C})\) için <strong>Üçgen Eşitsizliği</strong> \(\|f+g\|_2 \le \|f\|_2 + \|g\|_2\) ve <strong>Cauchy-Schwarz Eşitsizliği</strong> \(|\langle f, g \rangle| \le \|f\|_2\,\|g\|_2\) geçerlidir.</li>
+      <li><strong>Lemma 7.15:</strong> Tüm \(f, g \in \mathcal{R}([a,b];\mathbb{C})\) için <strong>Cauchy-Schwarz Eşitsizliği</strong> \(|\langle f, g \rangle| \le \|f\|_2\,\|g\|_2\) ve <strong>Üçgen Eşitsizliği</strong> \(\|f+g\|_2 \le \|f\|_2 + \|g\|_2\) geçerlidir.
+        <p><em>Adım Adım Cebirsel İspat:</em></p>
+        <ul>
+          <li><strong>Cauchy-Schwarz:</strong> \(\|g\|_2 > 0\) ise \(\lambda := \frac{\langle f, g \rangle}{\|g\|_2^2} \in \mathbb{C}\) seçelim (\(\overline{\lambda} = \frac{\overline{\langle f,g\rangle}}{\|g\|_2^2} = \frac{\langle g,f\rangle}{\|g\|_2^2}\) ve \(\langle f, g\rangle\overline{\langle f,g\rangle} = |\langle f,g\rangle|^2\)). \(0 \le \|f - \lambda g\|_2^2 = \langle f - \lambda g,\, f - \lambda g\rangle\) ifadesini açalım:
+            \[ \begin{aligned} 0 \le \|f - \lambda g\|_2^2 &= \langle f, f\rangle - \overline{\lambda}\langle f, g\rangle - \lambda\langle g, f\rangle + |\lambda|^2 \langle g, g\rangle \\ &= \|f\|_2^2 - \frac{|\langle f, g\rangle|^2}{\|g\|_2^2} - \frac{|\langle f, g\rangle|^2}{\|g\|_2^2} + \frac{|\langle f, g\rangle|^2}{\|g\|_2^4}\cdot \|g\|_2^2 \\ &= \|f\|_2^2 - \frac{|\langle f, g\rangle|^2}{\|g\|_2^2}. \end{aligned} \]
+            Her iki tarafı \(\|g\|_2^2 > 0\) ile çarpıp düzenleyince \(|\langle f, g\rangle|^2 \le \|f\|_2^2\,\|g\|_2^2 \implies |\langle f, g\rangle| \le \|f\|_2\,\|g\|_2\) elde edilir! <em>(\(\|g\|_2 = 0\) durumunda herhangi \(t > 0\) ve faz \(e^{i\theta}\) için \(0 \le \|f - t e^{i\theta} g\|_2^2 = \|f\|_2^2 - 2t|\langle f,g\rangle|\) ancak \(|\langle f,g\rangle|=0\) iken sağlanır.)</em>
+          </li>
+          <li><strong>Üçgen Eşitsizliği:</strong> \(\langle g, f\rangle = \overline{\langle f, g\rangle}\) ve \(z + \overline{z} = 2\,\text{Re}(z) \le 2|z|\) ile:
+            \[ \begin{aligned} \|f + g\|_2^2 &= \langle f + g,\, f + g\rangle = \langle f, f\rangle + \langle f, g\rangle + \langle g, f\rangle + \langle g, g\rangle \\ &= \|f\|_2^2 + 2\,\text{Re}\langle f, g\rangle + \|g\|_2^2 \\ &\le \|f\|_2^2 + 2\,|\langle f, g\rangle| + \|g\|_2^2 && (\text{Re}(z) \le |z|) \\ &\le \|f\|_2^2 + 2\,\|f\|_2\,\|g\|_2 + \|g\|_2^2 && \text{(Cauchy-Schwarz)} \\ &= \bigl(\|f\|_2 + \|g\|_2\bigr)^2. \end{aligned} \]
+            Her iki negatif olmayan tarafın karekökünü alınca \(\|f + g\|_2 \le \|f\|_2 + \|g\|_2\) kanıtlanır!
+          </li>
+        </ul>
+      </li>
       <li><strong>Lemma 7.16 (\(L^2\)-Yakınsaklıkta İntegral Değişimi!):</strong> Sınırlı \([a,b]\) aralığında \(f_n \to f\) karesel ortalamada yakınsıyorsa (\(\|f_n - f\|_2 \to 0\)), integral ve limit yine yer değiştirir:
         \[ \lim_{n\to\infty} \int_a^b f_n(x)\,dx = \int_a^b f(x)\,dx. \]
-        <strong>İspat (Cauchy-Schwarz ile 2 satır — \(1\) fonksiyonunu \(g\equiv 1\) seçiyoruz!):</strong>
-        \[ \left|\int_a^b f_n(x)\,dx - \int_a^b f(x)\,dx\right| \le \int_a^b 1 \cdot |f_n(x) - f(x)|\,dx \le (b-a)^{1/2} \left(\int_a^b |f_n(x) - f(x)|^2\,dx\right)^{1/2} \xrightarrow{n\to\infty} 0. \]
+        <strong>İspat (Cauchy-Schwarz ile \(g(x) \equiv 1\) Seçerek — \((b-a)^{1/2}\) Çarpanı Nereden Gelir?):</strong> Sabit fonksiyon \(g \equiv 1\) için \(\|1\|_2 = \left(\frac{1}{b-a}\int_a^b 1^2\,dx\right)^{1/2} = \left(\frac{b-a}{b-a}\right)^{1/2} = 1\)'dir. İç çarpım tanımı \(\langle h, 1\rangle = \frac{1}{b-a}\int_a^b h(x)\cdot 1\,dx \implies \int_a^b h(x)\,dx = (b-a)\langle h, 1\rangle\) olduğundan:
+        \[ \begin{aligned} \left|\int_a^b f_n(x)\,dx - \int_a^b f(x)\,dx\right| &= \left|\int_a^b \bigl(f_n(x) - f(x)\bigr)\,dx\right| \\ &\le \int_a^b |f_n(x) - f(x)| \cdot 1\,dx = (b - a)\,\bigl\langle |f_n - f|,\, 1\bigr\rangle \\ &\le (b - a)\,\|f_n - f\|_2 \cdot \|1\|_2 && \text{(Lemma 7.15: Cauchy-Schwarz)} \\ &= (b - a)\cdot \left(\frac{1}{b-a}\int_a^b |f_n(x) - f(x)|^2\,dx\right)^{1/2} \cdot 1 \\ &= (b - a)^{1/2} \left(\int_a^b |f_n(x) - f(x)|^2\,dx\right)^{1/2} \xrightarrow{n\to\infty} 0. \end{aligned} \]
+        <em>(Son adımda \(\frac{b-a}{(b-a)^{1/2}} = (b-a)^{1 - 1/2} = (b-a)^{1/2}\) üs sadeleşmesi yapıldı!)</em>
       </li>
       <li><strong>Hilbertraum \(L^2((a,b);\mathbb{C})\) (Skript S. 60):</strong> \(\mathcal{R}((a,b);\mathbb{C})\) uzayı \(\|\cdot\|_2\) normuna göre tam değildir. \(L^2\)-Cauchy dizilerinin tamamlanmasıyla ve Lebesgue anlamında <span class="de-term" data-tr="Hemen hemen her yerde (fast überall): Ölçüsü sıfır olan noktalar (ör. sonlu/sayılabilir sıçrama noktaları) dışında her yerde.">fast überall</span> (hemen hemen her yerde) eşit olan fonksiyonların tek bir denklik sınıfında özdeşleştirilmesiyle tam bir iç çarpım uzayı — yani <strong><span class="de-term" data-tr="Hilbert uzayı: İç çarpımdan türetilen normuna göre tam olan vektör uzayı (L² bunun baş örneğidir).">Hilbertraum</span> \(L^2((a,b);\mathbb{C})\)</strong> — elde edilir!</li>
     </ul>
@@ -793,29 +842,30 @@ window.SECTIONS['sec-hm3-k7-reihen'] = String.raw`
     <div class="sol-body">
       <p><strong>1. Kuvvet Serisi \(f(x) = \sum_{k=1}^\infty \frac{(x-2)^k}{k \cdot 3^k}\):</strong></p>
       <ul>
-        <li><strong>Yakınsaklık Yarıçapı \(R\):</strong> \(a_k = \frac{1}{k \cdot 3^k}\) için Cauchy-Hadamard formülü:
-          \[ \sqrt[k]{|a_k|} = \frac{1}{\sqrt[k]{k} \cdot \sqrt[k]{3^k}} = \frac{1}{\sqrt[k]{k} \cdot 3} \xrightarrow{k\to\infty} \frac{1}{1 \cdot 3} = \frac{1}{3} \implies R = \frac{1}{1/3} = 3. \]
-          Merkez \(x_0 = 2\) olduğundan açık yakınsaklık aralığı \((2 - 3,\, 2 + 3) = (-1,\, 5)\)'tir.
+        <li><strong>Yakınsaklık Yarıçapı \(R\):</strong> \(a_k = \frac{1}{k \cdot 3^k}\) için Cauchy-Hadamard formülünü (\(\sqrt[k]{k} = k^{1/k} = e^{(\ln k)/k} \to e^0 = 1\) ve \(\sqrt[k]{3^k} = 3\)) uygulayalım:
+          \[ \sqrt[k]{|a_k|} = \frac{1}{\sqrt[k]{k} \cdot \sqrt[k]{3^k}} = \frac{1}{k^{1/k} \cdot 3} \xrightarrow{k\to\infty} \frac{1}{1 \cdot 3} = \frac{1}{3} \implies R = \frac{1}{1/3} = 3. \]
+          Merkez \(x_0 = 2\) olduğundan açık yakınsaklık aralığı \(|x - 2| < 3 \iff -3 < x - 2 < 3 \iff -1 < x < 5\), yani \((-1,\, 5)\)'tir.
         </li>
         <li><strong>Sınır Noktalarının Kontrolü:</strong>
           <ul>
-            <li>\(x = 5\) (sağ uç): \(x - 2 = 3 \implies \sum_{k=1}^\infty \frac{3^k}{k \cdot 3^k} = \sum_{k=1}^\infty \frac{1}{k} = \infty\) (harmonik seri, <strong>ıraksak</strong>).</li>
-            <li>\(x = -1\) (sol uç): \(x - 2 = -3 \implies \sum_{k=1}^\infty \frac{(-3)^k}{k \cdot 3^k} = \sum_{k=1}^\infty \frac{(-1)^k}{k}\) (alterne harmonik seri; \(\frac{1}{k}\) monoton azalan ve sıfıra gittiği için Leibniz kriteriyle <strong>yakınsak</strong>!).</li>
+            <li>\(x = 5\) (sağ uç): \(x - 2 = 3 \implies \sum_{k=1}^\infty \frac{3^k}{k \cdot 3^k} = \sum_{k=1}^\infty \frac{1}{k} = \infty\) (\(3^k\)'lar sadeleşir; harmonik seri, <strong>ıraksak</strong>).</li>
+            <li>\(x = -1\) (sol uç): \(x - 2 = -3\) ve \((-3)^k = (-1)^k \cdot 3^k\) olduğundan:
+              \[ \sum_{k=1}^\infty \frac{(-3)^k}{k \cdot 3^k} = \sum_{k=1}^\infty \frac{(-1)^k \cdot 3^k}{k \cdot 3^k} = \sum_{k=1}^\infty \frac{(-1)^k}{k} \]
+              (alterne harmonik seri; \(\frac{1}{k}\) pozitif, monoton azalan ve \(0\)'a gittiği için Leibniz kriteriyle <strong>yakınsak</strong>!).
+            </li>
           </ul>
           Böylece tam yakınsaklık aralığı <strong>\([-1,\, 5)\)</strong> olur.
         </li>
-        <li><strong>Kapalı Form \(f'(x)\):</strong> Satz 7.10 (kuvvet serisi \(\sum a_k(x-x_0)^k\) her kompakt \(|x-x_0|\le r < R\) alt kümesinde düzgün yakınsar ve \(|x-x_0|<R\)'de \(C^\infty\)'dur) ve kuvvet serisi türev teoremi gereği \(|x-2| < 3\) yani \(x \in (-1, 5)\) içinde terim terim türev alabiliriz:
-          \[ f'(x) = \sum_{k=1}^\infty \frac{k (x-2)^{k-1}}{k \cdot 3^k} = \frac{1}{3} \sum_{k=1}^\infty \left(\frac{x-2}{3}\right)^{k-1}. \]
-          \(m = k - 1\) indis kaydırmasıyla bu ifade \(q = \frac{x-2}{3}\) (\(|q| < 1\)) oranlı geometrik seridir:
-          \[ f'(x) = \frac{1}{3} \cdot \frac{1}{1 - \frac{x-2}{3}} = \frac{1}{3 - (x - 2)} = \frac{1}{5 - x} \qquad (x \in (-1,\, 5)). \]
+        <li><strong>Kapalı Form \(f'(x)\):</strong> Satz 7.10 (kuvvet serisi \(\sum a_k(x-x_0)^k\) her kompakt \(|x-x_0|\le r < R\) alt kümesinde düzgün yakınsar ve \(|x-x_0|<R\)'de \(C^\infty\)'dur) ve kuvvet serisi türev teoremi gereği \(|x-2| < 3\) yani \(x \in (-1, 5)\) içinde terim terim türev alabiliriz. Her cebirsel adımı açıkça yazalım:
+          \[ \begin{aligned} f'(x) &= \sum_{k=1}^\infty \frac{1}{k \cdot 3^k}\,\frac{d}{dx}\bigl[(x - 2)^k\bigr] = \sum_{k=1}^\infty \frac{k\,(x - 2)^{k-1}}{k \cdot 3^k} && \text{(pay ve paydadaki } k \text{ sadeleşir)} \\ &= \sum_{k=1}^\infty \frac{(x - 2)^{k-1}}{3 \cdot 3^{k-1}} && \text{(} 3^k = 3 \cdot 3^{k-1} \text{ olarak ayır!)} \\ &= \frac{1}{3} \sum_{k=1}^\infty \left(\frac{x - 2}{3}\right)^{k-1} = \frac{1}{3} \sum_{m=0}^\infty \left(\frac{x - 2}{3}\right)^m && \text{(} m = k - 1 \text{ indis kaydırması)} \\ &= \frac{1}{3} \cdot \frac{1}{1 - \frac{x - 2}{3}} && \text{(geometrik seri: } |q| = \tfrac{|x-2|}{3} < 1\text{)} \\ &= \frac{1}{3} \cdot \frac{3}{3 - (x - 2)} && \text{(pay ve paydayı } 3 \text{ ile genişlet!)} \\ &= \frac{1}{3 - x + 2} = \frac{1}{5 - x} \qquad \bigl(x \in (-1,\, 5)\bigr). \end{aligned} \]
         </li>
       </ul>
 
       <p><strong>2. \(h(x) = \sum_{k=1}^\infty \frac{\cos(kx)}{k^3} \in C^1(\mathbb{R})\) İspatı:</strong></p>
       <ul>
-        <li><strong>Serinin Yakınsaklığı:</strong> \(g_k(x) = \frac{\cos(kx)}{k^3}\) için her \(x \in \mathbb{R}\)'de \(|g_k(x)| = \frac{|\cos(kx)|}{k^3} \le \frac{1}{k^3} =: M_k\). \(\sum_{k=1}^\infty \frac{1}{k^3} < \infty\) olduğundan Satz 7.9 (M-Testi) ile \(h(x)\) tüm \(\mathbb{R}\)'de düzgün (dolayısıyla noktasal) yakınsar.</li>
-        <li><strong>Türev Serisinin Düzgün Yakınsaklığı:</strong> Her \(g_k \in C^1(\mathbb{R})\) ve \(g_k'(x) = \frac{-k\sin(kx)}{k^3} = -\frac{\sin(kx)}{k^2}\). Tüm \(x\in\mathbb{R}\) için:
-          \[ |g_k'(x)| = \frac{|\sin(kx)|}{k^2} \le \frac{1}{k^2} =: \tilde{M}_k, \qquad \sum_{k=1}^\infty \frac{1}{k^2} < \infty. \]
+        <li><strong>Serinin Yakınsaklığı:</strong> \(g_k(x) = \frac{\cos(kx)}{k^3}\) için her \(x \in \mathbb{R}\)'de \(|\cos(kx)| \le 1\) olduğundan \(|g_k(x)| = \frac{|\cos(kx)|}{k^3} \le \frac{1}{k^3} =: M_k\). \(\sum_{k=1}^\infty \frac{1}{k^3} < \infty\) (\(p = 3 > 1\)) olduğundan Satz 7.9 (M-Testi) ile \(h(x)\) tüm \(\mathbb{R}\)'de düzgün (dolayısıyla noktasal) yakınsar.</li>
+        <li><strong>Türev Serisinin Düzgün Yakınsaklığı:</strong> Her \(g_k \in C^1(\mathbb{R})\) ve zincir kuralıyla \(\frac{d}{dx}\cos(kx) = -k\sin(kx)\) olduğundan:
+          \[ g_k'(x) = \frac{-k\sin(kx)}{k^3} = -\frac{\sin(kx)}{k^2} \implies |g_k'(x)| = \frac{|\sin(kx)|}{k^2} \le \frac{1}{k^2} =: \tilde{M}_k \quad \forall x\in\mathbb{R}, \qquad \sum_{k=1}^\infty \frac{1}{k^2} < \infty. \]
           Satz 7.9 (M-Testi) gereği kısmi toplamların türevleri \(h_n'(x) = \sum_{k=1}^n g_k'(x)\) tüm \(\mathbb{R}\) (dolayısıyla her kapalı \([a,b]\)) üzerinde <strong>düzgün</strong> yakınsar.
         </li>
         <li><strong>Sonuç (Satz 7.8 — limit ve türevin yer değiştirmesi: \(f_n \to f\) noktasal ve \(f_n' \to g\) düzgün yakınsarsa \(f \in C^1\) ve \(f' = g\)):</strong> \(h_n \to h\) noktasal ve \(h_n'\) düzgün yakınsadığından Satz 7.8 gereği \(h \in C^1(\mathbb{R})\) ve \(h'(x) = -\sum_{k=1}^\infty \frac{\sin(kx)}{k^2}\) olur!</li>
@@ -823,7 +873,7 @@ window.SECTIONS['sec-hm3-k7-reihen'] = String.raw`
 
       <div class="plaus-box">
         <div class="plaus-title">✓ Plausibilitätsprüfung (El İle Sağlama)</div>
-        <p>1. şıkta \(f'(x) = \frac{1}{5-x}\) ifadesini integre edersek \(f(x) = -\ln(5-x) + C\). \(x=2\)'de serimiz \(f(2)=0\) verdiğinden \(0 = -\ln(3) + C \implies C = \ln 3\), yani \(f(x) = -\ln\!\left(1 - \frac{x-2}{3}\right)\) çıkar! \(x=5\)'te \(\ln(0)\) patladığı için sağ uç ıraksak, \(x=-1\)'de \(-\ln(2)\) sonlu olduğu için sol uç yakınsak — her şey kusursuz örtüşüyor!</p>
+        <p>1. şıkta \(f'(x) = \frac{1}{5-x}\) ifadesini \(u = 5 - x \implies du = -dx\) ile integre edersek \(f(x) = \int \frac{dx}{5-x} = -\int \frac{du}{u} = -\ln(5-x) + C\). \(x=2\)'de serimiz \(f(2) = \sum \frac{0^k}{k\cdot 3^k} = 0\) verdiğinden \(0 = -\ln(5-2) + C \implies C = \ln 3\), yani \(f(x) = \ln 3 - \ln(5-x) = -\ln\!\left(\frac{5-x}{3}\right) = -\ln\!\left(\frac{3 - (x-2)}{3}\right) = -\ln\!\left(1 - \frac{x-2}{3}\right)\) çıkar! \(x=5\)'te \(\ln(0)\) patladığı için sağ uç ıraksak, \(x=-1\)'de \(-\ln(2)\) sonlu olduğu için sol uç yakınsak — her şey kusursuz örtüşüyor!</p>
       </div>
     </div>
   </details>

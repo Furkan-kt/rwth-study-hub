@@ -131,9 +131,23 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
 
   <p><strong>Def. 9.3'ten (olasılık ölçüsü \(\mathbb{P}\): \(\mathbb{P}(A)\ge 0\), \(\mathbb{P}(\Omega)=1\) ve ayrık olaylarda \(\sigma\)-toplamsallık) Sıfır Adım Atlamadan Çıkan 3 Temel Özellik:</strong></p>
   <ul>
-    <li><strong>Boş kümenin olasılığı \(\mathbb{P}(\emptyset) = 0\):</strong> \(A_1 = \Omega\) ve \(A_2 = A_3 = \dots = \emptyset\) alalım (hepsi ikişer ayrık ve birleşimleri \(\Omega\)). \(\sigma\)-toplamsallık: \(1 = \mathbb{P}(\Omega) = \mathbb{P}(\Omega) + \sum_{i=2}^\infty \mathbb{P}(\emptyset) \implies \mathbb{P}(\emptyset) = 0\).</li>
-    <li><strong>Karşıt Olasılık İlkesi (<span class="de-term" data-tr="Karşıt olasılık ilkesi — bir olayın olmama olasılığı 1 eksi olma olasılığıdır.">Prinzip der Gegenwahrscheinlichkeit</span>):</strong> \(A\) ve \(A^c\) ayrıktır (\(A \cap A^c = \emptyset\)) ve \(A \cup A^c = \Omega\). Dolayısıyla \(1 = \mathbb{P}(\Omega) = \mathbb{P}(A) + \mathbb{P}(A^c) \implies \boxed{\mathbb{P}(A^c) = 1 - \mathbb{P}(A)}\). (Ayrıca \(\mathbb{P}(A) \le 1\) çünkü \(\mathbb{P}(A^c) \ge 0\).)</li>
-    <li><strong>Monotonluk (<span class="de-term" data-tr="Monotonluk özelliği — daha küçük olayın olasılığı daha büyük olayın olasılığını aşamaz.">Monotonieeigenschaft</span>):</strong> \(A \subset B\) ise \(B = A \cup (B \setminus A)\) ayrık birleşimdir. O hâlde \(\mathbb{P}(B) = \mathbb{P}(A) + \mathbb{P}(B \setminus A)\). Ölçü negatif olmadığı için \(\mathbb{P}(B \setminus A) \ge 0 \implies \boxed{\mathbb{P}(A) \le \mathbb{P}(B)}\) ve \(\mathbb{P}(B \setminus A) = \mathbb{P}(B) - \mathbb{P}(A)\).</li>
+    <li><strong>Boş kümenin olasılığı \(\mathbb{P}(\emptyset) = 0\) (ve sonlu toplamsallık):</strong> \(A_1 = \Omega\) ve \(A_2 = A_3 = \dots = \emptyset\) dizisini alalım. Bu kümeler ikişer ayrıktır (\(A_i \cap A_j = \emptyset\)) ve birleşimleri \(\bigcup_{i=1}^\infty A_i = \Omega \cup \emptyset \cup \dots = \Omega\)'dır. \(\sigma\)-toplamsallık ve \(\mathbb{P}(\Omega) = 1\) uygulanırsa:
+      \[
+        \begin{aligned}
+          1 = \mathbb{P}(\Omega) &= \mathbb{P}(A_1) + \sum_{i=2}^{\infty} \mathbb{P}(A_i) = \mathbb{P}(\Omega) + \sum_{i=2}^{\infty} \mathbb{P}(\emptyset) \\
+          \implies 1 &= 1 + \sum_{i=2}^{\infty} \mathbb{P}(\emptyset) \implies \sum_{i=2}^{\infty} \mathbb{P}(\emptyset) = 0.
+        \end{aligned}
+      \]
+      Ölçü negatif olmadığı için \(\mathbb{P}(\emptyset) \ge 0\)'dır; eğer \(\mathbb{P}(\emptyset) > 0\) olsaydı sonsuz toplam \(+\infty\) olurdu! O hâlde zorunlu olarak \(\boxed{\mathbb{P}(\emptyset) = 0}\). <em>(Sonuç: Sonlu sayıda ikişer ayrık \(A_1, \dots, A_n\) olayı için arkasına \(A_{n+1} = A_{n+2} = \dots = \emptyset\) ekleyerek \(\mathbb{P}(\bigcup_{i=1}^n A_i) = \sum_{i=1}^n \mathbb{P}(A_i)\) sonlu toplamsallığını da doğrudan elde ederiz!)</em>
+    </li>
+    <li><strong>Karşıt Olasılık İlkesi (<span class="de-term" data-tr="Karşıt olasılık ilkesi — bir olayın olmama olasılığı 1 eksi olma olasılığıdır.">Prinzip der Gegenwahrscheinlichkeit</span>):</strong> \(A\) ve \(A^c = \Omega \setminus A\) ayrıktır (\(A \cap A^c = \emptyset\)) ve \(A \cup A^c = \Omega\). Sonlu toplamsallıktan:
+      \[ 1 = \mathbb{P}(\Omega) = \mathbb{P}(A \cup A^c) = \mathbb{P}(A) + \mathbb{P}(A^c) \implies \boxed{\mathbb{P}(A^c) = 1 - \mathbb{P}(A).} \]
+      Ayrıca \(\mathbb{P}(A^c) \ge 0\) olduğundan \(1 - \mathbb{P}(A) \ge 0 \implies \mathbb{P}(A) \le 1\) (yani her olayın olasılığı \([0,1]\) içindedir).
+    </li>
+    <li><strong>Monotonluk (<span class="de-term" data-tr="Monotonluk özelliği — daha küçük olayın olasılığı daha büyük olayın olasılığını aşamaz.">Monotonieeigenschaft</span>):</strong> \(A \subset B\) ise \(B\) kümesini iki ayrık parçaya ayırırız: \(B = A \cup (B \setminus A)\) ve \(A \cap (B \setminus A) = \emptyset\). Sonlu toplamsallıktan:
+      \[ \mathbb{P}(B) = \mathbb{P}(A) + \mathbb{P}(B \setminus A) \implies \mathbb{P}(B \setminus A) = \mathbb{P}(B) - \mathbb{P}(A). \]
+      Ölçü negatif olmadığı için \(\mathbb{P}(B \setminus A) \ge 0\), yani \(\mathbb{P}(B) - \mathbb{P}(A) \ge 0 \implies \boxed{\mathbb{P}(A) \le \mathbb{P}(B)}\).
+    </li>
   </ul>
 
   <div class="formula-card">
@@ -147,7 +161,31 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
         \[ \lim_{n \to \infty} \mathbb{P}(A_n) = \mathbb{P}\!\left(\bigcap_{k \in \mathbb{N}} A_k\right). \]
       </li>
     </ul>
-    <p><em>Neden doğru?</em> Artan dizide "halkalar" tanımlayalım: \(B_1 := A_1\) ve \(B_k := A_k \setminus A_{k-1}\) (\(k \ge 2\)). Bu \(B_k\)'lar ikişer ayrıktır, \(\bigcup_{k=1}^n B_k = A_n\) ve \(\bigcup_{k=1}^\infty B_k = \bigcup_{k=1}^\infty A_k\). \(\sigma\)-toplamsallık uygulayınca \(\mathbb{P}(\bigcup_{k=1}^\infty A_k) = \sum_{k=1}^\infty \mathbb{P}(B_k) = \lim_{n\to\infty} \sum_{k=1}^n \mathbb{P}(B_k) = \lim_{n\to\infty} \mathbb{P}(A_n)\) elde edilir! Azalan dizi için \(A_n^c\) artan bir dizi oluşturur; üstteki formülü \(A_n^c\)'ye uygulayıp \(1 - \mathbb{P}(\cdot)\) ve De Morgan kullanınca azalan durum da kanıtlanır.</p>
+    <p><strong>Sıfır Adım Atlamadan İspat:</strong></p>
+    <p><strong>1) Artan dizi (\(A_1 \subset A_2 \subset A_3 \subset \dots\)):</strong> \(A_k\)'lar iç içe olduğu için ayrık değildir; onları ikişer ayrık "halkalara" (\(B_k\)) parçalayalım:</p>
+    \[ B_1 := A_1, \qquad B_k := A_k \setminus A_{k-1} \quad (k \ge 2). \]
+    <p><em>Ayrıklık kontrolü:</em> \(i < j\) ise \(i \le j - 1 \implies A_i \subset A_{j-1}\) olduğundan \(B_i \subset A_i \subset A_{j-1}\), oysa \(B_j = A_j \setminus A_{j-1}\) kümesi \(A_{j-1}\)'in tamamen dışındadır \(\implies B_i \cap B_j = \emptyset\). Ayrıca her \(n \in \mathbb{N}\) için \(\bigcup_{k=1}^n B_k = A_n\) (teleskopik birleşim) ve \(\bigcup_{k=1}^\infty B_k = \bigcup_{k=1}^\infty A_k\). Şimdi \(\sigma\)-toplamsallık, seri toplamı tanımı ve sonlu toplamsallığı sırayla uygulayalım:</p>
+    \[
+      \begin{aligned}
+        \mathbb{P}\!\left(\bigcup_{k=1}^{\infty} A_k\right)
+        &= \mathbb{P}\!\left(\bigcup_{k=1}^{\infty} B_k\right)
+        \stackrel{\sigma\text{-Add.}}{=} \sum_{k=1}^{\infty} \mathbb{P}(B_k) \\
+        &= \lim_{n \to \infty} \sum_{k=1}^{n} \mathbb{P}(B_k)
+        \stackrel{\text{sonlu top.}}{=} \lim_{n \to \infty} \mathbb{P}\!\left(\bigcup_{k=1}^{n} B_k\right)
+        = \lim_{n \to \infty} \mathbb{P}(A_n).
+      \end{aligned}
+    \]
+    <p><strong>2) Azalan dizi (\(A_1 \supset A_2 \supset A_3 \supset \dots\)):</strong> Tümleyen alınca kapsama yönü tersine döner: \(A_{n+1} \subset A_n \implies A_n^c \subset A_{n+1}^c\), yani \((A_n^c)_{n\in\mathbb{N}}\) <strong>artan bir dizidir</strong>! Yukarıda kanıtladığımız artan dizi sonucunu \(A_n^c\)'ye uygulayıp De Morgan yasasını \(\bigcup_{k=1}^\infty A_k^c = \bigl(\bigcap_{k=1}^\infty A_k\bigr)^c\) ve karşıt olasılık ilkesini \(\mathbb{P}(E^c) = 1 - \mathbb{P}(E)\) kullanalım:</p>
+    \[
+      \begin{aligned}
+        \lim_{n \to \infty} \bigl(1 - \mathbb{P}(A_n)\bigr)
+        &= \lim_{n \to \infty} \mathbb{P}(A_n^c)
+        \stackrel{\text{(1)}}{=} \mathbb{P}\!\left(\bigcup_{k=1}^{\infty} A_k^c\right)
+        \stackrel{\text{De Morgan}}{=} \mathbb{P}\!\left(\left(\bigcap_{k=1}^{\infty} A_k\right)^c\right) \\
+        &= 1 - \mathbb{P}\!\left(\bigcap_{k=1}^{\infty} A_k\right).
+      \end{aligned}
+    \]
+    <p>Sol taraftaki limiti açalım: \(1 - \lim_{n\to\infty}\mathbb{P}(A_n) = 1 - \mathbb{P}\bigl(\bigcap_{k=1}^\infty A_k\bigr)\). Her iki taraftan \(1\) çıkarıp \(-1\) ile çarpınca \(\lim_{n\to\infty}\mathbb{P}(A_n) = \mathbb{P}\bigl(\bigcap_{k=1}^\infty A_k\bigr)\) kanıtlanmış olur!</p>
   </div>
 
   <div class="table-wrap">
@@ -355,24 +393,35 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
     <div class="formula-card">
       <h4>Beispiel 9.5 — Doğum Günü Problemi (Geburtstagsproblem)</h4>
       <p>Rastgele \(k\) kişilik bir grupta (artık yıl hariç \(n = 365\) gün) her kişiye bir doğum günü atanır. İki kişi aynı gün doğabileceğinden ve kişiler ayırt edilebilir olduğundan tüm durumlar <strong>Model (i)</strong>: \(|\Omega| = 365^k\).</p>
-      <p>\(A\): <em>"Tüm \(k\) kişinin doğum günleri birbirinden farklıdır"</em> olayı tekrarsız sıralı çekiş, yani <strong>Model (ii)</strong>: \(|A| = (365)_k = 365 \cdot 364 \cdots (365 - k + 1)\). Laplace varsayımıyla:</p>
-      \[ \mathbb{P}(A) = \frac{(365)_k}{365^k}, \qquad \mathbb{P}(\text{en az 2 kişi aynı gün}) = \mathbb{P}(A^c) = 1 - \frac{(365)_k}{365^k}. \]
-      <p><em>Şaşırtıcı gerçek:</em> Sadece \(k = 23\) kişilik bir sınıfta \(\mathbb{P}(A^c) \approx 0{,}507 > 50\%\) olur!</p>
+      <p>\(A\): <em>"Tüm \(k\) kişinin doğum günleri birbirinden farklıdır"</em> olayı tekrarsız sıralı çekiş, yani <strong>Model (ii)</strong>: 1. kişi için \(365\), 2. kişi için \(364\), ..., \(k\)-ıncı kişi için \(365 - (k-1) = 365 - k + 1\) seçenek vardır \(\implies |A| = (365)_k = 365 \cdot 364 \cdots (365 - k + 1)\). Laplace varsayımıyla:</p>
+      \[
+        \begin{aligned}
+          \mathbb{P}(A) &= \frac{(365)_k}{365^k} = \frac{365}{365}\cdot\frac{364}{365}\cdots\frac{365 - k + 1}{365}, \\
+          \mathbb{P}(\text{en az 2 kişi aynı gün}) &= \mathbb{P}(A^c) = 1 - \mathbb{P}(A) = 1 - \frac{(365)_k}{365^k}.
+        \end{aligned}
+      \]
+      <p><em>Küçük kontrol (\(k = 3\)):</em> \(\mathbb{P}(A) = \frac{365}{365}\cdot\frac{364}{365}\cdot\frac{363}{365}\) (son terim \(365 - 3 + 1 = 363\)). <em>Şaşırtıcı gerçek:</em> Sadece \(k = 23\) kişilik bir sınıfta \(\mathbb{P}(A^c) \approx 0{,}507 > 50\%\) olur!</p>
     </div>
     <div class="formula-card">
       <h4>Beispiel 9.6 — Sayısal Loto (Zahlenlotto 6 aus 49)</h4>
-      <p>\(n = 49\) numaradan sıra önemsiz, geri koymasız \(k = 6\) sayı çekilir \(\implies\) <strong>Model (iii)</strong>: \(|\Omega| = \binom{49}{6} = 13.983.816\). Tam \(6\) doğru bilme olasılığı \(\frac{1}{\binom{49}{6}}\).</p>
-      <p><strong>En az 4 doğru (\(A_{\ge 4}\)):</strong> \(A_i = \{\text{tam } i \text{ doğru}\}\) olayları ikişer ayrıktır: \(A_{\ge 4} = A_4 \cup A_5 \cup A_6\). Tam \(i\) doğru için \(6\) kazanan numaradan \(i\) tane ve kalan \(49 - 6 = 43\) kaybeden numaradan \(6 - i\) tane seçmeliyiz: \(|A_i| = \binom{6}{i}\binom{43}{6-i}\). Dolayısıyla:</p>
-      \[ \mathbb{P}(A_{\ge 4}) = \frac{|A_{\ge 4}|}{|\Omega|} = \frac{\binom{6}{4}\binom{43}{2} + \binom{6}{5}\binom{43}{1} + 1}{\binom{49}{6}}. \]
-      <p><em>(Son terim: \(\binom{6}{6}\binom{43}{0} = 1 \cdot 1 = 1\).)</em></p>
+      <p>\(n = 49\) numaradan sıra önemsiz, geri koymasız \(k = 6\) sayı çekilir \(\implies\) <strong>Model (iii)</strong>: \(|\Omega| = \binom{49}{6} = \frac{49\cdot 48\cdot 47\cdot 46\cdot 45\cdot 44}{6\cdot 5\cdot 4\cdot 3\cdot 2\cdot 1} = 13.983.816\). Tam \(6\) doğru bilme olasılığı \(\frac{1}{\binom{49}{6}}\).</p>
+      <p><strong>En az 4 doğru (\(A_{\ge 4}\)):</strong> \(A_i = \{\text{tam } i \text{ doğru}\}\) olayları ikişer ayrıktır: \(A_{\ge 4} = A_4 \cup A_5 \cup A_6\). Tam \(i\) doğru için \(6\) kazanan numaradan \(i\) tane ve kalan \(49 - 6 = 43\) kaybeden numaradan \(6 - i\) tane seçmeliyiz (çarpma kuralıyla \(|A_i| = \binom{6}{i}\binom{43}{6-i}\)):</p>
+      \[
+        \begin{aligned}
+          |A_4| &= \binom{6}{4}\binom{43}{2} = \frac{6\cdot 5}{2\cdot 1}\cdot\frac{43\cdot 42}{2\cdot 1} = 15 \cdot 903 = 13.545, \\
+          |A_5| &= \binom{6}{5}\binom{43}{1} = 6 \cdot 43 = 258, \\
+          |A_6| &= \binom{6}{6}\binom{43}{0} = 1 \cdot 1 = 1, \\
+          \mathbb{P}(A_{\ge 4}) &= \frac{|A_4| + |A_5| + |A_6|}{|\Omega|} = \frac{\binom{6}{4}\binom{43}{2} + \binom{6}{5}\binom{43}{1} + 1}{\binom{49}{6}} = \frac{13.804}{13.983.816}.
+        \end{aligned}
+      \]
     </div>
   </div>
 
   <div class="formula-card">
     <h4>Beispiel 9.7 — \(k\)-ıncı Mertebeden Farklı Kısmi Türev Sayısı</h4>
     <p>\(f = f(x_1, \dots, x_n)\) fonksiyonu \(k\)-kez sürekli türevlenebilir olsun. Schwarz teoremi gereği kısmi türev alma <strong>sırası önemsizdir</strong> (\(\partial_{x_i}\partial_{x_j} f = \partial_{x_j}\partial_{x_i} f\)), ancak aynı değişkene birden fazla kez türev alınabilir (<strong>geri koymalı</strong>, ör. \(\partial_{x_1}^2 f\)). O hâlde \(n\) değişkenden \(k\) türev seçmek tam olarak <strong>Urnenmodell (iv)</strong> olur ve farklı \(k\)-ıncı mertebe kısmi türev sayısı:</p>
-    \[ \binom{n + k - 1}{k}. \]
-    <p><em>Hızlı kontrol:</em> \(n=2\) değişken (\(x, y\)) ve \(k=2\). mertebe türev için \(\binom{2+2-1}{2} = \binom{3}{2} = 3\) adet farklı türev vardır: \(f_{xx},\; f_{xy}=f_{yx},\; f_{yy}\) — tam isabet!</p>
+    \[ \binom{n + k - 1}{k} = \frac{(n + k - 1)!}{k!\,(n - 1)!}. \]
+    <p><em>Hızlı kontroller:</em> \(n=2\) değişken (\(x, y\)) ve \(k=2\). mertebe için \(\binom{2+2-1}{2} = \binom{3}{2} = \frac{3!}{2!\,1!} = 3\) (\(f_{xx},\; f_{xy}=f_{yx},\; f_{yy}\)); \(n=3\) değişken (\(x, y, z\)) ve \(k=2\). mertebe için \(\binom{3+2-1}{2} = \binom{4}{2} = \frac{4\cdot 3}{2} = 6\) (\(f_{xx}, f_{yy}, f_{zz}, f_{xy}, f_{xz}, f_{yz}\)) — tam isabet!</p>
   </div>
 
   <h3>2.3 Bernoulli Deneyleri — Bernoulli-Experimente (Skript S. 84)</h3>
@@ -409,8 +458,14 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
     \[ \int_{-\infty}^{\infty} \rho(x)\,dx = 1 \qquad \text{ve açık aralık (veya sonlu birleşimleri) } A \subset \mathbb{R} \text{ için} \qquad \mathbb{P}(A) := \int_A \rho(x)\,dx. \]
     <p><strong>Beispiel 9.8 (Normalverteilungen):</strong> Her \(\mu \in \mathbb{R}\) ve \(\sigma > 0\) için</p>
     \[ \rho(x) = \frac{1}{\sigma\sqrt{2\pi}} e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2} \]
-    <p>bir olasılık yoğunlukları ailesidir. Bu fonksiyon, standart Gauß fonksiyonu \(f(u) = \frac{1}{\sqrt{2\pi}} e^{-u^2/2}\)'nin (\(\int_{\mathbb{R}} f(u)\,du = 1\)) \(\mu\) kadar kaydırılmış ve \(\sigma\) ile ölçeklenmiş hâlidir. <em>Doğrulama:</em> \(u = \frac{x-\mu}{\sigma}\) yerine koyması yapılırsa \(x = \mu + \sigma u\), \(dx = \sigma\,du\) (\(\sigma > 0\) olduğundan integral sınırları \(-\infty\) ve \(+\infty\) değişmez):</p>
-    \[ \int_{-\infty}^{\infty} \frac{1}{\sigma\sqrt{2\pi}} e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2}\,dx = \int_{-\infty}^{\infty} \frac{1}{\cancel{\sigma}\sqrt{2\pi}} e^{-\frac{1}{2}u^2}\,\cancel{\sigma}\,du = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} e^{-\frac{1}{2}u^2}\,du = 1. \]
+    <p>bir olasılık yoğunlukları ailesidir. Bu fonksiyon, standart Gauß fonksiyonu \(f(u) = \frac{1}{\sqrt{2\pi}} e^{-u^2/2}\)'nin (\(\int_{\mathbb{R}} f(u)\,du = 1\)) \(\mu\) kadar kaydırılmış ve \(\sigma\) ile ölçeklenmiş hâlidir. <em>Adım adım doğrulama:</em> \(u := \frac{x-\mu}{\sigma}\) yerine koyması yapalım; buradan \(x = \mu + \sigma u\) ve \(\frac{dx}{du} = \sigma \implies dx = \sigma\,du\) elde edilir. \(\sigma > 0\) olduğundan \(x \to -\infty \implies u \to -\infty\) ve \(x \to +\infty \implies u \to +\infty\) (integral sınırları korunur):</p>
+    \[
+      \begin{aligned}
+        \int_{-\infty}^{\infty} \frac{1}{\sigma\sqrt{2\pi}} e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2}\,dx
+        &= \int_{-\infty}^{\infty} \frac{1}{\cancel{\sigma}\sqrt{2\pi}} e^{-\frac{1}{2}u^2}\,\cancel{\sigma}\,du \\
+        &= \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} e^{-\frac{1}{2}u^2}\,du = 1.
+      \end{aligned}
+    \]
   </div>
 
   <ul>
@@ -454,8 +509,16 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
     </div>
   </div>
 
-  <p><strong>Bemerkung 9.11'in (\(A, B\) bağımsızsa \(A\) ile \(B^c\) de bağımsızdır (\(\mathbb{P}(A\cap B^c) = \mathbb{P}(A)\mathbb{P}(B^c)\))) Sıfır Adım Atlamadan İspatı:</strong> \(A\) kümesini, \(B\)'nin içinde kalanlar ve dışında kalanlar diye iki ayrık parçaya ayırırız: \(A = (A \cap B) \cup (A \cap B^c)\) ve \((A \cap B) \cap (A \cap B^c) = \emptyset\). Sonlu toplamsallıktan \(\mathbb{P}(A) = \mathbb{P}(A \cap B) + \mathbb{P}(A \cap B^c)\), dolayısıyla:</p>
-  \[ \mathbb{P}(A \cap B^c) = \mathbb{P}(A) - \mathbb{P}(A \cap B) \stackrel{\text{Def. 9.10}}{=} \mathbb{P}(A) - \mathbb{P}(A)\mathbb{P}(B) = \mathbb{P}(A)\bigl(1 - \mathbb{P}(B)\bigr) = \mathbb{P}(A)\mathbb{P}(B^c). \]
+  <p><strong>Bemerkung 9.11'in (\(A, B\) bağımsızsa \(A\) ile \(B^c\) de bağımsızdır (\(\mathbb{P}(A\cap B^c) = \mathbb{P}(A)\mathbb{P}(B^c)\))) Sıfır Adım Atlamadan İspatı:</strong> \(A\) kümesini, \(B\)'nin içinde kalanlar ve dışında kalanlar diye iki ayrık parçaya ayırırız: \(A = (A \cap B) \cup (A \cap B^c)\). Bu iki parça ayrıktır çünkü \((A \cap B) \cap (A \cap B^c) = A \cap (B \cap B^c) = A \cap \emptyset = \emptyset\). Sonlu toplamsallıktan \(\mathbb{P}(A) = \mathbb{P}(A \cap B) + \mathbb{P}(A \cap B^c)\) elde edilir; \(\mathbb{P}(A \cap B^c)\)'yi yalnız bırakalım:</p>
+  \[
+    \begin{aligned}
+      \mathbb{P}(A \cap B^c)
+      &= \mathbb{P}(A) - \mathbb{P}(A \cap B) && \text{(sonlu toplamsallık)} \\
+      &= \mathbb{P}(A) - \mathbb{P}(A)\,\mathbb{P}(B) && \text{(Def. 9.10: } A, B \text{ bağımsız)} \\
+      &= \mathbb{P}(A)\,\bigl(1 - \mathbb{P}(B)\bigr) && \text{(}\mathbb{P}(A)\text{ ortak parantezi)} \\
+      &= \mathbb{P}(A)\,\mathbb{P}(B^c) && \text{(karşıt olasılık ilkesi: } 1 - \mathbb{P}(B) = \mathbb{P}(B^c)\text{).}
+    \end{aligned}
+  \]
 
   <h3>4.1 Beispiel 9.12 — Geometrik Bağımsızlık (\(\Omega = [0,1]^2\), Skript S. 86)</h3>
   <p>\(\Omega = [0,1]^2\) birim karesinde her Borel kümesi \(M \subset \Omega\) için \(\mathbb{P}(M)\) = \(M\)'nin <strong>alanı</strong> olsun. İki olayı inceleyelim:</p>
@@ -567,17 +630,43 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
     </div>
     <div class="step-item" data-step-title="Adım 2: Koşullu Olasılığı Doğrula ve GTW Formülünü Yaz">
       <p>Tura olayı \(B := \{\text{Kopf}\} = \{(n, 1) : n \in \mathbb{N}\}\) olur. Her \(n \in \mathbb{N}\) için \(B \cap A_n = \{(n,1)\}\) olduğundan:</p>
-      \[ \mathbb{P}(B \mid A_n) = \frac{\mathbb{P}(B \cap A_n)}{\mathbb{P}(A_n)} = \frac{e^{-n}/2^n}{1/2^n} = e^{-n}. \]
-      <p>Satz 9.14 (ii) (Bayes Formülü: \(\mathbb{P}(A_k\mid B) = \frac{\mathbb{P}(B\mid A_k)\mathbb{P}(A_k)}{\sum_i \mathbb{P}(B\mid A_i)\mathbb{P}(A_i)}\)) gereği:</p>
-      \[ \mathbb{P}(B) = \sum_{n=1}^{\infty} \mathbb{P}(B \mid A_n)\,\mathbb{P}(A_n) = \sum_{n=1}^{\infty} e^{-n} \cdot \left(\frac{1}{2}\right)^n = \sum_{n=1}^{\infty} \left(\frac{1}{2e}\right)^n. \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(e^{-n} = (e^{-1})^n = (1/e)^n\) üs kuralıyla iki üssü tek tabanda birleştirip saf bir geometrik seri elde ettik!</div>
+      \[ \mathbb{P}(B \mid A_n) = \frac{\mathbb{P}(B \cap A_n)}{\mathbb{P}(A_n)} = \frac{e^{-n}/2^n}{1/2^n} = \frac{e^{-n}}{\cancel{2^n}} \cdot \frac{\cancel{2^n}}{1} = e^{-n}. \]
+      <p>Satz 9.14 (ii) (GTW — Toplam Olasılık Yasası: \(\mathbb{P}(B) = \sum_i \mathbb{P}(B\mid A_i)\mathbb{P}(A_i)\); Bayes Formülü ile birlikte: \(\mathbb{P}(A_k\mid B) = \frac{\mathbb{P}(B\mid A_k)\mathbb{P}(A_k)}{\sum_i \mathbb{P}(B\mid A_i)\mathbb{P}(A_i)}\)) gereği, \(e^{-n} = \frac{1}{e^n}\) üs kuralıyla tabanları birleştirelim:</p>
+      \[
+        \begin{aligned}
+          \mathbb{P}(B)
+          &= \sum_{n=1}^{\infty} \mathbb{P}(B \mid A_n)\,\mathbb{P}(A_n)
+          = \sum_{n=1}^{\infty} e^{-n} \cdot \frac{1}{2^n} \\
+          &= \sum_{n=1}^{\infty} \frac{1}{e^n} \cdot \frac{1}{2^n}
+          = \sum_{n=1}^{\infty} \frac{1}{(2e)^n}
+          = \sum_{n=1}^{\infty} \left(\frac{1}{2e}\right)^n.
+        \end{aligned}
+      \]
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(e^{-n} = (1/e)^n\) ve \(1/2^n = (1/2)^n\) çarpımını aynı \(n\) üssü altında toplayarak ortak oranı \(q = \frac{1}{2e}\) olan saf bir geometrik seri elde ettik!</div>
     </div>
     <div class="step-item" data-step-title="Adım 3: Geometrik Seriyi Sıfırdan Hesapla">
-      <p><strong>Sıfırdan Ön Bilgi — Geometrik Seri:</strong> \(|q| < 1\) için \(\sum_{k=0}^\infty q^k = \frac{1}{1-q}\) formülü \(k=0\)'dan başlar. Bizim toplamımız \(n = 1\)'den başladığı için \(q^0 = 1\) terimini çıkarırız (veya \(q\) parantezine alırız):</p>
-      \[ \sum_{n=1}^{\infty} q^n = q \sum_{m=0}^{\infty} q^m = \frac{q}{1 - q}. \]
-      <p>Burada \(q = \frac{1}{2e} \approx \frac{1}{5{,}437} \approx 0{,}184\), yani \(|q| < 1\) koşulu kesin olarak sağlanır! Yerine yazıp pay ve paydayı \(2e\) ile genişletelim:</p>
-      \[ \mathbb{P}(B) = \frac{\frac{1}{2e}}{1 - \frac{1}{2e}} = \frac{\frac{1}{2e}}{\frac{2e - 1}{2e}} = \frac{1}{2e - 1} \approx 0{,}2254. \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Toplamın \(n=0\)'dan değil \(n=1\)'den başladığına özellikle dikkat ederek \(\frac{q}{1-q}\) formülünü kullandık ve bileşik kesri \(2e\) ile çarparak sadeleştirdik!</div>
+      <p><strong>Sıfırdan Ön Bilgi — Geometrik Seri:</strong> \(|q| < 1\) için klasik geometrik seri \(\sum_{m=0}^\infty q^m = \frac{1}{1-q}\) formülü \(m = 0\)'dan başlar. Bizim toplamımız \(n = 1\)'den başladığı için ortak çarpan \(q\)'yu dışarı çekip \(m := n - 1\) indeks kaydırması yaparız (\(n = 1 \implies m = 0\)):</p>
+      \[
+        \begin{aligned}
+          \sum_{n=1}^{\infty} q^n
+          &= q^1 + q^2 + q^3 + \cdots
+          = q\,(1 + q + q^2 + \cdots) \\
+          &= q \sum_{m=0}^{\infty} q^m
+          = q \cdot \frac{1}{1 - q}
+          = \frac{q}{1 - q}.
+        \end{aligned}
+      \]
+      <p>Burada \(q = \frac{1}{2e} \approx \frac{1}{5{,}437} \approx 0{,}184\), yani \(|q| < 1\) koşulu kesin olarak sağlanır! Şimdi \(q = \frac{1}{2e}\) değerini yerine yazalım ve bileşik kesri sadeleştirmek için pay ile paydayı \(2e\) ile çarpalım:</p>
+      \[
+        \begin{aligned}
+          \mathbb{P}(B)
+          &= \frac{q}{1 - q}
+          = \frac{\dfrac{1}{2e}}{1 - \dfrac{1}{2e}}
+          = \frac{2e \cdot \dfrac{1}{2e}}{2e \cdot \left(1 - \dfrac{1}{2e}\right)} \\
+          &= \frac{1}{2e - 1} \approx 0{,}2254.
+        \end{aligned}
+      \]
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Toplamın \(n=0\)'dan değil \(n=1\)'den başladığını \(q\) parantezi ve \(m = n-1\) kaydırmasıyla açıkça gösterip \(\frac{q}{1-q}\) formülünü türettik; ardından pay ve paydayı \(2e\) ile genişleterek \(\frac{1}{2e-1}\) sonucuna ulaştık!</div>
     </div>
   </div>
 </div>
@@ -711,15 +800,38 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(np = \lambda\) koşulunu \(p = \lambda/n\) olarak yerine koyup ifadeyi yalnızca tek değişken olan \(n\)'ye bağlı hâle getirdik.</div>
     </div>
     <div class="step-item" data-step-title="Satır (2): Faktöriyelleri Sadeleştir ve n'den Bağımsız Çarpanı Ayır">
-      <p>Faktöriyel kuralı gereği \(\frac{n!}{(n-k)!} = n(n-1)(n-2)\cdots(n-k+1)\) tam \(k\) adet çarpandan oluşur. Ayrıca \(\left(\frac{\lambda}{n}\right)^k = \frac{\lambda^k}{n^k}\) ve üs kuralı \(\left(1 - \frac{\lambda}{n}\right)^{n-k} = \left(1 - \frac{\lambda}{n}\right)^n \left(1 - \frac{\lambda}{n}\right)^{-k}\) yazarak çarpanları gruplarız:</p>
-      \[ = \lim_{n \to \infty} \left(\frac{\lambda^k}{k!}\right) \left(\frac{n(n - 1)(n - 2)\cdots(n - k + 1)}{n^k}\right) \left(1 - \frac{\lambda}{n}\right)^n \left(1 - \frac{\lambda}{n}\right)^{-k} \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Paydadaki \(n^k\)'yı paydaki tam \(k\) adet çarpana dağıtmak üzere yanına getirdik; \(n\)'ye bağlı olmayan \(\frac{\lambda^k}{k!}\) terimini ayırdık.</div>
+      <p>Önce faktöriyel kesrini açıkça sadeleştirelim: \(n! = n(n-1)(n-2)\cdots(n-k+1)\cdot (n-k)!\) olduğundan:</p>
+      \[ \frac{n!}{(n - k)!} = \frac{n(n - 1)(n - 2)\cdots(n - k + 1)\cdot \cancel{(n - k)!}}{\cancel{(n - k)!}} = \underbrace{n(n - 1)(n - 2)\cdots(n - k + 1)}_{\text{tam } k \text{ adet çarpan}}. \]
+      <p>Ayrıca üs kurallarıyla \(\left(\frac{\lambda}{n}\right)^k = \frac{\lambda^k}{n^k}\) ve \(\left(1 - \frac{\lambda}{n}\right)^{n-k} = \left(1 - \frac{\lambda}{n}\right)^n \cdot \left(1 - \frac{\lambda}{n}\right)^{-k}\) yazarak çarpanları gruplarız:</p>
+      \[
+        \begin{aligned}
+          \lim_{n \to \infty} \mathbb{P}(S_n = k)
+          &= \lim_{n \to \infty} \frac{n(n - 1)\cdots(n - k + 1)}{k!} \cdot \frac{\lambda^k}{n^k} \cdot \left(1 - \frac{\lambda}{n}\right)^n \left(1 - \frac{\lambda}{n}\right)^{-k} \\
+          &= \lim_{n \to \infty} \left(\frac{\lambda^k}{k!}\right) \left(\frac{n(n - 1)(n - 2)\cdots(n - k + 1)}{n^k}\right) \left(1 - \frac{\lambda}{n}\right)^n \left(1 - \frac{\lambda}{n}\right)^{-k}.
+        \end{aligned}
+      \]
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Paydadaki \(n^k\)'yı paydaki tam \(k\) adet çarpana birebir dağıtmak üzere yanına getirdik; \(n\)'ye bağlı olmayan \(\frac{\lambda^k}{k!}\) sabitini ayırdık.</div>
     </div>
     <div class="step-item" data-step-title="Satır (3): Her Üç Çarpanın Limitini Ayrı Ayrı İncele">
-      <p>\(n^k = \underbrace{n \cdot n \cdots n}_{k \text{ kez}}\) ifadesini \(k\) çarpanın her birinin paydasına bölüştürelim ve sabiti limit dışına alalım:</p>
-      \[ = \frac{\lambda^k}{k!} \cdot \lim_{n \to \infty} \underbrace{\left(\frac{n}{n} \cdot \frac{n - 1}{n} \cdot \frac{n - 2}{n} \cdots \frac{n - k + 1}{n}\right)}_{\to\, 1 \cdot 1 \cdots 1 \,=\, 1} \underbrace{\left(1 - \frac{\lambda}{n}\right)^n}_{\to\, e^{-\lambda}} \underbrace{\left(1 - \frac{\lambda}{n}\right)^{-k}}_{\to\, 1^{-k} \,=\, 1} \]
-      <p><strong>Sıfırdan Limit Kontrolü:</strong> Sabit her \(j \in \{0, 1, \dots, k-1\}\) için \(\frac{n - j}{n} = 1 - \frac{j}{n} \to 1\). İkinci çarpan, Euler sayısının temel limit tanımıdır: \(\lim_{n\to\infty}\left(1 + \frac{a}{n}\right)^n = e^a\) (burada \(a = -\lambda \implies e^{-\lambda}\)). Üçüncü çarpanda \(k\) sabit olduğundan \(\left(1 - \frac{\lambda}{n}\right)^{-k} \to (1 - 0)^{-k} = 1\).</p>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Üç çarpanın her birinin sonlu bir limite yakınsadığını göstererek limitlerin çarpımı kuralını yasal olarak uyguladık!</div>
+      <p>\(n^k = \underbrace{n \cdot n \cdots n}_{k \text{ kez}}\) ifadesini \(k\) çarpanın her birinin paydasına bölüştürelim, sonra her kesri \(\frac{n-j}{n} = 1 - \frac{j}{n}\) biçiminde açalım:</p>
+      \[
+        \begin{aligned}
+          \frac{n(n - 1)(n - 2)\cdots(n - k + 1)}{n^k}
+          &= \frac{n}{n} \cdot \frac{n - 1}{n} \cdot \frac{n - 2}{n} \cdots \frac{n - k + 1}{n} \\
+          &= 1 \cdot \left(1 - \frac{1}{n}\right) \cdot \left(1 - \frac{2}{n}\right) \cdots \left(1 - \frac{k - 1}{n}\right) \\
+          &\xrightarrow{n \to \infty} 1 \cdot (1 - 0) \cdot (1 - 0) \cdots (1 - 0) = 1.
+        \end{aligned}
+      \]
+      <p>Şimdi diğer iki çarpanın limitlerini de ayrı ayrı kontrol edelim (\(k \in \mathbb{N}_0\) ve \(\lambda > 0\) sabit!):</p>
+      \[
+        \begin{aligned}
+          \lim_{n \to \infty} \left(1 - \frac{\lambda}{n}\right)^n &= e^{-\lambda} && \text{(Euler limiti: } \lim_{n\to\infty}\bigl(1 + \tfrac{a}{n}\bigr)^n = e^a,\; a = -\lambda\text{)}, \\
+          \lim_{n \to \infty} \left(1 - \frac{\lambda}{n}\right)^{-k} &= (1 - 0)^{-k} = 1^{-k} = 1 && \text{(}k\text{ sabit, } \tfrac{\lambda}{n} \to 0\text{)}.
+        \end{aligned}
+      \]
+      <p>Üç çarpanın da sonlu limiti bulunduğundan, limitlerin çarpımı kuralıyla sabiti dışarı alıp her birinin limitini yan yana koyabiliriz:</p>
+      \[ \lim_{n \to \infty} \mathbb{P}(S_n = k) = \frac{\lambda^k}{k!} \cdot \underbrace{\lim_{n \to \infty} \prod_{j=0}^{k-1}\left(1 - \frac{j}{n}\right)}_{=\, 1} \cdot \underbrace{\lim_{n \to \infty}\left(1 - \frac{\lambda}{n}\right)^n}_{=\, e^{-\lambda}} \cdot \underbrace{\lim_{n \to \infty}\left(1 - \frac{\lambda}{n}\right)^{-k}}_{=\, 1}. \]
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Üç çarpanın her birinin ayrı ayrı sonlu limite (\(1\), \(e^{-\lambda}\), \(1\)) gittiğini tek tek kanıtlayarak limit–çarpım kuralını eksiksiz uyguladık!</div>
     </div>
     <div class="step-item" data-step-title="Satır (4): Sonuç — Poisson Olasılığı">
       <p>Üç limit değerini (\(1 \cdot e^{-\lambda} \cdot 1\)) birleştirdiğimizde:</p>
@@ -847,14 +959,29 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
     <div class="sol-body">
       <p><strong>1. Geri Koymasız Seçim (Hypergeometrische Verteilung, \(N=10, M=3, n=3\)):</strong></p>
       <p>Önce tüm 3'lü seçimlerin sayısını hesaplayalım:</p>
-      \[ \binom{10}{3} = \frac{10 \cdot 9 \cdot 8}{3 \cdot 2 \cdot 1} = \frac{720}{6} = 120. \]
+      \[ \binom{10}{3} = \frac{10!}{3!\cdot 7!} = \frac{10 \cdot 9 \cdot 8}{3 \cdot 2 \cdot 1} = \frac{720}{6} = 120. \]
       <p>Tam \(k = 2\) arızalı demek, \(3\) arızalıdan \(2\) tane ve \(7\) sağlamdan \(3 - 2 = 1\) tane seçmek demektir:</p>
-      \[ \binom{3}{2} = 3, \quad \binom{7}{1} = 7 \implies \mathbb{P}(X = 2) = \frac{3 \cdot 7}{120} = \frac{21}{120} = \frac{7}{40} = 0{,}175. \]
+      \[
+        \begin{aligned}
+          \binom{3}{2} &= \frac{3!}{2!\,1!} = 3, \qquad \binom{7}{1} = \frac{7!}{1!\,6!} = 7, \\
+          \mathbb{P}(X = 2) &= \frac{\binom{3}{2}\binom{7}{1}}{\binom{10}{3}} = \frac{3 \cdot 7}{120} = \frac{21}{120} = \frac{21 \div 3}{120 \div 3} = \frac{7}{40} = 0{,}175.
+        \end{aligned}
+      \]
       <p><strong>En az 1 arızalı (\(X \ge 1\)):</strong> Karşıt olay \(\{X = 0\}\) (tüm 3 çip de \(7\) sağlam çipten seçilir):</p>
-      \[ \binom{7}{3} = \frac{7 \cdot 6 \cdot 5}{3 \cdot 2 \cdot 1} = 35 \implies \mathbb{P}(X = 0) = \frac{\binom{3}{0}\binom{7}{3}}{120} = \frac{1 \cdot 35}{120} = \frac{7}{24}. \]
-      \[ \boxed{\mathbb{P}(X \ge 1) = 1 - \mathbb{P}(X = 0) = 1 - \frac{7}{24} = \frac{17}{24} \approx 0{,}7083.} \]
-      <p><strong>2. Geri Koymalı Seçim (Binomialverteilung, \(n=3, p=\frac{3}{10}\)):</strong></p>
-      \[ \mathbb{P}(Y = 2) = \binom{3}{2}\left(\frac{3}{10}\right)^2\left(\frac{7}{10}\right)^1 = 3 \cdot \frac{9}{100} \cdot \frac{7}{10} = \frac{189}{1000} = 0{,}189. \]
+      \[
+        \begin{aligned}
+          \binom{7}{3} &= \frac{7 \cdot 6 \cdot 5}{3 \cdot 2 \cdot 1} = \frac{210}{6} = 35, \\
+          \mathbb{P}(X = 0) &= \frac{\binom{3}{0}\binom{7}{3}}{\binom{10}{3}} = \frac{1 \cdot 35}{120} = \frac{35 \div 5}{120 \div 5} = \frac{7}{24}, \\
+          \mathbb{P}(X \ge 1) &= 1 - \mathbb{P}(X = 0) = 1 - \frac{7}{24} = \frac{24 - 7}{24} = \boxed{\frac{17}{24} \approx 0{,}7083.}
+        \end{aligned}
+      \]
+      <p><strong>2. Geri Koymalı Seçim (Binomialverteilung, \(n=3, p=\frac{3}{10}, 1-p=\frac{7}{10}\)):</strong></p>
+      \[
+        \begin{aligned}
+          \mathbb{P}(Y = 2) &= \binom{3}{2}\left(\frac{3}{10}\right)^2\left(\frac{7}{10}\right)^{3-2} = 3 \cdot \frac{3^2}{10^2} \cdot \frac{7}{10} \\
+          &= 3 \cdot \frac{9}{100} \cdot \frac{7}{10} = \frac{3 \cdot 9 \cdot 7}{100 \cdot 10} = \frac{189}{1000} = 0{,}189.
+        \end{aligned}
+      \]
       <div class="plaus-box">
         <div class="plaus-title">✓ Plausibilitätsprüfung (Mantık Kontrolü)</div>
         <p>Geri koymadan çekerken ilk arızalıyı bulduktan sonra kutudaki arızalı oranı \(\frac{3}{10}\)'dan \(\frac{2}{9}\)'a düşer! Bu yüzden iki arızalı yakalama şansı geri koymasız durumda (\(0{,}175\)), geri koymalı duruma (\(0{,}189\)) göre biraz daha küçüktür — fiziksel sezgiyle birebir tutarlı!</p>
@@ -908,8 +1035,13 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
           &= 0{,}010 + 0{,}015 + 0{,}020 = 0{,}045 = \frac{9}{200} = 4{,}5\%.
         \end{aligned}
       \]
-      <p><strong>2. Bayes Formülü:</strong> Hatalı sensörün \(M_3\)'ten gelme olasılığı:</p>
-      \[ \mathbb{P}(M_3 \mid D) = \frac{\mathbb{P}(D \mid M_3)\,\mathbb{P}(M_3)}{\mathbb{P}(D)} = \frac{0{,}020}{0{,}045} = \frac{20}{45} = \boxed{\frac{4}{9} \approx 44{,}4\%.} \]
+      <p><strong>2. Bayes Formülü:</strong> Hatalı sensörün \(M_3\)'ten gelme olasılığı (ondalıklardan kurtulmak için pay ve paydayı \(1000\) ile genişletip \(5\)'e bölelim):</p>
+      \[
+        \begin{aligned}
+          \mathbb{P}(M_3 \mid D) &= \frac{\mathbb{P}(D \mid M_3)\,\mathbb{P}(M_3)}{\mathbb{P}(D)} = \frac{0{,}020}{0{,}045} \\
+          &= \frac{0{,}020 \cdot 1000}{0{,}045 \cdot 1000} = \frac{20}{45} = \frac{20 \div 5}{45 \div 5} = \boxed{\frac{4}{9} \approx 44{,}4\%.}
+        \end{aligned}
+      \]
       <div class="plaus-box">
         <div class="plaus-title">✓ Plausibilitätsprüfung</div>
         <p>\(M_3\) toplam üretimin yalnızca \(\%20\)'sini yapsa da hata oranı (\(\%10\)) diğerlerinden çok yüksek olduğu için, hatalı ürünlerin neredeyse yarısı (\(\%44{,}4\)) \(M_3\)'ten kaynaklanır! Ayrıca diğer iki makinenin payları \(\frac{10}{45} = \frac{2}{9}\) ve \(\frac{15}{45} = \frac{3}{9}\) olup \(\frac{2}{9} + \frac{3}{9} + \frac{4}{9} = 1\) tam sağlanır!</p>
@@ -958,18 +1090,37 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
     <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
       <p><strong>1. Normalizasyon sabiti \(c\):</strong></p>
-      \[ 1 = \int_{-\infty}^{\infty} f_X(x)\,dx = c \int_0^2 (2x - x^2)\,dx = c \left[x^2 - \frac{x^3}{3}\right]_0^2 = c\left(4 - \frac{8}{3} - 0\right) = c \cdot \frac{12 - 8}{3} = \frac{4}{3} c \implies \boxed{c = \frac{3}{4}.} \]
-      <p>\(c = \frac{3}{4} > 0\) ve \([0,2]\)'de \(x(2-x) \ge 0\) olduğu için \(f_X(x) \ge 0\) her yerde sağlanır.</p>
+      \[
+        \begin{aligned}
+          1 &= \int_{-\infty}^{\infty} f_X(x)\,dx = \int_0^2 c\,(2x - x^2)\,dx = c \int_0^2 (2x - x^2)\,dx \\
+          &= c \left[2\cdot\frac{x^2}{2} - \frac{x^3}{3}\right]_0^2 = c \left[x^2 - \frac{x^3}{3}\right]_0^2 \\
+          &= c \left[\left(2^2 - \frac{2^3}{3}\right) - \left(0^2 - \frac{0^3}{3}\right)\right] = c\left(4 - \frac{8}{3}\right) \\
+          &= c \left(\frac{12}{3} - \frac{8}{3}\right) = \frac{4}{3}c \implies \boxed{c = \frac{3}{4}.}
+        \end{aligned}
+      \]
+      <p>\(c = \frac{3}{4} > 0\) ve \([0,2]\)'de \(2x - x^2 = x(2-x) \ge 0\) olduğu için \(f_X(x) \ge 0\) her yerde sağlanır.</p>
       <p><strong>2. Dağılım Fonksiyonu \(F_X(x)\):</strong></p>
       <ul>
         <li>\(x < 0\) için: \(F_X(x) = \int_{-\infty}^x 0\,dy = 0\).</li>
-        <li>\(0 \le x \le 2\) için: \(F_X(x) = \int_0^x \frac{3}{4}(2y - y^2)\,dy = \frac{3}{4}\left(x^2 - \frac{x^3}{3}\right) = \frac{3}{4}x^2 - \frac{1}{4}x^3\).</li>
-        <li>\(x > 2\) için: \(F_X(x) = \int_0^2 f_X(y)\,dy + \int_2^x 0\,dy = 1\).</li>
+        <li>\(0 \le x \le 2\) için (kukla değişken \(y\) ile \(0\)'dan \(x\)'e integre ederiz):
+          \[
+            \begin{aligned}
+              F_X(x) &= \int_{-\infty}^0 0\,dy + \int_0^x \frac{3}{4}(2y - y^2)\,dy = \frac{3}{4}\left[y^2 - \frac{y^3}{3}\right]_0^x \\
+              &= \frac{3}{4}\left(x^2 - \frac{x^3}{3}\right) = \frac{3}{4}x^2 - \frac{3}{12}x^3 = \frac{3}{4}x^2 - \frac{1}{4}x^3.
+            \end{aligned}
+          \]
+        </li>
+        <li>\(x > 2\) için: \(F_X(x) = \int_0^2 f_X(y)\,dy + \int_2^x 0\,dy = 1 + 0 = 1\).</li>
       </ul>
       \[ F_X(x) = \begin{cases} 0 & \text{eğer } x < 0, \\ \dfrac{3}{4}x^2 - \dfrac{1}{4}x^3 & \text{eğer } 0 \le x \le 2, \\ 1 & \text{eğer } x > 2. \end{cases} \]
       <p><strong>3. Aralık Olasılığı \(\mathbb{P}(\frac{1}{2} \le X < 1)\):</strong> \(X\) mutlak sürekli olduğundan tek noktaların olasılığı sıfırdır (\(\mathbb{P}(X=\frac{1}{2}) = \mathbb{P}(X=1) = 0\)); yani doğrudan \(F_X(1) - F_X(\frac{1}{2})\) hesaplanır:</p>
-      \[ F_X(1) = \frac{3}{4}(1) - \frac{1}{4}(1) = \frac{2}{4} = \frac{1}{2} = \frac{16}{32}, \qquad F_X\!\left(\frac{1}{2}\right) = \frac{3}{4}\cdot\frac{1}{4} - \frac{1}{4}\cdot\frac{1}{8} = \frac{3}{16} - \frac{1}{32} = \frac{5}{32}. \]
-      \[ \mathbb{P}\!\left(\frac{1}{2} \le X < 1\right) = \frac{16}{32} - \frac{5}{32} = \boxed{\frac{11}{32} = 0{,}34375.} \]
+      \[
+        \begin{aligned}
+          F_X(1) &= \frac{3}{4}(1)^2 - \frac{1}{4}(1)^3 = \frac{3}{4} - \frac{1}{4} = \frac{2}{4} = \frac{1}{2} = \frac{16}{32}, \\
+          F_X\!\left(\frac{1}{2}\right) &= \frac{3}{4}\left(\frac{1}{2}\right)^2 - \frac{1}{4}\left(\frac{1}{2}\right)^3 = \frac{3}{4}\cdot\frac{1}{4} - \frac{1}{4}\cdot\frac{1}{8} = \frac{3}{16} - \frac{1}{32} = \frac{6}{32} - \frac{1}{32} = \frac{5}{32}, \\
+          \mathbb{P}\!\left(\frac{1}{2} \le X < 1\right) &= F_X(1) - F_X\!\left(\frac{1}{2}\right) = \frac{16}{32} - \frac{5}{32} = \boxed{\frac{11}{32} = 0{,}34375.}
+        \end{aligned}
+      \]
       <div class="plaus-box">
         <div class="plaus-title">✓ Plausibilitätsprüfung</div>
         <p>Sınır kontrolü: \(F_X(0) = 0\), \(F_X(2) = \frac{3}{4}(4) - \frac{1}{4}(8) = 3 - 2 = 1\), türev kontrolü \(F_X'(x) = \frac{3}{2}x - \frac{3}{4}x^2 = \frac{3}{4}(2x - x^2) = f_X(x)\)! Parabol \(x=1\)'de tepe yaptığı için \([\frac{1}{2}, 1]\) aralığı sol yarının (\([0,1]\), olasılık \(\frac{1}{2}\)) çoğunluğunu (\(\frac{11}{32} \approx 0{,}344\)) taşır — tamamen tutarlı!</p>
@@ -1108,13 +1259,29 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Bir sonraki adımda \(k\)'yı \(k! = k(k-1)!\) ile sadeleştirebilmek için \(k=0\) teriminin sıfır olduğunu açıkça gösterip toplamı \(k=1\)'den başlattık (çünkü \((-1)!\) tanımsızdır!).</div>
     </div>
     <div class="step-item" data-step-title="Adım 2: Faktöriyeli Sadeleştir ve λ·e⁻λ Çarpanını Dışarı Al">
-      <p>Her \(k \ge 1\) için \(\frac{k}{k!} = \frac{k}{k(k-1)!} = \frac{1}{(k-1)!}\) ve \(\lambda^k = \lambda \cdot \lambda^{k-1}\) yazalım. \(k\)'ya bağlı olmayan \(\lambda e^{-\lambda}\) sabitini toplam dışına alalım:</p>
-      \[ \mathbb{E}(X) = \lambda e^{-\lambda} \sum_{k=1}^{\infty} \frac{\lambda^{k-1}}{(k - 1)!}. \]
+      <p>Her \(k \ge 1\) için faktöriyel tanımıyla \(k! = k \cdot (k-1)!\) olduğundan \(\frac{k}{k!} = \frac{\cancel{k}}{\cancel{k}(k-1)!} = \frac{1}{(k-1)!}\) ve üs kuralıyla \(\lambda^k = \lambda^1 \cdot \lambda^{k-1}\) yazarız. \(k\)'ya bağlı olmayan \(\lambda e^{-\lambda}\) sabitini toplam dışına alalım:</p>
+      \[
+        \begin{aligned}
+          \mathbb{E}(X)
+          &= \sum_{k=1}^{\infty} k \cdot \frac{\lambda \cdot \lambda^{k-1}}{k \cdot (k - 1)!}\, e^{-\lambda}
+          = \sum_{k=1}^{\infty} \frac{\lambda \cdot \lambda^{k-1}}{(k - 1)!}\, e^{-\lambda} \\
+          &= \lambda e^{-\lambda} \sum_{k=1}^{\infty} \frac{\lambda^{k-1}}{(k - 1)!}.
+        \end{aligned}
+      \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Üstteki ve alttaki indeksleri aynı \((k-1)\) biçimine getirerek klasik üstel fonksiyon serisini ortaya çıkardık.</div>
     </div>
-    <div class="step-item" data-step-title="Adım 3: İndeks Kaydır (m = k − 1) ve Üstel Seriyi Kullan">
-      <p>\(m := k - 1\) tanımlarsak \(k = 1 \implies m = 0\) ve \(k \to \infty \implies m \to \infty\). <strong>Sıfırdan Ön Bilgi:</strong> Üstel fonksiyonun Taylor serisi her \(\lambda \in \mathbb{R}\) için \(\sum_{m=0}^{\infty} \frac{\lambda^m}{m!} = e^{\lambda}\)'dır!</p>
-      \[ \mathbb{E}(X) = \lambda e^{-\lambda} \sum_{m=0}^{\infty} \frac{\lambda^m}{m!} = \lambda e^{-\lambda} \cdot e^{\lambda} = \lambda \cdot e^{0} = \boxed{\lambda.} \]
+    <div class="step-item" data-step-title="Adım 3: İndeks Kaydır (j = k − 1) ve Üstel Seriyi Kullan">
+      <p>İndeks dönüşümü \(j := k - 1\) yapalım: \(k = 1 \implies j = 0\), \(k = 2 \implies j = 1\), \(\dots\), \(k \to \infty \implies j \to \infty\). <strong>Sıfırdan Ön Bilgi:</strong> Üstel fonksiyonun Taylor serisi her \(\lambda \in \mathbb{R}\) için \(\sum_{j=0}^{\infty} \frac{\lambda^j}{j!} = e^{\lambda}\)'dır!</p>
+      \[
+        \begin{aligned}
+          \mathbb{E}(X)
+          &= \lambda e^{-\lambda} \sum_{j=0}^{\infty} \frac{\lambda^j}{j!}
+          = \lambda e^{-\lambda} \cdot e^{\lambda} \\
+          &= \lambda e^{-\lambda + \lambda}
+          = \lambda \cdot e^{0}
+          = \boxed{\lambda.}
+        \end{aligned}
+      \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(e^{-\lambda}\cdot e^{\lambda} = 1\) sadeleşmesiyle Poisson parametresi \(\lambda\)'nın bizzat beklenen olay sayısı olduğunu eksiksiz kanıtladık!</div>
     </div>
   </div>
@@ -1132,11 +1299,21 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Üstteki üs \(\frac{x-\mu}{\sigma}\) biçiminde \(\mu\) etrafında merkezlenmiş olduğu için, baştaki \(x\)'i de \((x-\mu)\) etrafında merkezleyerek integrali tek fonksiyon + bilinen normalizasyon integrali şeklinde ikiye böldük.</div>
     </div>
     <div class="step-item" data-step-title="Adım 2: İlk İntegralde u = (x − μ)/σ Değişimi ve Nokta Simetrisi">
-      <p>İlk integralde \(u := \frac{x-\mu}{\sigma} \implies x - \mu = \sigma u\) ve \(dx = \sigma\,du\) koyalım:</p>
-      \[ \frac{1}{\sigma\sqrt{2\pi}} \int_{-\infty}^{\infty} (\sigma u)\, e^{-\frac{1}{2}u^2}\,(\sigma\,du) = \frac{\sigma}{\sqrt{2\pi}} \int_{-\infty}^{\infty} u\,e^{-\frac{1}{2}u^2}\,du. \]
-      <p>İntegrand \(h(u) := u e^{-u^2/2}\) <strong>tek fonksiyondur</strong> (<span class="de-term" data-tr="Nokta simetrisi (tek fonksiyon) — h(−u) = −h(u) özelliğini sağlayan fonksiyon; simetrik aralıktaki integrali mutlak yakınsaksa 0 olur.">Punktsymmetrie</span>): \(h(-u) = (-u)e^{-(-u)^2/2} = -u e^{-u^2/2} = -h(u)\). Ayrıca üstel azalma sayesinde \(\int_{-\infty}^\infty |u|e^{-u^2/2}\,du = 2\int_0^\infty u e^{-u^2/2}\,du = 2\bigl[-e^{-u^2/2}\bigr]_0^\infty = 2 < \infty\) (mutlak yakınsak!). Dolayısıyla integral tam <strong>sıfırdır</strong> ve:</p>
-      \[ \mathbb{E}(X) = 0 + \mu \cdot 1 = \boxed{\mu.} \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Tek bir fonksiyonun \((-\infty, +\infty)\) integralinin \(0\) olduğunu söylemeden önce mutlak yakınsaklığını (\(= 2 < \infty\)) doğruladık (çünkü \(\int_{-\infty}^\infty x\,dx\) gibi ıraksak tek fonksiyonlara sıfır denemez!).</div>
+      <p>İlk integralde doğrusal değişken dönüşümü yapalım: \(u := \frac{x-\mu}{\sigma} \iff x - \mu = \sigma u \iff x = \mu + \sigma u\). Buradan \(\frac{dx}{du} = \sigma \implies dx = \sigma\,du\) ve \(\sigma > 0\) olduğundan sınırlar \((-\infty, +\infty)\) korunur:</p>
+      \[
+        \begin{aligned}
+          I_1 &:= \frac{1}{\sigma\sqrt{2\pi}} \int_{-\infty}^{\infty} (x - \mu)\, e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2}\,dx \\
+          &= \frac{1}{\cancel{\sigma}\sqrt{2\pi}} \int_{-\infty}^{\infty} (\sigma u)\, e^{-\frac{1}{2}u^2}\,(\cancel{\sigma}\,du)
+          = \frac{\sigma}{\sqrt{2\pi}} \int_{-\infty}^{\infty} u\,e^{-\frac{1}{2}u^2}\,du.
+        \end{aligned}
+      \]
+      <p>İntegrand \(h(u) := u e^{-u^2/2}\) <strong>tek fonksiyondur</strong> (<span class="de-term" data-tr="Nokta simetrisi (tek fonksiyon) — h(−u) = −h(u) özelliğini sağlayan fonksiyon; simetrik aralıktaki integrali mutlak yakınsaksa 0 olur.">Punktsymmetrie</span>): \(h(-u) = (-u)e^{-(-u)^2/2} = -u e^{-u^2/2} = -h(u)\). Mutlak yakınsaklık kontrolü için \(w = \frac{1}{2}u^2 \implies dw = u\,du\) (\(u=0 \to w=0\), \(u\to\infty \to w\to\infty\)) koyarsak:</p>
+      \[ \int_{0}^{\infty} u e^{-\frac{1}{2}u^2}\,du = \int_{0}^{\infty} e^{-w}\,dw = \Bigl[-e^{-w}\Bigr]_0^{\infty} = 0 - (-1) = 1 \implies \int_{-\infty}^{\infty} |h(u)|\,du = 2 \cdot 1 = 2 < \infty. \]
+      <p>İntegral mutlak yakınsak olduğundan negatifi ve pozitifi güvenle ayırıp soldaki parçada \(s = -u\) (\(du = -ds\)) koyabiliriz:</p>
+      \[ \int_{-\infty}^{\infty} h(u)\,du = \int_{-\infty}^{0} h(u)\,du + \int_{0}^{\infty} h(u)\,du = -\int_{0}^{\infty} h(s)\,ds + \int_{0}^{\infty} h(u)\,du = 0. \]
+      <p>Böylece \(I_1 = 0\) elde edilir ve sonuç:</p>
+      \[ \mathbb{E}(X) = I_1 + \mu \cdot 1 = 0 + \mu = \boxed{\mu.} \]
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Tek bir fonksiyonun \((-\infty, +\infty)\) integralinin \(0\) olduğunu söylemeden önce \(w = u^2/2\) ile mutlak yakınsaklığını (\(= 2 < \infty\)) doğruladık (çünkü \(\int_{-\infty}^\infty x\,dx\) gibi ıraksak tek fonksiyonlara sıfır denemez!).</div>
     </div>
   </div>
 
@@ -1175,11 +1352,15 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
     <h4>Definition 9.32 — Varianz, Standardabweichung &amp; Verschiebungssatz (Skript S. 94)</h4>
     <p>\(\mathbb{E}(X^2)\) mevcut olan bir \(X\) rassal değişkeninin <strong>Varianz</strong>'ı ve <span class="de-term" data-tr="Standart sapma — varyansın karekökü σ_X = √Var(X); X ile aynı fiziksel/sayısal birime sahiptir.">Standardabweichung</span>'u:</p>
     \[ \operatorname{Var}(X) := \mathbb{E}\Bigl(\bigl(X - \mathbb{E}(X)\bigr)^2\Bigr), \qquad \sigma_X := \sqrt{\operatorname{Var}(X)}. \]
-    <p><strong>Verschiebungssatz (Hesaplamada Altın Formül!) — Sıfır Adım Atlamadan İspat:</strong> \(\mu := \mathbb{E}(X)\) sabit bir sayıdır! Kareyi açıp Lemma 9.30 (lineerlik) uygulayalım:</p>
+    <p><strong>Verschiebungssatz (Hesaplamada Altın Formül!) — Sıfır Adım Atlamadan İspat:</strong> \(\mu := \mathbb{E}(X)\) sabit bir sayıdır! Önce binom karesini açalım, ardından Lemma 9.30 (lineerlik) ve sabitin beklenen değeri \(\mathbb{E}(c) = c\) kuralını uygulayalım:</p>
     \[
       \begin{aligned}
-        \operatorname{Var}(X) &= \mathbb{E}\bigl((X - \mu)^2\bigr) = \mathbb{E}\bigl(X^2 - 2\mu X + \mu^2\bigr) \\
-        &= \mathbb{E}(X^2) - 2\mu\,\mathbb{E}(X) + \mu^2 = \mathbb{E}(X^2) - 2\mu^2 + \mu^2 = \boxed{\mathbb{E}(X^2) - \mathbb{E}(X)^2.}
+        \operatorname{Var}(X)
+        &= \mathbb{E}\bigl((X - \mu)^2\bigr)
+        = \mathbb{E}\bigl(X^2 - 2\mu X + \mu^2\bigr) && \text{(kare açılımı)} \\
+        &= \mathbb{E}(X^2) - 2\mu\,\mathbb{E}(X) + \mathbb{E}(\mu^2) && \text{(Lemma 9.30: lineerlik)} \\
+        &= \mathbb{E}(X^2) - 2\mu \cdot \mu + \mu^2 && \text{(}\mathbb{E}(X) = \mu,\; \mathbb{E}(\mu^2) = \mu^2\text{)} \\
+        &= \mathbb{E}(X^2) - 2\mu^2 + \mu^2 = \mathbb{E}(X^2) - \mu^2 = \boxed{\mathbb{E}(X^2) - \mathbb{E}(X)^2.}
       \end{aligned}
     \]
     <p>Burada \(\mathbb{E}(X^2)\) kesikli hâlde \(\sum_i X(\omega_i)^2 \mathbb{P}(\omega_i)\), mutlak sürekli hâlde (Satz 9.31 — fonksiyonun beklenen değeri: \(\mathbb{E}(g(X)) = \int_{-\infty}^\infty g(x)f_X(x)\,dx\) (kesiklide \(\sum g(x_i)p_X(x_i)\)), \(g(x)=x^2\)) \(\int_{\mathbb{R}} x^2 f_X(x)\,dx\) olur.</p>
@@ -1190,49 +1371,78 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
     <div class="step-item" data-step-title="Adım 1: Verschiebungssatz'ı Yaz ve k² = k(k−1) + k Parçalamasını Uygula">
       <p>Beispiel 9.28'den (Poisson dağılımında beklenen değer: \(\mathbb{E}(X) = \lambda\)) \(\mathbb{E}(X) = \lambda\) bulduk. Verschiebungssatz: \(\operatorname{Var}(X) = \mathbb{E}(X^2) - \lambda^2\).</p>
       \[ \operatorname{Var}(X) = \sum_{k=0}^{\infty} k^2 \frac{\lambda^k}{k!} e^{-\lambda} - \lambda^2. \]
-      <p><strong>Altın Cebirsel Hile:</strong> \(k^2\)'yi tek başına \(k!\) ile sadeleştirirsek payda \((k-1)!\) olur ama payda bir \(k\) daha kalır! Bunun yerine \(k^2 = k^2 - k + k = k(k - 1) + k\) yazarız:</p>
+      <p><strong>Altın Cebirsel Hile:</strong> \(k^2\)'yi doğrudan \(k!\) ile sadeleştirirsek payda \((k-1)!\) olur ama payda bir \(k\) daha kalır! Bunun yerine \(k\) çıkarıp ekleyelim: \(k^2 = (k^2 - k) + k = k(k - 1) + k\) (kontrol: \(k(k-1) + k = k^2 - k + k = k^2\) ✓!):</p>
       \[ \operatorname{Var}(X) = -\lambda^2 + e^{-\lambda} \sum_{k=0}^{\infty} \bigl(k(k - 1) + k\bigr)\frac{\lambda^k}{k!}. \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(k(k-1)\) çarpımı \(k! = k(k-1)(k-2)!\) ile doğrudan iki basamak sadeleşir; kalan \(+k\) terimi ise Bsp. 9.28'de (Poisson dağılımında beklenen değer: \(\mathbb{E}(X) = \lambda\)) hesapladığımız toplama eşittir!</div>
     </div>
-    <div class="step-item" data-step-title="Adım 2: İki Toplamı Ayır, Sıfır Terimleri At ve Üstel Serileri Topla">
-      <p>İlk toplamda \(k=0\) ve \(k=1\) için \(k(k-1)=0\)'dır, bu yüzden \(k=2\)'den başlar; ikinci toplamda \(k=0\) sıfırdır, \(k=1\)'den başlar:</p>
+    <div class="step-item" data-step-title="Adım 2: İki Toplamı Ayır, Sıfır Terimleri At ve İndeks Kaydır (j = k − 2)">
+      <p>Toplamı ikiye bölelim. İlk toplamda \(k = 0 \implies 0\cdot(-1) = 0\) ve \(k = 1 \implies 1\cdot 0 = 0\) olduğundan toplam \(k = 2\)'den başlar (ve \(k \ge 2\) için \(\frac{k(k-1)}{k!} = \frac{\cancel{k(k-1)}}{\cancel{k(k-1)}(k-2)!} = \frac{1}{(k-2)!}\)). İkinci toplamda \(k = 0\) sıfırdır, \(k = 1\)'den başlar:</p>
       \[
         \begin{aligned}
-          \operatorname{Var}(X) &= -\lambda^2 + e^{-\lambda} \sum_{k=2}^{\infty} \cancel{k(k-1)}\frac{\lambda^2 \cdot \lambda^{k-2}}{\cancel{k(k-1)}(k-2)!} + e^{-\lambda} \sum_{k=1}^{\infty} \cancel{k}\frac{\lambda \cdot \lambda^{k-1}}{\cancel{k}(k-1)!} \\
-          &= -\lambda^2 + \lambda^2 e^{-\lambda} \underbrace{\sum_{k=2}^{\infty} \frac{\lambda^{k-2}}{(k-2)!}}_{=\, e^{\lambda}\; (m=k-2)} + \lambda e^{-\lambda} \underbrace{\sum_{k=1}^{\infty} \frac{\lambda^{k-1}}{(k-1)!}}_{=\, e^{\lambda}\; (r=k-1)} \\
+          \operatorname{Var}(X)
+          &= -\lambda^2 + e^{-\lambda} \sum_{k=2}^{\infty} \frac{\cancel{k(k-1)}\,\lambda^2 \cdot \lambda^{k-2}}{\cancel{k(k-1)}(k-2)!} + e^{-\lambda} \sum_{k=1}^{\infty} \frac{\cancel{k}\,\lambda \cdot \lambda^{k-1}}{\cancel{k}(k-1)!} \\
+          &= -\lambda^2 + \lambda^2 e^{-\lambda} \sum_{k=2}^{\infty} \frac{\lambda^{k-2}}{(k-2)!} + \lambda e^{-\lambda} \sum_{k=1}^{\infty} \frac{\lambda^{k-1}}{(k-1)!}.
+        \end{aligned}
+      \]
+      <p>Şimdi ilk toplamda \(j := k - 2\) (\(k = 2 \implies j = 0\)) ve ikinci toplamda \(r := k - 1\) (\(k = 1 \implies r = 0\)) indeks kaydırmalarını yapıp \(\sum_{m=0}^\infty \frac{\lambda^m}{m!} = e^\lambda\) üstel serisini yerine koyalım:</p>
+      \[
+        \begin{aligned}
+          \operatorname{Var}(X)
+          &= -\lambda^2 + \lambda^2 e^{-\lambda} \sum_{j=0}^{\infty} \frac{\lambda^j}{j!} + \lambda e^{-\lambda} \sum_{r=0}^{\infty} \frac{\lambda^r}{r!} \\
+          &= -\lambda^2 + \lambda^2 e^{-\lambda} \cdot e^{\lambda} + \lambda e^{-\lambda} \cdot e^{\lambda} \\
           &= -\lambda^2 + \lambda^2 \cdot 1 + \lambda \cdot 1 = \boxed{\lambda.}
         \end{aligned}
       \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Poisson dağılımının muhteşem bir özelliği ortaya çıktı: Hem beklenen değeri hem varyansı tam olarak \(\lambda\)'dır (\(\mathbb{E}(X) = \operatorname{Var}(X) = \lambda\))!</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(-\lambda^2 + \lambda^2 = 0\) sadeleşmesiyle Poisson dağılımının muhteşem özelliği ortaya çıktı: Hem beklenen değeri hem varyansı tam olarak \(\lambda\)'dır (\(\mathbb{E}(X) = \operatorname{Var}(X) = \lambda\))!</div>
     </div>
   </div>
 
   <h4>Beispiel 9.34 — Normal Dağılımda \(\operatorname{Var}(X) = \sigma^2\) (Kısmi İntegrasyon, Skript S. 95)</h4>
   <div class="stepper">
     <div class="step-item" data-step-title="Adım 1: x² − μ² Farkını (x − μ) Cinsinden Merkezle">
-      <p>\(X \sim \mathcal{N}(\mu, \sigma^2)\) için \(\mathbb{E}(X) = \mu\). Verschiebungssatz ile \(\operatorname{Var}(X) = \mathbb{E}(X^2) - \mu^2\). Ayrıca \(\mu^2 = \mu^2 \cdot 1 = \mu^2 \int_{\mathbb{R}} f_X(x)\,dx\) yazarak tek integralde birleştirelim. Cebirsel özdeşlik: \(x^2 - \mu^2 = (x - \mu)^2 + 2\mu(x - \mu)\) (sağı açalım: \(x^2 - 2\mu x + \mu^2 + 2\mu x - 2\mu^2 = x^2 - \mu^2\) ✓!):</p>
+      <p>\(X \sim \mathcal{N}(\mu, \sigma^2)\) için \(\mathbb{E}(X) = \mu\). Verschiebungssatz ile \(\operatorname{Var}(X) = \mathbb{E}(X^2) - \mu^2\). Dışarıdaki \(-\mu^2\) sabitini integralin içine almak için \(\int_{\mathbb{R}} f_X(x)\,dx = 1\) normalizasyonunu kullanırız: \(\mu^2 = \mu^2 \cdot \int_{\mathbb{R}} f_X(x)\,dx = \int_{\mathbb{R}} \mu^2 f_X(x)\,dx\). Cebirsel özdeşlik olarak \(x^2 - \mu^2 = (x - \mu)^2 + 2\mu(x - \mu)\) yazabiliriz (sağı açıkça kontrol edelim: \((x^2 - 2\mu x + \mu^2) + (2\mu x - 2\mu^2) = x^2 - \mu^2\) ✓!):</p>
       \[
         \begin{aligned}
-          \operatorname{Var}(X) &= \frac{1}{\sigma\sqrt{2\pi}} \int_{\mathbb{R}} x^2 e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2}\,dx - \mu^2 \\
-          &= \frac{1}{\sigma\sqrt{2\pi}} \int_{\mathbb{R}} \bigl[(x - \mu)^2 + 2\mu(x - \mu)\bigr] e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2}\,dx.
+          \operatorname{Var}(X)
+          &= \int_{-\infty}^{\infty} x^2 f_X(x)\,dx - \mu^2 \int_{-\infty}^{\infty} f_X(x)\,dx \\
+          &= \int_{-\infty}^{\infty} (x^2 - \mu^2)\, f_X(x)\,dx \\
+          &= \frac{1}{\sigma\sqrt{2\pi}} \int_{-\infty}^{\infty} \bigl[(x - \mu)^2 + 2\mu(x - \mu)\bigr] e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2}\,dx.
         \end{aligned}
       \]
       <p>Ortadaki \(2\mu(x-\mu)\) teriminin integrali, Bsp. 9.29'da (Normal dağılımda beklenen değer: \(\mathbb{E}(X) = \mu\)) kanıtladığımız nokta simetrisi yüzünden \(0\)'dır! Geriye kalır:</p>
-      \[ \operatorname{Var}(X) = \frac{1}{\sigma\sqrt{2\pi}} \int_{\mathbb{R}} (x - \mu)^2 e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2}\,dx. \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Skript'in ilk 3 satırını tek tek açarak \(\operatorname{Var}(X) = \mathbb{E}((X-\mu)^2)\) formuna getirdik.</div>
+      \[ \operatorname{Var}(X) = \frac{1}{\sigma\sqrt{2\pi}} \int_{-\infty}^{\infty} (x - \mu)^2 e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2}\,dx. \]
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Skript'in ilk 3 satırını tek tek açarak \(-\mu^2\)'nin integral içine nasıl girdiğini ve \(\operatorname{Var}(X) = \mathbb{E}((X-\mu)^2)\) formuna nasıl geçildiğini gösterdik.</div>
     </div>
-    <div class="step-item" data-step-title="Adım 2: y = (x − μ)/σ Değişken Dönüşümü">
-      <p>\(y := \frac{x - \mu}{\sigma} \implies x - \mu = \sigma y \implies (x-\mu)^2 = \sigma^2 y^2\) ve \(dx = \sigma\,dy\). Sınırlar \((-\infty, +\infty)\) korunur (\(\sigma > 0\)):</p>
-      \[ \operatorname{Var}(X) = \frac{1}{\cancel{\sigma}\sqrt{2\pi}} \int_{-\infty}^{\infty} (\sigma^2 y^2)\, e^{-\frac{1}{2}y^2}\,(\cancel{\sigma}\,dy) = \frac{\sigma^2}{\sqrt{2\pi}} \int_{-\infty}^{\infty} y^2 e^{-\frac{1}{2}y^2}\,dy. \]
+    <div class="step-item" data-step-title="Adım 2: t = (x − μ)/σ Değişken Dönüşümü">
+      <p>Standartlaştırma dönüşümünü yapalım: \(t := \frac{x - \mu}{\sigma} \iff x - \mu = \sigma t \iff x = \mu + \sigma t\). Buradan \((x-\mu)^2 = \sigma^2 t^2\) ve \(\frac{dx}{dt} = \sigma \implies dx = \sigma\,dt\). \(\sigma > 0\) olduğundan sınırlar \((-\infty, +\infty)\) korunur:</p>
+      \[
+        \begin{aligned}
+          \operatorname{Var}(X)
+          &= \frac{1}{\cancel{\sigma}\sqrt{2\pi}} \int_{-\infty}^{\infty} (\sigma^2 t^2)\, e^{-\frac{1}{2}t^2}\,(\cancel{\sigma}\,dt) \\
+          &= \frac{\sigma^2}{\sqrt{2\pi}} \int_{-\infty}^{\infty} t^2 e^{-\frac{1}{2}t^2}\,dt.
+        \end{aligned}
+      \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Tüm \(\mu\) ve \(\sigma\) parametrelerini integralin dışına \(\sigma^2\) olarak çıkarıp parametresiz standart bir integrale indirdik!</div>
     </div>
-    <div class="step-item" data-step-title="Adım 3: Partielle Integration (Kısmi İntegrasyon) ile Gauß İntegraline Dön">
-      <p>\(y^2 e^{-y^2/2}\) ifadesini \(y \cdot \bigl(y e^{-y^2/2}\bigr)\) diye parçalarız! Çünkü zincir kuralıyla \(\frac{d}{dy}\left(e^{-\frac{1}{2}y^2}\right) = -y\,e^{-\frac{1}{2}y^2}\), yani \(y\,e^{-\frac{1}{2}y^2} = -\frac{d}{dy}\left(e^{-\frac{1}{2}y^2}\right)\):</p>
-      \[ \operatorname{Var}(X) = \frac{\sigma^2}{\sqrt{2\pi}} \int_{-\infty}^{\infty} y \left(-\frac{d}{dy} e^{-\frac{1}{2}y^2}\right) dy. \]
-      <p>Kısmi integrasyon formülü \(\int u\,v'\,dy = [u\,v] - \int u'\,v\,dy\) ile \(u(y) = y \implies u'(y) = 1\) ve \(v'(y) = -\frac{d}{dy}(e^{-y^2/2}) \implies v(y) = -e^{-y^2/2}\) alalım:</p>
-      \[ \operatorname{Var}(X) = \frac{\sigma^2}{\sqrt{2\pi}} \left( \underbrace{\Bigl[-y\,e^{-\frac{1}{2}y^2}\Bigr]_{-\infty}^{\infty}}_{=\, 0} \;-\; \int_{-\infty}^{\infty} 1 \cdot \left(-e^{-\frac{1}{2}y^2}\right) dy \right) = \sigma^2 \cdot \underbrace{\frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} e^{-\frac{1}{2}y^2}\,dy}_{=\, 1} = \boxed{\sigma^2.} \]
-      <p><em>Sınır terimi neden \(0\)?</em> \(|y| \to \infty\) iken \(e^{-y^2/2}\) üstel olarak sıfıra çöker ve lineer \(y\)'ye her zaman baskın gelir (\(\lim_{y\to\pm\infty} \frac{y}{e^{y^2/2}} = 0\)).</p>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(e^{-y^2/2}\)'nin ilkel fonksiyonu elemanter olmadığı için \(y\)'yi türevlenecek (\(u\)) değil, \(y e^{-y^2/2}\)'nin içine katıp integre edilecek (\(v'\)) kısma aldık! Böylece geriye tanıdık Gauß normalizasyon integrali (\(1\)) kaldı.</div>
+    <div class="step-item" data-step-title="Adım 3: Kısmi İntegrasyon (u = t, v' = t·e⁻ᵗ²/²) ve Sınır Limitleri">
+      <p>\(t^2 e^{-t^2/2}\) ifadesini \(t \cdot \bigl(t e^{-t^2/2}\bigr)\) biçiminde iki parçaya ayırıp <strong>kısmi integrasyon</strong> (\(\int u\,v'\,dt = [u\,v] - \int u'\,v\,dt\)) uygulayalım:</p>
+      <ul>
+        <li>\(u(t) = t \implies u'(t) = 1\),</li>
+        <li>\(v'(t) = t\,e^{-\frac{1}{2}t^2} \implies v(t) = -e^{-\frac{1}{2}t^2}\) (türevle doğrula: \(\frac{d}{dt}\bigl(-e^{-t^2/2}\bigr) = -(-t)e^{-t^2/2} = +t e^{-t^2/2} = v'(t)\) ✓!).</li>
+      </ul>
+      <p>Formülde yerine koyup çift eksi işaretini (\(-\int (-e^{-t^2/2}) = +\int e^{-t^2/2}\)) açıkça düzenleyelim:</p>
+      \[
+        \begin{aligned}
+          \operatorname{Var}(X)
+          &= \frac{\sigma^2}{\sqrt{2\pi}} \left( \Bigl[-t\,e^{-\frac{1}{2}t^2}\Bigr]_{-\infty}^{\infty} \;-\; \int_{-\infty}^{\infty} 1 \cdot \left(-e^{-\frac{1}{2}t^2}\right) dt \right) \\
+          &= \frac{\sigma^2}{\sqrt{2\pi}} \left( 0 + \int_{-\infty}^{\infty} e^{-\frac{1}{2}t^2}\,dt \right) \\
+          &= \sigma^2 \cdot \underbrace{\frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} e^{-\frac{1}{2}t^2}\,dt}_{=\, 1 \text{ (Bsp. 9.8)}}
+          = \boxed{\sigma^2.}
+        \end{aligned}
+      \]
+      <p><strong>Sınır terimi neden tam olarak \(0\)?</strong> Has olmayan integral tanımıyla iki ucu ayrı limit olarak açarız ve L'Hôpital uygularız:</p>
+      \[ \lim_{t \to \pm\infty} \left(-t\,e^{-\frac{1}{2}t^2}\right) = -\lim_{t \to \pm\infty} \frac{t}{e^{\frac{1}{2}t^2}} \stackrel{\text{L'H}}{=} -\lim_{t \to \pm\infty} \frac{1}{t\,e^{\frac{1}{2}t^2}} = 0 \implies \Bigl[-t\,e^{-\frac{1}{2}t^2}\Bigr]_{-\infty}^{\infty} = 0 - 0 = 0. \]
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(e^{-t^2/2}\)'nin ilkel fonksiyonu elemanter olmadığı için \(t\)'lerden birini \(v' = t e^{-t^2/2}\) içine katarak \(v = -e^{-t^2/2}\) ilkelini zahmetsizce elde ettik ve sınır teriminin L'Hôpital ile sıfıra gittiğini kanıtladık!</div>
     </div>
   </div>
 
@@ -1252,9 +1462,41 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
 
   <p><strong>Lemma 9.35 (varyans kuralları: \(\operatorname{Var}(cX+b) = c^2\operatorname{Var}(X)\) ve \(\operatorname{Var}(X+Y) = \operatorname{Var}(X) + \operatorname{Var}(Y) + 2\operatorname{Cov}(X,Y)\)) &amp; Bem. 9.36'nın (kovaryans tanımı ve kaydırma formülü: \(\operatorname{Cov}(X,Y) = \mathbb{E}(XY) - \mathbb{E}(X)\mathbb{E}(Y)\)) Tam Doğrulaması:</strong></p>
   <ul>
-    <li>\(\operatorname{Var}(cX) = \mathbb{E}\bigl((cX - \mathbb{E}(cX))^2\bigr) = \mathbb{E}\bigl(c^2(X - \mathbb{E}(X))^2\bigr) = c^2\operatorname{Var}(X)\).</li>
-    <li>\(U := X - \mathbb{E}(X)\) ve \(V := Y - \mathbb{E}(Y)\) dersek \((X+Y) - \mathbb{E}(X+Y) = U + V\), dolayısıyla \(\operatorname{Var}(X+Y) = \mathbb{E}((U+V)^2) = \mathbb{E}(U^2) + \mathbb{E}(V^2) + 2\mathbb{E}(UV) = \operatorname{Var}(X) + \operatorname{Var}(Y) + 2\operatorname{Cov}(X,Y)\).</li>
-    <li>Bem. 9.36: \(\mu_X := \mathbb{E}(X)\), \(\mu_Y := \mathbb{E}(Y)\) ile \((X-\mu_X)(Y-\mu_Y) = XY - \mu_Y X - \mu_X Y + \mu_X\mu_Y\). Beklenen değerin lineerliğiyle: \(\mathbb{E}(XY) - \mu_Y\mu_X - \mu_X\mu_Y + \mu_X\mu_Y = \mathbb{E}(XY) - \mu_X\mu_Y\).</li>
+    <li><strong>Ölçekleme ve öteleme (\(\operatorname{Var}(cX + b) = c^2\operatorname{Var}(X)\)):</strong> Önce \(\mathbb{E}(cX + b) = c\mathbb{E}(X) + b\) (Lemma 9.30 — beklenen değerin lineerliği \(\mathbb{E}(X+cY) = \mathbb{E}(X)+c\mathbb{E}(Y)\) ve monotonluğu \(X\le Y \implies \mathbb{E}(X)\le\mathbb{E}(Y)\) — lineerlik) yazıp \(+b\)'lerin nasıl götürdüğünü görelim:
+      \[
+        \begin{aligned}
+          \operatorname{Var}(cX + b)
+          &= \mathbb{E}\Bigl(\bigl((cX + b) - (c\mathbb{E}(X) + b)\bigr)^2\Bigr) \\
+          &= \mathbb{E}\Bigl(\bigl(cX + \cancel{b} - c\mathbb{E}(X) - \cancel{b}\bigr)^2\Bigr)
+          = \mathbb{E}\Bigl(c^2\bigl(X - \mathbb{E}(X)\bigr)^2\Bigr) \\
+          &= c^2\,\mathbb{E}\Bigl(\bigl(X - \mathbb{E}(X)\bigr)^2\Bigr) = c^2\operatorname{Var}(X).
+        \end{aligned}
+      \]
+      <em>(Özel durumlar: \(b = 0 \implies \operatorname{Var}(cX) = c^2\operatorname{Var}(X)\); \(c = 1 \implies \operatorname{Var}(X+b) = \operatorname{Var}(X)\).)</em>
+    </li>
+    <li><strong>Toplamın varyansı (\(\operatorname{Var}(X + Y)\)):</strong> \(U := X - \mathbb{E}(X)\) ve \(V := Y - \mathbb{E}(Y)\) kısaltmalarını kullanalım. Lineerlik gereği \(\mathbb{E}(X+Y) = \mathbb{E}(X) + \mathbb{E}(Y)\) olduğundan \((X+Y) - \mathbb{E}(X+Y) = (X - \mathbb{E}(X)) + (Y - \mathbb{E}(Y)) = U + V\):
+      \[
+        \begin{aligned}
+          \operatorname{Var}(X + Y)
+          &= \mathbb{E}\bigl((U + V)^2\bigr)
+          = \mathbb{E}\bigl(U^2 + 2UV + V^2\bigr) \\
+          &= \mathbb{E}(U^2) + \mathbb{E}(V^2) + 2\,\mathbb{E}(UV) \\
+          &= \operatorname{Var}(X) + \operatorname{Var}(Y) + 2\operatorname{Cov}(X, Y).
+        \end{aligned}
+      \]
+    </li>
+    <li><strong>Bem. 9.36 — Kovaryans kaydırma formülü:</strong> Sabitler \(\mu_X := \mathbb{E}(X)\), \(\mu_Y := \mathbb{E}(Y)\) ile çarpımı terim terim açıp lineerlik uygulayalım:
+      \[
+        \begin{aligned}
+          \operatorname{Cov}(X, Y)
+          &= \mathbb{E}\bigl[(X - \mu_X)(Y - \mu_Y)\bigr] \\
+          &= \mathbb{E}\bigl[XY - \mu_Y X - \mu_X Y + \mu_X\mu_Y\bigr] \\
+          &= \mathbb{E}(XY) - \mu_Y\,\mathbb{E}(X) - \mu_X\,\mathbb{E}(Y) + \mu_X\mu_Y \\
+          &= \mathbb{E}(XY) - \mu_Y\mu_X - \mu_X\mu_Y + \mu_X\mu_Y \\
+          &= \mathbb{E}(XY) - \mu_X\mu_Y = \mathbb{E}(XY) - \mathbb{E}(X)\,\mathbb{E}(Y).
+        \end{aligned}
+      \]
+    </li>
   </ul>
 
   <div class="trap-box">
@@ -1294,26 +1536,34 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
   <p>Skript'te verilen <strong>hem kesikli hem de mutlak sürekli kanıtı</strong> tek bir adım atlamadan inceleyelim:</p>
   <div class="stepper">
     <div class="step-item" data-step-title="İspat 1 — Kesikli Rassal Değişken Durumu (Skript S. 95)">
-      <p>Sabit \(\lambda > 0\) alalım. Varyans tanımındaki tüm terimler \((x_i - \mu)^2 \mathbb{P}(X = x_i) \ge 0\) olduğu için, toplamı yalnızca \(|x_i - \mu| \ge \lambda\) şartını sağlayan terimlerle sınırlandırırsak toplam büyüyemez (küçülür veya eşit kalır):</p>
+      <p>Sabit \(\lambda > 0\) alalım. Tüm indeksleri iki ayrık gruba böleriz: \(|x_i - \mu| < \lambda\) olanlar ve \(|x_i - \mu| \ge \lambda\) olanlar. Her terimde \((x_i - \mu)^2 \ge 0\) ve \(\mathbb{P}(X = x_i) \ge 0\) olduğundan ilk grubu atmak toplamı küçültür (veya eşit bırakır). Kalan her terimde \(|x_i - \mu| \ge \lambda \implies (x_i - \mu)^2 \ge \lambda^2\) yazıp \(\lambda^2\) sabitini toplam dışına çıkaralım:</p>
       \[
         \begin{aligned}
-          \sigma^2 = \operatorname{Var}(X) &= \sum_i (x_i - \mu)^2\,\mathbb{P}(X = x_i) \\
+          \sigma^2 = \operatorname{Var}(X)
+          &= \sum_i (x_i - \mu)^2\,\mathbb{P}(X = x_i) \\
+          &= \underbrace{\sum_{|x_i - \mu| < \lambda} (x_i - \mu)^2\,\mathbb{P}(X = x_i)}_{\ge\, 0} + \sum_{|x_i - \mu| \ge \lambda} (x_i - \mu)^2\,\mathbb{P}(X = x_i) \\
           &\ge \sum_{|x_i - \mu| \ge \lambda} (x_i - \mu)^2\,\mathbb{P}(X = x_i) \\
-          &\ge \sum_{|x_i - \mu| \ge \lambda} \lambda^2\,\mathbb{P}(X = x_i) = \lambda^2 \sum_{|x_i - \mu| \ge \lambda} \mathbb{P}(X = x_i) = \lambda^2\,\mathbb{P}\bigl(|X - \mu| \ge \lambda\bigr).
+          &\ge \sum_{|x_i - \mu| \ge \lambda} \lambda^2\,\mathbb{P}(X = x_i)
+          = \lambda^2 \sum_{|x_i - \mu| \ge \lambda} \mathbb{P}(X = x_i)
+          = \lambda^2\,\mathbb{P}\bigl(|X - \mu| \ge \lambda\bigr).
         \end{aligned}
       \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İlk "\(\ge\)" işareti negatif olmayan terimleri attığımız için, ikinci "\(\ge\)" işareti ise kalan her terimde \(|x_i - \mu| \ge \lambda \implies (x_i - \mu)^2 \ge \lambda^2\) olduğundan doğrudur!</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İlk "\(\ge\)" işareti negatif olmayan merkez toplamını attığımız için, ikinci "\(\ge\)" işareti ise kalan kuyruk bölgesindeki her terimde \((x_i - \mu)^2 \ge \lambda^2\) olduğundan kesinlikle doğrudur!</div>
     </div>
     <div class="step-item" data-step-title="İspat 2 — Mutlak Sürekli Rassal Değişken Durumu (Skript S. 96)">
-      <p>Yoğunluğu \(f(x) \ge 0\) olan mutlak sürekli \(X\) için integrali yalnızca kuyruk bölgesi \(\{x \in \mathbb{R} : |x - \mu| \ge \lambda\}\) üzerinde bırakırız (integrand her yerde \(\ge 0\)!):</p>
+      <p>Yoğunluğu \(f(x) \ge 0\) olan mutlak sürekli \(X\) için \(\mathbb{R}\)'yi \(\{|x - \mu| < \lambda\}\) ve \(\{|x - \mu| \ge \lambda\}\) şeklinde ikiye böleriz. İntegrand \((x - \mu)^2 f(x) \ge 0\) olduğundan merkez integralini atabiliriz; kuyruk bölgesinde ise \((x - \mu)^2 \ge \lambda^2\):</p>
       \[
         \begin{aligned}
-          \sigma^2 = \operatorname{Var}(X) &= \int_{\mathbb{R}} (x - \mu)^2 f(x)\,dx \\
+          \sigma^2 = \operatorname{Var}(X)
+          &= \int_{\mathbb{R}} (x - \mu)^2 f(x)\,dx \\
+          &= \underbrace{\int_{|x - \mu| < \lambda} (x - \mu)^2 f(x)\,dx}_{\ge\, 0} + \int_{|x - \mu| \ge \lambda} (x - \mu)^2 f(x)\,dx \\
           &\ge \int_{|x - \mu| \ge \lambda} (x - \mu)^2 f(x)\,dx \\
-          &\ge \lambda^2 \int_{|x - \mu| \ge \lambda} f(x)\,dx = \lambda^2\,\mathbb{P}\bigl(|X - \mu| \ge \lambda\bigr).
+          &\ge \int_{|x - \mu| \ge \lambda} \lambda^2 f(x)\,dx
+          = \lambda^2 \int_{|x - \mu| \ge \lambda} f(x)\,dx
+          = \lambda^2\,\mathbb{P}\bigl(|X - \mu| \ge \lambda\bigr).
         \end{aligned}
       \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Kesikli toplamdaki mantığın birebir sürekli integral karşılığını kurduk: \((x-\mu)^2 f(x) \ge 0\) olduğundan integral bölgesini daraltmak değeri azaltır, sonra \((x-\mu)^2 \ge \lambda^2\) ile alt sınır koyduk.</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Kesikli toplamdaki mantığın birebir sürekli integral karşılığını kurduk: \((x-\mu)^2 f(x) \ge 0\) olduğundan merkez bölgesini atmak değeri azaltır, sonra \((x-\mu)^2 \ge \lambda^2\) ile alt sınır koyup \(\lambda^2\)'yi dışarı aldık.</div>
     </div>
     <div class="step-item" data-step-title="Adım 3: λ² >0 ile Bölerek Eşitsizliği Tamamla">
       <p>Her iki durumda da \(\sigma^2 \ge \lambda^2\,\mathbb{P}(|X - \mu| \ge \lambda)\) elde ettik. \(\lambda > 0 \implies \lambda^2 > 0\) olduğu için eşitsizliğin iki tarafını \(\lambda^2\)'ye bölerken yön değişmez:</p>
@@ -1439,20 +1689,26 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
 
   <div class="stepper">
     <div class="step-item" data-step-title="Adım 1: Korelasyonsuz Olduklarını (Cov(X,Y) = 0) Göster">
-      <p>Tablonun son sütununda her \(\omega\) için \(X(\omega)Y(\omega) = 0\) olduğundan \(XY \equiv 0 \implies \mathbb{E}(XY) = 0\). Şimdi tek tek ortalamaları hesaplayalım:</p>
-      \[ \mathbb{E}(X) = \frac{1}{3}(1 + 0 - 1) = 0, \qquad \mathbb{E}(Y) = \frac{1}{3}(0 - 1 + 0) = -\frac{1}{3}. \]
-      <p>Dolayısıyla:</p>
-      \[ \operatorname{Cov}(X, Y) = \mathbb{E}(XY) - \mathbb{E}(X)\,\mathbb{E}(Y) = 0 - 0 \cdot \left(-\frac{1}{3}\right) = 0. \]
+      <p>Her \(\omega \in \{1, 2, 3\}\) temel olayının olasılığı \(\frac{1}{3}\) olduğundan tüm beklenen değerleri terim terim yazıp toplayalım:</p>
+      \[
+        \begin{aligned}
+          \mathbb{E}(X) &= \sum_{\omega=1}^3 X(\omega)\,\mathbb{P}(\{\omega\}) = (+1)\cdot\frac{1}{3} + 0\cdot\frac{1}{3} + (-1)\cdot\frac{1}{3} = \frac{1 + 0 - 1}{3} = 0, \\
+          \mathbb{E}(Y) &= \sum_{\omega=1}^3 Y(\omega)\,\mathbb{P}(\{\omega\}) = 0\cdot\frac{1}{3} + (-1)\cdot\frac{1}{3} + 0\cdot\frac{1}{3} = -\frac{1}{3}, \\
+          \mathbb{E}(XY) &= \sum_{\omega=1}^3 X(\omega)Y(\omega)\,\mathbb{P}(\{\omega\}) = 0\cdot\frac{1}{3} + 0\cdot\frac{1}{3} + 0\cdot\frac{1}{3} = 0.
+        \end{aligned}
+      \]
+      <p>Dolayısıyla Bem. 9.36 (kovaryans tanımı ve kaydırma formülü: \(\operatorname{Cov}(X,Y) = \mathbb{E}(XY) - \mathbb{E}(X)\mathbb{E}(Y)\)) ile kovaryans:</p>
+      \[ \operatorname{Cov}(X, Y) = \mathbb{E}(XY) - \mathbb{E}(X)\,\mathbb{E}(Y) = 0 - 0 \cdot \left(-\frac{1}{3}\right) = 0 - 0 = 0. \]
       <p>Yani \(X\) ve \(Y\) <strong>unkorreliert</strong> (korelasyonsuzdur)!</p>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(\mathbb{E}(XY) = \mathbb{E}(X)\mathbb{E}(Y)\) eşitliğinin sıfıra eşit olarak sağlandığını kanıtladık.</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(\mathbb{E}(XY) = \mathbb{E}(X)\mathbb{E}(Y)\) eşitliğinin sıfıra eşit olarak sağlandığını her temel olayı tek tek yerine koyarak kanıtladık.</div>
     </div>
     <div class="step-item" data-step-title="Adım 2: Bağımsız OLMADIKLARINI Tek Bir Noktada Çürüt">
-      <p>\((x, y) = (-1, -1)\) noktasını test edelim:</p>
+      <p>\((x, y) = (-1, -1)\) noktasında her bir olayı \(\Omega = \{1, 2, 3\}\) içindeki elemanlarına bakarak tek tek belirleyelim:</p>
       <ul>
-        <li>\(\{X \le -1\} = \{3\} \implies F_X(-1) = \mathbb{P}(X \le -1) = \frac{1}{3}\).</li>
-        <li>\(\{Y \le -1\} = \{2\} \implies F_Y(-1) = \mathbb{P}(Y \le -1) = \frac{1}{3}\).</li>
-        <li>Çarpımları: \(F_X(-1)\,F_Y(-1) = \frac{1}{3} \cdot \frac{1}{3} = \frac{1}{9}\).</li>
-        <li>Oysa ortak olay \(\{X \le -1 \text{ ve } Y \le -1\} = \{3\} \cap \{2\} = \emptyset \implies F_{X,Y}(-1, -1) = \mathbb{P}(\emptyset) = 0\)!</li>
+        <li>\(X(1) = +1 > -1,\; X(2) = 0 > -1,\; X(3) = -1 \le -1 \implies \{X \le -1\} = \{3\} \implies F_X(-1) = \mathbb{P}(\{3\}) = \frac{1}{3}\).</li>
+        <li>\(Y(1) = 0 > -1,\; Y(2) = -1 \le -1,\; Y(3) = 0 > -1 \implies \{Y \le -1\} = \{2\} \implies F_Y(-1) = \mathbb{P}(\{2\}) = \frac{1}{3}\).</li>
+        <li>Kenar dağılımların çarpımı: \(F_X(-1)\,F_Y(-1) = \frac{1}{3} \cdot \frac{1}{3} = \frac{1}{9}\).</li>
+        <li>Ortak olay: \(\{X \le -1 \text{ ve } Y \le -1\} = \{X \le -1\} \cap \{Y \le -1\} = \{3\} \cap \{2\} = \emptyset \implies F_{X,Y}(-1, -1) = \mathbb{P}(\emptyset) = 0\)!</li>
       </ul>
       \[ F_{X,Y}(-1, -1) = 0 \neq \frac{1}{9} = F_X(-1)\,F_Y(-1) \implies \textbf{X ve Y bağımsız DEĞİLDİR!} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Bağımsızlık <em>tüm</em> \((x,y)\in\mathbb{R}^2\) için sağlanmak zorundadır; tek bir \((x,y)\) noktasında eşitliğin bozulması bağımsızlığı çürütmeye yeter! (Sezgisel olarak: \(Y=-1\) olduğunu biliyorsan \(\omega=2\) demektir, yani \(X\)'in kesinlikle \(0\) olduğunu bilirsin — tam bağımlılık!)</div>
@@ -1507,7 +1763,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
   <div class="formula-card">
     \[ f_{X,Y}(x, y) = \frac{1}{2\pi\sqrt{1 - \rho^2}} \exp\!\left(-\frac{x^2 - 2\rho x y + y^2}{2(1 - \rho^2)}\right) \qquad \forall (x, y) \in \mathbb{R}^2. \]
   </div>
-  <p>Hedefimiz: <strong>(1)</strong> Kenar yoğunluklar \(f_X(x)\) ve \(f_Y(y)\)'nin her \(0 \le \rho < 1\) için standart normal \(\mathcal{N}(0,1)\) olduğunu tam kareye tamamlamayla (<span class="de-term" data-tr="Tam kareye tamamlama — bir ifadeyi (y − ρx)² + kalan biçimine dönüştürme cebirsel tekniği.">quadratische Ergänzung</span>) kanıtlamak; <strong>(2)</strong> buna rağmen \(X\) ve \(Y\)'nin yalnızca \(\rho = 0\) iken bağımsız olduğunu göstermek!</p>
+  <p>Hedefimiz: <strong>(1)</strong> Kenar yoğunluklar \(f_X(x)\) ve \(f_Y(y)\)'nin her \(0 \le \rho < 1\) için standart normal \(\mathcal{N}(0,1)\) olduğunu tam kareye tamamlamayla (<span class="de-term" data-tr="Tam kareye tamamlama — bir ifadeyi (y − ρx)² + kalan biçimine dönüştürme cebirsel tekniği.">quadratische Ergänzung</span>) kanıtlamak; <strong>(2)</strong> \(X\) ve \(Y\)'nin yalnızca \(\rho = 0\) iken bağımsız olduğunu göstermek; <strong>(3)</strong> \(\mathbb{E}(XY) = \operatorname{Cov}(X,Y) = \rho\) eşitliğini adım adım hesaplamak!</p>
 
   <div class="stepper">
     <div class="step-item" data-step-title="Adım 1: Randdichte fₓ(x) İntegralini Yaz">
@@ -1516,36 +1772,74 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İntegrasyon değişkeni \(y\) olduğu için, üssün payındaki ifadeyi \(y\)'ye bağlı bir tam kare + yalnızca \(x\)'e bağlı bir sabit biçimine dönüştürmemiz gerekiyor.</div>
     </div>
     <div class="step-item" data-step-title="Adım 2: Payı y'ye Göre Tam Kareye Tamamla (Quadratische Ergänzung)">
-      <p>Üssün payındaki \(y^2 - 2\rho x y + x^2\) ifadesinde \(y\)'nin katsayısı \(-2\rho x\)'tir; bunun yarısı \(-\rho x\) ve karesi \(\rho^2 x^2\) olur. Dolayısıyla \(\rho^2 x^2\) ekleyip çıkaralım:</p>
+      <p>Üssün payındaki \(y^2 - 2\rho x y + x^2\) ifadesini \(y\) cinsinden tam kareye tamamlayalım: \(y\)'nin katsayısı \(-2\rho x\)'tir; bunun yarısı \(-\rho x\) ve karesi \((-\rho x)^2 = \rho^2 x^2\) olur. Dolayısıyla ifadeye \(\rho^2 x^2\) ekleyip çıkararak \((y - \rho x)^2 = y^2 - 2\rho x y + \rho^2 x^2\) karesini kurar, kalan \(x^2 - \rho^2 x^2\) terimlerini \(x^2\) ortak parantezine alırız:</p>
       \[
         \begin{aligned}
-          x^2 - 2\rho x y + y^2 &= \bigl(y^2 - 2\rho x y + \rho^2 x^2\bigr) - \rho^2 x^2 + x^2 \\
+          x^2 - 2\rho x y + y^2
+          &= y^2 - 2\rho x y + \underbrace{\rho^2 x^2 - \rho^2 x^2}_{=\, 0} + x^2 \\
+          &= \bigl(y^2 - 2\rho x y + \rho^2 x^2\bigr) + \bigl(x^2 - \rho^2 x^2\bigr) \\
           &= (y - \rho x)^2 + (1 - \rho^2)x^2.
         \end{aligned}
       \]
-      <p>Şimdi bu ifadeyi paydadaki \(2(1 - \rho^2)\) ile bölelim (önündeki eksi işaretini her iki kesre dağıtalım!):</p>
-      \[ -\frac{x^2 - 2\rho x y + y^2}{2(1 - \rho^2)} = -\frac{(y - \rho x)^2}{2(1 - \rho^2)} - \frac{\cancel{(1 - \rho^2)} x^2}{2\cancel{(1 - \rho^2)}} = -\frac{1}{2}x^2 - \frac{(y - \rho x)^2}{2(1 - \rho^2)}. \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Mucizevi sadeleşme tam burada gerçekleşti! \((1 - \rho^2)\) çarpanı \(x^2\)'nin önünden tamamen sadeleşti ve saf \(-\frac{1}{2}x^2\) terimi ortaya çıktı!</div>
+      <p>Şimdi bu ifadeyi paydadaki \(2(1 - \rho^2)\) ile bölüp kesri iki parçaya ayıralım (önündeki eksi işaretini her iki kesre dağıtıyoruz!):</p>
+      \[
+        \begin{aligned}
+          -\frac{x^2 - 2\rho x y + y^2}{2(1 - \rho^2)}
+          &= -\frac{(y - \rho x)^2 + (1 - \rho^2)x^2}{2(1 - \rho^2)} \\
+          &= -\frac{(y - \rho x)^2}{2(1 - \rho^2)} - \frac{\cancel{(1 - \rho^2)}\,x^2}{2\cancel{(1 - \rho^2)}}
+          = -\frac{1}{2}x^2 - \frac{(y - \rho x)^2}{2(1 - \rho^2)}.
+        \end{aligned}
+      \]
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Mucizevi sadeleşme tam burada gerçekleşti! \((1 - \rho^2)\) çarpanı \(x^2\)'nin önünden tamamen sadeleşti ve \(y\)'den bağımsız saf \(-\frac{1}{2}x^2\) terimi ortaya çıktı!</div>
     </div>
-    <div class="step-item" data-step-title="Adım 3: x'li Üsteli İntegral Dışına Çıkar">
-      <p>Üstel kural \(e^{A+B} = e^A \cdot e^B\) ile \(y\)'ye bağlı olmayan \(\exp(-\frac{1}{2}x^2)\) çarpanını integral dışına, \(\frac{1}{2\pi} = \frac{1}{\sqrt{2\pi}}\cdot\frac{1}{\sqrt{2\pi}}\) ayrımıyla birlikte alalım:</p>
-      \[ f_X(x) = \frac{1}{\sqrt{2\pi}} \exp\!\left(-\frac{1}{2}x^2\right) \cdot \underbrace{\frac{1}{\sqrt{2\pi}\sqrt{1 - \rho^2}} \int_{-\infty}^{\infty} \exp\!\left(-\frac{(y - \rho x)^2}{2(1 - \rho^2)}\right) dy}_{I(x)}. \]
+    <div class="step-item" data-step-title="Adım 3: e⁻ˣ²/² Çarpanını y-İntegralinin Dışına Çıkar">
+      <p>Üstel kural \(\exp(A + B) = \exp(A)\cdot\exp(B)\) ile üsteli iki çarpana bölelim: \(\exp\!\left(-\frac{1}{2}x^2 - \frac{(y-\rho x)^2}{2(1-\rho^2)}\right) = e^{-\frac{1}{2}x^2} \cdot \exp\!\left(-\frac{(y-\rho x)^2}{2(1-\rho^2)}\right)\). \(e^{-x^2/2}\) terimi \(y\)'ye bağlı olmadığı için \(y\)-integralinin dışına çıkar! Ön katsayıyı da \(\frac{1}{2\pi} = \frac{1}{\sqrt{2\pi}}\cdot\frac{1}{\sqrt{2\pi}}\) diye paylaştıralım:</p>
+      \[
+        \begin{aligned}
+          f_X(x)
+          &= \frac{1}{2\pi\sqrt{1 - \rho^2}} \int_{-\infty}^{\infty} e^{-\frac{1}{2}x^2} \cdot \exp\!\left(-\frac{(y - \rho x)^2}{2(1 - \rho^2)}\right) dy \\
+          &= \frac{1}{\sqrt{2\pi}} e^{-\frac{1}{2}x^2} \cdot \underbrace{\frac{1}{\sqrt{2\pi}\sqrt{1 - \rho^2}} \int_{-\infty}^{\infty} \exp\!\left(-\frac{(y - \rho x)^2}{2(1 - \rho^2)}\right) dy}_{I(x)}.
+        \end{aligned}
+      \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İntegralin içindeki fonksiyonu tanımaya başladık: bu, ortalaması \(\mu = \rho x\) ve standart sapması \(\sigma = \sqrt{1 - \rho^2}\) olan bir Normal yoğunluktur!</div>
     </div>
-    <div class="step-item" data-step-title="Adım 4: Substitüsyon ile I(x) = 1 Olduğunu Kanıtla">
-      <p>\(0 \le \rho < 1\) olduğundan \(\sqrt{1 - \rho^2} > 0\)'dır. \(x\) sabitken şu değişken dönüşümünü yapalım:</p>
-      \[ u := \frac{y - \rho x}{\sqrt{1 - \rho^2}} \implies y = \rho x + \sqrt{1 - \rho^2}\,u \implies dy = \sqrt{1 - \rho^2}\,du. \]
-      <p>\(\sqrt{1 - \rho^2} > 0\) olduğu için \(y \to \pm\infty \implies u \to \pm\infty\) (sınırlar değişmez). \(I(x)\) integraline yerleştirelim:</p>
-      \[ I(x) = \frac{1}{\sqrt{2\pi}\cancel{\sqrt{1 - \rho^2}}} \int_{-\infty}^{\infty} \exp\!\left(-\frac{1}{2}u^2\right)\cancel{\sqrt{1 - \rho^2}}\,du = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} e^{-\frac{1}{2}u^2}\,du = 1. \]
+    <div class="step-item" data-step-title="Adım 4: u = (y − ρx)/√(1−ρ²) Substitüsyonu ile I(x) = 1 Kanıtı">
+      <p>\(0 \le \rho < 1\) olduğundan \(1 - \rho^2 > 0\) ve \(\sqrt{1 - \rho^2} > 0\)'dır. \(x\) sabitken şu doğrusal değişken dönüşümünü yapalım:</p>
+      \[ u := \frac{y - \rho x}{\sqrt{1 - \rho^2}} \iff y = \rho x + \sqrt{1 - \rho^2}\,u \implies \frac{dy}{du} = \sqrt{1 - \rho^2} \implies dy = \sqrt{1 - \rho^2}\,du. \]
+      <p>Ayrıca \(\frac{(y - \rho x)^2}{2(1 - \rho^2)} = \frac{1}{2}\left(\frac{y - \rho x}{\sqrt{1 - \rho^2}}\right)^2 = \frac{1}{2}u^2\) ve \(\sqrt{1 - \rho^2} > 0\) olduğundan \(y \to \pm\infty \implies u \to \pm\infty\) (sınırlar değişmez). \(I(x)\) integraline yerleştirelim:</p>
+      \[
+        \begin{aligned}
+          I(x)
+          &= \frac{1}{\sqrt{2\pi}\cancel{\sqrt{1 - \rho^2}}} \int_{-\infty}^{\infty} e^{-\frac{1}{2}u^2}\,\cancel{\sqrt{1 - \rho^2}}\,du \\
+          &= \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} e^{-\frac{1}{2}u^2}\,du = 1.
+        \end{aligned}
+      \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Substitüsyon Jacobian'ı \(\sqrt{1 - \rho^2}\) paydadaki kök ifadesini tam götürdü ve geriye değeri \(1\) olan standart Gauß integrali kaldı!</div>
     </div>
     <div class="step-item" data-step-title="Adım 5: Sonuç — Her ρ İçin N(0,1) Kenarlar, Yalnızca ρ = 0 İçin Bağımsızlık!">
       <p>\(I(x) = 1\) olduğundan \(f_X(x)\) şöyle elde edilir; ortak yoğunluk \(x\) ve \(y\)'ye göre tamamen simetrik olduğundan (\(x\) ile \(y\)'nin yerini değiştirince \(f_{X,Y}\) değişmez!) \(f_Y(y)\) de aynı formüldür:</p>
-      \[ f_X(x) = \frac{1}{\sqrt{2\pi}} \exp\!\left(-\frac{1}{2}x^2\right), \qquad f_Y(y) = \frac{1}{\sqrt{2\pi}} \exp\!\left(-\frac{1}{2}y^2\right) \implies X, Y \sim \mathcal{N}(0, 1). \]
+      \[ f_X(x) = \frac{1}{\sqrt{2\pi}} e^{-\frac{1}{2}x^2}, \qquad f_Y(y) = \frac{1}{\sqrt{2\pi}} e^{-\frac{1}{2}y^2} \implies X, Y \sim \mathcal{N}(0, 1). \]
       <p>Şimdi Satz 9.45(ii) (sürekli bağımsızlık kriteri: \(X, Y\text{ bağımsız} \iff f_{X,Y}(x,y) = f_X(x)\,f_Y(y)\)) bağımsızlık koşulunu kontrol edelim: \(f_X(x)f_Y(y) = \frac{1}{2\pi}\exp\left(-\frac{x^2+y^2}{2}\right)\). Bu çarpımın \(f_{X,Y}(x,y)\)'ye her \((x,y)\)'de eşit olması gerekir; özellikle \((x, y) = (0, 0)\) koyalım:</p>
-      \[ f_{X,Y}(0, 0) = f_X(0)\,f_Y(0) \iff \frac{1}{2\pi\sqrt{1 - \rho^2}} = \frac{1}{2\pi} \iff \sqrt{1 - \rho^2} = 1 \iff \boxed{\rho = 0.} \]
+      \[ f_{X,Y}(0, 0) = f_X(0)\,f_Y(0) \iff \frac{1}{2\pi\sqrt{1 - \rho^2}} = \frac{1}{2\pi} \iff \sqrt{1 - \rho^2} = 1 \iff 1 - \rho^2 = 1 \iff \boxed{\rho = 0.} \]
       <p>Tersine \(\rho = 0\) iken \(f_{X,Y}(x,y) = \frac{1}{2\pi}\exp(-\frac{x^2+y^2}{2}) = f_X(x)f_Y(y)\) her \((x,y)\)'de sağlanır! Sonuç: <strong>\(X\) ve \(Y\) ancak ve ancak \(\rho = 0\) iken bağımsızdır!</strong></p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İki değişkenin kenar yoğunlukları aynı \(\mathcal{N}(0,1)\) olsa bile ortak dağılımları \(\rho\)'ya göre bambaşka (bağımlı) olabilir; bu yüzden marjinal dağılımlar ortak dağılımı tek başına belirlemez!</div>
+    </div>
+    <div class="step-item" data-step-title="Adım 6: E(XY) = ρ ve Cov(X,Y) = ρ Hesabı (Adım Adım)">
+      <p>Bem. 9.46 (bağımsız yoğunluklu \(X,Y\) için \(f_{X,Y}=f_X f_Y\) daima vardır; bağımlıysa ortak yoğunluk olmayabilir (ör. \(Y=X\))) gereği \(\mathbb{E}(XY) = \int_{-\infty}^\infty \int_{-\infty}^\infty x y\, f_{X,Y}(x,y)\,dy\,dx\). Adım 2–3'te bulduğumuz tam kare ayrışımını \(f_{X,Y}(x,y) = f_X(x)\cdot\frac{1}{\sqrt{2\pi}\sqrt{1-\rho^2}}\exp\!\left(-\frac{(y-\rho x)^2}{2(1-\rho^2)}\right)\) yerine koyup, içteki \(y\)-integralinde yine \(u = \frac{y-\rho x}{\sqrt{1-\rho^2}}\) (\(y = \rho x + \sqrt{1-\rho^2}\,u\), \(dy = \sqrt{1-\rho^2}\,du\)) dönüşümünü yapalım:</p>
+      \[
+        \begin{aligned}
+          \mathbb{E}(XY)
+          &= \int_{-\infty}^{\infty} x\, f_X(x) \left(\frac{1}{\sqrt{2\pi}\sqrt{1 - \rho^2}} \int_{-\infty}^{\infty} y\,\exp\!\left(-\frac{(y - \rho x)^2}{2(1 - \rho^2)}\right) dy\right) dx \\
+          &= \int_{-\infty}^{\infty} x\, f_X(x) \left(\frac{1}{\sqrt{2\pi}\cancel{\sqrt{1 - \rho^2}}} \int_{-\infty}^{\infty} \bigl(\rho x + \sqrt{1 - \rho^2}\,u\bigr)\,e^{-\frac{1}{2}u^2}\,\cancel{\sqrt{1 - \rho^2}}\,du\right) dx \\
+          &= \int_{-\infty}^{\infty} x\, f_X(x) \Biggl(\rho x \underbrace{\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} e^{-\frac{1}{2}u^2}\,du}_{=\, 1} + \sqrt{1 - \rho^2}\underbrace{\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} u\,e^{-\frac{1}{2}u^2}\,du}_{=\, 0 \text{ (tek fonksiyon!)}}\Biggr) dx \\
+          &= \int_{-\infty}^{\infty} x\, f_X(x) \cdot (\rho x)\,dx
+          = \rho \int_{-\infty}^{\infty} x^2 f_X(x)\,dx
+          = \rho\,\mathbb{E}(X^2).
+        \end{aligned}
+      \]
+      <p>Adım 5'ten \(X \sim \mathcal{N}(0, 1)\) olduğu için \(\mathbb{E}(X) = 0\) ve \(\operatorname{Var}(X) = 1\), dolayısıyla \(\mathbb{E}(X^2) = \operatorname{Var}(X) + \mathbb{E}(X)^2 = 1 + 0^2 = 1\) (ve \(Y \sim \mathcal{N}(0,1) \implies \mathbb{E}(Y) = 0\)). Sonuç olarak:</p>
+      \[ \mathbb{E}(XY) = \rho \cdot 1 = \boxed{\rho} \qquad \text{ve} \qquad \operatorname{Cov}(X, Y) = \mathbb{E}(XY) - \mathbb{E}(X)\,\mathbb{E}(Y) = \rho - 0 \cdot 0 = \boxed{\rho.} \]
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Aynı tam kareye tamamlama ve \(u = (y-\rho x)/\sqrt{1-\rho^2}\) dönüşümünü \(\mathbb{E}(XY)\) integraline de uygulayarak \(\rho\) parametresinin tam olarak \(X\) ile \(Y\)'nin kovaryansı (ve standart sapmalar \(1\) olduğundan korelasyonu) olduğunu sıfırdan kanıtladık!</div>
     </div>
   </div>
 
@@ -1678,14 +1972,23 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
     <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
       <p><strong>1. \(\mathbb{E}(X)\), \(\mathbb{E}(X^2)\) ve \(\operatorname{Var}(X)\):</strong></p>
-      \[ \mathbb{E}(X) = \int_0^6 x \cdot \frac{1}{6}\,dx = \frac{1}{6}\left[\frac{x^2}{2}\right]_0^6 = \frac{1}{6} \cdot \frac{36}{2} = \frac{18}{6} = \boxed{3.} \]
-      \[ \mathbb{E}(X^2) = \int_0^6 x^2 \cdot \frac{1}{6}\,dx = \frac{1}{6}\left[\frac{x^3}{3}\right]_0^6 = \frac{1}{6} \cdot \frac{216}{3} = \frac{72}{6} = 12. \]
-      \[ \operatorname{Var}(X) = \mathbb{E}(X^2) - \mathbb{E}(X)^2 = 12 - 3^2 = 12 - 9 = \boxed{3.} \qquad (\sigma_X = \sqrt{3} \approx 1{,}732.) \]
-      <p><strong>2. \(Y = 2X - 5\) momentleri:</strong></p>
-      \[ \mathbb{E}(Y) = 2\mathbb{E}(X) - 5 = 2(3) - 5 = \boxed{1,} \qquad \operatorname{Var}(Y) = 2^2 \operatorname{Var}(X) = 4 \cdot 3 = \boxed{12.} \]
+      \[
+        \begin{aligned}
+          \mathbb{E}(X) &= \int_0^6 x \cdot \frac{1}{6}\,dx = \frac{1}{6}\left[\frac{x^2}{2}\right]_0^6 = \frac{1}{6}\left(\frac{6^2}{2} - \frac{0^2}{2}\right) = \frac{1}{6} \cdot \frac{36}{2} = \frac{18}{6} = \boxed{3,} \\
+          \mathbb{E}(X^2) &= \int_0^6 x^2 \cdot \frac{1}{6}\,dx = \frac{1}{6}\left[\frac{x^3}{3}\right]_0^6 = \frac{1}{6}\left(\frac{6^3}{3} - \frac{0^3}{3}\right) = \frac{1}{6} \cdot \frac{216}{3} = \frac{72}{6} = 12, \\
+          \operatorname{Var}(X) &= \mathbb{E}(X^2) - \mathbb{E}(X)^2 = 12 - 3^2 = 12 - 9 = \boxed{3} \qquad (\sigma_X = \sqrt{3} \approx 1{,}732).
+        \end{aligned}
+      \]
+      <p><strong>2. \(Y = 2X - 5\) momentleri (Lemma 9.30: beklenen değerin lineerliği \(\mathbb{E}(X+cY) = \mathbb{E}(X)+c\mathbb{E}(Y)\) ve monotonluğu \(X\le Y \implies \mathbb{E}(X)\le\mathbb{E}(Y)\) &amp; Lemma 9.35 — varyans kuralları: \(\operatorname{Var}(cX+b) = c^2\operatorname{Var}(X)\) ve \(\operatorname{Var}(X+Y) = \operatorname{Var}(X) + \operatorname{Var}(Y) + 2\operatorname{Cov}(X,Y)\)):</strong></p>
+      \[
+        \begin{aligned}
+          \mathbb{E}(Y) &= \mathbb{E}(2X - 5) = 2\mathbb{E}(X) - 5 = 2\cdot 3 - 5 = 6 - 5 = \boxed{1,} \\
+          \operatorname{Var}(Y) &= \operatorname{Var}(2X - 5) = \operatorname{Var}(2X) = 2^2\operatorname{Var}(X) = 4 \cdot 3 = \boxed{12.}
+        \end{aligned}
+      \]
       <p><strong>3. Çebişev Eşitsizliği vs. Gerçek Olasılık:</strong> \(\mu = 3\), \(\sigma^2 = 3\), \(\lambda = 3 > \sqrt{3}\):</p>
       \[ \mathbb{P}\bigl(|X - 3| \ge 3\bigr) \le \frac{\sigma^2}{\lambda^2} = \frac{3}{3^2} = \frac{3}{9} = \boxed{\frac{1}{3}.} \]
-      <p><strong>Gerçek olasılık:</strong> \(|X - 3| \ge 3 \iff X \le 0 \text{ veya } X \ge 6\). \(X\) yalnızca \([0, 6]\) üzerinde mutlak sürekli dağıldığı için bu kümede yalnızca uç noktalar \(\{0, 6\}\) kalır ve mutlak sürekli ZV için \(\mathbb{P}(X \in \{0, 6\}) = 0\)! Gerçekten \(0 \le \frac{1}{3}\) sağlanır (Çebişev eşitsizliğinin muhafazakâr doğasını canlı olarak gördük!).</p>
+      <p><strong>Gerçek olasılık:</strong> Mutlak değer eşitsizliğini açalım: \(|X - 3| \ge 3 \iff (X - 3 \ge 3 \text{ veya } X - 3 \le -3) \iff (X \ge 6 \text{ veya } X \le 0)\). \(X\) yalnızca \([0, 6]\) üzerinde mutlak sürekli dağıldığı için bu bölgede yalnızca iki tekil uç nokta \(\{0, 6\}\) kalır ve mutlak sürekli ZV için \(\mathbb{P}(X \in \{0, 6\}) = \mathbb{P}(X = 0) + \mathbb{P}(X = 6) = 0 + 0 = 0\)! Gerçekten \(0 \le \frac{1}{3}\) sağlanır (Çebişev eşitsizliğinin muhafazakâr doğasını canlı olarak gördük!).</p>
       <div class="plaus-box">
         <div class="plaus-title">✓ Plausibilitätsprüfung</div>
         <p>\([a, b]\) tekdüze dağılımının genel moment formülleri \(\mathbb{E}(X) = \frac{a+b}{2} = \frac{0+6}{2} = 3\) ve \(\operatorname{Var}(X) = \frac{(b-a)^2}{12} = \frac{36}{12} = 3\) — integral sonuçlarımızla birebir örtüşüyor!</p>
@@ -1745,13 +2048,32 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
     <div class="sol-body">
       <p><strong>1. Kenar Dağılımları ve Momentler:</strong></p>
       <ul>
-        <li>\(X\) kenar dağılımı (satır toplamları): \(\mathbb{P}(X=-1)=\frac{1}{4}\), \(\mathbb{P}(X=0)=\frac{1}{2}\), \(\mathbb{P}(X=1)=\frac{1}{4}\) (toplam \(= 1\)).</li>
-        <li>\(Y\) kenar dağılımı (sütun toplamları): \(\mathbb{P}(Y=0) = \frac{1}{4}+0+\frac{1}{4} = \frac{1}{2}\), \(\mathbb{P}(Y=2) = 0+\frac{1}{2}+0 = \frac{1}{2}\) (toplam \(= 1\)).</li>
-        <li>Beklenen değerler:
-          \[ \mathbb{E}(X) = (-1)\frac{1}{4} + 0\cdot\frac{1}{2} + 1\cdot\frac{1}{4} = 0, \qquad \mathbb{E}(Y) = 0\cdot\frac{1}{2} + 2\cdot\frac{1}{2} = 1. \]
+        <li>\(X\) kenar dağılımı (her satırdaki hücreleri toplayalım):
+          \[
+            \mathbb{P}(X = -1) = \frac{1}{4} + 0 = \frac{1}{4}, \qquad \mathbb{P}(X = 0) = 0 + \frac{1}{2} = \frac{1}{2}, \qquad \mathbb{P}(X = 1) = \frac{1}{4} + 0 = \frac{1}{4} \quad \left(\text{toplam: } \frac{1}{4}+\frac{1}{2}+\frac{1}{4}=1\right).
+          \]
         </li>
-        <li>Çarpımın beklenen değeri \(\mathbb{E}(XY)\):
-          \[ \mathbb{E}(XY) = (-1)(0)\frac{1}{4} + (0)(2)\frac{1}{2} + (1)(0)\frac{1}{4} = 0 + 0 + 0 = 0. \]
+        <li>\(Y\) kenar dağılımı (her sütundaki hücreleri toplayalım):
+          \[
+            \mathbb{P}(Y = 0) = \frac{1}{4} + 0 + \frac{1}{4} = \frac{2}{4} = \frac{1}{2}, \qquad \mathbb{P}(Y = 2) = 0 + \frac{1}{2} + 0 = \frac{1}{2} \quad \left(\text{toplam: } \frac{1}{2}+\frac{1}{2}=1\right).
+          \]
+        </li>
+        <li>Beklenen değerler:
+          \[
+            \begin{aligned}
+              \mathbb{E}(X) &= (-1)\cdot\frac{1}{4} + 0\cdot\frac{1}{2} + (+1)\cdot\frac{1}{4} = -\frac{1}{4} + 0 + \frac{1}{4} = 0, \\
+              \mathbb{E}(Y) &= 0\cdot\frac{1}{2} + 2\cdot\frac{1}{2} = 0 + 1 = 1.
+            \end{aligned}
+          \]
+        </li>
+        <li>Çarpımın beklenen değeri \(\mathbb{E}(XY)\) (sıfır olmayan 3 hücrede de \(x \cdot y = 0\); diğer 3 hücrenin olasılığı \(0\)):
+          \[
+            \begin{aligned}
+              \mathbb{E}(XY) &= \sum_{x \in \{-1,0,1\}} \sum_{y \in \{0,2\}} x\,y\,\mathbb{P}(X = x,\, Y = y) \\
+              &= (-1)(0)\cdot\frac{1}{4} + (-1)(2)\cdot 0 + (0)(0)\cdot 0 + (0)(2)\cdot\frac{1}{2} + (1)(0)\cdot\frac{1}{4} + (1)(2)\cdot 0 \\
+              &= 0 + 0 + 0 + 0 + 0 + 0 = 0.
+            \end{aligned}
+          \]
         </li>
         <li>Kovaryans (Bem. 9.36 — kovaryans tanımı ve kaydırma formülü: \(\operatorname{Cov}(X,Y) = \mathbb{E}(XY) - \mathbb{E}(X)\mathbb{E}(Y)\)):
           \[ \operatorname{Cov}(X, Y) = \mathbb{E}(XY) - \mathbb{E}(X)\,\mathbb{E}(Y) = 0 - 0 \cdot 1 = \boxed{0.} \]
@@ -1813,24 +2135,50 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
   <details class="sol-box">
     <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
-      <p><strong>1. Sabit \(c\) (Def. 9.44 — ortak yoğunluk \(f_{X,Y}\): \(F_{X,Y}(x,y) = \int_{-\infty}^x\int_{-\infty}^y f_{X,Y}(s,t)\,ds\,dt\) ve \(\iint_{\mathbb{R}^2} f_{X,Y} = 1\)):</strong></p>
-      \[ 1 = \int_0^1 \left(\int_0^x c\,x\,dy\right) dx = c \int_0^1 x \cdot [y]_0^x\,dx = c \int_0^1 x^2\,dx = c \left[\frac{x^3}{3}\right]_0^1 = \frac{c}{3} \implies \boxed{c = 3.} \]
+      <p><strong>1. Sabit \(c\) (Def. 9.44 — ortak yoğunluk \(f_{X,Y}\): \(F_{X,Y}(x,y) = \int_{-\infty}^x\int_{-\infty}^y f_{X,Y}(s,t)\,ds\,dt\) ve \(\iint_{\mathbb{R}^2} f_{X,Y} = 1\)):</strong> İç integralde \(y\)'ye göre integre ederken \(x\) sabittir, bu yüzden \(c\,x\) iç integralin dışına çıkar:</p>
+      \[
+        \begin{aligned}
+          1 &= \iint_{D} c\,x\,dy\,dx = \int_0^1 \left(\int_0^x c\,x\,dy\right) dx \\
+          &= c \int_0^1 x \Bigl[y\Bigr]_0^x\,dx = c \int_0^1 x \cdot (x - 0)\,dx = c \int_0^1 x^2\,dx \\
+          &= c \left[\frac{x^3}{3}\right]_0^1 = c\left(\frac{1^3}{3} - \frac{0^3}{3}\right) = \frac{c}{3} \implies \boxed{c = 3.}
+        \end{aligned}
+      \]
       <p><strong>2. Randdichten \(f_X(x)\) ve \(f_Y(y)\) (Satz 9.45(i) — kenar yoğunluklar: \(f_X(x) = \int_{-\infty}^\infty f_{X,Y}(x,y)\,dy\) ve \(f_Y(y) = \int_{-\infty}^\infty f_{X,Y}(x,y)\,dx\)):</strong></p>
       <ul>
-        <li><strong>\(f_X(x)\):</strong> \(x \notin [0,1]\) için \(f_X(x) = 0\). \(x \in [0,1]\) sabitken \(y\) yalnızca \([0, x]\) aralığında sıfırdan farklıdır:
-          \[ f_X(x) = \int_0^x 3x\,dy = 3x \cdot [y]_0^x = \boxed{3x^2 \quad (x \in [0, 1]), \quad 0 \text{ aksi hâlde.}} \]
+        <li><strong>\(f_X(x)\):</strong> \(x \notin [0,1]\) için \(f_X(x) = 0\). \(x \in [0,1]\) sabitken \(0 \le y \le x\) koşulu gereği \(y\) yalnızca \([0, x]\) aralığında sıfırdan farklıdır:
+          \[ f_X(x) = \int_0^x 3x\,dy = 3x \cdot \Bigl[y\Bigr]_0^x = 3x \cdot (x - 0) = \boxed{3x^2 \quad (x \in [0, 1]), \quad 0 \text{ aksi hâlde.}} \]
         </li>
         <li><strong>\(f_Y(y)\):</strong> \(y \notin [0,1]\) için \(f_Y(y) = 0\). \(y \in [0,1]\) sabitken \(y \le x \le 1\) koşuluyla \(x \in [y, 1]\):
-          \[ f_Y(y) = \int_y^1 3x\,dx = 3\left[\frac{x^2}{2}\right]_y^1 = \boxed{\frac{3}{2}(1 - y^2) \quad (y \in [0, 1]), \quad 0 \text{ aksi hâlde.}} \]
+          \[
+            \begin{aligned}
+              f_Y(y) &= \int_y^1 3x\,dx = 3\left[\frac{x^2}{2}\right]_y^1 = 3\left(\frac{1^2}{2} - \frac{y^2}{2}\right) \\
+              &= \boxed{\frac{3}{2}(1 - y^2) \quad (y \in [0, 1]), \quad 0 \text{ aksi hâlde.}}
+            \end{aligned}
+          \]
         </li>
       </ul>
       <p><strong>3. Bağımsızlık Kontrolü ve \(\mathbb{E}(XY)\):</strong></p>
-      <p>Örneğin \((x, y) = (\frac{1}{4}, \frac{1}{2})\) noktasında \(y > x\) olduğu için \(f_{X,Y}(\frac{1}{4}, \frac{1}{2}) = 0\), ama \(f_X(\frac{1}{4})\,f_Y(\frac{1}{2}) = 3\left(\frac{1}{16}\right) \cdot \frac{3}{2}\left(\frac{3}{4}\right) = \frac{27}{128} \neq 0\)! Satz 9.45(ii) (sürekli bağımsızlık kriteri: \(X, Y\text{ bağımsız} \iff f_{X,Y}(x,y) = f_X(x)\,f_Y(y)\)) uyarınca \(X\) ve \(Y\) <strong>bağımsız DEĞİLDİR!</strong></p>
-      <p>Bem. 9.46 (bağımsız yoğunluklu \(X,Y\) için \(f_{X,Y}=f_X f_Y\) daima vardır; bağımlıysa ortak yoğunluk olmayabilir (ör. \(Y=X\))) ile \(\mathbb{E}(XY)\):</p>
+      <p>Örneğin \((x, y) = \bigl(\frac{1}{4}, \frac{1}{2}\bigr)\) noktasında \(y = \frac{1}{2} > \frac{1}{4} = x\) olduğundan nokta \(D\) üçgeninin dışındadır ve \(f_{X,Y}\bigl(\frac{1}{4}, \frac{1}{2}\bigr) = 0\). Oysa kenar yoğunlukların çarpımı:</p>
       \[
         \begin{aligned}
-          \mathbb{E}(XY) &= \int_0^1 \int_0^x x y \cdot (3x)\,dy\,dx = 3 \int_0^1 x^2 \left[\frac{y^2}{2}\right]_0^x dx \\
-          &= \frac{3}{2} \int_0^1 x^4\,dx = \frac{3}{2}\left[\frac{x^5}{5}\right]_0^1 = \boxed{\frac{3}{10} = 0{,}3.}
+          f_X\!\left(\frac{1}{4}\right) &= 3\left(\frac{1}{4}\right)^2 = \frac{3}{16}, \qquad
+          f_Y\!\left(\frac{1}{2}\right) = \frac{3}{2}\left(1 - \left(\frac{1}{2}\right)^2\right) = \frac{3}{2}\left(1 - \frac{1}{4}\right) = \frac{3}{2}\cdot\frac{3}{4} = \frac{9}{8}, \\
+          f_X\!\left(\frac{1}{4}\right)\,f_Y\!\left(\frac{1}{2}\right) &= \frac{3}{16}\cdot\frac{9}{8} = \frac{27}{128} \neq 0 = f_{X,Y}\!\left(\frac{1}{4}, \frac{1}{2}\right).
+        \end{aligned}
+      \]
+      <p>Satz 9.45(ii) (sürekli bağımsızlık kriteri: \(X, Y\text{ bağımsız} \iff f_{X,Y}(x,y) = f_X(x)\,f_Y(y)\)) uyarınca \(X\) ve \(Y\) <strong>bağımsız DEĞİLDİR!</strong></p>
+      <p>Bem. 9.46 (bağımsız yoğunluklu \(X,Y\) için \(f_{X,Y}=f_X f_Y\) daima vardır; bağımlıysa ortak yoğunluk olmayabilir (ör. \(Y=X\))) ile \(\mathbb{E}(XY)\) hesabında içteki \(y\)-integralinde \(3x^2\) sabit olarak dışarı alınır:</p>
+      \[
+        \begin{aligned}
+          \mathbb{E}(XY)
+          &= \int_0^1 \left(\int_0^x x y \cdot (3x)\,dy\right) dx
+          = \int_0^1 3x^2 \left(\int_0^x y\,dy\right) dx \\
+          &= 3 \int_0^1 x^2 \left[\frac{y^2}{2}\right]_0^x dx
+          = 3 \int_0^1 x^2 \cdot \frac{x^2}{2}\,dx
+          = \frac{3}{2} \int_0^1 x^4\,dx \\
+          &= \frac{3}{2}\left[\frac{x^5}{5}\right]_0^1
+          = \frac{3}{2}\left(\frac{1^5}{5} - \frac{0^5}{5}\right)
+          = \frac{3}{2}\cdot\frac{1}{5} = \boxed{\frac{3}{10} = 0{,}3.}
         \end{aligned}
       \]
       <div class="plaus-box">

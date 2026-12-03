@@ -80,33 +80,37 @@ window.SECTIONS['sec-hm3-k3-param'] = String.raw`
   <h4>Satz 3.1 Türevlenebilirlik İspatı (Skript S. 21–22 — Satır Satır)</h4>
   <div class="stepper">
     <div class="step-item" data-step-title="Adım 1: Açık Küme İçinde Güvenli Adım ve Fark Oranını Kur">
-      <p>Sabit bir \(\mathbf{x} \in U\) ve yön \(1 \le k \le n\) seçelim. \(U\) açık bir küme olduğundan, \(\mathbf{x}\)'in etrafında küçük bir güvenlik payı vardır; öyle bir \(h_0 > 0\) seçebiliriz ki tüm \(0 < h < h_0\) için \(\mathbf{x} + h\hat{\mathbf{e}}_k \in U\) kalsın. Şimdi kısmi türev tanımındaki <span class="de-term" data-tr="Fark oranı — fonksiyonun değer değişiminin adım büyüklüğüne bölümü; h→0 limitinde türevi verir.">Differenzenquotient</span> (fark oranı) ifadesini yazıp iki integrali doğrusallık gereği tek integral altında toplayalım:</p>
-      \[ \frac{F(\mathbf{x} + h\hat{\mathbf{e}}_k) - F(\mathbf{x})}{h} = \frac{1}{h}\left(\int_a^b f(\mathbf{x} + h\hat{\mathbf{e}}_k, t)\,dt - \int_a^b f(\mathbf{x}, t)\,dt\right) = \int_a^b \frac{f(\mathbf{x} + h\hat{\mathbf{e}}_k, t) - f(\mathbf{x}, t)}{h}\,dt. \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Amacımız \(\lim_{h \to 0} \frac{F(\mathbf{x}+h\hat{\mathbf{e}}_k) - F(\mathbf{x})}{h}\) limitini hesaplamak. İntegralin sınırları \([a, b]\) sabit ve aynı olduğundan iki integrali tek çatı altında birleştirebildik.</div>
+      <p>Sabit bir \(\mathbf{x} \in U\) ve yön \(1 \le k \le n\) seçelim. \(U\) açık bir küme olduğundan, \(\mathbf{x}\)'in etrafında küçük bir güvenlik payı vardır; öyle bir \(h_0 > 0\) seçebiliriz ki tüm \(-h_0 \le h \le h_0\) için \(\mathbf{x} + h\hat{\mathbf{e}}_k \in U\) kalsın. Şimdi \(h \neq 0\) için kısmi türev tanımındaki <span class="de-term" data-tr="Fark oranı — fonksiyonun değer değişiminin adım büyüklüğüne bölümü; h→0 limitinde türevi verir.">Differenzenquotient</span> (fark oranı) ifadesini \(F\) tanımını yerine koyarak yazalım, aynı \([a, b]\) sınırlarındaki iki integrali doğrusallıkla birleştirelim ve \(t\)'den bağımsız \(\frac{1}{h}\) sabitini integralin içine çekelim:</p>
+      \[ \begin{aligned} \frac{F(\mathbf{x} + h\hat{\mathbf{e}}_k) - F(\mathbf{x})}{h} &= \frac{1}{h}\left(\int_a^b f(\mathbf{x} + h\hat{\mathbf{e}}_k, t)\,dt - \int_a^b f(\mathbf{x}, t)\,dt\right) \\ &= \frac{1}{h}\int_a^b \Bigl(f(\mathbf{x} + h\hat{\mathbf{e}}_k, t) - f(\mathbf{x}, t)\Bigr)\,dt \\ &= \int_a^b \frac{f(\mathbf{x} + h\hat{\mathbf{e}}_k, t) - f(\mathbf{x}, t)}{h}\,dt. \end{aligned} \]
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Amacımız \(\lim_{h \to 0} \frac{F(\mathbf{x}+h\hat{\mathbf{e}}_k) - F(\mathbf{x})}{h}\) limitini hesaplamak. İntegralin sınırları \([a, b]\) sabit ve aynı olduğundan iki integrali tek çatı altında birleştirebildik; \(h\) sayısı \(t\)'ye bağlı olmadığı için \(\frac{1}{h}\) doğrudan integralin içine girdi.</div>
     </div>
     <div class="step-item" data-step-title="Adım 2: İntegrandın İçine Ortalama Değer Teoremi (MWS) Uygula">
-      <p>Her sabit \(t \in [a, b]\) için \(s \mapsto f(\mathbf{x} + s\hat{\mathbf{e}}_k, t)\) tek değişkenli fonksiyonuna \([0, h]\) aralığında MWS uygulayalım. Öyle bir \(\xi_h \in [0, h]\) (değeri \(h\) ve \(t\)'ye bağlı olabilir) vardır ki:</p>
-      \[ \frac{f(\mathbf{x} + h\hat{\mathbf{e}}_k, t) - f(\mathbf{x}, t)}{h} = \frac{\partial f}{\partial x_k}(\mathbf{x} + \xi_h \hat{\mathbf{e}}_k, t). \]
-      <p>Bunu Adım 1'deki integralin içine yerleştiririz:</p>
+      <p>Önce \(0 < h \le h_0\) (sağdan yaklaşım) durumunu inceleyelim. Her sabit \(t \in [a, b]\) için tek değişkenli yardımcı fonksiyonu tanımlayalım:</p>
+      \[ g_t(s) := f(\mathbf{x} + s\hat{\mathbf{e}}_k, t) \qquad \bigl(s \in [0, h]\bigr). \]
+      <p>Uç değerler \(g_t(0) = f(\mathbf{x}, t)\) ile \(g_t(h) = f(\mathbf{x} + h\hat{\mathbf{e}}_k, t)\) olur; \(s\) yalnızca \(k\). koordinatı kaydırdığından türevi \(g_t'(s) = \frac{\partial f}{\partial x_k}(\mathbf{x} + s\hat{\mathbf{e}}_k, t)\)'dir. \(g_t\) fonksiyonuna \([0, h]\) aralığında MWS uygulayalım: öyle bir \(\xi_h \in (0, h) \subset [0, h]\) (değeri \(h\) ve \(t\)'ye bağlıdır) vardır ki:</p>
+      \[ \frac{f(\mathbf{x} + h\hat{\mathbf{e}}_k, t) - f(\mathbf{x}, t)}{h} = \frac{g_t(h) - g_t(0)}{h - 0} = g_t'(\xi_h) = \frac{\partial f}{\partial x_k}(\mathbf{x} + \xi_h \hat{\mathbf{e}}_k, t). \]
+      <p>Bu eşitliği Adım 1'deki integralin içine doğrudan yerleştiririz:</p>
       \[ \frac{F(\mathbf{x} + h\hat{\mathbf{e}}_k) - F(\mathbf{x})}{h} = \int_a^b \frac{\partial f}{\partial x_k}(\mathbf{x} + \xi_h \hat{\mathbf{e}}_k, t)\,dt. \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Bölüm hâlindeki fark oranından kurtulup doğrudan hedefimiz olan \(\frac{\partial f}{\partial x_k}\) ifadesini integralin içine getirdik. Tek sorun, içeride \(\mathbf{x}\) yerine \(\mathbf{x} + \xi_h \hat{\mathbf{e}}_k\) yazmasıdır; bunu da sonraki adımda yok edeceğiz.</div>
     </div>
     <div class="step-item" data-step-title="Adım 3: Kompakt Kutu Üzerinde Düzgün Sürekliliği Kullan">
-      <p>\(\frac{\partial f}{\partial x_k}\) sürekli varsayıldığından, yardımcı fonksiyon \((\xi, t) \mapsto \frac{\partial f}{\partial x_k}(\mathbf{x} + \xi\hat{\mathbf{e}}_k, t)\) kapalı ve sınırlı (kompakt) \([0, h_0] \times [a, b]\) kutusu üzerinde <strong>düzgün süreklidir</strong>. Dolayısıyla hangi küçük \(\varepsilon > 0\) hata payı verilirse verilsin, \(t\)'den <strong>bağımsız</strong> öyle bir \(\delta > 0\) vardır ki \(|\xi| < \delta\) sağlandığında <strong>tüm \(t \in [a, b]\) için aynı anda</strong>:</p>
+      <p>\(\frac{\partial f}{\partial x_k}\) sürekli varsayıldığından, yardımcı fonksiyon \(\Phi(\xi, t) := \frac{\partial f}{\partial x_k}(\mathbf{x} + \xi\hat{\mathbf{e}}_k, t)\) kapalı ve sınırlı (kompakt) \([-h_0, h_0] \times [a, b]\) kutusu üzerinde <strong>düzgün süreklidir</strong>. Yani verilen her \(\varepsilon > 0\) için, noktadan bağımsız öyle bir \(\delta > 0\) vardır ki \(\left|(\xi_1, t_1) - (\xi_2, t_2)\right| < \delta \implies |\Phi(\xi_1, t_1) - \Phi(\xi_2, t_2)| < \varepsilon\). Özel olarak \((\xi_1, t_1) = (\xi, t)\) ve \((\xi_2, t_2) = (0, t)\) seçersek mesafe \(\left|(\xi, t) - (0, t)\right| = |\xi|\) olur; dolayısıyla \(|\xi| < \delta\) sağlandığında <strong>tüm \(t \in [a, b]\) için aynı anda</strong>:</p>
       \[ \left|\frac{\partial f}{\partial x_k}(\mathbf{x} + \xi\hat{\mathbf{e}}_k, t) - \frac{\partial f}{\partial x_k}(\mathbf{x}, t)\right| < \varepsilon. \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(\xi_h\) noktası her \(t\) için farklı yerde olabilir. Eğer \(\delta\) da \(t\)'ye bağlı olsaydı sonsuz tane \(t\) için ortak küçük bir \(h\) seçemezdik. İşte \([a, b]\)'nin sonlu ve kapalı (kompakt) olması bize \(t\)'den bağımsız tek bir \(\delta\) hediye eder!</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(\xi_h\) noktası her \(t\) için farklı yerde olabilir. Eğer \(\delta\) da \(t\)'ye bağlı olsaydı sonsuz tane \(t\) için ortak küçük bir \(h\) seçemezdik. İşte \([-h_0, h_0] \times [a, b]\) kutusunun kompakt olması bize \(t\)'den tamamen bağımsız tek bir \(\delta\) hediye eder!</div>
     </div>
     <div class="step-item" data-step-title="Adım 4: Sağdan Limit h ↘ 0 İçin İntegral Farkını Tahmin Et">
-      <p>Şimdi \(0 < h < \min\{h_0, \delta\}\) seçelim. \(0 \le \xi_h \le h < \delta\) olduğundan Adım 3'teki eşitsizlik her \(t \in [a, b]\) için geçerlidir. Hedef integral ile fark oranı arasındaki farkın mutlak değerini üçgen eşitsizliği (\(\left|\int g\right| \le \int |g|\)) ile sınırlayalım:</p>
-      \[ \begin{aligned} \left|\frac{F(\mathbf{x} + h\hat{\mathbf{e}}_k) - F(\mathbf{x})}{h} - \int_a^b \frac{\partial f}{\partial x_k}(\mathbf{x}, t)\,dt\right| &= \left|\int_a^b \left(\frac{\partial f}{\partial x_k}(\mathbf{x} + \xi_h\hat{\mathbf{e}}_k, t) - \frac{\partial f}{\partial x_k}(\mathbf{x}, t)\right)dt\right| \\ &\le \int_a^b \left|\frac{\partial f}{\partial x_k}(\mathbf{x} + \xi_h\hat{\mathbf{e}}_k, t) - \frac{\partial f}{\partial x_k}(\mathbf{x}, t)\right|dt \\ &< \int_a^b \varepsilon\,dt = \varepsilon \cdot (b - a). \end{aligned} \]
-      <p>\(b - a\) sabit ve sonlu bir sayı olduğundan, \(\varepsilon > 0\) istendiği kadar küçük seçilerek \(\varepsilon(b-a)\) sıfıra yaklaştırılabilir. Böylece sağdan limit bulunur:</p>
+      <p>Şimdi \(0 < h < \min\{h_0, \delta\}\) seçelim. MWS'den gelen \(\xi_h\) sayısı \(0 < \xi_h < h < \delta\) aralığında olduğundan \(|\xi_h| < \delta\) sağlanır ve Adım 3'teki eşitsizlik her \(t \in [a, b]\) için geçerlidir. Fark oranı ile hedef integral arasındaki farkı tek integral altında birleştirip üçgen eşitsizliğini (\(\left|\int_a^b u(t)\,dt\right| \le \int_a^b |u(t)|\,dt\)) uygulayalım:</p>
+      \[ \begin{aligned} \left|\frac{F(\mathbf{x} + h\hat{\mathbf{e}}_k) - F(\mathbf{x})}{h} - \int_a^b \frac{\partial f}{\partial x_k}(\mathbf{x}, t)\,dt\right| &= \left|\int_a^b \frac{\partial f}{\partial x_k}(\mathbf{x} + \xi_h\hat{\mathbf{e}}_k, t)\,dt - \int_a^b \frac{\partial f}{\partial x_k}(\mathbf{x}, t)\,dt\right| \\ &= \left|\int_a^b \left(\frac{\partial f}{\partial x_k}(\mathbf{x} + \xi_h\hat{\mathbf{e}}_k, t) - \frac{\partial f}{\partial x_k}(\mathbf{x}, t)\right)dt\right| \\ &\le \int_a^b \left|\frac{\partial f}{\partial x_k}(\mathbf{x} + \xi_h\hat{\mathbf{e}}_k, t) - \frac{\partial f}{\partial x_k}(\mathbf{x}, t)\right|dt \\ &< \int_a^b \varepsilon\,dt = \varepsilon\,\Bigl[t\Bigr]_a^b = \varepsilon \cdot (b - a). \end{aligned} \]
+      <p>\(b - a > 0\) sabit ve sonlu bir sayı olduğundan, herhangi bir hedef hata payı \(\tilde{\varepsilon} > 0\) için başlangıçta \(\varepsilon := \frac{\tilde{\varepsilon}}{b - a}\) seçilerek tüm fark \(\tilde{\varepsilon}\)'den küçük kılınabilir. Böylece sağdan limit bulunur:</p>
       \[ \lim_{h \searrow 0} \frac{F(\mathbf{x} + h\hat{\mathbf{e}}_k) - F(\mathbf{x})}{h} = \int_a^b \frac{\partial f}{\partial x_k}(\mathbf{x}, t)\,dt. \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sabit \(\varepsilon\) üst sınırını \([a, b]\) üzerinde integre edince \(\varepsilon(b - a)\) çıktı. Dikkat et: Aralık sonsuz olsaydı (\(b = \infty\)), \(\varepsilon \cdot \infty\) işe yaramazdı! Sonlu aralık şartının kalbi tam olarak bu satırdır.</div>
     </div>
-    <div class="step-item" data-step-title="Adım 5: Soldan Limit h ↗ 0 ve Türevin Sürekliliği">
-      <p>Tamamen aynı argümanı \([-h_0, 0] \times [a, b]\) kompakt kutusu üzerinde \(h \nearrow 0\) (negatif adımlar) için tekrarladığımızda soldan limit de aynı \(\int_a^b \frac{\partial f}{\partial x_k}(\mathbf{x}, t)\,dt\) değerini verir. Sağdan ve soldan limitler eşit olduğundan \(\frac{\partial F}{\partial x_k}(\mathbf{x})\) vardır ve formül ispatlanmıştır.</p>
-      <p>Son olarak \(\frac{\partial F}{\partial x_k}\)'nın <em>sürekli</em> olduğu nereden gelir? \(\frac{\partial f}{\partial x_k} : U \times [a, b] \to \mathbb{R}\) sürekli olduğundan, Satz 3.1'in (sonlu aralıkta parametre integrali: sürekli \(f\) için \(F(\mathbf{x}) = \int_a^b f(\mathbf{x},t)\,dt\) süreklidir ve \(\partial_{x_k} F = \int_a^b \partial_{x_k} f(\mathbf{x},t)\,dt\)) ilk kısmını (süreklilik teoremini) \(f\) yerine \(\frac{\partial f}{\partial x_k}\) fonksiyonuna uygularız; çıkan parametre integrali \(\mathbf{x} \mapsto \int_a^b \frac{\partial f}{\partial x_k}(\mathbf{x}, t)\,dt = \frac{\partial F}{\partial x_k}(\mathbf{x})\) süreklidir. Böylece \(F \in C^1(U)\) olur.</p>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Türevin varlığı tek başına "sürekli türevlenebilirlik" (\(C^1\)) vermez; Satz 3.1'in (sonlu aralıkta parametre integrali: sürekli \(f\) için \(F(\mathbf{x}) = \int_a^b f(\mathbf{x},t)\,dt\) süreklidir ve \(\partial_{x_k} F = \int_a^b \partial_{x_k} f(\mathbf{x},t)\,dt\)) ilk cümlesini türev integraline geri besleyerek \(C^1\) şartını da eksiksiz kapattık.</div>
+    <div class="step-item" data-step-title="Adım 5: Soldan Limit h ↗ 0, F'nin Sürekliliği ve Türevin Sürekliliği">
+      <p><strong>Soldan limit (\(-\min\{h_0, \delta\} < h < 0\)):</strong> Negatif \(h\) için aralık \([h, 0]\)'dır. Aynı \(g_t(s) = f(\mathbf{x} + s\hat{\mathbf{e}}_k, t)\) fonksiyonuna \([h, 0]\) üzerinde MWS uygulandığında öyle bir \(\xi_h \in (h, 0)\) vardır ki:</p>
+      \[ \frac{f(\mathbf{x} + h\hat{\mathbf{e}}_k, t) - f(\mathbf{x}, t)}{h} = \frac{g_t(0) - g_t(h)}{0 - h} = g_t'(\xi_h) = \frac{\partial f}{\partial x_k}(\mathbf{x} + \xi_h\hat{\mathbf{e}}_k, t). \]
+      <p>Burada \(|\xi_h| < |h| < \delta\) olduğundan Adım 3–4'teki aynı tahmin \(\left|\frac{F(\mathbf{x}+h\hat{\mathbf{e}}_k) - F(\mathbf{x})}{h} - \int_a^b \frac{\partial f}{\partial x_k}(\mathbf{x}, t)\,dt\right| < \varepsilon(b - a)\) doğrudan geçerlidir. Dolayısıyla soldan limit de aynı değeri verir; sağdan ve soldan limitler eşit olduğundan \(\frac{\partial F}{\partial x_k}(\mathbf{x})\) vardır ve formül ispatlanmıştır.</p>
+      <p><strong>Süreklilik &amp; \(C^1\) kapanışı:</strong> \(F\)'nin kendisinin sürekliliği de aynı kompakt kutu fikrinden gelir: kapalı \(\overline{B_r(\mathbf{x})} \times [a, b]\) üzerinde \(f\) düzgün sürekli olduğundan \(|\mathbf{y} - \mathbf{x}| < \delta \implies |F(\mathbf{y}) - F(\mathbf{x})| \le \int_a^b |f(\mathbf{y}, t) - f(\mathbf{x}, t)|\,dt < \varepsilon(b - a)\). Aynı süreklilik teoremini (Satz 3.1'in — sonlu aralıkta parametre integrali: sürekli \(f\) için \(F(\mathbf{x}) = \int_a^b f(\mathbf{x},t)\,dt\) süreklidir ve \(\partial_{x_k} F = \int_a^b \partial_{x_k} f(\mathbf{x},t)\,dt\) — ilk kısmını) sürekli \(\frac{\partial f}{\partial x_k}\) fonksiyonuna uyguladığımızda \(\mathbf{x} \mapsto \int_a^b \frac{\partial f}{\partial x_k}(\mathbf{x}, t)\,dt = \frac{\partial F}{\partial x_k}(\mathbf{x})\) fonksiyonunun da sürekli olduğu çıkar. Böylece \(F \in C^1(U)\) olur.</p>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Negatif adımda pay ve paydadaki eksi işaretlerinin birbirini götürdüğünü (\(\frac{g_t(h)-g_t(0)}{h} = \frac{g_t(0)-g_t(h)}{0-h}\)) açıkça gösterdik ve Satz 3.1'in (sonlu aralıkta parametre integrali: sürekli \(f\) için \(F(\mathbf{x}) = \int_a^b f(\mathbf{x},t)\,dt\) süreklidir ve \(\partial_{x_k} F = \int_a^b \partial_{x_k} f(\mathbf{x},t)\,dt\)) ilk cümlesini türev integraline geri besleyerek \(C^1\) şartını da eksiksiz kapattık.</div>
     </div>
   </div>
 
@@ -205,23 +209,27 @@ window.SECTIONS['sec-hm3-k3-param'] = String.raw`
   <h4>Zincir Kuralı (<span class="de-term" data-tr="Çok değişkenli bileşke fonksiyonların türevini alma kuralı.">Kettenregel</span>) ile Türetme</h4>
   <div class="stepper">
     <div class="step-item" data-step-title="Adım 1: Üç Rolü Birbirinden Ayır — Yardımcı Fonksiyon G(u, v, w)">
-      <p>Alt sınır \(u\), üst sınır \(v\) ve integrandın içindeki parametre \(w\) olmak üzere üç ayrı değişkenli bir yardımcı fonksiyon tanımlayalım:</p>
-      \[ G(u, v, w) := \int_u^v f(x, w)\,dx. \]
-      <p>Bu sayede \(F(y)\) basitçe bir bileşke fonksiyon olur: \(F(y) = G\bigl(\alpha(y),\, \beta(y),\, y\bigr)\).</p>
+      <p>Alt sınır \(u\), üst sınır \(v\) ve integrandın içindeki parametre \(w\) olmak üzere üç ayrı değişkenli bir yardımcı fonksiyon ve bir yol fonksiyonu \(\gamma(y)\) tanımlayalım:</p>
+      \[ \begin{aligned} G(u, v, w) &:= \int_u^v f(x, w)\,dx, \\ \gamma(y) &:= \begin{pmatrix} \alpha(y) \\ \beta(y) \\ y \end{pmatrix} \quad \Longrightarrow \quad \gamma'(y) = \begin{pmatrix} \alpha'(y) \\ \beta'(y) \\ 1 \end{pmatrix}. \end{aligned} \]
+      <p>Bu sayede \(F(y)\) basitçe bir bileşke fonksiyon olur: \(F(y) = (G \circ \gamma)(y) = G\bigl(\alpha(y),\, \beta(y),\, y\bigr)\).</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Aynı \(y\) harfi üç farklı yerde geçtiği için kafamızın karışmasını önledik. Her yeri ayrı bir harfle (\(u, v, w\)) etiketleyip kısmi türevleri tek tek alacağız.</div>
     </div>
     <div class="step-item" data-step-title="Adım 2: Üç Kısmi Türevi (HDI + Satz 3.1 — sonlu aralıkta parametre integrali: F(x) = ∫_a^b f(x,t) dt sürekli ve ∂F/∂xₖ = ∫_a^b ∂f/∂xₖ dt) Hesapla">
+      <p>Her kısmi türevde diğer iki değişkeni sabit tutup tek değişkenli kuralları açıkça uygulayalım:</p>
       <ul>
-        <li><strong>Üst sınıra (\(v\)) göre:</strong> <span class="de-term" data-tr="Hauptsatz der Differential- und Integralrechnung — üst sınıra göre türev integrandı verir.">HDI</span> gereği \(\frac{\partial G}{\partial v}(u, v, w) = f(v, w)\).</li>
-        <li><strong>Alt sınıra (\(u\)) göre:</strong> İntegralin sınırlarını ters çevirdiğimizde öne eksi işareti gelir: \(\int_u^v = -\int_v^u\). HDI ile \(\frac{\partial G}{\partial u}(u, v, w) = -f(u, w)\).</li>
-        <li><strong>İç parametreye (\(w\)) göre:</strong> \(u\) ve \(v\) sabit tutulduğundan Satz 3.1 (ve Bem 3.2) doğrudan uygulanır: \(\frac{\partial G}{\partial w}(u, v, w) = \int_u^v \frac{\partial f}{\partial w}(x, w)\,dx\).</li>
+        <li><strong>Üst sınıra (\(v\)) göre (\(u, w\) sabit):</strong> <span class="de-term" data-tr="Hauptsatz der Differential- und Integralrechnung — üst sınıra göre türev integrandı verir.">HDI</span> gereği üst sınıra göre türev, integrandı \(x = v\) noktasında değerlendirir:
+          \[ \frac{\partial G}{\partial v}(u, v, w) = \frac{\partial}{\partial v}\left(\int_u^v f(x, w)\,dx\right) = f(v, w). \]</li>
+        <li><strong>Alt sınıra (\(u\)) göre (\(v, w\) sabit):</strong> İntegralin sınırlarını ters çevirdiğimizde öne eksi işareti gelir (\(\int_u^v = -\int_v^u\)); artık \(u\) üst sınır olduğundan HDI doğrudan uygulanır:
+          \[ \begin{aligned} G(u, v, w) &= \int_u^v f(x, w)\,dx = -\int_v^u f(x, w)\,dx, \\ \frac{\partial G}{\partial u}(u, v, w) &= -\frac{\partial}{\partial u}\left(\int_v^u f(x, w)\,dx\right) = -f(u, w). \end{aligned} \]</li>
+        <li><strong>İç parametreye (\(w\)) göre (\(u, v\) sabit):</strong> Sınırlar \(u, v\) artık sabit olduğundan Satz 3.1 (ve Bem 3.2) türevi doğrudan integralin içine çekmemize izin verir:
+          \[ \frac{\partial G}{\partial w}(u, v, w) = \frac{\partial}{\partial w}\left(\int_u^v f(x, w)\,dx\right) = \int_u^v \frac{\partial f}{\partial w}(x, w)\,dx. \]</li>
       </ul>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Üç kısmi türev de ayrı ayrı yalnızca tek bir kural gerektiriyor: ikisi 1D analizden HDI, biri de az önce ispatladığımız Satz 3.1 (sonlu aralıkta parametre integrali: sürekli \(f\) için \(F(\mathbf{x}) = \int_a^b f(\mathbf{x},t)\,dt\) süreklidir ve \(\partial_{x_k} F = \int_a^b \partial_{x_k} f(\mathbf{x},t)\,dt\))!</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Üç kısmi türev de ayrı ayrı yalnızca tek bir kural gerektiriyor: ikisi 1D analizden HDI (alt sınırda \(\int_u^v = -\int_v^u\) ters çevirmesinden eksi işareti gelir), biri de az önce ispatladığımız Satz 3.1 (sonlu aralıkta parametre integrali: sürekli \(f\) için \(F(\mathbf{x}) = \int_a^b f(\mathbf{x},t)\,dt\) süreklidir ve \(\partial_{x_k} F = \int_a^b \partial_{x_k} f(\mathbf{x},t)\,dt\))!</div>
     </div>
     <div class="step-item" data-step-title="Adım 3: Çok Değişkenli Zincir Kuralını Birleştir">
-      <p>Satz 1.2 (Kettenregel) gereği \(u = \alpha(y)\), \(v = \beta(y)\), \(w = y\) yerine koyarak çarpıp toplarız:</p>
-      \[ \begin{aligned} F'(y) &= \frac{\partial G}{\partial u}\cdot \alpha'(y) + \frac{\partial G}{\partial v}\cdot \beta'(y) + \frac{\partial G}{\partial w}\cdot \frac{dw}{dy} \\ &= -f\bigl(\alpha(y), y\bigr)\,\alpha'(y) + f\bigl(\beta(y), y\bigr)\,\beta'(y) + \int_{\alpha(y)}^{\beta(y)} \frac{\partial f}{\partial y}(x, y)\,dx \cdot 1. \end{aligned} \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Üç bileşeni topladığımızda Satz 3.3 (Leibniz kuralı: \(\frac{d}{dy}\int_{\alpha(y)}^{\beta(y)} f(x,y)\,dx = \int_{\alpha(y)}^{\beta(y)}\partial_y f(x,y)\,dx + f(\beta(y),y)\beta'(y) - f(\alpha(y),y)\alpha'(y)\)) formülü eksiksiz ortaya çıktı. Alt sınır teriminin önündeki eksi işaretinin kaynağı doğrudan \(\int_u^v = -\int_v^u\) ters çevirmesidir!</div>
+      <p>Satz 1.2 (Kettenregel) gereği \(F'(y) = \nabla G(\gamma(y)) \cdot \gamma'(y)\) yazalım ve Adım 2'deki üç kısmi türevde \(u = \alpha(y)\), \(v = \beta(y)\), \(w = y\) yerine koyalım:</p>
+      \[ \begin{aligned} F'(y) &= \frac{\partial G}{\partial u}\bigl(\alpha(y), \beta(y), y\bigr)\cdot \alpha'(y) + \frac{\partial G}{\partial v}\bigl(\alpha(y), \beta(y), y\bigr)\cdot \beta'(y) + \frac{\partial G}{\partial w}\bigl(\alpha(y), \beta(y), y\bigr)\cdot 1 \\ &= \bigl(-f\bigl(\alpha(y), y\bigr)\bigr)\cdot \alpha'(y) + f\bigl(\beta(y), y\bigr)\cdot \beta'(y) + \left(\int_{\alpha(y)}^{\beta(y)} \frac{\partial f}{\partial y}(x, y)\,dx\right)\cdot 1 \\ &= \int_{\alpha(y)}^{\beta(y)} \frac{\partial f}{\partial y}(x, y)\,dx + f\bigl(\beta(y), y\bigr)\,\beta'(y) - f\bigl(\alpha(y), y\bigr)\,\alpha'(y). \end{aligned} \]
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Üç bileşeni açıkça yerine yazıp topladığımızda Satz 3.3 (Leibniz kuralı: \(\frac{d}{dy}\int_{\alpha(y)}^{\beta(y)} f(x,y)\,dx = \int_{\alpha(y)}^{\beta(y)}\partial_y f(x,y)\,dx + f(\beta(y),y)\beta'(y) - f(\alpha(y),y)\alpha'(y)\)) formülü eksiksiz ortaya çıktı. Alt sınır teriminin önündeki eksi işaretinin kaynağı doğrudan \(\int_u^v = -\int_v^u\) ters çevirmesidir!</div>
     </div>
   </div>
 
@@ -251,24 +259,27 @@ window.SECTIONS['sec-hm3-k3-param'] = String.raw`
   <h3>Beispiel 3.4 — Neden Süreklilik Bozulabilir? (Dirichlet İntegrali, Skript S. 23)</h3>
   <p>\(f : \mathbb{R} \times [0, \infty) \to \mathbb{R}\) fonksiyonunu şöyle tanımlayalım:</p>
   \[ f(x, t) = \begin{cases} \dfrac{\sin(tx)}{t}, & t \neq 0 \\ x, & t = 0 \end{cases} \]
-  <p>Önce sürekliliği kontrol edelim: \(\lim_{u \to 0} \frac{\sin u}{u} = 1\) olduğundan, \(t \to 0\) iken \(\frac{\sin(tx)}{t} = x \cdot \frac{\sin(tx)}{tx} \to x \cdot 1 = x = f(x, 0)\). Yani \(f\), tüm \(\mathbb{R} \times [0, \infty)\) üzerinde <strong>tamamen süreklidir</strong>! Şimdi \(F(x) := \int_0^\infty f(x, t)\,dt\) değerini bilinen Dirichlet integrali \(\int_{-\infty}^{\infty} \frac{\sin u}{u}\,du = \pi\) (çift fonksiyon olduğundan \(\int_0^\infty \frac{\sin u}{u}\,du = \frac{\pi}{2}\)) yardımıyla hesaplayalım:</p>
+  <p>Önce sürekliliği kontrol edelim: \(x \neq 0\) için pay ve paydayı \(x\) ile çarpıp \(\lim_{u \to 0} \frac{\sin u}{u} = 1\) temel limitini kullanırsak, \(t \to 0\) iken \(\frac{\sin(tx)}{t} = x \cdot \frac{\sin(tx)}{tx} \to x \cdot 1 = x = f(x, 0)\); \(x = 0\) için ise her \(t > 0\)'da \(\frac{\sin(0)}{t} = 0 = f(0, 0)\). Yani \(f\), tüm \(\mathbb{R} \times [0, \infty)\) üzerinde <strong>tamamen süreklidir</strong>! Ayrıca \(h(u) = \frac{\sin u}{u}\) çift fonksiyondur (\(h(-u) = \frac{\sin(-u)}{-u} = \frac{-\sin u}{-u} = h(u)\)), dolayısıyla bilinen Dirichlet integrali \(\int_{-\infty}^{\infty} \frac{\sin u}{u}\,du = \pi\) ikiye bölünür:</p>
+  \[ \int_{-\infty}^{\infty} \frac{\sin u}{u}\,du = 2\int_0^\infty \frac{\sin u}{u}\,du = \pi \quad \Longrightarrow \quad \int_0^\infty \frac{\sin u}{u}\,du = \frac{\pi}{2}. \]
+  <p>Şimdi \(F(x) := \int_0^\infty f(x, t)\,dt\) integralini \(x\)'in işaretine göre üç durumda ayrı ayrı hesaplayalım:</p>
 
   <div class="stepper">
-    <div class="step-item" data-step-title="Durum 1: x &gt; 0 İçin Değişken Değiştirme (Substitution)">
-      <p>\(u = t x\) dönüşümü yapalım. \(x > 0\) sabit olduğu için \(du = x\,dt \implies dt = \frac{du}{x}\) ve \(t = \frac{u}{x}\) olur. Sınırlar: \(t = 0 \implies u = 0\); \(t \to +\infty\) ve \(x > 0 \implies u \to +\infty\).</p>
-      \[ F(x) = \int_0^\infty \frac{\sin(tx)}{t}\,dt = \int_0^\infty \frac{\sin u}{u / x}\cdot \frac{du}{x} = \int_0^\infty \frac{\sin u}{u}\,du = \frac{\pi}{2}. \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Paydaki \(x\) ile \(du/x\) içindeki \(1/x\) birbirini tam olarak götürdü; sonuç pozitif \(x\)'in büyüklüğünden bağımsız olarak sabit \(+\frac{\pi}{2}\) çıktı!</div>
+    <div class="step-item" data-step-title="Durum 1: x &gt; 0 İçin Değişken Değiştirme (Substitution u = tx)">
+      <p>Sabit \(x > 0\) için \(u = t x\) dönüşümü yapalım. Buradan \(t = \frac{u}{x}\) ve diferansiyel \(du = x\,dt \implies dt = \frac{du}{x}\) elde edilir. Yeni sınırlar: alt sınır \(t = 0 \implies u = 0 \cdot x = 0\); üst sınır \(t \to +\infty\) ve \(x > 0\) olduğundan \(u = tx \to +\infty\).</p>
+      \[ \begin{aligned} F(x) &= \int_0^\infty \frac{\sin(tx)}{t}\,dt \\ &= \int_0^\infty \frac{\sin u}{u / x}\cdot \frac{du}{x} \\ &= \int_0^\infty \frac{x \sin u}{u}\cdot \frac{1}{x}\,du \\ &= \int_0^\infty \frac{\sin u}{u}\,du = \frac{\pi}{2}. \end{aligned} \]
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(\frac{1}{u/x} = \frac{x}{u}\) ters çevirmesiyle paya çıkan \(x\) ile \(dt = \frac{du}{x}\)'den gelen \(\frac{1}{x}\) tam olarak sadeleşti; sonuç pozitif \(x\)'in büyüklüğünden bağımsız olarak sabit \(+\frac{\pi}{2}\) çıktı!</div>
     </div>
     <div class="step-item" data-step-title="Durum 2: x = 0 İçin Doğrudan Değer">
-      <p>\(x = 0\) koyduğumuzda her \(t \ge 0\) için \(f(0, t) = 0\) olur:</p>
+      <p>\(x = 0\) koyduğumuzda \(t > 0\) için \(f(0, t) = \frac{\sin(0)}{t} = 0\) ve \(t = 0\) için \(f(0, 0) = 0\), yani her \(t \ge 0\) için \(f(0, t) \equiv 0\) olur:</p>
       \[ F(0) = \int_0^\infty 0\,dt = 0. \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(x = 0\) özel bir sınırdır; \(u = tx\) dönüşümü \(x = 0\)'da yapılamadığı için ayrı hesapladık.</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(x = 0\) özel bir sınırdır; \(t = u/x\) bölmesi \(x = 0\)'da yapılamadığı için ayrı hesapladık.</div>
     </div>
-    <div class="step-item" data-step-title="Durum 3: x &lt; 0 İçin Sinüsün Tekliği">
-      <p>\(x < 0\) iken \(x = -|x|\) yazalım (burada \(|x| > 0\)). Sinüs tek fonksiyon olduğundan \(\sin(-t|x|) = -\sin(t|x|)\) elde edilir:</p>
-      \[ F(x) = \int_0^\infty \frac{\sin(-t|x|)}{t}\,dt = -\int_0^\infty \frac{\sin(t|x|)}{t}\,dt = -\frac{\pi}{2}. \]
-      <p>Tüm sonuçları birleştirirsek:</p>
+    <div class="step-item" data-step-title="Durum 3: x &lt; 0 İçin Sinüsün Tekliği ve Sıçrama Kanıtı">
+      <p>\(x < 0\) iken \(c := -x = |x| > 0\) yazalım (yani \(x = -c\)). Sinüs tek fonksiyon olduğundan \(\sin(tx) = \sin(-tc) = -\sin(tc)\) olur. Eksi işaretini integral dışına alıp pozitif \(c > 0\) için Durum 1'deki \(u = tc\) (\(t = u/c,\; dt = du/c\)) dönüşümünü uygularız:</p>
+      \[ \begin{aligned} F(x) &= \int_0^\infty \frac{\sin(-tc)}{t}\,dt \\ &= -\int_0^\infty \frac{\sin(tc)}{t}\,dt \\ &= -\int_0^\infty \frac{\sin u}{u / c}\cdot \frac{du}{c} \\ &= -\int_0^\infty \frac{\sin u}{u}\,du = -\frac{\pi}{2}. \end{aligned} \]
+      <p>Üç durumu birleştirirsek:</p>
       \[ F(x) = \int_0^\infty f(x, t)\,dt = \begin{cases} \dfrac{\pi}{2}, & x > 0 \\ 0, & x = 0 \\ -\dfrac{\pi}{2}, & x < 0 \end{cases} = \frac{\pi}{2}\operatorname{sgn}(x). \]
+      <p>Sağdan ve soldan limitler uyuşmaz: \(\lim_{x \searrow 0} F(x) = +\frac{\pi}{2} \neq -\frac{\pi}{2} = \lim_{x \nearrow 0} F(x)\).</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İntegrand \(f(x,t)\) kusursuz sürekli olmasına rağmen \(F(x)\) fonksiyonu \(x = 0\)'da \(-\frac{\pi}{2}\)'den \(+\frac{\pi}{2}\)'ye sıçrayarak <strong>süreksiz</strong> çıktı! Sebebi: \(\int_0^\infty \frac{|\sin(tx)|}{t}\,dt = \infty\) (mutlak yakınsak değil) ve \(x \to 0\) iken ilk dalga boyu \(t = \frac{\pi}{|x|} \to \infty\)'a kaçtığından yakınsama düzgün (<span class="de-term" data-tr="Düzgün yakınsama — kuyruk hatasının x'ten bağımsız olarak aynı anda sıfıra gitmesi.">gleichmäßig</span>) değildir!</div>
     </div>
   </div>
@@ -343,27 +354,45 @@ window.SECTIONS['sec-hm3-k3-param'] = String.raw`
     <div class="formula-card">
       <h4>Beispiel 3.6 — Fourier-Transformation \(\hat{f}(\xi)\)</h4>
       \[ \hat{f}(\xi) = \frac{1}{\sqrt{2\pi}} \int_{\mathbb{R}} f(x)\,e^{-i\xi x}\,dx \]
-      <p><strong>Süreklilik &amp; Sınırlılık:</strong> \(f : \mathbb{R} \to \mathbb{C}\) mutlak integrallenebilir (\(\int_{\mathbb{R}} |f(x)|\,dx < \infty\)) olsun. Euler formülüyle \(|e^{-i\xi x}| = |\cos(\xi x) - i\sin(\xi x)| = \sqrt{\cos^2(\xi x) + \sin^2(\xi x)} = 1\) olduğundan:</p>
-      \[ \left|f(x)\,e^{-i\xi x}\right| = |f(x)| =: g(x) \quad (\xi\text{'den bağımsız!}) \]
-      <p>Satz 3.5 (Majorant kriteri: \(|f(\mathbf{x},t)| \le g(t)\) (ve türev için \(|\partial_{x_k} f| \le h(t)\)) sağlayan \(\mathbf{x}\)'ten bağımsız integrallenebilir üst sınır varsa süreklilik ve türev–integral takası geçerlidir) gereği \(\hat{f} : \mathbb{R} \to \mathbb{C}\) süreklidir ve \(|\hat{f}(\xi)| \le \frac{1}{\sqrt{2\pi}}\int_{\mathbb{R}} |f(x)|\,dx\) ile sınırlıdır.</p>
-      <p><strong>Türevlenebilirlik:</strong> \(k \in \mathbb{N}\) ve her \(0 \le \ell \le k\) için \(x \mapsto x^\ell f(x)\) mutlak integrallenebilirse, \(\xi\)'ye göre \(\ell\). kısmi türev \((-ix)^\ell f(x) e^{-i\xi x}\) için majorant \(G_\ell(x) = |x^\ell f(x)|\) olur. Dolayısıyla \(\hat{f} \in C^k(\mathbb{R})\) ve \(\hat{f}^{(\ell)}(\xi)\), \(x \mapsto (-ix)^\ell f(x)\) fonksiyonunun Fourier dönüşümüdür!</p>
+      <p><strong>1. Süreklilik &amp; Sınırlılık:</strong> \(f : \mathbb{R} \to \mathbb{C}\) mutlak integrallenebilir (\(\int_{\mathbb{R}} |f(x)|\,dx < \infty\)) olsun. Euler formülüyle \(e^{-i\xi x} = \cos(\xi x) - i\sin(\xi x)\), dolayısıyla modülü:</p>
+      \[ \left|e^{-i\xi x}\right| = \sqrt{\cos^2(\xi x) + \sin^2(\xi x)} = \sqrt{1} = 1. \]
+      <p>Bu yüzden tüm \(\xi \in \mathbb{R}\) ve \(x \in \mathbb{R}\) için \(\xi\)'den bağımsız global majorant kurulur:</p>
+      \[ \begin{aligned} \left|f(x)\,e^{-i\xi x}\right| &= |f(x)|\cdot\left|e^{-i\xi x}\right| = |f(x)| \cdot 1 \\ &= |f(x)| =: g(x), \qquad \int_{\mathbb{R}} g(x)\,dx < \infty. \end{aligned} \]
+      <p>Satz 3.5 (Majorant kriteri: \(|f(\mathbf{x},t)| \le g(t)\) (ve türev için \(|\partial_{x_k} f| \le h(t)\)) sağlayan \(\mathbf{x}\)'ten bağımsız integrallenebilir üst sınır varsa süreklilik ve türev–integral takası geçerlidir) gereği \(\hat{f} : \mathbb{R} \to \mathbb{C}\) süreklidir ve üçgen eşitsizliğiyle sınırlıdır:</p>
+      \[ |\hat{f}(\xi)| \le \frac{1}{\sqrt{2\pi}}\int_{\mathbb{R}} |f(x)\,e^{-i\xi x}|\,dx = \frac{1}{\sqrt{2\pi}}\int_{\mathbb{R}} |f(x)|\,dx. \]
+      <p><strong>2. Türevlenebilirlik (\(\hat{f} \in C^k(\mathbb{R})\)):</strong> Her \(0 \le \ell \le k\) için \(\int_{\mathbb{R}} |x^\ell f(x)|\,dx < \infty\) olsun. İntegrandın \(\xi\)'ye göre her türevi zincir kuralından içeri bir \(-ix\) çarpanı indirir:</p>
+      \[ \begin{aligned} \frac{\partial^\ell}{\partial \xi^\ell}\bigl(f(x)\,e^{-i\xi x}\bigr) &= (-ix)^\ell f(x)\,e^{-i\xi x}, \\ \left|(-ix)^\ell f(x)\,e^{-i\xi x}\right| &= |-i|^\ell\,|x|^\ell\,|f(x)|\,\left|e^{-i\xi x}\right| \\ &= 1^\ell \cdot |x^\ell f(x)| \cdot 1 = |x^\ell f(x)| =: G_\ell(x). \end{aligned} \]
+      <p>\(G_\ell(x)\), \(\xi\)'den bağımsız ve integrallenebilir olduğundan Satz 3.5 (2. kısım) \(\ell = 1, \dots, k\) için art arda uygulanır: \(\hat{f} \in C^k(\mathbb{R})\) ve</p>
+      \[ \hat{f}^{(\ell)}(\xi) = \frac{1}{\sqrt{2\pi}}\int_{\mathbb{R}} (-ix)^\ell f(x)\,e^{-i\xi x}\,dx = \widehat{(-ix)^\ell f}(\xi). \]
     </div>
 
     <div class="formula-card">
       <h4>Beispiel 3.7 — Gamma-Funktion \(\Gamma(x)\) &amp; \(\Gamma'(x)\)</h4>
       \[ \Gamma(x) := \int_0^\infty e^{-y}\,y^{x-1}\,dy \qquad (x \in (0, \infty)) \]
-      <p><strong>Yerel Majorant Stratejisi:</strong> Sabit \(x_0 > 0\) için \(V(x_0) = (a_0, b_0)\) komşuluğunu \(0 < a_0 < x_0 < b_0\) olacak şekilde seçelim. İntegrali \(y = 1\)'den ikiye bölelim:</p>
+      <p><strong>1. \(\Gamma(x)\) İçin Yerel Majorant (\(0 < a_0 < x < b_0\)):</strong> Keyfi \(x_0 > 0\) için \(V(x_0) = (a_0, b_0)\) komşuluğunu \(0 < a_0 < x_0 < b_0\) seçelim ve integrali \(y = 1\)'den ikiye ayıralım (\(\int_0^\infty = \int_0^1 + \int_1^\infty\)):</p>
       <ul>
-        <li>\(y \in (0, 1]\) iken \(y \le 1\) olduğu için üs küçüldükçe değer büyür: \(e^{-y} y^{x-1} \le y^{a_0 - 1}\) ve \(\int_0^1 y^{a_0 - 1}\,dy = \frac{1}{a_0} < \infty\).</li>
-        <li>\(y \in [1, \infty)\) iken \(y \ge 1\) olduğu için üs büyüdükçe değer büyür: \(e^{-y} y^{x-1} \le e^{-y} y^{b_0 - 1}\) (üstel azalma her kuvveti yener \(\implies\) sonlu!).</li>
+        <li><strong>\(y \in (0, 1]\) (sıfır civarı):</strong> \(0 < y \le 1 \implies \ln y \le 0\). Ayrıca \(x > a_0 \implies (x - 1)\ln y \le (a_0 - 1)\ln y \implies y^{x-1} \le y^{a_0 - 1}\). \(0 < e^{-y} \le 1\) ile çarparak:
+          \[ \begin{aligned} 0 < e^{-y} y^{x-1} &\le 1 \cdot y^{a_0 - 1} = y^{a_0 - 1}, \\ \int_0^1 y^{a_0 - 1}\,dy &= \lim_{\varepsilon \searrow 0}\left[\frac{y^{a_0}}{a_0}\right]_{\varepsilon}^{1} = \lim_{\varepsilon \searrow 0}\left(\frac{1}{a_0} - \frac{\varepsilon^{a_0}}{a_0}\right) = \frac{1}{a_0} < \infty \quad (a_0 > 0). \end{aligned} \]</li>
+        <li><strong>\(y \in [1, \infty)\) (sonsuz civarı):</strong> \(y \ge 1 \implies \ln y \ge 0\). \(x < b_0 \implies y^{x-1} \le y^{b_0 - 1}\). Üssü \(e^{-y} = e^{-y/2} e^{-y/2}\) diye bölüp tamsayı \(N \ge b_0 - 1\) seçersek, \(e^{y/2} = \sum_{n=0}^\infty \frac{(y/2)^n}{n!} \ge \frac{(y/2)^N}{N!} \implies y^{b_0 - 1} e^{-y/2} \le y^N e^{-y/2} \le 2^N N! =: M_1\):
+          \[ \begin{aligned} e^{-y} y^{x-1} &\le e^{-y} y^{b_0 - 1} = \bigl(y^{b_0 - 1} e^{-y/2}\bigr) e^{-y/2} \le M_1 e^{-y/2}, \\ \int_1^\infty M_1 e^{-y/2}\,dy &= M_1 \lim_{R \to \infty}\left[-2e^{-y/2}\right]_1^R = 2M_1 e^{-1/2} < \infty. \end{aligned} \]</li>
       </ul>
-      <p><strong>Türev:</strong> \(y^{x-1} = e^{(x-1)\ln y}\) olduğundan \(\frac{\partial}{\partial x}(e^{-y}y^{x-1}) = e^{-y}y^{x-1}\ln y\). Aynı \((a_0, b_0)\) komşuluğunda \(|\ln y|\) hem \(y \to 0^+\)'da (ör. \(y^{a_0/2}|\ln y|\) sınırlı olduğundan \(C_1 y^{a_0/2 - 1}\) ile) hem \(y \to \infty\)'da (\(|\ln y| \le y\) ile \(e^{-y}y^{b_0}\) ile) integrallenebilir majorantla sınırlanır. Satz 3.5 (Majorant kriteri: \(|f(\mathbf{x},t)| \le g(t)\) (ve türev için \(|\partial_{x_k} f| \le h(t)\)) sağlayan \(\mathbf{x}\)'ten bağımsız integrallenebilir üst sınır varsa süreklilik ve türev–integral takası geçerlidir) ile \(\Gamma \in C^1(0, \infty)\) ve:</p>
+      <p><strong>2. Türev \(\Gamma'(x)\) İçin Yerel Majorant:</strong> \(y^{x-1} = e^{(x-1)\ln y}\) olduğundan zincir kuralıyla:</p>
+      \[ \frac{\partial}{\partial x}\bigl(e^{-y} y^{x-1}\bigr) = e^{-y}\,e^{(x-1)\ln y}\cdot \ln y = e^{-y}\,y^{x-1}\ln y. \]
+      <ul>
+        <li><strong>\(y \in (0, 1]\):</strong> \(|\ln y| = -\ln y\) için \(y^{a_0 - 1} = y^{a_0/2}\cdot y^{a_0/2 - 1}\) yazalım. \(p := \frac{a_0}{2} > 0\) ile L'Hôpital:
+          \[ \lim_{y \searrow 0} y^p (-\ln y) = \lim_{y \searrow 0}\frac{-\ln y}{y^{-p}} \stackrel{\text{L'H}}{=} \lim_{y \searrow 0}\frac{-1/y}{-p y^{-p-1}} = \lim_{y \searrow 0}\frac{y^p}{p} = 0. \]
+          Sürekli \(y^{a_0/2}|\ln y|\) fonksiyonu \((0, 1]\)'de sınırlıdır (\(\le C_1\)):
+          \[ \left|e^{-y} y^{x-1}\ln y\right| \le \bigl(y^{a_0/2}|\ln y|\bigr) y^{a_0/2 - 1} \le C_1 y^{a_0/2 - 1}, \qquad \int_0^1 C_1 y^{a_0/2 - 1}\,dy = \frac{2 C_1}{a_0} < \infty. \]</li>
+        <li><strong>\(y \in [1, \infty)\):</strong> \(e^y \ge 1 + y > y \implies 0 \le \ln y < y\). Bu sayede \(y^{b_0 - 1}\ln y \le y^{b_0}\) olur ve yine \(e^{-y} = e^{-y/2}e^{-y/2}\) bölmesiyle \(\bigl(y^{b_0} e^{-y/2}\bigr) \le C_2\):
+          \[ \left|e^{-y} y^{x-1}\ln y\right| \le e^{-y} y^{b_0} \le C_2 e^{-y/2}, \qquad \int_1^\infty C_2 e^{-y/2}\,dy = 2 C_2 e^{-1/2} < \infty. \]</li>
+      </ul>
+      <p>Parçalı majorant \(x \in (a_0, b_0)\)'dan bağımsız ve integrallenebilir olduğundan Satz 3.5 (Majorant kriteri: \(|f(\mathbf{x},t)| \le g(t)\) (ve türev için \(|\partial_{x_k} f| \le h(t)\)) sağlayan \(\mathbf{x}\)'ten bağımsız integrallenebilir üst sınır varsa süreklilik ve türev–integral takası geçerlidir) ile \(\Gamma \in C^1(0, \infty)\) ve:</p>
       \[ \Gamma'(x) = \int_0^\infty e^{-y}\,y^{x-1}\ln y\,dy. \]
     </div>
   </div>
 
   <h4>Beispiel 3.8 — Laplace-Transformation \(\mathcal{L}f(x)\) ve Yerel Majorant Kurulumu (Skript S. 24)</h4>
-  <p>\(f : [0, \infty) \to \mathbb{R}\) sürekli ve \(t \to \infty\) için <strong>en fazla polinom büyümesine</strong> (<span class="de-term" data-tr="En fazla polinom büyümesi — |f(t)| ≤ C(1 + t^m) eşitsizliğini sağlayan bir C >0 ve m ≥ 0 bulunması.">höchstens polynomiales Wachstum</span>) sahip olsun. O hâlde gerçel Laplace dönüşümü:</p>
+  <p>\(f : [0, \infty) \to \mathbb{R}\) sürekli ve \(t \to \infty\) için <strong>en fazla polinom büyümesine</strong> (<span class="de-term" data-tr="En fazla polinom büyümesi — |f(t)| ≤ C(1 + t^m) eşitsizliğini sağlayan bir C >0 ve m ≥ 0 bulunması.">höchstens polynomiales Wachstum</span>) sahip olsun; yani öyle \(C > 0\) ve \(m \in \mathbb{N}_0\) vardır ki tüm \(t \ge 0\) için \(|f(t)| \le C(1 + t^m)\). O hâlde gerçel Laplace dönüşümü:</p>
   <div class="formula-card">
     \[ F(x) = (\mathcal{L}f)(x) = \int_0^\infty f(t)\,e^{-xt}\,dt \qquad (x \in (0, \infty)) \]
     <p>iyi tanımlıdır, \((0, \infty)\) üzerinde sonsuz kez türevlenebilir (\(C^\infty\)) ve her \(k \in \mathbb{N}_0\) için:</p>
@@ -372,28 +401,34 @@ window.SECTIONS['sec-hm3-k3-param'] = String.raw`
 
   <div class="stepper">
     <div class="step-item" data-step-title="Adım 1: Neden Tüm (0, ∞) İçin Tek Bir Majorant Yoktur?">
-      <p>Örneğin \(f(t) = 1\) (sabit polinom!) alalım. Herhangi bir sabit \(t \ge 0\) için \(\sup_{x > 0} |1 \cdot e^{-xt}| = 1\) olur. Oysa \(g(t) = 1\) fonksiyonunun \([0, \infty)\) üzerindeki integrali \(\int_0^\infty 1\,dt = \infty\) ıraksar! Bu yüzden \(x\)'i sıfırdan uzak tutacak <strong>yerel bir açık komşuluk</strong> seçmeliyiz.</p>
+      <p>Örneğin \(f(t) = 1\) (sabit polinom!) alalım. Herhangi bir sabit \(t \ge 0\) için \(x \searrow 0\) iken \(e^{-xt} \nearrow 1\), yani \(\sup_{x > 0} |1 \cdot e^{-xt}| = 1\) olur. Oysa \(g(t) = 1\) fonksiyonunun \([0, \infty)\) üzerindeki integrali \(\int_0^\infty 1\,dt = \infty\) ıraksar! Bu yüzden \(x\)'i sıfırdan uzak tutacak <strong>yerel bir açık komşuluk</strong> seçmeliyiz.</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Global majorantın neden başarısız olduğunu somut \(f(t)=1\) örneğiyle gördük; şimdi yerelleştirme hilesini kuracağız.</div>
     </div>
     <div class="step-item" data-step-title="Adım 2: Keyfi x₀ &gt; 0 İçin Yerel Komşuluk V(x₀) = (x₀/2, ∞) Seç">
       <p>Keyfi bir \(x_0 \in (0, \infty)\) noktasını sabitleyelim ve etrafında şu açık aralığı tanımlayalım:</p>
       \[ V(x_0) := \left(\frac{x_0}{2},\, \infty\right) \subset (0, \infty). \]
-      <p>Bu komşuluktaki her \(x \in V(x_0)\) için \(x > \frac{x_0}{2}\) geçerlidir. Her \(t \ge 0\) için her iki tarafı \(-t \le 0\) ile çarparsak eşitsizlik yön değiştirir: \(-xt \le -\frac{1}{2}x_0 t\). Üstel fonksiyon artan olduğundan:</p>
+      <p>Bu komşuluktaki her \(x \in V(x_0)\) için \(x > \frac{x_0}{2}\) geçerlidir. Her \(t \ge 0\) için her iki tarafı \(-t \le 0\) ile çarparsak eşitsizlik yön değiştirir: \(-xt \le -\frac{1}{2}x_0 t\). Üstel fonksiyon kesin artan olduğundan:</p>
       \[ \left|f(t)\,e^{-xt}\right| = |f(t)|\,e^{-xt} \le |f(t)|\,\exp\left(-\frac{1}{2}x_0 t\right) \qquad \forall x \in V(x_0),\; \forall t \ge 0. \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(x\) değişkenini eşitsizlikten tamamen attık ve yerine sabit \(x_0/2\) koyduk! Artık sağ taraf yalnızca \(t\)'ye bağlı.</div>
     </div>
-    <div class="step-item" data-step-title="Adım 3: Üssü İkiye Bölme Hilesi — g(t) = c · exp(−x₀t / 4)">
-      <p>Sağ taraftaki \(-\frac{1}{2}x_0 t\) üssünü iki eşit parçaya ayıralım: \(-\frac{1}{2}x_0 t = -\frac{1}{4}x_0 t - \frac{1}{4}x_0 t\). Yani:</p>
-      \[ |f(t)|\,\exp\left(-\frac{1}{2}x_0 t\right) = \underbrace{\left(|f(t)|\,\exp\left(-\frac{1}{4}x_0 t\right)\right)}_{\text{polinom} \times \text{üstel sönüm} \;\le\; c} \cdot \exp\left(-\frac{1}{4}x_0 t\right). \]
-      <p>Her \(a > 0\) ve her \(m \ge 0\) için \(t \mapsto t^m e^{-at}\) fonksiyonu \([0, \infty)\)'da sınırlıdır (süreklidir ve \(t \to \infty\) iken \(0\)'a gider). \(f(t)\) en fazla polinom büyümesine sahip olduğundan ve \(a = \frac{1}{4}x_0 > 0\) olduğundan, tüm \(t \ge 0\) için \(|f(t)| \exp\left(-\frac{1}{4}x_0 t\right) \le c\) sağlayan bir \(c > 0\) sabiti vardır! Böylece:</p>
-      \[ \left|f(t)\,e^{-xt}\right| \le c\,\exp\left(-\frac{1}{4}x_0 t\right) =: g(t) \qquad \forall x \in V(x_0). \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Üstel sönümün yarısını (\(-\frac{1}{4}x_0 t\)) \(f(t)\)'nin polinom büyümesini yutup sabit \(c\)'ye indirmek için harcadık; diğer yarısını (\(-\frac{1}{4}x_0 t\)) ise \(g(t)\)'nin integrallenebilir kalması için sakladık!</div>
+    <div class="step-item" data-step-title="Adım 3: Polinom-Üstel Sınırı t^m e^(−at) ≤ m!/a^m İspatı ve Üssü İkiye Bölme">
+      <p>Önce genel bir temel eşitsizliği sıfırdan kanıtlayalım: herhangi bir \(a > 0\), \(t \ge 0\) ve \(m \in \mathbb{N}_0\) için üstel serideki tüm terimler negatif olmayan sayılardır (\(at \ge 0\)), dolayısıyla toplam en az \(m\). terim kadardır:</p>
+      \[ \begin{aligned} e^{at} &= \sum_{n=0}^{\infty} \frac{(at)^n}{n!} = 1 + at + \dots + \frac{(at)^m}{m!} + \dots \ge \frac{(at)^m}{m!} = \frac{a^m}{m!}\,t^m. \end{aligned} \]
+      <p>İki tarafı \(e^{at} > 0\) ve \(\frac{a^m}{m!} > 0\) ile bölersek polinom-üstel sınırı açık sabitli hâliyle çıkar:</p>
+      \[ t^m e^{-at} \le \frac{m!}{a^m} \qquad (\forall t \ge 0). \]
+      <p>Şimdi Adım 2'deki \(-\frac{1}{2}x_0 t\) üssünü iki eşit parçaya bölelim: \(-\frac{1}{2}x_0 t = -\frac{1}{4}x_0 t - \frac{1}{4}x_0 t\) ve \(a := \frac{x_0}{4} > 0\) diyelim. \(|f(t)| \le C(1 + t^m)\) ile \(e^{-at} \le 1\) ve \(t^m e^{-at} \le \frac{m!}{a^m}\) sınırlarını yerine koyalım:</p>
+      \[ \begin{aligned} |f(t)|\,\exp\left(-\frac{1}{2}x_0 t\right) &= \Bigl(|f(t)|\,e^{-at}\Bigr)\,e^{-at} \\ &\le C\bigl(1 + t^m\bigr)e^{-at}\cdot e^{-at} \\ &= C\bigl(e^{-at} + t^m e^{-at}\bigr)\,e^{-at} \\ &\le C\left(1 + \frac{m!}{a^m}\right)\,e^{-at} = \underbrace{C\left(1 + \frac{m!\,4^m}{x_0^m}\right)}_{=:\,c}\,\exp\left(-\frac{1}{4}x_0 t\right) =: g(t). \end{aligned} \]
+      <p>Böylece tüm \(x \in V(x_0)\) ve \(t \ge 0\) için \(\left|f(t)\,e^{-xt}\right| \le c\,\exp\left(-\frac{1}{4}x_0 t\right) = g(t)\) kanıtlanmıştır!</p>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> "Üstel azalma polinomu yener" cümlesini havada bırakmadık; Taylor serisinin tek bir terimi \(e^{at} \ge \frac{(at)^m}{m!}\) ile \(c\) sabitinin tam değerini yazdık! Üstel sönümün ilk yarısı (\(-\frac{1}{4}x_0 t\)) polinomu sabit \(c\)'ye indirdi, ikinci yarısı ise \(g(t)\)'yi integrallenebilir tuttu.</div>
     </div>
-    <div class="step-item" data-step-title="Adım 4: g(t)'nin İntegrallenebilirliği ve Sonuç (k = 0 ile Genel k)">
-      <p>\(g(t)\) fonksiyonunun \([0, \infty)\) üzerindeki integralini doğrudan hesaplayalım (\(x_0 > 0\)):</p>
-      \[ \int_0^\infty g(t)\,dt = c \int_0^\infty e^{-\frac{1}{4}x_0 t}\,dt = c \left[-\frac{4}{x_0} e^{-\frac{1}{4}x_0 t}\right]_{t=0}^{t \to \infty} = c\left(0 - \left(-\frac{4}{x_0}\right)\right) = \frac{4c}{x_0} < \infty. \]
-      <p>Satz 3.5 (Majorant kriteri: \(|f(\mathbf{x},t)| \le g(t)\) (ve türev için \(|\partial_{x_k} f| \le h(t)\)) sağlayan \(\mathbf{x}\)'ten bağımsız integrallenebilir üst sınır varsa süreklilik ve türev–integral takası geçerlidir) gereği \(F = \mathcal{L}f\), \(V(x_0)\) üzerinde süreklidir. \(x_0 \in (0, \infty)\) tamamen keyfi seçildiğinden \(F\), tüm \(U = (0, \infty)\) üzerinde süreklidir! Benzer argüman her \(k \in \mathbb{N}\) için de işler: \(\frac{\partial^k}{\partial x^k}(f(t)e^{-xt}) = (-t)^k f(t) e^{-xt}\) ifadesinde \((-t)^k f(t)\) hâlâ en fazla polinom büyümesine sahip olduğundan, aynı yarıya bölme hilesi \(G_k(t) = c_k \exp(-\frac{1}{4}x_0 t)\) majorantını verir \(\implies F \in C^\infty(0, \infty)\).</p>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(g(t)\)'nin integrali sonlu \(\frac{4c}{x_0}\) çıktığı için Satz 3.5'in (Majorant kriteri: \(|f(\mathbf{x},t)| \le g(t)\) (ve türev için \(|\partial_{x_k} f| \le h(t)\)) sağlayan \(\mathbf{x}\)'ten bağımsız integrallenebilir üst sınır varsa süreklilik ve türev–integral takası geçerlidir) tüm şartları tamamlandı. Sınavda bir Laplace veya üstel-sönümlü integralin sürekliliği/türevlenebilirliği sorulduğunda bu "üssü ikiye bölme" taktiği en güvenilir silahtır.</div>
+    <div class="step-item" data-step-title="Adım 4: g(t)'nin İntegrallenebilirliği ve Tüm k-ıncı Türevler">
+      <p>\(g(t) = c\,e^{-\frac{1}{4}x_0 t}\) fonksiyonunun \([0, \infty)\) üzerindeki genelleştirilmiş integralini üst sınır \(R \to \infty\) limiti olarak açıkça hesaplayalım (\(x_0 > 0\)):</p>
+      \[ \begin{aligned} \int_0^\infty g(t)\,dt &= c \lim_{R \to \infty} \int_0^R e^{-\frac{1}{4}x_0 t}\,dt = c \lim_{R \to \infty} \left[-\frac{4}{x_0} e^{-\frac{1}{4}x_0 t}\right]_{t=0}^{t=R} \\ &= c \lim_{R \to \infty} \left(-\frac{4}{x_0}e^{-\frac{1}{4}x_0 R} - \left(-\frac{4}{x_0}e^0\right)\right) \\ &= c\left(0 + \frac{4}{x_0}\right) = \frac{4c}{x_0} < \infty. \end{aligned} \]
+      <p>Satz 3.5 (Majorant kriteri: \(|f(\mathbf{x},t)| \le g(t)\) (ve türev için \(|\partial_{x_k} f| \le h(t)\)) sağlayan \(\mathbf{x}\)'ten bağımsız integrallenebilir üst sınır varsa süreklilik ve türev–integral takası geçerlidir) gereği \(F = \mathcal{L}f\), \(V(x_0)\) üzerinde süreklidir. \(x_0 \in (0, \infty)\) keyfi olduğundan \(F\), tüm \((0, \infty)\)'da süreklidir.</p>
+      <p><strong>\(k\). türev için aynı hesap (\(k \in \mathbb{N}\)):</strong> \(\frac{\partial^k}{\partial x^k}\bigl(f(t)e^{-xt}\bigr) = (-t)^k f(t) e^{-xt}\). Mutlak değerde \(|(-t)^k f(t)| = t^k |f(t)| \le C(t^k + t^{m+k})\). Adım 3'teki \(t^n e^{-at} \le \frac{n!}{a^n}\) eşitsizliğini \(a = \frac{x_0}{4}\) için \(n = k\) ve \(n = m+k\) değerlerine uygulayalım:</p>
+      \[ \begin{aligned} \left|(-t)^k f(t)\,e^{-xt}\right| &\le C\bigl(t^k + t^{m+k}\bigr)e^{-at}\cdot e^{-at} \\ &\le \underbrace{C\left(\frac{k!}{a^k} + \frac{(m+k)!}{a^{m+k}}\right)}_{=:\,c_k}\exp\left(-\frac{1}{4}x_0 t\right) =: G_k(t), \end{aligned} \]
+      <p>ve \(\int_0^\infty G_k(t)\,dt = \frac{4c_k}{x_0} < \infty\). Satz 3.5'i (2. kısım) \(k = 1, 2, \dots\) için tümevarımla uygulayarak \(F \in C^\infty(0, \infty)\) ve \(F^{(k)}(x) = \int_0^\infty (-t)^k f(t)\,e^{-xt}\,dt\) elde edilir!</p>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Hem \(k = 0\) hem genel \(k \in \mathbb{N}\) için majorant sabitini (\(c\) ve \(c_k\)) ve integrali (\(\frac{4c}{x_0}, \frac{4c_k}{x_0}\)) eksiksiz hesapladık. Sınavda Laplace veya üstel-sönümlü bir integralin sürekliliği/türevlenebilirliği sorulduğunda bu "üssü ikiye bölme + \(e^{at} \ge (at)^m/m!\)" taktiği en güvenilir silahtır.</div>
     </div>
   </div>
 </div>
@@ -431,18 +466,20 @@ window.SECTIONS['sec-hm3-k3-param'] = String.raw`
     <div class="sol-body">
       <p><strong>a) Leibniz Kuralı (Satz 3.3 — Leibniz kuralı: \(\frac{d}{dy}\int_{\alpha(y)}^{\beta(y)} f(x,y)\,dx = \int_{\alpha(y)}^{\beta(y)}\partial_y f(x,y)\,dx + f(\beta(y),y)\beta'(y) - f(\alpha(y),y)\alpha'(y)\)):</strong></p>
       <p>1. Sınırlar ve türevleri: \(\alpha(y) = y \implies \alpha'(y) = 1\); \(\beta(y) = y^2 \implies \beta'(y) = 2y\).</p>
-      <p>2. İntegrandın \(y\)'ye göre kısmi türevi (\(x\) sabit): \(\frac{\partial}{\partial y}\bigl(e^{-xy}\bigr) = -x e^{-xy}\).</p>
-      <p>3. Sınır değerleri: \(f(\beta(y), y) = e^{-(y^2)y} = e^{-y^3}\) ve \(f(\alpha(y), y) = e^{-(y)y} = e^{-y^2}\).</p>
+      <p>2. İntegrandın \(y\)'ye göre kısmi türevi (\(x\) sabit): \(\frac{\partial}{\partial y}\bigl(e^{-xy}\bigr) = e^{-xy}\cdot\frac{\partial}{\partial y}(-xy) = -x e^{-xy}\).</p>
+      <p>3. Sınır değerleri (yalnızca \(x\) yerine sınır yazılır, \(y\) kalır): \(f(\beta(y), y) = e^{-(y^2)y} = e^{-y^3}\) ve \(f(\alpha(y), y) = e^{-(y)y} = e^{-y^2}\).</p>
       <p>4. Satz 3.3 (Leibniz kuralı: \(\frac{d}{dy}\int_{\alpha(y)}^{\beta(y)} f(x,y)\,dx = \int_{\alpha(y)}^{\beta(y)}\partial_y f(x,y)\,dx + f(\beta(y),y)\beta'(y) - f(\alpha(y),y)\alpha'(y)\)) formülüne yerleştirelim:</p>
       \[ F'(y) = \int_{y}^{y^2} \bigl(-x e^{-xy}\bigr)\,dx + e^{-y^3}\cdot (2y) - e^{-y^2}\cdot 1. \]
       <p>5. \(y = 1\) noktasını yerine koyalım. Alt ve üst sınırlar \(\alpha(1) = 1\) ve \(\beta(1) = 1\) eşit olduğundan integral terimi sıfırdır:</p>
-      \[ F'(1) = \underbrace{\int_1^1 (-x e^{-x})\,dx}_{=\,0} + 2(1)e^{-1} - 1\cdot e^{-1} = 2e^{-1} - e^{-1} = e^{-1} = \frac{1}{e}. \]
+      \[ \begin{aligned} F'(1) &= \underbrace{\int_1^1 (-x e^{-x})\,dx}_{=\,0} + e^{-1^3}\cdot 2(1) - e^{-1^2}\cdot 1 \\ &= 2e^{-1} - e^{-1} = e^{-1} = \frac{1}{e}. \end{aligned} \]
       <p><strong>b) El İle Sağlama (Doğrudan İntegral + Bölüm Türevi):</strong></p>
-      <p>\(y > 0\) sabitken \(x\)'e göre integral: \(\int e^{-xy}\,dx = -\frac{1}{y}e^{-xy}\). Sınırları yerine koyalım:</p>
-      \[ F(y) = \left[-\frac{1}{y}e^{-xy}\right]_{x=y}^{x=y^2} = -\frac{1}{y}e^{-y^3} - \left(-\frac{1}{y}e^{-y^2}\right) = \frac{e^{-y^2} - e^{-y^3}}{y}. \]
-      <p>Bölüm kuralı (\((u/v)' = (u'v - uv')/v^2\)) ile türev alalım:</p>
-      \[ F'(y) = \frac{\bigl(-2y e^{-y^2} + 3y^2 e^{-y^3}\bigr)\cdot y - \bigl(e^{-y^2} - e^{-y^3}\bigr)\cdot 1}{y^2} = \frac{(3y^3 + 1)e^{-y^3} - (2y^2 + 1)e^{-y^2}}{y^2}. \]
-      <p>\(y = 1\) yazalım: \(F'(1) = \frac{(3+1)e^{-1} - (2+1)e^{-1}}{1^2} = \frac{4e^{-1} - 3e^{-1}}{1} = e^{-1} = \frac{1}{e}\). İki yöntem birebir örtüştü!</p>
+      <p>\(y > 0\) sabitken \(x\)'e göre ilkel fonksiyon \(\int e^{-xy}\,dx = -\frac{1}{y}e^{-xy}\)'dir (türev kontrolü: \(\frac{\partial}{\partial x}\left(-\frac{1}{y}e^{-xy}\right) = -\frac{1}{y}(-y)e^{-xy} = e^{-xy}\)). Üst ve alt sınırları yerine koyalım:</p>
+      \[ \begin{aligned} F(y) &= \left[-\frac{1}{y}e^{-xy}\right]_{x=y}^{x=y^2} \\ &= \left(-\frac{1}{y}e^{-y^2 \cdot y}\right) - \left(-\frac{1}{y}e^{-y \cdot y}\right) \\ &= -\frac{1}{y}e^{-y^3} + \frac{1}{y}e^{-y^2} = \frac{e^{-y^2} - e^{-y^3}}{y}. \end{aligned} \]
+      <p>Bölüm kuralı \(\left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}\) için bileşenleri tek tek yazalım:</p>
+      \[ \begin{aligned} u(y) &= e^{-y^2} - e^{-y^3} \implies u'(y) = (-2y)e^{-y^2} - (-3y^2)e^{-y^3} = -2y e^{-y^2} + 3y^2 e^{-y^3}, \\ v(y) &= y \implies v'(y) = 1. \end{aligned} \]
+      <p>Yerine koyup parantezleri dağıtalım ve ortak üstel çarpanları toplayalım:</p>
+      \[ \begin{aligned} F'(y) &= \frac{\bigl(-2y e^{-y^2} + 3y^2 e^{-y^3}\bigr)\cdot y - \bigl(e^{-y^2} - e^{-y^3}\bigr)\cdot 1}{y^2} \\ &= \frac{-2y^2 e^{-y^2} + 3y^3 e^{-y^3} - e^{-y^2} + e^{-y^3}}{y^2} \\ &= \frac{(3y^3 + 1)e^{-y^3} - (2y^2 + 1)e^{-y^2}}{y^2}. \end{aligned} \]
+      <p>\(y = 1\) yazalım: \(F'(1) = \frac{(3\cdot 1 + 1)e^{-1} - (2\cdot 1 + 1)e^{-1}}{1^2} = \frac{4e^{-1} - 3e^{-1}}{1} = e^{-1} = \frac{1}{e}\). İki yöntem birebir örtüştü!</p>
     </div>
   </details>
 </div>
@@ -475,16 +512,20 @@ window.SECTIONS['sec-hm3-k3-param'] = String.raw`
   <details class="sol-box">
     <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
-      <p><strong>1. İntegrand ve Süreklilik:</strong> \(f(x, t) = \frac{e^{-xt}}{1+t^2}\) ve \(\frac{\partial f}{\partial x}(x, t) = \frac{-t e^{-xt}}{1+t^2}\) fonksiyonları \((0, \infty) \times [0, \infty)\) üzerinde süreklidir.</p>
-      <p>\(x > 0\) ve \(t \ge 0\) için \(xt \ge 0 \implies 0 < e^{-xt} \le 1\). Dolayısıyla global majorant:</p>
-      \[ |f(x, t)| = \frac{e^{-xt}}{1 + t^2} \le \frac{1}{1 + t^2} =: g(t), \qquad \int_0^\infty \frac{1}{1+t^2}\,dt = \bigl[\arctan t\bigr]_0^\infty = \frac{\pi}{2} - 0 = \frac{\pi}{2} < \infty. \]
+      <p><strong>1. İntegrand ve Süreklilik:</strong> \(f(x, t) = \frac{e^{-xt}}{1+t^2}\) ve \(\frac{\partial f}{\partial x}(x, t) = \frac{-t e^{-xt}}{1+t^2}\) fonksiyonları \((0, \infty) \times [0, \infty)\) üzerinde süreklidir (payda \(1 + t^2 \ge 1 > 0\)).</p>
+      <p>\(x > 0\) ve \(t \ge 0\) için \(xt \ge 0 \implies -xt \le 0 \implies 0 < e^{-xt} \le e^0 = 1\). Dolayısıyla global majorant:</p>
+      \[ \begin{aligned} |f(x, t)| &= \frac{e^{-xt}}{1 + t^2} \le \frac{1}{1 + t^2} =: g(t), \\ \int_0^\infty g(t)\,dt &= \lim_{R \to \infty}\int_0^R \frac{1}{1 + t^2}\,dt = \lim_{R \to \infty}\Bigl[\arctan t\Bigr]_{t=0}^{t=R} \\ &= \lim_{R \to \infty}\bigl(\arctan R - \arctan 0\bigr) = \frac{\pi}{2} - 0 = \frac{\pi}{2} < \infty. \end{aligned} \]
       <p>Satz 3.5 (1. kısım) gereği \(F\), \((0, \infty)\)'da süreklidir.</p>
-      <p><strong>2. Türev İçin Yerel Majorant:</strong> Keyfi \(x_0 \in (0, \infty)\) sabitleyelim ve \(V(x_0) := \left(\frac{x_0}{2}, \infty\right)\) komşuluğunu seçelim. Her \(x \in V(x_0)\) ve \(t \ge 0\) için \(e^{-xt} \le e^{-\frac{x_0}{2}t}\) ve \(1 + t^2 \ge 1\) geçerlidir:</p>
-      \[ \left|\frac{\partial f}{\partial x}(x, t)\right| = \frac{t\,e^{-xt}}{1 + t^2} \le t\,e^{-\frac{x_0}{2}t} =: G(t). \]
-      <p><strong>3. Majorant İntegralinin Sonluluğu:</strong> \(a := \frac{x_0}{2} > 0\) koyup kısmi integrasyon (\(u = t,\; dv = e^{-at}dt \implies du = dt,\; v = -\frac{1}{a}e^{-at}\)) uygulayalım:</p>
-      \[ \int_0^\infty t\,e^{-at}\,dt = \left[-\frac{t}{a}e^{-at}\right]_0^\infty + \frac{1}{a}\int_0^\infty e^{-at}\,dt = 0 + \frac{1}{a}\left[-\frac{1}{a}e^{-at}\right]_0^\infty = \frac{1}{a^2} = \frac{4}{x_0^2} < \infty. \]
+      <p><strong>2. Türev İçin Yerel Majorant:</strong> Keyfi \(x_0 \in (0, \infty)\) sabitleyelim ve \(V(x_0) := \left(\frac{x_0}{2}, \infty\right)\) komşuluğunu seçelim. Her \(x \in V(x_0)\) ve \(t \ge 0\) için \(x > \frac{x_0}{2} \implies -xt \le -\frac{x_0}{2}t \implies e^{-xt} \le e^{-\frac{x_0}{2}t}\) ve ayrıca \(1 + t^2 \ge 1 \implies \frac{1}{1 + t^2} \le 1\) geçerlidir:</p>
+      \[ \left|\frac{\partial f}{\partial x}(x, t)\right| = \frac{|-t|\,e^{-xt}}{1 + t^2} = \frac{t\,e^{-xt}}{1 + t^2} \le \frac{t\,e^{-\frac{x_0}{2}t}}{1} = t\,e^{-\frac{x_0}{2}t} =: G(t). \]
+      <p><strong>3. Majorant İntegralinin Sonluluğu:</strong> \(a := \frac{x_0}{2} > 0\) koyalım. Kısmi integrasyon (\(\int u\,v' = [uv] - \int u'\,v\)) için parçalar:</p>
+      \[ u(t) = t \implies u'(t) = 1, \qquad v'(t) = e^{-at} \implies v(t) = -\frac{1}{a}e^{-at}. \]
+      <p>Önce \([0, R]\) üzerinde hesaplayıp ardından \(R \to \infty\) limitini alalım (\(e^{aR} \ge \frac{a^2 R^2}{2} \implies 0 \le R e^{-aR} \le \frac{2}{a^2 R} \to 0\)):</p>
+      \[ \begin{aligned} \int_0^R t\,e^{-at}\,dt &= \left[-\frac{t}{a}e^{-at}\right]_{t=0}^{t=R} - \int_0^R 1\cdot\left(-\frac{1}{a}e^{-at}\right)dt \\ &= \left(-\frac{R}{a}e^{-aR} - 0\right) + \frac{1}{a}\left[-\frac{1}{a}e^{-at}\right]_{t=0}^{t=R} \\ &= -\frac{R}{a}e^{-aR} + \frac{1}{a}\left(-\frac{1}{a}e^{-aR} - \left(-\frac{1}{a}e^0\right)\right) \\ &= -\frac{R}{a}e^{-aR} - \frac{1}{a^2}e^{-aR} + \frac{1}{a^2}. \end{aligned} \]
+      <p>\(R \to \infty\) iken ilk iki terim \(0\)'a gider; \(a = \frac{x_0}{2}\) yerine koyarsak:</p>
+      \[ \int_0^\infty G(t)\,dt = \lim_{R \to \infty}\int_0^R t\,e^{-at}\,dt = \frac{1}{a^2} = \frac{1}{(x_0/2)^2} = \frac{1}{x_0^2 / 4} = \frac{4}{x_0^2} < \infty. \]
       <p><strong>4. Sonuç:</strong> Satz 3.5 (2. kısım) gereği \(F\), \(V(x_0)\)'da \(C^1\)'dir. \(x_0 > 0\) keyfi olduğundan \(F \in C^1(0, \infty)\) ve:</p>
-      \[ F'(x) = -\int_0^\infty \frac{t\,e^{-xt}}{1 + t^2}\,dt. \]
+      \[ F'(x) = \int_0^\infty \frac{-t\,e^{-xt}}{1 + t^2}\,dt = -\int_0^\infty \frac{t\,e^{-xt}}{1 + t^2}\,dt. \]
       <p><em>El İle Sağlama:</em> \(x\) büyüdükçe \(e^{-xt}\) azalır, yani \(F(x)\) kesin azalan bir fonksiyondur; dolayısıyla \(F'(x) < 0\) çıkması fiziksel/sezgisel olarak tam beklendiği gibidir!</p>
     </div>
   </details>
@@ -584,14 +625,15 @@ window.SECTIONS['sec-hm3-k3-mehrfach'] = String.raw`
     <div class="step-item" data-step-title="Adım 1: İki Sıranın Farkını Ölçen h(β, γ) Fonksiyonunu Kur">
       <p>Üst sınırları sabit \(b, d\) yerine hareketli \(\beta \in [a, b]\) ve \(\gamma \in [c, d]\) değişkenleri yaparak iki farklı sıranın farkını tanımlayalım:</p>
       \[ h(\beta, \gamma) := \int_a^\beta \left(\int_c^\gamma f(x, y)\,dy\right)dx - \int_c^\gamma \left(\int_a^\beta f(x, y)\,dx\right)dy. \]
+      <p>İç integralleri temizce adlandıralım: \(\Psi(x, \gamma) := \int_c^\gamma f(x, y)\,dy\) ve \(\Phi(\beta, y) := \int_a^\beta f(x, y)\,dx\). Bu kısaltmalarla \(h(\beta, \gamma) = \int_a^\beta \Psi(x, \gamma)\,dx - \int_c^\gamma \Phi(\beta, y)\,dy\) olur.</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Doğrudan \(h(b, d) = 0\) göstermek zor olduğu için, kutuyu \((a, c)\) köşesinden büyüyen değişken bir dikdörtgen \([a, \beta] \times [c, \gamma]\) olarak düşündük. Eğer \(h\)'nin tüm kısmi türevleri sıfır çıkarsa \(h\) sabit olmak zorundadır!</div>
     </div>
     <div class="step-item" data-step-title="Adım 2: β'ya Göre Kısmi Türev (HDI + Bemerkung 3.2: kapalı parametre aralığı [c,d] üzerinde de türev–integral yer değiştirme geçerlidir)">
-      <p>\(h(\beta, \gamma)\)'nın \(\beta\)'ya göre kısmi türevini iki terime ayrı ayrı alalım:</p>
+      <p>\(\gamma\) sabitken \(h(\beta, \gamma)\)'nın \(\beta\)'ya göre kısmi türevini iki terime ayrı ayrı alalım:</p>
       <ul>
-        <li><strong>Birinci terim:</strong> \(\beta\) yalnızca dış integralin üst sınırıdır. İçteki \(x \mapsto \int_c^\gamma f(x, y)\,dy\) fonksiyonu Bem 3.2 gereği süreklidir; dolayısıyla HDI ile türev doğrudan \(x = \beta\) değerini verir:
-          \[ \frac{\partial}{\partial \beta} \int_a^\beta \left(\int_c^\gamma f(x, y)\,dy\right)dx = \int_c^\gamma f(\beta, y)\,dy. \]</li>
-        <li><strong>İkinci terim:</strong> İçteki ifadeye \(\Phi(\beta, y) := \int_a^\beta f(x, y)\,dx\) diyelim. HDI gereği \(\frac{\partial \Phi}{\partial \beta}(\beta, y) = f(\beta, y)\) var ve süreklidir. O hâlde Bemerkung 3.2 (veya Satz 3.3 — Leibniz kuralı: \(\frac{d}{dy}\int_{\alpha(y)}^{\beta(y)} f(x,y)\,dx = \int_{\alpha(y)}^{\beta(y)}\partial_y f(x,y)\,dx + f(\beta(y),y)\beta'(y) - f(\alpha(y),y)\alpha'(y)\) — Leibniz kuralı) türevi \(y\)-integralinin içine çekmemize izin verir:
+        <li><strong>Birinci terim:</strong> \(\beta\) yalnızca dış integralin üst sınırıdır. \(x \mapsto \Psi(x, \gamma) = \int_c^\gamma f(x, y)\,dy\) fonksiyonu Bem 3.2 gereği \([a, b]\) üzerinde süreklidir; dolayısıyla HDI ile türev doğrudan integrandı \(x = \beta\)'da verir:
+          \[ \frac{\partial}{\partial \beta} \int_a^\beta \Psi(x, \gamma)\,dx = \Psi(\beta, \gamma) = \int_c^\gamma f(\beta, y)\,dy. \]</li>
+        <li><strong>İkinci terim:</strong> \(\Phi(\beta, y) = \int_a^\beta f(x, y)\,dx\) fonksiyonu süreklidir ve HDI gereği kısmi türevi \(\frac{\partial \Phi}{\partial \beta}(\beta, y) = f(\beta, y)\) tüm \([a, b] \times [c, d]\)'de var ve süreklidir. O hâlde Bemerkung 3.2 (veya Satz 3.3 — Leibniz kuralı: \(\frac{d}{dy}\int_{\alpha(y)}^{\beta(y)} f(x,y)\,dx = \int_{\alpha(y)}^{\beta(y)}\partial_y f(x,y)\,dx + f(\beta(y),y)\beta'(y) - f(\alpha(y),y)\alpha'(y)\) — sabit sınırlı özel durum) türevi \(y\)-integralinin içine çekmemize izin verir:
           \[ \frac{\partial}{\partial \beta} \int_c^\gamma \Phi(\beta, y)\,dy = \int_c^\gamma \frac{\partial \Phi}{\partial \beta}(\beta, y)\,dy = \int_c^\gamma f(\beta, y)\,dy. \]</li>
       </ul>
       <p>İki terimi birbirinden çıkaralım:</p>
@@ -599,10 +641,18 @@ window.SECTIONS['sec-hm3-k3-mehrfach'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Birinci terimde HDI dıştan, ikinci terimde HDI içten + Parametre İntegrali kuralı dıştan vurdu ve iki sonuç birebir aynı çıkıp birbirini sıfırladı!</div>
     </div>
     <div class="step-item" data-step-title="Adım 3: γ'ya Göre Kısmi Türev ve h(a, c) = 0 İle Kapanış">
-      <p>Aynı işlemi \(\gamma\)'ya göre yapalım: Birinci terimde \(\gamma\) iç integralin üst sınırı olduğundan Bem 3.2 + HDI ile \(\int_a^\beta f(x, \gamma)\,dx\); ikinci terimde \(\gamma\) dış integralin üst sınırı olduğundan doğrudan HDI ile \(\int_a^\beta f(x, \gamma)\,dx\) gelir:</p>
+      <p>Şimdi \(\beta\) sabitken \(\gamma\)'ya göre kısmi türevi iki terime ayrı ayrı hesaplayalım:</p>
+      <ul>
+        <li><strong>Birinci terim:</strong> \(\Psi(x, \gamma) = \int_c^\gamma f(x, y)\,dy\) için HDI ile \(\frac{\partial \Psi}{\partial \gamma}(x, \gamma) = f(x, \gamma)\) var ve süreklidir. Bemerkung 3.2 (kapalı parametre aralığı \([c,d]\) üzerinde de türev–integral yer değiştirme geçerlidir) ile türevi \(x\)-integralinin içine çekeriz:
+          \[ \frac{\partial}{\partial \gamma}\int_a^\beta \Psi(x, \gamma)\,dx = \int_a^\beta \frac{\partial \Psi}{\partial \gamma}(x, \gamma)\,dx = \int_a^\beta f(x, \gamma)\,dx. \]</li>
+        <li><strong>İkinci terim:</strong> \(\gamma\) dış integralin üst sınırıdır ve \(y \mapsto \Phi(\beta, y) = \int_a^\beta f(x, y)\,dx\) Bem 3.2 gereği süreklidir. Doğrudan HDI uygularız:
+          \[ \frac{\partial}{\partial \gamma}\int_c^\gamma \Phi(\beta, y)\,dy = \Phi(\beta, \gamma) = \int_a^\beta f(x, \gamma)\,dx. \]</li>
+      </ul>
+      <p>İki terimin farkı yine sıfırdır:</p>
       \[ \frac{\partial h}{\partial \gamma}(\beta, \gamma) = \int_a^\beta f(x, \gamma)\,dx - \int_a^\beta f(x, \gamma)\,dx = 0. \]
-      <p>Dikdörtgen \([a, b] \times [c, d]\) bağlantılı (hatta konveks) olduğundan \(\frac{\partial h}{\partial \beta} = \frac{\partial h}{\partial \gamma} = 0 \implies h(\beta, \gamma) = \operatorname{const}\). Sabiti bulmak için \((\beta, \gamma) = (a, c)\) koyalım:</p>
-      \[ h(a, c) = \int_a^a (\dots)\,dx - \int_c^c (\dots)\,dy = 0 - 0 = 0 \implies h(b, d) = 0! \]
+      <p><strong>Sabitlik ve kapanış:</strong> Her \((\beta, \gamma) \in [a, b] \times [c, d]\) için önce yatay, sonra dikey yolda 1D HDI uygulayalım:</p>
+      \[ \begin{aligned} h(\beta, \gamma) - h(a, c) &= \Bigl(h(\beta, \gamma) - h(\beta, c)\Bigr) + \Bigl(h(\beta, c) - h(a, c)\Bigr) \\ &= \int_c^\gamma \underbrace{\frac{\partial h}{\partial t}(\beta, t)}_{=\,0}\,dt + \int_a^\beta \underbrace{\frac{\partial h}{\partial s}(s, c)}_{=\,0}\,ds = 0 + 0 = 0. \end{aligned} \]
+      <p>Dolayısıyla \(h(\beta, \gamma) = h(a, c)\). Alt ve üst sınırlar çakıştığında \(h(a, c) = \int_a^a (\dots)\,dx - \int_c^c (\dots)\,dy = 0 - 0 = 0\) olduğundan \((\beta, \gamma) = (b, d)\) için \(h(b, d) = 0\) çıkar!</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(h(b, d) = 0\) demek, iki farklı sıradaki integralin farkının sıfır, yani birbirine eşit olması demektir. Kap 3.1'de ispatladığımız parametre integrali teoremi, Fubini'nin kalbi oldu!</div>
     </div>
   </div>
@@ -611,22 +661,28 @@ window.SECTIONS['sec-hm3-k3-mehrfach'] = String.raw`
   <p>Şu çift integrali hesaplayalım: \(I = \int_0^{2\pi} \int_0^{2\pi} x \cos(xy)\,dx\,dy\).</p>
   <div class="stepper">
     <div class="step-item" data-step-title="Akıllı Sıra (Önce y, Sonra x) — Adım 1: İç İntegral">
-      <p>Fubini (Satz 3.9 — Fubini teoremi: kutu üzerinde sürekli \(f\) için \(\int_c^d\!\left(\int_a^b f\,dx\right)dy = \int_a^b\!\left(\int_c^d f\,dy\right)dx\)) gereği kutu \([0, 2\pi] \times [0, 2\pi]\) üzerinde önce \(y\)'ye göre integre edebiliriz. \(x\) sabitken \(\frac{\partial}{\partial y}\sin(xy) = x\cos(xy)\) olduğundan ilkel fonksiyon hiçbir zahmete girmeden doğrudan \(\sin(xy)\)'dir:</p>
-      \[ \int_0^{2\pi} x \cos(xy)\,dy = \Bigl[\sin(xy)\Bigr]_{y=0}^{y=2\pi} = \sin(2\pi x) - \sin(0) = \sin(2\pi x). \]
+      <p>Fubini (Satz 3.9 — Fubini teoremi: kutu üzerinde sürekli \(f\) için \(\int_c^d\!\left(\int_a^b f\,dx\right)dy = \int_a^b\!\left(\int_c^d f\,dy\right)dx\)) gereği kutu \([0, 2\pi] \times [0, 2\pi]\) üzerinde önce \(y\)'ye göre integre edebiliriz. Sabit \(x \in [0, 2\pi]\) için \(y\)'ye göre türev kontrolü yapalım: \(\frac{\partial}{\partial y}\bigl(\sin(xy)\bigr) = \cos(xy)\cdot x = x\cos(xy)\). Dolayısıyla \(y\)'ye göre ilkel fonksiyon doğrudan \(\sin(xy)\)'dir (ayrıca \(x = 0\) için integrand \(0\), \(\sin(2\pi\cdot 0) = 0\) olduğundan formül \(x = 0\)'da da geçerlidir):</p>
+      \[ \begin{aligned} \int_0^{2\pi} x \cos(xy)\,dy &= \Bigl[\sin(xy)\Bigr]_{y=0}^{y=2\pi} \\ &= \sin(x \cdot 2\pi) - \sin(x \cdot 0) \\ &= \sin(2\pi x) - 0 = \sin(2\pi x). \end{aligned} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(x\) katsayısı, \(\cos(xy)\)'nin içindeki \(y\) katsayısı olduğu için zincir kuralının tam tersi otomatik olarak çalıştı — kısmi integrasyona hiç gerek kalmadı!</div>
     </div>
     <div class="step-item" data-step-title="Akıllı Sıra — Adım 2: Dış İntegral ve Yarım Açı Özdeşliği">
-      <p>Şimdi sonucu \(x \in [0, 2\pi]\) üzerinden integre edelim (\(\int \sin(ax)\,dx = -\frac{1}{a}\cos(ax)\)):</p>
-      \[ I = \int_0^{2\pi} \sin(2\pi x)\,dx = \left[-\frac{\cos(2\pi x)}{2\pi}\right]_{x=0}^{x=2\pi} = -\frac{\cos(4\pi^2)}{2\pi} - \left(-\frac{\cos(0)}{2\pi}\right) = \frac{1 - \cos(4\pi^2)}{2\pi}. \]
-      <p>Trigonometrik yarım açı özdeşliği \(1 - \cos(2\theta) = 2\sin^2(\theta)\)'yı \(\theta = 2\pi^2\) için uygularsak:</p>
+      <p>Şimdi sonucu \(x \in [0, 2\pi]\) üzerinden integre edelim. \(w = 2\pi x \implies dw = 2\pi\,dx \implies dx = \frac{dw}{2\pi}\) dönüşümüyle (veya doğrudan \(\frac{d}{dx}\left(-\frac{\cos(2\pi x)}{2\pi}\right) = \sin(2\pi x)\) ilkel fonksiyonuyla; sınırlar \(x = 0 \to 2\pi\cdot 0 = 0\) ve \(x = 2\pi \to 2\pi\cdot 2\pi = 4\pi^2\)):</p>
+      \[ \begin{aligned} I &= \int_0^{2\pi} \sin(2\pi x)\,dx = \left[-\frac{\cos(2\pi x)}{2\pi}\right]_{x=0}^{x=2\pi} \\ &= \left(-\frac{\cos(2\pi \cdot 2\pi)}{2\pi}\right) - \left(-\frac{\cos(0)}{2\pi}\right) \\ &= -\frac{\cos(4\pi^2)}{2\pi} + \frac{1}{2\pi} = \frac{1 - \cos(4\pi^2)}{2\pi}. \end{aligned} \]
+      <p>Şimdi trigonometrik çift-açı / yarım-açı özdeşliğini kullanalım: \(\cos(2\theta) = 1 - 2\sin^2\theta \implies 1 - \cos(2\theta) = 2\sin^2\theta\). Burada \(2\theta = 4\pi^2 \implies \theta = 2\pi^2\) yerine yazılır ve \(2\)'ler sadeleşir:</p>
       \[ I = \frac{2\sin^2(2\pi^2)}{2\pi} = \frac{1}{\pi}\sin^2(2\pi^2). \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Skript S. 25'teki tam kapalı forma ulaştık. \(4\pi^2\) tam sayı katı \(2\pi\) DEĞİLDİR (\(2\pi \approx 6{,}28\) tam sayı değil!), bu yüzden \(\cos(4\pi^2) \neq 1\) — sakın \(0\) yazma!</div>
     </div>
     <div class="step-item" data-step-title="Skript S. 26 Meydan Okuması: Önce x Yapsaydık Ne Olurdu?">
-      <p>Önce \(x\)'e göre integre etmek isteseydik, \(x \cos(xy)\) çarpımına kısmi integrasyon (\(u = x,\; dv = \cos(xy)dx\)) yapmamız gerekirdi (\(y > 0\) için):</p>
-      \[ \int_0^{2\pi} x\cos(xy)\,dx = \left[\frac{x\sin(xy)}{y}\right]_0^{2\pi} - \int_0^{2\pi} \frac{\sin(xy)}{y}\,dx = \frac{2\pi\sin(2\pi y)}{y} + \frac{\cos(2\pi y) - 1}{y^2}. \]
-      <p>Bu karmaşık ifadeyi \(y\)'ye göre integre etmek ilk bakışta korkutucudur; ancak bölüm türevini tanırsan bunun tam olarak \(\frac{d}{dy}\left(\frac{1 - \cos(2\pi y)}{y}\right)\) olduğu görülür (\(y \to 0^+\) limiti \(0\)'dır) ve \([0, 2\pi]\)'de yine \(\frac{1 - \cos(4\pi^2)}{2\pi} = \frac{1}{\pi}\sin^2(2\pi^2)\) çıkar! Ders açık: <strong>Sınavda integral başlamadan önce 5 saniye dur ve hangi değişkenin daha kolay ilkel fonksiyon verdiğine bak!</strong></p>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Skript S. 26'daki "şimdi önce \(x\)'e göre deneyin" uyarısını eksiksiz çözerek Fubini'nin sınavda neden dakikalar kazandırdığını kanıtladık.</div>
+      <p>Önce \(x\)'e göre integre etmek isteseydik (\(y > 0\) sabitken), \(x \cos(xy)\) çarpımına kısmi integrasyon (\(\int u\,v' = [uv] - \int u'\,v\)) yapmamız gerekirdi:</p>
+      \[ u(x) = x \implies u'(x) = 1, \qquad v'(x) = \cos(xy) \implies v(x) = \frac{\sin(xy)}{y}. \]
+      <p>Sınırları tek tek yerine yazalım ve kalan sinüs integralini hesaplayalım:</p>
+      \[ \begin{aligned} \int_0^{2\pi} x\cos(xy)\,dx &= \left[x\cdot\frac{\sin(xy)}{y}\right]_{x=0}^{x=2\pi} - \int_0^{2\pi} 1\cdot\frac{\sin(xy)}{y}\,dx \\ &= \left(\frac{2\pi\sin(2\pi y)}{y} - 0\right) - \frac{1}{y}\left[-\frac{\cos(xy)}{y}\right]_{x=0}^{x=2\pi} \\ &= \frac{2\pi\sin(2\pi y)}{y} + \frac{1}{y^2}\Bigl(\cos(2\pi y) - \cos(0)\Bigr) \\ &= \frac{2\pi\sin(2\pi y)}{y} + \frac{\cos(2\pi y) - 1}{y^2}. \end{aligned} \]
+      <p>Bu karmaşık ifadeyi \(y\)'ye göre integre etmek ilk bakışta korkutucudur; ancak \(g(y) := \frac{1 - \cos(2\pi y)}{y}\) fonksiyonuna bölüm türevi uygularsak:</p>
+      \[ \begin{aligned} g'(y) &= \frac{\bigl(0 - (-\sin(2\pi y))\cdot 2\pi\bigr)\cdot y - \bigl(1 - \cos(2\pi y)\bigr)\cdot 1}{y^2} \\ &= \frac{2\pi y\sin(2\pi y)}{y^2} - \frac{1 - \cos(2\pi y)}{y^2} = \frac{2\pi\sin(2\pi y)}{y} + \frac{\cos(2\pi y) - 1}{y^2}! \end{aligned} \]
+      <p>Alt sınırda L'Hôpital ile \(\lim_{y \searrow 0} g(y) = \lim_{y \searrow 0} \frac{1 - \cos(2\pi y)}{y} = \lim_{y \searrow 0}\frac{2\pi\sin(2\pi y)}{1} = 0\) olduğundan:</p>
+      \[ I = \int_0^{2\pi} g'(y)\,dy = g(2\pi) - \lim_{y \searrow 0} g(y) = \frac{1 - \cos(4\pi^2)}{2\pi} - 0 = \frac{1}{\pi}\sin^2(2\pi^2). \]
+      <p>Ders açık: <strong>Sınavda integral başlamadan önce 5 saniye dur ve hangi değişkenin daha kolay ilkel fonksiyon verdiğine bak!</strong></p>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Skript S. 26'daki "şimdi önce \(x\)'e göre deneyin" uyarısını kısmi integrasyon + bölüm türevi tersi + L'Hôpital ile tek adım atlamadan çözerek Fubini'nin sınavda neden dakikalar kazandırdığını kanıtladık.</div>
     </div>
   </div>
 </div>
@@ -724,15 +780,17 @@ window.SECTIONS['sec-hm3-k3-mehrfach'] = String.raw`
 
   <h4>Beispiel 3.16 — Koni Hacmi (\(\operatorname{vol}(K) = \frac{\pi}{3}R^2 H\))</h4>
   <div class="stepper">
-    <div class="step-item" data-step-title="Adım 1: Koniyi Tepesi Orijine Gelecek Şekilde Yerleştir">
-      <p>Taban yarıçapı \(R\) ve yüksekliği \(H\) olan koniyi tepesi \(z = 0\)'da, tabanı \(z = H\)'de olacak biçimde dikleştirelim. \(z \in [0, H]\) yüksekliğindeki yatay kesit bir dairedir. Benzer üçgenlerden bu kesitin yarıçapı yükseklikle doğrusal büyür:</p>
-      \[ \frac{r(z)}{z} = \frac{R}{H} \implies r(z) = \frac{z R}{H}. \]
+    <div class="step-item" data-step-title="Adım 1: Koniyi Yerleştir ve Benzer Üçgenlerle r(z) Yarıçapını Bul">
+      <p>Taban yarıçapı \(R\) ve yüksekliği \(H\) olan dairesel dik koniyi tepesi \(z = 0\) orijininde, tabanı \(z = H\) düzleminde olacak biçimde eksen boyunca dikleştirelim. Koninin düşey bir eksen kesitine baktığımızda, iki dik üçgen görürüz: tepeden \(z \in [0, H]\) yüksekliğine kadar uzanan küçük dik üçgenin dik kenarları \(z\) ve \(r(z)\), tüm koniyi kapsayan büyük dik üçgenin dik kenarları ise \(H\) ve \(R\)'dir. Aynı tepe açısını paylaştıklarından bu iki üçgen <strong>benzerdir</strong>:</p>
+      \[ \frac{r(z)}{R} = \frac{z}{H} \quad \Longrightarrow \quad r(z) = \frac{R}{H}\,z. \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Tepesi \(z=0\)'da olunca orantı \(z/H\) doğrudan sade çıktı (tabanı \(z=0\)'da koysaydık \((H-z)/H\) ile de aynı sonuç çıkardı).</div>
     </div>
-    <div class="step-item" data-step-title="Adım 2: Kesit Alanı A(z) ve Cavalieri İntegrali">
-      <p>\(z\) yüksekliğindeki dairenin alanı \(A(z) = \pi \bigl(r(z)\bigr)^2 = \pi \left(\frac{z R}{H}\right)^2 = \frac{\pi R^2}{H^2} z^2\) olur. Cavalieri formülüne koyalım:</p>
-      \[ \operatorname{vol}(K) = \int_0^H A(z)\,dz = \frac{\pi R^2}{H^2} \int_0^H z^2\,dz = \frac{\pi R^2}{H^2} \left[\frac{z^3}{3}\right]_0^H = \frac{\pi R^2}{H^2} \cdot \frac{H^3}{3} = \frac{\pi}{3} R^2 H. \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sabit çarpan \(\frac{\pi R^2}{H^2}\) integral dışına çıktı; \(H^3/H^2 = H\) sadeleşmesiyle ünlü koni hacim formülü elde edildi. (Sağlama: Birim kontrolü \([R^2 H] = \text{m}^3\) ve koni, aynı tabanlı \(\pi R^2 H\) silindirin tam \(1/3\)'üdür!)</div>
+    <div class="step-item" data-step-title="Adım 2: Kesit Alanı A(z) = π r(z)² ve Cavalieri İntegrali">
+      <p>\(z\) yüksekliğindeki yatay kesit, yarıçapı \(r(z) = \frac{R}{H}z\) olan bir dairedir. Kesit alanını açıkça açalım:</p>
+      \[ A(z) = \pi\bigl(r(z)\bigr)^2 = \pi\left(\frac{R}{H}\,z\right)^2 = \pi\cdot\frac{R^2}{H^2}\,z^2 = \frac{\pi R^2}{H^2}\,z^2. \]
+      <p>Şimdi Cavalieri formülüne koyup \(z\)-den bağımsız \(\frac{\pi R^2}{H^2}\) sabitini integral dışına alalım:</p>
+      \[ \begin{aligned} \operatorname{vol}(K) &= \int_0^H A(z)\,dz = \int_0^H \frac{\pi R^2}{H^2}\,z^2\,dz \\ &= \frac{\pi R^2}{H^2} \int_0^H z^2\,dz = \frac{\pi R^2}{H^2} \left[\frac{z^3}{3}\right]_{z=0}^{z=H} \\ &= \frac{\pi R^2}{H^2}\left(\frac{H^3}{3} - \frac{0^3}{3}\right) = \frac{\pi R^2}{H^2}\cdot\frac{H^3}{3} = \frac{\pi}{3} R^2 H. \end{aligned} \]
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sabit çarpan \(\frac{\pi R^2}{H^2}\) integral dışına çıktı; üst sınır \(z = H\) eksi alt sınır \(z = 0\) sonrası \(\frac{H^3}{H^2} = H\) sadeleşmesiyle ünlü koni hacim formülü elde edildi. (Sağlama: Birim kontrolü \([R^2 H] = \text{m}^3\) ve koni, aynı tabanlı \(\pi R^2 H\) silindirin tam \(1/3\)'üdür!)</div>
     </div>
   </div>
 </div>
@@ -816,7 +874,8 @@ window.SECTIONS['sec-hm3-k3-mehrfach'] = String.raw`
         \[ \int_D f(x, y)\,dx\,dy = \int_a^b \left(\int_{\gamma(x)}^{\delta(x)} f(x, y)\,dy\right)dx. \]</li>
       <li><strong>Regulärer Normalbereich:</strong> Sınır fonksiyonları \(\alpha, \beta\) (veya \(\gamma, \delta\)) sürekli türevlenebilir (\(C^1\)) ise normal bölge <strong>regulär</strong> (düzgün) adını alır.</li>
       <li><strong>Alan (\(f \equiv 1\)) ve Tahmin:</strong>
-        \[ |D| = \int_c^d \ell(y)\,dy \quad \bigl(\ell(y) = \beta(y) - \alpha(y)\bigr), \qquad \left|\int_D f(x, y)\,dx\,dy\right| \le |D| \sup_{(x,y) \in D} |f(x, y)|. \]</li>
+        \[ |D| = \int_D 1\,dx\,dy = \int_c^d \left(\int_{\alpha(y)}^{\beta(y)} 1\,dx\right)dy = \int_c^d \Bigl[x\Bigr]_{\alpha(y)}^{\beta(y)}\,dy = \int_c^d \underbrace{\bigl(\beta(y) - \alpha(y)\bigr)}_{=\,\ell(y)}\,dy, \]
+        \[ \left|\int_D f(x, y)\,dx\,dy\right| \le |D| \sup_{(x,y) \in D} |f(x, y)|. \]</li>
     </ul>
   </div>
 
@@ -829,10 +888,12 @@ window.SECTIONS['sec-hm3-k3-mehrfach'] = String.raw`
 
   <div class="callout warn">
     <div class="callout-title">Beispiel 3.21 (Kreisscheibe) &amp; Skript S. 29 Baskı Hatası Düzeltmesi</div>
-    <p>Kapalı birim daire \(D = \{(x, y) \in \mathbb{R}^2 : x^2 + y^2 \le 1\}\) bir Typ I Normalbereich olarak yazılır (\(y \in [-1, 1]\)):</p>
-    \[ \alpha(y) = -\sqrt{1 - y^2} \;\le\; x \;\le\; +\sqrt{1 - y^2} = \beta(y). \]
+    <p>Kapalı birim daire \(D = \{(x, y) \in \mathbb{R}^2 : x^2 + y^2 \le 1\}\) eşitsizliğini \(x\) için çözelim: \(x^2 \le 1 - y^2\). Sol taraf \(x^2 \ge 0\) olduğundan \(1 - y^2 \ge 0 \iff y^2 \le 1 \iff -1 \le y \le 1\) gerekir. Her sabit \(y \in [-1, 1]\) için karekök alırsak \(|x| \le \sqrt{1 - y^2}\), yani Typ I Normalbereich olarak:</p>
+    \[ \alpha(y) = -\sqrt{1 - y^2} \;\le\; x \;\le\; +\sqrt{1 - y^2} = \beta(y), \qquad y \in [-1, 1]. \]
     <p><strong>Nazik Skript S. 29 Düzeltme Notu:</strong> Skript S. 29'da \(\alpha(y) = \sqrt{1-y^2}\) ve \(\beta(y) = -\sqrt{1-y^2}\) şeklinde eksi işareti yanlışlıkla ters yazılmıştır; \(\alpha(y) \le x \le \beta(y)\) olabilmesi için sol/alt sınır \(\alpha(y) = -\sqrt{1-y^2}\), sağ/üst sınır \(\beta(y) = +\sqrt{1-y^2}\) olmalıdır!</p>
-    <p><strong>Neden tek başına "regulär" değildir?</strong> \(\beta'(y) = \frac{-y}{\sqrt{1 - y^2}}\) ifadesi \(y = \pm 1\) uç noktalarında paydası sıfır olduğu için sonsuza gider (türevlenebilirlik bozulur). Ama daireyi (örneğin ortadaki kare + 4 kenar şapkası gibi) uygun biçimde sonlu sayıda regulärer Normalbereich'e bölerek \(D\)'nin bir <strong>regulärer Bereich</strong> olduğunu gösterebiliriz!</p>
+    <p><strong>Neden tek başına "regulär" değildir?</strong> \(\beta(y) = (1 - y^2)^{1/2}\) fonksiyonunun zincir kuralıyla türevini alalım:</p>
+    \[ \beta'(y) = \frac{1}{2}(1 - y^2)^{-1/2}\cdot(-2y) = \frac{-y}{\sqrt{1 - y^2}}. \]
+    <p>\(y \to \pm 1\) iken payda \(\sqrt{1 - y^2} \to 0^+\) olduğundan \(|\beta'(y)| \to \infty\) olur (uç noktalarda teğet dikeydir, türevlenebilirlik bozulur). Ama daireyi (örneğin ortadaki kare + 4 kenar şapkası gibi) uygun biçimde sonlu sayıda regulärer Normalbereich'e bölerek \(D\)'nin bir <strong>regulärer Bereich</strong> olduğunu gösterebiliriz!</p>
   </div>
 
   <!-- LIVE LAB MOUNT -->
@@ -849,43 +910,43 @@ window.SECTIONS['sec-hm3-k3-mehrfach'] = String.raw`
 
   <div class="stepper">
     <div class="step-item" data-step-title="Adım 1: 3D Bölge Sınırlarını Çıkar">
-      <p>Kesişimdeki her nokta aynı anda şu koşulları sağlar: \(x, y, z \ge 0\), \(x^2 + y^2 \le 1\) ve \(x^2 + z^2 \le 1\). Dikkat et: hem \(y\) hem \(z\), yalnızca \(x\) cinsinden üstten sınırlanır!</p>
+      <p>Kesişimdeki her \((x, y, z) \in M\) noktası aynı anda beş eşitsizliği sağlar: \(x \ge 0,\; y \ge 0,\; z \ge 0\), \(x^2 + y^2 \le 1\) ve \(x^2 + z^2 \le 1\). Dikkat et: hem \(y\) hem \(z\), yalnızca \(x\) cinsinden üstten sınırlanır!</p>
       <ul>
-        <li>\(x\) aralığı: \(x \ge 0\) ve \(x^2 \le 1 \implies 0 \le x \le 1\).</li>
-        <li>Sabit bir \(x \in [0, 1]\) için \(y\): \(y^2 \le 1 - x^2 \implies 0 \le y \le \sqrt{1 - x^2}\).</li>
-        <li>Sabit bir \(x \in [0, 1]\) için \(z\): \(z^2 \le 1 - x^2 \implies 0 \le z \le \sqrt{1 - x^2}\).</li>
+        <li><strong>\(x\) aralığı:</strong> \(y^2 \ge 0\) olduğundan \(x^2 \le x^2 + y^2 \le 1\) ve \(x \ge 0 \implies 0 \le x \le 1\).</li>
+        <li><strong>Sabit \(x \in [0, 1]\) için \(y\):</strong> \(y^2 \le 1 - x^2\) ve \(y \ge 0\) olduğundan karekök alınır: \(0 \le y \le \sqrt{1 - x^2}\).</li>
+        <li><strong>Sabit \(x \in [0, 1]\) için \(z\):</strong> \(z^2 \le 1 - x^2\) ve \(z \ge 0\) olduğundan aynı şekilde: \(0 \le z \le \sqrt{1 - x^2}\).</li>
       </ul>
-      <p>Yazımı temiz tutmak için \(s := \sqrt{1 - x^2}\) kısaltmasını kullanalım (yani \(s^2 = 1 - x^2\)). İntegralimiz:</p>
+      <p>Yazımı temiz tutmak için \(s := \sqrt{1 - x^2}\) kısaltmasını kullanalım (buradan \(s^2 = 1 - x^2\) olur). Üç katlı integralimiz:</p>
       \[ I = \int_0^1 \left(\int_0^s \left(\int_0^s (x^2 + y^2 + z^2)\,dz\right)dy\right)dx. \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> En dış değişken olarak \(x\)'i seçmek harika bir hamledir, çünkü hem \(y\) hem \(z\) üst sınırı doğrudan \(s = \sqrt{1 - x^2}\) olur; hiç ekstra kök kesişimi veya parçalama gerekmez!</div>
     </div>
     <div class="step-item" data-step-title="Adım 2: En İç İntegral (z'ye Göre, 0 → s)">
-      <p>\(x\) ve \(y\) sabit tutularak \(z\)'ye göre integral alınır (\(\int z^2\,dz = \frac{z^3}{3}\)):</p>
-      \[ I_1(x, y) = \int_0^s (x^2 + y^2 + z^2)\,dz = \left[(x^2 + y^2)z + \frac{z^3}{3}\right]_{z=0}^{z=s} = x^2 s + y^2 s + \frac{s^3}{3}. \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Alt sınır \(z = 0\) her terimi sıfırladığı için yalnızca \(z = s\) değeri kaldı.</div>
+      <p>\(x\) ve \(y\) sabit tutulduğundan \(x^2 + y^2\) sayısı \(z\)'ye göre sabittir (\(\int c\,dz = c z\) ve \(\int z^2\,dz = \frac{z^3}{3}\)). Üst sınır \(z = s\) eksi alt sınır \(z = 0\) yazalım:</p>
+      \[ \begin{aligned} I_1(x, y) &= \int_0^s (x^2 + y^2 + z^2)\,dz = \left[(x^2 + y^2)z + \frac{z^3}{3}\right]_{z=0}^{z=s} \\ &= \left((x^2 + y^2)s + \frac{s^3}{3}\right) - \left((x^2 + y^2)\cdot 0 + \frac{0^3}{3}\right) \\ &= x^2 s + y^2 s + \frac{s^3}{3}. \end{aligned} \]
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Alt sınır \(z = 0\) her terimi sıfırladığı için yalnızca \(z = s\) değeri kaldı ve parantezi dağıtarak \(y\)'ye göre integre etmeye hazır hâle getirdik.</div>
     </div>
     <div class="step-item" data-step-title="Adım 3: Orta İntegral (y'ye Göre, 0 → s) — Karekökler Yok Oluyor!">
-      <p>Şimdi \(x\) (ve dolayısıyla \(s\)) sabit tutularak \(y \in [0, s]\) üzerinden integre edelim:</p>
-      \[ \begin{aligned} I_2(x) &= \int_0^s \left(x^2 s + y^2 s + \frac{s^3}{3}\right)dy = \left[x^2 s y + \frac{y^3}{3}s + \frac{s^3}{3}y\right]_{y=0}^{y=s} \\ &= x^2 s^2 + \frac{s^4}{3} + \frac{s^4}{3} = x^2 s^2 + \frac{2}{3}s^4. \end{aligned} \]
+      <p>Şimdi \(x\) (ve dolayısıyla \(s = \sqrt{1 - x^2}\)) sabit tutularak \(y \in [0, s]\) üzerinden integre edelim. İlk terim \(x^2 s\) ile son terim \(\frac{s^3}{3}\) sabit olduğundan yanlarına birer \(y\) alır; ortadaki \(s y^2\) ise \(s\frac{y^3}{3}\) olur:</p>
+      \[ \begin{aligned} I_2(x) &= \int_0^s \left(x^2 s + s\,y^2 + \frac{s^3}{3}\right)dy = \left[x^2 s\,y + s\cdot\frac{y^3}{3} + \frac{s^3}{3}\,y\right]_{y=0}^{y=s} \\ &= \left(x^2 s\cdot s + s\cdot\frac{s^3}{3} + \frac{s^3}{3}\cdot s\right) - (0 + 0 + 0) \\ &= x^2 s^2 + \frac{s^4}{3} + \frac{s^4}{3} = x^2 s^2 + \frac{2}{3}s^4. \end{aligned} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Muhteşem bir sadeleşme oldu: \(s = \sqrt{1-x^2}\) yalnızca <strong>çift üslerle</strong> (\(s^2\) ve \(s^4\)) ortaya çıktı! Yani tüm karekökler kendiliğinden kayboldu!</div>
     </div>
     <div class="step-item" data-step-title="Adım 4: s² = 1 − x² Yerine Koy ve Polinomu Aç">
-      <p>\(s^2 = 1 - x^2\) ve \(s^4 = (1 - x^2)^2 = 1 - 2x^2 + x^4\) ifadelerini \(I_2(x)\)'e yerleştirelim:</p>
-      \[ \begin{aligned} I_2(x) &= x^2(1 - x^2) + \frac{2}{3}(1 - 2x^2 + x^4) \\ &= x^2 - x^4 + \frac{2}{3} - \frac{4}{3}x^2 + \frac{2}{3}x^4 \\ &= \frac{2}{3} + \left(1 - \frac{4}{3}\right)x^2 + \left(-1 + \frac{2}{3}\right)x^4 \\ &= \frac{2}{3} - \frac{1}{3}x^2 - \frac{1}{3}x^4. \end{aligned} \]
+      <p>\(s^2 = 1 - x^2\) ve binom açılımıyla \(s^4 = (s^2)^2 = (1 - x^2)^2 = 1^2 - 2\cdot 1\cdot x^2 + (x^2)^2 = 1 - 2x^2 + x^4\) ifadelerini \(I_2(x)\)'e yerleştirelim, parantezleri dağıtalım ve aynı dereceli terimleri payda eşitleyerek toplayalım:</p>
+      \[ \begin{aligned} I_2(x) &= x^2(1 - x^2) + \frac{2}{3}(1 - 2x^2 + x^4) \\ &= x^2 - x^4 + \frac{2}{3} - \frac{4}{3}x^2 + \frac{2}{3}x^4 \\ &= \frac{2}{3} + \left(\frac{3}{3} - \frac{4}{3}\right)x^2 + \left(-\frac{3}{3} + \frac{2}{3}\right)x^4 \\ &= \frac{2}{3} - \frac{1}{3}x^2 - \frac{1}{3}x^4. \end{aligned} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Benzer terimleri (\(x^2\) ve \(x^4\)) payda eşitleyerek topladık. Hızlı kontrol: \(x = 1\) koyunca \(\frac{2}{3} - \frac{1}{3} - \frac{1}{3} = 0\) çıkıyor, ki \(x = 1\)'de \(s = 0\) olduğundan \(I_2(1) = 0\) olmak zorundadır!</div>
     </div>
     <div class="step-item" data-step-title="Adım 5: En Dış İntegral (x'e Göre, 0 → 1) ve Ortak Payda 45 → I = 22/45">
-      <p>Son olarak elde ettiğimiz polinomu \([0, 1]\) üzerinde integre edelim:</p>
-      \[ \begin{aligned} I &= \int_0^1 \left(\frac{2}{3} - \frac{1}{3}x^2 - \frac{1}{3}x^4\right)dx = \left[\frac{2}{3}x - \frac{1}{3}\cdot\frac{x^3}{3} - \frac{1}{3}\cdot\frac{x^5}{5}\right]_0^1 \\ &= \frac{2}{3} - \frac{1}{9} - \frac{1}{15}. \end{aligned} \]
-      <p>\(3, 9, 15\) sayılarının en küçük ortak katı \(45\)'tir (\(3 \cdot 15 = 45\), \(9 \cdot 5 = 45\), \(15 \cdot 3 = 45\)):</p>
-      \[ I = \frac{2 \cdot 15}{45} - \frac{1 \cdot 5}{45} - \frac{1 \cdot 3}{45} = \frac{30 - 5 - 3}{45} = \frac{22}{45}. \]
+      <p>Son olarak elde ettiğimiz polinomu \([0, 1]\) üzerinde integre edelim (\(\int x^k\,dx = \frac{x^{k+1}}{k+1}\)):</p>
+      \[ \begin{aligned} I &= \int_0^1 \left(\frac{2}{3} - \frac{1}{3}x^2 - \frac{1}{3}x^4\right)dx = \left[\frac{2}{3}x - \frac{1}{3}\cdot\frac{x^3}{3} - \frac{1}{3}\cdot\frac{x^5}{5}\right]_{x=0}^{x=1} \\ &= \left(\frac{2}{3}\cdot 1 - \frac{1}{9}\cdot 1^3 - \frac{1}{15}\cdot 1^5\right) - (0 - 0 - 0) \\ &= \frac{2}{3} - \frac{1}{9} - \frac{1}{15}. \end{aligned} \]
+      <p>\(3, 9, 15\) sayılarının en küçük ortak katı \(45\)'tir (\(3 \cdot 15 = 45\), \(9 \cdot 5 = 45\), \(15 \cdot 3 = 45\)). Her kesri genişletip çıkaralım:</p>
+      \[ I = \frac{2 \cdot 15}{3 \cdot 15} - \frac{1 \cdot 5}{9 \cdot 5} - \frac{1 \cdot 3}{15 \cdot 3} = \frac{30}{45} - \frac{5}{45} - \frac{3}{45} = \frac{30 - 5 - 3}{45} = \frac{22}{45}. \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Skript S. 30'daki \(I = \frac{22}{45}\) (22/45) sonucuna tek bir adım dahi atlamadan ulaştık!</div>
     </div>
   </div>
 
   <div class="plaus-box">
     <div class="plaus-title">El İle Sağlama (Plausibilitätsprüfung) — I = 22/45 Mantıklı mı?</div>
-    <p>Önce \(M\)'nin hacmini hesaplayalım (\(f \equiv 1\)): \(\operatorname{vol}(M) = \int_0^1 s^2\,dx = \int_0^1 (1 - x^2)\,dx = 1 - \frac{1}{3} = \frac{2}{3}\). Bölge içinde \(x^2 + y^2 \le 1\) ve \(z^2 \le 1\) olduğundan \(0 \le x^2 + y^2 + z^2 \le 2\) sağlanır. Lemma 3.12 (çok katlı integralin doğrusallığı, monotonluğu ve standart tahmini: \(\left|\int_Q f\,d\mathbf{x}\right| \le \sup_Q |f|\cdot\operatorname{vol}(Q)\)) tahminiyle \(0 < I \le \frac{2}{3}\cdot 2 = \frac{4}{3} \approx 1{,}33\) olmalıdır; bulduğumuz \(22/45 \approx 0{,}489\) bu aralığın tam ortasında ve son derece tutarlıdır!</p>
+    <p>Önce \(M\)'nin hacmini hesaplayalım (\(f \equiv 1\)): \(\operatorname{vol}(M) = \int_0^1 \int_0^s \int_0^s 1\,dz\,dy\,dx = \int_0^1 s\cdot s\,dx = \int_0^1 (1 - x^2)\,dx = \left[x - \frac{x^3}{3}\right]_0^1 = 1 - \frac{1}{3} = \frac{2}{3}\). Bölge içinde \(x^2 + y^2 \le 1\) ve \(z^2 \le 1\) olduğundan \(0 \le x^2 + y^2 + z^2 \le 2\) sağlanır. Lemma 3.12 (çok katlı integralin doğrusallığı, monotonluğu ve standart tahmini: \(\left|\int_Q f\,d\mathbf{x}\right| \le \sup_Q |f|\cdot\operatorname{vol}(Q)\)) tahminiyle \(0 < I \le \frac{2}{3}\cdot 2 = \frac{4}{3} \approx 1{,}33\) olmalıdır; bulduğumuz \(22/45 \approx 0{,}489\) bu aralığın tam ortasında ve son derece tutarlıdır!</p>
   </div>
 
   <div class="trap-box">
@@ -928,13 +989,13 @@ window.SECTIONS['sec-hm3-k3-mehrfach'] = String.raw`
   <details class="sol-box">
     <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
-      <p><strong>Adım 1 (Bölgeyi Tanı):</strong> Mevcut sınırlar \(0 \le x \le 1\) ve \(x \le y \le 1\) bize \(0 \le x \le y \le 1\) üçgenini verir.</p>
-      <p><strong>Adım 2 (Typ I'e Çevir):</strong> \(0 \le x \le y \le 1\) zincir eşitsizliğini \(y\) dışarıda olacak şekilde okuyalım: \(0 \le y \le 1\) ve her sabit \(y\) için \(0 \le x \le y\).</p>
-      <p><strong>Adım 3 (İç İntegral — \(x\)'e Göre):</strong> \(e^{y^2}\) ifadesi \(x\)'e göre sabit bir sayı gibi davranır:</p>
-      \[ \int_0^y e^{y^2}\,dx = e^{y^2} \Bigl[x\Bigr]_{x=0}^{x=y} = y\,e^{y^2}. \]
-      <p><strong>Adım 4 (Dış İntegral — \(y\)'ye Göre):</strong> \(u = y^2 \implies du = 2y\,dy \implies y\,dy = \frac{1}{2}du\) dönüşümüyle (\(y=0 \to u=0\), \(y=1 \to u=1\)):</p>
-      \[ I = \int_0^1 y\,e^{y^2}\,dy = \frac{1}{2}\int_0^1 e^u\,du = \frac{1}{2}\Bigl[e^u\Bigr]_0^1 = \frac{e - 1}{2}. \]
-      <p><strong>El İle Sağlama:</strong> Üçgenin alanı \(|D| = \frac{1 \cdot 1}{2} = \frac{1}{2}\). Üçgen üzerinde \(1 \le e^{y^2} \le e \approx 2{,}72\) olduğundan Satz 3.18 (Normalbereich üzerinde integral, alan \(|D| = \int_D 1\,dx\,dy\) ve tahmin \(\left|\int_D f\right| \le \sup_D |f|\cdot |D|\)) tahminiyle \(0{,}5 \le I \le 1{,}36\) olmalıdır. Bulduğumuz \(\frac{e - 1}{2} \approx 0{,}86\) tam bu aralığın ortasındadır!</p>
+      <p><strong>Adım 1 (Bölgeyi Eşitsizlik Zincirine Çevir):</strong> Mevcut Typ II sınırları \(0 \le x \le 1\) ve \(x \le y \le 1\)'dir. Bu iki koşul birlikte tek bir eşitsizlik zinciri oluşturur: \(0 \le x \le y \le 1\) (köşeleri \((0,0)\), \((0,1)\) ve \((1,1)\) olan dik üçgen).</p>
+      <p><strong>Adım 2 (Typ I'e Çevir — Yatay Şeritler):</strong> Aynı \(0 \le x \le y \le 1\) zincirini bu kez \(y\) dışarıda kalacak şekilde okuyalım: \(y\) tüm değerleri \(0 \le y \le 1\) aralığında tarar; her sabit \(y\) için \(x\) soldaki \(x = 0\) ekseninden sağdaki \(x = y\) doğrusuna uzanır: \(0 \le x \le y\). (Test: \(y = 0{,}5\) için \(0 \le x \le 0{,}5\), alt sınır \(\le\) üst sınır!)</p>
+      <p><strong>Adım 3 (İç İntegral — \(x\)'e Göre):</strong> \(e^{y^2}\) ifadesi \(x\)'e bağlı olmadığından sabit çarpan olarak dışarı çıkar:</p>
+      \[ \begin{aligned} \int_0^y e^{y^2}\,dx &= e^{y^2} \int_0^y 1\,dx = e^{y^2} \Bigl[x\Bigr]_{x=0}^{x=y} \\ &= e^{y^2}(y - 0) = y\,e^{y^2}. \end{aligned} \]
+      <p><strong>Adım 4 (Dış İntegral — \(y\)'ye Göre Değişken Değiştirme):</strong> \(u = y^2\) seçelim. Türevi \(\frac{du}{dy} = 2y \implies du = 2y\,dy \implies y\,dy = \frac{1}{2}\,du\). Yeni sınırlar: \(y = 0 \implies u = 0^2 = 0\); \(y = 1 \implies u = 1^2 = 1\):</p>
+      \[ \begin{aligned} I &= \int_0^1 y\,e^{y^2}\,dy = \int_0^1 e^u\cdot\frac{1}{2}\,du \\ &= \frac{1}{2}\Bigl[e^u\Bigr]_{u=0}^{u=1} = \frac{1}{2}\bigl(e^1 - e^0\bigr) = \frac{e - 1}{2}. \end{aligned} \]
+      <p><strong>El İle Sağlama:</strong> Üçgenin alanı \(|D| = \frac{1 \cdot 1}{2} = \frac{1}{2}\). Üçgen üzerinde \(0 \le y \le 1 \implies 1 = e^0 \le e^{y^2} \le e^1 \approx 2{,}72\) olduğundan Satz 3.18 (Normalbereich üzerinde integral, alan \(|D| = \int_D 1\,dx\,dy\) ve tahmin \(\left|\int_D f\right| \le \sup_D |f|\cdot |D|\)) tahminiyle \(0{,}5 \le I \le 1{,}36\) olmalıdır. Bulduğumuz \(\frac{e - 1}{2} \approx 0{,}86\) tam bu aralığın ortasındadır!</p>
     </div>
   </details>
 </div>
@@ -966,13 +1027,18 @@ window.SECTIONS['sec-hm3-k3-mehrfach'] = String.raw`
   <details class="sol-box">
     <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
-      <p><strong>Adım 1 (Sınırlar):</strong> \(0 \le x \le 1\), \(0 \le y \le 1 - x\), \(0 \le z \le 1 - x - y\).</p>
-      <p><strong>Adım 2 (\(z\)-integrali):</strong></p>
-      \[ \int_0^{1-x-y} z\,dz = \left[\frac{z^2}{2}\right]_0^{1-x-y} = \frac{1}{2}(1 - x - y)^2. \]
-      <p><strong>Adım 3 (\(y\)-integrali):</strong> \(u = 1 - x - y \implies du = -dy\) (\(y = 0 \to u = 1 - x\); \(y = 1 - x \to u = 0\)):</p>
-      \[ \int_0^{1-x} \frac{1}{2}(1 - x - y)^2\,dy = \int_{1-x}^{0} \frac{1}{2}u^2\,(-du) = \int_0^{1-x} \frac{1}{2}u^2\,du = \frac{1}{2}\left[\frac{u^3}{3}\right]_0^{1-x} = \frac{1}{6}(1 - x)^3. \]
-      <p><strong>Adım 4 (\(x\)-integrali):</strong> \(w = 1 - x \implies dw = -dx\):</p>
-      \[ \int_0^1 \frac{1}{6}(1 - x)^3\,dx = \frac{1}{6}\int_0^1 w^3\,dw = \frac{1}{6}\cdot\frac{1}{4} = \frac{1}{24}. \]
+      <p><strong>Adım 1 (3D Sınırları Eşitsizliklerden Çıkar):</strong> \(x, y, z \ge 0\) ve \(x + y + z \le 1\) koşullarını içten dışa çözelim:</p>
+      <ul>
+        <li><strong>\(z\) sınırı:</strong> \(z \le 1 - x - y\) ve \(z \ge 0 \implies 0 \le z \le 1 - x - y\).</li>
+        <li><strong>\(y\) sınırı (taban üçgeni):</strong> \(z\)-aralığının boş olmaması için \(1 - x - y \ge 0 \iff y \le 1 - x\) gerekir; \(y \ge 0\) ile birlikte \(0 \le y \le 1 - x\).</li>
+        <li><strong>\(x\) sınırı:</strong> \(y\)-aralığının boş olmaması için \(1 - x \ge 0 \iff x \le 1\) gerekir; \(x \ge 0\) ile birlikte \(0 \le x \le 1\).</li>
+      </ul>
+      <p><strong>Adım 2 (En İç \(z\)-İntegrali):</strong> \(x, y\) sabit tutularak \(z\)'ye göre integre edilir:</p>
+      \[ \begin{aligned} \int_0^{1-x-y} z\,dz &= \left[\frac{z^2}{2}\right]_{z=0}^{z=1-x-y} \\ &= \frac{(1 - x - y)^2}{2} - \frac{0^2}{2} = \frac{1}{2}(1 - x - y)^2. \end{aligned} \]
+      <p><strong>Adım 3 (Orta \(y\)-İntegrali):</strong> \(x\) sabitken \(u = 1 - x - y\) dönüşümü yapalım. Diferansiyel \(du = -dy \implies dy = -du\). Yeni sınırlar: \(y = 0 \implies u = 1 - x\); \(y = 1 - x \implies u = 1 - x - (1 - x) = 0\). Eksi işareti integral sınırlarını ters çevirir (\(-\int_{1-x}^0 = +\int_0^{1-x}\)):</p>
+      \[ \begin{aligned} \int_0^{1-x} \frac{1}{2}(1 - x - y)^2\,dy &= \int_{1-x}^{0} \frac{1}{2}u^2\,(-du) = \frac{1}{2}\int_0^{1-x} u^2\,du \\ &= \frac{1}{2}\left[\frac{u^3}{3}\right]_{u=0}^{u=1-x} = \frac{1}{2}\left(\frac{(1 - x)^3}{3} - 0\right) = \frac{1}{6}(1 - x)^3. \end{aligned} \]
+      <p><strong>Adım 4 (En Dış \(x\)-İntegrali):</strong> \(w = 1 - x \implies dw = -dx \implies dx = -dw\). Yeni sınırlar: \(x = 0 \implies w = 1\); \(x = 1 \implies w = 0\):</p>
+      \[ \begin{aligned} \int_0^1 \frac{1}{6}(1 - x)^3\,dx &= \frac{1}{6}\int_1^0 w^3\,(-dw) = \frac{1}{6}\int_0^1 w^3\,dw \\ &= \frac{1}{6}\left[\frac{w^4}{4}\right]_{w=0}^{w=1} = \frac{1}{6}\left(\frac{1^4}{4} - \frac{0^4}{4}\right) = \frac{1}{6}\cdot\frac{1}{4} = \frac{1}{24}. \end{aligned} \]
       <p><strong>El İle Sağlama:</strong> Birim tetraederin hacmi \(\operatorname{vol}(T) = \frac{1}{6}\) ve dört köşesinin \((0,0,0), (1,0,0), (0,1,0), (0,0,1)\) ortalaması (ağırlık merkezi) \(\bar{z} = \frac{0+0+0+1}{4} = \frac{1}{4}\)'tür. Dolayısıyla \(\iiint_T z\,dV = \bar{z} \cdot \operatorname{vol}(T) = \frac{1}{4}\cdot\frac{1}{6} = \frac{1}{24}\)! Kusursuz doğrulama!</p>
     </div>
   </details>

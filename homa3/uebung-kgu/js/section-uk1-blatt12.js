@@ -211,7 +211,12 @@ window.HM3_UK_SECTIONS['sec-huk-b1'] = String.raw`
   <div class="hint-panel" data-hint-panel="2"><p>Köşegenden \(\operatorname{div}\mathbf{G} = J_{11}+J_{22}+J_{33}\) ve köşegen dışı farklardan \(\operatorname{rot}\mathbf{G} = (J_{32}-J_{23},\; J_{13}-J_{31},\; J_{21}-J_{12})^T\) değerlerini oku.</p></div>
   <div class="hint-panel" data-hint-panel="3"><p>Ara kontrol: Köşegen elemanları \((x_2,\; 6x_2,\; x_2)\) olup \(\operatorname{div}\mathbf{G} = 8x_2\) ve \(\operatorname{rot}\mathbf{G} = (x_3,\; -1,\; -x_1)^T\) çıkmalıdır!</p></div>
   <div class="hint-panel" data-hint-panel="sol">
-    <p><strong>1. Jacobi Matrisi \(J = D\mathbf{G}(\mathbf{x})\):</strong></p>
+    <p><strong>1. Kısmi Türevler ve Jacobi Matrisi \(J = D\mathbf{G}(\mathbf{x})\):</strong> Bileşenler \(G_1 = x_1 x_2\), \(G_2 = 3x_2^2\), \(G_3 = x_1 + x_2 x_3\) için her satırı ayrı ayrı türetelim:</p>
+    <ul>
+      <li><strong>1. satır (\((\nabla G_1)^T\)):</strong> \(\partial_1(x_1 x_2) = x_2\), \(\partial_2(x_1 x_2) = x_1\), \(\partial_3(x_1 x_2) = 0\).</li>
+      <li><strong>2. satır (\((\nabla G_2)^T\)):</strong> \(\partial_1(3x_2^2) = 0\), \(\partial_2(3x_2^2) = 6x_2\), \(\partial_3(3x_2^2) = 0\).</li>
+      <li><strong>3. satır (\((\nabla G_3)^T\)):</strong> \(\partial_1(x_1 + x_2 x_3) = 1\), \(\partial_2(x_1 + x_2 x_3) = x_3\), \(\partial_3(x_1 + x_2 x_3) = x_2\).</li>
+    </ul>
     \[ D\mathbf{G}(\mathbf{x}) = \begin{pmatrix} x_2 & x_1 & 0 \\ 0 & 6x_2 & 0 \\ 1 & x_3 & x_2 \end{pmatrix} \]
     <p><strong>2. Divergenz (İz):</strong> \(\operatorname{div}\mathbf{G}(\mathbf{x}) = J_{11} + J_{22} + J_{33} = x_2 + 6x_2 + x_2 = \boxed{8x_2}\).</p>
     <p><strong>3. Rotation (Köşegen Dışı Farklar):</strong></p>
@@ -266,21 +271,21 @@ window.HM3_UK_SECTIONS['sec-huk-b1'] = String.raw`
       </div>
     </div>
     <div class="step-item" data-step-title="Adım 1 — (a1) div(φF) Bileşen Bazında İspatı">
-      <p>Tek değişkenli çarpım türevini \(\partial_i(\phi F_i) = (\partial_i\phi)F_i + \phi(\partial_i F_i)\) her \(i \in \{1, 2, 3\}\) bileşenine uygulayıp toplayalım:</p>
-      \[ \begin{aligned} \operatorname{div}(\phi\mathbf{F}) &= \sum_{i=1}^3 \frac{\partial}{\partial x_i}\bigl(\phi(\mathbf{x})\,F_i(\mathbf{x})\bigr) = \sum_{i=1}^3 \left(\frac{\partial\phi}{\partial x_i}F_i + \phi\frac{\partial F_i}{\partial x_i}\right) \\ &= \sum_{i=1}^3 \frac{\partial\phi}{\partial x_i}F_i + \phi\sum_{i=1}^3 \frac{\partial F_i}{\partial x_i} = \boxed{\nabla\phi \cdot \mathbf{F} + \phi\,\operatorname{div}\mathbf{F}} \end{aligned} \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Toplamın doğrusallığıyla iki ayrı toplam elde ettik: birincisi tam olarak \(\nabla\phi\cdot\mathbf{F}\) iç çarpımı, ikincisi \(\phi\operatorname{div}\mathbf{F}\)'dir.</div>
+      <p>Tek değişkenli çarpım türevini \(\partial_i(\phi F_i) = (\partial_i\phi)F_i + \phi(\partial_i F_i)\) her \(i \in \{1, 2, 3\}\) bileşenine uygulayıp toplamı iki ayrı toplama ayıralım:</p>
+      \[ \begin{aligned} \operatorname{div}(\phi\mathbf{F}) &= \sum_{i=1}^3 \frac{\partial}{\partial x_i}\bigl(\phi(\mathbf{x})\,F_i(\mathbf{x})\bigr) \\ &= \sum_{i=1}^3 \left(\frac{\partial\phi}{\partial x_i}F_i + \phi\frac{\partial F_i}{\partial x_i}\right) \\ &= \sum_{i=1}^3 \frac{\partial\phi}{\partial x_i}F_i + \phi\sum_{i=1}^3 \frac{\partial F_i}{\partial x_i} \\ &= \boxed{\nabla\phi \cdot \mathbf{F} + \phi\,\operatorname{div}\mathbf{F}} \end{aligned} \]
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Toplamın doğrusallığıyla iki ayrı toplam elde ettik ve \(\phi(\mathbf{x})\) toplam indisi \(i\)'ye bağlı olmadığı için ikinci toplamın dışına aldık: birincisi tam olarak \(\nabla\phi\cdot\mathbf{F}\) iç çarpımı, ikincisi \(\phi\operatorname{div}\mathbf{F}\)'dir.</div>
     </div>
     <div class="step-item" data-step-title="Adım 2 — (a2) rot(φF) Tüm 3 Bileşenin Açık İspatı">
-      <p>Şimdi \(\operatorname{rot}(\phi\mathbf{F})\)'nin her üç bileşenini tek tek çarpım kuralıyla açıp \(\partial\phi\) içeren terimleri sola, \(\phi\) içeren terimleri sağa gruplayalım:</p>
+      <p>Şimdi \(\operatorname{rot}(\phi\mathbf{F})\)'nin her üç bileşenini tek tek çarpım kuralıyla açalım (eksi işaretini ikinci parantezin her iki terimine dikkatle dağıtarak), ardından \(\partial\phi\) içeren terimleri sola, \(\phi\) içeren terimleri sağa gruplayalım:</p>
       <ul>
         <li><strong>1. bileşen:</strong>
-          \[ \partial_2(\phi F_3) - \partial_3(\phi F_2) = (\partial_2\phi)F_3 + \phi\partial_2 F_3 - (\partial_3\phi)F_2 - \phi\partial_3 F_2 = \underbrace{\bigl((\partial_2\phi)F_3 - (\partial_3\phi)F_2\bigr)}_{(\nabla\phi \times \mathbf{F})_1} + \phi\underbrace{(\partial_2 F_3 - \partial_3 F_2)}_{(\operatorname{rot}\mathbf{F})_1} \]
+          \[ \begin{aligned} \partial_2(\phi F_3) - \partial_3(\phi F_2) &= \bigl[(\partial_2\phi)F_3 + \phi(\partial_2 F_3)\bigr] - \bigl[(\partial_3\phi)F_2 + \phi(\partial_3 F_2)\bigr] \\ &= (\partial_2\phi)F_3 + \phi\partial_2 F_3 - (\partial_3\phi)F_2 - \phi\partial_3 F_2 \\ &= \underbrace{\bigl((\partial_2\phi)F_3 - (\partial_3\phi)F_2\bigr)}_{(\nabla\phi \times \mathbf{F})_1} + \phi\underbrace{(\partial_2 F_3 - \partial_3 F_2)}_{(\operatorname{rot}\mathbf{F})_1} \end{aligned} \]
         </li>
         <li><strong>2. bileşen:</strong>
-          \[ \partial_3(\phi F_1) - \partial_1(\phi F_3) = (\partial_3\phi)F_1 + \phi\partial_3 F_1 - (\partial_1\phi)F_3 - \phi\partial_1 F_3 = \underbrace{\bigl((\partial_3\phi)F_1 - (\partial_1\phi)F_3\bigr)}_{(\nabla\phi \times \mathbf{F})_2} + \phi\underbrace{(\partial_3 F_1 - \partial_1 F_3)}_{(\operatorname{rot}\mathbf{F})_2} \]
+          \[ \begin{aligned} \partial_3(\phi F_1) - \partial_1(\phi F_3) &= \bigl[(\partial_3\phi)F_1 + \phi(\partial_3 F_1)\bigr] - \bigl[(\partial_1\phi)F_3 + \phi(\partial_1 F_3)\bigr] \\ &= (\partial_3\phi)F_1 + \phi\partial_3 F_1 - (\partial_1\phi)F_3 - \phi\partial_1 F_3 \\ &= \underbrace{\bigl((\partial_3\phi)F_1 - (\partial_1\phi)F_3\bigr)}_{(\nabla\phi \times \mathbf{F})_2} + \phi\underbrace{(\partial_3 F_1 - \partial_1 F_3)}_{(\operatorname{rot}\mathbf{F})_2} \end{aligned} \]
         </li>
         <li><strong>3. bileşen:</strong>
-          \[ \partial_1(\phi F_2) - \partial_2(\phi F_1) = (\partial_1\phi)F_2 + \phi\partial_1 F_2 - (\partial_2\phi)F_1 - \phi\partial_2 F_1 = \underbrace{\bigl((\partial_1\phi)F_2 - (\partial_2\phi)F_1\bigr)}_{(\nabla\phi \times \mathbf{F})_3} + \phi\underbrace{(\partial_1 F_2 - \partial_2 F_1)}_{(\operatorname{rot}\mathbf{F})_3} \]
+          \[ \begin{aligned} \partial_1(\phi F_2) - \partial_2(\phi F_1) &= \bigl[(\partial_1\phi)F_2 + \phi(\partial_1 F_2)\bigr] - \bigl[(\partial_2\phi)F_1 + \phi(\partial_2 F_1)\bigr] \\ &= (\partial_1\phi)F_2 + \phi\partial_1 F_2 - (\partial_2\phi)F_1 - \phi\partial_2 F_1 \\ &= \underbrace{\bigl((\partial_1\phi)F_2 - (\partial_2\phi)F_1\bigr)}_{(\nabla\phi \times \mathbf{F})_3} + \phi\underbrace{(\partial_1 F_2 - \partial_2 F_1)}_{(\operatorname{rot}\mathbf{F})_3} \end{aligned} \]
         </li>
       </ul>
       <p>Üç bileşeni tek vektörde birleştirirsek \(\boxed{\operatorname{rot}(\phi\mathbf{F}) = \nabla\phi \times \mathbf{F} + \phi\,\operatorname{rot}\mathbf{F}}\) kanıtlanmış olur!</p>
@@ -300,8 +305,8 @@ window.HM3_UK_SECTIONS['sec-huk-b1'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Her üç bileşende de bir karışık ikinci türev ile aynı iki değişkenin ters sıradaki türevi birbirinden çıkarıldığı için Schwarz teoremi hepsini sıfırlar.</div>
     </div>
     <div class="step-item" data-step-title="Adım 5 — (c2) Schwarz Teoremiyle div(rot F) = 0">
-      <p>\(\mathbf{F} = (F_1, F_2, F_3)^T \in C^2(\mathbb{R}^3; \mathbb{R}^3)\) için \(\operatorname{rot}\mathbf{F}\)'nin diverjansını açıp tüm 6 ikinci kısmi türevi aynı \(F_k\) bileşenine göre eşleyelim:</p>
-      \[ \begin{aligned} \operatorname{div}(\operatorname{rot}\mathbf{F}) &= \partial_1(\partial_2 F_3 - \partial_3 F_2) + \partial_2(\partial_3 F_1 - \partial_1 F_3) + \partial_3(\partial_1 F_2 - \partial_2 F_1) \\ &= \underbrace{(\partial_1\partial_2 F_3 - \partial_2\partial_1 F_3)}_{=\,0\text{ (Schwarz)}} + \underbrace{(\partial_2\partial_3 F_1 - \partial_3\partial_2 F_1)}_{=\,0\text{ (Schwarz)}} + \underbrace{(\partial_3\partial_1 F_2 - \partial_1\partial_3 F_2)}_{=\,0\text{ (Schwarz)}} = \mathbf{0} \end{aligned} \]
+      <p>\(\mathbf{F} = (F_1, F_2, F_3)^T \in C^2(\mathbb{R}^3; \mathbb{R}^3)\) için \(\operatorname{rot}\mathbf{F}\)'nin diverjansını önce 6 ikinci kısmi türeve açıkça dağıtalım, sonra aynı \(F_k\) bileşenine ait çiftleri bir araya toplayalım:</p>
+      \[ \begin{aligned} \operatorname{div}(\operatorname{rot}\mathbf{F}) &= \partial_1(\partial_2 F_3 - \partial_3 F_2) + \partial_2(\partial_3 F_1 - \partial_1 F_3) + \partial_3(\partial_1 F_2 - \partial_2 F_1) \\ &= \partial_1\partial_2 F_3 - \partial_1\partial_3 F_2 + \partial_2\partial_3 F_1 - \partial_2\partial_1 F_3 + \partial_3\partial_1 F_2 - \partial_3\partial_2 F_1 \\ &= \underbrace{(\partial_1\partial_2 F_3 - \partial_2\partial_1 F_3)}_{=\,0\text{ (Schwarz)}} + \underbrace{(\partial_2\partial_3 F_1 - \partial_3\partial_2 F_1)}_{=\,0\text{ (Schwarz)}} + \underbrace{(\partial_3\partial_1 F_2 - \partial_1\partial_3 F_2)}_{=\,0\text{ (Schwarz)}} \\ &= \mathbf{0} \end{aligned} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> 6 terimin \(F_1, F_2, F_3\) çiftleri hâlinde tam olarak nasıl zıt işaretlerle eşleşip sıfırlandığını şeffaf biçimde gösterdik!</div>
     </div>
   </div>
@@ -338,12 +343,14 @@ window.HM3_UK_SECTIONS['sec-huk-b1'] = String.raw`
   <div class="hint-panel" data-hint-panel="2"><p>A 2(b) formüllerini doğrudan uygula: \(\nabla = h'\mathbf{c}\), \(\operatorname{div} = h'(\mathbf{c}\cdot\mathbf{d})\), \(\operatorname{rot} = h'(\mathbf{c}\times\mathbf{d})\).</p></div>
   <div class="hint-panel" data-hint-panel="3"><p>Ara kontrol: \(\mathbf{c}\cdot\mathbf{d} = 1\) ve \(\mathbf{c}\times\mathbf{d} = (-2,\; 6,\; 7)^T\) çıkmalıdır!</p></div>
   <div class="hint-panel" data-hint-panel="sol">
-    <ul>
-      <li>\(h(s) = e^{2s} \implies h'(s) = 2e^{2s}\).</li>
-      <li>\(\nabla(e^{2\mathbf{c}\cdot\mathbf{x}}) = 2e^{2\mathbf{c}\cdot\mathbf{x}}\,\mathbf{c} = 2e^{2(x_1 - 2x_2 + 2x_3)}(1,\; -2,\; 2)^T\).</li>
-      <li>\(\mathbf{c}\cdot\mathbf{d} = 1\cdot 3 + (-2)\cdot 1 + 2\cdot 0 = 3 - 2 + 0 = 1 \implies \operatorname{div}(e^{2\mathbf{c}\cdot\mathbf{x}}\mathbf{d}) = \boxed{2e^{2(x_1 - 2x_2 + 2x_3)}}\).</li>
-      <li>\(\mathbf{c}\times\mathbf{d} = \bigl((-2)\cdot 0 - 2\cdot 1,\;\; 2\cdot 3 - 1\cdot 0,\;\; 1\cdot 1 - (-2)\cdot 3\bigr)^T = (-2,\; 6,\; 7)^T \implies \operatorname{rot}(e^{2\mathbf{c}\cdot\mathbf{x}}\mathbf{d}) = \boxed{2e^{2(x_1 - 2x_2 + 2x_3)}(-2,\; 6,\; 7)^T}\).</li>
-    </ul>
+    <p><strong>1. Dış türev ve iç çarpım \(\mathbf{c}\cdot\mathbf{x}\):</strong> \(h(s) = e^{2s} \implies h'(s) = 2e^{2s}\) (zincir kuralı) ve \(\mathbf{c}\cdot\mathbf{x} = x_1 - 2x_2 + 2x_3\).</p>
+    <p><strong>2. Gradient (A 2b):</strong></p>
+    \[ \nabla\bigl(e^{2\mathbf{c}\cdot\mathbf{x}}\bigr) = h'(\mathbf{c}\cdot\mathbf{x})\,\mathbf{c} = \boxed{2e^{2(x_1 - 2x_2 + 2x_3)}\begin{pmatrix} 1 \\ -2 \\ 2 \end{pmatrix}} \]
+    <p><strong>3. Divergenz (A 2b):</strong> Önce iç çarpım \(\mathbf{c}\cdot\mathbf{d} = 1\cdot 3 + (-2)\cdot 1 + 2\cdot 0 = 3 - 2 + 0 = 1\):</p>
+    \[ \operatorname{div}\bigl(e^{2\mathbf{c}\cdot\mathbf{x}}\mathbf{d}\bigr) = h'(\mathbf{c}\cdot\mathbf{x})\,(\mathbf{c}\cdot\mathbf{d}) = 2e^{2(x_1 - 2x_2 + 2x_3)}\cdot 1 = \boxed{2e^{2(x_1 - 2x_2 + 2x_3)}} \]
+    <p><strong>4. Rotation (A 2b):</strong> Önce çapraz çarpım \(\mathbf{c}\times\mathbf{d}\):</p>
+    \[ \mathbf{c}\times\mathbf{d} = \begin{pmatrix} 1 \\ -2 \\ 2 \end{pmatrix} \times \begin{pmatrix} 3 \\ 1 \\ 0 \end{pmatrix} = \begin{pmatrix} (-2)\cdot 0 - 2\cdot 1 \\ 2\cdot 3 - 1\cdot 0 \\ 1\cdot 1 - (-2)\cdot 3 \end{pmatrix} = \begin{pmatrix} 0 - 2 \\ 6 - 0 \\ 1 + 6 \end{pmatrix} = \begin{pmatrix} -2 \\ 6 \\ 7 \end{pmatrix} \]
+    \[ \operatorname{rot}\bigl(e^{2\mathbf{c}\cdot\mathbf{x}}\mathbf{d}\bigr) = h'(\mathbf{c}\cdot\mathbf{x})\,(\mathbf{c}\times\mathbf{d}) = \boxed{2e^{2(x_1 - 2x_2 + 2x_3)}\begin{pmatrix} -2 \\ 6 \\ 7 \end{pmatrix}} \]
     <p><strong>Sağlama:</strong> Çapraz çarpım her iki vektöre dik olmalı: \(\mathbf{c}\cdot(\mathbf{c}\times\mathbf{d}) = 1(-2)+(-2)(6)+2(7) = -2-12+14 = 0\) ✓, \(\mathbf{d}\cdot(\mathbf{c}\times\mathbf{d}) = 3(-2)+1(6)+0(7) = 0\) ✓.</p>
   </div>
 </div>
@@ -396,24 +403,24 @@ window.HM3_UK_SECTIONS['sec-huk-b1'] = String.raw`
       </div>
     </div>
     <div class="step-item" data-step-title="Adım 1 — (a) Bölüm Türeviyle ∂_j(x_j / r) ve div êᵣ">
-      <p>\(\hat{\mathbf{e}}_r(\mathbf{x}) = \left(\frac{x_1}{r}, \dots, \frac{x_n}{r}\right)^T\) vektörünün \(j\)-inci bileşeninin \(x_j\)'ye göre kısmi türevini bölüm türevi (<span class="de-term" data-tr="Bölüm türevi kuralı: (u/v)' = (u'v − uv')/v².">Quotientenregel</span>) ve \(\partial_j r = (\nabla r)_j = \frac{x_j}{r}\) ile alalım:</p>
-      \[ \frac{\partial}{\partial x_j}\left(\frac{x_j}{r}\right) = \frac{1\cdot r - x_j \cdot \frac{\partial r}{\partial x_j}}{r^2} = \frac{r - x_j \cdot \frac{x_j}{r}}{r^2} = \frac{\frac{r^2 - x_j^2}{r}}{r^2} = \frac{r^2 - x_j^2}{r^3} \]
-      <p>Şimdi \(j = 1\)'den \(n\)'ye kadar toplayalım (\(\sum_{j=1}^n x_j^2 = |\mathbf{x}|^2 = r^2\) ve \(\sum_{j=1}^n r^2 = n r^2\)):</p>
-      \[ \operatorname{div}\hat{\mathbf{e}}_r = \sum_{j=1}^n \frac{r^2 - x_j^2}{r^3} = \frac{n r^2 - r^2}{r^3} = \frac{(n - 1)r^2}{r^3} = \boxed{\frac{n - 1}{r}} \]
+      <p>\(\hat{\mathbf{e}}_r(\mathbf{x}) = \left(\frac{x_1}{r}, \dots, \frac{x_n}{r}\right)^T\) vektörünün \(j\)-inci bileşeninin \(x_j\)'ye göre kısmi türevini bölüm türevi (<span class="de-term" data-tr="Bölüm türevi kuralı: (u/v)' = (u'v − uv')/v².">Quotientenregel</span>) ile alalım. Verilen \(\nabla r = \hat{\mathbf{e}}_r\) eşitliğinin \(j\)-inci bileşeni \(\frac{\partial r}{\partial x_j} = \frac{x_j}{r}\)'dir:</p>
+      \[ \begin{aligned} \frac{\partial}{\partial x_j}\left(\frac{x_j}{r}\right) &= \frac{\frac{\partial x_j}{\partial x_j}\cdot r - x_j \cdot \frac{\partial r}{\partial x_j}}{r^2} \\ &= \frac{1\cdot r - x_j \cdot \frac{x_j}{r}}{r^2} \\ &= \frac{\frac{r^2}{r} - \frac{x_j^2}{r}}{r^2} = \frac{r^2 - x_j^2}{r^3} \end{aligned} \]
+      <p>Şimdi \(j = 1\)'den \(n\)'ye kadar toplayalım. Ortak payda \(r^3\)'ü dışarı alıp \(\sum_{j=1}^n r^2 = n r^2\) (sabit \(r^2\) tam \(n\) kez toplanır) ve \(\sum_{j=1}^n x_j^2 = |\mathbf{x}|^2 = r^2\) eşitliklerini kullanalım:</p>
+      \[ \begin{aligned} \operatorname{div}\hat{\mathbf{e}}_r &= \sum_{j=1}^n \frac{r^2 - x_j^2}{r^3} \\ &= \frac{1}{r^3}\left(\sum_{j=1}^n r^2 - \sum_{j=1}^n x_j^2\right) \\ &= \frac{n r^2 - r^2}{r^3} = \frac{(n - 1)r^2}{r^3} = \boxed{\frac{n - 1}{r}} \end{aligned} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Her bileşendeki \(r^2 - x_j^2\) payını toplarken \(r^2\)'nin \(n\) kez toplandığını, \(x_j^2\)'lerin toplamının ise tek bir \(r^2\) verdiğini açıkça gösterdik; böylece \(n - 1\) katsayısı kendiliğinden doğdu!</div>
     </div>
     <div class="step-item" data-step-title="Adım 2 — (b) Radyal Laplace Formülü Δf = h''(r) + ((n−1)/r)h'(r)">
       <p>\(\Delta f = \operatorname{div}(\nabla f)\) tanımına verilen \(\nabla f(\mathbf{x}) = h'(r)\,\hat{\mathbf{e}}_r(\mathbf{x})\) ifadesini yerleştirelim ve A 2(a)'nın \(n\)-boyutlu diverjans çarpım kuralını (\(\phi(\mathbf{x}) = h'(r)\), \(\mathbf{F} = \hat{\mathbf{e}}_r\)) uygulayalım:</p>
       \[ \Delta f(\mathbf{x}) = \operatorname{div}\bigl(h'(r)\,\hat{\mathbf{e}}_r\bigr) = \nabla\bigl(h'(r)\bigr) \cdot \hat{\mathbf{e}}_r + h'(r)\,\operatorname{div}\hat{\mathbf{e}}_r \]
-      <p>Zincir kuralıyla \(\nabla(h'(r)) = h''(r)\,\nabla r = h''(r)\,\hat{\mathbf{e}}_r\). Ayrıca \(\hat{\mathbf{e}}_r\) birim vektör olduğundan \(\hat{\mathbf{e}}_r \cdot \hat{\mathbf{e}}_r = |\hat{\mathbf{e}}_r|^2 = 1\)'dir. (a) şıkkından \(\operatorname{div}\hat{\mathbf{e}}_r = \frac{n-1}{r}\) yerine konunca:</p>
-      \[ \Delta f(\mathbf{x}) = h''(r)\,(\underbrace{\hat{\mathbf{e}}_r \cdot \hat{\mathbf{e}}_r}_{=1}) + h'(r)\,\frac{n - 1}{r} = \boxed{h''(r) + \frac{n - 1}{r}\,h'(r)} \]
+      <p>İlk terimdeki \(\nabla(h'(r))\) için her \(j \in \{1,\dots,n\}\) bileşeninde zincir kuralını kullanalım: \(\partial_j(h'(r)) = h''(r)\,\partial_j r = h''(r)\,\frac{x_j}{r}\), yani \(\nabla(h'(r)) = h''(r)\,\nabla r = h''(r)\,\hat{\mathbf{e}}_r\). Ayrıca \(\hat{\mathbf{e}}_r\) birim vektör olduğundan \(\hat{\mathbf{e}}_r \cdot \hat{\mathbf{e}}_r = |\hat{\mathbf{e}}_r|^2 = 1\)'dir. (a) şıkkından \(\operatorname{div}\hat{\mathbf{e}}_r = \frac{n-1}{r}\) yerine konunca:</p>
+      \[ \begin{aligned} \Delta f(\mathbf{x}) &= \bigl(h''(r)\,\hat{\mathbf{e}}_r\bigr)\cdot\hat{\mathbf{e}}_r + h'(r)\,\frac{n - 1}{r} \\ &= h''(r)\,(\underbrace{\hat{\mathbf{e}}_r \cdot \hat{\mathbf{e}}_r}_{=1}) + \frac{n - 1}{r}\,h'(r) \\ &= \boxed{h''(r) + \frac{n - 1}{r}\,h'(r)} \end{aligned} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(n\) ayrı ikinci kısmi türev almak yerine, A 2(a) + A 3(a) ikilisiyle radyal fonksiyonların Laplace operatörünü tek bir 1D diferansiyel ifadeye indirgedik!</div>
     </div>
     <div class="step-item" data-step-title="Adım 3 — (c) Δ|x|^α Hesabı">
       <p>\(h(r) = r^\alpha\) seçelim (\(\alpha \in \mathbb{R}\)). Tek değişkenli üs türevleri:</p>
       \[ h'(r) = \alpha\,r^{\alpha - 1}, \qquad h''(r) = \alpha(\alpha - 1)\,r^{\alpha - 2} \]
-      <p>(b) formülünde yerine yazıp ortak çarpan \(\alpha r^{\alpha - 2}\) parantezine alalım (\(\frac{1}{r}\cdot r^{\alpha-1} = r^{\alpha-2}\)):</p>
-      \[ \Delta|\mathbf{x}|^\alpha = \alpha(\alpha - 1)r^{\alpha - 2} + \frac{n - 1}{r}\,\alpha r^{\alpha - 1} = \alpha\bigl[(\alpha - 1) + (n - 1)\bigr]r^{\alpha - 2} = \boxed{\alpha(\alpha + n - 2)\,|\mathbf{x}|^{\alpha - 2}} \]
+      <p>(b) formülünde yerine yazalım; ikinci terimde \(\frac{1}{r}\cdot r^{\alpha-1} = r^{-1}\cdot r^{\alpha-1} = r^{\alpha-2}\) oluşur, sonra ortak çarpan \(\alpha r^{\alpha - 2}\) parantezine alalım:</p>
+      \[ \begin{aligned} \Delta|\mathbf{x}|^\alpha &= \alpha(\alpha - 1)r^{\alpha - 2} + \frac{n - 1}{r}\,\alpha r^{\alpha - 1} \\ &= \alpha(\alpha - 1)r^{\alpha - 2} + \alpha(n - 1)r^{\alpha - 2} \\ &= \alpha\bigl[(\alpha - 1) + (n - 1)\bigr]r^{\alpha - 2} \\ &= \boxed{\alpha(\alpha + n - 2)\,|\mathbf{x}|^{\alpha - 2}} \end{aligned} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \((\alpha - 1) + (n - 1) = \alpha + n - 2\) toplamasını adım adım yazarak işaret hatası riskini sıfırladık.</div>
     </div>
     <div class="step-item" data-step-title="Adım 4 — (c) Harmoniklik Koşulu (Δ|x|^α = 0) ve Boyut Yorumu">
@@ -424,7 +431,9 @@ window.HM3_UK_SECTIONS['sec-huk-b1'] = String.raw`
         <li><strong>\(\alpha = 2 - n\) (Temel Çözüm!):</strong>
           <ul>
             <li>\(n = 3\) boyutunda \(\alpha = 2 - 3 = -1 \implies |\mathbf{x}|^{-1} = \frac{1}{r}\) — tam olarak <strong>3D Coulomb potansiyeli!</strong></li>
-            <li>\(n = 2\) boyutunda \(\alpha = 2 - 2 = 0\) değeri \(\alpha = 0\) ile çakışır! Bu yüzden 2D'de kuvvet fonksiyonları arasında sabit olmayan harmonik çözüm yoktur; bunun yerine \(h'' + \frac{1}{r}h' = 0 \implies (r h')' = 0 \implies h(r) = c_1\ln r + c_2\) yani <strong>logaritmik potansiyel \(\ln|\mathbf{x}|\)</strong> devreye girer!</li>
+            <li>\(n = 2\) boyutunda \(\alpha = 2 - 2 = 0\) değeri \(\alpha = 0\) ile çakışır! Bu yüzden 2D'de kuvvet fonksiyonları arasında sabit olmayan harmonik çözüm yoktur; bunun yerine radyal Laplace denkleminde \(r\) ile çarpıp çarpım türevini geriye okuyarak <strong>logaritmik potansiyel \(\ln|\mathbf{x}|\)</strong> bulunur:
+              \[ h''(r) + \frac{1}{r}h'(r) = 0 \iff r h''(r) + h'(r) = 0 \iff \bigl(r h'(r)\bigr)' = 0 \implies r h'(r) = c_1 \implies h'(r) = \frac{c_1}{r} \implies h(r) = c_1\ln r + c_2. \]
+            </li>
           </ul>
         </li>
       </ul>
@@ -465,11 +474,11 @@ window.HM3_UK_SECTIONS['sec-huk-b1'] = String.raw`
   <div class="hint-panel" data-hint-panel="3"><p>Ara kontrol: (1) sonucu tam \(0\), (2) sonucu \(\left(1 - \frac{2}{r}\right)e^{-r}\) çıkmalıdır!</p></div>
   <div class="hint-panel" data-hint-panel="sol">
     <p><strong>(1) 2D Logaritmik Potansiyel (\(n = 2,\; h(r) = \ln r\)):</strong></p>
-    <p>\(h'(r) = \frac{1}{r}\), \(h''(r) = -\frac{1}{r^2}\). A 3(b)'de \(n = 2\):</p>
-    \[ \Delta(\ln|\mathbf{x}|) = -\frac{1}{r^2} + \frac{2 - 1}{r}\cdot\frac{1}{r} = -\frac{1}{r^2} + \frac{1}{r^2} = \boxed{0} \]
+    <p>\(h'(r) = \frac{1}{r} = r^{-1}\), \(h''(r) = -r^{-2} = -\frac{1}{r^2}\). A 3(b) formülünde \(n = 2\) koyalım:</p>
+    \[ \Delta(\ln|\mathbf{x}|) = h''(r) + \frac{2 - 1}{r}\,h'(r) = -\frac{1}{r^2} + \frac{1}{r}\cdot\frac{1}{r} = -\frac{1}{r^2} + \frac{1}{r^2} = \boxed{0} \]
     <p><strong>(2) 3D Üstel Fonksiyon (\(n = 3,\; h(r) = e^{-r}\)):</strong></p>
-    <p>\(h'(r) = -e^{-r}\), \(h''(r) = +e^{-r}\). A 3(b)'de \(n = 3\):</p>
-    \[ \Delta(e^{-|\mathbf{x}|}) = e^{-r} + \frac{3 - 1}{r}(-e^{-r}) = \boxed{\left(1 - \frac{2}{|\mathbf{x}|}\right)e^{-|\mathbf{x}|}} \]
+    <p>Zincir kuralıyla \(h'(r) = (-1)e^{-r} = -e^{-r}\) ve \(h''(r) = (-1)(-e^{-r}) = +e^{-r}\). A 3(b) formülünde \(n = 3\) koyup \(e^{-r}\) parantezine alalım:</p>
+    \[ \begin{aligned} \Delta(e^{-|\mathbf{x}|}) &= h''(r) + \frac{3 - 1}{r}\,h'(r) \\ &= e^{-r} + \frac{2}{r}(-e^{-r}) = \left(1 - \frac{2}{r}\right)e^{-r} = \boxed{\left(1 - \frac{2}{|\mathbf{x}|}\right)e^{-|\mathbf{x}|}} \end{aligned} \]
   </div>
 </div>
 
@@ -524,13 +533,9 @@ window.HM3_UK_SECTIONS['sec-huk-b1'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Önce \(\frac{1}{2a}\) sabit çarpanını bir kenarda tutup \(\operatorname{rot}(\mathbf{m}\times\mathbf{x})\)'i temizce hesaplayacağız; çünkü \(\operatorname{rot}\) doğrusal bir operatördür!</div>
     </div>
     <div class="step-item" data-step-title="Adım 2 — (a) rot(m × x) = 2m Hesabı ve a rot F = m Sonucu">
-      <p>\(m_1, m_2, m_3\) sabit olduğu için \(x_1, x_2, x_3\)'e göre kısmi türevlerde sadece katsayıları düşer:</p>
-      <ul>
-        <li><strong>1. bileşen:</strong> \(\partial_2 G_3 - \partial_3 G_2 = \partial_2(m_1 x_2 - m_2 x_1) - \partial_3(m_3 x_1 - m_1 x_3) = m_1 - (-m_1) = 2m_1\).</li>
-        <li><strong>2. bileşen:</strong> \(\partial_3 G_1 - \partial_1 G_3 = \partial_3(m_2 x_3 - m_3 x_2) - \partial_1(m_1 x_2 - m_2 x_1) = m_2 - (-m_2) = 2m_2\).</li>
-        <li><strong>3. bileşen:</strong> \(\partial_1 G_2 - \partial_2 G_1 = \partial_1(m_3 x_1 - m_1 x_3) - \partial_2(m_2 x_3 - m_3 x_2) = m_3 - (-m_3) = 2m_3\).</li>
-      </ul>
-      <p>Dolayısıyla \(\operatorname{rot}(\mathbf{m} \times \mathbf{x}) = 2\mathbf{m}\) çıkar! Şimdi \(\operatorname{rot}\) operatörünün doğrusallığıyla:</p>
+      <p>\(m_1, m_2, m_3\) sabit olduğu için \(x_1, x_2, x_3\)'e göre kısmi türevlerde sadece ilgili değişkenin katsayısı kalır, diğer terimlerin türevi \(0\)'dır. Üç bileşeni açıkça hesaplayalım:</p>
+      \[ \begin{aligned} (\operatorname{rot}\mathbf{G})_1 &= \partial_2 G_3 - \partial_3 G_2 = \partial_2(m_1 x_2 - m_2 x_1) - \partial_3(m_3 x_1 - m_1 x_3) \\ &= (m_1 - 0) - (0 - m_1) = m_1 + m_1 = 2m_1, \\ (\operatorname{rot}\mathbf{G})_2 &= \partial_3 G_1 - \partial_1 G_3 = \partial_3(m_2 x_3 - m_3 x_2) - \partial_1(m_1 x_2 - m_2 x_1) \\ &= (m_2 - 0) - (0 - m_2) = m_2 + m_2 = 2m_2, \\ (\operatorname{rot}\mathbf{G})_3 &= \partial_1 G_2 - \partial_2 G_1 = \partial_1(m_3 x_1 - m_1 x_3) - \partial_2(m_2 x_3 - m_3 x_2) \\ &= (m_3 - 0) - (0 - m_3) = m_3 + m_3 = 2m_3. \end{aligned} \]
+      <p>Dolayısıyla \(\operatorname{rot}(\mathbf{m} \times \mathbf{x}) = (2m_1, 2m_2, 2m_3)^T = 2\mathbf{m}\) çıkar! Şimdi \(\operatorname{rot}\) operatörünün doğrusallığıyla sabit \(\frac{1}{2a}\) çarpanını dışarı alalım:</p>
       \[ a\,\operatorname{rot}\mathbf{F}(\mathbf{x}) = a\,\operatorname{rot}\left(\frac{1}{2a}(\mathbf{m}\times\mathbf{x})\right) = \frac{a}{2a}\,\operatorname{rot}(\mathbf{m}\times\mathbf{x}) = \frac{1}{2}\cdot (2\mathbf{m}) = \boxed{\mathbf{m}} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Bu sonuç fizikte de ünlüdür: açısal hızı \(\mathbf{m}\) olan katı cismin hız alanı \(\mathbf{v} = \mathbf{m}\times\mathbf{x}\)'in rotasyoneli daima \(2\mathbf{m}\)'dir (Blatt 2 B 3'te manyetik vektör potansiyeli için bunu doğrudan kullanacağız!).</div>
     </div>
@@ -575,8 +580,10 @@ window.HM3_UK_SECTIONS['sec-huk-b1'] = String.raw`
   <div class="hint-panel" data-hint-panel="sol">
     <p><strong>1. Özel Çözüm:</strong> \(\frac{1}{2a}\mathbf{m} = \frac{1}{6}(0, 6, -12)^T = (0, 1, -2)^T\).</p>
     \[ \mathbf{F}(\mathbf{x}) = \begin{pmatrix} 0 \\ 1 \\ -2 \end{pmatrix} \times \begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix} = \begin{pmatrix} 1\cdot x_3 - (-2)\cdot x_2 \\ (-2)\cdot x_1 - 0\cdot x_3 \\ 0\cdot x_2 - 1\cdot x_1 \end{pmatrix} = \boxed{\begin{pmatrix} x_3 + 2x_2 \\ -2x_1 \\ -x_1 \end{pmatrix}} \]
-    <p><strong>2. Doğrulama:</strong> \(\operatorname{rot}\mathbf{F} = \bigl(\partial_2(-x_1)-\partial_3(-2x_1),\;\; \partial_3(x_3+2x_2)-\partial_1(-x_1),\;\; \partial_1(-2x_1)-\partial_2(x_3+2x_2)\bigr)^T = (0,\;\; 1 - (-1),\;\; -2 - 2)^T = (0, 2, -4)^T\). \(3\operatorname{rot}\mathbf{F} = (0, 6, -12)^T\) ✓.</p>
-    <p><strong>3. Farklı Çözüm:</strong> \(\phi(\mathbf{x}) = x_1 x_2 \implies \nabla\phi = (x_2, x_1, 0)^T\) eklersek \(\tilde{\mathbf{F}}(\mathbf{x}) = (x_3 + 3x_2,\; -x_1,\; -x_1)^T\) de aynı denklemi çözer!</p>
+    <p><strong>2. Doğrulama (\(\operatorname{rot}\mathbf{F}\) bileşen bileşen):</strong></p>
+    \[ \operatorname{rot}\mathbf{F}(\mathbf{x}) = \begin{pmatrix} \partial_2(-x_1) - \partial_3(-2x_1) \\ \partial_3(x_3 + 2x_2) - \partial_1(-x_1) \\ \partial_1(-2x_1) - \partial_2(x_3 + 2x_2) \end{pmatrix} = \begin{pmatrix} 0 - 0 \\ 1 - (-1) \\ -2 - 2 \end{pmatrix} = \begin{pmatrix} 0 \\ 2 \\ -4 \end{pmatrix} \]
+    <p>\(3\operatorname{rot}\mathbf{F} = 3(0, 2, -4)^T = (0, 6, -12)^T\) ✓.</p>
+    <p><strong>3. Farklı Çözüm:</strong> \(\phi(\mathbf{x}) = x_1 x_2 \implies \nabla\phi = (x_2, x_1, 0)^T\) eklersek \(\tilde{\mathbf{F}}(\mathbf{x}) = \mathbf{F}(\mathbf{x}) + \nabla\phi(\mathbf{x}) = (x_3 + 3x_2,\; -x_1,\; -x_1)^T\) de aynı denklemi çözer (\(\operatorname{rot}(\nabla\phi) = \mathbf{0}\))!</p>
   </div>
 </div>
 
@@ -718,11 +725,11 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> 81 kombinasyonu tek tek denemek yerine \(i=j\) ve \(i\neq j\)'nin 3 mantıksal alt durumuyla tüm uzayı %100 kapsayan sıkı bir matematiksel ispat kurduk.</div>
     </div>
     <div class="step-item" data-step-title="Adım 3 — (b) Graßmann-Identität (BAC − CAB) İspatı">
-      <p>Çapraz çarpımın indis formülü \((\mathbf{u}\times\mathbf{v})_i = \sum_{j,k=1}^3 \varepsilon_{ijk}u_j v_k\)'yi iki kez uygulayıp (a) şıkkını yerleştirelim:</p>
-      \[ \begin{aligned} \bigl(\mathbf{a} \times (\mathbf{b} \times \mathbf{c})\bigr)_i &= \sum_{j,k=1}^3 \varepsilon_{ijk}\,a_j\,(\mathbf{b}\times\mathbf{c})_k = \sum_{j,k=1}^3 \varepsilon_{ijk}\,a_j \left(\sum_{m,n=1}^3 \varepsilon_{kmn}\,b_m c_n\right) \\ &= \sum_{j,m,n=1}^3 \underbrace{\left(\sum_{k=1}^3 \varepsilon_{ijk}\varepsilon_{kmn}\right)}_{=\,\delta_{im}\delta_{jn} - \delta_{in}\delta_{jm}} a_j b_m c_n \\ &= \sum_{j,m,n=1}^3 \delta_{im}\delta_{jn} a_j b_m c_n - \sum_{j,m,n=1}^3 \delta_{in}\delta_{jm} a_j b_m c_n \end{aligned} \]
-      <p>Kronecker-Delta eleme kuralı: 1. toplamda \(m = i\) ve \(n = j\) kalır; 2. toplamda \(n = i\) ve \(m = j\) kalır:</p>
-      \[ = \sum_{j=1}^3 a_j b_i c_j - \sum_{j=1}^3 a_j b_j c_i = b_i\left(\sum_{j=1}^3 a_j c_j\right) - c_i\left(\sum_{j=1}^3 a_j b_j\right) = b_i(\mathbf{a}\cdot\mathbf{c}) - c_i(\mathbf{a}\cdot\mathbf{b}) \]
-      <p>Bu her \(i \in \{1,2,3\}\) için geçerli olduğundan: \(\boxed{\mathbf{a}\times(\mathbf{b}\times\mathbf{c}) = \mathbf{b}(\mathbf{a}\cdot\mathbf{c}) - \mathbf{c}(\mathbf{a}\cdot\mathbf{b})}\).</p>
+      <p>Çapraz çarpımın indis formülü \((\mathbf{u}\times\mathbf{v})_i = \sum_{j,k=1}^3 \varepsilon_{ijk}u_j v_k\)'yi iki kez uygulayalım, toplam sıralarını değiştirip (a) şıkkındaki büzülmeyi yerleştirelim:</p>
+      \[ \begin{aligned} \bigl(\mathbf{a} \times (\mathbf{b} \times \mathbf{c})\bigr)_i &= \sum_{j,k=1}^3 \varepsilon_{ijk}\,a_j\,(\mathbf{b}\times\mathbf{c})_k \\ &= \sum_{j,k=1}^3 \varepsilon_{ijk}\,a_j \left(\sum_{m,n=1}^3 \varepsilon_{kmn}\,b_m c_n\right) \\ &= \sum_{j,m,n=1}^3 \underbrace{\left(\sum_{k=1}^3 \varepsilon_{ijk}\varepsilon_{kmn}\right)}_{=\,\delta_{im}\delta_{jn} - \delta_{in}\delta_{jm}} a_j b_m c_n \\ &= \sum_{j,m,n=1}^3 \delta_{im}\delta_{jn}\,a_j b_m c_n - \sum_{j,m,n=1}^3 \delta_{in}\delta_{jm}\,a_j b_m c_n \end{aligned} \]
+      <p>Şimdi Kronecker-Delta eleme kuralını uygulayalım: 1. toplamda yalnızca \(m = i\) ve \(n = j\) olan terim sıfırdan farklıdır (\(\delta_{im}\delta_{jn}=1\)); 2. toplamda ise yalnızca \(n = i\) ve \(m = j\) kalır (\(\delta_{in}\delta_{jm}=1\)). Ardından \(j\) indisine bağlı olmayan \(b_i\) ve \(c_i\) çarpanlarını toplam dışına alalım:</p>
+      \[ \begin{aligned} \bigl(\mathbf{a} \times (\mathbf{b} \times \mathbf{c})\bigr)_i &= \sum_{j=1}^3 a_j b_i c_j - \sum_{j=1}^3 a_j b_j c_i \\ &= b_i\left(\sum_{j=1}^3 a_j c_j\right) - c_i\left(\sum_{j=1}^3 a_j b_j\right) \\ &= b_i(\mathbf{a}\cdot\mathbf{c}) - c_i(\mathbf{a}\cdot\mathbf{b}) \end{aligned} \]
+      <p>Bu eşitlik her \(i \in \{1,2,3\}\) bileşeni için geçerli olduğundan: \(\boxed{\mathbf{a}\times(\mathbf{b}\times\mathbf{c}) = \mathbf{b}(\mathbf{a}\cdot\mathbf{c}) - \mathbf{c}(\mathbf{a}\cdot\mathbf{b})}\).</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(\delta_{im}\)'nin \(m\) toplamını tek terime (\(m=i\)) düşürmesiyle, karmaşık 4 katlı toplam 2 satırda tertemiz iki iç çarpıma dönüştü!</div>
     </div>
     <div class="step-item" data-step-title="Adım 4 — (c) Jacobi-Identität İspatı">
@@ -797,13 +804,14 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(\varepsilon_{ijk}\) sabit olduğundan türev doğrudan \(E_j F_k\) çarpımının içine girdi.</div>
     </div>
     <div class="step-item" data-step-title="Adım 2 — (a) İndis Permütasyonlarıyla rot E ve rot F'yi Ortaya Çıkar">
-      <p>Toplamı iki parçaya ayıralım. 1. parçada \(\varepsilon_{ijk} = \varepsilon_{kij}\) (çift döngüsel kaydırma \(\to\) işaret \(+\)). 2. parçada \(\varepsilon_{ijk} = -\varepsilon_{jik}\) (tek takas \(i \leftrightarrow j \to\) işaret \(-\)!):</p>
-      \[ \begin{aligned} \operatorname{div}(\mathbf{E}\times\mathbf{F}) &= \sum_{k=1}^3 F_k \underbrace{\left(\sum_{i,j=1}^3 \varepsilon_{kij}\partial_i E_j\right)}_{=\,(\operatorname{rot}\mathbf{E})_k} - \sum_{j=1}^3 E_j \underbrace{\left(\sum_{i,k=1}^3 \varepsilon_{jik}\partial_i F_k\right)}_{=\,(\operatorname{rot}\mathbf{F})_j} \\ &= \boxed{\mathbf{F}\cdot\operatorname{rot}\mathbf{E} - \mathbf{E}\cdot\operatorname{rot}\mathbf{F}} \end{aligned} \]
+      <p>Adım 1'deki toplamı iki ayrı üçlü toplama ayıralım. 1. toplamda \(\varepsilon_{ijk} = +\varepsilon_{kij}\) (çift döngüsel kaydırma \(\to\) işaret \(+\)) ve 2. toplamda \(\varepsilon_{ijk} = -\varepsilon_{jik}\) (tek takas \(i \leftrightarrow j \to\) işaret \(-\)!) kullanalım:</p>
+      \[ \begin{aligned} \operatorname{div}(\mathbf{E}\times\mathbf{F}) &= \sum_{i,j,k=1}^3 \varepsilon_{ijk}(\partial_i E_j)F_k + \sum_{i,j,k=1}^3 \varepsilon_{ijk} E_j(\partial_i F_k) \\ &= \sum_{i,j,k=1}^3 \varepsilon_{kij}(\partial_i E_j)F_k - \sum_{i,j,k=1}^3 \varepsilon_{jik} E_j(\partial_i F_k) \\ &= \sum_{k=1}^3 F_k \underbrace{\left(\sum_{i,j=1}^3 \varepsilon_{kij}\partial_i E_j\right)}_{=\,(\operatorname{rot}\mathbf{E})_k} - \sum_{j=1}^3 E_j \underbrace{\left(\sum_{i,k=1}^3 \varepsilon_{jik}\partial_i F_k\right)}_{=\,(\operatorname{rot}\mathbf{F})_j} \\ &= \boxed{\mathbf{F}\cdot\operatorname{rot}\mathbf{E} - \mathbf{E}\cdot\operatorname{rot}\mathbf{F}} \end{aligned} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> 2. terimde \((\operatorname{rot}\mathbf{F})_j\) oluşturmak için türev indisi \(i\)'yi ortaya, alan indisi \(k\)'yi sona koyduk (\(\varepsilon_{jik}\)); işte ortadaki eksi işareti buradan gelir!</div>
     </div>
     <div class="step-item" data-step-title="Adım 3 — (b) rot(E × B) İçin A 5(a) Büzülmesini Uygula">
       <p>Şimdi \(i\)-inci bileşeni yazıp içteki çapraz çarpımı açalım ve A 5(a) özdeşliğini (\(\sum_k \varepsilon_{ijk}\varepsilon_{kmn} = \delta_{im}\delta_{jn} - \delta_{in}\delta_{jm}\)) kullanalım:</p>
-      \[ \begin{aligned} \bigl(\operatorname{rot}(\mathbf{E}\times\mathbf{B})\bigr)_i &= \sum_{j,k=1}^3 \varepsilon_{ijk}\,\partial_j(\mathbf{E}\times\mathbf{B})_k = \sum_{j,k=1}^3 \varepsilon_{ijk}\,\partial_j\left(\sum_{m,n=1}^3 \varepsilon_{kmn} E_m B_n\right) \\ &= \sum_{j,m,n=1}^3 \underbrace{\left(\sum_{k=1}^3 \varepsilon_{ijk}\varepsilon_{kmn}\right)}_{=\,\delta_{im}\delta_{jn} - \delta_{in}\delta_{jm}} \partial_j(E_m B_n) \\ &= \sum_{j=1}^3 \partial_j(E_i B_j) - \sum_{j=1}^3 \partial_j(E_j B_i) \end{aligned} \]
+      \[ \begin{aligned} \bigl(\operatorname{rot}(\mathbf{E}\times\mathbf{B})\bigr)_i &= \sum_{j,k=1}^3 \varepsilon_{ijk}\,\partial_j(\mathbf{E}\times\mathbf{B})_k \\ &= \sum_{j,k=1}^3 \varepsilon_{ijk}\,\partial_j\left(\sum_{m,n=1}^3 \varepsilon_{kmn} E_m B_n\right) \\ &= \sum_{j,m,n=1}^3 \underbrace{\left(\sum_{k=1}^3 \varepsilon_{ijk}\varepsilon_{kmn}\right)}_{=\,\delta_{im}\delta_{jn} - \delta_{in}\delta_{jm}} \partial_j(E_m B_n) \\ &= \sum_{j,m,n=1}^3 \delta_{im}\delta_{jn}\,\partial_j(E_m B_n) - \sum_{j,m,n=1}^3 \delta_{in}\delta_{jm}\,\partial_j(E_m B_n) \\ &= \sum_{j=1}^3 \partial_j(E_i B_j) - \sum_{j=1}^3 \partial_j(E_j B_i) \end{aligned} \]
+      <p>(Son adımda Kronecker-Delta elemesiyle 1. toplamda \(m = i,\; n = j\), 2. toplamda ise \(n = i,\; m = j\) kaldı.)</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Çok kritik: \(\partial_j\) türevi hâlâ parantez içindeki <strong>hem \(E\) hem \(B\)</strong> çarpanlarının ikisine birden etki ediyor! Henüz çarpım türevi uygulamadık, önce Kronecker-Deltaları sadeleştirdik!</div>
     </div>
     <div class="step-item" data-step-title="Adım 4 — (b) Çarpım Türevini Aç ve 4 Terimi Grupla">
@@ -847,6 +855,12 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
   <div class="hint-panel" data-hint-panel="2"><p>A 6(b)'deki \((\mathbf{c}\cdot\nabla)\mathbf{x}\) teriminin \(i\)-inci bileşeni \(\sum_{j=1}^3 c_j \partial_j x_i = \sum_j c_j \delta_{ij} = c_i\), yani \((\mathbf{c}\cdot\nabla)\mathbf{x} = \mathbf{c}\)!</p></div>
   <div class="hint-panel" data-hint-panel="3"><p>Ara kontrol: \(\operatorname{div}(\mathbf{x}\times\mathbf{c}) = 0\) ve \(\operatorname{rot}(\mathbf{x}\times\mathbf{c}) = -3\mathbf{c} + \mathbf{c} = -2\mathbf{c}\) çıkmalıdır!</p></div>
   <div class="hint-panel" data-hint-panel="sol">
+    <p><strong>Ön hesaplar (\(\mathbf{E}=\mathbf{x}\), \(\mathbf{B}=\mathbf{c}\) sabit):</strong></p>
+    <ul>
+      <li>\(\operatorname{div}\mathbf{x} = \partial_1 x_1 + \partial_2 x_2 + \partial_3 x_3 = 1 + 1 + 1 = 3\) ve \(\operatorname{rot}\mathbf{x} = (0, 0, 0)^T = \mathbf{0}\).</li>
+      <li>\(\mathbf{c}\) sabit olduğundan \(\operatorname{div}\mathbf{c} = 0\), \(\operatorname{rot}\mathbf{c} = \mathbf{0}\) ve \((\mathbf{x}\cdot\nabla)\mathbf{c} = \mathbf{0}\).</li>
+      <li>\((\mathbf{c}\cdot\nabla)\mathbf{x}\)'in \(i\)-inci bileşeni: \(\sum_{j=1}^3 c_j\,\partial_j x_i = \sum_{j=1}^3 c_j\,\delta_{ij} = c_i \implies (\mathbf{c}\cdot\nabla)\mathbf{x} = \mathbf{c}\).</li>
+    </ul>
     <ul>
       <li><strong>Divergenz (A 6a):</strong> \(\operatorname{div}(\mathbf{x}\times\mathbf{c}) = \mathbf{c}\cdot\underbrace{\operatorname{rot}\mathbf{x}}_{=\mathbf{0}} - \mathbf{x}\cdot\underbrace{\operatorname{rot}\mathbf{c}}_{=\mathbf{0}} = \boxed{0}\).</li>
       <li><strong>Rotation (A 6b):</strong> \(\operatorname{rot}(\mathbf{x}\times\mathbf{c}) = \mathbf{x}\underbrace{\operatorname{div}\mathbf{c}}_{=0} - \mathbf{c}\underbrace{\operatorname{div}\mathbf{x}}_{=3} + \underbrace{(\mathbf{c}\cdot\nabla)\mathbf{x}}_{=\mathbf{c}} - \underbrace{(\mathbf{x}\cdot\nabla)\mathbf{c}}_{=\mathbf{0}} = -3\mathbf{c} + \mathbf{c} = \boxed{-2\mathbf{c}}\).</li>
@@ -905,21 +919,21 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
       \[ \frac{\partial f}{\partial t}(t, x) = e^{-x^2}\bigl(-\sin(xt)\cdot x\bigr) = -e^{-x^2} x\sin(xt) \]
       <p>Bu türevin mutlak değerini <strong>\(t\)'den bağımsız</strong> bir fonksiyonla üstten sınırlayalım (\(|\sin(xt)| \le 1\)):</p>
       \[ \left|\frac{\partial f}{\partial t}(t, x)\right| = |x| e^{-x^2} |\sin(xt)| \le |x| e^{-x^2} =: g(x) \qquad \forall t, x \in \mathbb{R} \]
-      <p>\(g(x)\)'in \(\mathbb{R}\) üzerinde integrali sonlu mu? \(g\) çift fonksiyon olduğu için:</p>
-      \[ \int_{-\infty}^\infty |x| e^{-x^2}\,dx = 2\int_0^\infty x e^{-x^2}\,dx = \Bigl[-e^{-x^2}\Bigr]_{x=0}^{x=\infty} = 0 - (-1) = 1 < \infty \]
+      <p>\(g(x)\)'in \(\mathbb{R}\) üzerinde integrali sonlu mu? \(g(-x) = |-x|e^{-(-x)^2} = g(x)\) çift fonksiyon olduğu için \(2\int_0^\infty\) yazıp \(u = x^2 \implies du = 2x\,dx\) dönüşümünü (sınırlar: \(x = 0 \mapsto u = 0\), \(x \to \infty \mapsto u \to \infty\)) uygulayalım:</p>
+      \[ \begin{aligned} \int_{-\infty}^\infty |x| e^{-x^2}\,dx &= 2\int_0^\infty x e^{-x^2}\,dx = \int_0^\infty e^{-u}\,du \\ &= \lim_{R\to\infty}\Bigl[-e^{-u}\Bigr]_{u=0}^{u=R} = \lim_{R\to\infty}\bigl(-e^{-R} - (-e^0)\bigr) = 0 - (-1) = 1 < \infty \end{aligned} \]
       <p>Dolayısıyla <span class="de-term" data-tr="Majorant ölçütü (Satz 3.5): |∂_t f(t,x)| ≤ g(x) olacak şekilde t'den bağımsız integrallenebilir bir g varsa, türev sonsuz integralin içine alınabilir.">Majorantenkriterium</span> gereği türev ile integral yer değiştirebilir:</p>
       \[ \boxed{F'(t) = \int_{-\infty}^\infty \frac{\partial}{\partial t}\bigl(e^{-x^2}\cos(xt)\bigr)\,dx = -\int_{-\infty}^\infty e^{-x^2} x\sin(xt)\,dx = -G(t)} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sonsuz aralıklı (\(-\infty\) ile \(\infty\)) bir integralde türevi kafamıza göre içeri alamayız! \(t\)'den bağımsız majorant \(g(x)=|x|e^{-x^2}\)'nin integralinin \(1 < \infty\) olduğunu kanıtlamak Klausur'un ana puan kriteridir!</div>
     </div>
     <div class="step-item" data-step-title="Adım 2: G(t) Üzerinde Kısmi İntegral ile DGL Elde Et">
-      <p>\(G(t) = \int_{-\infty}^\infty (x e^{-x^2})\sin(xt)\,dx\) integralinde \(\frac{d}{dx}\left(-\frac{1}{2}e^{-x^2}\right) = x e^{-x^2}\) olduğunu fark edelim! Kısmi integral parçaları:</p>
+      <p>\(G(t) = \int_{-\infty}^\infty (x e^{-x^2})\sin(xt)\,dx\) integralinde zincir kuralıyla \(\frac{d}{dx}\left(-\frac{1}{2}e^{-x^2}\right) = -\frac{1}{2}\cdot(-2x)e^{-x^2} = x e^{-x^2}\) olduğunu fark edelim! Kısmi integral parçaları:</p>
       <ul>
         <li>\(u'(x) = x e^{-x^2} \implies u(x) = -\frac{1}{2}e^{-x^2}\)</li>
-        <li>\(v(x) = \sin(xt) \implies v'(x) = t\cos(xt)\)</li>
+        <li>\(v(x) = \sin(xt) \implies v'(x) = t\cos(xt)\) (\(t\) sabit, \(x\)'e göre türev)</li>
       </ul>
-      <p>\(\int_{-\infty}^\infty u' v\,dx = [uv]_{-\infty}^\infty - \int_{-\infty}^\infty u v'\,dx\) uygulayalım:</p>
-      \[ G(t) = \underbrace{\left[-\frac{1}{2}e^{-x^2}\sin(xt)\right]_{x \to -\infty}^{x \to +\infty}}_{=\,0} - \int_{-\infty}^\infty \left(-\frac{1}{2}e^{-x^2}\right)\,t\cos(xt)\,dx = \frac{t}{2}\int_{-\infty}^\infty e^{-x^2}\cos(xt)\,dx = \frac{t}{2}\,F(t) \]
-      <p>(Sınır terimi sıfırdır çünkü \(\left|-\frac{1}{2}e^{-x^2}\sin(xt)\right| \le \frac{1}{2}e^{-x^2} \xrightarrow{|x|\to\infty} 0\)!) Bunu Adım 1'deki \(F'(t) = -G(t)\) denklemine yazarsak:</p>
+      <p>\(\int_{-\infty}^\infty u' v\,dx = [uv]_{-\infty}^\infty - \int_{-\infty}^\infty u v'\,dx\) uygulayıp işaretleri tek tek sadeleştirelim:</p>
+      \[ \begin{aligned} G(t) &= \left[-\frac{1}{2}e^{-x^2}\sin(xt)\right]_{x \to -\infty}^{x \to +\infty} - \int_{-\infty}^\infty \left(-\frac{1}{2}e^{-x^2}\right)\cdot t\cos(xt)\,dx \\ &= \underbrace{\bigl(0 - 0\bigr)}_{=\,0} + \frac{t}{2}\int_{-\infty}^\infty e^{-x^2}\cos(xt)\,dx \\ &= \frac{t}{2}\,F(t) \end{aligned} \]
+      <p>(Sınır terimi sıfırdır çünkü her \(x\in\mathbb{R}\) için \(|\sin(xt)| \le 1 \implies \left|-\frac{1}{2}e^{-x^2}\sin(xt)\right| \le \frac{1}{2}e^{-x^2} \xrightarrow{|x|\to\infty} 0\)!) Bunu Adım 1'deki \(F'(t) = -G(t)\) denklemine yazarsak:</p>
       \[ \boxed{F'(t) = -\frac{t}{2}\,F(t)} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Kısmi integral sayesinde sinüs tekrar kosinüse döndü ve \(F(t)\) kendi kendisinin türev denklemine bağlandı!</div>
     </div>
@@ -1016,11 +1030,17 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İntegralin içindeki \(-k\)'yi \(-k^2 \cdot \frac{1}{k}\) biçiminde ayırarak \(y(t)\)'nin tam tanımını geri yakaladık!</div>
     </div>
     <div class="step-item" data-step-title="Adım 3 — (b1) Majorant ve Kısmi İntegralle I'(β) = −(β/(2α))I(β)">
-      <p>\(\alpha > 0\) sabitken \(\frac{\partial}{\partial\beta}\bigl(e^{-\alpha x^2}\cos(\beta x)\bigr) = -x e^{-\alpha x^2}\sin(\beta x)\) süreklidir ve \(\beta\)'dan bağımsız majorant:</p>
-      \[ \left|-x e^{-\alpha x^2}\sin(\beta x)\right| \le x e^{-\alpha x^2} =: g(x) \quad (x \ge 0), \qquad \int_0^\infty x e^{-\alpha x^2}\,dx = \left[-\frac{1}{2\alpha}e^{-\alpha x^2}\right]_0^\infty = \frac{1}{2\alpha} < \infty \]
-      <p>Majorantenkriterium ile türevi integralin içine alıp kısmi integral uygulayalım (\(u'(x) = -x e^{-\alpha x^2} \implies u(x) = \frac{1}{2\alpha}e^{-\alpha x^2}\) ve \(v(x) = \sin(\beta x) \implies v'(x) = \beta\cos(\beta x)\)):</p>
-      \[ \begin{aligned} I'(\beta) &= \int_0^\infty (-x e^{-\alpha x^2})\sin(\beta x)\,dx \\ &= \underbrace{\left[\frac{1}{2\alpha}e^{-\alpha x^2}\sin(\beta x)\right]_{x=0}^{x\to\infty}}_{=\,0 - 0\,=\,0} - \int_0^\infty \frac{1}{2\alpha}e^{-\alpha x^2}\,\beta\cos(\beta x)\,dx = \boxed{-\frac{\beta}{2\alpha}\,I(\beta)} \end{aligned} \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Alt sınır \(x = 0\)'da \(\sin(0) = 0\), üst sınır \(x \to \infty\)'da \(e^{-\alpha x^2} \to 0\) olduğundan her iki sınır terimi de kesinlikle sıfırdır!</div>
+      <p>\(\alpha > 0\) sabitken \(\frac{\partial}{\partial\beta}\bigl(e^{-\alpha x^2}\cos(\beta x)\bigr) = -x e^{-\alpha x^2}\sin(\beta x)\) süreklidir ve \(\beta\)'dan bağımsız majorant (\(|\sin(\beta x)| \le 1\)):</p>
+      \[ \left|-x e^{-\alpha x^2}\sin(\beta x)\right| \le x e^{-\alpha x^2} =: g(x) \quad (x \ge 0) \]
+      <p>\(g(x)\)'in integralini \(w = \alpha x^2 \implies dw = 2\alpha x\,dx \implies x\,dx = \frac{dw}{2\alpha}\) (sınırlar: \(x=0 \mapsto w=0\), \(x\to\infty \mapsto w\to\infty\)) dönüşümüyle hesaplayalım:</p>
+      \[ \begin{aligned} \int_0^\infty x e^{-\alpha x^2}\,dx &= \frac{1}{2\alpha}\int_0^\infty e^{-w}\,dw = \lim_{R\to\infty}\left[-\frac{1}{2\alpha}e^{-w}\right]_{w=0}^{w=R} \\ &= \lim_{R\to\infty}\left(-\frac{1}{2\alpha}e^{-R} - \left(-\frac{1}{2\alpha}e^0\right)\right) = 0 + \frac{1}{2\alpha} = \frac{1}{2\alpha} < \infty \end{aligned} \]
+      <p>Majorantenkriterium ile türevi integralin içine alıp kısmi integral uygulayalım. Burada zincir kuralıyla \(\frac{d}{dx}\left(\frac{1}{2\alpha}e^{-\alpha x^2}\right) = \frac{1}{2\alpha}(-2\alpha x)e^{-\alpha x^2} = -x e^{-\alpha x^2}\) olduğundan:</p>
+      <ul>
+        <li>\(u'(x) = -x e^{-\alpha x^2} \implies u(x) = \frac{1}{2\alpha}e^{-\alpha x^2}\)</li>
+        <li>\(v(x) = \sin(\beta x) \implies v'(x) = \beta\cos(\beta x)\)</li>
+      </ul>
+      \[ \begin{aligned} I'(\beta) &= \int_0^\infty (-x e^{-\alpha x^2})\sin(\beta x)\,dx \\ &= \left[\frac{1}{2\alpha}e^{-\alpha x^2}\sin(\beta x)\right]_{x=0}^{x\to\infty} - \int_0^\infty \left(\frac{1}{2\alpha}e^{-\alpha x^2}\right)\cdot\beta\cos(\beta x)\,dx \\ &= \underbrace{\bigl(0 - 0\bigr)}_{=\,0} - \frac{\beta}{2\alpha}\int_0^\infty e^{-\alpha x^2}\cos(\beta x)\,dx \\ &= \boxed{-\frac{\beta}{2\alpha}\,I(\beta)} \end{aligned} \]
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Alt sınır \(x = 0\)'da \(\sin(0) = 0\), üst sınır \(x \to \infty\)'da \(e^{-\alpha x^2} \to 0\) (ve \(|\sin(\beta x)| \le 1\)) olduğundan her iki sınır terimi de kesinlikle sıfırdır!</div>
     </div>
     <div class="step-item" data-step-title="Adım 4 — (b1) DGL Çözümü I(β) = C exp(−β²/(4α))">
       <p>İntegrasyon çarpanı \(e^{\beta^2/(4\alpha)}\) ile çarpıp türev alalım (\(\frac{d}{d\beta}(\frac{\beta^2}{4\alpha}) = \frac{2\beta}{4\alpha} = \frac{\beta}{2\alpha}\)):</p>
@@ -1092,11 +1112,12 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
   <div class="hint-panel" data-hint-panel="2"><p>(2)'de \(\alpha \ge \frac{1}{2}\) aralığında majorant \(x^2 e^{-x^2/2} \in L^1(\mathbb{R})\) ile \(K'(\alpha) = -\int_{-\infty}^\infty x^2 e^{-\alpha x^2}\,dx\) yaz ve sağ tarafın \((\sqrt{\pi}\alpha^{-1/2})'\) türevine eşitle!</p></div>
   <div class="hint-panel" data-hint-panel="3"><p>Ara kontrol: (1) \(J(t) = \frac{1}{2}\sqrt{\frac{\pi}{2}}\,e^{-2t^2}\); (2) \(\int_{-\infty}^\infty x^2 e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}\) çıkmalıdır!</p></div>
   <div class="hint-panel" data-hint-panel="sol">
-    <p><strong>(1) \(J(t)\) Hesabı:</strong> A 8(b)'de \(\alpha = 2\) ve \(\beta = 4t\) koyalım:</p>
+    <p><strong>(1) \(J(t)\) Hesabı:</strong> A 8(b) formülünde \(\alpha = 2\) ve \(\beta = 4t\) koyalım:</p>
     \[ J(t) = \frac{1}{2}\sqrt{\frac{\pi}{2}}\,e^{-(4t)^2/(4\cdot 2)} = \frac{1}{2}\sqrt{\frac{\pi}{2}}\,e^{-16t^2 / 8} = \boxed{\frac{1}{2}\sqrt{\frac{\pi}{2}}\,e^{-2t^2}} \]
-    <p><strong>(2) \(\int_{-\infty}^\infty x^2 e^{-x^2}\,dx\) Hesabı:</strong> \(\alpha \in [\frac{1}{2}, \infty)\) üzerinde \(|\partial_\alpha(e^{-\alpha x^2})| = x^2 e^{-\alpha x^2} \le x^2 e^{-x^2/2} \in L^1(\mathbb{R})\). Türev alırsak:</p>
-    \[ K'(\alpha) = -\int_{-\infty}^\infty x^2 e^{-\alpha x^2}\,dx = \frac{d}{d\alpha}\left(\sqrt{\pi}\,\alpha^{-1/2}\right) = -\frac{1}{2}\sqrt{\pi}\,\alpha^{-3/2} \]
-    <p>Her iki tarafı \(-1\) ile çarpıp \(\alpha = 1\) koyunca: \(\boxed{\int_{-\infty}^\infty x^2 e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}}\)!</p>
+    <p><strong>(2) \(\int_{-\infty}^\infty x^2 e^{-x^2}\,dx\) Hesabı:</strong> \(\alpha \in [\frac{1}{2}, \infty)\) aralığında \(\partial_\alpha(e^{-\alpha x^2}) = -x^2 e^{-\alpha x^2}\) için \(\alpha\)-bağımsız majorant: \(|-x^2 e^{-\alpha x^2}| = x^2 e^{-\alpha x^2} \le x^2 e^{-x^2/2} \in L^1(\mathbb{R})\). Şimdi \(K(\alpha) = \int_{-\infty}^\infty e^{-\alpha x^2}\,dx = \sqrt{\pi}\,\alpha^{-1/2}\) eşitliğinin iki tarafının \(\alpha\)'ya göre türevini alalım:</p>
+    \[ \begin{aligned} K'(\alpha) &= \int_{-\infty}^\infty \frac{\partial}{\partial\alpha}\bigl(e^{-\alpha x^2}\bigr)\,dx = -\int_{-\infty}^\infty x^2 e^{-\alpha x^2}\,dx, \\ \frac{d}{d\alpha}\left(\sqrt{\pi}\,\alpha^{-1/2}\right) &= \sqrt{\pi}\cdot\left(-\frac{1}{2}\right)\alpha^{-\frac{1}{2}-1} = -\frac{1}{2}\sqrt{\pi}\,\alpha^{-3/2}. \end{aligned} \]
+    <p>İki ifadeyi eşitleyip her iki tarafı \(-1\) ile çarpalım, sonra \(\alpha = 1\) yerleştirelim:</p>
+    \[ \int_{-\infty}^\infty x^2 e^{-\alpha x^2}\,dx = \frac{\sqrt{\pi}}{2}\,\alpha^{-3/2} \;\xrightarrow{\alpha = 1}\; \boxed{\int_{-\infty}^\infty x^2 e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}} \]
   </div>
 </div>
 
@@ -1147,13 +1168,13 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
     </div>
     <div class="step-item" data-step-title="Adım 1 — (a) Yöntem 1: Vektör Kurallarıyla Δ(fg) = div(∇(fg))">
       <p>Önce gradientin çarpım kuralı: her \(i\) için \(\partial_i(fg) = (\partial_i f)g + f(\partial_i g) \implies \nabla(fg) = g\nabla f + f\nabla g\). Şimdi iki tarafın diverjansını alıp A 2(a)'yı (\(\operatorname{div}(\phi\mathbf{F}) = \nabla\phi\cdot\mathbf{F} + \phi\operatorname{div}\mathbf{F}\)) her iki terime uygulayalım:</p>
-      \[ \begin{aligned} \Delta(fg) = \operatorname{div}\bigl(\nabla(fg)\bigr) &= \operatorname{div}(g\nabla f) + \operatorname{div}(f\nabla g) \\ &= \bigl(\nabla g\cdot\nabla f + g\,\operatorname{div}(\nabla f)\bigr) + \bigl(\nabla f\cdot\nabla g + f\,\operatorname{div}(\nabla g)\bigr) \\ &= \boxed{f\Delta g + g\Delta f + 2\nabla f \cdot \nabla g} \end{aligned} \]
+      \[ \begin{aligned} \Delta(fg) = \operatorname{div}\bigl(\nabla(fg)\bigr) &= \operatorname{div}(g\nabla f) + \operatorname{div}(f\nabla g) \\ &= \bigl(\nabla g\cdot\nabla f + g\,\operatorname{div}(\nabla f)\bigr) + \bigl(\nabla f\cdot\nabla g + f\,\operatorname{div}(\nabla g)\bigr) \\ &= g\Delta f + f\Delta g + \nabla g\cdot\nabla f + \nabla f\cdot\nabla g \\ &= \boxed{f\Delta g + g\Delta f + 2\nabla f \cdot \nabla g} \end{aligned} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İç çarpım değişmeli olduğundan \(\nabla g\cdot\nabla f + \nabla f\cdot\nabla g = 2\nabla f\cdot\nabla g\) çıktı!</div>
     </div>
     <div class="step-item" data-step-title="Adım 2 — (a) Yöntem 2: Doğrudan Bileşen Bazında Doğrulama">
-      <p>Her \(i \in \{1, 2, 3\}\) için tek değişkenli 2. çarpım türevi \((fg)'' = f''g + 2f'g' + fg''\) yazılır:</p>
-      \[ \partial_i(fg) = (\partial_i f)g + f(\partial_i g) \implies \partial_i^2(fg) = (\partial_i^2 f)g + 2(\partial_i f)(\partial_i g) + f(\partial_i^2 g) \]
-      <p>\(i = 1, 2, 3\) üzerinden topladığımızda:</p>
+      <p>Her \(i \in \{1, 2, 3\}\) için önce 1. kısmi türevi, sonra her iki terime tekrar çarpım kuralı uygulayarak 2. kısmi türevi alalım:</p>
+      \[ \begin{aligned} \partial_i(fg) &= (\partial_i f)g + f(\partial_i g), \\ \partial_i^2(fg) &= \partial_i\bigl((\partial_i f)g\bigr) + \partial_i\bigl(f(\partial_i g)\bigr) \\ &= \bigl[(\partial_i^2 f)g + (\partial_i f)(\partial_i g)\bigr] + \bigl[(\partial_i f)(\partial_i g) + f(\partial_i^2 g)\bigr] \\ &= (\partial_i^2 f)g + 2(\partial_i f)(\partial_i g) + f(\partial_i^2 g). \end{aligned} \]
+      <p>\(i = 1, 2, 3\) üzerinden topladığımızda (\(g\) ve \(f\) toplam indisi \(i\)'ye bağlı olmadığından dışarı çıkar):</p>
       \[ \Delta(fg) = \sum_{i=1}^3 \partial_i^2(fg) = g\sum_{i=1}^3 \partial_i^2 f + 2\sum_{i=1}^3 (\partial_i f)(\partial_i g) + f\sum_{i=1}^3 \partial_i^2 g = g\Delta f + 2\nabla f\cdot\nabla g + f\Delta g \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Bu yöntem doğrudan 1D \((fg)''\) kuralının 3 boyutlu versiyonu olduğunu gösterir — üstelik herhangi bir \(n\) boyutunda da geçerlidir!</div>
     </div>
@@ -1223,7 +1244,7 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
       <p>\(\phi(\mathbf{x}) := f(r)\) (\(r = |\mathbf{x}| > 0\)) ve \(\mathbf{F}(\mathbf{x}) := \mathbf{x}\) seçip A 2(a)'yı uygulayalım:</p>
       \[ \operatorname{rot}\bigl(f(r)\mathbf{x}\bigr) = \nabla\bigl(f(r)\bigr) \times \mathbf{x} + f(r)\,\operatorname{rot}\mathbf{x} \]
       <ul>
-        <li>Zincir kuralıyla: \(\nabla(f(r)) = f'(r)\,\nabla r = f'(r)\,\frac{\mathbf{x}}{r} = \frac{f'(r)}{r}\,\mathbf{x}\).</li>
+        <li>Zincir kuralıyla her \(j \in \{1,2,3\}\) bileşeni için \(\partial_j(f(r)) = f'(r)\,\partial_j r = f'(r)\,\frac{x_j}{r}\), yani: \(\nabla(f(r)) = f'(r)\,\nabla r = f'(r)\,\frac{\mathbf{x}}{r} = \frac{f'(r)}{r}\,\mathbf{x}\).</li>
         <li>Konum vektörünün rotasyoneli: \(\operatorname{rot}\mathbf{x} = (\partial_2 x_3 - \partial_3 x_2,\; \partial_3 x_1 - \partial_1 x_3,\; \partial_1 x_2 - \partial_2 x_1)^T = (0, 0, 0)^T = \mathbf{0}\).</li>
       </ul>
       <p>Yerine koyup \(\mathbf{x}\times\mathbf{x} = \mathbf{0}\) özelliğini kullandığımızda:</p>
@@ -1231,10 +1252,9 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Hem \(\nabla(f(r))\) hem \(\mathbf{x}\) aynı radyal çizgi üzerinde paralel oldukları için çapraz çarpımları anında sıfırlandı!</div>
     </div>
     <div class="step-item" data-step-title="Adım 2 — Yöntem 2: Bileşen Bazında Açık Doğrulama">
-      <p>1. bileşeni açıkça hesaplayalım (\(\partial_j r = x_j / r\)):</p>
-      \[ \begin{aligned} \bigl(\operatorname{rot}(f(r)\mathbf{x})\bigr)_1 &= \partial_2\bigl(f(r)x_3\bigr) - \partial_3\bigl(f(r)x_2\bigr) \\ &= f'(r)\frac{x_2}{r}\,x_3 + f(r)\cdot 0 - f'(r)\frac{x_3}{r}\,x_2 - f(r)\cdot 0 = \frac{f'(r)}{r}(x_2 x_3 - x_3 x_2) = 0 \end{aligned} \]
-      <p>2. bileşen: \(\partial_3(f(r)x_1) - \partial_1(f(r)x_3) = \frac{f'(r)}{r}(x_3 x_1 - x_1 x_3) = 0\).<br />
-      3. bileşen: \(\partial_1(f(r)x_2) - \partial_2(f(r)x_1) = \frac{f'(r)}{r}(x_1 x_2 - x_2 x_1) = 0\). Dolayısıyla tüm \(\mathbf{x} \in \mathbb{R}^3\setminus\{\mathbf{0}\}\) için \(\operatorname{rot}(f(|\mathbf{x}|)\mathbf{x}) = \mathbf{0}\)!</p>
+      <p>Her üç bileşende de çarpım ve zincir kuralını (\(\partial_j r = x_j / r\) ve \(j \neq k\) için \(\partial_j x_k = 0\)) açıkça yazalım:</p>
+      \[ \begin{aligned} \bigl(\operatorname{rot}(f(r)\mathbf{x})\bigr)_1 &= \partial_2\bigl(f(r)x_3\bigr) - \partial_3\bigl(f(r)x_2\bigr) \\ &= \left(f'(r)\frac{x_2}{r}\,x_3 + f(r)\cdot 0\right) - \left(f'(r)\frac{x_3}{r}\,x_2 + f(r)\cdot 0\right) = \frac{f'(r)}{r}(x_2 x_3 - x_3 x_2) = 0, \\ \bigl(\operatorname{rot}(f(r)\mathbf{x})\bigr)_2 &= \partial_3\bigl(f(r)x_1\bigr) - \partial_1\bigl(f(r)x_3\bigr) \\ &= \left(f'(r)\frac{x_3}{r}\,x_1 + f(r)\cdot 0\right) - \left(f'(r)\frac{x_1}{r}\,x_3 + f(r)\cdot 0\right) = \frac{f'(r)}{r}(x_3 x_1 - x_1 x_3) = 0, \\ \bigl(\operatorname{rot}(f(r)\mathbf{x})\bigr)_3 &= \partial_1\bigl(f(r)x_2\bigr) - \partial_2\bigl(f(r)x_1\bigr) \\ &= \left(f'(r)\frac{x_1}{r}\,x_2 + f(r)\cdot 0\right) - \left(f'(r)\frac{x_2}{r}\,x_1 + f(r)\cdot 0\right) = \frac{f'(r)}{r}(x_1 x_2 - x_2 x_1) = 0. \end{aligned} \]
+      <p>Dolayısıyla tüm \(\mathbf{x} \in \mathbb{R}^3\setminus\{\mathbf{0}\}\) için \(\operatorname{rot}(f(|\mathbf{x}|)\mathbf{x}) = \mathbf{0}\)!</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Skript Satz 1.10 (radyal simetrik alan potansiyeli: \(\mathbf{F}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r \implies \varphi(\mathbf{x}) = \int f(r)\,dr + C\)) ile uyum: Her radyal simetrik alan bir Gradientenfeld (\(\varphi(\mathbf{x}) = \int r f(r)\,dr\)) olduğundan Lemma 1.22 (her \(C^2\) gradient alanı rotasyonsuzdur: \(\operatorname{rot}(\nabla\varphi) = \mathbf{0}\)) gereği rotasyonelinin \(\mathbf{0}\) çıkması kesinlikle beklenir!</div>
     </div>
   </div>
@@ -1270,12 +1290,20 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
   <div class="hint-panel" data-hint-panel="2"><p>(2)'de \(\mathbf{U}\) tam olarak B 2 kalıbındadır (\(f(r) = \frac{\sin r}{r^2}\)). \(\mathbf{V} = x_1\mathbf{x}\) ise radyal simetrik DEĞİLDİR; A 2(a) ile \(\nabla(x_1)\times\mathbf{x} = \mathbf{e}_1\times\mathbf{x}\) hesapla!</p></div>
   <div class="hint-panel" data-hint-panel="3"><p>Ara kontrol: \(\Delta(x_1^2 e^{x_2}) = (x_1^2 + 2)e^{x_2}\), \(\operatorname{rot}\mathbf{U} = \mathbf{0}\), \(\operatorname{rot}\mathbf{V} = (0,\; -x_3,\; x_2)^T\) çıkmalıdır!</p></div>
   <div class="hint-panel" data-hint-panel="sol">
-    <p><strong>(1) \(\Delta(x_1^2 e^{x_2})\):</strong> \(f = x_1^2 \implies \nabla f = (2x_1, 0, 0)^T,\; \Delta f = 2\). \(g = e^{x_2} \implies \nabla g = (0, e^{x_2}, 0)^T,\; \Delta g = e^{x_2}\). \(\nabla f\cdot\nabla g = 0\). B 1(a)'dan:</p>
-    \[ \Delta(fg) = x_1^2 e^{x_2} + e^{x_2}\cdot 2 + 2\cdot 0 = \boxed{(x_1^2 + 2)e^{x_2}} \]
+    <p><strong>(1) \(\Delta(x_1^2 e^{x_2})\):</strong> \(f = x_1^2\) ve \(g = e^{x_2}\) için tüm 1. ve 2. türevleri açıkça yazalım:</p>
+    <ul>
+      <li>\(\nabla f = (2x_1,\; 0,\; 0)^T\), \(\Delta f = \partial_1^2(x_1^2) + 0 + 0 = 2\).</li>
+      <li>\(\nabla g = (0,\; e^{x_2},\; 0)^T\), \(\Delta g = 0 + \partial_2^2(e^{x_2}) + 0 = e^{x_2}\).</li>
+      <li>İç çarpım: \(\nabla f \cdot \nabla g = (2x_1)\cdot 0 + 0\cdot e^{x_2} + 0\cdot 0 = 0\).</li>
+    </ul>
+    <p>B 1(a) formülü \(\Delta(fg) = f\Delta g + g\Delta f + 2\nabla f\cdot\nabla g\) gereği:</p>
+    \[ \Delta(x_1^2 e^{x_2}) = x_1^2 e^{x_2} + e^{x_2}\cdot 2 + 2\cdot 0 = \boxed{(x_1^2 + 2)e^{x_2}} \]
     <p><strong>(2) Rotasyon Karşılaştırması:</strong></p>
     <ul>
       <li>\(\mathbf{U}(\mathbf{x}) = f(r)\mathbf{x}\) (\(f(r) = r^{-2}\sin r \in C^1((0,\infty))\)): B 2 gereği doğrudan \(\boxed{\operatorname{rot}\mathbf{U} = \mathbf{0}}\)!</li>
-      <li>\(\mathbf{V}(\mathbf{x}) = x_1\mathbf{x}\): A 2(a) ile \(\operatorname{rot}(x_1\mathbf{x}) = \nabla(x_1)\times\mathbf{x} + x_1\operatorname{rot}\mathbf{x} = (1,0,0)^T \times (x_1, x_2, x_3)^T + \mathbf{0} = \boxed{(0,\; -x_3,\; x_2)^T \neq \mathbf{0}}\)!</li>
+      <li>\(\mathbf{V}(\mathbf{x}) = x_1\mathbf{x}\): A 2(a) ürün kuralıyla (\(\nabla(x_1) = (1, 0, 0)^T\) ve \(\operatorname{rot}\mathbf{x} = \mathbf{0}\)):
+        \[ \operatorname{rot}(x_1\mathbf{x}) = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix} \times \begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix} + x_1\mathbf{0} = \begin{pmatrix} 0\cdot x_3 - 0\cdot x_2 \\ 0\cdot x_1 - 1\cdot x_3 \\ 1\cdot x_2 - 0\cdot x_1 \end{pmatrix} = \boxed{\begin{pmatrix} 0 \\ -x_3 \\ x_2 \end{pmatrix} \neq \mathbf{0}} \]
+      </li>
     </ul>
   </div>
 </div>
@@ -1442,9 +1470,12 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
   <div class="hint-panel" data-hint-panel="2"><p>Geçerli ayar eklemesi için hem \(\operatorname{rot}\mathbf{f} = \mathbf{0}\) hem \(\partial_t\mathbf{f} = \mathbf{0}\) gerekir.</p></div>
   <div class="hint-panel" data-hint-panel="3"><p>Ara kontrol: \(\mathbf{A} = \frac{bt}{2}(0, -z, y)^T\), \(\mathbf{E} = \frac{b}{2}(0, z, -y)^T\); \(\mathbf{f}_1\) geçerli (\(\nabla(x^2+y^2+z^2)\)), \(\mathbf{f}_2\) geçersiz (\(\partial_t\mathbf{f}_2 \neq \mathbf{0}\))!</p></div>
   <div class="hint-panel" data-hint-panel="sol">
-    <p><strong>(1) \(\mathbf{A}\), \(\mathbf{E}\) ve Faraday Kontrolü:</strong></p>
-    \[ \mathbf{A}(\mathbf{x}, t) = \frac{1}{2}\begin{pmatrix} bt \\ 0 \\ 0 \end{pmatrix} \times \begin{pmatrix} x \\ y \\ z \end{pmatrix} = \frac{bt}{2}\begin{pmatrix} 0 \\ -z \\ y \end{pmatrix}, \qquad \mathbf{E}(\mathbf{x}, t) = -\partial_t\mathbf{A} = \frac{b}{2}\begin{pmatrix} 0 \\ z \\ -y \end{pmatrix} \]
-    <p>Doğrulama: \(\operatorname{rot}\mathbf{A} = (\frac{bt}{2}-(-\frac{bt}{2}), 0, 0)^T = (bt, 0, 0)^T = \mathbf{B}(t)\) ✓ ve \(\operatorname{rot}\mathbf{E} = (-\frac{b}{2}-\frac{b}{2}, 0, 0)^T = (-b, 0, 0)^T = -\partial_t\mathbf{B}\) ✓.</p>
+    <p><strong>(1) \(\mathbf{A}\), \(\mathbf{E}\) ve Faraday Kontrolü:</strong> Çapraz çarpımı bileşen bileşen açalım:</p>
+    \[ \mathbf{A}(\mathbf{x}, t) = \frac{1}{2}\begin{pmatrix} bt \\ 0 \\ 0 \end{pmatrix} \times \begin{pmatrix} x \\ y \\ z \end{pmatrix} = \frac{1}{2}\begin{pmatrix} 0\cdot z - 0\cdot y \\ 0\cdot x - bt\cdot z \\ bt\cdot y - 0\cdot x \end{pmatrix} = \frac{bt}{2}\begin{pmatrix} 0 \\ -z \\ y \end{pmatrix} \]
+    \[ \mathbf{E}(\mathbf{x}, t) = -\partial_t\mathbf{A}(\mathbf{x}, t) = -\frac{b}{2}\begin{pmatrix} 0 \\ -z \\ y \end{pmatrix} = \frac{b}{2}\begin{pmatrix} 0 \\ z \\ -y \end{pmatrix} \]
+    <p>Doğrulama (\(\operatorname{rot}\mathbf{A}\) ve \(\operatorname{rot}\mathbf{E}\) bileşen bileşen):</p>
+    \[ \operatorname{rot}\mathbf{A} = \begin{pmatrix} \partial_y(\frac{bt}{2}y) - \partial_z(-\frac{bt}{2}z) \\ \partial_z(0) - \partial_x(\frac{bt}{2}y) \\ \partial_x(-\frac{bt}{2}z) - \partial_y(0) \end{pmatrix} = \begin{pmatrix} \frac{bt}{2} - (-\frac{bt}{2}) \\ 0 \\ 0 \end{pmatrix} = \begin{pmatrix} bt \\ 0 \\ 0 \end{pmatrix} = \mathbf{B}(t) \;\checkmark \]
+    \[ \operatorname{rot}\mathbf{E} = \begin{pmatrix} \partial_y(-\frac{b}{2}y) - \partial_z(\frac{b}{2}z) \\ \partial_z(0) - \partial_x(-\frac{b}{2}y) \\ \partial_x(\frac{b}{2}z) - \partial_y(0) \end{pmatrix} = \begin{pmatrix} -\frac{b}{2} - \frac{b}{2} \\ 0 \\ 0 \end{pmatrix} = \begin{pmatrix} -b \\ 0 \\ 0 \end{pmatrix} = -\partial_t\mathbf{B}(t) \;\checkmark \]
     <p><strong>(2) Ayar Testi:</strong></p>
     <ul>
       <li>\(\mathbf{f}_1 = (2x, 2y, 2z)^T = \nabla(x^2 + y^2 + z^2)\): \(\operatorname{rot}\mathbf{f}_1 = \mathbf{0}\) ve \(\partial_t\mathbf{f}_1 = \mathbf{0}\) \(\implies\) <strong>GEÇERLİ!</strong> ✓</li>

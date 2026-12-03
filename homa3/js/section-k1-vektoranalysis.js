@@ -66,7 +66,8 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
 
   <h3>Sıfırdan Ön Bilgi: Kısmi Türev (\(\partial\)) Nasıl Alınır?</h3>
   <p>Tek değişkenli bir fonksiyonun türevini \(\frac{df}{dx}\) ile yazarız. Birden fazla değişken (\(x_1, x_2, \dots, x_n\)) işin içine girdiğinde kıvrık \(\partial\) sembolünü kullanırız. Kural son derece nettir: \(\frac{\partial f}{\partial x_k}\) hesaplarken <strong>\(x_k\) dışındaki tüm değişkenleri sıradan sabit bir sayı gibi (örneğin 5 gibi) kabul edip</strong> sadece \(x_k\)'ye göre bildiğimiz türev kurallarını uygularız.</p>
-  <p><strong>Mini Isınma Örneği:</strong> \(f(x_1, x_2) = x_1^2 x_2 + 3x_2\) olsun. \(x_1\)'e göre kısmi türev alırken \(x_2\) sabit sayıdır: \(\frac{\partial f}{\partial x_1} = 2x_1 \cdot x_2 + 0 = 2x_1 x_2\). \(x_2\)'ye göre kısmi türev alırken \(x_1^2\) sabit katsayıdır: \(\frac{\partial f}{\partial x_2} = x_1^2 \cdot 1 + 3 = x_1^2 + 3\).</p>
+  <p><strong>Mini Isınma Örneği:</strong> \(f(x_1, x_2) = x_1^2 x_2 + 3x_2\) olsun. Her bir değişkene göre kısmi türevi adım adım açalım:</p>
+  \[ \begin{aligned} \frac{\partial f}{\partial x_1} &= \frac{\partial}{\partial x_1}\bigl(x_1^2 x_2\bigr) + \frac{\partial}{\partial x_1}\bigl(3x_2\bigr) = x_2 \cdot \frac{\partial}{\partial x_1}\bigl(x_1^2\bigr) + 0 = x_2 \cdot (2x_1) = 2x_1 x_2 \qquad (x_2\text{ sabit}) \\ \frac{\partial f}{\partial x_2} &= \frac{\partial}{\partial x_2}\bigl(x_1^2 x_2\bigr) + \frac{\partial}{\partial x_2}\bigl(3x_2\bigr) = x_1^2 \cdot \frac{\partial}{\partial x_2}(x_2) + 3 \cdot \frac{\partial}{\partial x_2}(x_2) = x_1^2 \cdot 1 + 3 \cdot 1 = x_1^2 + 3 \qquad (x_1\text{ sabit}) \end{aligned} \]
 
   <div class="formula-card">
     <h4>Definition 1.1 — Jacobimatrix, Gradient ve Nabla-Symbol <span class="badge">Skript S. 1</span></h4>
@@ -160,7 +161,11 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
   </div>
   <p>Eğer böyle bir \(A\) matrisi varsa bu matris <strong>tektir</strong> ve tam olarak Jacobi matrisi \(A = D\mathbf{f}(\mathbf{x}_0)\)'dır! Bu durumda özellikle tüm kısmi türevler vardır ve \(\mathbf{f}\), \(\mathbf{x}_0\)'da süreklidir.</p>
   <p><strong>Peki tersi doğru mu?</strong> Yani tüm kısmi türevler mevcutsa \(\mathbf{f}\) otomatik olarak total türevlenebilir olur mu? <strong>HAYIR!</strong> Sezgisel olarak: yalnızca \(x\)-ekseni ve \(y\)-ekseni üzerinde düz yürüyebilmek, ara yönlerde (örneğin \(y = x\) köşegeninde) yüzeyin kopmadığını veya sivrilmediğini garanti etmez.</p>
-  <p><strong>Somut Karşı-Örnek:</strong> \(g(x,y) = \frac{xy}{x^2+y^2}\) (\((x,y)\neq(0,0)\)) ve \(g(0,0) = 0\) fonksiyonuna bakalım. \(x\)-ekseni üzerinde \(y=0\) olduğundan \(g(x,0) = 0\), dolayısıyla \(\frac{\partial g}{\partial x}(0,0) = 0\) vardır. Benzer biçimde \(y\)-ekseni üzerinde \(g(0,y) = 0\), dolayısıyla \(\frac{\partial g}{\partial y}(0,0) = 0\) vardır. Ancak \(y = x\) doğrusu boyunca orijine yaklaşırken \(g(x,x) = \frac{x^2}{x^2+x^2} = \frac{1}{2} \neq 0 = g(0,0)\)! Fonksiyon \((0,0)\)'da <strong>sürekli bile değildir</strong>, dolayısıyla total türevlenebilir olamaz!</p>
+  <p><strong>Somut Karşı-Örnek:</strong> \(g(x,y) = \frac{xy}{x^2+y^2}\) (\((x,y)\neq(0,0)\)) ve \(g(0,0) = 0\) fonksiyonuna bakalım. Önce eksenler üzerindeki değerleri yazıp kısmi türevleri doğrudan fark oranı tanımıyla hesaplayalım:</p>
+  \[ \begin{aligned} x\text{-ekseni } (y = 0,\; x \neq 0): &\quad g(x, 0) = \frac{x \cdot 0}{x^2 + 0^2} = 0 \implies \frac{\partial g}{\partial x}(0,0) = \lim_{h \to 0} \frac{g(h,0) - g(0,0)}{h} = \lim_{h \to 0} \frac{0 - 0}{h} = 0 \\ y\text{-ekseni } (x = 0,\; y \neq 0): &\quad g(0, y) = \frac{0 \cdot y}{0^2 + y^2} = 0 \implies \frac{\partial g}{\partial y}(0,0) = \lim_{h \to 0} \frac{g(0,h) - g(0,0)}{h} = \lim_{h \to 0} \frac{0 - 0}{h} = 0 \end{aligned} \]
+  <p>Yani her iki kısmi türev de \((0,0)\)'da mevcuttur ve \(0\)'dır. Ancak \(y = x\) köşegen doğrusu boyunca orijine yaklaşırken (\(x \neq 0\)):</p>
+  \[ \lim_{x \to 0} g(x, x) = \lim_{x \to 0} \frac{x \cdot x}{x^2 + x^2} = \lim_{x \to 0} \frac{x^2}{2x^2} = \lim_{x \to 0} \frac{1}{2} = \frac{1}{2} \neq 0 = g(0,0) \]
+  <p>Dolayısıyla fonksiyon \((0,0)\)'da <strong>sürekli bile değildir</strong> ve bu nedenle total türevlenebilir olamaz!</p>
   <p><strong>Altın Yeterli Koşul (<span class="de-term" data-tr="Yeterli koşul: sağlandığında sonucu kesin olarak garantileyen şart.">hinreichende Bedingung</span>):</strong> Eğer \(\mathbf{f}\)'nin <strong>tüm kısmi türevleri var ve aynı zamanda sürekli</strong> ise, \(\mathbf{f}\) <span class="de-term" data-tr="Sürekli türevlenebilir (C¹): tüm birinci mertebe kısmi türevleri var ve sürekli olan fonksiyon.">stetig differenzierbar</span> (\(C^1\)) olarak adlandırılır ve bu koşul <strong>toplam türevlenebilirliği kesin olarak garanti eder!</strong></p>
 
   <div class="table-wrap">
@@ -227,8 +232,8 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Satz 1.2'deki (çok değişkenli zincir kuralı: \(D(f \circ \mathbf{g})(\mathbf{x}) = Df(\mathbf{g}(\mathbf{x}))\,D\mathbf{g}(\mathbf{x})\)) matris çarpımı \(Dh(\gamma(t))\,D\gamma(t)\)'nin uyumlu olduğunu (\(1\times n\) ile \(n\times 1\) çarpılınca \(1\times 1\) tek bir sayı çıkar!) görmek için her iki matrisin boyutunu açıkça yazdık.</div>
     </div>
     <div class="step-item" data-step-title="Adım 2: Matris Çarpımını İç Çarpım Olarak Aç">
-      <p>Satz 1.2'yi (çok değişkenli zincir kuralı: \(D(f \circ \mathbf{g})(\mathbf{x}) = Df(\mathbf{g}(\mathbf{x}))\,D\mathbf{g}(\mathbf{x})\)) uygulayıp satır vektörü ile sütun vektörünü bileşen bileşen çarpalım:</p>
-      \[ \frac{d}{dt}h(\gamma(t)) = Dh(\gamma(t))\,D\gamma(t) = \sum_{j=1}^n \frac{\partial h}{\partial y_j}(\gamma(t))\,\dot{\gamma}_j(t) \]
+      <p>Satz 1.2'yi (çok değişkenli zincir kuralı: \(D(f \circ \mathbf{g})(\mathbf{x}) = Df(\mathbf{g}(\mathbf{x}))\,D\mathbf{g}(\mathbf{x})\)) uygulayıp \(1 \times n\) satır vektörü ile \(n \times 1\) sütun vektörünü bileşen bileşen çarpalım:</p>
+      \[ \begin{aligned} \frac{d}{dt}h(\gamma(t)) &= Dh(\gamma(t))\,D\gamma(t) \\ &= \begin{pmatrix} \frac{\partial h}{\partial y_1}(\gamma(t)) & \frac{\partial h}{\partial y_2}(\gamma(t)) & \cdots & \frac{\partial h}{\partial y_n}(\gamma(t)) \end{pmatrix} \begin{pmatrix} \dot{\gamma}_1(t) \\ \dot{\gamma}_2(t) \\ \vdots \\ \dot{\gamma}_n(t) \end{pmatrix} \\ &= \frac{\partial h}{\partial y_1}(\gamma(t))\,\dot{\gamma}_1(t) + \frac{\partial h}{\partial y_2}(\gamma(t))\,\dot{\gamma}_2(t) + \dots + \frac{\partial h}{\partial y_n}(\gamma(t))\,\dot{\gamma}_n(t) \\ &= \sum_{j=1}^n \frac{\partial h}{\partial y_j}(\gamma(t))\,\dot{\gamma}_j(t) \end{aligned} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İki vektörün aynı sıradaki bileşenlerini çarpıp toplamak, Öklid uzayındaki standart iç çarpımın (<span class="de-term" data-tr="İç çarpım (nokta çarpım): a · b = a₁b₁ + ... + aₙbₙ şeklinde tanımlanan skaler çarpım.">Skalarprodukt</span>) tam tanımıdır.</div>
     </div>
     <div class="step-item" data-step-title="Adım 3: Kapalı Vektör Formülünü Paketle">
@@ -251,13 +256,13 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
       </div>
     </div>
     <div class="step-item" data-step-title="Adım 1: Karekök Fonksiyonu İçin Tek Değişkenli Zincir Kuralı">
-      <p>Karekök fonksiyonu \(w(u) = \sqrt{u} = u^{1/2}\)'nin türevi üs kuralından \(w'(u) = \frac{1}{2}u^{-1/2} = \frac{1}{2\sqrt{u}}\)'dur. Burada iç fonksiyon \(u(\mathbf{x}) = x_1^2 + \dots + x_n^2 = r^2\)'dir. Sabit bir \(j \in \{1, \dots, n\}\) seçip \(x_j\)'ye göre kısmi türev alırken diğer \(x_i^2\) (\(i \neq j\)) terimleri sabit olduğundan türevleri \(0\), yalnızca \(x_j^2\)'nin türevi \(2x_j\) olur:</p>
-      \[ \frac{\partial r}{\partial x_j} = \frac{\partial}{\partial x_j}\sqrt{x_1^2 + \dots + x_n^2} = \frac{1}{2\sqrt{x_1^2 + \dots + x_n^2}} \cdot 2x_j \]
+      <p>Karekök fonksiyonunu üslü biçimde \(w(u) = \sqrt{u} = u^{1/2}\) yazalım; üs kuralından dış türev \(w'(u) = \frac{1}{2}u^{\frac{1}{2}-1} = \frac{1}{2}u^{-1/2} = \frac{1}{2\sqrt{u}}\) olur. İç fonksiyon \(u(\mathbf{x}) = x_1^2 + \dots + x_j^2 + \dots + x_n^2 = r^2\)'dir. Sabit bir \(j \in \{1, \dots, n\}\) için \(x_j\)'ye göre kısmi türev alırken diğer tüm \(x_i^2\) (\(i \neq j\)) terimleri sabit olduğundan türevleri \(0\), yalnızca \(x_j^2\)'nin türevi \(2x_j\) olur:</p>
+      \[ \begin{aligned} \frac{\partial u}{\partial x_j} &= \frac{\partial}{\partial x_j}\bigl(x_1^2 + \dots + x_j^2 + \dots + x_n^2\bigr) = 0 + \dots + 2x_j + \dots + 0 = 2x_j \\ \frac{\partial r}{\partial x_j} &= w'(u)\cdot\frac{\partial u}{\partial x_j} = \frac{1}{2\sqrt{x_1^2 + \dots + x_n^2}} \cdot 2x_j = \frac{2x_j}{2\sqrt{x_1^2 + \dots + x_n^2}} \end{aligned} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Pay ve paydadaki \(2\) çarpanlarını görünür kıldık; bir sonraki adımda bunları sadeleştirip \(\sqrt{x_1^2 + \dots + x_n^2}\) yerine kısaca \(r\) yazacağız.</div>
     </div>
     <div class="step-item" data-step-title="Adım 2: 2'leri Sadeleştir ve Tüm Bileşenleri Vektörde Topla">
-      <p>\(2\)'ler birbirini götürür ve paydada \(r = \sqrt{x_1^2 + \dots + x_n^2}\) kalır (\(\mathbf{x} \neq \mathbf{0}\) olduğu için \(r > 0\), sıfıra bölme yok!):</p>
-      \[ \frac{\partial r}{\partial x_j} = \frac{x_j}{r} \implies \nabla r = \begin{pmatrix} x_1 / r \\ \vdots \\ x_n / r \end{pmatrix} = \frac{1}{r}\begin{pmatrix} x_1 \\ \vdots \\ x_n \end{pmatrix} = \frac{\mathbf{x}}{r} \]
+      <p>Pay ve paydadaki \(2\)'ler birbirini götürür ve \(\mathbf{x} \neq \mathbf{0}\) olduğu için \(r = \sqrt{x_1^2 + \dots + x_n^2} > 0\) (sıfıra bölme yok!). Her \(j = 1, \dots, n\) için elde ettiğimiz kısmi türevleri sütun vektöründe toplayıp ortak \(\frac{1}{r}\) skalerini dışarı çekelim:</p>
+      \[ \begin{aligned} \frac{\partial r}{\partial x_j} &= \frac{\cancel{2}\,x_j}{\cancel{2}\,\sqrt{x_1^2 + \dots + x_n^2}} = \frac{x_j}{r} \qquad (j = 1, \dots, n) \\ \nabla r &= \begin{pmatrix} \partial r / \partial x_1 \\ \vdots \\ \partial r / \partial x_n \end{pmatrix} = \begin{pmatrix} x_1 / r \\ \vdots \\ x_n / r \end{pmatrix} = \frac{1}{r}\begin{pmatrix} x_1 \\ \vdots \\ x_n \end{pmatrix} = \frac{\mathbf{x}}{r} \end{aligned} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Tüm bileşenlerde ortak olan \(1/r\) skalerini vektör parantezinin dışına çektik.</div>
     </div>
     <div class="step-item" data-step-title="Adım 3: Radyal Birim Vektörü Tanımla ve Uzunluğunu Doğrula">
@@ -299,8 +304,8 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
 
   <div class="callout">
     <div class="callout-title">Bemerkung 1.7 (Skript S. 3) — Fiziksel Potansiyellerde Eksi İşareti Konvansiyonu</div>
-    <p>Fizikte elektrostatik veya kütleçekim potansiyeli \(\phi\) ile çalışırken geleneksel olarak işaret ters seçilir: \(\mathbf{E} = -\nabla \phi\) (<span class="de-term" data-tr="Potansiyel alanı: fiziksel gelenekte E = −∇ϕ olarak tanımlanan kuvvet/alan vektörü.">Potentialfeld</span>). <strong>Neden?</strong> Alan çizgileri (<span class="de-term" data-tr="Alan çizgileri: her noktada vektör alanına teğet olan eğriler.">Feldlinien</span>) boyunca hareket eden bir parçacığın hız vektörü \(\dot{\gamma}(t)\), alan vektörü \(\mathbf{E}(\gamma(t))\) ile aynı yönlüdür (yani \(\mathbf{E}(\gamma(t))\cdot\dot{\gamma}(t) > 0\)). Beispiel 1.3'teki (eğri boyunca türev: \(\frac{d}{dt}h(\gamma(t)) = \nabla h(\gamma(t)) \cdot \dot{\gamma}(t)\)) zincir kuralını \(\phi\)'ye uygularsak:</p>
-    \[ \frac{d}{dt}\phi(\gamma(t)) = \nabla\phi(\gamma(t)) \cdot \dot{\gamma}(t) = -\mathbf{E}(\gamma(t)) \cdot \dot{\gamma}(t) < 0 \]
+    <p>Fizikte elektrostatik veya kütleçekim potansiyeli \(\phi\) ile çalışırken geleneksel olarak işaret ters seçilir: \(\mathbf{E} = -\nabla \phi\) (<span class="de-term" data-tr="Potansiyel alanı: fiziksel gelenekte E = −∇ϕ olarak tanımlanan kuvvet/alan vektörü.">Potentialfeld</span>), yani \(\nabla\phi = -\mathbf{E}\). <strong>Neden?</strong> Alan çizgileri (<span class="de-term" data-tr="Alan çizgileri: her noktada vektör alanına teğet olan eğriler.">Feldlinien</span>) boyunca hareket eden bir parçacığın hız vektörü \(\dot{\gamma}(t)\), alan vektörü \(\mathbf{E}(\gamma(t))\) ile aynı yönlüdür (yani \(\mathbf{E}(\gamma(t))\cdot\dot{\gamma}(t) > 0\)). Beispiel 1.3'teki (eğri boyunca türev: \(\frac{d}{dt}h(\gamma(t)) = \nabla h(\gamma(t)) \cdot \dot{\gamma}(t)\)) zincir kuralını \(\phi\)'ye uygulayıp \(\nabla\phi = -\mathbf{E}\) yerine koyarsak:</p>
+    \[ \frac{d}{dt}\phi(\gamma(t)) = \nabla\phi(\gamma(t)) \cdot \dot{\gamma}(t) = \bigl(-\mathbf{E}(\gamma(t))\bigr) \cdot \dot{\gamma}(t) = -\bigl(\underbrace{\mathbf{E}(\gamma(t)) \cdot \dot{\gamma}(t)}_{>\,0}\bigr) < 0 \]
     <p>Bu negatif türev, alan yönünde serbest bırakılan bir parçacığın <strong>potansiyel enerjisinin daima azaldığını</strong> (yokuş aşağı aktığını) gösterir! Matematikte bir alanın Gradientenfeld olup olmadığını incelerken işaret önemsizdir; çünkü \(\mathbf{E} = -\nabla\phi = \nabla(-\phi)\) olduğundan \(\varphi := -\phi\) yine bir skaler potansiyeldir.</p>
   </div>
 
@@ -321,20 +326,20 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
       </div>
     </div>
     <div class="step-item" data-step-title="Adım 1: Bileşke Yapıyı Tanı ve r'ye Göre Türev Al">
-      <p>\(u(\mathbf{x}) = g(r(\mathbf{x}))\) bileşkesidir; burada \(g(r) = \frac{Q}{4\pi} \cdot r^{-1}\). Tek değişkenli üs türev kuralı \((r^{-1})' = -1 \cdot r^{-2} = -\frac{1}{r^2}\) ile:</p>
-      \[ g'(r) = \frac{d}{dr}\left(\frac{Q}{4\pi r}\right) = \frac{Q}{4\pi}\cdot\left(-\frac{1}{r^2}\right) = -\frac{Q}{4\pi r^2} \]
+      <p>\(u(\mathbf{x}) = g(r(\mathbf{x}))\) bileşkesidir; burada sabit katsayı \(\frac{Q}{4\pi}\) dışarı alınırsa \(g(r) = \frac{Q}{4\pi} \cdot r^{-1}\). Tek değişkenli üs türev kuralı \((r^p)' = p\,r^{p-1}\)'i \(p = -1\) için uygulayalım:</p>
+      \[ \begin{aligned} g'(r) = \frac{d}{dr}\left(\frac{Q}{4\pi r}\right) &= \frac{Q}{4\pi}\cdot\frac{d}{dr}\bigl(r^{-1}\bigr) \\ &= \frac{Q}{4\pi}\cdot\bigl(-1 \cdot r^{-1-1}\bigr) = \frac{Q}{4\pi}\cdot\bigl(-r^{-2}\bigr) = -\frac{Q}{4\pi r^2} \end{aligned} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Her bileşene tek tek \(\sqrt{x_1^2+x_2^2+x_3^2}\) üzerinden uzun bölüm türevi almak yerine, \(u\)'yu \(r\)'nin fonksiyonu olarak yazdık.</div>
     </div>
     <div class="step-item" data-step-title="Adım 2: Satz 1.2 (Zincir Kuralı) ve Bsp. 1.4'ü (Öklid normu gradienti: ∇r = x/r = êᵣ) Birleştir">
-      <p>Her \(j \in \{1, 2, 3\}\) için \(\frac{\partial u}{\partial x_j} = g'(r)\,\frac{\partial r}{\partial x_j}\), yani vektör biçiminde \(\nabla u(\mathbf{x}) = g'(r)\,\nabla r\). Beispiel 1.4'ten \(\nabla r = \hat{\mathbf{e}}_r\) olduğunu biliyoruz:</p>
-      \[ \nabla u(\mathbf{x}) = -\frac{Q}{4\pi r^2}\,\hat{\mathbf{e}}_r \]
+      <p>Her \(j \in \{1, 2, 3\}\) için Satz 1.2 (zincir kuralı) ve Beispiel 1.4 (\(\frac{\partial r}{\partial x_j} = \frac{x_j}{r}\)) birlikte uygulandığında:</p>
+      \[ \begin{aligned} \frac{\partial u}{\partial x_j}(\mathbf{x}) &= g'(r)\,\frac{\partial r}{\partial x_j} = \left(-\frac{Q}{4\pi r^2}\right)\cdot\frac{x_j}{r} \\ \implies \nabla u(\mathbf{x}) &= g'(r)\,\nabla r = -\frac{Q}{4\pi r^2}\,\hat{\mathbf{e}}_r \end{aligned} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(Q > 0\) iken orijine yaklaştıkça potansiyel \(u = \frac{Q}{4\pi r}\) büyür; bu yüzden en dik artış yönü olan \(\nabla u\) eksi işaretiyle <strong>orijine doğru</strong> (\(-\hat{\mathbf{e}}_r\)) bakar!</div>
     </div>
     <div class="step-item" data-step-title="Adım 3: Fiziksel Elektrik Alanı E = −∇u">
-      <p>Bemerkung 1.7'deki (fiziksel potansiyel işaret konvansiyonu: \(\mathbf{E} = -\nabla\phi\)) fiziksel işaret konvansiyonuyla \(\mathbf{E}(\mathbf{x}) = -\nabla u(\mathbf{x})\) tanımlarsak iki eksi birbirini artı yapar:</p>
-      \[ \boxed{\mathbf{E}(\mathbf{x}) = -\nabla u(\mathbf{x}) = \frac{Q}{4\pi r^2}\,\hat{\mathbf{e}}_r = \frac{Q}{4\pi r^3}\,\mathbf{x}} \]
+      <p>Bemerkung 1.7'deki (fiziksel potansiyel işaret konvansiyonu: \(\mathbf{E} = -\nabla\phi\)) fiziksel işaret konvansiyonuyla \(\mathbf{E}(\mathbf{x}) = -\nabla u(\mathbf{x})\) tanımlayalım ve \(\hat{\mathbf{e}}_r = \frac{\mathbf{x}}{r}\) tanımını yerine koyalım:</p>
+      \[ \begin{aligned} \mathbf{E}(\mathbf{x}) = -\nabla u(\mathbf{x}) &= -\left(-\frac{Q}{4\pi r^2}\,\hat{\mathbf{e}}_r\right) = +\frac{Q}{4\pi r^2}\,\hat{\mathbf{e}}_r \\ &= \frac{Q}{4\pi r^2} \cdot \frac{\mathbf{x}}{r} = \boxed{\frac{Q}{4\pi r^3}\,\mathbf{x}} \end{aligned} \]
       <p>Bu ifade (uygun birimlerde, \(\varepsilon_0 = 1\)) orijindeki bir \(Q\) nokta yükünün (<span class="de-term" data-tr="Nokta yük: uzayda tek bir noktada (burada orijinde) yoğunlaşmış ideal elektrik yükü.">Punktladung</span>) oluşturduğu <strong>elektrik alanıdır</strong>: \(Q > 0\) için oklar merkezden dışarı iter, şiddeti uzaklığın karesiyle ters orantılı (\(1/r^2\)) azalır.</p>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(\hat{\mathbf{e}}_r = \mathbf{x}/r\) yerine konduğunda paydadaki kuvvetin \(r^2\)'den \(r^3\)'e çıktığına özellikle dikkat et — bu sınavların klasik ayrıntısıdır!</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(\hat{\mathbf{e}}_r = \mathbf{x}/r\) yerine konduğunda paydadaki kuvvetin \(r^2 \cdot r = r^3\)'e çıktığına özellikle dikkat et — bu sınavların klasik ayrıntısıdır!</div>
     </div>
   </div>
 
@@ -433,13 +438,13 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
       </div>
     </div>
     <div class="step-item" data-step-title="Adım 1: İlkel Fonksiyonun Varlığı ve Kısmi Türevi">
-      <p>\(f\), \((0, \infty)\) üzerinde sürekli olduğu için Analiz'in Temel Teoremi gereği türevi \(\phi'(r) = f(r)\) olan türevlenebilir bir \(\phi(r) = \int f(r)\,dr + \operatorname{const.}\) ilkel fonksiyonu daima vardır. Şimdi \(\varphi(\mathbf{x}) := \phi(r(\mathbf{x}))\) için \(j\)-inci kısmi türevi Satz 1.2 (zincir kuralı) ile alalım:</p>
-      \[ \frac{\partial \varphi}{\partial x_j}(\mathbf{x}) = \phi'(r)\,\frac{\partial r}{\partial x_j} = f(r)\,\frac{x_j}{r} \]
+      <p>\(f\), \((0, \infty)\) üzerinde sürekli olduğu için Analiz'in Temel Teoremi gereği türevi \(\phi'(r) = f(r)\) olan türevlenebilir bir \(\phi(r) = \int f(r)\,dr + \operatorname{const.}\) ilkel fonksiyonu daima vardır. Şimdi \(\varphi(\mathbf{x}) := \phi(r(\mathbf{x}))\) bileşke fonksiyonunun \(j\)-inci kısmi türevini Satz 1.2 (zincir kuralı) ve Beispiel 1.4 (\(\frac{\partial r}{\partial x_j} = \frac{x_j}{r}\)) ile adım adım hesaplayalım:</p>
+      \[ \begin{aligned} \frac{\partial \varphi}{\partial x_j}(\mathbf{x}) &= \frac{\partial}{\partial x_j}\bigl(\phi(r(\mathbf{x}))\bigr) \\ &= \phi'(r(\mathbf{x})) \cdot \frac{\partial r}{\partial x_j}(\mathbf{x}) \qquad (\text{zincir kuralı}) \\ &= f(r) \cdot \frac{x_j}{r} \qquad \bigl(\phi'(r) = f(r)\text{ ve }\partial_{x_j} r = x_j/r\bigr) \end{aligned} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Beispiel 1.4'te (Öklid normu gradienti: \(\nabla r = \frac{\mathbf{x}}{r} = \hat{\mathbf{e}}_r\)) kanıtladığımız \(\frac{\partial r}{\partial x_j} = \frac{x_j}{r}\) sonucunu yerine koyarak \(j\)-inci bileşeni açıkça yazdık.</div>
     </div>
     <div class="step-item" data-step-title="Adım 2: Gradient Vektörünü Toparla">
-      <p>Tüm \(j = 1, \dots, n\) bileşenlerini sütun vektörü olarak birleştirdiğimizde:</p>
-      \[ \nabla \varphi(\mathbf{x}) = f(r)\,\frac{\mathbf{x}}{r} = f(r)\,\hat{\mathbf{e}}_r = \mathbf{F}(\mathbf{x}) \qquad \forall \mathbf{x} \in \mathbb{R}^n \setminus \{\mathbf{0}\} \]
+      <p>Tüm \(j = 1, \dots, n\) bileşenlerini sütun vektörü olarak birleştirip ortak skaler \(\frac{f(r)}{r}\)'yi parantez dışına alalım:</p>
+      \[ \begin{aligned} \nabla \varphi(\mathbf{x}) &= \begin{pmatrix} f(r)\,\frac{x_1}{r} \\ \vdots \\ f(r)\,\frac{x_n}{r} \end{pmatrix} = f(r)\cdot\frac{1}{r}\begin{pmatrix} x_1 \\ \vdots \\ x_n \end{pmatrix} \\ &= f(r)\,\frac{\mathbf{x}}{r} = f(r)\,\hat{\mathbf{e}}_r = \mathbf{F}(\mathbf{x}) \qquad \forall \mathbf{x} \in \mathbb{R}^n \setminus \{\mathbf{0}\} \end{aligned} \]
       <p><strong>Skript S. 3 Önemli İleriye Dönük Not:</strong> Daha sonra göreceğimiz gibi bunun tersi de geçerlidir: Bir <em>Zentralfeld</em>, <strong>ancak ve ancak</strong> <em>radialsymmetrisch</em> ise bir Gradientenfeld'dir! (Örneğin 2D'de \(\mathbf{F}(x,y) = x\,\hat{\mathbf{e}}_r = \frac{x}{\sqrt{x^2+y^2}}(x,y)^T\) bir Zentralfeld'dir ama radyal simetrik değildir; bu yüzden Gradientenfeld olamaz.)</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Radyal bir alan görür görmez integrabilite testiyle zaman kaybetmek yerine tek bir 1D integral ile potansiyeli kurabilme yeteneğini kanıtladık.</div>
     </div>
@@ -449,7 +454,8 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
     <div class="trap-title">Klausur Tuzağı: \(\mathbf{F}(\mathbf{x}) = g(r)\mathbf{x}\) ile \(f(r)\hat{\mathbf{e}}_r\) Farkı!</div>
     <p>Sınavda alan genellikle \(\mathbf{F}(\mathbf{x}) = \frac{1}{r^3}\mathbf{x}\) biçiminde (\(\hat{\mathbf{e}}_r\) yerine \(\mathbf{x}\) ile) verilir! Hemen \(1/r^3\)'ün integralini alırsan <strong>YANLIŞ</strong> yaparsın! Önce \(\mathbf{x} = r\hat{\mathbf{e}}_r\) dönüşümünü yapmalısın:</p>
     \[ g(r)\,\mathbf{x} = g(r)\,(r\hat{\mathbf{e}}_r) = \underbrace{\bigl(r\,g(r)\bigr)}_{f(r)}\,\hat{\mathbf{e}}_r \implies \phi(r) = \int r\,g(r)\,dr + \operatorname{const.} \]
-    <p>Örneğin \(\mathbf{F}(\mathbf{x}) = \frac{1}{r^3}\mathbf{x} = \frac{1}{r^2}\hat{\mathbf{e}}_r\) olduğu için \(f(r) = r^{-2}\) seçilir ve \(\phi(r) = -\frac{1}{r} + C\) çıkar!</p>
+    <p>Örneğin \(\mathbf{F}(\mathbf{x}) = \frac{1}{r^3}\mathbf{x}\) için adım adım:</p>
+    \[ \begin{aligned} \mathbf{F}(\mathbf{x}) &= \frac{1}{r^3}\cdot(r\hat{\mathbf{e}}_r) = \frac{r}{r^3}\,\hat{\mathbf{e}}_r = \frac{1}{r^2}\,\hat{\mathbf{e}}_r = r^{-2}\,\hat{\mathbf{e}}_r \implies f(r) = r^{-2} \\ \phi(r) &= \int r^{-2}\,dr + C = \frac{r^{-2+1}}{-2+1} + C = \frac{r^{-1}}{-1} + C = -\frac{1}{r} + C \end{aligned} \]
   </div>
 </div>
 
@@ -494,27 +500,28 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
     <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
       <p><strong>1. Kısmi Türevler, \(Dh\) ve \(\nabla h\):</strong></p>
-      <ul>
-        <li>\(x\)'e göre (\(y, z\) sabit): \(\frac{\partial h}{\partial x} = 2xy + 0 = 2xy\).</li>
-        <li>\(y\)'ye göre (\(x, z\) sabit): \(\frac{\partial h}{\partial y} = x^2\cdot 1 + \cos(yz)\cdot z = x^2 + z\cos(yz)\).</li>
-        <li>\(z\)'ye göre (\(x, y\) sabit): \(\frac{\partial h}{\partial z} = 0 + \cos(yz)\cdot y = y\cos(yz)\).</li>
-      </ul>
+      <p>Her bir kısmi türevde diğer iki değişkeni sabit kabul edip \(\sin(yz)\) teriminde zincir kuralını (\(\frac{d}{du}\sin u = \cos u\)) açıkça uygulayalım:</p>
+      \[ \begin{aligned} \frac{\partial h}{\partial x} &= \frac{\partial}{\partial x}\bigl(x^2 y\bigr) + \frac{\partial}{\partial x}\bigl(\sin(yz)\bigr) = y\cdot (2x) + 0 = 2xy && (y, z\text{ sabit}) \\ \frac{\partial h}{\partial y} &= \frac{\partial}{\partial y}\bigl(x^2 y\bigr) + \frac{\partial}{\partial y}\bigl(\sin(yz)\bigr) = x^2\cdot 1 + \cos(yz)\cdot\frac{\partial}{\partial y}(yz) = x^2 + z\cos(yz) && (x, z\text{ sabit}) \\ \frac{\partial h}{\partial z} &= \frac{\partial}{\partial z}\bigl(x^2 y\bigr) + \frac{\partial}{\partial z}\bigl(\sin(yz)\bigr) = 0 + \cos(yz)\cdot\frac{\partial}{\partial z}(yz) = y\cos(yz) && (x, y\text{ sabit}) \end{aligned} \]
       \[ Dh(x,y,z) = \bigl(2xy,\;\; x^2 + z\cos(yz),\;\; y\cos(yz)\bigr) \in \mathbb{R}^{1\times 3} \]
       \[ \nabla h(x,y,z) = (Dh)^T = \begin{pmatrix} 2xy \\ x^2 + z\cos(yz) \\ y\cos(yz) \end{pmatrix} \in \mathbb{R}^3 \]
       <p><strong>2. \(t=1\) Anında Değişim Hızı:</strong></p>
       <ul>
         <li>Konum: \(\gamma(1) = (1,\; 1^2,\; \pi\cdot 1)^T = (1,\; 1,\; \pi)^T\).</li>
-        <li>Hız vektörü: \(\dot{\gamma}(t) = (1,\; 2t,\; \pi)^T \implies \dot{\gamma}(1) = (1,\; 2,\; \pi)^T\).</li>
-        <li>\(\gamma(1)\)'de gradient (\(\cos(1\cdot\pi) = \cos(\pi) = -1\)):
-          \[ \nabla h(1, 1, \pi) = \begin{pmatrix} 2(1)(1) \\ 1^2 + \pi\cos(\pi) \\ 1\cdot\cos(\pi) \end{pmatrix} = \begin{pmatrix} 2 \\ 1 - \pi \\ -1 \end{pmatrix} \]
+        <li>Hız vektörü (her bileşenin \(t\)'ye göre türevi: \((t)' = 1,\; (t^2)' = 2t,\; (\pi t)' = \pi\)):
+          \[ \dot{\gamma}(t) = \begin{pmatrix} 1 \\ 2t \\ \pi \end{pmatrix} \implies \dot{\gamma}(1) = \begin{pmatrix} 1 \\ 2\cdot 1 \\ \pi \end{pmatrix} = \begin{pmatrix} 1 \\ 2 \\ \pi \end{pmatrix} \]
+        </li>
+        <li>\(\gamma(1) = (1, 1, \pi)\) noktasında gradient (\(yz = 1\cdot\pi = \pi\) ve \(\cos(\pi) = -1\)):
+          \[ \nabla h(1, 1, \pi) = \begin{pmatrix} 2\cdot 1\cdot 1 \\ 1^2 + \pi\cos(\pi) \\ 1\cdot\cos(\pi) \end{pmatrix} = \begin{pmatrix} 2 \\ 1 + \pi(-1) \\ 1\cdot(-1) \end{pmatrix} = \begin{pmatrix} 2 \\ 1 - \pi \\ -1 \end{pmatrix} \]
         </li>
         <li>İç çarpım (Bsp. 1.3 — eğri boyunca türev: \(\frac{d}{dt}h(\gamma(t)) = \nabla h(\gamma(t)) \cdot \dot{\gamma}(t)\)):
-          \[ \left.\frac{d}{dt}h(\gamma(t))\right|_{t=1} = \begin{pmatrix} 2 \\ 1-\pi \\ -1 \end{pmatrix} \cdot \begin{pmatrix} 1 \\ 2 \\ \pi \end{pmatrix} = 2\cdot 1 + (1-\pi)\cdot 2 + (-1)\cdot\pi = 2 + 2 - 2\pi - \pi = \boxed{4 - 3\pi} \]
+          \[ \begin{aligned} \left.\frac{d}{dt}h(\gamma(t))\right|_{t=1} &= \nabla h(\gamma(1)) \cdot \dot{\gamma}(1) = \begin{pmatrix} 2 \\ 1-\pi \\ -1 \end{pmatrix} \cdot \begin{pmatrix} 1 \\ 2 \\ \pi \end{pmatrix} \\ &= 2\cdot 1 + (1-\pi)\cdot 2 + (-1)\cdot\pi \\ &= 2 + (2 - 2\pi) - \pi = (2 + 2) + (-2\pi - \pi) = \boxed{4 - 3\pi} \end{aligned} \]
         </li>
       </ul>
       <div class="plaus-box">
         <div class="plaus-title">✓ Elle Sağlama (Plausibilitätsprüfung)</div>
-        <p>Doğrudan yerine koyarsak \(h(\gamma(t)) = t^2\cdot t^2 + \sin(\pi t^3) = t^4 + \sin(\pi t^3)\). Tek değişkenli türevi: \(4t^3 + 3\pi t^2\cos(\pi t^3)\). \(t = 1\) koyunca \(4(1) + 3\pi(1)\cos(\pi) = 4 - 3\pi\) — birebir aynı sonuç!</p>
+        <p>Doğrudan \((x,y,z) = (t, t^2, \pi t)\) yerine koyup tek değişkenli türevle doğrulayalım:</p>
+        \[ \begin{aligned} h(\gamma(t)) &= (t)^2\cdot(t^2) + \sin(t^2\cdot\pi t) = t^4 + \sin(\pi t^3) \\ \frac{d}{dt}h(\gamma(t)) &= 4t^3 + \cos(\pi t^3)\cdot\frac{d}{dt}(\pi t^3) = 4t^3 + 3\pi t^2\cos(\pi t^3) \\ \left.\frac{d}{dt}h(\gamma(t))\right|_{t=1} &= 4(1)^3 + 3\pi(1)^2\cos(\pi) = 4 + 3\pi(-1) = 4 - 3\pi \end{aligned} \]
+        <p>Birebir aynı sonuç!</p>
       </div>
     </div>
   </details>
@@ -560,16 +567,18 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
     <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
       <p><strong>1. Standart Radyal Simetrik Form:</strong></p>
-      <p>\(\hat{\mathbf{e}}_r = \frac{\mathbf{x}}{r}\) tanımından \(\mathbf{x} = r\hat{\mathbf{e}}_r\) yazılır. Bunu \(\mathbf{F}(\mathbf{x})\)'te yerine koyalım:</p>
-      \[ \mathbf{F}(\mathbf{x}) = \frac{3}{r^4}\cdot(r\hat{\mathbf{e}}_r) = \frac{3}{r^3}\,\hat{\mathbf{e}}_r = \underbrace{3r^{-3}}_{f(r)}\,\hat{\mathbf{e}}_r \]
+      <p>\(\hat{\mathbf{e}}_r = \frac{\mathbf{x}}{r}\) tanımının iki yanını \(r\) ile çarparak \(\mathbf{x} = r\hat{\mathbf{e}}_r\) elde ederiz. Bunu \(\mathbf{F}(\mathbf{x})\)'te yerine koyup \(r/r^4 = 1/r^3\) sadeleştirmesini yapalım:</p>
+      \[ \mathbf{F}(\mathbf{x}) = \frac{3}{r^4}\cdot(r\hat{\mathbf{e}}_r) = \frac{3r}{r^4}\,\hat{\mathbf{e}}_r = \frac{3}{r^3}\,\hat{\mathbf{e}}_r = \underbrace{3r^{-3}}_{f(r)}\,\hat{\mathbf{e}}_r \]
       <p>Katsayı \(f(r) = 3r^{-3}\) yalnızca \(r\)'ye bağlı ve \((0, \infty)\) üzerinde sürekli olduğu için \(\mathbf{F}\) radyal simetriktir.</p>
       <p><strong>2. Skaler Potansiyel Hesabı (Satz 1.10 — radyal simetrik alan potansiyeli: \(\mathbf{F}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r \implies \varphi(\mathbf{x}) = \int f(r)\,dr + C\)):</strong></p>
-      \[ \phi(r) = \int 3r^{-3}\,dr + C = 3 \cdot \frac{r^{-3+1}}{-3+1} + C = 3 \cdot \frac{r^{-2}}{-2} + C = -\frac{3}{2r^2} + C \]
-      <p>Dolayısıyla \(\mathbf{x} = (x_1, x_2, x_3)^T \in \mathbb{R}^3 \setminus \{\mathbf{0}\}\) için tüm skaler potansiyeller:</p>
+      <p>Üs integral kuralını (\(\int r^p\,dr = \frac{r^{p+1}}{p+1}\), \(p = -3 \neq -1\)) adım adım uygulayalım:</p>
+      \[ \begin{aligned} \phi(r) &= \int 3r^{-3}\,dr + C = 3\int r^{-3}\,dr + C \\ &= 3 \cdot \frac{r^{-3+1}}{-3+1} + C = 3 \cdot \frac{r^{-2}}{-2} + C = -\frac{3}{2}r^{-2} + C = -\frac{3}{2r^2} + C \end{aligned} \]
+      <p>Dolayısıyla \(\mathbf{x} = (x_1, x_2, x_3)^T \in \mathbb{R}^3 \setminus \{\mathbf{0}\}\) için tüm skaler potansiyeller (\(r^2 = |\mathbf{x}|^2 = x_1^2 + x_2^2 + x_3^2\)):</p>
       \[ \boxed{\varphi(\mathbf{x}) = -\frac{3}{2|\mathbf{x}|^2} + C = -\frac{3}{2(x_1^2 + x_2^2 + x_3^2)} + C, \qquad C \in \mathbb{R}} \]
       <div class="plaus-box">
         <div class="plaus-title">✓ Elle Sağlama (\(\nabla\varphi \stackrel{?}{=} \mathbf{F}\))</div>
-        <p>Zincir kuralıyla \(\nabla\varphi(\mathbf{x}) = \phi'(r)\nabla r = \left(-\frac{3}{2}\cdot(-2)r^{-3}\right)\hat{\mathbf{e}}_r = \frac{3}{r^3}\cdot\frac{\mathbf{x}}{r} = \frac{3}{r^4}\mathbf{x} = \mathbf{F}(\mathbf{x})\) — tam doğrulandı!</p>
+        \[ \begin{aligned} \phi'(r) &= \frac{d}{dr}\left(-\frac{3}{2}r^{-2} + C\right) = -\frac{3}{2}\cdot\bigl(-2r^{-2-1}\bigr) + 0 = +3r^{-3} = \frac{3}{r^3} \\ \nabla\varphi(\mathbf{x}) &= \phi'(r)\,\nabla r = \frac{3}{r^3}\,\hat{\mathbf{e}}_r = \frac{3}{r^3}\cdot\frac{\mathbf{x}}{r} = \frac{3}{r^4}\,\mathbf{x} = \mathbf{F}(\mathbf{x}) \end{aligned} \]
+        <p>Tam doğrulandı!</p>
       </div>
     </div>
   </details>
@@ -691,7 +700,8 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
   <div class="formula-card">
     <h4>Divergenz İçin Çarpım Kuralı (Produktregel — Skript S. 4)</h4>
     \[ \boxed{\operatorname{div}(\varphi\,\mathbf{F}) = \nabla\varphi \cdot \mathbf{F} + \varphi\,\operatorname{div}\mathbf{F}} \]
-    <p><strong>1 Satırlık Açık Kanıt:</strong> Tek değişkenli çarpım türevi \((u v)' = u' v + u v'\)'yi her \(j\) bileşenine uygulayalım: \(\operatorname{div}(\varphi\mathbf{F}) = \sum_{j=1}^n \frac{\partial(\varphi F_j)}{\partial x_j} = \sum_{j=1}^n \left(\frac{\partial\varphi}{\partial x_j}F_j + \varphi\frac{\partial F_j}{\partial x_j}\right) = \left(\sum_{j=1}^n \frac{\partial\varphi}{\partial x_j}F_j\right) + \varphi\left(\sum_{j=1}^n \frac{\partial F_j}{\partial x_j}\right) = \nabla\varphi\cdot\mathbf{F} + \varphi\operatorname{div}\mathbf{F}\).</p>
+    <p><strong>Adım Adım Açık Kanıt:</strong> Tek değişkenli çarpım türevi \((u v)' = u' v + u v'\)'yi her \(j\)-inci bileşene uygulayıp toplamı ikiye bölelim (\(\varphi\) toplam indisi \(j\)'ye bağlı olmadığından ikinci toplamın dışına çekilebilir):</p>
+    \[ \begin{aligned} \operatorname{div}(\varphi\mathbf{F}) &= \sum_{j=1}^n \frac{\partial(\varphi F_j)}{\partial x_j} = \sum_{j=1}^n \left(\frac{\partial\varphi}{\partial x_j}\,F_j + \varphi\,\frac{\partial F_j}{\partial x_j}\right) \\ &= \sum_{j=1}^n \frac{\partial\varphi}{\partial x_j}\,F_j + \varphi\sum_{j=1}^n \frac{\partial F_j}{\partial x_j} = \nabla\varphi\cdot\mathbf{F} + \varphi\,\operatorname{div}\mathbf{F} \end{aligned} \]
   </div>
 
   <h3>Beispiel 1.13 — Radyal Simetrik Alanların Diverjansı (Skript S. 4–5)</h3>
@@ -713,30 +723,31 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(\mathbf{F}(\mathbf{x}) = \mathbf{x}\) vektörünün diverjansı çok temiz bir sabit sayı çıkar; böylece karmaşık kısmi türevleri \(\varphi(\mathbf{x}) = f(r)/r\) skaler fonksiyonunda topladık.</div>
     </div>
     <div class="step-item" data-step-title="Adım 2: div(x) ve ∇(f(r)/r) Parçalarını Ayrı Ayrı Hesapla">
-      <p>Önce \(\mathbf{F}(\mathbf{x}) = (x_1, \dots, x_n)^T\) için diverjansı hesaplayalım (\(\frac{\partial x_j}{\partial x_j} = 1\)):</p>
+      <p>Önce \(\mathbf{F}(\mathbf{x}) = (x_1, \dots, x_n)^T\) için diverjansı hesaplayalım (her bileşende \(\frac{\partial x_j}{\partial x_j} = 1\)):</p>
       \[ \operatorname{div}\mathbf{F} = \operatorname{div}\mathbf{x} = \sum_{j=1}^n \frac{\partial x_j}{\partial x_j} = \underbrace{1 + 1 + \dots + 1}_{n\text{ terim}} = n \]
-      <p>Şimdi \(\varphi(\mathbf{x}) = \frac{f(r)}{r}\) için zincir kuralı (\(\nabla r = \hat{\mathbf{e}}_r\)) ve bölüm türevi (<span class="de-term" data-tr="Bölüm türevi kuralı: (u/v)' = (u'v − uv')/v².">Quotientenregel</span>) uygulayalım:</p>
-      \[ \nabla\varphi(\mathbf{x}) = \frac{d}{dr}\left(\frac{f(r)}{r}\right)\nabla r = \frac{f'(r)\cdot r - f(r)\cdot 1}{r^2}\,\hat{\mathbf{e}}_r \]
+      <p>Şimdi \(\varphi(\mathbf{x}) = g(r(\mathbf{x})) = \frac{f(r)}{r}\) için önce Satz 1.2 (zincir kuralı: \(\nabla(g(r)) = g'(r)\,\nabla r = g'(r)\,\hat{\mathbf{e}}_r\)), sonra \(u(r)=f(r),\; v(r)=r\) (\(u'=f'(r),\; v'=1\)) ile bölüm türevi (<span class="de-term" data-tr="Bölüm türevi kuralı: (u/v)' = (u'v − uv')/v².">Quotientenregel</span>) uygulayalım:</p>
+      \[ \begin{aligned} \frac{d}{dr}\left(\frac{f(r)}{r}\right) &= \frac{u'(r)\,v(r) - u(r)\,v'(r)}{(v(r))^2} = \frac{f'(r)\cdot r - f(r)\cdot 1}{r^2} = \frac{f'(r)\,r - f(r)}{r^2} \\ \implies \nabla\varphi(\mathbf{x}) &= \frac{d}{dr}\left(\frac{f(r)}{r}\right)\nabla r = \frac{f'(r)\,r - f(r)}{r^2}\,\hat{\mathbf{e}}_r \end{aligned} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(\operatorname{div}\mathbf{x} = n\) sonucunun boyuta (\(n\)) bağlı olduğunu görmek hayati önemdedir: 2D'de \(2\), 3D'de \(3\), \(n\)D'de \(n\) çıkar!</div>
     </div>
     <div class="step-item" data-step-title="Adım 3: Produktregel'de Yerine Koy ve êᵣ · x = r Sadeleştirmesini Yap">
-      <p>Önce \(\hat{\mathbf{e}}_r \cdot \mathbf{x}\) iç çarpımını açıkça hesaplayalım:</p>
-      \[ \hat{\mathbf{e}}_r \cdot \mathbf{x} = \frac{\mathbf{x}}{r} \cdot \mathbf{x} = \frac{x_1^2 + \dots + x_n^2}{r} = \frac{r^2}{r} = r \]
-      <p>Şimdi \(\operatorname{div}(\varphi\mathbf{F}) = \nabla\varphi\cdot\mathbf{F} + \varphi\operatorname{div}\mathbf{F}\) formülünde her iki parçayı yerine yerleştirelim:</p>
-      \[ \operatorname{div}\mathbf{E} = \frac{f'(r)\,r - f(r)}{r^2}\,(\underbrace{\hat{\mathbf{e}}_r \cdot \mathbf{x}}_{= r}) + \frac{f(r)}{r}\cdot n = \frac{f'(r)\,r - f(r)}{r} + \frac{n\,f(r)}{r} \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Paydaki \(r\) ile paydadaki \(r^2\)'nin birer kuvveti sadeleşti, böylece her iki kesir de ortak payda \(r\)'ye kavuştu.</div>
+      <p>Önce \(\hat{\mathbf{e}}_r \cdot \mathbf{x}\) iç çarpımını açıkça hesaplayalım (\(x_1^2 + \dots + x_n^2 = |\mathbf{x}|^2 = r^2\)):</p>
+      \[ \hat{\mathbf{e}}_r \cdot \mathbf{x} = \frac{\mathbf{x}}{r} \cdot \mathbf{x} = \frac{1}{r}\bigl(x_1^2 + \dots + x_n^2\bigr) = \frac{r^2}{r} = r \]
+      <p>Şimdi \(\operatorname{div}(\varphi\mathbf{F}) = \nabla\varphi\cdot\mathbf{F} + \varphi\operatorname{div}\mathbf{F}\) formülünde her iki parçayı yerine yerleştirelim ve paydaki \(r\) ile paydadaki \(r^2\)'yi sadeleştirelim:</p>
+      \[ \begin{aligned} \operatorname{div}\mathbf{E} &= \nabla\varphi \cdot \mathbf{x} + \varphi\,\operatorname{div}\mathbf{x} \\ &= \left(\frac{f'(r)\,r - f(r)}{r^2}\,\hat{\mathbf{e}}_r\right) \cdot \mathbf{x} + \frac{f(r)}{r}\cdot n \\ &= \frac{f'(r)\,r - f(r)}{r^2}\cdot(\underbrace{\hat{\mathbf{e}}_r \cdot \mathbf{x}}_{=\,r}) + \frac{n\,f(r)}{r} \\ &= \frac{f'(r)\,r - f(r)}{r} + \frac{n\,f(r)}{r} \end{aligned} \]
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Paydaki \(r\) ile paydadaki \(r^2\)'nin birer kuvveti sadeleşti (\(r/r^2 = 1/r\)), böylece her iki kesir de ortak payda \(r\)'ye kavuştu.</div>
     </div>
     <div class="step-item" data-step-title="Adım 4: Payları Birleştir ve Altın Formüle Ulaş">
-      <p>İlk kesri iki parçaya ayırıp \(\frac{f(r)}{r}\) terimlerini toplayalım:</p>
-      \[ \operatorname{div}\mathbf{E} = \frac{f'(r)\,r}{r} - \frac{f(r)}{r} + \frac{n\,f(r)}{r} = \boxed{f'(r) + \frac{n - 1}{r}\,f(r)} \]
+      <p>İlk kesri iki parçaya ayırıp paydadaki \(r\)'leri sadeleştirelim, ardından \(\frac{f(r)}{r}\) terimlerini tek parantezde toplayalım:</p>
+      \[ \begin{aligned} \operatorname{div}\mathbf{E} &= \frac{f'(r)\,r}{r} - \frac{f(r)}{r} + \frac{n\,f(r)}{r} \\ &= f'(r) + \frac{(-1 + n)\,f(r)}{r} = \boxed{f'(r) + \frac{n - 1}{r}\,f(r)} \end{aligned} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sınavda herhangi bir radyal alanın diverjansını 3 satırda hatasız bulabileceğimiz bu muhteşem formülü kanıtladık!</div>
     </div>
   </div>
 
   <h3>Beispiel 1.14 — Coulomb Potansiyelinin Harmonikliği (Skript S. 5)</h3>
-  <p>\(\mathbf{x} \in \mathbb{R}^3 \setminus \{\mathbf{0}\}\) (\(n = 3\)) uzayında \(u(\mathbf{x}) = \frac{Q}{4\pi r}\) için Beispiel 1.8'de (Coulomb potansiyeli \(u(\mathbf{x}) = \frac{Q}{4\pi r}\) ve alanı \(\mathbf{E} = -\nabla u = \frac{Q}{4\pi r^2}\hat{\mathbf{e}}_r\)) \(\mathbf{E}(\mathbf{x}) = -\nabla u(\mathbf{x}) = \frac{Q}{4\pi r^2}\,\hat{\mathbf{e}}_r\) bulmuştuk. Burada \(f(r) = \frac{Q}{4\pi}r^{-2}\) olup türevi \(f'(r) = \frac{Q}{4\pi}(-2)r^{-3} = -\frac{2Q}{4\pi r^3}\)'tür. Şimdi Beispiel 1.13'te (radyal simetrik alan diverjansı: \(\operatorname{div}\!\bigl(f(r)\hat{\mathbf{e}}_r\bigr) = f'(r) + \frac{n-1}{r}f(r)\)) \(n = 3\) yazalım:</p>
+  <p>\(\mathbf{x} \in \mathbb{R}^3 \setminus \{\mathbf{0}\}\) (\(n = 3\)) uzayında \(u(\mathbf{x}) = \frac{Q}{4\pi r}\) için Beispiel 1.8'de (Coulomb potansiyeli \(u(\mathbf{x}) = \frac{Q}{4\pi r}\) ve alanı \(\mathbf{E} = -\nabla u = \frac{Q}{4\pi r^2}\hat{\mathbf{e}}_r\)) radyal katsayının \(f(r) = \frac{Q}{4\pi}r^{-2}\) olduğunu bulmuştuk. Önce \(f'(r)\) türevini üs kuralıyla alıp sonra Beispiel 1.13'te (radyal simetrik alan diverjansı: \(\operatorname{div}\!\bigl(f(r)\hat{\mathbf{e}}_r\bigr) = f'(r) + \frac{n-1}{r}f(r)\)) \(n = 3\) yerine koyalım:</p>
   <div class="formula-card">
-    \[ -\Delta u = \operatorname{div}(-\nabla u) = \operatorname{div}\mathbf{E} = f'(r) + \frac{3 - 1}{r}\,f(r) = -\frac{2Q}{4\pi r^3} + \frac{2}{r}\cdot\frac{Q}{4\pi r^2} = -\frac{2Q}{4\pi r^3} + \frac{2Q}{4\pi r^3} = \mathbf{0} \qquad \text{in } \mathbb{R}^3 \setminus \{\mathbf{0}\} \]
+    \[ \begin{aligned} f(r) &= \frac{Q}{4\pi}\,r^{-2} \implies f'(r) = \frac{Q}{4\pi}\cdot\bigl(-2r^{-2-1}\bigr) = -\frac{2Q}{4\pi r^3} \\ -\Delta u &= -\operatorname{div}(\nabla u) = \operatorname{div}(-\nabla u) = \operatorname{div}\mathbf{E} \\ &= f'(r) + \frac{3 - 1}{r}\,f(r) \\ &= -\frac{2Q}{4\pi r^3} + \frac{2}{r}\cdot\frac{Q}{4\pi r^2} \\ &= -\frac{2Q}{4\pi r^3} + \frac{2Q}{4\pi r^3} = \mathbf{0} \implies \boxed{\Delta u = 0 \quad \text{in } \mathbb{R}^3 \setminus \{\mathbf{0}\}} \end{aligned} \]
+    <p>(Özel olarak \(Q = 4\pi\) alınırsa doğrudan \(\Delta\!\left(\frac{1}{r}\right) = 0\) elde edilir!)</p>
   </div>
   <p>Yani \(\Delta u = 0\) denklemini sağlayan Coulomb potansiyeli orijin hariç her yerde <span class="de-term" data-tr="Harmonik fonksiyon: Laplace denklemini (Δu = 0) sağlayan fonksiyon.">harmonisch</span>'tir! (Fiziksel anlamı: orijin dışındaki boş uzayda başka elektrik yükü yoktur; tüm kaynak tek bir nokta olan orijinde yoğunlaşmıştır!)</p>
 </div>
@@ -786,7 +797,8 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
       <h4>Lemma 1.18 — 90° Döndürme Köprüsü \(\mathbf{F}^\perp\) <span class="badge">Skript S. 6</span></h4>
       <p>\(\mathbf{F} = (F_1, F_2)^T\) için saat yönünün tersine \(\frac{\pi}{2}\) döndürülmüş alan \(\mathbf{F}^\perp := (-F_2, F_1)^T\) olsun. O hâlde:</p>
       \[ \operatorname{div}\mathbf{F} = \operatorname{rot}\mathbf{F}^\perp, \qquad \operatorname{div}\mathbf{F}^\perp = -\operatorname{rot}\mathbf{F} \]
-      <p><strong>Doğrulama:</strong> \(\operatorname{rot}\mathbf{F}^\perp = \frac{\partial(F_1)}{\partial x_1} - \frac{\partial(-F_2)}{\partial x_2} = \frac{\partial F_1}{\partial x_1} + \frac{\partial F_2}{\partial x_2} = \operatorname{div}\mathbf{F}\); ve \(\operatorname{div}\mathbf{F}^\perp = \frac{\partial(-F_2)}{\partial x_1} + \frac{\partial F_1}{\partial x_2} = -\left(\frac{\partial F_2}{\partial x_1} - \frac{\partial F_1}{\partial x_2}\right) = -\operatorname{rot}\mathbf{F}\).</p>
+      <p><strong>Açık Doğrulama</strong> (\(\mathbf{F}^\perp\) bileşenleri \(G_1 = -F_2,\; G_2 = F_1\)):</p>
+      \[ \begin{aligned} \operatorname{rot}\mathbf{F}^\perp &= \frac{\partial G_2}{\partial x_1} - \frac{\partial G_1}{\partial x_2} = \frac{\partial F_1}{\partial x_1} - \frac{\partial(-F_2)}{\partial x_2} = \frac{\partial F_1}{\partial x_1} + \frac{\partial F_2}{\partial x_2} = \operatorname{div}\mathbf{F} \\ \operatorname{div}\mathbf{F}^\perp &= \frac{\partial G_1}{\partial x_1} + \frac{\partial G_2}{\partial x_2} = \frac{\partial(-F_2)}{\partial x_1} + \frac{\partial F_1}{\partial x_2} = -\left(\frac{\partial F_2}{\partial x_1} - \frac{\partial F_1}{\partial x_2}\right) = -\operatorname{rot}\mathbf{F} \end{aligned} \]
     </div>
   </div>
 
@@ -858,8 +870,12 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
   <div class="formula-card">
     \[ (\operatorname{Rot}\mathbf{F})_{jk} := \frac{1}{2}\left(\frac{\partial F_k}{\partial x_j} - \frac{\partial F_j}{\partial x_k}\right) \qquad \Longleftrightarrow \qquad \operatorname{Rot}\mathbf{F} = \frac{1}{2}\bigl(D\mathbf{F}^T - D\mathbf{F}\bigr) \in \mathbb{R}^{n \times n} \]
     <ul>
-      <li>\(n = 3\) durumunda: \((\operatorname{rot}\mathbf{F})_i = \sum_{j,k=1}^3 \varepsilon_{ijk}\,(\operatorname{Rot}\mathbf{F})_{jk}\). (Örneğin \(i = 1\) için sıfır olmayan iki terim \((j,k)=(2,3)\) ve \((3,2)\) toplanır: \(\frac{1}{2}(\partial_2 F_3 - \partial_3 F_2) - \frac{1}{2}(\partial_3 F_2 - \partial_2 F_3) = \partial_2 F_3 - \partial_3 F_2\).)</li>
-      <li>\(n = 2\) durumunda: \(\operatorname{rot}\mathbf{F} = \sum_{j,k=1}^2 \varepsilon_{jk}\,(\operatorname{Rot}\mathbf{F})_{jk}\), burada \(\varepsilon_{jk} = \det(\hat{\mathbf{e}}_j \mid \hat{\mathbf{e}}_k)\) (yani \(\varepsilon_{12}=+1,\; \varepsilon_{21}=-1,\; \varepsilon_{11}=\varepsilon_{22}=0\)).</li>
+      <li>\(n = 3\) durumunda: \((\operatorname{rot}\mathbf{F})_i = \sum_{j,k=1}^3 \varepsilon_{ijk}\,(\operatorname{Rot}\mathbf{F})_{jk}\). Örneğin \(i = 1\) için \(\varepsilon_{1jk} \neq 0\) olan yalnızca iki çift \((j,k) = (2,3)\) (\(\varepsilon_{123}=+1\)) ve \((j,k) = (3,2)\) (\(\varepsilon_{132}=-1\)) vardır:
+        \[ \begin{aligned} (\operatorname{rot}\mathbf{F})_1 &= (+1)\cdot(\operatorname{Rot}\mathbf{F})_{23} + (-1)\cdot(\operatorname{Rot}\mathbf{F})_{32} \\ &= \frac{1}{2}\left(\frac{\partial F_3}{\partial x_2} - \frac{\partial F_2}{\partial x_3}\right) - \frac{1}{2}\left(\frac{\partial F_2}{\partial x_3} - \frac{\partial F_3}{\partial x_2}\right) \\ &= \frac{1}{2}\frac{\partial F_3}{\partial x_2} - \frac{1}{2}\frac{\partial F_2}{\partial x_3} - \frac{1}{2}\frac{\partial F_2}{\partial x_3} + \frac{1}{2}\frac{\partial F_3}{\partial x_2} = \frac{\partial F_3}{\partial x_2} - \frac{\partial F_2}{\partial x_3} \end{aligned} \]
+      </li>
+      <li>\(n = 2\) durumunda: \(\operatorname{rot}\mathbf{F} = \sum_{j,k=1}^2 \varepsilon_{jk}\,(\operatorname{Rot}\mathbf{F})_{jk}\), burada \(\varepsilon_{jk} = \det(\hat{\mathbf{e}}_j \mid \hat{\mathbf{e}}_k)\) (yani \(\varepsilon_{12}=+1,\; \varepsilon_{21}=-1,\; \varepsilon_{11}=\varepsilon_{22}=0\)):
+        \[ \operatorname{rot}\mathbf{F} = \frac{1}{2}\left(\frac{\partial F_2}{\partial x_1} - \frac{\partial F_1}{\partial x_2}\right) - \frac{1}{2}\left(\frac{\partial F_1}{\partial x_2} - \frac{\partial F_2}{\partial x_1}\right) = \frac{\partial F_2}{\partial x_1} - \frac{\partial F_1}{\partial x_2} \]
+      </li>
     </ul>
     <p><strong>Altın Eşdeğerlik — <span class="de-term" data-tr="İntegrabilite (tümlevlenebilirlik) koşulları: Jacobi matrisinin simetrik olması, yani ∂F_k/∂x_j = ∂F_j/∂x_k.">Integrabilitätsbedingungen</span>:</strong></p>
     \[ \boxed{\operatorname{rot}\mathbf{F} = \mathbf{0} \;\;(\text{veya } \operatorname{Rot}\mathbf{F} = 0) \iff D\mathbf{F} = D\mathbf{F}^T \iff \frac{\partial F_k}{\partial x_j} = \frac{\partial F_j}{\partial x_k} \quad \forall j, k \in \{1, \dots, n\}} \]
@@ -884,6 +900,10 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
     \[ \operatorname{rot}(\varphi\mathbf{E}) = \nabla\varphi \times \mathbf{E} + \varphi\,\operatorname{rot}\mathbf{E} \qquad (n = 3) \]
     <p><strong>2D Durumu (\(n = 2\), <span class="de-term" data-tr="2D dış çarpım: iki 2D vektörün determinantı a₁b₂ − a₂b₁.">äußeres Produkt</span> ile):</strong> \(\mathbf{E} = (E_1, E_2)^T\) için:</p>
     \[ \operatorname{rot}(\varphi\mathbf{E}) = \left(\frac{\partial\varphi}{\partial x_1}E_2 - \frac{\partial\varphi}{\partial x_2}E_1\right) + \varphi\,\operatorname{rot}\mathbf{E} \]
+    <p><strong>Adım Adım Kanıt (\(\operatorname{rot}(\varphi\mathbf{E})\), 3D ve 2D):</strong> 3D'de \(i\)-inci bileşende çarpım kuralı \(\frac{\partial(\varphi E_k)}{\partial x_j} = \frac{\partial\varphi}{\partial x_j}E_k + \varphi\frac{\partial E_k}{\partial x_j}\) uygulanır ve \(\varphi\) toplam dışına çekilir:</p>
+    \[ \begin{aligned} \bigl(\operatorname{rot}(\varphi\mathbf{E})\bigr)_i &= \sum_{j,k=1}^3 \varepsilon_{ijk}\,\frac{\partial(\varphi E_k)}{\partial x_j} = \sum_{j,k=1}^3 \varepsilon_{ijk}\left(\frac{\partial\varphi}{\partial x_j}\,E_k + \varphi\,\frac{\partial E_k}{\partial x_j}\right) \\ &= \sum_{j,k=1}^3 \varepsilon_{ijk}\,\frac{\partial\varphi}{\partial x_j}\,E_k + \varphi\sum_{j,k=1}^3 \varepsilon_{ijk}\,\frac{\partial E_k}{\partial x_j} = (\nabla\varphi \times \mathbf{E})_i + \varphi\,(\operatorname{rot}\mathbf{E})_i \end{aligned} \]
+    <p>2D'de ise doğrudan \(\operatorname{rot}\)-tanımında çarpım kuralı açılıp \(\varphi\) ortak parantezine alınır:</p>
+    \[ \begin{aligned} \operatorname{rot}(\varphi\mathbf{E}) &= \frac{\partial(\varphi E_2)}{\partial x_1} - \frac{\partial(\varphi E_1)}{\partial x_2} = \left(\frac{\partial\varphi}{\partial x_1}E_2 + \varphi\frac{\partial E_2}{\partial x_1}\right) - \left(\frac{\partial\varphi}{\partial x_2}E_1 + \varphi\frac{\partial E_1}{\partial x_2}\right) \\ &= \left(\frac{\partial\varphi}{\partial x_1}E_2 - \frac{\partial\varphi}{\partial x_2}E_1\right) + \varphi\left(\frac{\partial E_2}{\partial x_1} - \frac{\partial E_1}{\partial x_2}\right) = \left(\frac{\partial\varphi}{\partial x_1}E_2 - \frac{\partial\varphi}{\partial x_2}E_1\right) + \varphi\,\operatorname{rot}\mathbf{E} \end{aligned} \]
   </div>
 
   <h3>3D'de İki Temel Vektör Özdeşliği: Spatprodukt &amp; Graßmann-Identität (Skript S. 8)</h3>
@@ -913,28 +933,44 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
 
   <div class="stepper">
     <div class="step-controls">
-      <span class="badge">Adım Adım İspat — Lemma 1.21 (Levi-Civita ile div(E × B))</span>
-      <span class="step-counter">Adım 1 / 3</span>
+      <span class="badge">Adım Adım Tam İspat — Lemma 1.21 (div(E × B) ve rot(E × B))</span>
+      <span class="step-counter">Adım 1 / 6</span>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
         <button type="button" class="step-btn" data-step-action="prev">◀ Önceki Adım</button>
         <button type="button" class="step-btn primary" data-step-action="next">Sonraki Adım ▶</button>
         <button type="button" class="step-btn" data-step-action="all">Tüm Adımları Göster</button>
       </div>
     </div>
-    <div class="step-item" data-step-title="Adım 1: Çapraz Çarpımı Levi-Civita İle Yaz ve Türev Al">
-      <p>\((\mathbf{E}\times\mathbf{B})_i = \sum_{j,k=1}^3 \varepsilon_{ijk} E_j B_k\) olduğundan diverjans tanımını ve çarpım türevini uygulayalım:</p>
-      \[ \operatorname{div}(\mathbf{E}\times\mathbf{B}) = \sum_{i=1}^3 \frac{\partial}{\partial x_i}\left(\sum_{j,k=1}^3 \varepsilon_{ijk} E_j B_k\right) = \sum_{i,j,k=1}^3 \varepsilon_{ijk}\left(\frac{\partial E_j}{\partial x_i}B_k + E_j\frac{\partial B_k}{\partial x_i}\right) \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(\varepsilon_{ijk}\) sabit sayılar (\(-1,0,+1\)) olduğu için kısmi türev doğrudan \(E_j B_k\) çarpımının içine girer.</div>
+    <div class="step-item" data-step-title="Adım 1 (div(E × B)): Çapraz Çarpımı Levi-Civita İle Yaz ve Türev Al">
+      <p>\((\mathbf{E}\times\mathbf{B})_i = \sum_{j,k=1}^3 \varepsilon_{ijk} E_j B_k\) olduğundan diverjans tanımını ve çarpım türevini \((E_j B_k)' = E_j' B_k + E_j B_k'\) uygulayalım:</p>
+      \[ \begin{aligned} \operatorname{div}(\mathbf{E}\times\mathbf{B}) &= \sum_{i=1}^3 \frac{\partial}{\partial x_i}\left(\sum_{j,k=1}^3 \varepsilon_{ijk} E_j B_k\right) \\ &= \sum_{i,j,k=1}^3 \varepsilon_{ijk}\left(\frac{\partial E_j}{\partial x_i}B_k + E_j\frac{\partial B_k}{\partial x_i}\right) \\ &= \sum_{i,j,k=1}^3 \varepsilon_{ijk}\,\frac{\partial E_j}{\partial x_i}\,B_k + \sum_{i,j,k=1}^3 \varepsilon_{ijk}\,E_j\,\frac{\partial B_k}{\partial x_i} \end{aligned} \]
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(\varepsilon_{ijk}\) sabit sayılar (\(-1,0,+1\)) olduğu için kısmi türev doğrudan \(E_j B_k\) çarpımının içine girer ve toplamı iki ayrı parçaya böleriz.</div>
     </div>
-    <div class="step-item" data-step-title="Adım 2: Levi-Civita Döngüsel Kaydırma Kurallarını Uygula">
-      <p>Toplamı iki parçaya ayıralım. 1. terimde \(\varepsilon_{ijk} = \varepsilon_{kij}\) (çift döngüsel kaydırma: \(k\) başa gelir, işaret değişmez). 2. terimde \(\varepsilon_{ijk} = -\varepsilon_{jik}\) (ilk iki indis yer değiştirir, işaret eksi olur!):</p>
-      \[ \operatorname{div}(\mathbf{E}\times\mathbf{B}) = \sum_{k=1}^3 B_k \underbrace{\left(\sum_{i,j=1}^3 \varepsilon_{kij}\frac{\partial E_j}{\partial x_i}\right)}_{(\operatorname{rot}\mathbf{E})_k} - \sum_{j=1}^3 E_j \underbrace{\left(\sum_{i,k=1}^3 \varepsilon_{jik}\frac{\partial B_k}{\partial x_i}\right)}_{(\operatorname{rot}\mathbf{B})_j} \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Amacımız parantez içlerini tam olarak \((\operatorname{rot}\mathbf{F})_a = \sum_{b,c}\varepsilon_{abc}\frac{\partial F_c}{\partial x_b}\) şablonuna benzetmekti; 2. terimdeki eksi işareti tam olarak buradan doğar!</div>
+    <div class="step-item" data-step-title="Adım 2 (div(E × B)): Levi-Civita İndis Permütasyonlarını Uygula">
+      <p>1. toplamda \(k\)'yı başa getirmek için iki kez komşu yer değiştirme (döngüsel kaydırma) yaparız: \(\varepsilon_{ijk} = -\varepsilon_{ikj} = +\varepsilon_{kij}\) (işaret değişmez!). 2. toplamda \(j\)'yi başa getirmek için yalnızca ilk iki indisi değiştiririz: \(\varepsilon_{ijk} = -\varepsilon_{jik}\) (işaret eksi olur!). Türevi alınmayan \(B_k\) ve \(E_j\) çarpanlarını dış toplama alalım:</p>
+      \[ \begin{aligned} \operatorname{div}(\mathbf{E}\times\mathbf{B}) &= \sum_{k=1}^3 B_k \underbrace{\left(\sum_{i,j=1}^3 \varepsilon_{kij}\frac{\partial E_j}{\partial x_i}\right)}_{(\operatorname{rot}\mathbf{E})_k} + \sum_{j=1}^3 E_j \left(\sum_{i,k=1}^3 (-\varepsilon_{jik})\frac{\partial B_k}{\partial x_i}\right) \\ &= \sum_{k=1}^3 B_k\,(\operatorname{rot}\mathbf{E})_k - \sum_{j=1}^3 E_j \underbrace{\left(\sum_{i,k=1}^3 \varepsilon_{jik}\frac{\partial B_k}{\partial x_i}\right)}_{(\operatorname{rot}\mathbf{B})_j} \end{aligned} \]
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Amacımız parantez içlerini tam olarak \((\operatorname{rot}\mathbf{F})_a = \sum_{b,c}\varepsilon_{abc}\frac{\partial F_c}{\partial x_b}\) şablonuna benzetmekti; 2. terimdeki eksi işareti tam olarak \(\varepsilon_{ijk} = -\varepsilon_{jik}\) tek takasından doğar!</div>
     </div>
-    <div class="step-item" data-step-title="Adım 3: İç Çarpım Olarak Paketle">
+    <div class="step-item" data-step-title="Adım 3 (div(E × B)): İç Çarpım Olarak Paketle">
       \[ \boxed{\operatorname{div}(\mathbf{E}\times\mathbf{B}) = \mathbf{B}\cdot\operatorname{rot}\mathbf{E} - \mathbf{E}\cdot\operatorname{rot}\mathbf{B}} \]
-      <p>(İkinci formül \(\operatorname{rot}(\mathbf{E}\times\mathbf{B})\) aynı yöntemle ve Graßmann indis özdeşliği \(\sum_k \varepsilon_{ijk}\varepsilon_{klm} = \delta_{il}\delta_{jm} - \delta_{im}\delta_{jl}\) kullanılarak türetilir.)</p>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Bu özdeşlik elektrodinamikte Poynting enerji akışı teoreminin ve Kap. 2.3'teki vektör potansiyeli ispatının (Lemma 2.13 — açık kürede Poincaré potansiyel formülleri: \(\varphi(\mathbf{x}) = \int_0^1 \mathbf{F}(t\mathbf{x})\cdot\mathbf{x}\,dt\) ve \(\mathbf{A}(\mathbf{x}) = \int_0^1 t\,\mathbf{F}(t\mathbf{x})\times\mathbf{x}\,dt\)) temel taşıdır.</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Bu özdeşlik elektrodinamikte Poynting enerji akışı teoreminin temel taşıdır; şimdi 2. formül olan \(\operatorname{rot}(\mathbf{E}\times\mathbf{B})\)'yi de hiçbir adım atlamadan indislerle türetelim!</div>
+    </div>
+    <div class="step-item" data-step-title="Adım 4 (rot(E × B)): Levi-Civita ve Graßmann İndis Özdeşliğini Uygula">
+      <p>\(\operatorname{rot}(\mathbf{E}\times\mathbf{B})\)'nin \(i\)-inci bileşeninde önce rotasyon tanımını, sonra \((\mathbf{E}\times\mathbf{B})_k = \sum_{l,m=1}^3 \varepsilon_{klm}\,E_l B_m\) tanımını yerine koyalım ve sabit \(\varepsilon_{klm}\)'yi türevin dışına çıkaralım:</p>
+      \[ \begin{aligned} \bigl(\operatorname{rot}(\mathbf{E}\times\mathbf{B})\bigr)_i &= \sum_{j,k=1}^3 \varepsilon_{ijk}\,\frac{\partial}{\partial x_j}(\mathbf{E}\times\mathbf{B})_k \\ &= \sum_{j,k=1}^3 \varepsilon_{ijk}\,\frac{\partial}{\partial x_j}\left(\sum_{l,m=1}^3 \varepsilon_{klm}\,E_l B_m\right) \\ &= \sum_{j,l,m=1}^3 \underbrace{\left(\sum_{k=1}^3 \varepsilon_{ijk}\,\varepsilon_{klm}\right)}_{\delta_{il}\delta_{jm} - \delta_{im}\delta_{jl}}\,\frac{\partial}{\partial x_j}(E_l B_m) \end{aligned} \]
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Ortak \(k\) indisi üzerindeki toplamı Graßmann özdeşliği \(\sum_{k=1}^3 \varepsilon_{ijk}\varepsilon_{klm} = \delta_{il}\delta_{jm} - \delta_{im}\delta_{jl}\) ile iki Kronecker-delta çarpımının farkına indirdik!</div>
+    </div>
+    <div class="step-item" data-step-title="Adım 5 (rot(E × B)): Kronecker Deltalarını Çökert">
+      <p>Parantezi iki toplama ayıralım. 1. toplamda \(\delta_{il}\delta_{jm}\) yalnızca \(l = i\) ve \(m = j\) olduğunda \(1\) (diğer tüm \((l,m)\) için \(0\)) olur. 2. toplamda \(\delta_{im}\delta_{jl}\) yalnızca \(m = i\) ve \(l = j\) olduğunda \(1\) olur:</p>
+      \[ \begin{aligned} \bigl(\operatorname{rot}(\mathbf{E}\times\mathbf{B})\bigr)_i &= \sum_{j,l,m=1}^3 \delta_{il}\delta_{jm}\,\frac{\partial}{\partial x_j}(E_l B_m) - \sum_{j,l,m=1}^3 \delta_{im}\delta_{jl}\,\frac{\partial}{\partial x_j}(E_l B_m) \\ &= \sum_{j=1}^3 \frac{\partial}{\partial x_j}(E_i B_j) - \sum_{j=1}^3 \frac{\partial}{\partial x_j}(E_j B_i) \end{aligned} \]
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Üçlü toplamlar (\(j,l,m\)) Kronecker deltalarının sadece eşleşen indisleri seçmesiyle tekil \(j\) toplamlarına çöktü!</div>
+    </div>
+    <div class="step-item" data-step-title="Adım 6 (rot(E × B)): Çarpım Kuralını Aç, Terimleri Grupla ve Vektöre Paketle">
+      <p>Her iki toplamda çarpım türevini açıp ikinci toplamın önündeki eksi işaretini her iki terime de dağıtalım, sonra türevi alınmayan \(E_i\) ve \(B_i\) çarpanlarını \(j\)-toplamlarının dışına alalım:</p>
+      \[ \begin{aligned} \bigl(\operatorname{rot}(\mathbf{E}\times\mathbf{B})\bigr)_i &= \sum_{j=1}^3 \left(\frac{\partial E_i}{\partial x_j}\,B_j + E_i\,\frac{\partial B_j}{\partial x_j}\right) - \sum_{j=1}^3 \left(\frac{\partial E_j}{\partial x_j}\,B_i + E_j\,\frac{\partial B_i}{\partial x_j}\right) \\ &= E_i\underbrace{\left(\sum_{j=1}^3 \frac{\partial B_j}{\partial x_j}\right)}_{\operatorname{div}\mathbf{B}} - B_i\underbrace{\left(\sum_{j=1}^3 \frac{\partial E_j}{\partial x_j}\right)}_{\operatorname{div}\mathbf{E}} + \underbrace{\sum_{j=1}^3 B_j\,\frac{\partial E_i}{\partial x_j}}_{\bigl((\mathbf{B}\cdot\nabla)\mathbf{E}\bigr)_i} - \underbrace{\sum_{j=1}^3 E_j\,\frac{\partial B_i}{\partial x_j}}_{\bigl((\mathbf{E}\cdot\nabla)\mathbf{B}\bigr)_i} \end{aligned} \]
+      <p>Her \(i \in \{1,2,3\}\) için geçerli olduğundan vektör biçiminde:</p>
+      \[ \boxed{\operatorname{rot}(\mathbf{E}\times\mathbf{B}) = \mathbf{E}\,\operatorname{div}\mathbf{B} - \mathbf{B}\,\operatorname{div}\mathbf{E} + (\mathbf{B}\cdot\nabla)\mathbf{E} - (\mathbf{E}\cdot\nabla)\mathbf{B}} \]
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Kap. 2.3'teki vektör potansiyeli ispatında (Lemma 2.13 — açık kürede Poincaré potansiyel formülleri: \(\varphi(\mathbf{x}) = \int_0^1 \mathbf{F}(t\mathbf{x})\cdot\mathbf{x}\,dt\) ve \(\mathbf{A}(\mathbf{x}) = \int_0^1 t\,\mathbf{F}(t\mathbf{x})\times\mathbf{x}\,dt\)) tam olarak bu 4 terimli formülü doğrudan kullanacağız!</div>
     </div>
   </div>
 
@@ -967,21 +1003,26 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
     </div>
     <div class="step-item" data-step-title="Adım 1 (Lemma 1.22 İspatı): Schwarz Teoremi ile rot(∇φ) = 0">
       <p>\(\varphi\) iki kez sürekli türevlenebilir (\(C^2\)) olduğundan <span class="de-term" data-tr="Schwarz Teoremi: C² fonksiyonlarda karışık ikinci kısmi türevlerin sırası değiştirilebilir (∂²φ/∂x_j∂x_k = ∂²φ/∂x_k∂x_j).">Satz von Schwarz</span> gereği tüm karışık 2. kısmi türevlerin sırası değişebilir:</p>
-      \[ \frac{\partial}{\partial x_j}\left(\frac{\partial\varphi}{\partial x_k}\right) = \frac{\partial}{\partial x_k}\left(\frac{\partial\varphi}{\partial x_j}\right) \qquad \forall j, k \]
-      <p>Eğer \(\mathbf{F} := \nabla\varphi\) dersek \(F_k = \frac{\partial\varphi}{\partial x_k}\) ve \(F_j = \frac{\partial\varphi}{\partial x_j}\) olduğundan yukarıdaki eşitlik tam olarak \(\frac{\partial F_k}{\partial x_j} = \frac{\partial F_j}{\partial x_k}\) (Integrabilitätsbedingungen, Bem. 1.19 — her boyutta (\(n\ge 2\)) integrabilite koşulu: \((\operatorname{Rot}\mathbf{F})_{jk} = \partial_k F_j - \partial_j F_k = 0\)) demektir. Bu da \(\operatorname{rot}\mathbf{F} = \operatorname{rot}(\nabla\varphi) = \mathbf{0}\) ile eşdeğerdir!</p>
+      \[ \frac{\partial}{\partial x_j}\left(\frac{\partial\varphi}{\partial x_k}\right) = \frac{\partial^2\varphi}{\partial x_j\partial x_k} = \frac{\partial^2\varphi}{\partial x_k\partial x_j} = \frac{\partial}{\partial x_k}\left(\frac{\partial\varphi}{\partial x_j}\right) \qquad \forall j, k \]
+      <p>\(\mathbf{F} := \nabla\varphi\) dersek \(F_k = \frac{\partial\varphi}{\partial x_k}\) ve \(F_j = \frac{\partial\varphi}{\partial x_j}\) olur; böylece her \((j, k)\) çifti için \(\frac{\partial F_k}{\partial x_j} - \frac{\partial F_j}{\partial x_k} = 0\) (Integrabilitätsbedingungen, Bem. 1.19 — her boyutta (\(n\ge 2\)) integrabilite koşulu: \((\operatorname{Rot}\mathbf{F})_{jk} = \partial_k F_j - \partial_j F_k = 0\)) sağlanır. Örneğin 3D'de tüm bileşenleri açıkça yazarsak:</p>
+      \[ \operatorname{rot}(\nabla\varphi) = \begin{pmatrix} \frac{\partial^2\varphi}{\partial x_2\partial x_3} - \frac{\partial^2\varphi}{\partial x_3\partial x_2} \\ \frac{\partial^2\varphi}{\partial x_3\partial x_1} - \frac{\partial^2\varphi}{\partial x_1\partial x_3} \\ \frac{\partial^2\varphi}{\partial x_1\partial x_2} - \frac{\partial^2\varphi}{\partial x_2\partial x_1} \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix} = \mathbf{0} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Biçimsel \(\nabla \times \nabla = \mathbf{0}\) yazısı sadece bir hatırlatmadır; matematiksel gerçek ispat \(\varphi \in C^2\) varsayımı ve Schwarz teoremine dayanır!</div>
     </div>
     <div class="step-item" data-step-title="Adım 2 (Lemma 1.23a İspatı): İndis Değişimiyle div(rot E) = 0">
       <p>Levi-Civita gösterimini kullanıp toplamı \(i < j\) ve \(i > j\) diye ikiye bölelim (\(i = j\) terimleri \(\varepsilon_{iik} = 0\) olduğu için zaten sıfırdır):</p>
-      \[ \operatorname{div}(\operatorname{rot}\mathbf{E}) = \sum_{i,j,k=1}^3 \varepsilon_{ijk}\,\frac{\partial^2 E_k}{\partial x_i \partial x_j} = \sum_{k=1}^3 \left(\sum_{i < j} \varepsilon_{ijk}\,\frac{\partial^2 E_k}{\partial x_i \partial x_j} + \sum_{i > j} \varepsilon_{ijk}\,\frac{\partial^2 E_k}{\partial x_i \partial x_j}\right) \]
-      <p>İkinci iç toplamda \(i\) ile \(j\) harflerinin isimlerini takas edelim (\(i \leftrightarrow j\)). O zaman \(i > j\) koşulu \(j > i\) yani \(i < j\) olur; \(\varepsilon_{jik} = -\varepsilon_{ijk}\) eksi işaret alır; ancak \(E_k \in C^2\) olduğundan Schwarz teoremiyle \(\frac{\partial^2 E_k}{\partial x_j \partial x_i} = \frac{\partial^2 E_k}{\partial x_i \partial x_j}\) değişmez! Böylece iki iç toplam birbirini <strong>tamamen götürür</strong> ve sonuç \(0\) çıkar.</p>
+      \[ \operatorname{div}(\operatorname{rot}\mathbf{E}) = \sum_{i=1}^3 \frac{\partial}{\partial x_i}\left(\sum_{j,k=1}^3 \varepsilon_{ijk}\,\frac{\partial E_k}{\partial x_j}\right) = \sum_{k=1}^3 \left(\sum_{i < j} \varepsilon_{ijk}\,\frac{\partial^2 E_k}{\partial x_i \partial x_j} + \sum_{i > j} \varepsilon_{ijk}\,\frac{\partial^2 E_k}{\partial x_i \partial x_j}\right) \]
+      <p>Şimdi ikinci iç toplamda kukla indisler olan \(i\) ile \(j\) harflerinin isimlerini takas edelim (\(i \leftrightarrow j\)): koşul \(i > j \mapsto j > i\) (yani \(i < j\)) olur, \(\varepsilon_{ijk} \mapsto \varepsilon_{jik} = -\varepsilon_{ijk}\) eksi işaret alır ve \(E_k \in C^2\) olduğundan Schwarz teoremiyle \(\frac{\partial^2 E_k}{\partial x_j \partial x_i} = \frac{\partial^2 E_k}{\partial x_i \partial x_j}\) değişmez:</p>
+      \[ \begin{aligned} \sum_{i > j} \varepsilon_{ijk}\,\frac{\partial^2 E_k}{\partial x_i \partial x_j} &\stackrel{i \leftrightarrow j}{=} \sum_{j > i} \varepsilon_{jik}\,\frac{\partial^2 E_k}{\partial x_j \partial x_i} \\ &= \sum_{i < j} (-\varepsilon_{ijk})\,\frac{\partial^2 E_k}{\partial x_i \partial x_j} = -\sum_{i < j} \varepsilon_{ijk}\,\frac{\partial^2 E_k}{\partial x_i \partial x_j} \end{aligned} \]
+      <p>İkisini toplayınca her \(k \in \{1, 2, 3\}\) için parantez içi tam olarak \(0\) çıkar:</p>
+      \[ \operatorname{div}(\operatorname{rot}\mathbf{E}) = \sum_{k=1}^3 \left(\sum_{i < j} \varepsilon_{ijk}\,\frac{\partial^2 E_k}{\partial x_i \partial x_j} - \sum_{i < j} \varepsilon_{ijk}\,\frac{\partial^2 E_k}{\partial x_i \partial x_j}\right) = \sum_{k=1}^3 0 = 0 \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Ters simetrik bir nesne (\(\varepsilon_{ijk}\)) ile simetrik bir nesnenin (\(\partial_i \partial_j E_k\)) tüm \((i, j)\) çiftleri üzerinden çarpım toplamı daima sıfırdır!</div>
     </div>
-    <div class="step-item" data-step-title="Adım 3 (Lemma 1.23b İspatı): Dikkatli Graßmann ile rot(rot E)">
-      <p>Graßmann-Identität \(\mathbf{a}\times(\mathbf{b}\times\mathbf{c}) = (\mathbf{a}\cdot\mathbf{c})\mathbf{b} - (\mathbf{a}\cdot\mathbf{b})\mathbf{c}\) kuralında \(\mathbf{a} = \nabla,\; \mathbf{b} = \nabla,\; \mathbf{c} = \mathbf{E}\) yazarken <strong>vektör alanı \(\mathbf{E}\)'yi türev operatörlerinin daima en sağında</strong> tutmalıyız:</p>
-      \[ \nabla \times (\nabla \times \mathbf{E}) = \nabla(\nabla \cdot \mathbf{E}) - (\nabla \cdot \nabla)\mathbf{E} = \nabla(\operatorname{div}\mathbf{E}) - \Delta\mathbf{E} \]
-      <p>(Bileşen bazında kontrol: \(i\)-inci bileşen \(\sum_{j,k,l,m}\varepsilon_{ijk}\varepsilon_{klm}\partial_j \partial_l E_m = \sum_{j,l,m}(\delta_{il}\delta_{jm}-\delta_{im}\delta_{jl})\partial_j \partial_l E_m = \sum_j \partial_j \partial_i E_j - \sum_j \partial_j^2 E_i = \partial_i(\operatorname{div}\mathbf{E}) - \Delta E_i\) — birebir aynı!)</p>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Eğer \(\mathbf{E}\)'yi \(\nabla\)'nın soluna yazsaydın \((\nabla\cdot\mathbf{E})\nabla\) gibi anlamsız bir operatör çıkardı! Vektör alanını hep en sağda bırakmak kuraldır (Skript S. 9: <em>"Man beachte, dass das Vektorfeld immer an letzter Stelle steht."</em>).</div>
+    <div class="step-item" data-step-title="Adım 3 (Lemma 1.23b İspatı): Graßmann, Kronecker Çökmesi ve Schwarz ile rot(rot E)">
+      <p>Graßmann-Identität \(\mathbf{a}\times(\mathbf{b}\times\mathbf{c}) = (\mathbf{a}\cdot\mathbf{c})\mathbf{b} - (\mathbf{a}\cdot\mathbf{b})\mathbf{c}\) kuralında \(\mathbf{a} = \nabla,\; \mathbf{b} = \nabla,\; \mathbf{c} = \mathbf{E}\) yazarken <strong>vektör alanı \(\mathbf{E}\)'yi türev operatörlerinin daima en sağında</strong> tutarız: \(\nabla \times (\nabla \times \mathbf{E}) = \nabla(\nabla \cdot \mathbf{E}) - (\nabla \cdot \nabla)\mathbf{E} = \nabla(\operatorname{div}\mathbf{E}) - \Delta\mathbf{E}\). Şimdi bunu hiçbir adımı atlamadan \(i\)-inci bileşende (\(\partial_j := \frac{\partial}{\partial x_j}\)) kanıtlayalım:</p>
+      \[ \begin{aligned} \bigl(\operatorname{rot}(\operatorname{rot}\mathbf{E})\bigr)_i &= \sum_{j,k=1}^3 \varepsilon_{ijk}\,\partial_j(\operatorname{rot}\mathbf{E})_k = \sum_{j,k=1}^3 \varepsilon_{ijk}\,\partial_j\left(\sum_{l,m=1}^3 \varepsilon_{klm}\,\partial_l E_m\right) \\ &= \sum_{j,l,m=1}^3 \underbrace{\left(\sum_{k=1}^3 \varepsilon_{ijk}\,\varepsilon_{klm}\right)}_{\delta_{il}\delta_{jm} - \delta_{im}\delta_{jl}}\,\partial_j\partial_l E_m \qquad (\text{Graßmann indis özdeşliği}) \\ &= \sum_{j,l,m=1}^3 \delta_{il}\delta_{jm}\,\partial_j\partial_l E_m - \sum_{j,l,m=1}^3 \delta_{im}\delta_{jl}\,\partial_j\partial_l E_m \end{aligned} \]
+      <p>Şimdi Kronecker deltalarını çökerteceğiz: 1. toplamda \(\delta_{il}\delta_{jm}\) yalnızca \(l = i\) ve \(m = j\) olduğunda \(1\) verir; 2. toplamda \(\delta_{im}\delta_{jl}\) yalnızca \(m = i\) ve \(l = j\) olduğunda \(1\) verir. Ardından 1. toplamda \(\mathbf{E} \in C^2\) sayesinde Schwarz takası (\(\partial_j\partial_i E_j = \partial_i\partial_j E_j\)) yapıp \(\partial_i\)'yi \(j\)-toplamının dışına çekeriz:</p>
+      \[ \begin{aligned} \bigl(\operatorname{rot}(\operatorname{rot}\mathbf{E})\bigr)_i &= \sum_{j=1}^3 \partial_j\partial_i E_j - \sum_{j=1}^3 \partial_j\partial_j E_i && (\text{Kronecker çökmesi}) \\ &= \sum_{j=1}^3 \partial_i\partial_j E_j - \sum_{j=1}^3 \frac{\partial^2 E_i}{\partial x_j^2} && (\text{Schwarz: }\partial_j\partial_i = \partial_i\partial_j) \\ &= \partial_i\!\left(\sum_{j=1}^3 \partial_j E_j\right) - \Delta E_i && (\partial_i\text{ toplam dışına alındı}) \\ &= \frac{\partial}{\partial x_i}(\operatorname{div}\mathbf{E}) - \Delta E_i = \bigl(\nabla(\operatorname{div}\mathbf{E}) - \Delta\mathbf{E}\bigr)_i \end{aligned} \]
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Eğer \(\mathbf{E}\)'yi \(\nabla\)'nın soluna yazsaydın \((\nabla\cdot\mathbf{E})\nabla\) gibi anlamsız bir operatör çıkardı! Vektör alanını hep en sağda bırakmak kuraldır (Skript S. 9: <em>"Man beachte, dass das Vektorfeld immer an letzter Stelle steht."</em>) ve yukarıdaki bileşen kanıtı bu sıralamayı %100 doğrular.</div>
     </div>
   </div>
 
@@ -1069,35 +1110,20 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
   <details class="sol-box">
     <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
-      <p><strong>1. \(\operatorname{div}\mathbf{F}\) Hesabı:</strong></p>
-      <ul>
-        <li>\(\frac{\partial F_1}{\partial x} = \frac{\partial}{\partial x}(yz + x^2) = 2x\)</li>
-        <li>\(\frac{\partial F_2}{\partial y} = \frac{\partial}{\partial y}(xz - 2y) = -2\)</li>
-        <li>\(\frac{\partial F_3}{\partial z} = \frac{\partial}{\partial z}(xy + z^2) = 2z\)</li>
-      </ul>
-      \[ \operatorname{div}\mathbf{F} = 2x - 2 + 2z \]
+      <p><strong>1. \(\operatorname{div}\mathbf{F}\) Hesabı</strong> (\(F_1 = yz + x^2,\; F_2 = xz - 2y,\; F_3 = xy + z^2\)):</p>
+      \[ \begin{aligned} \frac{\partial F_1}{\partial x} &= \frac{\partial}{\partial x}(yz + x^2) = 0 + 2x = 2x \\ \frac{\partial F_2}{\partial y} &= \frac{\partial}{\partial y}(xz - 2y) = 0 - 2 = -2 \\ \frac{\partial F_3}{\partial z} &= \frac{\partial}{\partial z}(xy + z^2) = 0 + 2z = 2z \\ \implies \operatorname{div}\mathbf{F} &= \frac{\partial F_1}{\partial x} + \frac{\partial F_2}{\partial y} + \frac{\partial F_3}{\partial z} = 2x + (-2) + 2z = \boxed{2x - 2 + 2z} \end{aligned} \]
       <p><strong>\(\operatorname{rot}\mathbf{F}\) Hesabı (Def. 1.15 — 3B rotasyon tanımı: \(\operatorname{rot}\mathbf{E} = \nabla \times \mathbf{E} = (\partial_2 E_3 - \partial_3 E_2,\; \partial_3 E_1 - \partial_1 E_3,\; \partial_1 E_2 - \partial_2 E_1)^T\)):</strong></p>
-      <ul>
-        <li>1. bileşen: \(\frac{\partial F_3}{\partial y} - \frac{\partial F_2}{\partial z} = x - x = 0\)</li>
-        <li>2. bileşen: \(\frac{\partial F_1}{\partial z} - \frac{\partial F_3}{\partial x} = y - y = 0\)</li>
-        <li>3. bileşen: \(\frac{\partial F_2}{\partial x} - \frac{\partial F_1}{\partial y} = z - z = 0\)</li>
-      </ul>
+      \[ \begin{aligned} (\operatorname{rot}\mathbf{F})_1 &= \frac{\partial F_3}{\partial y} - \frac{\partial F_2}{\partial z} = \frac{\partial}{\partial y}(xy + z^2) - \frac{\partial}{\partial z}(xz - 2y) = x - x = 0 \\ (\operatorname{rot}\mathbf{F})_2 &= \frac{\partial F_1}{\partial z} - \frac{\partial F_3}{\partial x} = \frac{\partial}{\partial z}(yz + x^2) - \frac{\partial}{\partial x}(xy + z^2) = y - y = 0 \\ (\operatorname{rot}\mathbf{F})_3 &= \frac{\partial F_2}{\partial x} - \frac{\partial F_1}{\partial y} = \frac{\partial}{\partial x}(xz - 2y) - \frac{\partial}{\partial y}(yz + x^2) = z - z = 0 \end{aligned} \]
       \[ \operatorname{rot}\mathbf{F} = \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix} = \mathbf{0} \qquad (\text{Alan rotasyonsuzdur!}) \]
       <p><strong>2. \(\Delta\mathbf{F}\) ve Lemma 1.23 (\(\operatorname{div}(\operatorname{rot}\mathbf{E}) = 0\) ve \(\operatorname{rot}(\operatorname{rot}\mathbf{E}) = \nabla(\operatorname{div}\mathbf{E}) - \Delta\mathbf{E}\)) Doğrulaması:</strong></p>
-      <ul>
-        <li>\(\Delta F_1 = \partial_{xx}(yz+x^2) + \partial_{yy}(yz+x^2) + \partial_{zz}(yz+x^2) = 2 + 0 + 0 = 2\)</li>
-        <li>\(\Delta F_2 = \partial_{xx}(xz-2y) + \partial_{yy}(xz-2y) + \partial_{zz}(xz-2y) = 0 + 0 + 0 = 0\)</li>
-        <li>\(\Delta F_3 = \partial_{xx}(xy+z^2) + \partial_{yy}(xy+z^2) + \partial_{zz}(xy+z^2) = 0 + 0 + 2 = 2\)</li>
-      </ul>
+      <p>Her bileşenin 1. ve 2. saf kısmi türevlerini açıkça yazalım (\(\partial_x(yz+x^2)=2x \implies \partial_{xx}=2\); \(\partial_y(yz+x^2)=z \implies \partial_{yy}=0\); \(\partial_z(yz+x^2)=y \implies \partial_{zz}=0\) vb.):</p>
+      \[ \begin{aligned} \Delta F_1 &= \frac{\partial^2}{\partial x^2}(yz+x^2) + \frac{\partial^2}{\partial y^2}(yz+x^2) + \frac{\partial^2}{\partial z^2}(yz+x^2) = 2 + 0 + 0 = 2 \\ \Delta F_2 &= \frac{\partial^2}{\partial x^2}(xz-2y) + \frac{\partial^2}{\partial y^2}(xz-2y) + \frac{\partial^2}{\partial z^2}(xz-2y) = 0 + 0 + 0 = 0 \\ \Delta F_3 &= \frac{\partial^2}{\partial x^2}(xy+z^2) + \frac{\partial^2}{\partial y^2}(xy+z^2) + \frac{\partial^2}{\partial z^2}(xy+z^2) = 0 + 0 + 2 = 2 \end{aligned} \]
       \[ \Delta\mathbf{F} = \begin{pmatrix} 2 \\ 0 \\ 2 \end{pmatrix} \]
       <p>Şimdi Lemma 1.23'ün (\(\operatorname{div}(\operatorname{rot}\mathbf{E}) = 0\) ve \(\operatorname{rot}(\operatorname{rot}\mathbf{E}) = \nabla(\operatorname{div}\mathbf{E}) - \Delta\mathbf{E}\)) iki tarafını kıyaslayalım:</p>
-      <ul>
-        <li>Sol taraf: \(\operatorname{rot}(\operatorname{rot}\mathbf{F}) = \operatorname{rot}(\mathbf{0}) = \mathbf{0}\).</li>
-        <li>Sağ taraf: \(\nabla(\operatorname{div}\mathbf{F}) = \nabla(2x - 2 + 2z) = (2, 0, 2)^T\), dolayısıyla \(\nabla(\operatorname{div}\mathbf{F}) - \Delta\mathbf{F} = (2, 0, 2)^T - (2, 0, 2)^T = \mathbf{0}\).</li>
-      </ul>
+      \[ \begin{aligned} \text{Sol taraf:} &\quad \operatorname{rot}(\operatorname{rot}\mathbf{F}) = \operatorname{rot}(\mathbf{0}) = \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix} = \mathbf{0} \\ \text{Sağ taraf:} &\quad \nabla(\operatorname{div}\mathbf{F}) = \nabla(2x - 2 + 2z) = \begin{pmatrix} \partial_x(2x-2+2z) \\ \partial_y(2x-2+2z) \\ \partial_z(2x-2+2z) \end{pmatrix} = \begin{pmatrix} 2 \\ 0 \\ 2 \end{pmatrix} \\ &\implies \nabla(\operatorname{div}\mathbf{F}) - \Delta\mathbf{F} = \begin{pmatrix} 2 \\ 0 \\ 2 \end{pmatrix} - \begin{pmatrix} 2 \\ 0 \\ 2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix} = \mathbf{0} \end{aligned} \]
       <div class="plaus-box">
         <div class="plaus-title">✓ Bonus İçgörü</div>
-        <p>Bu alan aslında \(\varphi(x,y,z) = xyz + \frac{1}{3}x^3 - y^2 + \frac{1}{3}z^3\) skaler potansiyelinin gradientidir (\(\mathbf{F} = \nabla\varphi\)); bu yüzden Lemma 1.22 (her \(C^2\) gradient alanı rotasyonsuzdur: \(\operatorname{rot}(\nabla\varphi) = \mathbf{0}\)) gereği \(\operatorname{rot}\mathbf{F} = \mathbf{0}\) çıkması şaşırtıcı değil!</p>
+        <p>Bu alan aslında \(\varphi(x,y,z) = xyz + \frac{1}{3}x^3 - y^2 + \frac{1}{3}z^3\) skaler potansiyelinin gradientidir (\(\partial_x\varphi = yz + x^2 = F_1\), \(\partial_y\varphi = xz - 2y = F_2\), \(\partial_z\varphi = xy + z^2 = F_3\)); bu yüzden Lemma 1.22 (her \(C^2\) gradient alanı rotasyonsuzdur: \(\operatorname{rot}(\nabla\varphi) = \mathbf{0}\)) gereği \(\operatorname{rot}\mathbf{F} = \mathbf{0}\) çıkması şaşırtıcı değil!</p>
       </div>
     </div>
   </details>
@@ -1142,16 +1168,17 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
     <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
       <p><strong>1. \(\operatorname{div}\mathbf{E}\) Hesabı (Bsp. 1.13 — radyal simetrik alan diverjansı: \(\operatorname{div}\!\bigl(f(r)\hat{\mathbf{e}}_r\bigr) = f'(r) + \frac{n-1}{r}f(r)\), \(n = 4\)):</strong></p>
-      <p>\(\mathbf{x} = r\hat{\mathbf{e}}_r\) yerine koyarak \(f(r)\)'yi okuyalım:</p>
-      \[ \mathbf{E}(\mathbf{x}) = r^\alpha\,(r\hat{\mathbf{e}}_r) = r^{\alpha+1}\,\hat{\mathbf{e}}_r \implies f(r) = r^{\alpha+1}, \qquad f'(r) = (\alpha + 1)\,r^\alpha \]
-      <p>Şimdi \(n = 4\) için Beispiel 1.13'ü (radyal simetrik alan diverjansı: \(\operatorname{div}\!\bigl(f(r)\hat{\mathbf{e}}_r\bigr) = f'(r) + \frac{n-1}{r}f(r)\)) uygulayalım:</p>
-      \[ \operatorname{div}\mathbf{E} = f'(r) + \frac{4 - 1}{r}\,f(r) = (\alpha + 1)r^\alpha + \frac{3}{r}\,r^{\alpha+1} = (\alpha + 1)r^\alpha + 3r^\alpha = \boxed{(\alpha + 4)\,r^\alpha} \]
+      <p>Önce \(\mathbf{x} = r\hat{\mathbf{e}}_r\) yerine koyarak \(f(r)\)'yi ve üs kuralıyla \(f'(r)\)'yi bulalım:</p>
+      \[ \begin{aligned} \mathbf{E}(\mathbf{x}) &= r^\alpha\cdot(r\hat{\mathbf{e}}_r) = r^{\alpha+1}\,\hat{\mathbf{e}}_r \implies f(r) = r^{\alpha+1} \\ f'(r) &= \frac{d}{dr}\bigl(r^{\alpha+1}\bigr) = (\alpha + 1)\,r^{(\alpha+1)-1} = (\alpha + 1)\,r^\alpha \end{aligned} \]
+      <p>Şimdi \(n = 4\) için Beispiel 1.13'ü (radyal simetrik alan diverjansı: \(\operatorname{div}\!\bigl(f(r)\hat{\mathbf{e}}_r\bigr) = f'(r) + \frac{n-1}{r}f(r)\)) uygulayıp \(r^\alpha\) ortak parantezine alalım (\(\frac{r^{\alpha+1}}{r} = r^{\alpha+1-1} = r^\alpha\)):</p>
+      \[ \begin{aligned} \operatorname{div}\mathbf{E} &= f'(r) + \frac{4 - 1}{r}\,f(r) \\ &= (\alpha + 1)r^\alpha + \frac{3}{r}\cdot r^{\alpha+1} \\ &= (\alpha + 1)r^\alpha + 3r^\alpha = (\alpha + 1 + 3)r^\alpha = \boxed{(\alpha + 4)\,r^\alpha} \end{aligned} \]
       <p><strong>2. Kaynaksızlık Koşulu ve Harmonik Potansiyel:</strong></p>
       <p>Her \(r > 0\) için \(r^\alpha > 0\) olduğundan \(\operatorname{div}\mathbf{E} = 0 \iff \alpha + 4 = 0 \iff \boxed{\alpha = -4}\).</p>
-      <p>\(\alpha = -4\) iken \(\mathbf{E}(\mathbf{x}) = r^{-4}\mathbf{x} = r^{-3}\hat{\mathbf{e}}_r\) olur. \(\mathbf{E} = -\nabla u \iff \nabla u = -r^{-3}\hat{\mathbf{e}}_r\) için Satz 1.10 (radyal simetrik alan potansiyeli: \(\mathbf{F}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r \implies \varphi(\mathbf{x}) = \int f(r)\,dr + C\)) uygularsak:</p>
-      \[ u(\mathbf{x}) = \int (-r^{-3})\,dr + C = -\frac{r^{-2}}{-2} + C = \boxed{\frac{1}{2r^2} + C = \frac{1}{2|\mathbf{x}|^2} + C} \]
+      <p>\(\alpha = -4\) iken \(\mathbf{E}(\mathbf{x}) = r^{-4}\mathbf{x} = r^{-4}(r\hat{\mathbf{e}}_r) = r^{-3}\hat{\mathbf{e}}_r\) olur. Fiziksel işaret kuralıyla \(\mathbf{E} = -\nabla u \iff \nabla u = -\mathbf{E} = -r^{-3}\hat{\mathbf{e}}_r\) olduğundan Satz 1.10'u (radyal simetrik alan potansiyeli: \(\mathbf{F}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r \implies \varphi(\mathbf{x}) = \int f(r)\,dr + C\)) uygularsak:</p>
+      \[ \begin{aligned} u(\mathbf{x}) &= \int (-r^{-3})\,dr + C = -\int r^{-3}\,dr + C \\ &= -\frac{r^{-3+1}}{-3+1} + C = -\frac{r^{-2}}{-2} + C = +\frac{1}{2}r^{-2} + C = \boxed{\frac{1}{2r^2} + C = \frac{1}{2|\mathbf{x}|^2} + C} \end{aligned} \]
       <div class="plaus-box">
         <div class="plaus-title">✓ Elle Sağlama &amp; Boyut Genellemesi</div>
+        <p>\(-\nabla u(\mathbf{x}) = -\frac{d}{dr}\!\left(\frac{1}{2}r^{-2} + C\right)\hat{\mathbf{e}}_r = -\left(\frac{1}{2}\cdot(-2)r^{-3}\right)\hat{\mathbf{e}}_r = +r^{-3}\hat{\mathbf{e}}_r = r^{-4}\mathbf{x} = \mathbf{E}(\mathbf{x})\) ✓</p>
         <p>\(n = 3\)'te Coulomb alanı \(r^{-3}\mathbf{x}\) (\(\alpha = -3\)) ve harmonik potansiyel \(1/r\) idi; \(n = 4\)'te kaynaksız alan \(r^{-4}\mathbf{x}\) (\(\alpha = -4\)) ve harmonik potansiyel \(1/r^2\) çıktı! Genel olarak \(\mathbb{R}^n \setminus \{\mathbf{0}\}\) uzayında \(\alpha = -n\) daima kaynaksız radyal alanı verir.</p>
       </div>
     </div>
