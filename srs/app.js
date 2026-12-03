@@ -1801,6 +1801,15 @@
   document.addEventListener('DOMContentLoaded', function () {
     initTheme();
     loadState();
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var reqCourse = String(params.get('course') || '').toUpperCase();
+      if (reqCourse && COURSE_CATALOG[reqCourse]) {
+        ui.selectedCourse = reqCourse;
+        ui.queueCourseFilter = reqCourse;
+        ui.queueMode = 'DUE';
+      }
+    } catch (e) {}
     initGlobalEvents();
     render();
   });

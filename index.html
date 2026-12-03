@@ -339,6 +339,121 @@
 
     .container { max-width: 1180px; margin: 0 auto; padding: 28px 22px 56px; }
 
+    /* COMPACT DUE-REVIEW ALERT STRIP (Top of Hub Shell) */
+    .due-alert-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 9px 14px;
+      margin-bottom: 16px;
+      border-radius: 10px;
+      background: var(--accent-amber-bg);
+      border: 1px solid rgba(180, 83, 9, 0.28);
+      border-left: 3.5px solid var(--accent-amber);
+      font-size: 12.8px;
+      line-height: 1.4;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+    .due-alert-bar.is-critical {
+      background: var(--accent-red-bg);
+      border-color: rgba(185, 28, 28, 0.28);
+      border-left-color: var(--accent-red);
+    }
+    html.dark .due-alert-bar,
+    body.dark .due-alert-bar {
+      border-color: rgba(245, 158, 11, 0.34);
+    }
+    html.dark .due-alert-bar.is-critical,
+    body.dark .due-alert-bar.is-critical {
+      border-color: rgba(248, 113, 113, 0.36);
+    }
+    .due-alert-bar[hidden] { display: none; }
+    .due-alert-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      min-width: 0;
+      flex: 1;
+    }
+    .due-alert-icon {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      color: var(--accent-amber);
+      stroke-width: 2;
+    }
+    .due-alert-bar.is-critical .due-alert-icon { color: var(--accent-red); }
+    .due-alert-label {
+      font-weight: 700;
+      color: var(--accent-amber);
+    }
+    .due-alert-bar.is-critical .due-alert-label { color: var(--accent-red); }
+    .due-alert-courses {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .due-course-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 11.8px;
+      font-weight: 700;
+      text-decoration: none;
+      font-variant-numeric: tabular-nums;
+      transition: border-color 140ms ease, transform 140ms ease;
+    }
+    .due-course-pill:hover {
+      border-color: var(--pill-color, var(--accent-amber));
+      transform: translateY(-1px);
+    }
+    .due-course-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--pill-color, var(--accent-amber));
+      flex-shrink: 0;
+    }
+    .due-course-cnt {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .due-alert-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      color: var(--accent-amber);
+      background: var(--surface);
+      border: 1px solid rgba(180, 83, 9, 0.28);
+      transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+    }
+    .due-alert-bar.is-critical .due-alert-cta {
+      color: var(--accent-red);
+      border-color: rgba(185, 28, 28, 0.28);
+    }
+    .due-alert-cta:hover {
+      background: var(--surface-alt);
+      transform: translateY(-1px);
+    }
+
     /* COMPACT HUB HEADER STRIP */
     .hub-head {
       display: flex;
@@ -1369,6 +1484,22 @@
   </header>
 
   <main class="container">
+    <div class="due-alert-bar" id="srsDueAlertBar" role="status" aria-live="polite" hidden>
+      <div class="due-alert-left">
+        <svg class="ui-icon due-alert-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <span class="due-alert-label" id="srsDueAlertTitle">Tekrar zamanı geldi — tekrar etmen gerekiyor:</span>
+        <span class="due-alert-courses" id="srsDueAlertCourses"></span>
+      </div>
+      <a class="due-alert-cta" id="srsDueAlertCta" href="srs/index.html">
+        <span>Tekrara Başla</span>
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </a>
+    </div>
+
     <div class="hub-head">
       <div>
         <h1>Ders Portalları</h1>
@@ -3063,9 +3194,10 @@
           }
         });
 
-        var dueCount = topics.filter(function (t) {
+        var dueTopics = topics.filter(function (t) {
           return (t.nextReviewAt && t.nextReviewAt <= todayIso) || t.isErrorLogItem;
-        }).length;
+        });
+        var dueCount = dueTopics.length;
         var errorCount = topics.filter(function (t) { return !!t.isErrorLogItem; }).length;
 
         var weights = E.calculateDynamicWeights(courses, todayIso, {
@@ -3078,6 +3210,69 @@
           dayNormalCapacity: plannerInfo.dayNormalCapacity,
           preservedByDay: plannerInfo.preservedByDay
         });
+
+        // Compact top due-review alert strip right after Welcome screen
+        var alertBar = document.getElementById('srsDueAlertBar');
+        var alertTitle = document.getElementById('srsDueAlertTitle');
+        var alertCourses = document.getElementById('srsDueAlertCourses');
+        var alertCta = document.getElementById('srsDueAlertCta');
+        if (alertBar && alertTitle && alertCourses) {
+          var weightById = {};
+          weights.courses.forEach(function (w) { weightById[w.courseId] = w; });
+
+          var dueByCourse = {};
+          var totalOverdue = 0;
+          dueTopics.forEach(function (t) {
+            if (!t || !t.courseId) return;
+            if (!dueByCourse[t.courseId]) {
+              dueByCourse[t.courseId] = { courseId: t.courseId, count: 0, errors: 0, overdue: 0 };
+            }
+            dueByCourse[t.courseId].count += 1;
+            if (t.isErrorLogItem) dueByCourse[t.courseId].errors += 1;
+            if (t.nextReviewAt && t.nextReviewAt < todayIso) {
+              dueByCourse[t.courseId].overdue += 1;
+              totalOverdue += 1;
+            }
+          });
+
+          var dueCourseList = Object.keys(dueByCourse).map(function (cid) {
+            return dueByCourse[cid];
+          }).sort(function (a, b) {
+            if ((b.errors > 0 ? 1 : 0) !== (a.errors > 0 ? 1 : 0)) return (b.errors > 0 ? 1 : 0) - (a.errors > 0 ? 1 : 0);
+            var wa = (weightById[a.courseId] && weightById[a.courseId].weightPercent) || 0;
+            var wb = (weightById[b.courseId] && weightById[b.courseId].weightPercent) || 0;
+            return wb - wa || b.count - a.count;
+          });
+
+          if (!dueCourseList.length) {
+            alertBar.hidden = true;
+          } else {
+            alertBar.hidden = false;
+            alertBar.classList.toggle('is-critical', errorCount > 0 || totalOverdue > 0);
+            if (dueCourseList.length === 1) {
+              var onlyMeta = catalogById[dueCourseList[0].courseId] || { shortName: dueCourseList[0].courseId };
+              alertTitle.textContent = onlyMeta.shortName + ' tekrar zamanı geldi — tekrar etmen gerekiyor:';
+              if (alertCta) alertCta.href = 'srs/index.html?course=' + encodeURIComponent(dueCourseList[0].courseId);
+            } else {
+              alertTitle.textContent = 'Tekrar zamanı geldi — tekrar etmen gerekiyor:';
+              if (alertCta) alertCta.href = 'srs/index.html';
+            }
+
+            alertCourses.innerHTML = dueCourseList.map(function (item) {
+              var meta = catalogById[item.courseId] || { shortName: item.courseId, color: '#D97706' };
+              var tipParts = [item.count + ' tekrar konusu'];
+              if (item.errors > 0) tipParts.push(item.errors + ' Kırmızı Alarm');
+              if (item.overdue > 0) tipParts.push(item.overdue + ' gecikmiş');
+              return (
+                '<a class="due-course-pill" href="srs/index.html?course=' + encodeURIComponent(item.courseId) + '" style="--pill-color:' + (meta.color || '#D97706') + '" title="' + esc(meta.shortName + ': ' + tipParts.join(' · ')) + '">' +
+                  '<span class="due-course-dot" aria-hidden="true"></span>' +
+                  '<span>' + esc(meta.shortName) + '</span>' +
+                  '<span class="due-course-cnt">' + item.count + '</span>' +
+                '</a>'
+              );
+            }).join('');
+          }
+        }
 
         var diffCount = 0;
         weights.courses.forEach(function (w) {
