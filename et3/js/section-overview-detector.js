@@ -185,7 +185,7 @@ window.SECTIONS['sec-et3-overview'] = String.raw`
     <div class="card" style="margin:0;padding:14px">
       <div class="badge" style="margin-bottom:6px">V09 F.16–45 • Lab 9</div>
       <h4 style="margin-top:0">V09: Hilbert, Analitik Sinyal &amp; STFT</h4>
-      <p style="font-size:12.8px">\(\varepsilon(t)\), İntegrasyon, \(\operatorname{sgn}\), Hilbert \(s_+(t)\), Allpass, Tab. 3.4, STFT/Gabor ve <strong>Lab 9</strong>.</p>
+      <p style="font-size:12.8px">\(\varepsilon(t)\), İntegrasyon, \(\operatorname{sgn}\), Hilbert \(s_+(t)\), Allpass, Tab. 3.4 (4 Temel Sinyal Ayrışımı), STFT/Gabor ve <strong>Lab 9</strong>.</p>
       <button class="btn primary" type="button" onclick="goSec('sec-et3-v09-hilbert-stft')">Modüle Git →</button>
     </div>
 

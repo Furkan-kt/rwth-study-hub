@@ -85,8 +85,8 @@ window.HM3_WATCHLIST_DATA = (function () {
         v('k1-10', 2, 'Rotation eines Vektorfeldes + Beispiel', 'MathePeter', 'DE', 'Vektoranalysis #2', 'https://www.youtube.com/watch?v=NaZ94sMnHjs'),
         v('k1-11', 2, 'Divergenz eines Vektorfeldes + Beispiel', 'MathePeter', 'DE', 'Vektoranalysis #3', 'https://www.youtube.com/watch?v=qJXapyksSB8'),
         // Seviye 3
-        v('k1-12', 3, 'Beweis: Gradientenfelder sind wirbelfrei, rot(grad(f)) = 0', 'MathePeter', 'DE', 'Vektoranalysis #4', 'https://www.youtube.com/watch?v=wTqx3F0m16Y', 'Skript Lemma 1.22 ispatı.'),
-        v('k1-13', 3, 'Beweis: Wirbelfelder sind quellfrei, div(rot(v)) = 0', 'MathePeter', 'DE', 'Vektoranalysis #5', 'https://www.youtube.com/watch?v=LZJurSnHgzY', 'Skript Lemma 1.23 ispatı.'),
+        v('k1-12', 3, 'Beweis: Gradientenfelder sind wirbelfrei, rot(grad(f)) = 0', 'MathePeter', 'DE', 'Vektoranalysis #4', 'https://www.youtube.com/watch?v=wTqx3F0m16Y', 'Skript Lemma 1.22 — her C² gradient alanı rotasyonsuzdur: rot(∇φ) = 0 — ispatı.'),
+        v('k1-13', 3, 'Beweis: Wirbelfelder sind quellfrei, div(rot(v)) = 0', 'MathePeter', 'DE', 'Vektoranalysis #5', 'https://www.youtube.com/watch?v=LZJurSnHgzY', 'Skript Lemma 1.23 — div(rot E) = 0 ve rot(rot E) = ∇(div E) − ΔE — ispatı.'),
         v('k1-14', 3, 'Potentialfunktion, Skalarpotential, Gradientenfeld — Übersicht', 'MathePeter', 'DE', 'Vektoranalysis #6', 'https://www.youtube.com/watch?v=tb3KSeF0WrQ'),
         v('k1-15', 3, 'Potential berechnen — Ansatzmethode', 'MathePeter', 'DE', 'Vektoranalysis #7', 'https://www.youtube.com/watch?v=aM4ktp8yO-s'),
         v('k1-16', 3, 'Potential berechnen — Kurvenintegralmethode', 'MathePeter', 'DE', 'Vektoranalysis #8', 'https://www.youtube.com/watch?v=gtIbpqMg-Ks'),
@@ -173,22 +173,22 @@ window.HM3_WATCHLIST_DATA = (function () {
         v('k3-08', 2, 'Feynman\'s Technique of Integration', 'blackpenredpen', 'EN', 'Feynman #1', 'https://www.youtube.com/watch?v=YO38MCdj-GM', 'Parametreye göre türev alma pratiği.'),
         v('k3-09', 2, 'Integral of sin(x)/x from 0 to inf by Feynman\'s Technique', 'blackpenredpen', 'EN', 'Feynman #2', 'https://www.youtube.com/watch?v=s1zhYD4x6mY', 'Genelleştirilmiş parametre integrali örneği.'),
         v('k3-10', 2, 'Sınırları Verilmiş Çift Katlı İntegralleri Hesaplama', 'BUders', 'TR', '51’lik Liste #24', 'https://www.youtube.com/watch?v=G2TqwCO_Q2U'),
-        v('k3-11', 2, 'Çift Katlı İntegralde İntegral Alma Sırasını Değiştirme', 'BUders', 'TR', '51’lik Liste #25', 'https://www.youtube.com/watch?v=t1zi6vFd0p8', 'Fubini ile sıra değiştirme (Bsp. 3.10 mantığı).'),
+        v('k3-11', 2, 'Çift Katlı İntegralde İntegral Alma Sırasını Değiştirme', 'BUders', 'TR', '51’lik Liste #25', 'https://www.youtube.com/watch?v=t1zi6vFd0p8', 'Fubini ile sıra değiştirme (Bsp. 3.10 — ∫₀^{2π}∫₀^{2π} x cos(xy) dx dy örneğinde Fubini ile önce y\'ye göre integre etme — mantığı).'),
         v('k3-12', 2, 'Çift Katlı İntegral Yardımıyla Alan Hesaplama', 'BUders', 'TR', '51’lik Liste #39', 'https://www.youtube.com/watch?v=6RHaY_OaE5c'),
         v('k3-13', 2, 'Sınırları Verilmiş Üç Katlı İntegralleri Hesaplama', 'BUders', 'TR', '51’lik Liste #44', 'https://www.youtube.com/watch?v=8aGTGtpqrmE'),
         v('k3-14', 2, 'Üç Katlı İntegralde Sınır Belirleme', 'BUders', 'TR', '51’lik Liste #46', 'https://www.youtube.com/watch?v=NKprMVm1sRI', '3B Normalbereich kurma.'),
         v('k3-15', 2, 'PRÜFUNG Gebietsintegral mit zwei Variablen: Doppelintegral cos(x+y)', 'MathePeter', 'DE', 'Mehrdim. Int. #7', 'https://www.youtube.com/watch?v=bfL0kO6zcck'),
         // Seviye 3
-        v('k3-16', 3, 'The Leibniz rule for integrals: The Derivation', 'Flammable Maths', 'EN', 'Tekil Video · 17 dk', 'https://www.youtube.com/watch?v=wkh1Y7R1sOw', 'Skript Satz 3.3 tam türetimi.'),
+        v('k3-16', 3, 'The Leibniz rule for integrals: The Derivation', 'Flammable Maths', 'EN', 'Tekil Video · 17 dk', 'https://www.youtube.com/watch?v=wkh1Y7R1sOw', 'Skript Satz 3.3 — Leibniz kuralı: d/dy ∫_{α(y)}^{β(y)} f(x,y) dx = ∫ ∂_y f dx + f(β(y),y)β′(y) − f(α(y),y)α′(y) — tam türetimi.'),
         v('k3-17', 3, 'The Dirichlet Integral is destroyed by Feynman\'s Trick', 'Trefor Bazett', 'EN', 'Tekil Video · 8 dk', 'https://www.youtube.com/watch?v=ZZccxuOpb4k'),
-        v('k3-18', 3, 'The integral that breaks Feynman\'s trick', 'Michael Penn', 'EN', 'Tekil Video · 11 dk', 'https://www.youtube.com/watch?v=fOfNSxl_AUQ', 'Majorantenkriterium olmadan neden türev alınamaz? (Skript Bsp. 3.4).'),
+        v('k3-18', 3, 'The integral that breaks Feynman\'s trick', 'Michael Penn', 'EN', 'Tekil Video · 11 dk', 'https://www.youtube.com/watch?v=fOfNSxl_AUQ', 'Majorantenkriterium olmadan neden türev alınamaz? (Skript Bsp. 3.4 — Dirichlet integrali karşı-örneği: ∫₀^∞ (sin(tx)/t) dt = (π/2)sgn(x) (x=0\'da süreksiz)).'),
         v('k3-19', 3, 'Multidimensional Integration 3 | Fubini\'s Theorem', 'Bright Side of Maths', 'EN', 'Multidim. Int. #3', 'https://www.youtube.com/watch?v=enVTN9kIuE4'),
         v('k3-20', 3, 'Multidimensional Integration 4 | Fubini\'s Theorem in Action', 'Bright Side of Maths', 'EN', 'Multidim. Int. #4', 'https://www.youtube.com/watch?v=mUrJgqmTFds'),
         v('k3-21', 3, 'Multidimensional Integration 12 | Differentiation Under The Integral Sign', 'Bright Side of Maths', 'EN', 'Multidim. Int. #12', 'https://www.youtube.com/watch?v=wVHf7eZfUl0', 'Majorantenkriterium teorik ispatı.'),
         v('k3-22', 3, 'Gaußsches Fehlerintegral: Integral e^(-t²/2) von -∞ bis +∞', 'MathePeter', 'DE', 'Mehrdim. Int. #6', 'https://www.youtube.com/watch?v=Ge5IWPttZ08', 'Übungsblatt 5 Gauß integrali ile birebir.'),
         v('k3-23', 3, 'KLAUSUR Doppelintegral lösen: x·e^(x·y) über [0,a]×[0,b]', 'MathePeter', 'DE', 'Mehrdim. Int. #8', 'https://www.youtube.com/watch?v=FhEGl5JrgsM'),
         v('k3-24', 3, 'Volumenintegral Grenzen bestimmen + Polarkoordinaten', 'MathePeter', 'DE', 'Mehrdim. Int. #9', 'https://www.youtube.com/watch?v=lHmjB1rt5I0'),
-        v('k3-25', 3, 'Zylinder durchstößt Kugel — Volumen berechnen', 'MathePeter', 'DE', 'Mehrdim. Int. #10', 'https://www.youtube.com/watch?v=5DkgebXzF-M', 'Skript Bsp. 3.22 tarzı 3B kesişim hacmi.')
+        v('k3-25', 3, 'Zylinder durchstößt Kugel — Volumen berechnen', 'MathePeter', 'DE', 'Mehrdim. Int. #10', 'https://www.youtube.com/watch?v=5DkgebXzF-M', 'Skript Bsp. 3.22 — iki birim silindirin 1. oktanttaki kesişimi (0≤x≤1, 0≤y,z≤√(1−x²)) üzerinde 3B integral — tarzı 3B kesişim hacmi.')
       ]
     },
 
@@ -212,7 +212,7 @@ window.HM3_WATCHLIST_DATA = (function () {
         v('k4-01', 1, 'Green Teoremi (Green\'s Theorem)', 'BUders', 'TR', '51’lik Liste #8', 'https://www.youtube.com/watch?v=lGgv2TJAv5A', 'RWTH Skript’te Satz 4.3 (2B Stokes).'),
         v('k4-02', 1, 'Integralsatz von Green Einfach erklärt | Herleitung + Beispiel', 'MathePeter', 'DE', 'Integralsätze #6', 'https://www.youtube.com/watch?v=krzWPY9cy7o'),
         // Seviye 2
-        v('k4-03', 2, 'Green Teoremi ile Alan Hesaplama (Area with Green\'s Theorem)', 'BUders', 'TR', '51’lik Liste #9', 'https://www.youtube.com/watch?v=31Ka3z1qR00', 'Skript Bsp. 4.8 Planimeter alan formülü (1/2 çarpanına dikkat!).'),
+        v('k4-03', 2, 'Green Teoremi ile Alan Hesaplama (Area with Green\'s Theorem)', 'BUders', 'TR', '51’lik Liste #9', 'https://www.youtube.com/watch?v=31Ka3z1qR00', 'Skript Bsp. 4.8 — Planimeter alan formülü: |D| = ½∮_{∂D}(x dy − y dx) = ∮ x dy = −∮ y dx — Planimeter alan formülü (1/2 çarpanına dikkat!).'),
         v('k4-04', 2, 'Curl, Circulation, and Green\'s Theorem', 'Trefor Bazett', 'EN', 'Vector Calc #18', 'https://www.youtube.com/watch?v=JB99RbQAilI'),
         v('k4-05', 2, 'Divergence, Flux, and Green\'s Theorem (2D Gauß)', 'Trefor Bazett', 'EN', 'Vector Calc #19', 'https://www.youtube.com/watch?v=GsjJs71SBec', 'Skript Satz 4.7 (2B Gauß / Diverjans).'),
         // Seviye 3
@@ -357,12 +357,12 @@ window.HM3_WATCHLIST_DATA = (function () {
         v('k7-18', 2, 'Fonksiyon Serilerinde Noktasal Yakınsaklık Örnek Soru-4', 'BUders', 'TR', 'Düzgün Yak. #20', 'https://www.youtube.com/watch?v=USa_Ghr4j3Q'),
         v('k7-19', 2, 'Fonksiyon Serilerinde Noktasal Yakınsaklık Örnek Soru-5', 'BUders', 'TR', 'Düzgün Yak. #21', 'https://www.youtube.com/watch?v=2-WzGhacXc8'),
         // Seviye 3
-        v('k7-20', 3, 'Düzgün Yakınsak Fonksiyon Dizilerinde Limit ile İntegralin Yer Değişimi', 'BUders', 'TR', 'Düzgün Yak. #13', 'https://www.youtube.com/watch?v=zxVKicGlGtU', 'Skript Satz 7.6.'),
+        v('k7-20', 3, 'Düzgün Yakınsak Fonksiyon Dizilerinde Limit ile İntegralin Yer Değişimi', 'BUders', 'TR', 'Düzgün Yak. #13', 'https://www.youtube.com/watch?v=zxVKicGlGtU', 'Skript Satz 7.6 — limit–integral takası: [a,b]\'de fₙ → f düzgün yakınsaksa lim ∫_a^b fₙ dx = ∫_a^b f dx.'),
         v('k7-21', 3, 'Düzgün Yakınsak Fonksiyon Dizilerinde Limit ile Türevin Yer Değişimi', 'BUders', 'TR', 'Düzgün Yak. #14', 'https://www.youtube.com/watch?v=GvaCu-PnyKw', 'Skript Satz 7.8 — f_n\' düzgün yakınsaklık şartı!'),
         v('k7-22', 3, 'Fonksiyon Serilerinde Düzgün Yakınsaklık Kontrol Yöntemleri', 'BUders', 'TR', 'Düzgün Yak. #22', 'https://www.youtube.com/watch?v=qUXRvFk5fKM'),
         v('k7-23', 3, 'Supremum Testi ile Düzgün Yakınsaklık Kontrolü', 'BUders', 'TR', 'Düzgün Yak. #23', 'https://www.youtube.com/watch?v=MwuO009BXJI'),
         v('k7-24', 3, 'Süreklilik Testi ile Düzgün Yakınsaklık Kontrolü', 'BUders', 'TR', 'Düzgün Yak. #24', 'https://www.youtube.com/watch?v=b2WorUUu8Lc'),
-        v('k7-25', 3, 'Weierstrass M-Testi (Uniform Convergence)', 'BUders', 'TR', 'Düzgün Yak. #25', 'https://www.youtube.com/watch?v=jrHii0BlMp4', 'Skript Satz 7.9.'),
+        v('k7-25', 3, 'Weierstrass M-Testi (Uniform Convergence)', 'BUders', 'TR', 'Düzgün Yak. #25', 'https://www.youtube.com/watch?v=jrHii0BlMp4', 'Skript Satz 7.9 — Weierstraß M-Testi: |gₖ(x)| ≤ Mₖ ve ∑Mₖ < ∞ ⇒ ∑gₖ(x) düzgün yakınsar.'),
         v('k7-26', 3, 'Basel Serisi (π²/6 Köprüsü)', 'BUders', 'TR', 'Düzgün Yak. #26', 'https://www.youtube.com/watch?v=-qAaTT458Cg'),
         v('k7-27', 3, 'Real Analysis 24 | Pointwise Convergence', 'Bright Side of Maths', 'EN', 'Real Analysis #24', 'https://www.youtube.com/watch?v=Kq_KZpljeXo'),
         v('k7-28', 3, 'Real Analysis 25 | Uniform Convergence', 'Bright Side of Maths', 'EN', 'Real Analysis #25', 'https://www.youtube.com/watch?v=O2HKxNcom7g'),
@@ -447,12 +447,12 @@ window.HM3_WATCHLIST_DATA = (function () {
         v('k9-05', 1, 'Laplace Wahrscheinlichkeit SUPER EINFACH!', 'MathePeter', 'DE', 'Stochastik #44', 'https://www.youtube.com/watch?v=464CtKy1XhQ'),
         v('k9-06', 1, 'Stochastische Unabhängigkeit (mit / ohne Zurücklegen)', 'MathePeter', 'DE', 'Stochastik #46', 'https://www.youtube.com/watch?v=TmJXfgqVZ74'),
         v('k9-07', 1, 'Bedingte Wahrscheinlichkeit | Venn- & Baumdiagramm', 'MathePeter', 'DE', 'Stochastik #47', 'https://www.youtube.com/watch?v=sgd6lVrG7Wk'),
-        v('k9-08', 1, 'Satz der totalen Wahrscheinlichkeit (GTW)', 'MathePeter', 'DE', 'Stochastik #48', 'https://www.youtube.com/watch?v=gyYarap5pUw', 'Skript Satz 9.14.'),
+        v('k9-08', 1, 'Satz der totalen Wahrscheinlichkeit (GTW)', 'MathePeter', 'DE', 'Stochastik #48', 'https://www.youtube.com/watch?v=gyYarap5pUw', 'Skript Satz 9.14: Toplam Olasılık P(B)=∑P(B|Aᵢ)P(Aᵢ) & Bayes Formülü P(Aₖ|B)=P(B|Aₖ)P(Aₖ)/P(B).'),
         v('k9-09', 1, 'Satz von Bayes | Herleitung + Beispiel', 'MathePeter', 'DE', 'Stochastik #49', 'https://www.youtube.com/watch?v=m24LhKjJoYk'),
         // Seviye 2
         v('k9-10', 2, 'Variation ohne Wiederholung — Übersicht + Beispiele', 'MathePeter', 'DE', 'Stochastik #15', 'https://www.youtube.com/watch?v=Lp9Ah2SYCMg', 'Urnenmodell (i)/(ii).'),
         v('k9-11', 2, 'Kombination mit Wiederholung — Reihenfolge egal (Gummibärchen)', 'MathePeter', 'DE', 'Stochastik #22', 'https://www.youtube.com/watch?v=zAwgMk3yPZg', 'Urnenmodell (iv): C(n+k-1, k) tuzağı!'),
-        v('k9-12', 2, 'Kombination ohne Wiederholung — Lotto 6 aus 49', 'MathePeter', 'DE', 'Stochastik #27', 'https://www.youtube.com/watch?v=ErMpChR7QNU', 'Urnenmodell (iii) & Bsp. 9.6.'),
+        v('k9-12', 2, 'Kombination ohne Wiederholung — Lotto 6 aus 49', 'MathePeter', 'DE', 'Stochastik #27', 'https://www.youtube.com/watch?v=ErMpChR7QNU', 'Urnenmodell (iii) & Bsp. 9.6 — sayısal loto (6 aus 49): |Ω| = C(49,6) (sırasız, geri koymasız).'),
         v('k9-13', 2, 'Permutation mit Wiederholung — Übersicht + Beispiele', 'MathePeter', 'DE', 'Stochastik #35', 'https://www.youtube.com/watch?v=B-tN5MznkK4'),
         v('k9-14', 2, 'Permutation ohne Wiederholung — Übersicht + Beispiele', 'MathePeter', 'DE', 'Stochastik #41', 'https://www.youtube.com/watch?v=XfQozyCmwik'),
         v('k9-15', 2, 'Binomialverteilung | Verteilung erkennen & Wahrscheinlichkeitsfunktion', 'MathePeter', 'DE', 'Stochastik #50', 'https://www.youtube.com/watch?v=oWU6rtQ8I0I'),
@@ -464,12 +464,12 @@ window.HM3_WATCHLIST_DATA = (function () {
         // Seviye 3
         v('k9-21', 3, 'Lecture 9: Expectation, Indicator Random Variables, Linearity', 'Harvard Stat 110', 'EN', 'Stat 110 #9', 'https://www.youtube.com/watch?v=LX2q356N2rU', 'Kap. 9.4 Beklenen değer E(X) & doğrusallık.'),
         v('k9-22', 3, 'Lecture 10: Expectation Continued (Variance & Properties)', 'Harvard Stat 110', 'EN', 'Stat 110 #10', 'https://www.youtube.com/watch?v=P1fSFvhPf7Q', 'Varyans & Verschiebungssatz.'),
-        v('k9-23', 3, 'Lecture 13: Normal Distribution', 'Harvard Stat 110', 'EN', 'Stat 110 #13', 'https://www.youtube.com/watch?v=72QjzHnYvL0', 'Skript Bsp. 9.27, 9.29, 9.34.'),
-        v('k9-24', 3, 'Lecture 14: Location, Scale, and LOTUS (E[g(X)])', 'Harvard Stat 110', 'EN', 'Stat 110 #14', 'https://www.youtube.com/watch?v=9vp1Ll2NpRw', 'Skript Satz 9.31.'),
+        v('k9-23', 3, 'Lecture 13: Normal Distribution', 'Harvard Stat 110', 'EN', 'Stat 110 #13', 'https://www.youtube.com/watch?v=72QjzHnYvL0', 'Skript Bsp. 9.27 — Normal dağılım N(μ,σ²): f_X(x) = (1/(σ√(2π))) exp(−(x−μ)²/(2σ²)), 9.29, 9.34.'),
+        v('k9-24', 3, 'Lecture 14: Location, Scale, and LOTUS (E[g(X)])', 'Harvard Stat 110', 'EN', 'Stat 110 #14', 'https://www.youtube.com/watch?v=9vp1Ll2NpRw', 'Skript Satz 9.31 — fonksiyonun beklenen değeri: E(g(X)) = ∫ g(x)f_X(x) dx (kesiklide ∑ g(xᵢ)p_X(xᵢ)).'),
         v('k9-25', 3, 'Lecture 19: Joint, Conditional, and Marginal Distributions', 'Harvard Stat 110', 'EN', 'Stat 110 #19', 'https://www.youtube.com/watch?v=J70dP_AECzQ', 'Kap. 9.5 ortak ve kenar yoğunlukları.'),
         v('k9-26', 3, 'Lecture 21: Covariance and Correlation', 'Harvard Stat 110', 'EN', 'Stat 110 #21', 'https://www.youtube.com/watch?v=IujCYxtpszU', 'Cov(X,Y) ve korelasyonsuz ≠ bağımsız ayrımı.'),
-        v('k9-27', 3, 'Lecture 28: Inequalities (Markov & Chebyshev / Tschebyschew)', 'Harvard Stat 110', 'EN', 'Stat 110 #28', 'https://www.youtube.com/watch?v=UtXK_EQ3Pow', 'Skript Satz 9.37 Tschebyschew-Ungleichung.'),
-        v('k9-28', 3, 'Lecture 30: Chi-Square, Student-t, Multivariate (2D) Normal', 'Harvard Stat 110', 'EN', 'Stat 110 #30', 'https://www.youtube.com/watch?v=MF-XSJOsGqw', 'Skript Bsp. 9.47–9.48 2B Normal dağılım.')
+        v('k9-27', 3, 'Lecture 28: Inequalities (Markov & Chebyshev / Tschebyschew)', 'Harvard Stat 110', 'EN', 'Stat 110 #28', 'https://www.youtube.com/watch?v=UtXK_EQ3Pow', 'Skript Satz 9.37 — Çebişev eşitsizliği: P(|X − μ| ≥ λ) ≤ σ²/λ² — Tschebyschew-Ungleichung.'),
+        v('k9-28', 3, 'Lecture 30: Chi-Square, Student-t, Multivariate (2D) Normal', 'Harvard Stat 110', 'EN', 'Stat 110 #30', 'https://www.youtube.com/watch?v=MF-XSJOsGqw', 'Skript Bsp. 9.47–9.48 — Bağımsız 2B Normal & 2B Normal (ρ) — 2B Normal dağılım.')
       ]
     },
 

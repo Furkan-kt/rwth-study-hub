@@ -199,7 +199,7 @@ window.SECTIONS['sec-et3-v09-hilbert-stft'] = String.raw`
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">4. Zaman Alanında Hilbert, Analytisches Signal \(s_+(t)\), Allpass &amp; Tab. 3.4</div>
+      <div class="card-title">4. Zaman Alanında Hilbert, Analytisches Signal \(s_+(t)\), Allpass &amp; Tab. 3.4 (4 Temel Sinyal Ayrışımı)</div>
     </div>
     <span class="slide-badge">V09 F.29–37 • (3.106)–(3.112)</span>
   </div>

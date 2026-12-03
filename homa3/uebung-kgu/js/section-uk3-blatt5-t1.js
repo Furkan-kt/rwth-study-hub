@@ -53,7 +53,7 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
       <tbody>
         <tr><td>\(\mathbf{F}=(F_1,F_2,F_3)^\top\)</td><td>Divergenzfreies Vektorfeld</td><td>Kaynaksız vektör alanı (\(\operatorname{div}\mathbf{F}=0\))</td><td>Hedef alan (\(\operatorname{rot}\mathbf{A}=\mathbf{F}\))</td></tr>
         <tr><td>\(\mathbf{A}=(A_1,0,A_3)^\top\)</td><td>Vektorpotential (Eichwahl \(A_2\equiv 0\))</td><td>2. bileşeni sıfırlanmış vektör potansiyel</td><td>İntegralle kurulan çözüm</td></tr>
-        <tr><td>\(y_0\)</td><td>Endliche untere Grenze</td><td>Sonlu alt sınır (\(\mathbf{F}=0\) for \(t\le y_0\))</td><td>Satz 3.1'in uygulanmasını garantiler</td></tr>
+        <tr><td>\(y_0\)</td><td>Endliche untere Grenze</td><td>Sonlu alt sınır (\(\mathbf{F}=0\) for \(t\le y_0\))</td><td>Satz 3.1'in (sonlu aralıkta parametre integrali: sürekli \(f\) için \(F(\mathbf{x}) = \int_a^b f(\mathbf{x},t)\,dt\) süreklidir ve \(\partial_{x_k} F = \int_a^b \partial_{x_k} f(\mathbf{x},t)\,dt\)) uygulanmasını garantiler</td></tr>
       </tbody>
     </table>
   </div>
@@ -62,7 +62,7 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
     <div class="step-item" data-step-title="1. Adım (a-i): Kompakt Destek Sayesinde Sonlu Alt Sınır y₀">
       \(\mathbf{F}\) sınırlı bir \(B_R(\mathbf{0})\) küresinin dışında tamamen sıfır olduğundan, her \((x,y,z)\) için \(y_0 < \min(y, -R)\) sabit bir sayı seçtiğimizde tüm \(t \le y_0\) değerlerinde \(\mathbf{F}(x,t,z) = \mathbf{0}\) olur! Dolayısıyla has olmayan integral aslında <strong>sonlu aralıklı normal bir parametre integraline</strong> dönüşür:
       \[ A_1(x,y,z) = -\int_{y_0}^y F_3(x,t,z)\,dt, \qquad A_2(x,y,z) = 0, \qquad A_3(x,y,z) = \int_{y_0}^y F_1(x,t,z)\,dt. \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sonlu \([y_0, y]\) aralığında \(\mathbf{F}\) pürüzsüz olduğu için Skript Satz 3.1 uyarınca \(x\) ve \(z\)'ye göre kısmi türevleri hiç ek Majorante aramadan doğrudan integral içine alabiliriz!</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sonlu \([y_0, y]\) aralığında \(\mathbf{F}\) pürüzsüz olduğu için Skript Satz 3.1 (sonlu aralıkta parametre integrali: sürekli \(f\) için \(F(\mathbf{x}) = \int_a^b f(\mathbf{x},t)\,dt\) süreklidir ve \(\partial_{x_k} F = \int_a^b \partial_{x_k} f(\mathbf{x},t)\,dt\)) uyarınca \(x\) ve \(z\)'ye göre kısmi türevleri hiç ek Majorante aramadan doğrudan integral içine alabiliriz!</div>
     </div>
 
     <div class="step-item" data-step-title="2. Adım (a-ii): 1. ve 3. Bileşenler (Hauptsatz / FTC)">
@@ -164,10 +164,10 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
   </div>
 
   <div class="stepper">
-    <div class="step-item" data-step-title="1. Adım (a): F'(t) ve G'(t) Hesabı (Satz 3.1)">
+    <div class="step-item" data-step-title="1. Adım (a): F'(t) ve G'(t) Hesabı (Satz 3.1 — sonlu aralıkta parametre integrali: F(x) = ∫_a^b f(x,t) dt sürekli ve ∂F/∂xₖ = ∫_a^b ∂f/∂xₖ dt)">
       • <strong>\(F'(t)\) (Zincir kuralı + Hauptsatz):</strong> İç fonksiyon \(h(t) = \int_0^t e^{-x^2}\,dx\) için \(h'(t) = e^{-t^2}\). Dolayısıyla \((h(t)^2)' = 2h(t)h'(t)\):
       \[ F'(t) = 2\left(\int_0^t e^{-x^2}\,dx\right)e^{-t^2} = 2e^{-t^2}\int_0^t e^{-x^2}\,dx. \]
-      • <strong>\(G'(t)\) (Sonlu \([0,1]\) üzerinde Satz 3.1):</strong> İntegrand \((t,s) \mapsto \frac{e^{-t^2(1+s^2)}}{1+s^2}\) pürüzsüz olduğundan türev integral içine alınır:
+      • <strong>\(G'(t)\) (Sonlu \([0,1]\) üzerinde Satz 3.1 — sonlu aralıkta parametre integrali: sürekli \(f\) için \(F(\mathbf{x}) = \int_a^b f(\mathbf{x},t)\,dt\) süreklidir ve \(\partial_{x_k} F = \int_a^b \partial_{x_k} f(\mathbf{x},t)\,dt\)):</strong> İntegrand \((t,s) \mapsto \frac{e^{-t^2(1+s^2)}}{1+s^2}\) pürüzsüz olduğundan türev integral içine alınır:
       \[ G'(t) = \int_0^1 \frac{\partial}{\partial t}\!\left(\frac{e^{-t^2(1+s^2)}}{1+s^2}\right)ds = \int_0^1 \frac{-2t\cancel{(1+s^2)}\,e^{-t^2(1+s^2)}}{\cancel{1+s^2}}\,ds = -2t\,e^{-t^2}\int_0^1 e^{-t^2 s^2}\,ds. \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Üstteki türevden gelen \((1+s^2)\) çarpanı tam olarak paydadaki \((1+s^2)\)'yi sadeleştirdi — \(G(t)\)'nin bu özel biçimde seçilmesinin bütün sırrı budur!</div>
     </div>
@@ -208,7 +208,7 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
   <div class="rezept-box">
     <div class="rezept-title">Çözüm Tarifi (Rezept) — İki İntegralin Toplamını Sabit Gösterme Numarası</div>
     <ol style="margin:6px 0 0 18px;line-height:1.65">
-      <li>\(F'(t)\) için zincir kuralı + FTC, \(G'(t)\) için sonlu aralıkta Satz 3.1 uygula.</li>
+      <li>\(F'(t)\) için zincir kuralı + FTC, \(G'(t)\) için sonlu aralıkta Satz 3.1 (sonlu aralıkta parametre integrali: sürekli \(f\) için \(F(\mathbf{x}) = \int_a^b f(\mathbf{x},t)\,dt\) süreklidir ve \(\partial_{x_k} F = \int_a^b \partial_{x_k} f(\mathbf{x},t)\,dt\)) uygula.</li>
       <li>\(G'(t)\)'de \(x = ts\) ölçeklemesiyle \(F'(t)+G'(t)=0\) olduğunu göster.</li>
       <li>\(t=0\) koyup sabiti bul; \(t\to\infty\) limitinde sandviç tahminiyle \(G(t)\to 0\) kanıtla!</li>
     </ol>
@@ -228,7 +228,7 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
     </div>
     <div class="hint-panel" data-hint-panel="1">(1) \(e^{-4x^2}\) çift fonksiyon: \(2\int_0^\infty e^{-4x^2}dx\) ve \(\alpha = 4\) koy!</div>
     <div class="hint-panel" data-hint-panel="2">(2) \(x^2 e^{-x^2} = x \cdot (x e^{-x^2})\) yaz; \(u = x\), \(v' = x e^{-x^2} \implies v = -\frac{1}{2}e^{-x^2}\).</div>
-    <div class="hint-panel" data-hint-panel="3">Alternatif (Satz 3.5): \(\frac{d}{d\alpha}\left(\frac{1}{2}\sqrt{\pi}\alpha^{-1/2}\right) = -\frac{\sqrt{\pi}}{4}\alpha^{-3/2} = -\int_0^\infty x^2 e^{-\alpha x^2}dx\) ve \(\alpha = 1\) koy!</div>
+    <div class="hint-panel" data-hint-panel="3">Alternatif (Satz 3.5 — Majorant kriteri: \(|f(\mathbf{x},t)| \le g(t)\) (ve türev için \(|\partial_{x_k} f| \le h(t)\)) sağlayan \(\mathbf{x}\)'ten bağımsız integrallenebilir üst sınır varsa süreklilik ve türev–integral takası geçerlidir): \(\frac{d}{d\alpha}\left(\frac{1}{2}\sqrt{\pi}\alpha^{-1/2}\right) = -\frac{\sqrt{\pi}}{4}\alpha^{-3/2} = -\int_0^\infty x^2 e^{-\alpha x^2}dx\) ve \(\alpha = 1\) koy!</div>
     <div class="hint-panel" data-hint-panel="sol">
       <strong>Adım adım çözüm:</strong><br>
       (1) \(\int_{-\infty}^\infty e^{-4x^2}\,dx = 2\cdot\frac{1}{2}\sqrt{\frac{\pi}{4}} = \mathbf{\frac{\sqrt{\pi}}{2}}\).<br>
@@ -251,7 +251,7 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
     <p><strong>DE · Orijinal Soru:</strong> \(s \ge 0\) için şu parametre integrali veriliyor:</p>
     \[ \Phi(s) = \int_0^{2\pi} \frac{1 + s\cos\theta}{1 + 2s\cos\theta + s^2}\,d\theta. \]
     <p><strong>(a)</strong> \(s \neq 1\) için \(\Phi(s)\)'yi, girdap alanı \(\mathbf{F}(x,y) = \dfrac{1}{x^2+y^2}(-y, x)^\top\)'nin uygun bir çember üzerindeki eğri integrali olarak yazınız ve integrali doğrudan hesaplamadan \(\Phi(s)\)'yi belirleyiniz. <em>(Hinweis: \(1 + 2s\cos\theta + s^2 = (s + \cos\theta)^2 + \sin^2\theta\).)</em><br>
-    <strong>(b)</strong> \(\Phi\)'nin \(s = 1\)'de süreksiz (<span class="de-term" data-tr="Süreksiz">unstetig</span>) olduğunu gösteriniz. Bu durum parametre integrallerinin sürekliliği teoremiyle (Satz 3.1) neden çelişmez?</p>
+    <strong>(b)</strong> \(\Phi\)'nin \(s = 1\)'de süreksiz (<span class="de-term" data-tr="Süreksiz">unstetig</span>) olduğunu gösteriniz. Bu durum parametre integrallerinin sürekliliği teoremiyle (Satz 3.1 — sonlu aralıkta parametre integrali: sürekli \(f\) için \(F(\mathbf{x}) = \int_a^b f(\mathbf{x},t)\,dt\) süreklidir ve \(\partial_{x_k} F = \int_a^b \partial_{x_k} f(\mathbf{x},t)\,dt\)) neden çelişmez?</p>
     <p style="margin-bottom:0"><button type="button" class="btn-mini" onclick="goHukSec('sec-huk-labs-quiz','lab-huk-param-gauss')">Lab 3'te \(\Phi(s)\) Sıçramasını Canlı Sürgüyle İzle →</button></p>
   </div>
 
@@ -292,14 +292,14 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Orijin artık çemberin dışında kaldığı için çemberi kapsayan basit bağlantılı \(U_+\) bölgesinde Poincaré Lemması doğrudan \(0\) sonucunu verdi.</div>
     </div>
 
-    <div class="step-item" data-step-title="4. Adım (b): s = 1 Değeri (Φ(1) = π) &amp; Neden Satz 3.1 İle Çelişmez?">
+    <div class="step-item" data-step-title="4. Adım (b): s = 1 Değeri (Φ(1) = π) &amp; Neden Satz 3.1 (sonlu aralıkta parametre integrali: F(x) = ∫_a^b f(x,t) dt sürekli ve ∂F/∂xₖ = ∫_a^b ∂f/∂xₖ dt) İle Çelişmez?">
       \(s = 1\) koyduğumuzda \(\theta \neq \pi\) için \(1 + \cos\theta \neq 0\) olduğundan sadeleşme olur:
       \[ \frac{1 + \cos\theta}{1 + 2\cos\theta + 1} = \frac{1 + \cos\theta}{2(1 + \cos\theta)} = \frac{1}{2} \quad (\theta \neq \pi). \]
       Tek bir nokta (\(\theta = \pi\)) Riemann integralini değiştirmez, dolayısıyla:
       \[ \Phi(1) = \int_0^{2\pi} \frac{1}{2}\,d\theta = \mathbf{\pi}! \qquad \Longrightarrow \qquad \Phi(s) = \begin{cases} 2\pi, & 0 \le s < 1, \\ \pi, & s = 1, \\ 0, & s > 1. \end{cases} \]
       Sol limit \(\lim_{s\to 1^-}\Phi(s) = 2\pi \neq \pi = \Phi(1) \neq 0 = \lim_{s\to 1^+}\Phi(s)\) \(\implies\) \(\Phi\) fonksiyonu \(s = 1\)'de <strong>süreksizdir</strong>!<br>
-      <strong>Satz 3.1 ile neden çelişmez?</strong> Satz 3.1, integrand \(g(s,\theta) = \frac{1+s\cos\theta}{1+2s\cos\theta+s^2}\) fonksiyonunun \(I \times [0, 2\pi]\) dikdörtgeninde <strong>her iki değişkende birlikte sürekli</strong> olmasını şart koşar! Oysa \((s,\theta) = (1,\pi)\) noktasında payda \((1-1)^2+0 = 0\) olup sıfırlanır (hatta \(\theta = \pi\) doğrusu boyunca \(g(s,\pi) = \frac{1-s}{(1-s)^2} = \frac{1}{1-s} \to \pm\infty\) patlar!). Teoremin ön koşulu bozulduğu için çelişki yoktur!
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Tek bir \(s=1\) diliminde integrand neredeyse her yerde sabit \(\frac{1}{2}\) gibi görünse de, 2 boyutlu \((s,\theta)\)-düzleminde \((1,\pi)\) noktasında sonsuza giden bir tekillik saklıdır — Satz 3.1'in neden ortak süreklilik istediğini en çarpıcı şekilde gördük!</div>
+      <strong>Satz 3.1 (sonlu aralıkta parametre integrali: sürekli \(f\) için \(F(\mathbf{x}) = \int_a^b f(\mathbf{x},t)\,dt\) süreklidir ve \(\partial_{x_k} F = \int_a^b \partial_{x_k} f(\mathbf{x},t)\,dt\)) ile neden çelişmez?</strong> Satz 3.1, integrand \(g(s,\theta) = \frac{1+s\cos\theta}{1+2s\cos\theta+s^2}\) fonksiyonunun \(I \times [0, 2\pi]\) dikdörtgeninde <strong>her iki değişkende birlikte sürekli</strong> olmasını şart koşar! Oysa \((s,\theta) = (1,\pi)\) noktasında payda \((1-1)^2+0 = 0\) olup sıfırlanır (hatta \(\theta = \pi\) doğrusu boyunca \(g(s,\pi) = \frac{1-s}{(1-s)^2} = \frac{1}{1-s} \to \pm\infty\) patlar!). Teoremin ön koşulu bozulduğu için çelişki yoktur!
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Tek bir \(s=1\) diliminde integrand neredeyse her yerde sabit \(\frac{1}{2}\) gibi görünse de, 2 boyutlu \((s,\theta)\)-düzleminde \((1,\pi)\) noktasında sonsuza giden bir tekillik saklıdır — Satz 3.1'in (sonlu aralıkta parametre integrali: sürekli \(f\) için \(F(\mathbf{x}) = \int_a^b f(\mathbf{x},t)\,dt\) süreklidir ve \(\partial_{x_k} F = \int_a^b \partial_{x_k} f(\mathbf{x},t)\,dt\)) neden ortak süreklilik istediğini en çarpıcı şekilde gördük!</div>
     </div>
   </div>
 
@@ -379,7 +379,7 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
 
     <div class="step-item" data-step-title="2. Adım (b): Majorante Kontrolü + Kısmi İntegrasyon İle I'(β) DGL'si">
       İntegrand \(h(\beta, x) = e^{-\alpha x^2}\cos(\beta x)\) için \(\partial_\beta h(\beta, x) = -x\,e^{-\alpha x^2}\sin(\beta x)\).<br>
-      • <strong>\(\beta\)'dan bağımsız integrallenebilir Majorante (Satz 3.5):</strong> Her \(\beta \in \mathbb{R}\) ve \(x \ge 0\) için \(|\partial_\beta h(\beta, x)| \le x\,e^{-\alpha x^2} =: g(x)\). İntegrali sonludur:
+      • <strong>\(\beta\)'dan bağımsız integrallenebilir Majorante (Satz 3.5 — Majorant kriteri: \(|f(\mathbf{x},t)| \le g(t)\) (ve türev için \(|\partial_{x_k} f| \le h(t)\)) sağlayan \(\mathbf{x}\)'ten bağımsız integrallenebilir üst sınır varsa süreklilik ve türev–integral takası geçerlidir):</strong> Her \(\beta \in \mathbb{R}\) ve \(x \ge 0\) için \(|\partial_\beta h(\beta, x)| \le x\,e^{-\alpha x^2} =: g(x)\). İntegrali sonludur:
       \[ \int_0^\infty x\,e^{-\alpha x^2}\,dx = \left[-\frac{1}{2\alpha}e^{-\alpha x^2}\right]_0^\infty = 0 - \left(-\frac{1}{2\alpha}\right) = \frac{1}{2\alpha} < \infty. \]
       • <strong>Türev + Kısmi İntegrasyon (IBP):</strong> \(u' = -x\,e^{-\alpha x^2} \implies u = \frac{1}{2\alpha}e^{-\alpha x^2}\), \(v = \sin(\beta x) \implies v' = \beta\cos(\beta x)\):
       \[ I'(\beta) = \int_0^\infty (-x\,e^{-\alpha x^2})\sin(\beta x)\,dx = \underbrace{\left[\frac{1}{2\alpha}e^{-\alpha x^2}\sin(\beta x)\right]_0^\infty}_{= \, 0 - 0 \, = \, 0} - \frac{\beta}{2\alpha}\int_0^\infty e^{-\alpha x^2}\cos(\beta x)\,dx = \mathbf{-\frac{\beta}{2\alpha}I(\beta)}. \]
@@ -403,7 +403,7 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
   <div class="rezept-box">
     <div class="rezept-title">Çözüm Tarifi (Rezept) — İntegrali DGL'ye Dönüştürme (Feynman Tekniği)</div>
     <ol style="margin:6px 0 0 18px;line-height:1.65">
-      <li>Has olmayan integralde önce parametre-bağımsız Majorante göster (Satz 3.5).</li>
+      <li>Has olmayan integralde önce parametre-bağımsız Majorante göster (Satz 3.5 — Majorant kriteri: \(|f(\mathbf{x},t)| \le g(t)\) (ve türev için \(|\partial_{x_k} f| \le h(t)\)) sağlayan \(\mathbf{x}\)'ten bağımsız integrallenebilir üst sınır varsa süreklilik ve türev–integral takası geçerlidir).</li>
       <li>Parametreye göre türev alıp kısmi integrasyonla \(I'(\beta) = a(\beta)I(\beta)\) adi diferansiyel denklemini elde et.</li>
       <li>Entegre edici çarpanla çöz ve \(\beta = 0\) başlangıç değerini yerine koy!</li>
     </ol>
@@ -489,7 +489,7 @@ window.HM3_UK_SECTIONS['sec-huk-b5'] = String.raw`
       Alanı iki parçaya ayıralım: \(\mathbf{F} = \mathbf{F}_{\text{rad}} + \mathbf{F}_{\text{vort}}\), burada \(\mathbf{F}_{\text{rad}}(\mathbf{x}) = \frac{\cos(r^2)}{r}\hat{\mathbf{e}}_r\) ve \(\mathbf{F}_{\text{vort}}(\mathbf{x}) = \frac{1}{r^2}(-y, x)^\top\).<br>
       Eğrinin başlangıç ve bitiş noktaları birim çember üzerindedir:
       \[ p_0 = \gamma(0) = \begin{pmatrix} 1 \\ 0 \end{pmatrix}, \qquad p_{26} = \gamma(26) = \begin{pmatrix} \cos\frac{52\pi}{27} \\ \sin\frac{52\pi}{27} \end{pmatrix} \quad \Longrightarrow \quad |p_0| = |p_{26}| = 1! \]
-      <strong>Satz 1.10</strong> gereği sürekli radyal alan \(\mathbf{F}_{\text{rad}}\) bir Gradientenfeld'dir: \(\phi_{\text{rad}}(\mathbf{x}) = \int_1^{|\mathbf{x}|} \frac{\cos(r^2)}{r}\,dr\) (\(\phi_{\text{rad}}\)'ın elemanter ilkeli olmasına HİÇ gerek yok!). 1. Hauptsatz:
+      <strong>Satz 1.10</strong> (radyal simetrik alan potansiyeli: \(\mathbf{F}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r \implies \varphi(\mathbf{x}) = \int f(r)\,dr + C\)) gereği sürekli radyal alan \(\mathbf{F}_{\text{rad}}\) bir Gradientenfeld'dir: \(\phi_{\text{rad}}(\mathbf{x}) = \int_1^{|\mathbf{x}|} \frac{\cos(r^2)}{r}\,dr\) (\(\phi_{\text{rad}}\)'ın elemanter ilkeli olmasına HİÇ gerek yok!). 1. Hauptsatz:
       \[ \int_\gamma \mathbf{F}_{\text{rad}}\cdot d\mathbf{x} = \phi_{\text{rad}}(|p_{26}|) - \phi_{\text{rad}}(|p_0|) = \phi_{\text{rad}}(1) - \phi_{\text{rad}}(1) = \mathbf{0}! \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> 26 ayrı doğru parçasında \(\cos(x^2+y^2)\) integrali almak imkânsızdır — sadece başlangıç ve bitiş yarıçaplarının eşit (\(=1\)) olması radyal kısmı 0 satırda sıfırladı!</div>
     </div>
@@ -951,10 +951,10 @@ window.HM3_UK_SECTIONS['sec-huk-teil1'] = String.raw`
     <div class="step-item" data-step-title="3. Adım: Bunun Mümkünlüğü Nelere Bağlıdır?">
       \(\Delta\phi = \operatorname{div}\mathbf{A}\) denkleminin \(C^2(\Omega)\) çözümünün varlığı üç ana unsura bağlıdır:<br>
       1) <strong>Sağ tarafın düzgünlüğü (<span class="de-term" data-tr="Düzenlilik / Süreklilik">Regularität</span>):</strong> \(\operatorname{div}\mathbf{A}\) yeterince düzgün olmalıdır (ör. \(C^1(\Omega)\) veya Hölder-sürekli; sadece \(C^0\) olması genel durumda \(\phi \in C^2\) için yeterli olmayabilir!).<br>
-      2) <strong>\(\Omega = \mathbb{R}^3\) durumunda sonsuzdaki sönüm:</strong> Eğer \(\operatorname{div}\mathbf{A}\) kompakt destekliyse (veya yeterince hızlı sönüyorsa), Skript <strong>Satz 3.15</strong>'teki Newton potansiyeli açık bir çözüm verir:
+      2) <strong>\(\Omega = \mathbb{R}^3\) durumunda sonsuzdaki sönüm:</strong> Eğer \(\operatorname{div}\mathbf{A}\) kompakt destekliyse (veya yeterince hızlı sönüyorsa), Skript <strong>Satz 3.15</strong>'teki (tekil parametre integrali / Poisson denklemi çözümü: \(u(\mathbf{x}) = -\frac{1}{4\pi}\int_{\mathbb{R}^3}\frac{f(\mathbf{y})}{|\mathbf{x}-\mathbf{y}|}\,d\mathbf{y} \implies \Delta u = f\)) Newton potansiyeli açık bir çözüm verir:
       \[ \phi(\mathbf{x}) = -\frac{1}{4\pi}\int_{\mathbb{R}^3} \frac{\operatorname{div}\mathbf{A}(\mathbf{y})}{|\mathbf{x} - \mathbf{y}|}\,d^3 y \quad \Longrightarrow \quad \Delta\phi = \operatorname{div}\mathbf{A}! \]
       3) <strong>Sınırlı \(\Omega \subset \mathbb{R}^3\) durumunda sınır geometrisi:</strong> Sınır \(\partial\Omega\) yeterince düzgünse (ör. \(C^2\) sınır veya küre) Dirichlet sınır değer problemi (\(\Delta\phi = \operatorname{div}\mathbf{A}\) on \(\Omega\), \(\phi|_{\partial\Omega} = 0\)) daima çözülebilir!
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sadece "Poisson denklemini çözeriz" deyip bırakmak yerine Skript Satz 3.15 Newton potansiyeli ile düzenli/sınırlı bölge farkını açıkça gösterdik.</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sadece "Poisson denklemini çözeriz" deyip bırakmak yerine Skript Satz 3.15 (tekil parametre integrali / Poisson denklemi çözümü: \(u(\mathbf{x}) = -\frac{1}{4\pi}\int_{\mathbb{R}^3}\frac{f(\mathbf{y})}{|\mathbf{x}-\mathbf{y}|}\,d\mathbf{y} \implies \Delta u = f\)) Newton potansiyeli ile düzenli/sınırlı bölge farkını açıkça gösterdik.</div>
     </div>
   </div>
 
@@ -968,7 +968,7 @@ window.HM3_UK_SECTIONS['sec-huk-teil1'] = String.raw`
     <ol style="margin:6px 0 0 18px;line-height:1.65">
       <li>\(\mathbf{A}' = \mathbf{A} - \nabla\phi\) koy (\(\operatorname{rot}\mathbf{A}' = \mathbf{F}\) otomatik!).</li>
       <li>\(\Delta\phi = \operatorname{div}\mathbf{A}\) Poisson denklemini yaz.</li>
-      <li>Polinom/basit alanlarda doğrudan \(\phi\) tahmini yap; genel teoride Newton potansiyeli (Satz 3.15) veya Dirichlet sınır problemini belirt!</li>
+      <li>Polinom/basit alanlarda doğrudan \(\phi\) tahmini yap; genel teoride Newton potansiyeli (Satz 3.15 — tekil parametre integrali / Poisson denklemi çözümü: \(u(\mathbf{x}) = -\frac{1}{4\pi}\int_{\mathbb{R}^3}\frac{f(\mathbf{y})}{|\mathbf{x}-\mathbf{y}|}\,d\mathbf{y} \implies \Delta u = f\)) veya Dirichlet sınır problemini belirt!</li>
     </ol>
   </div>
 

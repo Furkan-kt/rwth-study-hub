@@ -116,7 +116,7 @@ window.SECTIONS['sec-hm3-compare'] = String.raw`
       </thead>
       <tbody>
         <tr>
-          <td><strong>Tanım (Def. 1.9)</strong></td>
+          <td><strong>Tanım (Def. 1.9: merkezi alan \(\mathbf{F}(\mathbf{x}) = f(\mathbf{x})\hat{\mathbf{e}}_r\) ve radyal simetrik alan \(\mathbf{F}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r\))</strong></td>
           <td>\(\mathbf{F}(\mathbf{x}) = g(\mathbf{x})\,\mathbf{x}\) (her noktada vektör orijinden geçen doğru üzerindedir)</td>
           <td>\(\mathbf{F}(\mathbf{x}) = f(r)\,\hat{\mathbf{e}}_r = \frac{f(r)}{r}\,\mathbf{x}\), burada \(r = \|\mathbf{x}\|\) ve \(\hat{\mathbf{e}}_r = \frac{\mathbf{x}}{r}\)</td>
         </tr>
@@ -128,7 +128,7 @@ window.SECTIONS['sec-hm3-compare'] = String.raw`
         <tr>
           <td><strong>Potansiyel Garantisi</strong></td>
           <td><strong>GARANTİ YOK!</strong> (Ör. \(\mathbf{F}(x,y) = x\cdot(x,y)^\top = (x^2, xy)^\top \implies \operatorname{rot}\mathbf{F} = y \neq 0\))</td>
-          <td><strong>DAİMA Gradientenfeld (Satz 1.10)!</strong> Sürekli \(f\) için \(\varphi(\mathbf{x}) = \phi(r) = \int f(r)\,dr + c\) (\(\mathbb{R}^n\setminus\{\mathbf{0}\}\))</td>
+          <td><strong>DAİMA Gradientenfeld (Satz 1.10 — radyal simetrik alan potansiyeli: \(\mathbf{F}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r \implies \varphi(\mathbf{x}) = \int f(r)\,dr + C\))!</strong> Sürekli \(f\) için \(\varphi(\mathbf{x}) = \phi(r) = \int f(r)\,dr + c\) (\(\mathbb{R}^n\setminus\{\mathbf{0}\}\))</td>
         </tr>
       </tbody>
     </table>
@@ -274,8 +274,8 @@ window.SECTIONS['sec-hm3-compare'] = String.raw`
         </tr>
         <tr>
           <td><strong>Gerekli Koşul (Özdeşlik)</strong></td>
-          <td>\(\operatorname{rot}\mathbf{F} = \mathbf{0}\) (çünkü \(\operatorname{rot}(\nabla\varphi) = \mathbf{0}\), Lemma 1.22)</td>
-          <td>\(\operatorname{div}\mathbf{B} = 0\) (çünkü \(\operatorname{div}(\operatorname{rot}\mathbf{A}) = 0\), Lemma 1.23)</td>
+          <td>\(\operatorname{rot}\mathbf{F} = \mathbf{0}\) (çünkü \(\operatorname{rot}(\nabla\varphi) = \mathbf{0}\), Lemma 1.22 — her \(C^2\) gradient alanı rotasyonsuzdur: \(\operatorname{rot}(\nabla\varphi) = \mathbf{0}\))</td>
+          <td>\(\operatorname{div}\mathbf{B} = 0\) (çünkü \(\operatorname{div}(\operatorname{rot}\mathbf{A}) = 0\), Lemma 1.23: \(\operatorname{div}(\operatorname{rot}\mathbf{E}) = 0\) ve \(\operatorname{rot}(\operatorname{rot}\mathbf{E}) = \nabla(\operatorname{div}\mathbf{E}) - \Delta\mathbf{E}\))</td>
         </tr>
         <tr>
           <td><strong>Tekillik / Eichfreiheit</strong></td>
@@ -344,8 +344,8 @@ window.SECTIONS['sec-hm3-compare'] = String.raw`
       <thead>
         <tr>
           <th>Kriter</th>
-          <th>Sonlu Aralık \([a, b]\) (Satz 3.1 &amp; 3.3)</th>
-          <th>Sonsuz / Tekil Aralık \([a, \infty)\) (Satz 3.5)</th>
+          <th>Sonlu Aralık \([a, b]\) (Satz 3.1 — sonlu aralıkta parametre integrali: sürekli \(f\) için \(F(\mathbf{x}) = \int_a^b f(\mathbf{x},t)\,dt\) süreklidir ve \(\partial_{x_k} F = \int_a^b \partial_{x_k} f(\mathbf{x},t)\,dt\) &amp; 3.3)</th>
+          <th>Sonsuz / Tekil Aralık \([a, \infty)\) (Satz 3.5 — Majorant kriteri: \(|f(\mathbf{x},t)| \le g(t)\) (ve türev için \(|\partial_{x_k} f| \le h(t)\)) sağlayan \(\mathbf{x}\)'ten bağımsız integrallenebilir üst sınır varsa süreklilik ve türev–integral takası geçerlidir)</th>
         </tr>
       </thead>
       <tbody>
@@ -386,7 +386,7 @@ window.SECTIONS['sec-hm3-compare'] = String.raw`
       </thead>
       <tbody>
         <tr>
-          <td><strong>Tanım Kümesi (Def. 3.17)</strong></td>
+          <td><strong>Tanım Kümesi (Def. 3.17 — 2B Normalbereich tanımı (Tip I: \(\alpha(y)\le x\le\beta(y)\), Tip II: \(\gamma(x)\le y\le\delta(x)\)))</strong></td>
           <td>\(D = \{(x,y) : c \le y \le d,\; \varphi_1(y) \le x \le \varphi_2(y)\}\)</td>
           <td>\(D = \{(x,y) : a \le x \le b,\; \alpha(x) \le y \le \beta(x)\}\)</td>
         </tr>
@@ -427,13 +427,13 @@ window.SECTIONS['sec-hm3-compare'] = String.raw`
       </thead>
       <tbody>
         <tr>
-          <td><strong>Stokes 2B / Green (Satz 4.3)</strong></td>
+          <td><strong>Stokes 2B / Green (Satz 4.3 — düzlemde Stokes teoremi: \(\iint_D \operatorname{rot}\mathbf{F}\,dx\,dy = \oint_{\partial D} \mathbf{F}\cdot d\mathbf{x}\))</strong></td>
           <td>\(\displaystyle\iint_D \operatorname{rot}\mathbf{F}\,dx\,dy = \oint_{\partial D} \mathbf{F}\cdot d\mathbf{x}\)<br>(\(\partial_x Q - \partial_y P\) ve \(P\,dx + Q\,dy\))</td>
           <td><strong>Teğetsel</strong> dolaşım (<span class="de-term" data-tr="Sirkülasyon">Zirkulation</span>), \(\partial D\) pozitif yönlü (içerisi solda)</td>
           <td>Zor kapalı eğri integralini kolay alan integraline çevirmek veya \(\operatorname{rot}\mathbf{F}=0\) analiz etmek.</td>
         </tr>
         <tr>
-          <td><strong>Gauß 2B (Satz 4.5)</strong></td>
+          <td><strong>Gauß 2B (Satz 4.7 — düzlemde Gauß (diverjans) teoremi: \(\iint_D \operatorname{div}\mathbf{F}\,d\mathbf{x} = \oint_{\partial D} \mathbf{F}\cdot\mathbf{\nu}\,ds\))</strong></td>
           <td>\(\displaystyle\iint_D \operatorname{div}\mathbf{G}\,dx\,dy = \oint_{\partial D} \mathbf{G}\cdot\nu\,ds\)</td>
           <td><strong>Dış normal</strong> \(\nu\) boyunca toplam akı (<span class="de-term" data-tr="Akı">Fluss</span>)</td>
           <td>Bir bölgeden dışarı çıkan net akıyı \(\operatorname{div}\mathbf{G}\) alan integraliyle bulmak (\(\mathbf{F}=\mathbf{G}^\perp\) ikiliği!).</td>
@@ -482,7 +482,7 @@ window.SECTIONS['sec-hm3-compare'] = String.raw`
           <td><strong>\(L^2\)-Konvergenz (Ortalama)</strong></td>
           <td>\(\|f_n - f\|_2 = \sqrt{\frac{1}{b-a}\int_a^b |f_n(x)-f(x)|^2\,dx} \to 0\)</td>
           <td>Hata karesinin toplam alanı/enerjisi sıfıra gider.</td>
-          <td>İntegral değişimini korur (Lemma 7.16), ama tekil noktalarda sıçrama (Gibbs!) kalabilir.</td>
+          <td>İntegral değişimini korur (Lemma 7.16 — \(L^2\)-yakınsaklıkta integral değişimi: \(\|f_n - f\|_2 \to 0 \implies \int_a^b f_n\,dx \to \int_a^b f\,dx\)), ama tekil noktalarda sıçrama (Gibbs!) kalabilir.</td>
         </tr>
       </tbody>
     </table>
@@ -507,19 +507,19 @@ window.SECTIONS['sec-hm3-compare'] = String.raw`
       </thead>
       <tbody>
         <tr>
-          <td><strong>Stetigkeit (Süreklilik)</strong><br><em>Satz 7.4</em></td>
+          <td><strong>Stetigkeit (Süreklilik)</strong><br><em>Satz 7.4</em> (limit fonksiyonunun sürekliliği: sürekli \(f_n \to f\) düzgün yakınsarsa \(f\) de süreklidir)</td>
           <td>Her \(f_n\) sürekli VE <strong>\(f_n \to f\) düzgün</strong></td>
           <td>Limit \(f\) de süreklidir!</td>
           <td>\(f_n(x) = x^n\) on \([0,1]\): sadece noktasal \(\implies\) limit \(x=1\)'de süreksiz!</td>
         </tr>
         <tr>
-          <td><strong>Integral</strong><br><em>Satz 7.6</em></td>
+          <td><strong>Integral</strong><br><em>Satz 7.6</em> (limit ve integralin yer değiştirmesi: \([a,b]\)'de sürekli \(f_n \to f\) düzgün yakınsaksa \(\lim_{n\to\infty}\int_a^b f_n\,dx = \int_a^b f\,dx\))</td>
           <td>Her \(f_n \in C^0([a,b])\) VE <strong>\(f_n \to f\) düzgün</strong></td>
           <td>\(\lim_{n\to\infty}\int_a^b f_n = \int_a^b f\)</td>
           <td>Daralan yüksek tepe (ör. \(n x e^{-nx^2}\) veya üçgen tepe yüksekliği \(n\)): noktasal \(\to 0\) ama integral \(\not\to 0\)!</td>
         </tr>
         <tr>
-          <td><strong>Ableitung (Türev)</strong><br><em>Satz 7.8</em></td>
+          <td><strong>Ableitung (Türev)</strong><br><em>Satz 7.8</em> (limit ve türevin yer değiştirmesi: \(f_n \to f\) noktasal ve \(f_n' \to g\) düzgün yakınsarsa \(f \in C^1\) ve \(f' = g\))</td>
           <td>Her \(f_n \in C^1([a,b])\), bir \(x_0\)'da \(f_n(x_0)\) yakınsak VE <strong>\(f_n' \to g\) DÜZGÜN!</strong></td>
           <td>\(f_n \to f\) düzgün, \(f \in C^1\) ve <strong>\(f' = g = \lim f_n'\)</strong></td>
           <td>\(f_n(x) = \frac{\sin(nx)}{n}\): \(f_n \to 0\) düzgün, ama \(f_n'(x)=\cos(nx)\) yakınsamaz bile!</td>
@@ -588,13 +588,13 @@ window.SECTIONS['sec-hm3-compare'] = String.raw`
       </thead>
       <tbody>
         <tr>
-          <td><strong>Kompleks (Def. 8.2)</strong></td>
+          <td><strong>Kompleks (Def. 8.2: karmaşık Fourier katsayıları \(c_k = \frac{1}{2\pi}\int_0^{2\pi} f(x)e^{-ikx}\,dx\) ve polinomu \(T_N f(x) = \sum_{|k|\le N} c_k e^{ikx}\))</strong></td>
           <td>\(\displaystyle\sum_{k=-N}^{N} c_k e^{ikx}\)</td>
           <td>\(c_k = \langle f, \hat{e}_k \rangle = \frac{1}{2\pi}\int_0^{2\pi} f(x)e^{-ikx}\,dx\)</td>
           <td>\(c_0 = \frac{a_0}{2}\), \(c_k = \frac{1}{2}(a_k - ib_k)\), \(c_{-k} = \overline{c_k} = \frac{1}{2}(a_k + ib_k)\)</td>
         </tr>
         <tr>
-          <td><strong>Reel (Lemma 8.4)</strong></td>
+          <td><strong>Reel (Lemma 8.4 — gerçel–karmaşık Fourier dönüşümü: \(c_0 = \frac{a_0}{2}\), \(c_k = \frac{1}{2}(a_k - ib_k)\), \(c_{-k} = \frac{1}{2}(a_k + ib_k)\) (\(a_k = c_k+c_{-k}\), \(b_k = i(c_k-c_{-k})\)))</strong></td>
           <td>\(\displaystyle\frac{a_0}{2} + \sum_{k=1}^{N}\big(a_k\cos(kx) + b_k\sin(kx)\big)\)</td>
           <td>\(a_k = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\cos(kx)\,dx\)<br>\(b_k = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin(kx)\,dx\)</td>
           <td>\(a_0 = 2c_0\), \(a_k = 2\operatorname{Re}(c_k)\), <strong>\(b_k = -2\operatorname{Im}(c_k)\)</strong>!</td>
@@ -666,19 +666,19 @@ window.SECTIONS['sec-hm3-compare'] = String.raw`
       </thead>
       <tbody>
         <tr>
-          <td><strong>Dirichlet-Kern \(D_N(x)\)</strong><br><em>Lemma 8.19</em></td>
+          <td><strong>Dirichlet-Kern \(D_N(x)\)</strong><br><em>Lemma 8.19</em> (Dirichlet çekirdeği \(D_N(x) = \sum_{|k|\le N} e^{ikx}\): çift, \(\frac{1}{2\pi}\int_0^{2\pi} D_N = 1\) ve \(T_N f(x) = \frac{1}{2\pi}\int_0^{2\pi} f(x-y)D_N(y)\,dy\))</td>
           <td>\(D_N(x) = \sum_{|k|\le N} e^{ikx} = \frac{\sin((N+\frac{1}{2})x)}{\sin(x/2)}\)</td>
           <td>\((T_N f)(x) = (D_N * f)(x)\); \(\frac{1}{2\pi}\int_{-\pi}^\pi D_N = 1\)</td>
           <td>\(\int_{-\pi}^\pi |D_N(x)|\,dx \to \infty\)! Bu yüzden sadece sürekli olmak noktasal yakınsamayı garantilemez (Du Bois-Reymond)!</td>
         </tr>
         <tr>
-          <td><strong>Punktweise (Satz 8.21)</strong></td>
+          <td><strong>Punktweise (Satz 8.21 — noktasal yakınsaklık teoremi: parçalı \(C^1\) periyodik \(f\) için \(T_N f(x) \to \frac{1}{2}(f(x^+)+f(x^-))\))</strong></td>
           <td>\(f\) <strong>stückweise \(C^1\)</strong> (parçalı sürekli türevlenebilir)</td>
           <td>Her \(x\)'te \(\lim_{N\to\infty}(T_N f)(x) = \frac{1}{2}\big(f(x^+)+f(x^-)\big)\)</td>
           <td>Süreklilik noktalarında tam \(f(x)\), sıçrama noktalarında sol+sağ orta değer!</td>
         </tr>
         <tr>
-          <td><strong>Gleichmäßig (Satz 8.25)</strong></td>
+          <td><strong>Gleichmäßig (Satz 8.25 — düzgün yakınsaklık teoremi: \(2\pi\)-periyodik, her yerde sürekli (\(f(0)=f(2\pi)\)) ve parçalı \(C^1\) ise \(T_N f \to f\) düzgün yakınsar)</strong></td>
           <td>\(f\) <strong>sürekli (\(C^0(\mathbb{R})\)) VE stückweise \(C^1\)</strong></td>
           <td>\(T_N f \to f\) tüm \(\mathbb{R}\)'de <strong>düzgün yakınsar!</strong></td>
           <td>Uç nokta sürekliliği <strong>\(f(0)=f(2\pi)\)</strong> (veya \(f(-\pi)=f(\pi)\)) şart! Sağlanmazsa sıçrama ve Gibbs doğar!</td>
@@ -854,7 +854,7 @@ window.SECTIONS['sec-hm3-compare'] = String.raw`
         </tr>
         <tr>
           <td><strong>Gerektirme Yönü</strong></td>
-          <td colspan="2"><strong>Unabhängig \(\Longrightarrow\) Unkorreliert</strong> (HER ZAMAN DOĞRU, Lemma 9.41)!<br><strong>Unkorreliert \(\not\Longrightarrow\) Unabhängig</strong> (GENELDE YANLIŞ! Yalnızca ortak 2B Normal dağılımda \(\rho=0 \iff\) bağımsız, Bsp 9.48!).</td>
+          <td colspan="2"><strong>Unabhängig \(\Longrightarrow\) Unkorreliert</strong> (HER ZAMAN DOĞRU, Lemma 9.41: bağımsızlık \(\implies\) korelasyonsuzluk (\(\operatorname{Cov}(X,Y)=0\)), ancak tersi genel olarak geçerli değildir)!<br><strong>Unkorreliert \(\not\Longrightarrow\) Unabhängig</strong> (GENELDE YANLIŞ! Yalnızca ortak 2B Normal dağılımda \(\rho=0 \iff\) bağımsız, Bsp 9.48!).</td>
         </tr>
         <tr>
           <td><strong>Toplam Varyans</strong></td>

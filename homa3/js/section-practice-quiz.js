@@ -91,14 +91,14 @@ window.SECTIONS['sec-hm3-practice'] = String.raw`
 
   <!-- PROBLEM 1 (KAP 1) -->
   <h3>Problem 1 (Kap. 1.1–1.2, S. 1–3): Radyal Alanın Potansiyeli &amp; Eğri Boyunca Zincir Kuralı</h3>
-  <p>\(\mathbb{R}^3\) uzayında \(r = \|\mathbf{x}\| = \sqrt{x_1^2 + x_2^2 + x_3^2}\) olmak üzere \(\mathbf{F}(\mathbf{x}) = r^2\mathbf{x}\) vektör alanı veriliyor. (a) \(\mathbf{F}\)'yi radyal biçimde yazıp Satz 1.10 ile skaler potansiyel \(\varphi(\mathbf{x})\)'i bulunuz ve kısmi türevlerle doğrulayınız. (b) \(\gamma(t) = (t,\, t,\, 1)^\top\) eğrisi boyunca \(\frac{d}{dt}\varphi(\gamma(t))\) türevini zincir kuralı (Bsp 1.3) ile hesaplayınız.</p>
+  <p>\(\mathbb{R}^3\) uzayında \(r = \|\mathbf{x}\| = \sqrt{x_1^2 + x_2^2 + x_3^2}\) olmak üzere \(\mathbf{F}(\mathbf{x}) = r^2\mathbf{x}\) vektör alanı veriliyor. (a) \(\mathbf{F}\)'yi radyal biçimde yazıp Satz 1.10 (radyal simetrik alan potansiyeli: \(\mathbf{F}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r \implies \varphi(\mathbf{x}) = \int f(r)\,dr + C\)) ile skaler potansiyel \(\varphi(\mathbf{x})\)'i bulunuz ve kısmi türevlerle doğrulayınız. (b) \(\gamma(t) = (t,\, t,\, 1)^\top\) eğrisi boyunca \(\frac{d}{dt}\varphi(\gamma(t))\) türevini zincir kuralı (Bsp 1.3) ile hesaplayınız.</p>
   <div class="stepper">
     <div class="step-item" data-step-title="1. Adım: Radyal Biçime Çevirme f(r) ê_r">
       Birim radyal vektör \(\hat{\mathbf{e}}_r = \frac{\mathbf{x}}{r}\) olduğundan \(\mathbf{x} = r\,\hat{\mathbf{e}}_r\) yazılır. Bunu \(\mathbf{F}(\mathbf{x})\) içinde yerine koyalım:
       \[ \mathbf{F}(\mathbf{x}) = r^2\,(r\,\hat{\mathbf{e}}_r) = r^3\,\hat{\mathbf{e}}_r \quad \Longrightarrow \quad f(r) = r^3. \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Satz 1.10'u uygulayabilmek için alanı \(f(r)\hat{\mathbf{e}}_r\) biçiminde yazarak büyüklüğün yalnızca \(r\)'ye bağlı olduğunu (radialsymmetrisch) açıkça gösterdik.</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Satz 1.10'u (radyal simetrik alan potansiyeli: \(\mathbf{F}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r \implies \varphi(\mathbf{x}) = \int f(r)\,dr + C\)) uygulayabilmek için alanı \(f(r)\hat{\mathbf{e}}_r\) biçiminde yazarak büyüklüğün yalnızca \(r\)'ye bağlı olduğunu (radialsymmetrisch) açıkça gösterdik.</div>
     </div>
-    <div class="step-item" data-step-title="2. Adım: Satz 1.10 İle Skaler Potansiyel φ(x)">
+    <div class="step-item" data-step-title="2. Adım: Satz 1.10 (radyal simetrik alan potansiyeli: F(x) = f(r)êᵣ ⇒ φ(x) = ∫f(r) dr + C) İle Skaler Potansiyel φ(x)">
       \(f(r) = r^3\) sürekli olduğundan potansiyel tek değişkenli integralle bulunur:
       \[ \phi(r) = \int r^3\,dr = \frac{1}{4}r^4 + c \quad \Longrightarrow \quad \varphi(\mathbf{x}) = \frac{1}{4}\|\mathbf{x}\|^4 + c = \frac{1}{4}\left(x_1^2 + x_2^2 + x_3^2\right)^2 + c. \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(\nabla(\phi(r)) = \phi'(r)\nabla r = \phi'(r)\hat{\mathbf{e}}_r\) (Bsp 1.4) olduğu için \(f(r)\)'nin \(r\)'ye göre ilkeli doğrudan potansiyeli verir.</div>
@@ -158,7 +158,7 @@ window.SECTIONS['sec-hm3-practice'] = String.raw`
       Doğrudan \(\gamma(t)\) koymak yerine önce alanın potansiyel olup olmadığını test edelim:
       \[ \operatorname{rot}\mathbf{F} = \frac{\partial F_2}{\partial x} - \frac{\partial F_1}{\partial y} = \frac{\partial(x^2-\sin y)}{\partial x} - \frac{\partial(2xy+3x^2)}{\partial y} = 2x - 2x = 0. \]
       \(\mathbf{F}\) tüm \(\mathbb{R}^2\) (yıldız bölge) üzerinde \(C^1\)'dir \(\implies\) <strong>Gradientenfeld</strong>!
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Parabol boyunca \(\sin(\pi t^2)\cdot 2\pi t\) gibi zor bir integral almak yerine önce \(\operatorname{rot}\mathbf{F}=0\) testiyle çok daha temiz olan Hauptsatz (Satz 2.8) yolunu açtık.</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Parabol boyunca \(\sin(\pi t^2)\cdot 2\pi t\) gibi zor bir integral almak yerine önce \(\operatorname{rot}\mathbf{F}=0\) testiyle çok daha temiz olan 1. Hauptsatz (Satz 2.11: \(\int_\gamma \nabla\varphi\cdot d\mathbf{x} = \varphi(\gamma(b)) - \varphi(\gamma(a))\)) yolunu açtık.</div>
     </div>
     <div class="step-item" data-step-title="2. Adım: Potansiyel φ(x,y) Kurulumu">
       \(\partial_x \varphi = 2xy + 3x^2\) denkleminden \(x\)'e göre integral alalım:
@@ -213,7 +213,7 @@ window.SECTIONS['sec-hm3-practice'] = String.raw`
 
   <!-- PROBLEM 5 (KAP 3) -->
   <h3>Problem 5 (Kap. 3.1–3.2, S. 21–24): Değişken Sınırlı Leibniz Kuralı &amp; Yerel Majorante</h3>
-  <p>(a) \(F(y) = \displaystyle\int_y^{y^2} e^{-xy}\,dx\) (\(y > 0\)) için \(F'(y)\) ifadesini Leibniz kuralı (Satz 3.3) ile çıkarınız ve \(F'(1)\) değerini hesaplayınız. (b) \(G(x) = \displaystyle\int_0^\infty e^{-xt}\cos(t)\,dt\) (\(x > 0\)) fonksiyonunun sürekli türevlenebilir olduğunu yerel bir Majorante ile gösteriniz (Satz 3.5).</p>
+  <p>(a) \(F(y) = \displaystyle\int_y^{y^2} e^{-xy}\,dx\) (\(y > 0\)) için \(F'(y)\) ifadesini Leibniz kuralı (Satz 3.3 — Leibniz kuralı: \(\frac{d}{dy}\int_{\alpha(y)}^{\beta(y)} f(x,y)\,dx = \int_{\alpha(y)}^{\beta(y)}\partial_y f(x,y)\,dx + f(\beta(y),y)\beta'(y) - f(\alpha(y),y)\alpha'(y)\)) ile çıkarınız ve \(F'(1)\) değerini hesaplayınız. (b) \(G(x) = \displaystyle\int_0^\infty e^{-xt}\cos(t)\,dt\) (\(x > 0\)) fonksiyonunun sürekli türevlenebilir olduğunu yerel bir Majorante ile gösteriniz (Satz 3.5 — Majorant kriteri: \(|f(\mathbf{x},t)| \le g(t)\) (ve türev için \(|\partial_{x_k} f| \le h(t)\)) sağlayan \(\mathbf{x}\)'ten bağımsız integrallenebilir üst sınır varsa süreklilik ve türev–integral takası geçerlidir).</p>
   <div class="stepper">
     <div class="step-item" data-step-title="1. Adım: (a) Leibniz Kuralı Parçalarının Belirlenmesi">
       \(f(x,y) = e^{-xy}\), alt sınır \(\alpha(y) = y\) (\(\alpha'(y) = 1\)), üst sınır \(\beta(y) = y^2\) (\(\beta'(y) = 2y\)).<br>
@@ -221,7 +221,7 @@ window.SECTIONS['sec-hm3-practice'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Leibniz formülündeki üç terimi (integral içi türev, üst sınır, alt sınır) karıştırmadan önce tek tek listeledik.</div>
     </div>
     <div class="step-item" data-step-title="2. Adım: (a) F'(y) Formülü &amp; F'(1) Değerlendirmesi">
-      Satz 3.3 formülü \(F'(y) = \int_{\alpha(y)}^{\beta(y)} \partial_y f(x,y)\,dx + f(\beta(y),y)\beta'(y) - f(\alpha(y),y)\alpha'(y)\):
+      Satz 3.3 (Leibniz kuralı: \(\frac{d}{dy}\int_{\alpha(y)}^{\beta(y)} f(x,y)\,dx = \int_{\alpha(y)}^{\beta(y)}\partial_y f(x,y)\,dx + f(\beta(y),y)\beta'(y) - f(\alpha(y),y)\alpha'(y)\)) formülü \(F'(y) = \int_{\alpha(y)}^{\beta(y)} \partial_y f(x,y)\,dx + f(\beta(y),y)\beta'(y) - f(\alpha(y),y)\alpha'(y)\):
       \[ F'(y) = \int_y^{y^2} (-x\,e^{-xy})\,dx + e^{-y^2\cdot y}\cdot(2y) - e^{-y\cdot y}\cdot(1) = -\int_y^{y^2} x\,e^{-xy}\,dx + 2y\,e^{-y^3} - e^{-y^2}. \]
       Şimdi \(y = 1\) koyalım: alt ve üst sınırlar \(\alpha(1)=1\), \(\beta(1)=1\) çakıştığı için integral \(\int_1^1 = 0\) olur!
       \[ F'(1) = 0 + 2(1)e^{-1} - e^{-1} = \mathbf{e^{-1} = \frac{1}{e}}. \]
@@ -239,14 +239,14 @@ window.SECTIONS['sec-hm3-practice'] = String.raw`
       \[ \left|\frac{\partial h}{\partial x}(x,t)\right| = t\,e^{-xt}|\cos t| \le t\,e^{-\frac{x_0}{2}t} =: g(t). \]
       \(g(t)\) fonksiyonu \(x\)'ten bağımsızdır ve kısmi integrasyonla integrallenebilirdir (\(a = \frac{x_0}{2} > 0\)):
       \[ \int_0^\infty t\,e^{-at}\,dt = \left[-\frac{t}{a}e^{-at} - \frac{1}{a^2}e^{-at}\right]_0^\infty = \frac{1}{a^2} = \frac{4}{x_0^2} < \infty. \]
-      Satz 3.5 gereği \(G \in C^1((0,\infty))\) ve \(G'(x) = -\int_0^\infty t\,e^{-xt}\cos(t)\,dt\) olur!
+      Satz 3.5 (Majorant kriteri: \(|f(\mathbf{x},t)| \le g(t)\) (ve türev için \(|\partial_{x_k} f| \le h(t)\)) sağlayan \(\mathbf{x}\)'ten bağımsız integrallenebilir üst sınır varsa süreklilik ve türev–integral takası geçerlidir) gereği \(G \in C^1((0,\infty))\) ve \(G'(x) = -\int_0^\infty t\,e^{-xt}\cos(t)\,dt\) olur!
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Tüm \((0,\infty)\)'da tek bir global Majorante yoktur (\(x \to 0^+\) bozulur); bu yüzden Bsp 3.8'deki gibi \(x_0\)'ın solunda pozitif bir pay bırakarak \(V(x_0) = (x_0/2,\infty)\) yerel Majorante'si kurduk.</div>
     </div>
   </div>
 
   <!-- PROBLEM 6 (KAP 3) -->
   <h3>Problem 6 (Kap. 3.3 &amp; 3.5, S. 25–29): Fubini İle Sıra Değiştirme (Typ I → Typ II)</h3>
-  <p>\(I = \displaystyle\int_0^1 \int_y^1 e^{x^2}\,dx\,dy\) çift katlı integralini hesaplayınız ve sonucunuzu alan tahmini (Lemma 3.12) ile kontrol ediniz.</p>
+  <p>\(I = \displaystyle\int_0^1 \int_y^1 e^{x^2}\,dx\,dy\) çift katlı integralini hesaplayınız ve sonucunuzu alan tahmini (Lemma 3.12 — çok katlı integralin doğrusallığı, monotonluğu ve standart tahmini: \(\left|\int_Q f\,d\mathbf{x}\right| \le \sup_Q |f|\cdot\operatorname{vol}(Q)\)) ile kontrol ediniz.</p>
   <div class="stepper">
     <div class="step-item" data-step-title="1. Adım: Neden Önce x İntegrali Alınamaz?">
       İç integral \(\int_y^1 e^{x^2}\,dx\) elemanter fonksiyonlarla çözülemez (ilkel fonksiyonu kapalı formda yoktur). Bu durum sınavda <strong>Fubini ile integral sırasını değiştirme</strong> sinyalidir!
@@ -259,13 +259,13 @@ window.SECTIONS['sec-hm3-practice'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Dış sınırların sabit sayılar (\(0\) ve \(1\)), iç sınırların dış değişkene bağlı (\(0\) ve \(x\)) olduğunu doğruladık.</div>
     </div>
     <div class="step-item" data-step-title="3. Adım: Yeni Sırada İntegralin Tam Hesabı">
-      Satz 3.9 / 3.18 (Fubini) ile sırayı değiştirip önce \(y\)'ye göre integral alalım (\(e^{x^2}\) ifadesi \(y\)'ye göre sabittir!):
+      Satz 3.9 (Fubini teoremi: kutu üzerinde sürekli \(f\) için \(\int_c^d\!\left(\int_a^b f\,dx\right)dy = \int_a^b\!\left(\int_c^d f\,dy\right)dx\)) / 3.18 (Fubini) ile sırayı değiştirip önce \(y\)'ye göre integral alalım (\(e^{x^2}\) ifadesi \(y\)'ye göre sabittir!):
       \[ I = \int_0^1 \left(\int_0^x e^{x^2}\,dy\right)dx = \int_0^1 e^{x^2}\Big[y\Big]_0^x\,dx = \int_0^1 x\,e^{x^2}\,dx. \]
       Şimdi \(u = x^2 \implies du = 2x\,dx \implies x\,dx = \frac{1}{2}\,du\) değişken değiştirmesi yapalım (\(x=0 \to u=0\), \(x=1 \to u=1\)):
       \[ I = \frac{1}{2}\int_0^1 e^u\,du = \frac{1}{2}\Big[e^u\Big]_0^1 = \mathbf{\frac{e - 1}{2}}. \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(y\) integrali başa tam olarak \(x\) çarpanını getirdi ve bu çarpan \(u=x^2\) türevi \(2x\,dx\)'i mükemmel tamamladı!</div>
     </div>
-    <div class="step-item" data-step-title="4. Adım: El İle Sağlama — Lemma 3.12 Alt/Üst Tahmini">
+    <div class="step-item" data-step-title="4. Adım: El İle Sağlama — Lemma 3.12 (çok katlı integralin doğrusallığı, monotonluğu ve tahmini: |∫_Q f dx| ≤ sup|f|·vol(Q)) Alt/Üst Tahmini">
       Üçgenin alanı \(|D| = \frac{1\cdot 1}{2} = \frac{1}{2}\)'dir. \(x \in [0,1]\) üzerinde \(1 = e^0 \le e^{x^2} \le e^1 = e\) olduğundan:
       \[ \frac{1}{2} = 1\cdot|D| \le I \le e\cdot|D| = \frac{e}{2} \approx 1{,}36. \]
       Bulduğumuz \(\frac{e-1}{2} \approx \frac{2{,}718 - 1}{2} = 0{,}859\) tam aralığın ortasındadır ✓!
@@ -283,7 +283,7 @@ window.SECTIONS['sec-hm3-practice'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sadece \(x\)'e bağlı \(e^{x^2}\) ile sadece \(y\)'ye bağlı \(\cos(y^2)\) çapraz türevlerde sıfırlanarak tamamen yok oldu! Ayrıca \(-(-3) = +3\) çift eksi işaretine dikkat ettik.</div>
     </div>
     <div class="step-item" data-step-title="2. Adım: Kutupsal Koordinatlar İle Alan İntegrali">
-      Satz 4.3 gereği \(\oint_{\partial D} \mathbf{F}\cdot d\mathbf{x} = \iint_D (3x^2 + 3)\,dx\,dy\). Birim diskte \(x = r\cos\theta\), \(y = r\sin\theta\) (\(0 \le r \le 1\), \(0 \le \theta \le 2\pi\)), alan elemanı \(dx\,dy = r\,dr\,d\theta\):
+      Satz 4.3 (düzlemde Stokes teoremi: \(\iint_D \operatorname{rot}\mathbf{F}\,dx\,dy = \oint_{\partial D} \mathbf{F}\cdot d\mathbf{x}\)) gereği \(\oint_{\partial D} \mathbf{F}\cdot d\mathbf{x} = \iint_D (3x^2 + 3)\,dx\,dy\). Birim diskte \(x = r\cos\theta\), \(y = r\sin\theta\) (\(0 \le r \le 1\), \(0 \le \theta \le 2\pi\)), alan elemanı \(dx\,dy = r\,dr\,d\theta\):
       \[ I = \int_0^{2\pi}\int_0^1 (3r^2\cos^2\theta + 3)\,r\,dr\,d\theta = 3\left(\int_0^1 r^3\,dr\right)\left(\int_0^{2\pi} \cos^2\theta\,d\theta\right) + 3\cdot|D|. \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sabit \(3\) teriminin integrali doğrudan \(3 \times (\text{birim disk alanı } \pi) = 3\pi\) olduğu için ayrı yazarak işlemi kısalttık.</div>
     </div>
@@ -302,7 +302,7 @@ window.SECTIONS['sec-hm3-practice'] = String.raw`
 
   <!-- PROBLEM 8 (KAP 4) -->
   <h3>Problem 8 (Kap. 4.2, S. 33–34): Planimeter İle Elips Alanı &amp; 2B Gauß Akısı</h3>
-  <p>(a) Yarı eksenleri \(a > 0, b > 0\) olan \(E = \left\{(x,y)\in\mathbb{R}^2 : \frac{x^2}{a^2} + \frac{y^2}{b^2} \le 1\right\}\) elipsinin alanını Planimeter formülüyle bulunuz. (b) \(\mathbf{G}(x,y) = (2x + y^3,\; 5y - x^2)^\top\) alanının \(R = [0,2]\times[0,3]\) dikdörtgeninin dış normali \(\nu\) boyunca toplam akısı \(\oint_{\partial R} \mathbf{G}\cdot\nu\,ds\)'yi 2B Gauß teoremi (Satz 4.5) ile hesaplayınız.</p>
+  <p>(a) Yarı eksenleri \(a > 0, b > 0\) olan \(E = \left\{(x,y)\in\mathbb{R}^2 : \frac{x^2}{a^2} + \frac{y^2}{b^2} \le 1\right\}\) elipsinin alanını Planimeter formülüyle (\(|D| = \frac{1}{2}\oint_{\partial D}(x\,dy - y\,dx)\)) bulunuz. (b) \(\mathbf{G}(x,y) = (2x + y^3,\; 5y - x^2)^\top\) alanının \(R = [0,2]\times[0,3]\) dikdörtgeninin dış normali \(\nu\) boyunca toplam akısı \(\oint_{\partial R} \mathbf{G}\cdot\nu\,ds\)'yi 2B Gauß teoremi (Satz 4.7: \(\iint_D \operatorname{div}\mathbf{G}\,d\mathbf{x} = \oint_{\partial D}\mathbf{G}\cdot\nu\,ds\)) ile hesaplayınız.</p>
   <div class="stepper">
     <div class="step-item" data-step-title="1. Adım: (a) Elips Sınırının Pozitif (CCW) Parametrizasyonu">
       Elips sınırını saat yönünün tersine (CCW, iç bölge solda!) parametrizasyonlayalım:
@@ -317,7 +317,7 @@ window.SECTIONS['sec-hm3-practice'] = String.raw`
       <strong>El ile sağlama:</strong> \(a = b = R\) özel durumunda elips yarıçapı \(R\) olan daireye dönüşür ve formül \(\pi R^2\) verir ✓!
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(\frac{1}{2}\) faktörünü unutmuş olsaydık daire kontrolünde \(2\pi R^2\) çıkıp hatayı anında yakalardık!</div>
     </div>
-    <div class="step-item" data-step-title="3. Adım: (b) 2B Gauß Teoremi (Satz 4.5) İle Net Akı">
+    <div class="step-item" data-step-title="3. Adım: (b) 2B Gauß Teoremi (Satz 4.7: ∬ div G dx = ∮ G·ν ds) İle Net Akı">
       Dikdörtgenin 4 kenarında ayrı ayrı normal integral almak yerine 2B Gauß teoremini uygulayalım:
       \[ \oint_{\partial R} \mathbf{G}\cdot\nu\,ds = \iint_R \operatorname{div}\mathbf{G}(x,y)\,dx\,dy. \]
       Divergenz hesabı:
@@ -330,7 +330,7 @@ window.SECTIONS['sec-hm3-practice'] = String.raw`
 
   <!-- PROBLEM 9 (KAP 7) -->
   <h3>Problem 9 (Kap. 7.1–7.2, S. 53–55): Düzgün Yakınsaklık Testi &amp; İntegral–Limit Değişimi</h3>
-  <p>\(I = [0,1]\) aralığında \(f_n(x) = \dfrac{x}{1 + nx^2}\) (\(n \in \mathbb{N}\)) fonksiyon dizisi veriliyor. (a) Noktasal limit \(f(x)\)'i bulunuz. (b) \(\|f_n - f\|_{\sup}\) değerini tam olarak hesaplayıp yakınsamanın düzgün olup olmadığını kanıtlayınız. (c) \(\lim_{n\to\infty}\int_0^1 f_n(x)\,dx\) limitini Satz 7.6 ile bulup doğrudan integralle doğrulayınız.</p>
+  <p>\(I = [0,1]\) aralığında \(f_n(x) = \dfrac{x}{1 + nx^2}\) (\(n \in \mathbb{N}\)) fonksiyon dizisi veriliyor. (a) Noktasal limit \(f(x)\)'i bulunuz. (b) \(\|f_n - f\|_{\sup}\) değerini tam olarak hesaplayıp yakınsamanın düzgün olup olmadığını kanıtlayınız. (c) \(\lim_{n\to\infty}\int_0^1 f_n(x)\,dx\) limitini Satz 7.6 (limit ve integralin yer değiştirmesi: \([a,b]\)'de sürekli \(f_n \to f\) düzgün yakınsaksa \(\lim_{n\to\infty}\int_a^b f_n\,dx = \int_a^b f\,dx\)) ile bulup doğrudan integralle doğrulayınız.</p>
   <div class="stepper">
     <div class="step-item" data-step-title="1. Adım: (a) Noktasal Limit f(x)">
       Her sabit \(x \in [0,1]\) için \(n \to \infty\) limitini alalım:<br>
@@ -348,13 +348,13 @@ window.SECTIONS['sec-hm3-practice'] = String.raw`
       Sonuç: \(f_n \to 0\) dizisi \([0,1]\) üzerinde <strong>gleichmäßig konvergent</strong>'tir!
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sabit bir \(x\)'te limitin \(0\) olması yetmez; \(x_n^* = 1/\sqrt{n}\) gibi kayan tepe noktalarının yüksekliğinin de sıfıra gittiğini kanıtlayarak düzgün yakınsaklığı kesinleştirdik.</div>
     </div>
-    <div class="step-item" data-step-title="3. Adım: (c) Satz 7.6 İle Limit–İntegral Değişimi &amp; Doğrudan Sağlama">
-      Her \(f_n \in C^0([0,1])\) ve yakınsama düzgün olduğundan Satz 7.6 uygulanır:
+    <div class="step-item" data-step-title="3. Adım: (c) Satz 7.6 (limit–integral takası: [a,b]'de fₙ → f düzgün yakınsaksa lim ∫_a^b fₙ dx = ∫_a^b f dx) İle Limit–İntegral Değişimi &amp; Doğrudan Sağlama">
+      Her \(f_n \in C^0([0,1])\) ve yakınsama düzgün olduğundan Satz 7.6 (limit ve integralin yer değiştirmesi: \([a,b]\)'de sürekli \(f_n \to f\) düzgün yakınsaksa \(\lim_{n\to\infty}\int_a^b f_n\,dx = \int_a^b f\,dx\)) uygulanır:
       \[ \lim_{n\to\infty}\int_0^1 \frac{x}{1+nx^2}\,dx = \int_0^1 \left(\lim_{n\to\infty} f_n(x)\right)dx = \int_0^1 0\,dx = \mathbf{0}. \]
       <strong>Doğrudan sağlama:</strong> \(u = 1 + nx^2 \implies du = 2nx\,dx \implies x\,dx = \frac{du}{2n}\):
       \[ \int_0^1 \frac{x}{1+nx^2}\,dx = \frac{1}{2n}\int_1^{1+n} \frac{du}{u} = \frac{\ln(1+n)}{2n} \xrightarrow{n\to\infty} 0 \;\checkmark! \]
       <em>(Bonus Tuzak Notu: \(f_n'(0) = 1 \not\to f'(0) = 0\) — yani \(f_n\) düzgün yakınsa da \(f_n'\) düzgün yakınsak DEĞİLDİR!)</em>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Teoremin verdiği \(0\) sonucunu açık logaritmik integralle doğruladık ve Satz 7.8 türev tuzağını canlı gördük.</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Teoremin verdiği \(0\) sonucunu açık logaritmik integralle doğruladık ve Satz 7.8 (limit ve türevin yer değiştirmesi: \(f_n \to f\) noktasal ve \(f_n' \to g\) düzgün yakınsarsa \(f \in C^1\) ve \(f' = g\)) türev tuzağını canlı gördük.</div>
     </div>
   </div>
 
@@ -366,7 +366,7 @@ window.SECTIONS['sec-hm3-practice'] = String.raw`
       Her \(x \in \mathbb{R}\) ve \(k \ge 1\) için \(|\cos(kx)| \le 1\) ve \(k^2 + x^2 \ge k^2 > 0\) olduğundan:
       \[ \left|\frac{\cos(kx)}{k^2 + x^2}\right| \le \frac{1}{k^2} =: M_k. \]
       Sayısal seri \(\sum_{k=1}^\infty M_k = \sum_{k=1}^\infty \frac{1}{k^2} < \infty\) yakınsaktır (\(p=2 > 1\) harmonik \(p\)-serisi).<br>
-      Satz 7.9 (Weierstraß M-Test) gereği \(S(x)\) tüm \(\mathbb{R}\)'de <strong>düzgün (ve mutlak) yakınsar</strong>! Her \(u_k(x) = \frac{\cos(kx)}{k^2+x^2}\) sürekli olduğundan Satz 7.4 gereği toplam fonksiyon \(S(x)\) de tüm \(\mathbb{R}\)'de <strong>süreklidir</strong>!
+      Satz 7.9 (Weierstraß M-Test) gereği \(S(x)\) tüm \(\mathbb{R}\)'de <strong>düzgün (ve mutlak) yakınsar</strong>! Her \(u_k(x) = \frac{\cos(kx)}{k^2+x^2}\) sürekli olduğundan Satz 7.4 (limit fonksiyonunun sürekliliği: sürekli \(f_n \to f\) düzgün yakınsarsa \(f\) de süreklidir) gereği toplam fonksiyon \(S(x)\) de tüm \(\mathbb{R}\)'de <strong>süreklidir</strong>!
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(M_k\) sınırının kesinlikle \(x\)'ten bağımsız olması şarttır; \(x^2 \ge 0\) terimini paydadan atarak \(x\)'i tamamen ortadan kaldırdık.</div>
     </div>
     <div class="step-item" data-step-title="2. Adım: (b) Cauchy-Hadamard İle Yakınsama Yarıçapı R">
@@ -391,7 +391,7 @@ window.SECTIONS['sec-hm3-practice'] = String.raw`
   <p>\(2\pi\)-periyodik olarak uzatılan \(f(x) = \begin{cases} -1, & -\pi < x < 0 \\ +1, & 0 < x < \pi \end{cases}\) (ve \(f(0) = f(\pm\pi) = 0\)) kare dalgası için: (a) Reel Fourier serisini bulunuz. (b) Satz 8.21 ile \(x=0\) ve \(x=\frac{\pi}{2}\) değerlerini inceleyip Leibniz \(\frac{\pi}{4}\) serisini çıkarınız. (c) Parseval özdeşliğiyle \(\sum_{m=0}^\infty \frac{1}{(2m+1)^2}\) toplamını bulunuz.</p>
   <div class="stepper">
     <div class="step-item" data-step-title="1. Adım: (a) Parite Analizi &amp; Fourier Katsayıları">
-      Her \(x \in (-\pi,\pi)\) için \(f(-x) = -f(x)\) yani \(f\) <strong>ungerade (tek)</strong> fonksiyondur \(\implies\) Lemma 8.6 gereği <strong>tüm \(a_k = 0\) (\(k \ge 0\))</strong>!<br>
+      Her \(x \in (-\pi,\pi)\) için \(f(-x) = -f(x)\) yani \(f\) <strong>ungerade (tek)</strong> fonksiyondur \(\implies\) Lemma 8.6 (Fourier hesap kuralları: gerçel \(f \Rightarrow c_{-k}=\overline{c_k}\); çift \(\Rightarrow b_k=0\); tek \(\Rightarrow a_k=0\); öteleme \(f(x+\tau)\mapsto e^{ik\tau}c_k\); türev \(f'\mapsto ik\,c_k\)) gereği <strong>tüm \(a_k = 0\) (\(k \ge 0\))</strong>!<br>
       \(b_k\) hesabı (tek × tek = çift fonksiyon olduğundan yarım aralık \(2\times\)):
       \[ b_k = \frac{2}{\pi}\int_0^\pi 1\cdot\sin(kx)\,dx = \frac{2}{\pi}\left[-\frac{\cos(kx)}{k}\right]_0^\pi = \frac{2}{\pi k}\Big(1 - \cos(k\pi)\Big) = \frac{2}{\pi k}\big(1 - (-1)^k\big). \]
       • Çift \(k = 2m\): \(1 - (+1) = 0 \implies b_{2m} = 0\).<br>
@@ -399,15 +399,15 @@ window.SECTIONS['sec-hm3-practice'] = String.raw`
       Seri: \(\displaystyle (Tf)(x) = \frac{4}{\pi}\sum_{m=0}^\infty \frac{\sin\big((2m+1)x\big)}{2m+1}\).
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Önce simetriye bakarak \(a_k\) integrallerinin tamamını sıfırladık ve \([-\pi,\pi]\) yerine \([0,\pi]\) üzerinde çalışarak işaret hatası riskini yarıya indirdik.</div>
     </div>
-    <div class="step-item" data-step-title="2. Adım: (b) Satz 8.21 Noktasal Limit &amp; Leibniz π/4 Serisi">
-      \(f\) parçalı \(C^1\)'dir (\(f' \equiv 0\) her açık parçada). Satz 8.21 gereği her \(x\)'te seri \(\frac{1}{2}(f(x^+)+f(x^-))\)'e yakınsar:<br>
+    <div class="step-item" data-step-title="2. Adım: (b) Satz 8.21 (noktasal yakınsaklık teoremi: parçalı C¹ periyodik f için T_N f(x) → ½(f(x⁺)+f(x⁻))) Noktasal Limit &amp; Leibniz π/4 Serisi">
+      \(f\) parçalı \(C^1\)'dir (\(f' \equiv 0\) her açık parçada). Satz 8.21 (noktasal yakınsaklık teoremi: parçalı \(C^1\) periyodik \(f\) için \(T_N f(x) \to \frac{1}{2}(f(x^+)+f(x^-))\)) gereği her \(x\)'te seri \(\frac{1}{2}(f(x^+)+f(x^-))\)'e yakınsar:<br>
       • <strong>\(x = 0\) (sıçrama):</strong> \(f(0^+) = +1\), \(f(0^-) = -1 \implies \frac{1}{2}(1 + (-1)) = \mathbf{0}\). (Seri de \(\sin 0 = 0\) verir ✓!)<br>
       • <strong>\(x = \frac{\pi}{2}\) (sürekli):</strong> \(f(\frac{\pi}{2}) = 1\) ve \(\sin\!\left((2m+1)\frac{\pi}{2}\right) = (-1)^m\):
       \[ 1 = \frac{4}{\pi}\sum_{m=0}^\infty \frac{(-1)^m}{2m+1} \quad \Longrightarrow \quad \sum_{m=0}^\infty \frac{(-1)^m}{2m+1} = 1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \cdots = \mathbf{\frac{\pi}{4}}! \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Süreklilik noktasında serinin tam \(f(x)\) değerine eşit olmasını kullanarak ünlü Leibniz serisini 2 satırda çıkardık.</div>
     </div>
     <div class="step-item" data-step-title="3. Adım: (c) Parseval Özdeşliği İle Seri Toplamı">
-      Reel Parseval özdeşliği (Bem. 8.14): \(\dfrac{1}{\pi}\int_{-\pi}^{\pi} |f(x)|^2\,dx = \dfrac{a_0^2}{2} + \sum_{k=1}^{\infty}(a_k^2 + b_k^2)\).<br>
+      Reel Parseval özdeşliği (Bem. 8.14 — gerçel Parseval özdeşliği: \(\frac{a_0^2}{2} + \sum_{k=1}^\infty (a_k^2 + b_k^2) = \frac{1}{\pi}\int_0^{2\pi} |f(x)|^2\,dx\)): \(\dfrac{1}{\pi}\int_{-\pi}^{\pi} |f(x)|^2\,dx = \dfrac{a_0^2}{2} + \sum_{k=1}^{\infty}(a_k^2 + b_k^2)\).<br>
       • Sol taraf: \(|f(x)|^2 = 1\) (neredeyse her yerde) \(\implies \frac{1}{\pi}\int_{-\pi}^\pi 1\,dx = \frac{2\pi}{\pi} = \mathbf{2}\).<br>
       • Sağ taraf: \(a_k = 0\), \(b_{2m}=0\), \(b_{2m+1} = \frac{4}{\pi(2m+1)}\):
       \[ 2 = \sum_{m=0}^\infty \left(\frac{4}{\pi(2m+1)}\right)^2 = \frac{16}{\pi^2}\sum_{m=0}^\infty \frac{1}{(2m+1)^2} \implies \sum_{m=0}^\infty \frac{1}{(2m+1)^2} = \frac{2\pi^2}{16} = \mathbf{\frac{\pi^2}{8}}! \]
@@ -417,7 +417,7 @@ window.SECTIONS['sec-hm3-practice'] = String.raw`
 
   <!-- PROBLEM 12 (KAP 8) -->
   <h3>Problem 12 (Kap. 8.1 &amp; 8.5, S. 61–64, 74–75): Üçgen Dalga \(|x|\) Fourier Serisi &amp; Düzgün Yakınsaklık</h3>
-  <p>\([-\pi,\pi]\) üzerinde \(f(x) = |x|\) şeklinde tanımlanan \(2\pi\)-periyodik üçgen dalga için: (a) Tüm Fourier katsayılarını (\(a_0, a_k, b_k\)) bulunuz. (b) Satz 8.25 ile serinin tüm \(\mathbb{R}\)'de düzgün yakınsadığını gösteriniz. (c) \(x=0\) koyarak Problem 11'deki \(\frac{\pi^2}{8}\) toplamını bağımsız biçimde doğrulayınız.</p>
+  <p>\([-\pi,\pi]\) üzerinde \(f(x) = |x|\) şeklinde tanımlanan \(2\pi\)-periyodik üçgen dalga için: (a) Tüm Fourier katsayılarını (\(a_0, a_k, b_k\)) bulunuz. (b) Satz 8.25 (düzgün yakınsaklık teoremi: \(2\pi\)-periyodik, her yerde sürekli (\(f(0)=f(2\pi)\)) ve parçalı \(C^1\) ise \(T_N f \to f\) düzgün yakınsar) ile serinin tüm \(\mathbb{R}\)'de düzgün yakınsadığını gösteriniz. (c) \(x=0\) koyarak Problem 11'deki \(\frac{\pi^2}{8}\) toplamını bağımsız biçimde doğrulayınız.</p>
   <div class="stepper">
     <div class="step-item" data-step-title="1. Adım: (a) Çift Simetri &amp; Sabit Terim a₀/2">
       \(f(-x) = |-x| = |x| = f(x)\) yani \(f\) <strong>gerade (çift)</strong> fonksiyondur \(\implies\) <strong>tüm \(b_k = 0\) (\(k \ge 1\))</strong>!<br>
@@ -435,11 +435,11 @@ window.SECTIONS['sec-hm3-practice'] = String.raw`
       Fourier serisi: \(\displaystyle (Tf)(x) = \frac{\pi}{2} - \frac{4}{\pi}\sum_{m=0}^\infty \frac{\cos\big((2m+1)x\big)}{(2m+1)^2}\).
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Çift eksi \(-\frac{1}{k}(-\frac{\cos kx}{k}) = +\frac{\cos kx}{k^2}\) geçişini açıkça yazarak \(a_{2m+1}\)'in <strong>negatif</strong> çıkması gerektiğini garantiye aldık (çünkü \(x=0\)'da \(|x|=0 < \frac{\pi}{2}\) olabilmesi için kosinüs terimleri çıkarılmalıdır!).</div>
     </div>
-    <div class="step-item" data-step-title="3. Adım: (b) Satz 8.25 Düzgün Yakınsama &amp; (c) x = 0 Sağlaması">
-      1) \(f(x)=|x|\) aralığın içinde süreklidir. 2) Uç nokta periyodiklik kontrolü: \(f(-\pi) = |-\pi| = \pi = f(\pi)\) ✓ (sıçrama yok!). 3) \((-\pi,0)\)'da \(f'=-1\), \((0,\pi)\)'de \(f'=+1\) yani <strong>stückweise \(C^1\)</strong> ✓! Satz 8.25 gereği seri tüm \(\mathbb{R}\)'de <strong>gleichmäßig konvergent</strong>'tir (ayrıca Weierstraß M-Testi: \(|a_{2m+1}\cos((2m+1)x)| \le \frac{4}{\pi(2m+1)^2}\) yakınsak!).<br>
+    <div class="step-item" data-step-title="3. Adım: (b) Satz 8.25 (düzgün yakınsaklık teoremi: 2π-periyodik sürekli (f(0)=f(2π)) + parçalı C¹ ⇒ T_N f → f düzgün) Düzgün Yakınsama &amp; (c) x = 0 Sağlaması">
+      1) \(f(x)=|x|\) aralığın içinde süreklidir. 2) Uç nokta periyodiklik kontrolü: \(f(-\pi) = |-\pi| = \pi = f(\pi)\) ✓ (sıçrama yok!). 3) \((-\pi,0)\)'da \(f'=-1\), \((0,\pi)\)'de \(f'=+1\) yani <strong>stückweise \(C^1\)</strong> ✓! Satz 8.25 (düzgün yakınsaklık teoremi: \(2\pi\)-periyodik, her yerde sürekli (\(f(0)=f(2\pi)\)) ve parçalı \(C^1\) ise \(T_N f \to f\) düzgün yakınsar) gereği seri tüm \(\mathbb{R}\)'de <strong>gleichmäßig konvergent</strong>'tir (ayrıca Weierstraß M-Testi: \(|a_{2m+1}\cos((2m+1)x)| \le \frac{4}{\pi(2m+1)^2}\) yakınsak!).<br>
       \(x = 0\) koyalım (\(\cos 0 = 1\)):
       \[ 0 = f(0) = \frac{\pi}{2} - \frac{4}{\pi}\sum_{m=0}^\infty \frac{1}{(2m+1)^2} \implies \sum_{m=0}^\infty \frac{1}{(2m+1)^2} = \frac{\pi^2}{8} \;\checkmark! \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Periyodik uç eşitliğini \(f(-\pi)=f(\pi)\) açıkça göstererek Satz 8.25'in tüm koşullarını eksiksiz kanıtladık.</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Periyodik uç eşitliğini \(f(-\pi)=f(\pi)\) açıkça göstererek Satz 8.25'in (düzgün yakınsaklık teoremi: \(2\pi\)-periyodik, her yerde sürekli (\(f(0)=f(2\pi)\)) ve parçalı \(C^1\) ise \(T_N f \to f\) düzgün yakınsar) tüm koşullarını eksiksiz kanıtladık.</div>
     </div>
   </div>
 
@@ -454,7 +454,7 @@ window.SECTIONS['sec-hm3-practice'] = String.raw`
       • Torba \(B_2\) (2 kırmızı): 2 kırmızı seçme yolu \(\binom{2}{2} = 1 \implies \mathbb{P}(A \mid B_2) = \mathbf{\dfrac{1}{15}}\).
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sıralı çekimle de çapraz kontrol edebiliriz: \(B_1\)'de \(\frac{4}{6}\cdot\frac{3}{5} = \frac{12}{30} = \frac{2}{5}\) ✓; \(B_2\)'de \(\frac{2}{6}\cdot\frac{1}{5} = \frac{2}{30} = \frac{1}{15}\) ✓!</div>
     </div>
-    <div class="step-item" data-step-title="2. Adım: (b) Gesetz der totalen Wahrscheinlichkeit (Satz 9.14)">
+    <div class="step-item" data-step-title="2. Adım: (b) Gesetz der totalen Wahrscheinlichkeit (Satz 9.14: Toplam Olasılık P(B)=∑P(B|Aᵢ)P(Aᵢ) & Bayes Formülü P(Aₖ|B)=P(B|Aₖ)P(Aₖ)/P(B))">
       \(B_1 \cap B_2 = \emptyset\) ve \(B_1 \cup B_2 = \Omega\) olduğundan toplam olasılık yasası uygulanır:
       \[ \mathbb{P}(A) = \mathbb{P}(A \mid B_1)\,\mathbb{P}(B_1) + \mathbb{P}(A \mid B_2)\,\mathbb{P}(B_2) = \frac{6}{15}\cdot\frac{1}{3} + \frac{1}{15}\cdot\frac{2}{3} = \frac{6}{45} + \frac{2}{45} = \mathbf{\frac{8}{45}}. \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Paydaları \(\frac{6}{15}\) biçiminde sadeleştirmeden bırakmak ortak payda \(45\)'i zahmetsizce verdi (hesap makinesiz sınavda büyük hız kazandırır!).</div>
@@ -469,7 +469,7 @@ window.SECTIONS['sec-hm3-practice'] = String.raw`
 
   <!-- PROBLEM 14 (KAP 9) -->
   <h3>Problem 14 (Kap. 9.3–9.5, S. 90–99): Sürekli Yoğunluk, \(\mathbb{E}, \operatorname{Var}\), Tschebyschew &amp; Unkorreliert \(\neq\) Unabhängig</h3>
-  <p>Mutlak sürekli \(X\) rastgele değişkeni \(f_X(x) = \begin{cases} c(1 - x^2), & x \in [-1, 1] \\ 0, & \text{diğer} \end{cases}\) yoğunluğuna sahiptir. (a) \(c\) sabitini, \(\mathbb{E}(X)\)'i ve \(\operatorname{Var}(X)\)'i bulunuz. (b) \(\mathbb{P}(|X| \ge \frac{1}{2})\) için hem Tschebyschew üst sınırını (Satz 9.37) hem de tam olasılığı hesaplayıp karşılaştırınız. (c) \(Y = X^2\) için \(\operatorname{Cov}(X,Y) = 0\) olduğunu ama \(X\) ile \(Y\)'nin bağımsız olmadığını gösteriniz.</p>
+  <p>Mutlak sürekli \(X\) rastgele değişkeni \(f_X(x) = \begin{cases} c(1 - x^2), & x \in [-1, 1] \\ 0, & \text{diğer} \end{cases}\) yoğunluğuna sahiptir. (a) \(c\) sabitini, \(\mathbb{E}(X)\)'i ve \(\operatorname{Var}(X)\)'i bulunuz. (b) \(\mathbb{P}(|X| \ge \frac{1}{2})\) için hem Tschebyschew üst sınırını (Satz 9.37 — Çebişev eşitsizliği: \(\mathbb{P}(|X-\mu| \ge \lambda) \le \frac{\sigma^2}{\lambda^2}\)) hem de tam olasılığı hesaplayıp karşılaştırınız. (c) \(Y = X^2\) için \(\operatorname{Cov}(X,Y) = 0\) olduğunu ama \(X\) ile \(Y\)'nin bağımsız olmadığını gösteriniz.</p>
   <div class="stepper">
     <div class="step-item" data-step-title="1. Adım: (a) Normalizasyon Sabiti c (∫ f_X = 1)">
       \(f_X(x) \ge 0\) için \(c > 0\) olmalıdır. \(1-x^2\) çift fonksiyon olduğundan \([-1,1]\) integrali \(2\times [0,1]\) olur:

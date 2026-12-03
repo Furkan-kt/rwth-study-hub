@@ -3174,7 +3174,7 @@
       {
         id: 22, cat: 'v09', badge: 'V09 F.23–37 • Hilbert & Analitik Sinyal',
         title: '22. Hilbert Dönüşümü, Analitik Sinyal s₊(t) & Allpass',
-        cue: '"Kausale Funktion", Re{S}↔Im{S}, s₊(t), Hilbert-Allpass veya Tab. 3.4 ayrışımı sorulursa',
+        cue: '"Kausale Funktion", Re{S}↔Im{S}, s₊(t), Hilbert-Allpass veya Tab. 3.4 (4 temel sinyal ayrışımı: Çift/Tek, Reel/Sanal, Analitik, Nedensel/Antinedensel) ayrışımı sorulursa',
         recipe: '1) Kausal h(t) için Im{S} = −Re{S} * 1/(πf) ve Re{S} = Im{S} * 1/(πf). 2) Analitik: S₊(f) = S(f)ε(f) ●─∘ s₊(t) = ½s(t) + (j/2)s(t)*(1/(πt)). 3) Allpass h(t)=1/(πt): |H|=1, φ=−(π/2)sgn(f) ⇒ cos(2πFt) → sin(2πFt)!',
         trap: 'Çift Hilbert uygulaması (1/(πf)) * (1/(πf)) = −δ(f) Eksi verir! Reel s(t) için s(t) = 2·Re{s₊(t)} ve s₋(t) = s₊*(t)\'dir!',
         casio: 'Lab 9 Sekme B ile rect(t) için ±½ kenarındaki logaritmik sıçramayı ve tek yanlı S₊(f)\'yi gör.',

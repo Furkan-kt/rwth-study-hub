@@ -563,8 +563,8 @@
         badge: 'Kap 1.2 • Def 1.9 & Satz 1.10',
         title: '2. Radialsymmetrisches Feld → Skalarpotential φ(r) Bulma',
         cue: 'F(x) = f(r)·ê_r (r = |x|, x ∈ ℝⁿ∖{0}) biçiminde yalnızca yarıçapa bağlı vektör alanı verilmiş.',
-        recipe: 'Satz 1.10 doğrudan uygulanır: tek değişkenli φ(x) = ϕ(r) = ∫ f(r) dr + c seç. Fizik işareti (E = −∇u, Coulomb) soruluyorsa eksi işaretini unutma!',
-        trap: 'Her Zentralfeld (F(x) = g(x)·x) radialsymmetrisch DEĞİLDİR! g(x) yalnızca r = |x| fonksiyonu değilse Satz 1.10 uygulanamaz.',
+        recipe: 'Satz 1.10 (radyal simetrik alan potansiyeli: F(x) = f(r)êᵣ ⇒ φ(x) = ∫f(r) dr + C) doğrudan uygulanır: tek değişkenli φ(x) = ϕ(r) = ∫ f(r) dr + c seç. Fizik işareti (E = −∇u, Coulomb) soruluyorsa eksi işaretini unutma!',
+        trap: 'Her Zentralfeld (F(x) = g(x)·x) radialsymmetrisch DEĞİLDİR! g(x) yalnızca r = |x| fonksiyonu değilse Satz 1.10 (radyal simetrik alan potansiyeli: F(x) = f(r)êᵣ ⇒ φ(x) = ∫f(r) dr + C) uygulanamaz.',
         check: 'Bulduğun ϕ(r) için zincir kuralıyla ∇ϕ(r) = ϕ′(r)·ê_r alıp verilen F(x) ile birebir kıyasla.',
         sec: 'sec-hm3-k1-grad',
       },
@@ -627,7 +627,7 @@
         cue: 'rot F = 0 olmasına rağmen bölgenin delikli (ℝ²∖{0}, halka) veya kesikli (geschlitzte Ebene) olduğu bir konservatiflik sorusu.',
         recipe: 'Satz 2.15 (Sterngebiet) ve Satz 2.25 (einfach zusammenhängend): ℝ²∖{0} basit bağlantılı DEĞİLDİR — Bsp 2.12 alanı F = (−y,x)/(x²+y²) için rot F = 0 ama ∮<sub>K_R</sub> F·dx = 2π ≠ 0! Oysa ℝ³∖{0} ve geschlitzte Ebene ℝ²∖(−∞,0]×{0} basit bağlantılıdır.',
         trap: 'rot F = 0 yalnızca GEREKLİ şarttır; tek başına konservatifliği garanti etmez! Bölgenin basit bağlantılı veya yıldız bölge olup olmadığını mutlaka yaz.',
-        check: 'Deliğin etrafından birim çember γ(t) = (cos t, sin t) boyunca ∮ F·dx hesapla: 0 değilse konservatif olamaz; Homotopie (Satz 2.22) gereği her R>0 için aynı değer çıkar.',
+        check: 'Deliğin etrafından birim çember γ(t) = (cos t, sin t) boyunca ∮ F·dx hesapla: 0 değilse konservatif olamaz; Homotopie (Satz 2.22 — homotopi değişmezliği: Rot F = 0 iken homotopik eğrilerde ∫_{γ₀} F·dx = ∫_{γ₁} F·dx) gereği her R>0 için aynı değer çıkar.',
         sec: 'sec-hm3-k2-poincare',
       },
 
@@ -637,7 +637,7 @@
         badge: 'Kap 3.1 • Satz 3.1 & Satz 3.3',
         title: '9. Parametreli İntegralde Türev ve Değişken Sınırlı Leibniz Kuralı',
         cue: 'F(y) = ∫<sub>α(y)</sub><sup>β(y)</sup> f(x, y) dx fonksiyonunun F′(y) türevi veya sürekliliği isteniyor.',
-        recipe: 'Sınırlar sabitse (Satz 3.1): F′(y) = ∫_a^b ∂f/∂y (x,y) dx. Sınırlar y\'ye bağlıysa (Leibniz, Satz 3.3): F′(y) = ∫<sub>α(y)</sub><sup>β(y)</sup> ∂f/∂y dx + f(β(y),y)·β′(y) − f(α(y),y)·α′(y).',
+        recipe: 'Sınırlar sabitse (Satz 3.1 — sonlu aralıkta parametre integrali: F(x) = ∫_a^b f(x,t) dt sürekli ve ∂F/∂xₖ = ∫_a^b ∂f/∂xₖ dt): F′(y) = ∫_a^b ∂f/∂y (x,y) dx. Sınırlar y\'ye bağlıysa (Leibniz, Satz 3.3 — Leibniz kuralı: d/dy ∫_{α(y)}^{β(y)} f(x,y) dx = ∫ ∂_y f dx + f(β(y),y)β′(y) − f(α(y),y)α′(y)): F′(y) = ∫<sub>α(y)</sub><sup>β(y)</sup> ∂f/∂y dx + f(β(y),y)·β′(y) − f(α(y),y)·α′(y).',
         trap: 'Alt sınır terimindeki EKSİ işaretini (−f(α(y),y)·α′(y)) ve β′(y), α′(y) iç türev çarpanlarını unutmak en sık yapılan hatadır!',
         check: 'Basit bir f(x,y) = 1 veya f(x,y) = x test fonksiyonu koy: F(y) = β(y)−α(y) ⇒ F′(y) = β′(y)−α′(y) formülle uyuşuyor mu?',
         sec: 'sec-hm3-k3-param',
@@ -679,7 +679,7 @@
         badge: 'Kap 4.1 • Satz 4.3 & Bem 4.4',
         title: '13. 2D Stokes / Greensche Formel (Kapalı Çizgi İntegrali ↔ Alan İntegrali)',
         cue: 'Pozitif yönlü kapalı ∂D sınırı boyunca zor bir ∮<sub>∂D</sub> (P dx + Q dy) veya ∫_D rot F dA isteniyor.',
-        recipe: 'Satz 4.3 / Bem 4.4: ∮<sub>∂D</sub> (P dx + Q dy) = ∬_D (∂Q/∂x − ∂P/∂y) dx dy. Çizgi integrali karışıksa (ör. polinomlar, parabol+doğru sınırı) alan integraline çevir; rot F sabitse sonuç (rot F)·|D| olarak anında çıkar!',
+        recipe: 'Satz 4.3 (düzlemde Stokes teoremi: ∬_D rot F dx dy = ∮_{∂D} F·dx) / Bem 4.4: ∮<sub>∂D</sub> (P dx + Q dy) = ∬_D (∂Q/∂x − ∂P/∂y) dx dy. Çizgi integrali karışıksa (ör. polinomlar, parabol+doğru sınırı) alan integraline çevir; rot F sabitse sonuç (rot F)·|D| olarak anında çıkar!',
         trap: '∂Q/∂x − ∂P/∂y sırası ve eğri yönü (CCW = +, CW = −) ters alınırsa sonuç tam ters işaretli çıkar! Ayrıca F, D\'nin İÇİNDE her noktada C¹ olmalı (delik/tekillik varsa uygulanmaz!).',
         check: 'Basit deneme: P = −y, Q = x koy ⇒ ∂Q/∂x − ∂P/∂y = 1 − (−1) = 2 > 0 ⇒ CCW çemberde ∮ = +2πR² > 0 (işaret tutuyor!).',
         sec: 'sec-hm3-k4-stokes',
@@ -711,7 +711,7 @@
         badge: 'Kap 7.1 • Def 7.1, Bsp 7.2 & Satz 7.4',
         title: '16. Punktweise vs Gleichmäßige Konvergenz (Supremumsnorm Testi)',
         cue: 'Bir f_n(x) fonksiyon dizisinin I aralığında noktasal ve düzgün yakınsaklığı sorgulanıyor.',
-        recipe: '1) Her x için f(x) = lim<sub>n→∞</sub> f_n(x) noktasal limitini bul. 2) Sürekli f_n dizisinin limiti f süreksizse (ör. xⁿ on [0,1]) Satz 7.4 gereği DÜZGÜN DEĞİLDİR! 3) Aksi halde a_n = sup<sub>x∈I</sub> |f_n(x) − f(x)| hesabını türev (ekstremum) ile yap: a_n → 0 ⇔ düzgün yakınsak.',
+        recipe: '1) Her x için f(x) = lim<sub>n→∞</sub> f_n(x) noktasal limitini bul. 2) Sürekli f_n dizisinin limiti f süreksizse (ör. xⁿ on [0,1]) Satz 7.4 (limit fonksiyonunun sürekliliği: sürekli fₙ → f düzgün yakınsarsa f de süreklidir) gereği DÜZGÜN DEĞİLDİR! 3) Aksi halde a_n = sup<sub>x∈I</sub> |f_n(x) − f(x)| hesabını türev (ekstremum) ile yap: a_n → 0 ⇔ düzgün yakınsak.',
         trap: 'Bir x₀ noktasında f_n(x₀) → f(x₀) olması düzgünlük vermez; kritik nokta x_n (ör. 1/√n) n ile hareket ediyor olabilir!',
         check: 'Şüpheli hareketli nokta testi: f_n\'nin tepe noktası x_n = 1/n veya 1/√n koyup f_n(x_n) → 0 mı yoksa ≠ 0 mı bak!',
         sec: 'sec-hm3-k7-konv',
@@ -721,7 +721,7 @@
         badge: 'Kap 7.2 • Satz 7.6 & Satz 7.8',
         title: '17. Limit–İntegral ve Limit–Türev Yer Değiştirme Şartları',
         cue: 'lim ∫_a^b f_n(x) dx = ∫_a^b f(x) dx veya (lim f_n)′ = lim f_n′ eşitliğinin geçerliliği soruluyor.',
-        recipe: 'İntegral (Satz 7.6): f_n → f [a,b]\'de DÜZGÜN yakınsaksa limit ile integral yer değiştirir. Türev (Satz 7.8): f_n → f düzgün yetmez! TÜREV dizisi f_n′ → g düzgün yakınsamalı ve en az bir x₀\'da f_n(x₀) yakınsamalıdır!',
+        recipe: 'İntegral (Satz 7.6 — limit–integral takası: [a,b]\'de fₙ → f düzgün yakınsaksa lim ∫_a^b fₙ dx = ∫_a^b f dx): f_n → f [a,b]\'de DÜZGÜN yakınsaksa limit ile integral yer değiştirir. Türev (Satz 7.8 — limit–türev takası: fₙ → f noktasal ve fₙ′ → g düzgün yakınsarsa f∈C¹ ve f′ = g): f_n → f düzgün yetmez! TÜREV dizisi f_n′ → g düzgün yakınsamalı ve en az bir x₀\'da f_n(x₀) yakınsamalıdır!',
         trap: 'f_n(x) = sin(nx)/n → 0 düzgün yakınsar ama f_n′(x) = cos(nx) yakınsamaz bile! Düzgün yakınsaklık türev yer değişimini GARANTİ ETMEZ.',
         check: 'Önce f_n′(x) dizisini açıkça yaz ve ‖f_n′ − g‖_sup → 0 olup olmadığını kontrol et; integralde ise aralık [a,b] sonlu mu bak.',
         sec: 'sec-hm3-k7-konv',
@@ -763,7 +763,7 @@
         badge: 'Kap 8.5 • Lemma 8.19, Satz 8.21, 8.25 & 8.26',
         title: '21. Dirichlet-Kern, Noktasal/Düzgün Fourier Yakınsaklık ve Sıçrama Ortalaması',
         cue: 'Fourier serisinin bir x₀ noktasında hangi değere yakınsadığı veya düzgün yakınsaklık şartı soruluyor.',
-        recipe: 'Parçalı C¹ (Satz 8.21): her x\'te seri ½(f(x⁺) + f(x⁻)) ortalamasına yakınsar! Düzgün yakınsaklık (Satz 8.25): f 2π-periyodik olarak HER YERDE SÜREKLİ (özellikle sınırda f(0) = f(2π)!) + parçalı C¹ olmalıdır. ∑|k|^m|c_k| < ∞ ⇒ f ∈ C^m (Satz 8.26).',
+        recipe: 'Parçalı C¹ (Satz 8.21 — noktasal yakınsaklık teoremi: parçalı C¹ periyodik f için T_N f(x) → ½(f(x⁺)+f(x⁻))): her x\'te seri ½(f(x⁺) + f(x⁻)) ortalamasına yakınsar! Düzgün yakınsaklık (Satz 8.25 — düzgün yakınsaklık teoremi: 2π-periyodik sürekli (f(0)=f(2π)) + parçalı C¹ ⇒ T_N f → f düzgün): f 2π-periyodik olarak HER YERDE SÜREKLİ (özellikle sınırda f(0) = f(2π)!) + parçalı C¹ olmalıdır. ∑|k|^m|c_k| < ∞ ⇒ f ∈ C^m (Satz 8.26 — katsayı sönümünden pürüzsüzlük: ∑|k|ᵐ|cₖ| < ∞ ⇒ f∈Cᵐ(ℝ) ve m kez terim terim türevlenebilir).',
         trap: 'f(x) sadece [0, 2π] içinde sürekli olsa bile f(0) ≠ f(2π) ise 2π-periyodik uzantıda SIÇRAMA vardır ⇒ düzgün yakınsaklık bozulur ve x=0\'da limit ½(f(0⁺)+f(2π⁻)) olur!',
         check: 'Uç nokta kontrolü: f(0⁺) ile f(2π⁻) eşit mi? Eşitse sürekli periyodik (düzgün yakınsak ✓), farklıysa sıçrama ortalaması al!',
         sec: 'sec-hm3-k8-konv',
@@ -1596,7 +1596,7 @@
         } else {
           roHtml = `
             <div><strong>Kapalı Çember K_R (R = ${fmtNum(R, 2)}):</strong> ∮<sub>K_R</sub> F·dx = <strong>${fmtNum(ic, 4)}</strong> (Tam değer: <strong>2π ≈ 6.2832</strong>)</div>
-            <div style="margin-top:4px;font-family:var(--font-sans);color:var(--text-muted)">Sürgüyü değiştirsen de sonuç R\'den bağımsız olarak hep 2π kalır (Satz 2.22 Homotopieinvarianz)!</div>
+            <div style="margin-top:4px;font-family:var(--font-sans);color:var(--text-muted)">Sürgüyü değiştirsen de sonuç R\'den bağımsız olarak hep 2π kalır (Satz 2.22 — homotopi değişmezliği: Rot F = 0 iken homotopik eğrilerde ∫_{γ₀} F·dx = ∫_{γ₁} F·dx — Homotopieinvarianz)!</div>
           `;
         }
       }
@@ -2032,7 +2032,7 @@
         intLim: 0,
         uniform: false,
         yMax: 1.25,
-        note: 'Noktasal limit x=1\'de süreksiz! n ne kadar büyük olursa olsun sup<sub>x∈[0,1]</sub> |xⁿ − f(x)| = 1 kalır → DÜZGÜN DEĞİL (Satz 7.4)!',
+        note: 'Noktasal limit x=1\'de süreksiz! n ne kadar büyük olursa olsun sup<sub>x∈[0,1]</sub> |xⁿ − f(x)| = 1 kalır → DÜZGÜN DEĞİL (Satz 7.4 — limit fonksiyonunun sürekliliği: sürekli fₙ → f düzgün yakınsarsa f de süreklidir)!',
       },
       xdiv: {
         label: 'f_n(x) = x / (1 + n·x²) on [0, 1]',
@@ -2056,7 +2056,7 @@
         intLim: 0,
         uniform: true,
         yMax: 1.0,
-        note: '‖f_n − 0‖_sup ≤ 1/n → 0 (DÜZGÜN ✓), ancak türev f_n′(x) = cos(nx) yakınsamaz bile! (Satz 7.8 uyarısı!)',
+        note: '‖f_n − 0‖_sup ≤ 1/n → 0 (DÜZGÜN ✓), ancak türev f_n′(x) = cos(nx) yakınsamaz bile! (Satz 7.8 — limit–türev takası: fₙ → f noktasal ve fₙ′ → g düzgün yakınsarsa f∈C¹ ve f′ = g — uyarısı!)',
       },
       bump: {
         label: 'f_n(x) = n·x·e^(−n·x²) on [0, 1]',
@@ -2343,7 +2343,7 @@
 
         const gibbsNote = wave === 'para'
           ? '<strong style="color:var(--accent-green)">Satz 8.25:</strong> f sürekli + f(0) = f(2π) = π²/4 ⇒ <strong>Gibbs YOK, düzgün yakınsak ✓!</strong>'
-          : '<strong style="color:var(--accent-amber)">Satz 8.21 &amp; Gibbs:</strong> Sıçrama noktasında T_N → ½(f(x⁺)+f(x⁻)) = 0; kenarda ~%9 Gibbs taşması N → ∞ olsa da sönmez!';
+          : '<strong style="color:var(--accent-amber)">Satz 8.21 (noktasal yakınsaklık teoremi: parçalı C¹ periyodik f için T_N f(x) → ½(f(x⁺)+f(x⁻))) &amp; Gibbs:</strong> Sıçrama noktasında T_N → ½(f(x⁺)+f(x⁻)) = 0; kenarda ~%9 Gibbs taşması N → ∞ olsa da sönmez!';
 
         roEl.innerHTML = `
           <div>${gibbsNote}</div>
@@ -2908,7 +2908,7 @@
         sol: `
           <ol>
             <li><strong>Integrabilität (ℝ² basit bağlantılı):</strong> ∂F₂/∂x = ${2 * a}x + ${2 * b}y = ∂F₁/∂y ⇒ rot F = 0 ⇒ konservatif ✓</li>
-            <li><strong>Potansiyel (Lemma 2.18):</strong> φ(x,y) = ∫ (${2 * a}xy + ${b}y²) dx = ${a}x²y + ${b}xy² + c(y).</li>
+            <li><strong>Potansiyel (Lemma 2.18 — eksenler boyunca potansiyel formülü: φ(x,y,z) = ∫ F₁(t,y₀,z₀)dt + ∫ F₂(x,t,z₀)dt + ∫ F₃(x,y,t)dt):</strong> φ(x,y) = ∫ (${2 * a}xy + ${b}y²) dx = ${a}x²y + ${b}xy² + c(y).</li>
             <li>∂φ/∂y = ${a}x² + ${2 * b}xy + c′(y) = F₂ ⇒ c′(y) = ${d} ⇒ c(y) = ${d}y. Dolayısıyla <strong>φ(x,y) = ${a}x²y + ${b}xy² + ${d}y</strong>.</li>
             <li><strong>1. Hauptsatz:</strong> ∫<sub>γ</sub> F·dx = φ(${p}, ${q}) − φ(0, 1) = ${valEnd} − ${valStart} = <strong>${ans}</strong>.</li>
           </ol>
@@ -2992,7 +2992,7 @@
         sol: `
           <ol>
             <li><strong>Cauchy–Hadamard:</strong> |a<sub>k</sub>|<sup>1/k</sup> = ${c} / (k<sup>1/k</sup>)<sup>${m}</sup> → ${c} / 1 = <strong>${c}</strong> ⇒ <strong>R = 1/${c} = ${fmtNum(1 / c, 4)}</strong>.</li>
-            <li><strong>Açık aralık:</strong> |x ${x0Txt}| &lt; 1/${c} ⇒ <strong>(${fmtFrac(x0 * c - 1, c)}, ${fmtFrac(x0 * c + 1, c)})</strong>; her kapalı alt aralıkta |x ${x0Txt}| ≤ r &lt; 1/${c} düzgün yakınsak (Satz 7.10).</li>
+            <li><strong>Açık aralık:</strong> |x ${x0Txt}| &lt; 1/${c} ⇒ <strong>(${fmtFrac(x0 * c - 1, c)}, ${fmtFrac(x0 * c + 1, c)})</strong>; her kapalı alt aralıkta |x ${x0Txt}| ≤ r &lt; 1/${c} düzgün yakınsak (Satz 7.10: kuvvet serisi |x−x₀| ≤ r < R üzerinde düzgün yakınsar ve |x−x₀| < R'de C^∞'dur).</li>
             <li><strong>Uç noktalar:</strong> ${endNote}</li>
           </ol>
         `,
@@ -3012,9 +3012,9 @@
         q: `2π-periyodik reel <strong>f(x) = ${d} + ${u}·cos(x) ${vTxt} + ${w}·cos(2x)</strong> için (a) <strong>c₀, c₁, c<sub>−1</sub>, c₂</strong> kompleks katsayılarını, (b) <strong>c₁(f′)</strong> türev katsayısını, (c) Parseval ile <strong>(1/2π)∫<sub>0</sub><sup>2π</sup> |f(x)|² dx</strong> değerini bulunuz.`,
         sol: `
           <ol>
-            <li><strong>Reel ↔ Kompleks (Lemma 8.4):</strong> a₀/2 = ${d} ⇒ <strong>c₀ = ${d}</strong>; c₁ = ½(a₁ − ib₁) = <strong>${c1Re} ${c1Im >= 0 ? '+ ' + c1Im : '− ' + Math.abs(c1Im)}i</strong>; c<sub>−1</sub> = c̄₁ = <strong>${c1Re} ${-c1Im >= 0 ? '+ ' + Math.abs(c1Im) : '− ' + Math.abs(c1Im)}i</strong>; <strong>c₂ = ${w / 2}</strong>.</li>
-            <li><strong>Türev Kuralı (Lemma 8.6):</strong> c₁(f′) = i·1·c₁ = <strong>${-c1Im} + ${c1Re}i</strong>.</li>
-            <li><strong>Parseval (Satz 8.13):</strong> |c₀|² + 2|c₁|² + 2|c₂|² = ${d * d} + ½(${u * u} + ${v * v}) + ½(${w * w}) = <strong>${fmtNum(energy, 2)}</strong>.</li>
+            <li><strong>Reel ↔ Kompleks (Lemma 8.4 — gerçel–karmaşık dönüşüm: c₀ = a₀/2, cₖ = ½(aₖ − ibₖ), c₋ₖ = ½(aₖ + ibₖ)):</strong> a₀/2 = ${d} ⇒ <strong>c₀ = ${d}</strong>; c₁ = ½(a₁ − ib₁) = <strong>${c1Re} ${c1Im >= 0 ? '+ ' + c1Im : '− ' + Math.abs(c1Im)}i</strong>; c<sub>−1</sub> = c̄₁ = <strong>${c1Re} ${-c1Im >= 0 ? '+ ' + Math.abs(c1Im) : '− ' + Math.abs(c1Im)}i</strong>; <strong>c₂ = ${w / 2}</strong>.</li>
+            <li><strong>Türev Kuralı (Lemma 8.6 — Fourier kuralları: çift⇒bₖ=0, tek⇒aₖ=0, f(x+τ)↦e^(ikτ)cₖ, f′↦ik·cₖ):</strong> c₁(f′) = i·1·c₁ = <strong>${-c1Im} + ${c1Re}i</strong>.</li>
+            <li><strong>Parseval (Satz 8.13 — karmaşık Parseval özdeşliği: ∑|cₖ|² = (1/2π)∫₀^{2π} |f(x)|² dx):</strong> |c₀|² + 2|c₁|² + 2|c₂|² = ${d * d} + ½(${u * u} + ${v * v}) + ½(${w * w}) = <strong>${fmtNum(energy, 2)}</strong>.</li>
           </ol>
         `,
       };
@@ -3032,7 +3032,7 @@
         q: `Bir üretim bandındaki parçaların <strong>%${pPct}</strong>\'i kusurlu (K). Bir sensör kusurlu parçayı <strong>%${sPct}</strong> olasılıkla yakalıyor (ℙ(T⁺|K)), ancak sağlam parçaya da <strong>%${fPct}</strong> yanlış alarm veriyor (ℙ(T⁺|K<sup>c</sup>)). Alarm çaldığına göre parçanın gerçekten kusurlu olma olasılığı <strong>ℙ(K|T⁺)</strong> nedir?`,
         sol: `
           <ol>
-            <li><strong>Totale Wahrscheinlichkeit (Satz 9.14):</strong> ℙ(T⁺) = ℙ(T⁺|K)ℙ(K) + ℙ(T⁺|K<sup>c</sup>)ℙ(K<sup>c</sup>) = ${fmtNum(s, 2)}·${fmtNum(p, 2)} + ${fmtNum(f, 2)}·${fmtNum(1 - p, 2)} = <strong>${fmtNum(pPos, 5)}</strong>.</li>
+            <li><strong>Totale Wahrscheinlichkeit (Satz 9.14: Toplam Olasılık P(B)=∑P(B|Aᵢ)P(Aᵢ) & Bayes Formülü P(Aₖ|B)=P(B|Aₖ)P(Aₖ)/P(B)):</strong> ℙ(T⁺) = ℙ(T⁺|K)ℙ(K) + ℙ(T⁺|K<sup>c</sup>)ℙ(K<sup>c</sup>) = ${fmtNum(s, 2)}·${fmtNum(p, 2)} + ${fmtNum(f, 2)}·${fmtNum(1 - p, 2)} = <strong>${fmtNum(pPos, 5)}</strong>.</li>
             <li><strong>Bayes Formülü:</strong> ℙ(K|T⁺) = (${fmtNum(s * p, 5)}) / (${fmtNum(pPos, 5)}) = <strong>${fmtNum(post, 4)} (%${fmtNum(post * 100, 2)})</strong>.</li>
             <li><strong>Sezgi Kontrolü:</strong> Taban oran %${pPct} küçük olduğundan yanlış alarmlar paydada baskındır; sonuç 0 ile 1 arasında ✓</li>
           </ol>
@@ -3054,8 +3054,8 @@
         sol: `
           <ol>
             <li><strong>Poisson momentleri (Bsp 9.28 & 9.33):</strong> 𝔼(X) = λ = <strong>${lam}</strong>, Var(X) = λ = <strong>${lam}</strong> (σ = √${lam} = ${sig}).</li>
-            <li><strong>Lineer dönüşüm (Lemma 9.30 & 9.35):</strong> 𝔼(Y) = ${a}·${lam} + ${b} = <strong>${a * lam + b}</strong>; Var(Y) = (${a})²·${lam} = <strong>${a * a * lam}</strong> (sabit +${b} varyansı değiştirmez!).</li>
-            <li><strong>Tschebyschew (Satz 9.37):</strong> ℙ(|X − ${lam}| ≥ ${thresh}) ≤ Var(X) / ${thresh}² = ${lam} / ${thresh * thresh} = <strong>1/${k * k} ≈ ${fmtNum(cheb, 4)}</strong>.</li>
+            <li><strong>Lineer dönüşüm (Lemma 9.30: beklenen değerin lineerliği E(X+cY)=E(X)+cE(Y) ve monotonluğu & 9.35):</strong> 𝔼(Y) = ${a}·${lam} + ${b} = <strong>${a * lam + b}</strong>; Var(Y) = (${a})²·${lam} = <strong>${a * a * lam}</strong> (sabit +${b} varyansı değiştirmez!).</li>
+            <li><strong>Tschebyschew (Satz 9.37 — Çebişev eşitsizliği: P(|X − μ| ≥ λ) ≤ σ²/λ²):</strong> ℙ(|X − ${lam}| ≥ ${thresh}) ≤ Var(X) / ${thresh}² = ${lam} / ${thresh * thresh} = <strong>1/${k * k} ≈ ${fmtNum(cheb, 4)}</strong>.</li>
           </ol>
         `,
       };
@@ -3139,7 +3139,7 @@
       {
         cat: 'k1',
         tag: 'Kap 1.2 • Def 1.9 & Satz 1.10 (Zentralfeld vs Radial)',
-        q: '2. ℝⁿ∖{0} üzerinde hangi vektör alanı sınıfı Satz 1.10 gereği DAİMA bir Gradientenfeld (skaler potansiyelli) olur?',
+        q: '2. ℝⁿ∖{0} üzerinde hangi vektör alanı sınıfı Satz 1.10 (Radyal Potansiyel) gereği DAİMA bir Gradientenfeld (skaler potansiyelli) olur?',
         opts: [
           'Her Zentralfeld F(x) = g(x)·x (g herhangi bir sürekli fonksiyon)',
           'Yalnızca sürekli radialsymmetrische alanlar F(x) = f(|x|)·ê_r',
@@ -3165,7 +3165,7 @@
       {
         cat: 'k1',
         tag: 'Kap 1.4 • Lemma 1.18 (2D Rotation & F⊥)',
-        q: '4. 2B vektör alanı F = (F₁, F₂)ᵀ ve 90° döndürülmüş F⊥ = (−F₂, F₁)ᵀ için Lemma 1.18\'deki doğru özdeşlik çifti hangisidir?',
+        q: '4. 2B vektör alanı F = (F₁, F₂)ᵀ ve 90° döndürülmüş F⊥ = (−F₂, F₁)ᵀ için Lemma 1.18\'deki (F⊥ İkiliği) doğru özdeşlik çifti hangisidir?',
         opts: [
           'div F = rot F⊥ ve div(F⊥) = −rot F',
           'div F = −rot F⊥ ve div(F⊥) = +rot F',
@@ -3201,12 +3201,12 @@
           '∫<sub>γ⁻¹</sub> F·dx = 0 olur',
         ],
         ans: 1,
-        exp: 'Lemma 2.3 & Bem 2.4: Vektör çizgi integrali yönelime bağlıdır ve γ⁻¹ ile eksi işaret alır; yay uzunluğu L(Γ) = ∫ |γ̇(t)| dt ise mutlak hız içerdiğinden yönelimden bağımsızdır!',
+        exp: 'Lemma 2.3 (yeniden parametrelendirme değişmezliği: artan τ için ∫_{γ∘τ} F·dx = ∫_γ F·dx) & Bem 2.4: Vektör çizgi integrali yönelime bağlıdır ve γ⁻¹ ile eksi işaret alır; yay uzunluğu L(Γ) = ∫ |γ̇(t)| dt ise mutlak hız içerdiğinden yönelimden bağımsızdır!',
       },
       {
         cat: 'k2',
         tag: 'Kap 2.2 • Lemma 2.7 (Standardabschätzung)',
-        q: '7. Uzunluğu L(Γ) = 4 olan bir Γ eğrisi üzerinde |F(x)| ≤ 3 sağlanıyorsa |∫_Γ F·dx| için Lemma 2.7\'nin garanti ettiği üst sınır nedir?',
+        q: '7. Uzunluğu L(Γ) = 4 olan bir Γ eğrisi üzerinde |F(x)| ≤ 3 sağlanıyorsa |∫_Γ F·dx| için Lemma 2.7\'nin (Standardabschätzung) garanti ettiği üst sınır nedir?',
         opts: ['3/4', '7', '12', '36'],
         ans: 2,
         exp: 'Lemma 2.7 (Standardabschätzung): |∫_Γ F·dx| ≤ sup<sub>x∈Γ</sub>|F(x)| · L(Γ) ≤ 3 · 4 = 12!',
@@ -3276,7 +3276,7 @@
           'f(x, t) sürekli ise majoranta gerek yoktur (Bsp 3.4 süreklidir)',
         ],
         ans: 1,
-        exp: 'Satz 3.5 & Bsp 3.4: f(x,t) = sin(tx)/t sürekli olduğu halde F(x) = ±π/2, 0 sıfırda süreksizdir! Majorant g(t) mutlaka x\'ten bağımsız ve integrallenebilir olmalıdır.',
+        exp: 'Satz 3.5 (Majorant kriteri: |f(x,t)| ≤ g(t) (ve |∂f/∂xₖ| ≤ h(t)) sağlayan x\'ten bağımsız integrallenebilir üst sınır varsa süreklilik/türev takası geçerlidir) & Bsp 3.4: f(x,t) = sin(tx)/t sürekli olduğu halde F(x) = ±π/2, 0 sıfırda süreksizdir! Majorant g(t) mutlaka x\'ten bağımsız ve integrallenebilir olmalıdır.',
       },
       {
         cat: 'k3',
@@ -3343,7 +3343,7 @@
           '∬_D (∂P/∂x − ∂Q/∂y) dx dy',
         ],
         ans: 2,
-        exp: 'Satz 4.3 & Bem 4.4: ∮<sub>∂D</sub> (P dx + Q dy) = ∬_D rot(P, Q) dx dy = ∬_D (∂Q/∂x − ∂P/∂y) dx dy! İlk seçenek Gauß (div), ikinci seçenek eksi hatalıdır!',
+        exp: 'Satz 4.3 (düzlemde Stokes teoremi: ∬_D rot F dx dy = ∮_{∂D} F·dx) & Bem 4.4: ∮<sub>∂D</sub> (P dx + Q dy) = ∬_D rot(P, Q) dx dy = ∬_D (∂Q/∂x − ∂P/∂y) dx dy! İlk seçenek Gauß (div), ikinci seçenek eksi hatalıdır!',
       },
       {
         cat: 'k4',
@@ -3405,12 +3405,12 @@
         q: '22. f_n(x) = sin(nx)/n dizisi [0, 1] üzerinde f(x) ≡ 0\'a düzgün yakınsar. Peki f_n′(x) = cos(nx) dizisi f′(x) = 0\'a yakınsar mı?',
         opts: [
           'Evet, çünkü f_n → f düzgün yakınsaktır',
-          'HAYIR! Satz 7.8 gereği limit–türev yer değişimi için f_n\'nin değil f_n′ türev dizisinin düzgün yakınsaması gerekir!',
+          'HAYIR! Satz 7.8 (limit–türev takası: fₙ → f noktasal ve fₙ′ → g düzgün yakınsarsa f∈C¹ ve f′ = g) gereği limit–türev yer değişimi için f_n\'nin değil f_n′ türev dizisinin düzgün yakınsaması gerekir!',
           'Evet, yalnızca x = 0\'da yakınsar',
           'Hayır, çünkü sin(nx)/n sürekli değildir',
         ],
         ans: 1,
-        exp: 'Satz 7.8: f_n → f düzgün yakınsaklığı integral yer değişimine (Satz 7.6) yeter, ama türev için YETMEZ! f_n′ → g düzgün yakınsak + bir x₀\'da f_n(x₀) yakınsak olmalıdır!',
+        exp: 'Satz 7.8: f_n → f düzgün yakınsaklığı integral yer değişimine (Satz 7.6 — limit–integral takası: [a,b]\'de fₙ → f düzgün yakınsaksa lim ∫_a^b fₙ dx = ∫_a^b f dx) yeter, ama türev için YETMEZ! f_n′ → g düzgün yakınsak + bir x₀\'da f_n(x₀) yakınsak olmalıdır!',
       },
       {
         cat: 'k7',
@@ -3469,7 +3469,7 @@
       {
         cat: 'k8',
         tag: 'Kap 8.1 • Lemma 8.6 (Simetri & Türev Kuralı)',
-        q: '27. Sürekli 2π-periyodik, parçalı C¹ ve TEK (ungerade: f(−x) = −f(x)) bir f fonksiyonu için Lemma 8.6 ne söyler?',
+        q: '27. Sürekli 2π-periyodik, parçalı C¹ ve TEK (ungerade: f(−x) = −f(x)) bir f fonksiyonu için Lemma 8.6 (5 Fourier Kuralı) ne söyler?',
         opts: [
           'Tüm b_k = 0 ve c_k(f′) = −ik·c_k(f)',
           'Tüm a_k = 0 (saf sinüs serisi) ve türev katsayısı c_k(f′) = +i·k·c_k(f)',
@@ -3503,7 +3503,7 @@
           'Sıçrama noktasında seri daima ıraksar',
         ],
         ans: 1,
-        exp: 'Satz 8.21 & Satz 8.25: Sıçramada seri sol/sağ limitin ortalamasına gider! [0,2π]\'de sürekli olup f(0)≠f(2π) olan fonksiyon (ör. f(x)=x) periyodik uzantıda sıçrama yapar ve düzgün yakınsamaz!',
+        exp: 'Satz 8.21 (noktasal yakınsaklık teoremi: parçalı C¹ periyodik f için T_N f(x) → ½(f(x⁺)+f(x⁻))) & Satz 8.25: Sıçramada seri sol/sağ limitin ortalamasına gider! [0,2π]\'de sürekli olup f(0)≠f(2π) olan fonksiyon (ör. f(x)=x) periyodik uzantıda sıçrama yapar ve düzgün yakınsamaz!',
       },
       {
         cat: 'k8',
@@ -3570,7 +3570,7 @@
           'Var(−3X + 5) = 41; her λ > 0 için kesin değer verir',
         ],
         ans: 1,
-        exp: 'Lemma 9.35 & Bem 9.38: Sabit +5 varyansı etkilemez, −3 çarpanı karesiyle ((−3)² = 9) çıkar ⇒ 9·4 = 36! Ve λ ≤ σ iken σ²/λ² ≥ 1 (zaten her olasılık ≤ 1!).',
+        exp: 'Lemma 9.35 (varyans kuralları: Var(cX+b) = c²Var(X) ve Var(X+Y) = Var(X)+Var(Y)+2Cov(X,Y)) & Bem 9.38: Sabit +5 varyansı etkilemez, −3 çarpanı karesiyle ((−3)² = 9) çıkar ⇒ 9·4 = 36! Ve λ ≤ σ iken σ²/λ² ≥ 1 (zaten her olasılık ≤ 1!).',
       },
       {
         cat: 'k9',
@@ -3583,7 +3583,7 @@
           'Bağımsız değişkenlerin kovaryansı 1\'dir',
         ],
         ans: 1,
-        exp: 'Lemma 9.41, Bsp 9.42 & Bsp 9.48: Bağımsız ⇒ unkorreliert, ama tersi YANLIŞTIR! Bsp 9.48\'de kareye tamamlama ile f_X, f_Y hep N(0,1) çıkar; f<sub>X,Y</sub> = f_X·f_Y ise ancak ρ = 0 iken tutar!',
+        exp: 'Lemma 9.41 (bağımsızlık ⇒ korelasyonsuzluk (Cov(X,Y)=0), ancak tersi genel olarak geçerli değildir), Bsp 9.42 & Bsp 9.48: Bağımsız ⇒ unkorreliert, ama tersi YANLIŞTIR! Bsp 9.48\'de kareye tamamlama ile f_X, f_Y hep N(0,1) çıkar; f<sub>X,Y</sub> = f_X·f_Y ise ancak ρ = 0 iken tutar!',
       },
     ];
 

@@ -488,14 +488,14 @@
         title: r`Radyal Simetrik Alanlar \(\mathbf{F}(\mathbf{x})=f(r)\hat{\mathbf{e}}_r\), Radyal \(\operatorname{div}/\Delta\) ve Coulomb`,
         teaser: r`Yalnızca \(r=\|\mathbf{x}\|\)'e bağlı alanın potansiyeli \(\varphi(r)\), radyal divergenz/Laplace \(\Delta h(r)\) veya harmonik kuvvet \(\alpha = 2-n\) sorulduğunda.`,
         cue: r`Soruda \(\mathbf{F}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r\) veya \(h(r) = \|\mathbf{x}\|^\alpha\), <code>radialsymmetrisch</code> vs <code>Zentralfeld</code>, \(\operatorname{div}(f(r)\hat{\mathbf{e}}_r)\), \(\Delta h(r) = 0\) ya da Coulomb alanı \(\mathbf{E}(\mathbf{x})=\frac{\mathbf{x}}{\|\mathbf{x}\|^3}\) geçiyorsa.`,
-        keywords: ['Radialsymmetrisch', 'Satz 1.10', r`\(\Delta h(r) = h'' + \frac{n-1}{r}h'\)`, 'Coulomb'],
+        keywords: ['Radialsymmetrisch', 'Satz 1.10 (radyal simetrik alan potansiyeli: \(\mathbf{F}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r \implies \varphi(\mathbf{x}) = \int f(r)\,dr + C\))', r`\(\Delta h(r) = h'' + \frac{n-1}{r}h'\)`, 'Coulomb'],
         steps: [
-          r`Önce alanın <strong>gerçekten radyal simetrik</strong> (yalnızca \(r=\|\mathbf{x}\|\)'e bağlı, açıdan bağımsız) olduğunu doğrula; öyleyse Satz 1.10 gereği potansiyel tek değişkenli integraldir: \(\varphi(\mathbf{x}) = \int f(r)\,dr + c\).`,
+          r`Önce alanın <strong>gerçekten radyal simetrik</strong> (yalnızca \(r=\|\mathbf{x}\|\)'e bağlı, açıdan bağımsız) olduğunu doğrula; öyleyse Satz 1.10 (radyal simetrik alan potansiyeli: \(\mathbf{F}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r \implies \varphi(\mathbf{x}) = \int f(r)\,dr + C\)) gereği potansiyel tek değişkenli integraldir: \(\varphi(\mathbf{x}) = \int f(r)\,dr + c\).`,
           r`Radyal divergenz için bileşen açmadan kısa yolu kullan: \(\operatorname{div}(f(r)\hat{\mathbf{e}}_r) = f'(r) + \frac{n-1}{r}f(r)\).`,
           r`Radyal Laplace için \(f(r)=h'(r)\) koy: \(\Delta h(r) = h''(r) + \frac{n-1}{r}h'(r)\). Harmoniklik (\(\Delta r^\alpha = 0\)) için \(\alpha(\alpha + n - 2) = 0 \implies \alpha = 0\) veya \(\alpha = 2-n\) (2B'de \(\ln r\), 3B'de \(1/r\)).`
         ],
         formula: r`\[\operatorname{div}\!\big(f(r)\hat{\mathbf{e}}_r\big) = f'(r) + \frac{n-1}{r}f(r), \qquad \Delta h(r) = h''(r) + \frac{n-1}{r}h'(r)\]`,
-        trap: r`Her <strong>Zentralfeld</strong> (\(\mathbf{F}(\mathbf{x}) = g(\mathbf{x})\mathbf{x}\)) radyal simetrik değildir! \(g\) açıya bağlıysa Satz 1.10 geçmez. Ayrıca \((n-1)/r\) katsayısında boyutu (\(n=2\) vs \(n=3\)) karıştırma: 3B'de \(r^{-1}\) harmoniktir, 2B'de \(\ln r\)!`,
+        trap: r`Her <strong>Zentralfeld</strong> (\(\mathbf{F}(\mathbf{x}) = g(\mathbf{x})\mathbf{x}\)) radyal simetrik değildir! \(g\) açıya bağlıysa Satz 1.10 (radyal simetrik alan potansiyeli: \(\mathbf{F}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r \implies \varphi(\mathbf{x}) = \int f(r)\,dr + C\)) geçmez. Ayrıca \((n-1)/r\) katsayısında boyutu (\(n=2\) vs \(n=3\)) karıştırma: 3B'de \(r^{-1}\) harmoniktir, 2B'de \(\ln r\)!`,
         check: r`Özel test: \(f(r)=r\) (\(\mathbf{F}(\mathbf{x})=\mathbf{x}\)) koyunca \(1 + \frac{n-1}{r}r = n = \operatorname{div}(\mathbf{x})\) çıkmalı; bulduğun \(\varphi(r)\) için \(\nabla\varphi = \varphi'(r)\hat{\mathbf{e}}_r = \mathbf{F}\) sağlamasını yap.`,
         links: [
           { kind: 'Skript', label: 'Kap. 1.2 · Radyal & Coulomb', href: '../homa3/index.html#sec-hm3-k1-grad' },
@@ -555,7 +555,7 @@
         title: r`1. Hauptsatz ve Potansiyel \(\varphi\) / Vektör Potansiyeli \(\mathbf{A}\) İnşası (Eksen & Poincaré)`,
         teaser: r`Karmaşık bir eğride yol bağımsızlığı (\(\varphi(\gamma(b))-\varphi(\gamma(a))\)) veya \(\mathbf{F}=\nabla\varphi\) / \(\mathbf{F}=\operatorname{rot}\mathbf{A}\) formülü kurmak istendiğinde.`,
         cue: r`Karmaşık bir eğri boyunca \(\int_\gamma \mathbf{F}\cdot d\mathbf{x}\) istenip alan düzgün görünüyorsa, ya da \(\operatorname{rot}\mathbf{F}=\mathbf{0}\) alanının skalarpotansiyeli \(\varphi\), \(\operatorname{div}\mathbf{F}=0\) alanının vektör potansiyeli \(\mathbf{A}\) soruluyorsa.`,
-        keywords: ['1. Hauptsatz', 'Gradientenfeld', 'Lemma 2.18', 'Poincaré-Formel', 'A17 kompakt destek'],
+        keywords: ['1. Hauptsatz', 'Gradientenfeld', 'Lemma 2.18 (eksenler boyunca potansiyel formülü: φ(x,y,z) = ∫ F₁(t,y₀,z₀)dt + ∫ F₂(x,t,z₀)dt + ∫ F₃(x,y,t)dt)', 'Poincaré-Formel', 'A17 kompakt destek'],
         steps: [
           r`Eğriyi parametrelendirmeden önce <strong>\(\operatorname{rot}\mathbf{F}=\mathbf{0}\) ve bölgenin basit bağlantılılığını</strong> kontrol et! Koşul tutarsa yolun şekli önemsizdir.`,
           r`<strong>Skalarpotansiyel (en pratik yol):</strong> \(\partial_x\varphi = F_1\) denkleminden \(x\)'e göre integre edip \(+c_1(y,z)\) ekle; \(y\)'ye türev alıp \(F_2\)'ye eşitleyip \(c_1\)'i bul; 3B'de \(z\) için tekrarla. Alternatif (Sterngebiet): \(\varphi(\mathbf{x}) = \int_0^1 \mathbf{F}(t\mathbf{x})\cdot\mathbf{x}\,dt\).`,
@@ -601,7 +601,7 @@
         title: r`Sonlu ve Değişken Sınırlı Parameterintegral (Leibniz Kuralı)`,
         teaser: r`\(F(y) = \int_{\alpha(y)}^{\beta(y)} f(x,y)\,dx\) türevi \(F'(y)\) veya bunun bir DGL'yi (\(y''+k^2 y = f\)) sağladığının kanıtı sorulduğunda.`,
         cue: r`İntegralin içinde ve/veya alt-üst sınırlarında parametre \(y\) (veya \(x\)) bulunup \(F'(y)\), \(F''(y)\) hesabı veya integral gösterimli bir fonksiyonun DGL çözümü olduğu isteniyorsa.`,
-        keywords: ['Parameterintegral', 'Leibnizregel', 'Satz 3.1 & Satz 3.3', r`\(y''+k^2y=f\)`],
+        keywords: ['Parameterintegral', 'Leibnizregel', 'Satz 3.1 (sonlu aralıkta parametre integrali: sürekli \(f\) için \(F(\mathbf{x}) = \int_a^b f(\mathbf{x},t)\,dt\) süreklidir ve \(\partial_{x_k} F = \int_a^b \partial_{x_k} f(\mathbf{x},t)\,dt\)) & Satz 3.3 (Leibniz kuralı: \(\frac{d}{dy}\int_{\alpha(y)}^{\beta(y)} f(x,y)\,dx = \int_{\alpha(y)}^{\beta(y)}\partial_y f(x,y)\,dx + f(\beta(y),y)\beta'(y) - f(\alpha(y),y)\alpha'(y)\))', r`\(y''+k^2y=f\)`],
         steps: [
           r`\(f\) ve \(\frac{\partial f}{\partial y}\)'nin kapalı bölgede sürekli, \(\alpha(y),\beta(y)\)'nin \(C^1\) olduğunu kısaca belirt.`,
           r`Sınırlar sabitse türevi doğrudan içeri al: \(F'(y) = \int_a^b \frac{\partial f}{\partial y}(x,y)\,dx\).`,
@@ -622,7 +622,7 @@
         topic: 'hm3-k3',
         title: r`Sonsuz Sınırlı Parameterintegral, Majorantenkriterium & Gauß İntegrali`,
         teaser: r`\(\int_0^\infty\) veya \(\int_{-\infty}^\infty\) parametreli integralin sürekliliği/türevi, \(\Gamma(x)\), Laplace veya Gauß–Fourier integrali sorulduğunda.`,
-        cue: r`Sonsuz sınırlı integralde <code>Majorantenkriterium</code> (Satz 3.5), \(\Gamma(x)\), \(\int_{-\infty}^\infty e^{-x^2}\cos(tx)\,dx\), Gauß hata integrali \(\int_0^\infty e^{-x^2}dx = \frac{\sqrt{\pi}}{2}\) veya süreksiz parametre integrali \(\Phi(s)\) sorulduğunda.`,
+        cue: r`Sonsuz sınırlı integralde <code>Majorantenkriterium</code> (Satz 3.5 — Majorant kriteri: \(|f(\mathbf{x},t)| \le g(t)\) (ve türev için \(|\partial_{x_k} f| \le h(t)\)) sağlayan \(\mathbf{x}\)'ten bağımsız integrallenebilir üst sınır varsa süreklilik ve türev–integral takası geçerlidir), \(\Gamma(x)\), \(\int_{-\infty}^\infty e^{-x^2}\cos(tx)\,dx\), Gauß hata integrali \(\int_0^\infty e^{-x^2}dx = \frac{\sqrt{\pi}}{2}\) veya süreksiz parametre integrali \(\Phi(s)\) sorulduğunda.`,
         keywords: ['Uneigentliches Parameterintegral', r`Majorante \(g(t)\)`, r`\(\Gamma(x)\)`, 'Gauß-Integral', 'DGL-Trick'],
         steps: [
           r`Her \(x_0\) için yerel bir \(V\) komşuluğu seç (\(x \in [a,b]\) veya \(x \ge \delta > 0\)) ve \(x\)'ten <strong>bağımsız</strong> integrallenebilir bir majorant \(g(t)\) (\(|f(x,t)|\le g(t)\) veya \(|\partial_x f|\le h(t)\), \(\int g(t)\,dt < \infty\)) göster.`,
@@ -686,12 +686,12 @@
         topic: 'hm3-k7',
         title: r`Noktasal vs Düzgün Yakınsaklık (\(\sup\)-Norm) ve Limit–İntegral / Limit–Türev Değişimi`,
         teaser: r`\(f_n(x)\) fonksiyon dizisinin düzgün yakınsaklık testi veya \(\lim \int f_n\) / \((\lim f_n)'\) yer değiştirme izni sorulduğunda.`,
-        cue: r`Bir \(f_n(x)\) dizisinin \(I\) aralığında <code>punktweise</code> ve <code>gleichmäßige Konvergenz</code> analizi, \(\|f_n - f\|_{\sup} \to 0\) veya limitin integral/türevle yer değiştirebilirliği (Satz 7.4, 7.6, 7.8) isteniyorsa.`,
-        keywords: ['Punktweise vs Gleichmäßig', r`\(\sup_{x\in I}|f_n(x)-f(x)|\)`, 'Satz 7.4', 'Satz 7.6 (İntegral)', 'Satz 7.8 (Türev)'],
+        cue: r`Bir \(f_n(x)\) dizisinin \(I\) aralığında <code>punktweise</code> ve <code>gleichmäßige Konvergenz</code> analizi, \(\|f_n - f\|_{\sup} \to 0\) veya limitin integral/türevle yer değiştirebilirliği (Satz 7.4 — limit fonksiyonunun sürekliliği: sürekli \(f_n \to f\) düzgün yakınsarsa \(f\) de süreklidir, 7.6, 7.8) isteniyorsa.`,
+        keywords: ['Punktweise vs Gleichmäßig', r`\(\sup_{x\in I}|f_n(x)-f(x)|\)`, 'Satz 7.4 (limit fonksiyonunun sürekliliği: sürekli \(f_n \to f\) düzgün yakınsarsa \(f\) de süreklidir)', 'Satz 7.6 (İntegral)', 'Satz 7.8 (Türev)'],
         steps: [
-          r`Önce her sabit \(x\in I\) için noktasal limiti bul: \(f(x) = \lim_{n\to\infty} f_n(x)\). Tüm \(f_n\) sürekli ama \(f\) süreksizse (ör. \(x^n\) üzerinde \([0,1]\)), Satz 7.4 gereği hemen "düzgün yakınsak DEĞİL" de.`,
+          r`Önce her sabit \(x\in I\) için noktasal limiti bul: \(f(x) = \lim_{n\to\infty} f_n(x)\). Tüm \(f_n\) sürekli ama \(f\) süreksizse (ör. \(x^n\) üzerinde \([0,1]\)), Satz 7.4 (limit fonksiyonunun sürekliliği: sürekli \(f_n \to f\) düzgün yakınsarsa \(f\) de süreklidir) gereği hemen "düzgün yakınsak DEĞİL" de.`,
           r`Aksi halde \(a_n = \sup_{x\in I}|f_n(x)-f(x)|\) değerini türev (ekstremum \(x_n\)) veya üst kestirimle hesapla: \(a_n \to 0 \iff\) düzgün yakınsak.`,
-          r`<strong>Yer değiştirme:</strong> Sonlu \([a,b]\)'de integral için \(f_n \to f\) düzgün yakınsaklığı yeterlidir (Satz 7.6). Türev için (Satz 7.8) \(f_n\)'in değil, <strong>türev dizisi \(f_n'\)'in düzgün yakınsaması</strong> + bir \(x_0\)'da \(f_n(x_0)\) yakınsaması şarttır!`
+          r`<strong>Yer değiştirme:</strong> Sonlu \([a,b]\)'de integral için \(f_n \to f\) düzgün yakınsaklığı yeterlidir (Satz 7.6 — limit ve integralin yer değiştirmesi: \([a,b]\)'de sürekli \(f_n \to f\) düzgün yakınsaksa \(\lim_{n\to\infty}\int_a^b f_n\,dx = \int_a^b f\,dx\)). Türev için (Satz 7.8 — limit ve türevin yer değiştirmesi: \(f_n \to f\) noktasal ve \(f_n' \to g\) düzgün yakınsarsa \(f \in C^1\) ve \(f' = g\)) \(f_n\)'in değil, <strong>türev dizisi \(f_n'\)'in düzgün yakınsaması</strong> + bir \(x_0\)'da \(f_n(x_0)\) yakınsaması şarttır!`
         ],
         formula: r`\[f_n \xrightarrow{\;\text{glm.}\;} f \iff \lim_{n\to\infty}\sup_{x\in I}|f_n(x)-f(x)| = 0\]`,
         trap: r`\(f_n(x)=\frac{\sin(nx)}{n}\) sıfıra düzgün yakınsar ama türevi \(\cos(nx)\) noktasal bile yakınsamaz! Düzgün yakınsaklık türevle yer değiştirmeyi tek başına garanti etmez. Ayrıca tepe noktası \(x_n\) \(n\) ile hareket ediyor olabilir (ör. \(x_n = 1/n\)).`,
@@ -728,12 +728,12 @@
         topic: 'hm3-k8',
         title: r`\(2\pi\)-Periyodik Fourier Katsayıları (\(c_k \leftrightarrow a_k, b_k\)) & Simetri/Türev Kuralları`,
         teaser: r`Skript Kap. 8 standardıyla \(c_k\) veya \(a_k, b_k\) hesabı, öteleme/türev katsayı ilişkisi veya testere dişi/parabol açılımı sorulduğunda.`,
-        cue: r`\(2\pi\)-periyodik bir \(f\) fonksiyonu verilip kompleks \(c_k\), reel \(a_k, b_k\) Fourier katsayıları, \(f(x+\tau)\) veya \(f'(x)\)'in katsayıları (Lemma 8.6) isteniyorsa.`,
-        keywords: [r`\(c_k = \frac{1}{2\pi}\int_0^{2\pi}f(x)e^{-ikx}dx\)`, r`\(\frac{a_0}{2}\)`, r`\(b_k = -2\operatorname{Im}(c_k)\)`, 'Lemma 8.6'],
+        cue: r`\(2\pi\)-periyodik bir \(f\) fonksiyonu verilip kompleks \(c_k\), reel \(a_k, b_k\) Fourier katsayıları, \(f(x+\tau)\) veya \(f'(x)\)'in katsayıları (Lemma 8.6 — Fourier hesap kuralları: gerçel \(f \Rightarrow c_{-k}=\overline{c_k}\); çift \(\Rightarrow b_k=0\); tek \(\Rightarrow a_k=0\); öteleme \(f(x+\tau)\mapsto e^{ik\tau}c_k\); türev \(f'\mapsto ik\,c_k\)) isteniyorsa.`,
+        keywords: [r`\(c_k = \frac{1}{2\pi}\int_0^{2\pi}f(x)e^{-ikx}dx\)`, r`\(\frac{a_0}{2}\)`, r`\(b_k = -2\operatorname{Im}(c_k)\)`, 'Lemma 8.6 (Fourier hesap kuralları: gerçel \(f \Rightarrow c_{-k}=\overline{c_k}\); çift \(\Rightarrow b_k=0\); tek \(\Rightarrow a_k=0\); öteleme \(f(x+\tau)\mapsto e^{ik\tau}c_k\); türev \(f'\mapsto ik\,c_k\))'],
         steps: [
           r`Simetriyi hemen kullan: \(f\) çiftse \(b_k = 0\) (yalnızca \(\cos\)), tekse \(a_k = 0\) (yalnızca \(\sin\)). \(k=0\) terimini (\(c_0 = \frac{a_0}{2}\)) mutlaka ayrı hesapla.`,
           r`Kompleks veya reel integrali al: \(c_k = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)e^{-ikx}\,dx\); dönüşümde \(c_k = \frac{1}{2}(a_k - i b_k)\) (\(k\ge 1\)), \(a_k = 2\operatorname{Re}(c_k)\), \(b_k = -2\operatorname{Im}(c_k)\).`,
-          r`Öteleme/türev sorularında integral alma, Lemma 8.6 uygula: \(f(x+\tau) \mapsto e^{i\tau k}c_k\) ve \(f' \mapsto i k\,c_k\) (sürekli \(2\pi\)-periyodik \(f\) için).`
+          r`Öteleme/türev sorularında integral alma, Lemma 8.6 (Fourier hesap kuralları: gerçel \(f \Rightarrow c_{-k}=\overline{c_k}\); çift \(\Rightarrow b_k=0\); tek \(\Rightarrow a_k=0\); öteleme \(f(x+\tau)\mapsto e^{ik\tau}c_k\); türev \(f'\mapsto ik\,c_k\)) uygula: \(f(x+\tau) \mapsto e^{i\tau k}c_k\) ve \(f' \mapsto i k\,c_k\) (sürekli \(2\pi\)-periyodik \(f\) için).`
         ],
         formula: r`\[T_N f(x) = \frac{a_0}{2} + \sum_{k=1}^{N}\big(a_k\cos(kx) + b_k\sin(kx)\big) = \sum_{k=-N}^{N} c_k e^{ikx}, \qquad c_k = \frac{a_k - ib_k}{2}\]`,
         trap: r`Reel serinin sabit terimi \(a_0\) değil <strong>\(\frac{a_0}{2}\)</strong>'dir (\(c_0 = a_0/2\))! Kompleks↔reel dönüşümünde \(b_k = \mathbf{-}2\operatorname{Im}(c_k)\) eksi işaretini ve \(f' \mapsto \mathbf{+}ik\,c_k\) işaretini karıştırma.`,
@@ -749,11 +749,11 @@
         topic: 'hm3-k8',
         title: r`Fourier Yakınsaklığı (Dirichlet-Kern, Sıçrama Ortalaması) & Parseval ile Seri Toplamları`,
         teaser: r`Fourier serisinin bir \(x_0\)'daki limiti, düzgün yakınsaklık şartı veya \(\sum 1/k^2\), \(\sum 1/k^4\) kapalı seri toplamı istendiğinde.`,
-        cue: r`Soruda Fourier serisinin noktasal/düzgün yakınsaklığı (Satz 8.21, 8.25, 8.26), sıçrama noktasındaki limit, <code>Dirichlet-Kern</code> \(D_N(x)\) veya <code>Parseval</code> ile sayısal sonsuz seri toplamı sorulduğunda.`,
+        cue: r`Soruda Fourier serisinin noktasal/düzgün yakınsaklığı (Satz 8.21 — noktasal yakınsaklık teoremi: parçalı \(C^1\) periyodik \(f\) için \(T_N f(x) \to \frac{1}{2}(f(x^+)+f(x^-))\), 8.25, 8.26), sıçrama noktasındaki limit, <code>Dirichlet-Kern</code> \(D_N(x)\) veya <code>Parseval</code> ile sayısal sonsuz seri toplamı sorulduğunda.`,
         keywords: [r`\(\frac{1}{2}(f(x^+)+f(x^-))\)`, r`\(f(0)=f(2\pi)\)`, 'Parseval', r`\(\sum 1/k^2 = \pi^2/6\)`],
         steps: [
-          r`<strong>Noktasal limit (Satz 8.21):</strong> Parçalı \(C^1\) fonksiyonun Fourier serisi her \(x\) noktasında \(\frac{1}{2}(f(x^+)+f(x^-))\) değerine yakınsar (sürekli noktalarda \(f(x)\)).`,
-          r`<strong>Düzgün yakınsaklık (Satz 8.25):</strong> Yalnızca \([0,2\pi]\) içinde sürekli olması yetmez — periyodik uzantıda uç noktaların birleştiğini (\(f(0)=f(2\pi)\) veya \(f(-\pi)=f(\pi)\)) ve parçalı \(C^1\) olduğunu kontrol et.`,
+          r`<strong>Noktasal limit (Satz 8.21 — noktasal yakınsaklık teoremi: parçalı \(C^1\) periyodik \(f\) için \(T_N f(x) \to \frac{1}{2}(f(x^+)+f(x^-))\)):</strong> Parçalı \(C^1\) fonksiyonun Fourier serisi her \(x\) noktasında \(\frac{1}{2}(f(x^+)+f(x^-))\) değerine yakınsar (sürekli noktalarda \(f(x)\)).`,
+          r`<strong>Düzgün yakınsaklık (Satz 8.25 — düzgün yakınsaklık teoremi: \(2\pi\)-periyodik, her yerde sürekli (\(f(0)=f(2\pi)\)) ve parçalı \(C^1\) ise \(T_N f \to f\) düzgün yakınsar):</strong> Yalnızca \([0,2\pi]\) içinde sürekli olması yetmez — periyodik uzantıda uç noktaların birleştiğini (\(f(0)=f(2\pi)\) veya \(f(-\pi)=f(\pi)\)) ve parçalı \(C^1\) olduğunu kontrol et.`,
           r`<strong>Seri toplamı (Parseval / Nokta koyma):</strong> Çift kuvvet toplamları (\(\sum 1/k^2, \sum 1/k^4\)) için Parseval özdeşliğini yaz veya sürekli bir \(x_0\) noktasını doğrudan Fourier serisine yerleştir.`
         ],
         formula: r`\[\sum_{k=-\infty}^{\infty}|c_k|^2 = \frac{1}{2\pi}\int_0^{2\pi}|f(x)|^2\,dx, \qquad \frac{a_0^2}{2} + \sum_{k=1}^{\infty}(a_k^2 + b_k^2) = \frac{1}{\pi}\int_0^{2\pi}|f(x)|^2\,dx\]`,

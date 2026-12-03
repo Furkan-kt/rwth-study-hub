@@ -1210,7 +1210,7 @@
       `;
 
       const status = isSing
-        ? '<strong style="color:var(--accent-amber)">s = 1 (TEKİLLİK!):</strong> (1+cos θ)/(2+2cos θ) = ½ (θ≠π) ⇒ Φ(1) = <strong>π ≈ 3.1416</strong>! Payda (1, π)\'de 0 olduğundan Satz 3.1 ile çelişmez!'
+        ? '<strong style="color:var(--accent-amber)">s = 1 (TEKİLLİK!):</strong> (1+cos θ)/(2+2cos θ) = ½ (θ≠π) ⇒ Φ(1) = <strong>π ≈ 3.1416</strong>! Payda (1, π)\'de 0 olduğundan Satz 3.1 (sonlu aralıkta parametre integrali: F(x) = ∫_a^b f(x,t) dt sürekli ve ∂F/∂xₖ = ∫_a^b ∂f/∂xₖ dt) ile çelişmez!'
         : s < 1
           ? '<strong style="color:var(--accent-green)">0 ≤ s &lt; 1:</strong> Çember (0,0) deliğini 1 kez CCW sarar ⇒ Homotopi ile Φ(s) = Φ(0) = <strong>2π ≈ 6.2832</strong>!'
           : '<strong style="color:var(--rwth-blue)">s &gt; 1:</strong> Çember tamamen basit bağlantılı {x &gt; 0} sağ yarı düzleminde kalır ⇒ F = ∇arctan(y/x) ⇒ Φ(s) = <strong>0.0000</strong>!';
@@ -1482,7 +1482,7 @@
           'Aslında homotopiktirler',
         ],
         ans: 1,
-        exp: 'Blatt 4 B8(c): Homotopik kapalı eğrilerde rot F = 0 olan her alan aynı çizgi integralini vermelidir (Satz 2.22). Burada +2π ≠ −2π olduğundan homotopi imkansızdır!',
+        exp: 'Blatt 4 B8(c): Homotopik kapalı eğrilerde rot F = 0 olan her alan aynı çizgi integralini vermelidir (Satz 2.22 — homotopi değişmezliği: Rot F = 0 iken homotopik eğrilerde ∫_{γ₀} F·dx = ∫_{γ₁} F·dx). Burada +2π ≠ −2π olduğundan homotopi imkansızdır!',
       },
       {
         grp: 'b34',
@@ -1523,7 +1523,7 @@
           'Çünkü Φ(1) tanımsızdır (var değildir)',
         ],
         ans: 1,
-        exp: 'Blatt 5 A19(b): s = 1\'de θ ≠ π için integrand ½ olduğundan Φ(1) = π mevcuttur! Ancak g(s, θ) noktası (1, π)\'de tekil (süreksiz) olduğu için Satz 3.1 hipotezi bozulur.',
+        exp: 'Blatt 5 A19(b): s = 1\'de θ ≠ π için integrand ½ olduğundan Φ(1) = π mevcuttur! Ancak g(s, θ) noktası (1, π)\'de tekil (süreksiz) olduğu için Satz 3.1 (sonlu aralıkta parametre integrali: F(x) = ∫_a^b f(x,t) dt sürekli ve ∂F/∂xₖ = ∫_a^b ∂f/∂xₖ dt) hipotezi bozulur.',
       },
       {
         grp: 'b5',

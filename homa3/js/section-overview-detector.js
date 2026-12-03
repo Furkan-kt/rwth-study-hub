@@ -90,7 +90,7 @@ window.SECTIONS['sec-hm3-overview'] = String.raw`
     <div class="card" style="margin:0;padding:14px">
       <div class="badge" style="margin-bottom:6px">Modül 5 • Kap. 1.1–1.2 (S. 1–3)</div>
       <h4 style="margin-top:0">K1A: Jacobimatrix, Gradient &amp; Radyal</h4>
-      <p style="font-size:12.8px">\(Df\), \(\nabla f=(Df)^\top\), zincir kuralı, \(\nabla r = \hat{\mathbf{e}}_r\), Coulomb potansiyeli ve Satz 1.10 radyal alanlar.</p>
+      <p style="font-size:12.8px">\(Df\), \(\nabla f=(Df)^\top\), zincir kuralı, \(\nabla r = \hat{\mathbf{e}}_r\), Coulomb potansiyeli ve Satz 1.10 (radyal simetrik alan potansiyeli: \(\mathbf{F}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r \implies \varphi(\mathbf{x}) = \int f(r)\,dr + C\)) radyal alanlar.</p>
       <button class="btn primary" type="button" onclick="goSec('sec-hm3-k1-grad')">Modüle Git →</button>
     </div>
 
@@ -160,7 +160,7 @@ window.SECTIONS['sec-hm3-overview'] = String.raw`
     <div class="card" style="margin:0;padding:14px">
       <div class="badge" style="margin-bottom:6px">Modül 15 • Kap. 8.5 (+8.3) • Lab 6</div>
       <h4 style="margin-top:0">K8B: Dirichlet-Kern, Yakınsama &amp; Parseval</h4>
-      <p style="font-size:12.8px">Bessel/Parseval (\(\pi^2/6\)), \(D_N(x)\), sıçrama ortalaması, Satz 8.25 düzgün yakınsama ve <strong>Lab 6: Fourier</strong>.</p>
+      <p style="font-size:12.8px">Bessel/Parseval (\(\pi^2/6\)), \(D_N(x)\), sıçrama ortalaması, Satz 8.25 (düzgün yakınsaklık teoremi: \(2\pi\)-periyodik, her yerde sürekli (\(f(0)=f(2\pi)\)) ve parçalı \(C^1\) ise \(T_N f \to f\) düzgün yakınsar) düzgün yakınsama ve <strong>Lab 6: Fourier</strong>.</p>
       <button class="btn primary" type="button" onclick="goSec('sec-hm3-k8-konv')">Modüle Git →</button>
     </div>
 
@@ -211,7 +211,7 @@ window.SECTIONS['sec-hm3-overview'] = String.raw`
 
     <div class="trap-box callout danger">
       <div class="callout-title">2. Zentralfeld vs Radialsymmetrisch Karışıklığı (Kap. 1.2, S. 3)</div>
-      \(\mathbf{F}(\mathbf{x}) = g(\mathbf{x})\mathbf{x}\) sadece <span class="de-term" data-tr="Merkezi Alan">Zentralfeld</span>'dir; katsayı \(g(\mathbf{x})\) açıya/yöne bağlıysa potansiyel alan olmak zorunda değildir! Yalnızca büyüklüğü tek başına yarıçap \(r = \|\mathbf{x}\|\)'e bağlı olan <strong>sürekli <span class="de-term" data-tr="Radyal Simetrik Alan">radialsymmetrisch</span></strong> alanlar \(\mathbf{F}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r\) (Satz 1.10) kesinlikle \(\varphi(\mathbf{x}) = \int f(r)\,dr + c\) potansiyeline sahiptir.
+      \(\mathbf{F}(\mathbf{x}) = g(\mathbf{x})\mathbf{x}\) sadece <span class="de-term" data-tr="Merkezi Alan">Zentralfeld</span>'dir; katsayı \(g(\mathbf{x})\) açıya/yöne bağlıysa potansiyel alan olmak zorunda değildir! Yalnızca büyüklüğü tek başına yarıçap \(r = \|\mathbf{x}\|\)'e bağlı olan <strong>sürekli <span class="de-term" data-tr="Radyal Simetrik Alan">radialsymmetrisch</span></strong> alanlar \(\mathbf{F}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r\) (Satz 1.10 — radyal simetrik alan potansiyeli: \(\mathbf{F}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r \implies \varphi(\mathbf{x}) = \int f(r)\,dr + C\)) kesinlikle \(\varphi(\mathbf{x}) = \int f(r)\,dr + c\) potansiyeline sahiptir.
     </div>
 
     <div class="trap-box callout danger">
@@ -256,7 +256,7 @@ window.SECTIONS['sec-hm3-overview'] = String.raw`
 
     <div class="trap-box callout danger">
       <div class="callout-title">11. 2B Stokes Yönelimi: Sol El Kuralı &amp; Halka İç Sınırı (Kap. 4.1, S. 31–32)</div>
-      Satz 4.3'teki pozitif yönelimde \(\partial D\) üzerinde yürürken bölge \(D\) daima <strong>SOL tarafında</strong> kalır! Tek parçalı bir bölgede bu saat yönünün tersidir (CCW); ancak ortası delik bir <span class="de-term" data-tr="Halka Bölge">Ringgebiet</span> için dış çember <strong>CCW</strong>, iç çember ise <strong>CW (saat yönünde)</strong> dönmek zorundadır!
+      Satz 4.3'teki (düzlemde Stokes teoremi: \(\iint_D \operatorname{rot}\mathbf{F}\,dx\,dy = \oint_{\partial D} \mathbf{F}\cdot d\mathbf{x}\)) pozitif yönelimde \(\partial D\) üzerinde yürürken bölge \(D\) daima <strong>SOL tarafında</strong> kalır! Tek parçalı bir bölgede bu saat yönünün tersidir (CCW); ancak ortası delik bir <span class="de-term" data-tr="Halka Bölge">Ringgebiet</span> için dış çember <strong>CCW</strong>, iç çember ise <strong>CW (saat yönünde)</strong> dönmek zorundadır!
     </div>
 
     <div class="trap-box callout danger">
@@ -271,7 +271,7 @@ window.SECTIONS['sec-hm3-overview'] = String.raw`
 
     <div class="trap-box callout danger">
       <div class="callout-title">14. Limit–Türev Değişimi İçin \(f_n'\)'in Düzgün Yakınsaklığı Şarttır! (Kap. 7.2, S. 55)</div>
-      \(f_n(x) = \frac{\sin(nx)}{n}\) dizisi \(f \equiv 0\) fonksiyonuna düzgün yakınsar (\(\|f_n\|_{\sup} = \frac{1}{n} \to 0\)), fakat \(f_n'(x) = \cos(nx)\) limiti bile yoktur! Satz 7.8 uyarınca \((\lim f_n)' = \lim f_n'\) yazabilmek için <strong>türev dizisi \(f_n'\)'in düzgün yakınsaması</strong> ve en az bir \(x_0\) noktasında \(f_n(x_0)\)'ın yakınsaması gerekir!
+      \(f_n(x) = \frac{\sin(nx)}{n}\) dizisi \(f \equiv 0\) fonksiyonuna düzgün yakınsar (\(\|f_n\|_{\sup} = \frac{1}{n} \to 0\)), fakat \(f_n'(x) = \cos(nx)\) limiti bile yoktur! Satz 7.8 (limit ve türevin yer değiştirmesi: \(f_n \to f\) noktasal ve \(f_n' \to g\) düzgün yakınsarsa \(f \in C^1\) ve \(f' = g\)) uyarınca \((\lim f_n)' = \lim f_n'\) yazabilmek için <strong>türev dizisi \(f_n'\)'in düzgün yakınsaması</strong> ve en az bir \(x_0\) noktasında \(f_n(x_0)\)'ın yakınsaması gerekir!
     </div>
 
     <div class="trap-box callout danger">
@@ -296,7 +296,7 @@ window.SECTIONS['sec-hm3-overview'] = String.raw`
 
     <div class="trap-box callout danger">
       <div class="callout-title">19. Fourier Noktasal Limit \(\frac{1}{2}(f(x^+)+f(x^-))\) &amp; \(f(0)=f(2\pi)\) Periyodiklik Şartı (Kap. 8.5, S. 73–75)</div>
-      Parçalı \(C^1\) fonksiyonun Fourier serisi sıçrama noktalarında sol ve sağ limitin aritmetik ortalaması \(\frac{1}{2}(f(x^+)+f(x^-))\)'e yakınsar (Satz 8.21). Düzgün yakınsama için (Satz 8.25) sadece \([0,2\pi]\) içinde sürekli olmak yetmez: periyodik uzantıda uç noktada basamak doğmaması için <strong>\(f(0) = f(2\pi)\)</strong> (veya \([-\pi,\pi]\)'de \(f(-\pi)=f(\pi)\)) şarttır!
+      Parçalı \(C^1\) fonksiyonun Fourier serisi sıçrama noktalarında sol ve sağ limitin aritmetik ortalaması \(\frac{1}{2}(f(x^+)+f(x^-))\)'e yakınsar (Satz 8.21 — noktasal yakınsaklık teoremi: parçalı \(C^1\) periyodik \(f\) için \(T_N f(x) \to \frac{1}{2}(f(x^+)+f(x^-))\)). Düzgün yakınsama için (Satz 8.25 — düzgün yakınsaklık teoremi: \(2\pi\)-periyodik, her yerde sürekli (\(f(0)=f(2\pi)\)) ve parçalı \(C^1\) ise \(T_N f \to f\) düzgün yakınsar) sadece \([0,2\pi]\) içinde sürekli olmak yetmez: periyodik uzantıda uç noktada basamak doğmaması için <strong>\(f(0) = f(2\pi)\)</strong> (veya \([-\pi,\pi]\)'de \(f(-\pi)=f(\pi)\)) şarttır!
     </div>
 
     <div class="trap-box callout danger">
@@ -306,7 +306,7 @@ window.SECTIONS['sec-hm3-overview'] = String.raw`
 
     <div class="trap-box callout danger">
       <div class="callout-title">21. İkili Bağımsızlık (\(\text{paarweise}\)) \(\neq\) Toplu Bağımsızlık! (Kap. 9.2, S. 86)</div>
-      Üç veya daha fazla olayın (<span class="de-term" data-tr="Karşılıklı / Toplu Bağımsızlık">Unabhängigkeit vieler Ereignisse</span>) bağımsız olması için her ikilinin \(\mathbb{P}(A_i\cap A_j)=\mathbb{P}(A_i)\mathbb{P}(A_j)\) sağlaması YETMEZ; üçlü ve tüm alt küme kesişimleri için de \(\mathbb{P}\!\left(\bigcap_{i\in I} A_i\right) = \prod_{i\in I}\mathbb{P}(A_i)\) sağlanmalıdır (Def. 9.13)!
+      Üç veya daha fazla olayın (<span class="de-term" data-tr="Karşılıklı / Toplu Bağımsızlık">Unabhängigkeit vieler Ereignisse</span>) bağımsız olması için her ikilinin \(\mathbb{P}(A_i\cap A_j)=\mathbb{P}(A_i)\mathbb{P}(A_j)\) sağlaması YETMEZ; üçlü ve tüm alt küme kesişimleri için de \(\mathbb{P}\!\left(\bigcap_{i\in I} A_i\right) = \prod_{i\in I}\mathbb{P}(A_i)\) sağlanmalıdır (Def. 9.13 — çoklu olay bağımsızlığı: her sonlu alt küme için \(\mathbb{P}(\bigcap A_{i_r}) = \prod \mathbb{P}(A_{i_r})\))!
     </div>
 
     <div class="trap-box callout danger">

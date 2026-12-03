@@ -105,14 +105,14 @@ window.SECTIONS['sec-hm3-k3-param'] = String.raw`
     </div>
     <div class="step-item" data-step-title="Adım 5: Soldan Limit h ↗ 0 ve Türevin Sürekliliği">
       <p>Tamamen aynı argümanı \([-h_0, 0] \times [a, b]\) kompakt kutusu üzerinde \(h \nearrow 0\) (negatif adımlar) için tekrarladığımızda soldan limit de aynı \(\int_a^b \frac{\partial f}{\partial x_k}(\mathbf{x}, t)\,dt\) değerini verir. Sağdan ve soldan limitler eşit olduğundan \(\frac{\partial F}{\partial x_k}(\mathbf{x})\) vardır ve formül ispatlanmıştır.</p>
-      <p>Son olarak \(\frac{\partial F}{\partial x_k}\)'nın <em>sürekli</em> olduğu nereden gelir? \(\frac{\partial f}{\partial x_k} : U \times [a, b] \to \mathbb{R}\) sürekli olduğundan, Satz 3.1'in ilk kısmını (süreklilik teoremini) \(f\) yerine \(\frac{\partial f}{\partial x_k}\) fonksiyonuna uygularız; çıkan parametre integrali \(\mathbf{x} \mapsto \int_a^b \frac{\partial f}{\partial x_k}(\mathbf{x}, t)\,dt = \frac{\partial F}{\partial x_k}(\mathbf{x})\) süreklidir. Böylece \(F \in C^1(U)\) olur.</p>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Türevin varlığı tek başına "sürekli türevlenebilirlik" (\(C^1\)) vermez; Satz 3.1'in ilk cümlesini türev integraline geri besleyerek \(C^1\) şartını da eksiksiz kapattık.</div>
+      <p>Son olarak \(\frac{\partial F}{\partial x_k}\)'nın <em>sürekli</em> olduğu nereden gelir? \(\frac{\partial f}{\partial x_k} : U \times [a, b] \to \mathbb{R}\) sürekli olduğundan, Satz 3.1'in (sonlu aralıkta parametre integrali: sürekli \(f\) için \(F(\mathbf{x}) = \int_a^b f(\mathbf{x},t)\,dt\) süreklidir ve \(\partial_{x_k} F = \int_a^b \partial_{x_k} f(\mathbf{x},t)\,dt\)) ilk kısmını (süreklilik teoremini) \(f\) yerine \(\frac{\partial f}{\partial x_k}\) fonksiyonuna uygularız; çıkan parametre integrali \(\mathbf{x} \mapsto \int_a^b \frac{\partial f}{\partial x_k}(\mathbf{x}, t)\,dt = \frac{\partial F}{\partial x_k}(\mathbf{x})\) süreklidir. Böylece \(F \in C^1(U)\) olur.</p>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Türevin varlığı tek başına "sürekli türevlenebilirlik" (\(C^1\)) vermez; Satz 3.1'in (sonlu aralıkta parametre integrali: sürekli \(f\) için \(F(\mathbf{x}) = \int_a^b f(\mathbf{x},t)\,dt\) süreklidir ve \(\partial_{x_k} F = \int_a^b \partial_{x_k} f(\mathbf{x},t)\,dt\)) ilk cümlesini türev integraline geri besleyerek \(C^1\) şartını da eksiksiz kapattık.</div>
     </div>
   </div>
 
   <div class="callout">
     <div class="callout-title">Bemerkung 3.2 — Kapalı Parametre Aralığı \([c, d]\) (Skript S. 22)</div>
-    <p>Satz 3.1 açık \(U\) kümesi yerine kapalı bir \([c, d]\) parametre aralığında da aynen geçerlidir: \(f : [a, b] \times [c, d] \to \mathbb{R}\) sürekli ise \(F(y) = \int_a^b f(x, y)\,dx\) fonksiyonu \([c, d]\)'de süreklidir. Ayrıca \(\frac{\partial f}{\partial y}\) tüm \([a, b] \times [c, d]\)'de var ve sürekli ise \(F\), \([c, d]\) üzerinde sürekli türevlenebilirdir.</p>
+    <p>Satz 3.1 (sonlu aralıkta parametre integrali: sürekli \(f\) için \(F(\mathbf{x}) = \int_a^b f(\mathbf{x},t)\,dt\) süreklidir ve \(\partial_{x_k} F = \int_a^b \partial_{x_k} f(\mathbf{x},t)\,dt\)) açık \(U\) kümesi yerine kapalı bir \([c, d]\) parametre aralığında da aynen geçerlidir: \(f : [a, b] \times [c, d] \to \mathbb{R}\) sürekli ise \(F(y) = \int_a^b f(x, y)\,dx\) fonksiyonu \([c, d]\)'de süreklidir. Ayrıca \(\frac{\partial f}{\partial y}\) tüm \([a, b] \times [c, d]\)'de var ve sürekli ise \(F\), \([c, d]\) üzerinde sürekli türevlenebilirdir.</p>
     <p><em>Küçük not:</em> Uç noktalarda aralık dışına çıkamayacağımız için, sol uç \(y = c\)'de <strong>sağdan</strong> (\(h \searrow 0\)) ve sağ uç \(y = d\)'de <strong>soldan</strong> (\(h \nearrow 0\)) tek taraflı türevler kastedilir. (Skript S. 22'de kelimelerin sırası <em>links- bzw. rechtsseitig</em> şeklinde ters dizilmiştir; fiziksel yön daima aralığın içine doğrudur!)</p>
   </div>
 </div>
@@ -210,18 +210,18 @@ window.SECTIONS['sec-hm3-k3-param'] = String.raw`
       <p>Bu sayede \(F(y)\) basitçe bir bileşke fonksiyon olur: \(F(y) = G\bigl(\alpha(y),\, \beta(y),\, y\bigr)\).</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Aynı \(y\) harfi üç farklı yerde geçtiği için kafamızın karışmasını önledik. Her yeri ayrı bir harfle (\(u, v, w\)) etiketleyip kısmi türevleri tek tek alacağız.</div>
     </div>
-    <div class="step-item" data-step-title="Adım 2: Üç Kısmi Türevi (HDI + Satz 3.1) Hesapla">
+    <div class="step-item" data-step-title="Adım 2: Üç Kısmi Türevi (HDI + Satz 3.1 — sonlu aralıkta parametre integrali: F(x) = ∫_a^b f(x,t) dt sürekli ve ∂F/∂xₖ = ∫_a^b ∂f/∂xₖ dt) Hesapla">
       <ul>
         <li><strong>Üst sınıra (\(v\)) göre:</strong> <span class="de-term" data-tr="Hauptsatz der Differential- und Integralrechnung — üst sınıra göre türev integrandı verir.">HDI</span> gereği \(\frac{\partial G}{\partial v}(u, v, w) = f(v, w)\).</li>
         <li><strong>Alt sınıra (\(u\)) göre:</strong> İntegralin sınırlarını ters çevirdiğimizde öne eksi işareti gelir: \(\int_u^v = -\int_v^u\). HDI ile \(\frac{\partial G}{\partial u}(u, v, w) = -f(u, w)\).</li>
         <li><strong>İç parametreye (\(w\)) göre:</strong> \(u\) ve \(v\) sabit tutulduğundan Satz 3.1 (ve Bem 3.2) doğrudan uygulanır: \(\frac{\partial G}{\partial w}(u, v, w) = \int_u^v \frac{\partial f}{\partial w}(x, w)\,dx\).</li>
       </ul>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Üç kısmi türev de ayrı ayrı yalnızca tek bir kural gerektiriyor: ikisi 1D analizden HDI, biri de az önce ispatladığımız Satz 3.1!</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Üç kısmi türev de ayrı ayrı yalnızca tek bir kural gerektiriyor: ikisi 1D analizden HDI, biri de az önce ispatladığımız Satz 3.1 (sonlu aralıkta parametre integrali: sürekli \(f\) için \(F(\mathbf{x}) = \int_a^b f(\mathbf{x},t)\,dt\) süreklidir ve \(\partial_{x_k} F = \int_a^b \partial_{x_k} f(\mathbf{x},t)\,dt\))!</div>
     </div>
     <div class="step-item" data-step-title="Adım 3: Çok Değişkenli Zincir Kuralını Birleştir">
       <p>Satz 1.2 (Kettenregel) gereği \(u = \alpha(y)\), \(v = \beta(y)\), \(w = y\) yerine koyarak çarpıp toplarız:</p>
       \[ \begin{aligned} F'(y) &= \frac{\partial G}{\partial u}\cdot \alpha'(y) + \frac{\partial G}{\partial v}\cdot \beta'(y) + \frac{\partial G}{\partial w}\cdot \frac{dw}{dy} \\ &= -f\bigl(\alpha(y), y\bigr)\,\alpha'(y) + f\bigl(\beta(y), y\bigr)\,\beta'(y) + \int_{\alpha(y)}^{\beta(y)} \frac{\partial f}{\partial y}(x, y)\,dx \cdot 1. \end{aligned} \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Üç bileşeni topladığımızda Satz 3.3 formülü eksiksiz ortaya çıktı. Alt sınır teriminin önündeki eksi işaretinin kaynağı doğrudan \(\int_u^v = -\int_v^u\) ters çevirmesidir!</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Üç bileşeni topladığımızda Satz 3.3 (Leibniz kuralı: \(\frac{d}{dy}\int_{\alpha(y)}^{\beta(y)} f(x,y)\,dx = \int_{\alpha(y)}^{\beta(y)}\partial_y f(x,y)\,dx + f(\beta(y),y)\beta'(y) - f(\alpha(y),y)\alpha'(y)\)) formülü eksiksiz ortaya çıktı. Alt sınır teriminin önündeki eksi işaretinin kaynağı doğrudan \(\int_u^v = -\int_v^u\) ters çevirmesidir!</div>
     </div>
   </div>
 
@@ -245,7 +245,7 @@ window.SECTIONS['sec-hm3-k3-param'] = String.raw`
 
   <div class="intuition-box">
     <div class="intuition-title">10 Saniyede Sezgi</div>
-    <p>İntegral aralığı \([a, \infty)\) gibi <strong>sonsuz</strong> (veya ucunda tekillik bulunan) bir aralık olduğunda, yani bir <span class="de-term" data-tr="Genelleştirilmiş (has olmayan) parametre integrali — sınırlarından en az biri ±∞ olan veya sınırda tekillik barındıran parametre integrali.">uneigentliches Parameterintegral</span> \(F(x) = \int_a^\infty f(x, t)\,dt\) ile karşılaştığımızda, Satz 3.1'in büyüsü tek başına <strong>yetmez</strong>! Her \(x\) için integral yakınsasa ve \(f(x, t)\) kusursuz derecede sürekli olsa bile \(F(x)\) aniden <em>sıçrama</em> yapabilir. Bunu engellemek için tüm \(x\) değerlerini aynı anda tepeden bastıran, \(x\)'ten bağımsız ve alanı sonlu bir "çatı fonksiyonu" (<span class="de-term" data-tr="Majorant (üst baskılayan fonksiyon) — tüm parametreler için |f(x,t)| ≤ g(t) sağlayan ve integrali sonlu olan x'ten bağımsız fonksiyon g(t).">Majorante</span>) kurarız!</p>
+    <p>İntegral aralığı \([a, \infty)\) gibi <strong>sonsuz</strong> (veya ucunda tekillik bulunan) bir aralık olduğunda, yani bir <span class="de-term" data-tr="Genelleştirilmiş (has olmayan) parametre integrali — sınırlarından en az biri ±∞ olan veya sınırda tekillik barındıran parametre integrali.">uneigentliches Parameterintegral</span> \(F(x) = \int_a^\infty f(x, t)\,dt\) ile karşılaştığımızda, Satz 3.1'in (sonlu aralıkta parametre integrali: sürekli \(f\) için \(F(\mathbf{x}) = \int_a^b f(\mathbf{x},t)\,dt\) süreklidir ve \(\partial_{x_k} F = \int_a^b \partial_{x_k} f(\mathbf{x},t)\,dt\)) büyüsü tek başına <strong>yetmez</strong>! Her \(x\) için integral yakınsasa ve \(f(x, t)\) kusursuz derecede sürekli olsa bile \(F(x)\) aniden <em>sıçrama</em> yapabilir. Bunu engellemek için tüm \(x\) değerlerini aynı anda tepeden bastıran, \(x\)'ten bağımsız ve alanı sonlu bir "çatı fonksiyonu" (<span class="de-term" data-tr="Majorant (üst baskılayan fonksiyon) — tüm parametreler için |f(x,t)| ≤ g(t) sağlayan ve integrali sonlu olan x'ten bağımsız fonksiyon g(t).">Majorante</span>) kurarız!</p>
   </div>
 
   <h3>Beispiel 3.4 — Neden Süreklilik Bozulabilir? (Dirichlet İntegrali, Skript S. 23)</h3>
@@ -314,7 +314,7 @@ window.SECTIONS['sec-hm3-k3-param'] = String.raw`
       <text x="510" y="72" fill="var(--accent-green)" font-size="12" font-weight="800">g(t) (∫ g dt &lt; ∞)</text>
       <text x="510" y="114" fill="var(--rwth-blue)" font-size="11.5" font-weight="700">|f(x, t)| ≤ g(t) ∀x ∈ U</text>
     </svg>
-    <div class="diagram-caption">Solda: Beispiel 3.4'te düzgün yakınsama olmadığından \(F(x)\) sıçrama yapar. Sağda: Satz 3.5'in \(x\)'ten bağımsız sonlu alanlı majorant çatısı \(g(t)\).</div>
+    <div class="diagram-caption">Solda: Beispiel 3.4'te (Dirichlet integrali karşı-örneği: \(\int_0^\infty \frac{\sin(tx)}{t}\,dt = \frac{\pi}{2}\operatorname{sgn}(x)\) (\(x=0\)'da süreksiz)) düzgün yakınsama olmadığından \(F(x)\) sıçrama yapar. Sağda: Satz 3.5'in (Majorant kriteri: \(|f(\mathbf{x},t)| \le g(t)\) (ve türev için \(|\partial_{x_k} f| \le h(t)\)) sağlayan \(\mathbf{x}\)'ten bağımsız integrallenebilir üst sınır varsa süreklilik ve türev–integral takası geçerlidir) \(x\)'ten bağımsız sonlu alanlı majorant çatısı \(g(t)\).</div>
   </div>
 
   <div class="formula-card">
@@ -345,7 +345,7 @@ window.SECTIONS['sec-hm3-k3-param'] = String.raw`
       \[ \hat{f}(\xi) = \frac{1}{\sqrt{2\pi}} \int_{\mathbb{R}} f(x)\,e^{-i\xi x}\,dx \]
       <p><strong>Süreklilik &amp; Sınırlılık:</strong> \(f : \mathbb{R} \to \mathbb{C}\) mutlak integrallenebilir (\(\int_{\mathbb{R}} |f(x)|\,dx < \infty\)) olsun. Euler formülüyle \(|e^{-i\xi x}| = |\cos(\xi x) - i\sin(\xi x)| = \sqrt{\cos^2(\xi x) + \sin^2(\xi x)} = 1\) olduğundan:</p>
       \[ \left|f(x)\,e^{-i\xi x}\right| = |f(x)| =: g(x) \quad (\xi\text{'den bağımsız!}) \]
-      <p>Satz 3.5 gereği \(\hat{f} : \mathbb{R} \to \mathbb{C}\) süreklidir ve \(|\hat{f}(\xi)| \le \frac{1}{\sqrt{2\pi}}\int_{\mathbb{R}} |f(x)|\,dx\) ile sınırlıdır.</p>
+      <p>Satz 3.5 (Majorant kriteri: \(|f(\mathbf{x},t)| \le g(t)\) (ve türev için \(|\partial_{x_k} f| \le h(t)\)) sağlayan \(\mathbf{x}\)'ten bağımsız integrallenebilir üst sınır varsa süreklilik ve türev–integral takası geçerlidir) gereği \(\hat{f} : \mathbb{R} \to \mathbb{C}\) süreklidir ve \(|\hat{f}(\xi)| \le \frac{1}{\sqrt{2\pi}}\int_{\mathbb{R}} |f(x)|\,dx\) ile sınırlıdır.</p>
       <p><strong>Türevlenebilirlik:</strong> \(k \in \mathbb{N}\) ve her \(0 \le \ell \le k\) için \(x \mapsto x^\ell f(x)\) mutlak integrallenebilirse, \(\xi\)'ye göre \(\ell\). kısmi türev \((-ix)^\ell f(x) e^{-i\xi x}\) için majorant \(G_\ell(x) = |x^\ell f(x)|\) olur. Dolayısıyla \(\hat{f} \in C^k(\mathbb{R})\) ve \(\hat{f}^{(\ell)}(\xi)\), \(x \mapsto (-ix)^\ell f(x)\) fonksiyonunun Fourier dönüşümüdür!</p>
     </div>
 
@@ -357,7 +357,7 @@ window.SECTIONS['sec-hm3-k3-param'] = String.raw`
         <li>\(y \in (0, 1]\) iken \(y \le 1\) olduğu için üs küçüldükçe değer büyür: \(e^{-y} y^{x-1} \le y^{a_0 - 1}\) ve \(\int_0^1 y^{a_0 - 1}\,dy = \frac{1}{a_0} < \infty\).</li>
         <li>\(y \in [1, \infty)\) iken \(y \ge 1\) olduğu için üs büyüdükçe değer büyür: \(e^{-y} y^{x-1} \le e^{-y} y^{b_0 - 1}\) (üstel azalma her kuvveti yener \(\implies\) sonlu!).</li>
       </ul>
-      <p><strong>Türev:</strong> \(y^{x-1} = e^{(x-1)\ln y}\) olduğundan \(\frac{\partial}{\partial x}(e^{-y}y^{x-1}) = e^{-y}y^{x-1}\ln y\). Aynı \((a_0, b_0)\) komşuluğunda \(|\ln y|\) hem \(y \to 0^+\)'da (ör. \(y^{a_0/2}|\ln y|\) sınırlı olduğundan \(C_1 y^{a_0/2 - 1}\) ile) hem \(y \to \infty\)'da (\(|\ln y| \le y\) ile \(e^{-y}y^{b_0}\) ile) integrallenebilir majorantla sınırlanır. Satz 3.5 ile \(\Gamma \in C^1(0, \infty)\) ve:</p>
+      <p><strong>Türev:</strong> \(y^{x-1} = e^{(x-1)\ln y}\) olduğundan \(\frac{\partial}{\partial x}(e^{-y}y^{x-1}) = e^{-y}y^{x-1}\ln y\). Aynı \((a_0, b_0)\) komşuluğunda \(|\ln y|\) hem \(y \to 0^+\)'da (ör. \(y^{a_0/2}|\ln y|\) sınırlı olduğundan \(C_1 y^{a_0/2 - 1}\) ile) hem \(y \to \infty\)'da (\(|\ln y| \le y\) ile \(e^{-y}y^{b_0}\) ile) integrallenebilir majorantla sınırlanır. Satz 3.5 (Majorant kriteri: \(|f(\mathbf{x},t)| \le g(t)\) (ve türev için \(|\partial_{x_k} f| \le h(t)\)) sağlayan \(\mathbf{x}\)'ten bağımsız integrallenebilir üst sınır varsa süreklilik ve türev–integral takası geçerlidir) ile \(\Gamma \in C^1(0, \infty)\) ve:</p>
       \[ \Gamma'(x) = \int_0^\infty e^{-y}\,y^{x-1}\ln y\,dy. \]
     </div>
   </div>
@@ -392,8 +392,8 @@ window.SECTIONS['sec-hm3-k3-param'] = String.raw`
     <div class="step-item" data-step-title="Adım 4: g(t)'nin İntegrallenebilirliği ve Sonuç (k = 0 ile Genel k)">
       <p>\(g(t)\) fonksiyonunun \([0, \infty)\) üzerindeki integralini doğrudan hesaplayalım (\(x_0 > 0\)):</p>
       \[ \int_0^\infty g(t)\,dt = c \int_0^\infty e^{-\frac{1}{4}x_0 t}\,dt = c \left[-\frac{4}{x_0} e^{-\frac{1}{4}x_0 t}\right]_{t=0}^{t \to \infty} = c\left(0 - \left(-\frac{4}{x_0}\right)\right) = \frac{4c}{x_0} < \infty. \]
-      <p>Satz 3.5 gereği \(F = \mathcal{L}f\), \(V(x_0)\) üzerinde süreklidir. \(x_0 \in (0, \infty)\) tamamen keyfi seçildiğinden \(F\), tüm \(U = (0, \infty)\) üzerinde süreklidir! Benzer argüman her \(k \in \mathbb{N}\) için de işler: \(\frac{\partial^k}{\partial x^k}(f(t)e^{-xt}) = (-t)^k f(t) e^{-xt}\) ifadesinde \((-t)^k f(t)\) hâlâ en fazla polinom büyümesine sahip olduğundan, aynı yarıya bölme hilesi \(G_k(t) = c_k \exp(-\frac{1}{4}x_0 t)\) majorantını verir \(\implies F \in C^\infty(0, \infty)\).</p>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(g(t)\)'nin integrali sonlu \(\frac{4c}{x_0}\) çıktığı için Satz 3.5'in tüm şartları tamamlandı. Sınavda bir Laplace veya üstel-sönümlü integralin sürekliliği/türevlenebilirliği sorulduğunda bu "üssü ikiye bölme" taktiği en güvenilir silahtır.</div>
+      <p>Satz 3.5 (Majorant kriteri: \(|f(\mathbf{x},t)| \le g(t)\) (ve türev için \(|\partial_{x_k} f| \le h(t)\)) sağlayan \(\mathbf{x}\)'ten bağımsız integrallenebilir üst sınır varsa süreklilik ve türev–integral takası geçerlidir) gereği \(F = \mathcal{L}f\), \(V(x_0)\) üzerinde süreklidir. \(x_0 \in (0, \infty)\) tamamen keyfi seçildiğinden \(F\), tüm \(U = (0, \infty)\) üzerinde süreklidir! Benzer argüman her \(k \in \mathbb{N}\) için de işler: \(\frac{\partial^k}{\partial x^k}(f(t)e^{-xt}) = (-t)^k f(t) e^{-xt}\) ifadesinde \((-t)^k f(t)\) hâlâ en fazla polinom büyümesine sahip olduğundan, aynı yarıya bölme hilesi \(G_k(t) = c_k \exp(-\frac{1}{4}x_0 t)\) majorantını verir \(\implies F \in C^\infty(0, \infty)\).</p>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(g(t)\)'nin integrali sonlu \(\frac{4c}{x_0}\) çıktığı için Satz 3.5'in (Majorant kriteri: \(|f(\mathbf{x},t)| \le g(t)\) (ve türev için \(|\partial_{x_k} f| \le h(t)\)) sağlayan \(\mathbf{x}\)'ten bağımsız integrallenebilir üst sınır varsa süreklilik ve türev–integral takası geçerlidir) tüm şartları tamamlandı. Sınavda bir Laplace veya üstel-sönümlü integralin sürekliliği/türevlenebilirliği sorulduğunda bu "üssü ikiye bölme" taktiği en güvenilir silahtır.</div>
     </div>
   </div>
 </div>
@@ -429,11 +429,11 @@ window.SECTIONS['sec-hm3-k3-param'] = String.raw`
   <details class="sol-box">
     <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
-      <p><strong>a) Leibniz Kuralı (Satz 3.3):</strong></p>
+      <p><strong>a) Leibniz Kuralı (Satz 3.3 — Leibniz kuralı: \(\frac{d}{dy}\int_{\alpha(y)}^{\beta(y)} f(x,y)\,dx = \int_{\alpha(y)}^{\beta(y)}\partial_y f(x,y)\,dx + f(\beta(y),y)\beta'(y) - f(\alpha(y),y)\alpha'(y)\)):</strong></p>
       <p>1. Sınırlar ve türevleri: \(\alpha(y) = y \implies \alpha'(y) = 1\); \(\beta(y) = y^2 \implies \beta'(y) = 2y\).</p>
       <p>2. İntegrandın \(y\)'ye göre kısmi türevi (\(x\) sabit): \(\frac{\partial}{\partial y}\bigl(e^{-xy}\bigr) = -x e^{-xy}\).</p>
       <p>3. Sınır değerleri: \(f(\beta(y), y) = e^{-(y^2)y} = e^{-y^3}\) ve \(f(\alpha(y), y) = e^{-(y)y} = e^{-y^2}\).</p>
-      <p>4. Satz 3.3 formülüne yerleştirelim:</p>
+      <p>4. Satz 3.3 (Leibniz kuralı: \(\frac{d}{dy}\int_{\alpha(y)}^{\beta(y)} f(x,y)\,dx = \int_{\alpha(y)}^{\beta(y)}\partial_y f(x,y)\,dx + f(\beta(y),y)\beta'(y) - f(\alpha(y),y)\alpha'(y)\)) formülüne yerleştirelim:</p>
       \[ F'(y) = \int_{y}^{y^2} \bigl(-x e^{-xy}\bigr)\,dx + e^{-y^3}\cdot (2y) - e^{-y^2}\cdot 1. \]
       <p>5. \(y = 1\) noktasını yerine koyalım. Alt ve üst sınırlar \(\alpha(1) = 1\) ve \(\beta(1) = 1\) eşit olduğundan integral terimi sıfırdır:</p>
       \[ F'(1) = \underbrace{\int_1^1 (-x e^{-x})\,dx}_{=\,0} + 2(1)e^{-1} - 1\cdot e^{-1} = 2e^{-1} - e^{-1} = e^{-1} = \frac{1}{e}. \]
@@ -509,7 +509,7 @@ window.SECTIONS['sec-hm3-k3-param'] = String.raw`
   </div>
 
   <div class="mini-quiz" data-ans="1">
-    <div class="mq-q">2) Beispiel 3.4'te \(f(x, t) = \sin(tx)/t\) (\(f(x,0) = x\)) her yerde sürekli olmasına rağmen \(F(x) = \int_0^\infty f(x,t)\,dt\) neden \(x = 0\)'da süreksizdir?</div>
+    <div class="mq-q">2) Beispiel 3.4'te (Dirichlet Karşı-Örneği) \(f(x, t) = \sin(tx)/t\) (\(f(x,0) = x\)) her yerde sürekli olmasına rağmen \(F(x) = \int_0^\infty f(x,t)\,dt\) neden \(x = 0\)'da süreksizdir?</div>
     <button type="button" class="mq-opt" data-idx="0">A) Çünkü \(f(x,t)\) fonksiyonu \(t = 0\)'da süreksizdir.</button>
     <button type="button" class="mq-opt" data-idx="1">B) Çünkü aralık \([0, \infty)\) sonsuzdur ve \(x = 0\) civarında \(x\)'ten bağımsız integrallenebilir bir majorant \(g(t)\) (düzgün yakınsama) yoktur.</button>
     <button type="button" class="mq-opt" data-idx="2">C) Çünkü integral \(x < 0\) değerleri için ıraksar.</button>
@@ -570,7 +570,7 @@ window.SECTIONS['sec-hm3-k3-mehrfach'] = String.raw`
     <p>Bir somun ekmeğin hacmini bulmak istiyorsun. Ekmeği ister <strong>önce boydan dilimleyip</strong> her dilimin alanını topla, ister <strong>önce enden dilimleyip</strong> o dilimleri topla: ekmek aynı ekmektir, toplam hacim değişmez! Matematikte bir \(n\)-boyutlu kutu (<span class="de-term" data-tr="n-boyutlu dikdörtgenler prizması (kutu): Q = [a₁,b₁] × ... × [aₙ,bₙ].">Quader</span>) üzerinde sürekli bir fonksiyonu tek tek eksenler boyunca art arda integre etmeye (<span class="de-term" data-tr="İterasyonlu (ardışık) integral — değişkenleri tek tek içten dışa doğru integre etme.">iteriertes Integral</span>) izin veren ve <strong>sıranın sonucu değiştirmediğini</strong> garantileyen teorem <strong>Fubini Teoremi</strong>'dir!</p>
   </div>
 
-  <p>\(Q = [a_1, b_1] \times \dots \times [a_n, b_n] \subset \mathbb{R}^n\) bir \(n\)-boyutlu kutu ve \(f : Q \to \mathbb{R}\) sürekli olsun. Önce şu temel varlık sorusunu çözelim: <em>Ardışık integraller gerçekten var mıdır?</em> 2D durumda \(f : [a, b] \times [c, d] \to \mathbb{R}\) sürekli olduğunda, Bemerkung 3.2 gereği iç integral \(F(y) = \int_a^b f(x, y)\,dx\) fonksiyonu \([c, d]\) üzerinde <strong>süreklidir</strong>. Sürekli her fonksiyon Riemann-integrallenebilir olduğundan dış integral \(\int_c^d F(y)\,dy\) kesinlikle vardır! Peki önce \(y\), sonra \(x\) yaparsak aynı sayı mı çıkar?</p>
+  <p>\(Q = [a_1, b_1] \times \dots \times [a_n, b_n] \subset \mathbb{R}^n\) bir \(n\)-boyutlu kutu ve \(f : Q \to \mathbb{R}\) sürekli olsun. Önce şu temel varlık sorusunu çözelim: <em>Ardışık integraller gerçekten var mıdır?</em> 2D durumda \(f : [a, b] \times [c, d] \to \mathbb{R}\) sürekli olduğunda, Bemerkung 3.2 (kapalı parametre aralığı \([c,d]\) üzerinde de türev–integral yer değiştirme geçerlidir) gereği iç integral \(F(y) = \int_a^b f(x, y)\,dx\) fonksiyonu \([c, d]\) üzerinde <strong>süreklidir</strong>. Sürekli her fonksiyon Riemann-integrallenebilir olduğundan dış integral \(\int_c^d F(y)\,dy\) kesinlikle vardır! Peki önce \(y\), sonra \(x\) yaparsak aynı sayı mı çıkar?</p>
 
   <div class="formula-card">
     <h4>Satz 3.9 — Sürekli Fonksiyonlar İçin Fubini Teoremi (Satz von Fubini)</h4>
@@ -586,12 +586,12 @@ window.SECTIONS['sec-hm3-k3-mehrfach'] = String.raw`
       \[ h(\beta, \gamma) := \int_a^\beta \left(\int_c^\gamma f(x, y)\,dy\right)dx - \int_c^\gamma \left(\int_a^\beta f(x, y)\,dx\right)dy. \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Doğrudan \(h(b, d) = 0\) göstermek zor olduğu için, kutuyu \((a, c)\) köşesinden büyüyen değişken bir dikdörtgen \([a, \beta] \times [c, \gamma]\) olarak düşündük. Eğer \(h\)'nin tüm kısmi türevleri sıfır çıkarsa \(h\) sabit olmak zorundadır!</div>
     </div>
-    <div class="step-item" data-step-title="Adım 2: β'ya Göre Kısmi Türev (HDI + Bemerkung 3.2)">
+    <div class="step-item" data-step-title="Adım 2: β'ya Göre Kısmi Türev (HDI + Bemerkung 3.2: kapalı parametre aralığı [c,d] üzerinde de türev–integral yer değiştirme geçerlidir)">
       <p>\(h(\beta, \gamma)\)'nın \(\beta\)'ya göre kısmi türevini iki terime ayrı ayrı alalım:</p>
       <ul>
         <li><strong>Birinci terim:</strong> \(\beta\) yalnızca dış integralin üst sınırıdır. İçteki \(x \mapsto \int_c^\gamma f(x, y)\,dy\) fonksiyonu Bem 3.2 gereği süreklidir; dolayısıyla HDI ile türev doğrudan \(x = \beta\) değerini verir:
           \[ \frac{\partial}{\partial \beta} \int_a^\beta \left(\int_c^\gamma f(x, y)\,dy\right)dx = \int_c^\gamma f(\beta, y)\,dy. \]</li>
-        <li><strong>İkinci terim:</strong> İçteki ifadeye \(\Phi(\beta, y) := \int_a^\beta f(x, y)\,dx\) diyelim. HDI gereği \(\frac{\partial \Phi}{\partial \beta}(\beta, y) = f(\beta, y)\) var ve süreklidir. O hâlde Bemerkung 3.2 (veya Satz 3.3 Leibniz kuralı) türevi \(y\)-integralinin içine çekmemize izin verir:
+        <li><strong>İkinci terim:</strong> İçteki ifadeye \(\Phi(\beta, y) := \int_a^\beta f(x, y)\,dx\) diyelim. HDI gereği \(\frac{\partial \Phi}{\partial \beta}(\beta, y) = f(\beta, y)\) var ve süreklidir. O hâlde Bemerkung 3.2 (veya Satz 3.3 — Leibniz kuralı: \(\frac{d}{dy}\int_{\alpha(y)}^{\beta(y)} f(x,y)\,dx = \int_{\alpha(y)}^{\beta(y)}\partial_y f(x,y)\,dx + f(\beta(y),y)\beta'(y) - f(\alpha(y),y)\alpha'(y)\) — Leibniz kuralı) türevi \(y\)-integralinin içine çekmemize izin verir:
           \[ \frac{\partial}{\partial \beta} \int_c^\gamma \Phi(\beta, y)\,dy = \int_c^\gamma \frac{\partial \Phi}{\partial \beta}(\beta, y)\,dy = \int_c^\gamma f(\beta, y)\,dy. \]</li>
       </ul>
       <p>İki terimi birbirinden çıkaralım:</p>
@@ -611,7 +611,7 @@ window.SECTIONS['sec-hm3-k3-mehrfach'] = String.raw`
   <p>Şu çift integrali hesaplayalım: \(I = \int_0^{2\pi} \int_0^{2\pi} x \cos(xy)\,dx\,dy\).</p>
   <div class="stepper">
     <div class="step-item" data-step-title="Akıllı Sıra (Önce y, Sonra x) — Adım 1: İç İntegral">
-      <p>Fubini (Satz 3.9) gereği kutu \([0, 2\pi] \times [0, 2\pi]\) üzerinde önce \(y\)'ye göre integre edebiliriz. \(x\) sabitken \(\frac{\partial}{\partial y}\sin(xy) = x\cos(xy)\) olduğundan ilkel fonksiyon hiçbir zahmete girmeden doğrudan \(\sin(xy)\)'dir:</p>
+      <p>Fubini (Satz 3.9 — Fubini teoremi: kutu üzerinde sürekli \(f\) için \(\int_c^d\!\left(\int_a^b f\,dx\right)dy = \int_a^b\!\left(\int_c^d f\,dy\right)dx\)) gereği kutu \([0, 2\pi] \times [0, 2\pi]\) üzerinde önce \(y\)'ye göre integre edebiliriz. \(x\) sabitken \(\frac{\partial}{\partial y}\sin(xy) = x\cos(xy)\) olduğundan ilkel fonksiyon hiçbir zahmete girmeden doğrudan \(\sin(xy)\)'dir:</p>
       \[ \int_0^{2\pi} x \cos(xy)\,dy = \Bigl[\sin(xy)\Bigr]_{y=0}^{y=2\pi} = \sin(2\pi x) - \sin(0) = \sin(2\pi x). \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(x\) katsayısı, \(\cos(xy)\)'nin içindeki \(y\) katsayısı olduğu için zincir kuralının tam tersi otomatik olarak çalıştı — kısmi integrasyona hiç gerek kalmadı!</div>
     </div>
@@ -885,14 +885,14 @@ window.SECTIONS['sec-hm3-k3-mehrfach'] = String.raw`
 
   <div class="plaus-box">
     <div class="plaus-title">El İle Sağlama (Plausibilitätsprüfung) — I = 22/45 Mantıklı mı?</div>
-    <p>Önce \(M\)'nin hacmini hesaplayalım (\(f \equiv 1\)): \(\operatorname{vol}(M) = \int_0^1 s^2\,dx = \int_0^1 (1 - x^2)\,dx = 1 - \frac{1}{3} = \frac{2}{3}\). Bölge içinde \(x^2 + y^2 \le 1\) ve \(z^2 \le 1\) olduğundan \(0 \le x^2 + y^2 + z^2 \le 2\) sağlanır. Lemma 3.12 tahminiyle \(0 < I \le \frac{2}{3}\cdot 2 = \frac{4}{3} \approx 1{,}33\) olmalıdır; bulduğumuz \(22/45 \approx 0{,}489\) bu aralığın tam ortasında ve son derece tutarlıdır!</p>
+    <p>Önce \(M\)'nin hacmini hesaplayalım (\(f \equiv 1\)): \(\operatorname{vol}(M) = \int_0^1 s^2\,dx = \int_0^1 (1 - x^2)\,dx = 1 - \frac{1}{3} = \frac{2}{3}\). Bölge içinde \(x^2 + y^2 \le 1\) ve \(z^2 \le 1\) olduğundan \(0 \le x^2 + y^2 + z^2 \le 2\) sağlanır. Lemma 3.12 (çok katlı integralin doğrusallığı, monotonluğu ve standart tahmini: \(\left|\int_Q f\,d\mathbf{x}\right| \le \sup_Q |f|\cdot\operatorname{vol}(Q)\)) tahminiyle \(0 < I \le \frac{2}{3}\cdot 2 = \frac{4}{3} \approx 1{,}33\) olmalıdır; bulduğumuz \(22/45 \approx 0{,}489\) bu aralığın tam ortasında ve son derece tutarlıdır!</p>
   </div>
 
   <div class="trap-box">
     <div class="trap-title">Kap. 3.3–3.5'in 3 Klasik Klausur Tuzağı</div>
     <ol>
       <li><strong>Değişken sınırlarda Fubini'yi körü körüne yer değiştirme!</strong> Kutu \(Q = [a, b] \times [c, d]\) üzerinde iki integralin yerini sınırları değiştirmeden takas edebilirsin; ama Normalbereich'te \(\int_0^1\int_x^1 f\,dy\,dx \neq \int_x^1\int_0^1 f\,dx\,dy\)! Dış integralin sınırları <strong>her zaman sabit sayı</strong> olmalıdır — mutlaka bölgeyi çizip yeni sınırları oku!</li>
-      <li><strong>\(\cos(4\pi^2)\) tuzağı (Beispiel 3.10):</strong> \(4\pi^2 \approx 39{,}48\), tam sayı katı \(2\pi\) değildir! \(\cos(4\pi^2) = 1\) yazıp cevabı \(0\) bulma!</li>
+      <li><strong>\(\cos(4\pi^2)\) tuzağı (Beispiel 3.10: \(\int_0^{2\pi}\int_0^{2\pi} x\cos(xy)\,dx\,dy\) örneğinde Fubini ile önce \(y\)'ye göre integre etme):</strong> \(4\pi^2 \approx 39{,}48\), tam sayı katı \(2\pi\) değildir! \(\cos(4\pi^2) = 1\) yazıp cevabı \(0\) bulma!</li>
       <li><strong>Normalbereich alt–üst sırası (\(\alpha \le \beta\)):</strong> Sınırları ters yazmak (ör. dairede \(+\sqrt{1-y^2}\)'den \(-\sqrt{1-y^2}\)'ye gitmek) integralin işaretini tamamen ters çevirir. Daima bir ara nokta (ör. \(y = 0\)) deneyip alt sınırın üst sınırdan küçük olduğunu doğrula!</li>
     </ol>
   </div>
@@ -934,7 +934,7 @@ window.SECTIONS['sec-hm3-k3-mehrfach'] = String.raw`
       \[ \int_0^y e^{y^2}\,dx = e^{y^2} \Bigl[x\Bigr]_{x=0}^{x=y} = y\,e^{y^2}. \]
       <p><strong>Adım 4 (Dış İntegral — \(y\)'ye Göre):</strong> \(u = y^2 \implies du = 2y\,dy \implies y\,dy = \frac{1}{2}du\) dönüşümüyle (\(y=0 \to u=0\), \(y=1 \to u=1\)):</p>
       \[ I = \int_0^1 y\,e^{y^2}\,dy = \frac{1}{2}\int_0^1 e^u\,du = \frac{1}{2}\Bigl[e^u\Bigr]_0^1 = \frac{e - 1}{2}. \]
-      <p><strong>El İle Sağlama:</strong> Üçgenin alanı \(|D| = \frac{1 \cdot 1}{2} = \frac{1}{2}\). Üçgen üzerinde \(1 \le e^{y^2} \le e \approx 2{,}72\) olduğundan Satz 3.18 tahminiyle \(0{,}5 \le I \le 1{,}36\) olmalıdır. Bulduğumuz \(\frac{e - 1}{2} \approx 0{,}86\) tam bu aralığın ortasındadır!</p>
+      <p><strong>El İle Sağlama:</strong> Üçgenin alanı \(|D| = \frac{1 \cdot 1}{2} = \frac{1}{2}\). Üçgen üzerinde \(1 \le e^{y^2} \le e \approx 2{,}72\) olduğundan Satz 3.18 (Normalbereich üzerinde integral, alan \(|D| = \int_D 1\,dx\,dy\) ve tahmin \(\left|\int_D f\right| \le \sup_D |f|\cdot |D|\)) tahminiyle \(0{,}5 \le I \le 1{,}36\) olmalıdır. Bulduğumuz \(\frac{e - 1}{2} \approx 0{,}86\) tam bu aralığın ortasındadır!</p>
     </div>
   </details>
 </div>
@@ -997,12 +997,12 @@ window.SECTIONS['sec-hm3-k3-mehrfach'] = String.raw`
   </div>
 
   <div class="mini-quiz" data-ans="3">
-    <div class="mq-q">2) Birim disk \(D = \{x^2 + y^2 \le 1\}\) için aşağıdakilerden hangisi doğrudur (Beispiel 3.21)?</div>
+    <div class="mq-q">2) Birim disk \(D = \{x^2 + y^2 \le 1\}\) için aşağıdakilerden hangisi doğrudur (Beispiel 3.21: Birim Daire)?</div>
     <button type="button" class="mq-opt" data-idx="0">A) Normalbereich değildir çünkü kenarları eğridir.</button>
     <button type="button" class="mq-opt" data-idx="1">B) Tek parça hâlinde regulärer Normalbereich'tir.</button>
     <button type="button" class="mq-opt" data-idx="2">C) Sınırları \(\alpha(y) = +\sqrt{1-y^2}\) ve \(\beta(y) = -\sqrt{1-y^2}\) şeklindedir.</button>
     <button type="button" class="mq-opt" data-idx="3">D) Normalbereich'tir (\(-\sqrt{1-y^2} \le x \le \sqrt{1-y^2}\)), ancak \(y = \pm 1\)'de türevlenebilirlik bozulduğu için tek başına regulärer Normalbereich değildir; sonlu parçalamayla regulärer Bereich olur.</button>
-    <div class="mq-fb" data-fb-correct="Tam isabet! Hem α ≤ β işaret tuzağını hem de y = ±1 noktalarındaki dik teğet (türev = ∞) inceliğini yakaladın." data-fb-wrong="Beispiel 3.21'i kontrol et: α(y) = -√(1-y²) ≤ β(y) = +√(1-y²) sürekli olduğu için Normalbereich'tir, fakat β'(y) = -y/√(1-y²) ifadesi y = ±1'de tanımsız olduğundan tek başına regulär değildir; uygun parçalamayla regulärer Bereich olur."></div>
+    <div class="mq-fb" data-fb-correct="Tam isabet! Hem α ≤ β işaret tuzağını hem de y = ±1 noktalarındaki dik teğet (türev = ∞) inceliğini yakaladın." data-fb-wrong="Beispiel 3.21'i (birim dairenin Tip I normal bölge yazımı: y∈[−1,1], −√(1−y²) ≤ x ≤ √(1−y²)) kontrol et: α(y) = -√(1-y²) ≤ β(y) = +√(1-y²) sürekli olduğu için Normalbereich'tir, fakat β'(y) = -y/√(1-y²) ifadesi y = ±1'de tanımsız olduğundan tek başına regulär değildir; uygun parçalamayla regulärer Bereich olur."></div>
   </div>
 
   <div style="text-align:right;margin-top:16px">

@@ -258,8 +258,8 @@ window.SECTIONS['sec-hm3-k7-konv'] = String.raw`
   </div>
 
   <div class="trap-box">
-    <div class="trap-title">Klausur Hızlı Eleme Kuralı (Satz 7.4'ün Karşıt-Tersi!)</div>
-    <p>Sınavda sana sürekli \(f_n\) fonksiyonları verilip "düzgün yakınsar mı?" diye sorulduğunda <strong>ilk iş noktasal limit \(f(x)\)'in sürekli olup olmadığına bak!</strong> Eğer tüm \(f_n\)'ler sürekli olduğu hâlde limit fonksiyonu \(f(x)\) bir noktada sıçrama (süreksizlik) yapıyorsa, Satz 7.4 gereği yakınsaklık <strong>kesinlikle düzgün olamaz</strong> — supremum hesabı yapmadan bile tek cümleyle kanıtlamış olursun! <em>(Dikkat: Tersi geçerli değildir; limit \(f\) sürekli çıksa bile yakınsaklık yine de düzgün olmayabilir! Aşağıdaki Satz 7.6 karşı-örneğine bak!)</em></p>
+    <div class="trap-title">Klausur Hızlı Eleme Kuralı (Satz 7.4'ün — limit fonksiyonunun sürekliliği: sürekli \(f_n \to f\) düzgün yakınsarsa \(f\) de süreklidir — Karşıt-Tersi!)</div>
+    <p>Sınavda sana sürekli \(f_n\) fonksiyonları verilip "düzgün yakınsar mı?" diye sorulduğunda <strong>ilk iş noktasal limit \(f(x)\)'in sürekli olup olmadığına bak!</strong> Eğer tüm \(f_n\)'ler sürekli olduğu hâlde limit fonksiyonu \(f(x)\) bir noktada sıçrama (süreksizlik) yapıyorsa, Satz 7.4 (limit fonksiyonunun sürekliliği: sürekli \(f_n \to f\) düzgün yakınsarsa \(f\) de süreklidir) gereği yakınsaklık <strong>kesinlikle düzgün olamaz</strong> — supremum hesabı yapmadan bile tek cümleyle kanıtlamış olursun! <em>(Dikkat: Tersi geçerli değildir; limit \(f\) sürekli çıksa bile yakınsaklık yine de düzgün olmayabilir! Aşağıdaki Satz 7.6 — limit ve integralin yer değiştirmesi: \([a,b]\)'de sürekli \(f_n \to f\) düzgün yakınsaksa \(\lim_{n\to\infty}\int_a^b f_n\,dx = \int_a^b f\,dx\) — karşı-örneğine bak!)</em></p>
   </div>
 </div>
 
@@ -281,7 +281,7 @@ window.SECTIONS['sec-hm3-k7-konv'] = String.raw`
     <h4>Satz 7.6 — <span class="de-term" data-tr="Limit ve integralin yer değiştirebilmesi: Düzgün yakınsaklık varsa limit integralin içine girebilir.">Vertauschbarkeit von Limes und Integral</span> (Skript S. 54–55)</h4>
     <p>\((f_n)_{n\in\mathbb{N}}\), \([a,b]\) üzerinde sürekli fonksiyonların bir dizisi ve \(f_n \to f\) \([a,b]\)'de <strong>düzgün</strong> yakınsak olsun. O hâlde:</p>
     \[ \lim_{n\to\infty} \int_a^b f_n(x)\,dx = \int_a^b \left(\lim_{n\to\infty} f_n(x)\right) dx = \int_a^b f(x)\,dx. \]
-    <p><strong>İspat (3 satırda eksiksiz):</strong> Önce Satz 7.4 gereği \(f\) süreklidir, dolayısıyla \(\int_a^b f(x)\,dx\) mevcuttur. Verilen her \(\varepsilon > 0\) için düzgün yakınsaklıktan öyle bir \(N(\varepsilon)\) vardır ki tüm \(n \ge N(\varepsilon)\) ve tüm \(x\in[a,b]\) için \(|f(x) - f_n(x)| \le \varepsilon\) olur. İntegralin doğrusallığı ve üçgen eşitsizliği (\(\left|\int g\right| \le \int |g|\)) ile:</p>
+    <p><strong>İspat (3 satırda eksiksiz):</strong> Önce Satz 7.4 (limit fonksiyonunun sürekliliği: sürekli \(f_n \to f\) düzgün yakınsarsa \(f\) de süreklidir) gereği \(f\) süreklidir, dolayısıyla \(\int_a^b f(x)\,dx\) mevcuttur. Verilen her \(\varepsilon > 0\) için düzgün yakınsaklıktan öyle bir \(N(\varepsilon)\) vardır ki tüm \(n \ge N(\varepsilon)\) ve tüm \(x\in[a,b]\) için \(|f(x) - f_n(x)| \le \varepsilon\) olur. İntegralin doğrusallığı ve üçgen eşitsizliği (\(\left|\int g\right| \le \int |g|\)) ile:</p>
     \[ \left|\int_a^b f(x)\,dx - \int_a^b f_n(x)\,dx\right| = \left|\int_a^b \bigl(f(x) - f_n(x)\bigr)\,dx\right| \le \int_a^b |f(x) - f_n(x)|\,dx \le \int_a^b \varepsilon\,dx = (b - a)\,\varepsilon. \]
     <p>\(b - a\) sabit sonlu bir sayı olduğundan \(\varepsilon \to 0\) iken \((b-a)\varepsilon \to 0\) olur ve ispat tamamlanır!</p>
   </div>
@@ -363,23 +363,23 @@ window.SECTIONS['sec-hm3-k7-konv'] = String.raw`
     <div class="step-item" data-step-title="Adım 1: 1. Temel Teorem (HSDIR) ile fₙ(x)'i Türevinin İntegraline Bağla">
       <p>Her \(f_n\) sürekli türevlenebilir olduğu için Diferansiyel ve İntegral Hesabın 1. Temel Teoremi (<span class="de-term" data-tr="Diferansiyel ve İntegral Hesabın 1. Temel Teoremi: f(x) = f(a) + ∫ₐˣ f'(y) dy.">1. Hauptsatz der Differential- und Integralrechnung</span>) gereği tüm \(x \in [a,b]\) için:</p>
       \[ f_n(x) = f_n(a) + \int_a^x f_n'(y)\,dy. \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Türev için doğrudan limit teoremimiz yok; ama integral için Satz 7.6 elimizde! Bu yüzden \(f_n\)'yi \(f_n'\)'nün integrali olarak yazıp problemi bildiğimiz integral teoremine indirgedik.</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Türev için doğrudan limit teoremimiz yok; ama integral için Satz 7.6 (limit ve integralin yer değiştirmesi: \([a,b]\)'de sürekli \(f_n \to f\) düzgün yakınsaksa \(\lim_{n\to\infty}\int_a^b f_n\,dx = \int_a^b f\,dx\)) elimizde! Bu yüzden \(f_n\)'yi \(f_n'\)'nün integrali olarak yazıp problemi bildiğimiz integral teoremine indirgedik.</div>
     </div>
     <div class="step-item" data-step-title="Adım 2: fₙ Dizisinin Kendisinin de Düzgün Yakınsadığını Göster">
       <p>Herhangi \(m, n \in \mathbb{N}\) için \(f_n(x) - f_m(x)\) farkını yazıp üçgen eşitsizliği ve integralin monotonluk özelliğini (\(x \le b\) ve \(|f_n'(y)-f_m'(y)| \ge 0\)) kullanalım:</p>
       \[ \begin{aligned} |f_n(x) - f_m(x)| &= \left|\bigl(f_n(a) - f_m(a)\bigr) + \int_a^x \bigl(f_n'(y) - f_m'(y)\bigr)\,dy\right| \\ &\le |f_n(a) - f_m(a)| + \int_a^x |f_n'(y) - f_m'(y)|\,dy \\ &\le |f_n(a) - f_m(a)| + \int_a^b |f_n'(y) - f_m'(y)|\,dy. \end{aligned} \]
       <p>Sağ taraf artık \(x\)'ten bağımsız olduğundan sol tarafın supremumunu alabiliriz:</p>
       \[ \sup_{x\in[a,b]} |f_n(x) - f_m(x)| \le |f_n(a) - f_m(a)| + (b - a)\sup_{y\in[a,b]} |f_n'(y) - f_m'(y)|. \]
-      <p>\(m, n \to \infty\) iken: \(f_n(a)\) yakınsadığı için \(|f_n(a)-f_m(a)| \to 0\); \((f_n')\) düzgün yakınsadığı için Lemma 7.3 gereği \(\sup_{y\in[a,b]} |f_n'(y)-f_m'(y)| \to 0\). Dolayısıyla sol taraf sıfıra gider ve Lemma 7.3 gereği \(f_n \to f\) <strong>düzgün</strong> yakınsar!</p>
+      <p>\(m, n \to \infty\) iken: \(f_n(a)\) yakınsadığı için \(|f_n(a)-f_m(a)| \to 0\); \((f_n')\) düzgün yakınsadığı için Lemma 7.3 (düzgün yakınsaklık için Cauchy kriteri: \(\sup_{x\in[a,b]}|f_m(x)-f_n(x)| \to 0\) (\(m,n\to\infty\))) gereği \(\sup_{y\in[a,b]} |f_n'(y)-f_m'(y)| \to 0\). Dolayısıyla sol taraf sıfıra gider ve Lemma 7.3 gereği \(f_n \to f\) <strong>düzgün</strong> yakınsar!</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Sadece \(f_n\)'nin noktasal (hatta tek noktada) yakınsaması ile \(f_n'\)'nün düzgün yakınsamasının birleşimi, \(f_n\)'nin de otomatik olarak düzgün Cauchy dizisi olmasını zorladı.</div>
     </div>
     <div class="step-item" data-step-title="Adım 3: İntegralde Limit Al ve 1. Temel Teoremle Türeve Dön">
-      <p>\((f_n')\) sürekli fonksiyonların düzgün yakınsak dizisi olduğuna göre, düzgün limitine \(f^* := \lim_{n\to\infty} f_n'\) diyelim. Satz 7.4 gereği \(f^*\) süreklidir!</p>
-      <p>Şimdi Adım 1'deki \(f_n(x) = f_n(a) + \int_a^x f_n'(y)\,dy\) eşitliğinde \(n \to \infty\) limitini alalım. Sağdaki integralde \(f_n' \to f^*\) düzgün yakınsadığından Satz 7.6 ile limiti integralin içine sokabiliriz:</p>
+      <p>\((f_n')\) sürekli fonksiyonların düzgün yakınsak dizisi olduğuna göre, düzgün limitine \(f^* := \lim_{n\to\infty} f_n'\) diyelim. Satz 7.4 (limit fonksiyonunun sürekliliği: sürekli \(f_n \to f\) düzgün yakınsarsa \(f\) de süreklidir) gereği \(f^*\) süreklidir!</p>
+      <p>Şimdi Adım 1'deki \(f_n(x) = f_n(a) + \int_a^x f_n'(y)\,dy\) eşitliğinde \(n \to \infty\) limitini alalım. Sağdaki integralde \(f_n' \to f^*\) düzgün yakınsadığından Satz 7.6 (limit ve integralin yer değiştirmesi: \([a,b]\)'de sürekli \(f_n \to f\) düzgün yakınsaksa \(\lim_{n\to\infty}\int_a^b f_n\,dx = \int_a^b f\,dx\)) ile limiti integralin içine sokabiliriz:</p>
       \[ f(x) = f(a) + \int_a^x f^*(y)\,dy \qquad \forall x \in [a,b]. \]
       <p>İntegrand \(f^*\) sürekli olduğu için 1. Temel Teorem (HSDIR) bize doğrudan şu sonucu verir: \(f\) fonksiyonu \([a,b]\)'de sürekli türevlenebilirdir ve</p>
       \[ \boxed{f'(x) = f^*(x) = \lim_{n\to\infty} f_n'(x).} \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Önce \(f^*\)'ın sürekliliğini (Satz 7.4), sonra integral-limit değişimini (Satz 7.6), en sonda da sürekli fonksiyonun belirsiz integralinin türevinin kendisi olduğunu (1. Temel Teorem) zincirleyerek ispatı kapattık!</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Önce \(f^*\)'ın sürekliliğini (Satz 7.4 — limit fonksiyonunun sürekliliği: sürekli \(f_n \to f\) düzgün yakınsarsa \(f\) de süreklidir), sonra integral-limit değişimini (Satz 7.6 — limit ve integralin yer değiştirmesi: \([a,b]\)'de sürekli \(f_n \to f\) düzgün yakınsaksa \(\lim_{n\to\infty}\int_a^b f_n\,dx = \int_a^b f\,dx\)), en sonda da sürekli fonksiyonun belirsiz integralinin türevinin kendisi olduğunu (1. Temel Teorem) zincirleyerek ispatı kapattık!</div>
     </div>
   </div>
 </div>
@@ -402,9 +402,9 @@ window.SECTIONS['sec-hm3-k7-konv'] = String.raw`
   <p><strong>Sınavda nereden tanırsın?</strong> Sana bir \((f_n(x))\) fonksiyon dizisi ve bir \(I\) aralığı verilip <em>"Untersuchen Sie auf punktweise und gleichmäßige Konvergenz"</em> (noktasal ve düzgün yakınsaklığı inceleyin) veya \(\lim_{n\to\infty} \int_a^b f_n(x)\,dx\) sorulur.</p>
   <ol>
     <li><strong>Adım 1 — Noktasal Limit \(f(x)\):</strong> \(x\)'i sabit bir sayı gibi düşün ve \(n\to\infty\) limitini hesapla. Kritik sınır noktalarını (\(x=0\), \(x=1\), vb.) mutlaka ayrı vaka olarak incele!</li>
-    <li><strong>Adım 2 — Hızlı Süreklilik Testi (Satz 7.4):</strong> Tüm \(f_n\)'ler sürekli ama bulduğun \(f(x)\) süreksiz mi? Öyleyse yakınsaklık <strong>kesinlikle düzgün değildir</strong> — bitti!</li>
+    <li><strong>Adım 2 — Hızlı Süreklilik Testi (Satz 7.4 — limit fonksiyonunun sürekliliği: sürekli \(f_n \to f\) düzgün yakınsarsa \(f\) de süreklidir):</strong> Tüm \(f_n\)'ler sürekli ama bulduğun \(f(x)\) süreksiz mi? Öyleyse yakınsaklık <strong>kesinlikle düzgün değildir</strong> — bitti!</li>
     <li><strong>Adım 3 — Supremum Hatası \(d_n = \sup_{x\in I} |f_n(x) - f(x)|\):</strong> \(f\) sürekli çıktıysa \(h_n(x) = |f_n(x) - f(x)|\) fonksiyonunun \(I\) aralığındaki maksimumunu bul: ya türevle kritik nokta \(h_n'(x_n)=0\) + uç noktaları kontrol et, ya da \(x\)'ten bağımsız bir üst sınır \(|f_n(x)-f(x)| \le c_n \to 0\) bul.</li>
-    <li><strong>Adım 4 — Karar &amp; Değişim Teoremleri:</strong> \(d_n \to 0 \iff\) düzgün yakınsaklık! Düzgün yakınsaklık varsa integral ile limit yer değiştirir (Satz 7.6); türev ile limitin yer değiştirmesi için aynı adımları <strong>\(f_n'(x)\)</strong> için uygula (Satz 7.8).</li>
+    <li><strong>Adım 4 — Karar &amp; Değişim Teoremleri:</strong> \(d_n \to 0 \iff\) düzgün yakınsaklık! Düzgün yakınsaklık varsa integral ile limit yer değiştirir (Satz 7.6 — limit ve integralin yer değiştirmesi: \([a,b]\)'de sürekli \(f_n \to f\) düzgün yakınsaksa \(\lim_{n\to\infty}\int_a^b f_n\,dx = \int_a^b f\,dx\)); türev ile limitin yer değiştirmesi için aynı adımları <strong>\(f_n'(x)\)</strong> için uygula (Satz 7.8 — limit ve türevin yer değiştirmesi: \(f_n \to f\) noktasal ve \(f_n' \to g\) düzgün yakınsarsa \(f \in C^1\) ve \(f' = g\)).</li>
   </ol>
 </div>
 
@@ -468,12 +468,12 @@ window.SECTIONS['sec-hm3-k7-konv'] = String.raw`
 
 <!-- MINI QUIZ -->
 <div class="mini-quiz" data-ans="2">
-  <div class="mq-q"><strong>Anlama Kontrolü (Kap. 7.1–7.2):</strong> \((f_n)_{n\in\mathbb{N}}\), \([a,b]\) üzerinde sürekli türevlenebilir (\(C^1\)) fonksiyonların dizisi olsun. Limit ile türevin yer değiştirebilmesi — yani \(f'(x) = \lim_{n\to\infty} f_n'(x)\) — için <strong>Satz 7.8</strong>'e göre hangi koşul <em>yeterlidir</em>?</div>
+  <div class="mq-q"><strong>Anlama Kontrolü (Kap. 7.1–7.2):</strong> \((f_n)_{n\in\mathbb{N}}\), \([a,b]\) üzerinde sürekli türevlenebilir (\(C^1\)) fonksiyonların dizisi olsun. Limit ile türevin yer değiştirebilmesi — yani \(f'(x) = \lim_{n\to\infty} f_n'(x)\) — için <strong>Satz 7.8</strong>'e (Limit–Türev Takası) göre hangi koşul <em>yeterlidir</em>?</div>
   <button type="button" class="mq-opt" data-idx="0">A) Yalnızca \(f_n \to f\) düzgün yakınsaması yeterlidir.</button>
   <button type="button" class="mq-opt" data-idx="1">B) \(f_n \to f\) düzgün yakınsaması ve \(f_n'\) dizisinin noktasal yakınsaması yeterlidir.</button>
   <button type="button" class="mq-opt" data-idx="2">C) \(f_n \to f\) noktasal yakınsaması ve türev dizisi \((f_n')\) için düzgün yakınsaklık yeterlidir.</button>
   <button type="button" class="mq-opt" data-idx="3">D) \(f\) limit fonksiyonunun sürekli olması yeterlidir.</button>
-  <div class="mq-fb" data-fb-correct="✓ Doğru! Satz 7.8 gereği fₙ noktasal (hatta tek noktada) yakınsar ve türev dizisi (fₙ') [a,b] üzerinde düzgün yakınsarsa, f ∈ C¹ olur ve f' = lim fₙ' sağlanır." data-fb-wrong="✗ Yanlış! fₙ(x) = sin(nx)/n karşı-örneğini anımsa: fₙ → 0 düzgün yakınsadığı ve limit f ≡ 0 sürekli olduğu hâlde fₙ'(x) = cos(nx) yakınsamaz! Satz 7.8'in ana şartı türev dizisi (fₙ')'nün düzgün yakınsamasıdır (C şıkkı)."></div>
+  <div class="mq-fb" data-fb-correct="✓ Doğru! Satz 7.8 (limit–türev takası: fₙ → f noktasal ve fₙ′ → g düzgün yakınsarsa f∈C¹ ve f′ = g) gereği fₙ noktasal (hatta tek noktada) yakınsar ve türev dizisi (fₙ') [a,b] üzerinde düzgün yakınsarsa, f ∈ C¹ olur ve f' = lim fₙ' sağlanır." data-fb-wrong="✗ Yanlış! fₙ(x) = sin(nx)/n karşı-örneğini anımsa: fₙ → 0 düzgün yakınsadığı ve limit f ≡ 0 sürekli olduğu hâlde fₙ'(x) = cos(nx) yakınsamaz! Satz 7.8'in ana şartı türev dizisi (fₙ')'nün düzgün yakınsamasıdır (C şıkkı)."></div>
 </div>
 
 <div style="text-align:right;margin-top:16px"><button class="done-toggle" data-done="sec-hm3-k7-konv" type="button">☐ Tamamlandı İşaretle</button></div>
@@ -547,7 +547,7 @@ window.SECTIONS['sec-hm3-k7-reihen'] = String.raw`
     <div class="step-item" data-step-title="Adım 1: Kısmi Toplamların Farkını Yaz (m < n)">
       <p>Lemma 7.3'teki (düzgün Cauchy kriteri) \(\sup_{x\in[a,b]} |f_m(x) - f_n(x)|\) ifadesini \(m < n\) için açalım. İlk \(m+1\) terim (\(k=0, \dots, m\)) birbirini götürür:</p>
       \[ f_n(x) - f_m(x) = \sum_{k=0}^n g_k(x) - \sum_{k=0}^m g_k(x) = \sum_{k=m+1}^n g_k(x). \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Limit fonksiyonu \(f(x)\)'i bilmediğimiz için doğrudan Cauchy kriterini (Lemma 7.3) hedefliyoruz; bu yüzden iki kısmi toplamın farkını sadece "kuyruk terimleri" olarak yazdık.</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Limit fonksiyonu \(f(x)\)'i bilmediğimiz için doğrudan Cauchy kriterini (Lemma 7.3 — düzgün yakınsaklık için Cauchy kriteri: \(\sup_{x\in[a,b]}|f_m(x)-f_n(x)| \to 0\) (\(m,n\to\infty\))) hedefliyoruz; bu yüzden iki kısmi toplamın farkını sadece "kuyruk terimleri" olarak yazdık.</div>
     </div>
     <div class="step-item" data-step-title="Adım 2: Üçgen Eşitsizliği ve Mₖ Sınırını Uygula">
       <p>Sonlu toplamda üçgen eşitsizliği \(\left|\sum g_k(x)\right| \le \sum |g_k(x)|\) ve hipotezimiz \(|g_k(x)| \le M_k\) ile:</p>
@@ -695,7 +695,7 @@ window.SECTIONS['sec-hm3-k7-reihen'] = String.raw`
       <li><strong>Homojenlik (<em>Homogenität</em>):</strong> Her \(\lambda \in \mathbb{C}\) skaleri için \(\|\lambda f\|_{\sup} = \sup_{x\in[a,b]} |\lambda f(x)| = |\lambda|\sup_{x\in[a,b]}|f(x)| = |\lambda|\,\|f\|_{\sup}\).</li>
       <li><strong>Üçgen Eşitsizliği (<em>Dreiecksungleichung</em>):</strong> Her \(x\in[a,b]\) için \(|f(x)+g(x)| \le |f(x)|+|g(x)| \le \|f\|_{\sup} + \|g\|_{\sup}\) olduğundan supremum alındığında \(\|f + g\|_{\sup} \le \|f\|_{\sup} + \|g\|_{\sup}\).</li>
     </ol>
-    <p>Bu normla birlikte düzgün Cauchy koşulu (Lemma 7.3) tek bir satırda şöyle özetlenir:</p>
+    <p>Bu normla birlikte düzgün Cauchy koşulu (Lemma 7.3 — düzgün yakınsaklık için Cauchy kriteri: \(\sup_{x\in[a,b]}|f_m(x)-f_n(x)| \to 0\) (\(m,n\to\infty\))) tek bir satırda şöyle özetlenir:</p>
     \[ \|f_m - f_n\|_{\sup} \to 0 \qquad \text{für } m, n \to \infty. \]
   </div>
 
@@ -703,8 +703,8 @@ window.SECTIONS['sec-hm3-k7-reihen'] = String.raw`
     <h4>Satz 7.11 — <span class="de-term" data-tr="Tam normlu vektör uzayı (Banach uzayı): İçindeki her Cauchy dizisinin limitinin yine aynı uzayda kaldığı normlu uzay.">Vollständige normierte Vektorräume</span> (\(C^0\) ve \(C^k\), Skript S. 58)</h4>
     <p>\([a,b]\) aralığındaki sürekli fonksiyonlar uzayı</p>
     \[ C^0([a,b]; \mathbb{C}) := \{f : [a,b] \to \mathbb{C} \text{ stetig}\} \]
-    <p>Supremum normu \(\|f\|_{C^0} \equiv \|f\|_{\sup}\) ile birlikte <strong>tam normlu bir vektör uzayıdır</strong> (<em>Banachraum</em> — yani her Cauchy dizisinin limiti yine \(C^0([a,b];\mathbb{C})\) içindedir; çünkü Lemma 7.3 düzgün limiti, Satz 7.4 ise bu limitin sürekliliğini garanti eder!).</p>
-    <p>Benzer şekilde, \(k\) kez sürekli türevlenebilir fonksiyonların oluşturduğu \(C^k([a,b])\) ve \(C^k([a,b];\mathbb{C})\) uzayları da aşağıdaki \(C^k\)-normu ile <strong>tam normlu vektör uzaylarıdır</strong> (Satz 7.8'in \(k\) kez uygulanmasıyla!):</p>
+    <p>Supremum normu \(\|f\|_{C^0} \equiv \|f\|_{\sup}\) ile birlikte <strong>tam normlu bir vektör uzayıdır</strong> (<em>Banachraum</em> — yani her Cauchy dizisinin limiti yine \(C^0([a,b];\mathbb{C})\) içindedir; çünkü Lemma 7.3 — düzgün yakınsaklık için Cauchy kriteri: \(\sup_{x\in[a,b]}|f_m(x)-f_n(x)| \to 0\) (\(m,n\to\infty\)) — düzgün limiti, Satz 7.4 — limit fonksiyonunun sürekliliği: sürekli \(f_n \to f\) düzgün yakınsarsa \(f\) de süreklidir — ise bu limitin sürekliliğini garanti eder!).</p>
+    <p>Benzer şekilde, \(k\) kez sürekli türevlenebilir fonksiyonların oluşturduğu \(C^k([a,b])\) ve \(C^k([a,b];\mathbb{C})\) uzayları da aşağıdaki \(C^k\)-normu ile <strong>tam normlu vektör uzaylarıdır</strong> (Satz 7.8'in — limit ve türevin yer değiştirmesi: \(f_n \to f\) noktasal ve \(f_n' \to g\) düzgün yakınsarsa \(f \in C^1\) ve \(f' = g\) — \(k\) kez uygulanmasıyla!):</p>
     \[ \|f\|_{C^k} := \sup_{x\in[a,b]} \sum_{i=0}^k \left|f^{(i)}(x)\right|. \]
   </div>
 </div>
@@ -720,7 +720,7 @@ window.SECTIONS['sec-hm3-k7-reihen'] = String.raw`
 
   <div class="intuition-box">
     <div class="intuition-title">10 Saniyede Sezgi — Neden Supremum Normu Fourier Serilerine Yetmez?</div>
-    <p>Supremum normu (\(\|\cdot\|_{\sup}\)) tek bir noktadaki sıçramaya bile tahammül edemez: sürekli kosinüs/sinüs toplamları (Fourier polinomları) kare dalga veya testere dişi gibi sıçramalı bir sinyale <strong>asla</strong> düzgün yakınsayamaz (Satz 7.4 engel olur!). Mühendislikte sinyal hatasını tek bir noktadaki sivri uçla değil, toplam <strong>hata enerjisiyle</strong> (integral \(\int |f_n-f|^2\,dx\)) ölçeriz. İşte bu enerji yaklaşımı <span class="de-term" data-tr="Karesel ortalamada yakınsaklık (L²-yakınsaklık): Hata karesinin integrali sıfıra gider; sıçramalı fonksiyonları da kapsar.">Konvergenz im quadratischen Mittel</span> (\(L^2\)-yakınsaklık) adını alır ve Kap. 8'in kalbidir!</p>
+    <p>Supremum normu (\(\|\cdot\|_{\sup}\)) tek bir noktadaki sıçramaya bile tahammül edemez: sürekli kosinüs/sinüs toplamları (Fourier polinomları) kare dalga veya testere dişi gibi sıçramalı bir sinyale <strong>asla</strong> düzgün yakınsayamaz (Satz 7.4 — limit fonksiyonunun sürekliliği: sürekli \(f_n \to f\) düzgün yakınsarsa \(f\) de süreklidir — engel olur!). Mühendislikte sinyal hatasını tek bir noktadaki sivri uçla değil, toplam <strong>hata enerjisiyle</strong> (integral \(\int |f_n-f|^2\,dx\)) ölçeriz. İşte bu enerji yaklaşımı <span class="de-term" data-tr="Karesel ortalamada yakınsaklık (L²-yakınsaklık): Hata karesinin integrali sıfıra gider; sıçramalı fonksiyonları da kapsar.">Konvergenz im quadratischen Mittel</span> (\(L^2\)-yakınsaklık) adını alır ve Kap. 8'in kalbidir!</p>
   </div>
 
   <div class="formula-card">
@@ -761,7 +761,7 @@ window.SECTIONS['sec-hm3-k7-reihen'] = String.raw`
     <li><strong>Kuvvet Serisi \(\sum a_k(x-x_0)^k\) ise:</strong> Önce merkezi \(x_0\) ve katsayı \(a_k\)'yı ayır (eksik kuvvetler varsa \(a_k = 0\) olduğuna dikkat et — ör. \(x^{2k}\) varsa doğrudan kök testi veya \(w=x^2\) koy!).</li>
     <li><strong>\(R\)'yi Hesapla:</strong> Cauchy-Hadamard \(R = 1 / \limsup \sqrt[k]{|a_k|}\) (veya limit varsa \(R = \lim |a_k/a_{k+1}|\)).</li>
     <li><strong>Sınır Noktalarını Tek Tek Kontrol Et:</strong> \(x = x_0 - R\) ve \(x = x_0 + R\) değerlerini seriye yerleştirip sayı serisi testi (Leibniz, \(p\)-seri, ıraksaklık testi) uygula.</li>
-    <li><strong>Türevlenebilirlik / Süreklilik:</strong> Kuvvet serisi \((x_0-R, x_0+R)\) içinde otomatik olarak \(C^\infty\)'dur (Satz 7.10). Genel seride ise türev serisi \(\sum g_k'(x)\) için M-Testi + Satz 7.8 uygula!</li>
+    <li><strong>Türevlenebilirlik / Süreklilik:</strong> Kuvvet serisi \((x_0-R, x_0+R)\) içinde otomatik olarak \(C^\infty\)'dur (Satz 7.10: kuvvet serisi \(\sum a_k(x-x_0)^k\) her kompakt \(|x-x_0|\le r < R\) alt kümesinde düzgün yakınsar ve \(|x-x_0|<R\)'de \(C^\infty\)'dur). Genel seride ise türev serisi \(\sum g_k'(x)\) için M-Testi + Satz 7.8 (limit ve türevin yer değiştirmesi: \(f_n \to f\) noktasal ve \(f_n' \to g\) düzgün yakınsarsa \(f \in C^1\) ve \(f' = g\)) uygula!</li>
   </ol>
 </div>
 
@@ -772,7 +772,7 @@ window.SECTIONS['sec-hm3-k7-reihen'] = String.raw`
   </div>
   <ol>
     <li><strong>Kuvvet Serisi:</strong> \(f(x) = \sum_{k=1}^\infty \frac{(x - 2)^k}{k \cdot 3^k}\) kuvvet serisinin yakınsaklık yarıçapını \(R\), yakınsaklık aralığını (sınır noktaları dâhil!) ve \(f'(x)\)'in kapalı formunu belirleyiniz.</li>
-    <li><strong>Trigonometrik Seri:</strong> \(h(x) = \sum_{k=1}^\infty \frac{\cos(kx)}{k^3}\) serisinin \(\mathbb{R}\) üzerinde sürekli türevlenebilir (\(C^1(\mathbb{R})\)) olduğunu Satz 7.9 (M-Testi) ve Satz 7.8 kullanarak kanıtlayınız.</li>
+    <li><strong>Trigonometrik Seri:</strong> \(h(x) = \sum_{k=1}^\infty \frac{\cos(kx)}{k^3}\) serisinin \(\mathbb{R}\) üzerinde sürekli türevlenebilir (\(C^1(\mathbb{R})\)) olduğunu Satz 7.9 (M-Testi) ve Satz 7.8 (limit ve türevin yer değiştirmesi: \(f_n \to f\) noktasal ve \(f_n' \to g\) düzgün yakınsarsa \(f \in C^1\) ve \(f' = g\)) kullanarak kanıtlayınız.</li>
   </ol>
   <div class="hint-row">
     <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
@@ -804,7 +804,7 @@ window.SECTIONS['sec-hm3-k7-reihen'] = String.raw`
           </ul>
           Böylece tam yakınsaklık aralığı <strong>\([-1,\, 5)\)</strong> olur.
         </li>
-        <li><strong>Kapalı Form \(f'(x)\):</strong> Satz 7.10 ve kuvvet serisi türev teoremi gereği \(|x-2| < 3\) yani \(x \in (-1, 5)\) içinde terim terim türev alabiliriz:
+        <li><strong>Kapalı Form \(f'(x)\):</strong> Satz 7.10 (kuvvet serisi \(\sum a_k(x-x_0)^k\) her kompakt \(|x-x_0|\le r < R\) alt kümesinde düzgün yakınsar ve \(|x-x_0|<R\)'de \(C^\infty\)'dur) ve kuvvet serisi türev teoremi gereği \(|x-2| < 3\) yani \(x \in (-1, 5)\) içinde terim terim türev alabiliriz:
           \[ f'(x) = \sum_{k=1}^\infty \frac{k (x-2)^{k-1}}{k \cdot 3^k} = \frac{1}{3} \sum_{k=1}^\infty \left(\frac{x-2}{3}\right)^{k-1}. \]
           \(m = k - 1\) indis kaydırmasıyla bu ifade \(q = \frac{x-2}{3}\) (\(|q| < 1\)) oranlı geometrik seridir:
           \[ f'(x) = \frac{1}{3} \cdot \frac{1}{1 - \frac{x-2}{3}} = \frac{1}{3 - (x - 2)} = \frac{1}{5 - x} \qquad (x \in (-1,\, 5)). \]
@@ -818,7 +818,7 @@ window.SECTIONS['sec-hm3-k7-reihen'] = String.raw`
           \[ |g_k'(x)| = \frac{|\sin(kx)|}{k^2} \le \frac{1}{k^2} =: \tilde{M}_k, \qquad \sum_{k=1}^\infty \frac{1}{k^2} < \infty. \]
           Satz 7.9 (M-Testi) gereği kısmi toplamların türevleri \(h_n'(x) = \sum_{k=1}^n g_k'(x)\) tüm \(\mathbb{R}\) (dolayısıyla her kapalı \([a,b]\)) üzerinde <strong>düzgün</strong> yakınsar.
         </li>
-        <li><strong>Sonuç (Satz 7.8):</strong> \(h_n \to h\) noktasal ve \(h_n'\) düzgün yakınsadığından Satz 7.8 gereği \(h \in C^1(\mathbb{R})\) ve \(h'(x) = -\sum_{k=1}^\infty \frac{\sin(kx)}{k^2}\) olur!</li>
+        <li><strong>Sonuç (Satz 7.8 — limit ve türevin yer değiştirmesi: \(f_n \to f\) noktasal ve \(f_n' \to g\) düzgün yakınsarsa \(f \in C^1\) ve \(f' = g\)):</strong> \(h_n \to h\) noktasal ve \(h_n'\) düzgün yakınsadığından Satz 7.8 gereği \(h \in C^1(\mathbb{R})\) ve \(h'(x) = -\sum_{k=1}^\infty \frac{\sin(kx)}{k^2}\) olur!</li>
       </ul>
 
       <div class="plaus-box">
@@ -836,7 +836,7 @@ window.SECTIONS['sec-hm3-k7-reihen'] = String.raw`
   <button type="button" class="mq-opt" data-idx="1">B) \(\mathcal{R}([a,b];\mathbb{C})\) üzerinde \(\|f\|_2 = \left(\frac{1}{b-a}\int_a^b |f(x)|^2\,dx\right)^{1/2}\) yalnızca bir yarı normdur (<em>Halbnorm</em>), çünkü \(\|f\|_2 = 0\) olması tüm noktalarda \(f(x)=0\) olmasını gerektirmez.</button>
   <button type="button" class="mq-opt" data-idx="2">C) Bir fonksiyon dizisinin \(L^2\)-yakınsak olması, onun mutlaka düzgün yakınsak olmasını gerektirir.</button>
   <button type="button" class="mq-opt" data-idx="3">D) \(C^0([a,b];\mathbb{C})\) uzayı supremum normu \(\|\cdot\|_{\sup}\) ile tam değildir.</button>
-  <div class="mq-fb" data-fb-correct="✓ Doğru! Bemerkung 7.14 gereği sonlu sayıda noktada sıfırdan farklı bir fonksiyonun L² integrali sıfır çıktığı için ‖·‖₂ Riemann-integre edilebilir fonksiyonlar üzerinde tam norm değil, yarı normdur (Halbnorm)." data-fb-wrong="✗ Yanlış! A yanlıştır çünkü düzgün yakınsaklık r < R için |x−x₀| ≤ r üzerinde garantidir (sınırda patlayabilir). C tersidir (düzgün ⇒ L²). D yanlıştır çünkü Satz 7.11 gereği C⁰([a,b];ℂ) supremum normuyla tamdır (Banach uzayı). Doğru cevap B'dir."></div>
+  <div class="mq-fb" data-fb-correct="✓ Doğru! Bemerkung 7.14 (R([a,b]) üzerinde ‖·‖₂ yarı-normdur (sonlu noktada sıfırdan farklı f için ‖f‖₂ = 0 olabilir)) gereği sonlu sayıda noktada sıfırdan farklı bir fonksiyonun L² integrali sıfır çıktığı için ‖·‖₂ Riemann-integre edilebilir fonksiyonlar üzerinde tam norm değil, yarı normdur (Halbnorm)." data-fb-wrong="✗ Yanlış! A yanlıştır çünkü düzgün yakınsaklık r < R için |x−x₀| ≤ r üzerinde garantidir (sınırda patlayabilir). C tersidir (düzgün ⇒ L²). D yanlıştır çünkü Satz 7.11 gereği C⁰([a,b];ℂ) supremum normuyla tamdır (Banach uzayı). Doğru cevap B'dir."></div>
 </div>
 
 <div style="text-align:right;margin-top:16px"><button class="done-toggle" data-done="sec-hm3-k7-reihen" type="button">☐ Tamamlandı İşaretle</button></div>

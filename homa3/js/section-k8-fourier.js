@@ -12,7 +12,7 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
     <span class="hero-tag">Sägezahn &amp; Dirichlet-Summe</span>
   </div>
   <h1>Kap. 8.1–8.2 — Karmaşık &amp; Gerçel Fourier Polinomları, Kurallar ve Sägezahn</h1>
-  <p>Periyodik bir fonksiyonu tek bir müzikal akor gibi düşün: Onu saf frekanslı temel dalgalara (\(\hat{e}_k(x) = e^{ikx}\) veya \(\cos(kx), \sin(kx)\)) ayırmak için ihtiyacımız olan şey tam da <span class="de-term" data-tr="Fourier serisi: Periyodik bir fonksiyonu trigonometrik/karmaşık üstel taban fonksiyonlarının toplamı olarak ifade etme.">Fourierreihe</span> teorisidir! Bu modülde \(c_k\) ile \(a_k, b_k\) dönüşümlerini, sınavda zaman kazandıran 5 altın kuralı (Lemma 8.6) ve Prof. Melcher'in meşhur <strong>Sägezahn</strong> (testere dişi) ile integral örneklerini tek bir cebirsel adım atlamadan çözeceğiz.</p>
+  <p>Periyodik bir fonksiyonu tek bir müzikal akor gibi düşün: Onu saf frekanslı temel dalgalara (\(\hat{e}_k(x) = e^{ikx}\) veya \(\cos(kx), \sin(kx)\)) ayırmak için ihtiyacımız olan şey tam da <span class="de-term" data-tr="Fourier serisi: Periyodik bir fonksiyonu trigonometrik/karmaşık üstel taban fonksiyonlarının toplamı olarak ifade etme.">Fourierreihe</span> teorisidir! Bu modülde \(c_k\) ile \(a_k, b_k\) dönüşümlerini, sınavda zaman kazandıran 5 altın kuralı (Lemma 8.6 — Fourier hesap kuralları: gerçel \(f \Rightarrow c_{-k}=\overline{c_k}\); çift \(\Rightarrow b_k=0\); tek \(\Rightarrow a_k=0\); öteleme \(f(x+\tau)\mapsto e^{ik\tau}c_k\); türev \(f'\mapsto ik\,c_k\)) ve Prof. Melcher'in meşhur <strong>Sägezahn</strong> (testere dişi) ile integral örneklerini tek bir cebirsel adım atlamadan çözeceğiz.</p>
 </div>
 
 <!-- KISALTMALAR VE NUMARALANDIRMA -->
@@ -150,7 +150,7 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
 
   <div class="intuition-box">
     <div class="intuition-title">10 Saniyede Sezgi</div>
-    <p>Klausur'da tüm integralleri körlemesine hesaplamak büyük zaman kaybıdır! Lemma 8.6 sana 5 süper kısayol verir: Fonksiyon <strong>çift</strong> ise tüm \(b_k\)'ler sıfırdır; <strong>tek</strong> ise tüm \(a_k\)'ler sıfırdır; fonksiyonu <strong>kaydırırsan</strong> yeni integral almana gerek yoktur, sadece \(e^{i\tau k}\) ile çarparsın; <strong>türev</strong> alırsan sadece \(ik\) ile çarparsın!</p>
+    <p>Klausur'da tüm integralleri körlemesine hesaplamak büyük zaman kaybıdır! Lemma 8.6 (Fourier hesap kuralları: gerçel \(f \Rightarrow c_{-k}=\overline{c_k}\); çift \(\Rightarrow b_k=0\); tek \(\Rightarrow a_k=0\); öteleme \(f(x+\tau)\mapsto e^{ik\tau}c_k\); türev \(f'\mapsto ik\,c_k\)) sana 5 süper kısayol verir: Fonksiyon <strong>çift</strong> ise tüm \(b_k\)'ler sıfırdır; <strong>tek</strong> ise tüm \(a_k\)'ler sıfırdır; fonksiyonu <strong>kaydırırsan</strong> yeni integral almana gerek yoktur, sadece \(e^{i\tau k}\) ile çarparsın; <strong>türev</strong> alırsan sadece \(ik\) ile çarparsın!</p>
   </div>
 
   <!-- EVEN/ODD SYMMETRY SVG -->
@@ -196,7 +196,7 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
         <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Gerçel bir fonksiyon için yalnızca \(k \ge 0\) katsayılarını hesaplaman yeterlidir; negatif indisli \(c_{-k}\)'lar sadece karmaşık eşlenik alınarak bedavaya gelir!</div>
       </div>
       <div class="step-item" data-step-title="(ii) Çift Fonksiyon (gerade): f(x) = f(−x) ⇒ bₖ = 0 (∀k ∈ ℕ)">
-        <p>Bemerkung 8.3 ile integrali \([-\pi, \pi]\) aralığında yazalım. \(f(-x)=f(x)\) (çift) ve \(\sin(-kx) = -\sin(kx)\) (tek) olduğundan \(g(x) := f(x)\sin(kx)\) çarpımı <strong>tek</strong> bir fonksiyondur (\(g(-x) = -g(x)\)). Simetrik aralıkta tek fonksiyonun integrali sıfırdır:</p>
+        <p>Bemerkung 8.3 (\(2\pi\)-periyodik integral herhangi bir \([\delta, \delta+2\pi]\) (ör. \([-\pi, \pi]\)) aralığında alınabilir) ile integrali \([-\pi, \pi]\) aralığında yazalım. \(f(-x)=f(x)\) (çift) ve \(\sin(-kx) = -\sin(kx)\) (tek) olduğundan \(g(x) := f(x)\sin(kx)\) çarpımı <strong>tek</strong> bir fonksiyondur (\(g(-x) = -g(x)\)). Simetrik aralıkta tek fonksiyonun integrali sıfırdır:</p>
         \[ b_k = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin(kx)\,dx = 0, \qquad a_k = \frac{2}{\pi}\int_0^{\pi} f(x)\cos(kx)\,dx \quad (\text{ve } c_k = c_{-k} = \frac{a_k}{2}). \]
         <p><em>Örnek:</em> \(f(x) = |x|\) (\([-\pi,\pi]\)) çift olduğundan tüm \(b_k = 0\) çıkar; sadece kosinüs terimleri kalır.</p>
         <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \([-\pi, 0]\) üzerindeki negatif alan ile \([0, \pi]\) üzerindeki pozitif alan birbirini iptal eder; \(a_k\) içinse iki yarım aynı olduğundan integral \(2\times\int_0^\pi\) şeklinde yarıya iner.</div>
@@ -234,7 +234,7 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
     <ul>
       <li><strong>Tuzak 1 — \(\frac{a_0}{2}\) ile \(c_0\) Karışıklığı:</strong> \(a_0 = \frac{1}{\pi}\int_0^{2\pi} f(x)\,dx\) formülünde payda \(\pi\)'dir, ama seride sabit terim <strong>\(\frac{a_0}{2} = c_0 = \frac{1}{2\pi}\int_0^{2\pi} f(x)\,dx\)</strong> olarak yazılır! Sabit terime \(a_0\) yazmak \(2\) kat hata yaptırır.</li>
       <li><strong>Tuzak 2 — \(k = 0\) İçin \(1/k\) Bölme Hatası:</strong> \(a_k\) integrali hesaplanırken paydada \(k\) veya \(k^2\) çıkar; bu formüle \(k=0\) koyamazsın — \(a_0\)'ı mutlaka ayrı bir integral olarak hesapla!</li>
-      <li><strong>Tuzak 3 — Sıçramalı Fonksiyonda Türev Kuralı (Lemma 8.6 (v)):</strong> \(c_k(f') = ik c_k(f)\) kuralı yalnızca \(f \in C^1\) ve \(2\pi\)-periyodik (yani uçlarda \(f(0)=f(2\pi)\) sürekli) ise geçerlidir! Sägezahn gibi \(0\)'da sıçrama yapan bir fonksiyona bu kural doğrudan uygulanırsa kısmi integrasyondaki sınır terimi sıfır olmaz ve yanlış katsayı çıkar!</li>
+      <li><strong>Tuzak 3 — Sıçramalı Fonksiyonda Türev Kuralı (Lemma 8.6 (v) — türev kuralı: sürekli \(2\pi\)-periyodik \(C^1\) fonksiyon için \(c_k(f') = ik\,c_k(f)\)):</strong> \(c_k(f') = ik c_k(f)\) kuralı yalnızca \(f \in C^1\) ve \(2\pi\)-periyodik (yani uçlarda \(f(0)=f(2\pi)\) sürekli) ise geçerlidir! Sägezahn gibi \(0\)'da sıçrama yapan bir fonksiyona bu kural doğrudan uygulanırsa kısmi integrasyondaki sınır terimi sıfır olmaz ve yanlış katsayı çıkar!</li>
     </ul>
   </div>
 </div>
@@ -298,7 +298,7 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
   <p>Ele aldığımız \(2\pi\)-periyodik fonksiyon:</p>
   <div class="formula-card">
     \[ f(x) := \begin{cases} 0, & x = 0 \\ \frac{\pi - x}{2}, & x \in (0,\, 2\pi) \end{cases} \qquad \Longrightarrow \qquad f(x) = \sum_{k=1}^\infty \frac{\sin(kx)}{k} \quad \forall x \in \mathbb{R}. \]
-    <p><em>Katsayı kontrolü (Nereden çıktı bu seri?):</em> \(f\) tek olduğundan Lemma 8.6 (iii) ile \(a_k = 0\). \(b_k\) için kısmi integrasyon (\(u = \frac{\pi-x}{2},\; v' = \sin(kx) \implies u'=-\frac{1}{2},\; v=-\frac{\cos(kx)}{k}\)):</p>
+    <p><em>Katsayı kontrolü (Nereden çıktı bu seri?):</em> \(f\) tek olduğundan Lemma 8.6 (iii) (tek fonksiyon kuralı: \(f(-x)=-f(x) \implies a_k = 0\)) ile \(a_k = 0\). \(b_k\) için kısmi integrasyon (\(u = \frac{\pi-x}{2},\; v' = \sin(kx) \implies u'=-\frac{1}{2},\; v=-\frac{\cos(kx)}{k}\)):</p>
     \[ b_k = \frac{1}{\pi}\int_0^{2\pi} \frac{\pi - x}{2}\sin(kx)\,dx = \frac{1}{\pi}\left[-\frac{(\pi-x)\cos(kx)}{2k}\right]_0^{2\pi} - \frac{1}{2\pi k}\underbrace{\int_0^{2\pi}\cos(kx)\,dx}_{=\,0} = \frac{1}{\pi}\left(\frac{\pi\cdot 1}{2k} + \frac{\pi\cdot 1}{2k}\right) = \frac{1}{k}. \]
   </div>
 
@@ -309,12 +309,12 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
   </div>
 
   <div class="stepper">
-    <div class="step-item" data-step-title="Lemma 8.8 İspatı (Adım 1): Geometrik Seri Olarak Yaz">
+    <div class="step-item" data-step-title="Lemma 8.8 (Dirichlet toplamı: ∑_{|k|≤N} e^(ikx) = sin((N+½)x) / sin(x/2)) İspatı (Adım 1): Geometrik Seri Olarak Yaz">
       <p>Toplam \(-N\)'den \(+N\)'e kadar \(2N+1\) terim içerir. En küçük kuvvet olan \(e^{-iNx}\)'i parantez dışına alıp \(j = k + N\) (yani \(j = 0, 1, \dots, 2N\)) ve \(q := e^{ix}\) (\(x \notin 2\pi\mathbb{Z} \implies q \neq 1\)) diyelim:</p>
       \[ \sum_{k=-N}^{N} e^{ikx} = e^{-iNx} \sum_{j=0}^{2N} (e^{ix})^j = e^{-iNx} \cdot \frac{1 - e^{i(2N+1)x}}{1 - e^{ix}}. \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Negatiften pozitife giden toplamı standart sonlu geometrik seri formülü \(\sum_{j=0}^{M} q^j = \frac{1-q^{M+1}}{1-q}\) kalıbına soktuk (\(M = 2N\)).</div>
     </div>
-    <div class="step-item" data-step-title="Lemma 8.8 İspatı (Adım 2): Simetrik Üsleri Çekip Sinüsleri Yakala">
+    <div class="step-item" data-step-title="Lemma 8.8 (Dirichlet toplamı: ∑_{|k|≤N} e^(ikx) = sin((N+½)x) / sin(x/2)) İspatı (Adım 2): Simetrik Üsleri Çekip Sinüsleri Yakala">
       <p>\(e^{-iNx}\) çarpanını paya dağıtalım: \(e^{-iNx} - e^{i(N+1)x}\). Şimdi paydan \(e^{i x/2}\) ve paydadan da \(e^{i x/2}\) ortak çarpanını çekelim (ikisinden aynı çarpan çekilince sadeleşir!):</p>
       \[ \begin{aligned} \sum_{|k|\le N} e^{ikx} &= \frac{e^{-iNx} - e^{i(N+1)x}}{1 - e^{ix}} = \frac{e^{ix/2}\Bigl(e^{-i(N+\frac{1}{2})x} - e^{+i(N+\frac{1}{2})x}\Bigr)}{e^{ix/2}\Bigl(e^{-ix/2} - e^{+ix/2}\Bigr)} \\ &= \frac{-2i\sin\!\left(\left(N + \frac{1}{2}\right)x\right)}{-2i\sin\!\left(\frac{x}{2}\right)} = \frac{\sin\!\left(\left(N + \frac{1}{2}\right)x\right)}{\sin\frac{x}{2}}. \end{aligned} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Euler sinüs formülü \(e^{i\alpha} - e^{-i\alpha} = 2i\sin(\alpha)\) (ve ters işareti \(-2i\sin(\alpha)\)) tam simetrik üsler ister; \(e^{ix/2}\)'yi hem paydan hem paydadan çekerek hem simetriyi kurduk hem \(e^{ix/2}\)'yi ve \(-2i\)'yi sadeleştirdik!</div>
@@ -341,15 +341,15 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
     <div class="step-item" data-step-title="Adım 1: F(x)'i Sägezahn'ın İntegrali Olarak Yaz ve Toplamla İntegrali Yer Değiştir">
       <p>\(\frac{d}{dy}\left(\frac{(\pi-y)^2}{4}\right) = -\frac{\pi - y}{2}\) ve \(y = \pi\)'de \(\frac{(\pi-\pi)^2}{4} = 0\) olduğundan her \(x \in (0, 2\pi)\) için:</p>
       \[ \frac{(\pi - x)^2}{4} = \int_\pi^x \frac{d}{dy}\frac{(\pi - y)^2}{4}\,dy = -\int_\pi^x \frac{\pi - y}{2}\,dy = -\int_\pi^x \sum_{k=1}^\infty \frac{\sin(ky)}{k}\,dy. \]
-      <p>Sabit bir \(x \in (0, 2\pi)\) için \(\pi\) ile \(x\) arasındaki kapalı aralık tamamen bir \([\delta, 2\pi-\delta]\) içine sığar; orada Sägezahn serisi <strong>düzgün yakınsadığı</strong> için Satz 7.6 ile integral ve toplamı güvenle yer değiştirebiliriz:</p>
+      <p>Sabit bir \(x \in (0, 2\pi)\) için \(\pi\) ile \(x\) arasındaki kapalı aralık tamamen bir \([\delta, 2\pi-\delta]\) içine sığar; orada Sägezahn serisi <strong>düzgün yakınsadığı</strong> için Satz 7.6 (limit ve integralin yer değiştirmesi: \([a,b]\)'de sürekli \(f_n \to f\) düzgün yakınsaksa \(\lim_{n\to\infty}\int_a^b f_n\,dx = \int_a^b f\,dx\)) ile integral ve toplamı güvenle yer değiştirebiliriz:</p>
       \[ \frac{(\pi - x)^2}{4} = -\sum_{k=1}^\infty \int_\pi^x \frac{\sin(ky)}{k}\,dy = \sum_{k=1}^\infty \left[\frac{\cos(ky)}{k^2}\right]_{y=\pi}^{x} = \sum_{k=1}^\infty \frac{\cos(kx)}{k^2} - \sum_{k=1}^\infty \frac{\cos(k\pi)}{k^2}. \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(\cos(k\pi) = (-1)^k\) olduğundan sondaki eksi işaretiyle \(-\frac{(-1)^k}{k^2} = \frac{(-1)^{k+1}}{k^2}\) elde ederiz! Bu terim \(x\)'ten bağımsız bir sabit \(C\) üretir.</div>
     </div>
     <div class="step-item" data-step-title="Adım 2: M-Testi ve Süreklilikle Eşitliği Uç Noktalara [0, 2π] Genişlet">
-      <p>Böylece tüm \(x \in (0, 2\pi)\) için \(\frac{(\pi-x)^2}{4} = \sum_{k=1}^\infty \frac{\cos(kx)}{k^2} + C\) (burada \(C = \sum_{k=1}^\infty \frac{(-1)^{k+1}}{k^2}\)) bulduk. Şimdi Weierstraß M-Testini (Satz 7.9) uygulayalım:</p>
+      <p>Böylece tüm \(x \in (0, 2\pi)\) için \(\frac{(\pi-x)^2}{4} = \sum_{k=1}^\infty \frac{\cos(kx)}{k^2} + C\) (burada \(C = \sum_{k=1}^\infty \frac{(-1)^{k+1}}{k^2}\)) bulduk. Şimdi Weierstraß M-Testini (Satz 7.9 — Weierstraß M-Testi: \(|g_k(x)| \le M_k\) ve \(\sum M_k < \infty \implies \sum g_k(x)\) düzgün (ve mutlak) yakınsar) uygulayalım:</p>
       \[ \left|\frac{\cos(kx)}{k^2}\right| \le \frac{1}{k^2} =: M_k \quad \forall x \in \mathbb{R}, \qquad \sum_{k=1}^\infty \frac{1}{k^2} < \infty. \]
-      <p>O hâlde \(\sum_{k=1}^\infty \frac{\cos(kx)}{k^2}\) tüm \(\mathbb{R}\) üzerinde <strong>düzgün yakınsar</strong> ve Satz 7.4 gereği sürekli bir fonksiyondur! Sol taraf \(\frac{(\pi-x)^2}{4}\) de \([0,2\pi]\) üzerinde sürekli olduğuna göre, açık aralık \((0,2\pi)\)'deki eşitlik limit alınarak uç noktalar \(x=0\) ve \(x=2\pi\)'ye de taşınır!</p>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İki sürekli fonksiyon açık \((0,2\pi)\) aralığında her noktada eşitse, uç noktalardaki limitleri de eşit olmak zorundadır — böylece Lemma 8.9 tüm kapalı \([0,2\pi]\) aralığında kesinlik kazanır!</div>
+      <p>O hâlde \(\sum_{k=1}^\infty \frac{\cos(kx)}{k^2}\) tüm \(\mathbb{R}\) üzerinde <strong>düzgün yakınsar</strong> ve Satz 7.4 (limit fonksiyonunun sürekliliği: sürekli \(f_n \to f\) düzgün yakınsarsa \(f\) de süreklidir) gereği sürekli bir fonksiyondur! Sol taraf \(\frac{(\pi-x)^2}{4}\) de \([0,2\pi]\) üzerinde sürekli olduğuna göre, açık aralık \((0,2\pi)\)'deki eşitlik limit alınarak uç noktalar \(x=0\) ve \(x=2\pi\)'ye de taşınır!</p>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İki sürekli fonksiyon açık \((0,2\pi)\) aralığında her noktada eşitse, uç noktalardaki limitleri de eşit olmak zorundadır — böylece Lemma 8.9 (Sägezahn integrali: \(\frac{(\pi-x)^2}{4} = \sum_{k=1}^\infty \frac{\cos(kx)}{k^2} + \frac{\pi^2}{12}\) (\(x\in[0,2\pi]\))) tüm kapalı \([0,2\pi]\) aralığında kesinlik kazanır!</div>
     </div>
   </div>
 
@@ -366,10 +366,10 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
   <p><strong>Sınavda nereden tanırsın?</strong> Sana \(2\pi\) (veya \(T\)) periyotlu bir \(f(x)\) verilip <em>"Berechnen Sie die (reelle/komplexe) Fourierreihe"</em> sorulur.</p>
   <ol>
     <li><strong>Periyot Kontrolü:</strong> Periyot \(T \neq 2\pi\) ise \(\tilde{f}(y) = f\!\left(\frac{T}{2\pi}y\right)\) ile \(2\pi\)'ye ölçekle (veya doğrudan \(\omega = \frac{2\pi}{T}\) kullan).</li>
-    <li><strong>Simetri Taraması (Lemma 8.6):</strong> Grafiği \([-\pi, \pi]\)'de kabaca çiz! <strong>Çift</strong> ise hemen \(b_k = 0\) yaz ve \(a_k = \frac{2}{\pi}\int_0^\pi f(x)\cos(kx)\,dx\) hesapla; <strong>Tek</strong> ise hemen \(a_k = 0\) yaz ve \(b_k = \frac{2}{\pi}\int_0^\pi f(x)\sin(kx)\,dx\) hesapla!</li>
+    <li><strong>Simetri Taraması (Lemma 8.6 — Fourier hesap kuralları: gerçel \(f \Rightarrow c_{-k}=\overline{c_k}\); çift \(\Rightarrow b_k=0\); tek \(\Rightarrow a_k=0\); öteleme \(f(x+\tau)\mapsto e^{ik\tau}c_k\); türev \(f'\mapsto ik\,c_k\)):</strong> Grafiği \([-\pi, \pi]\)'de kabaca çiz! <strong>Çift</strong> ise hemen \(b_k = 0\) yaz ve \(a_k = \frac{2}{\pi}\int_0^\pi f(x)\cos(kx)\,dx\) hesapla; <strong>Tek</strong> ise hemen \(a_k = 0\) yaz ve \(b_k = \frac{2}{\pi}\int_0^\pi f(x)\sin(kx)\,dx\) hesapla!</li>
     <li><strong>\(k = 0\) Terimini AYRI Hesapla!</strong> İntegralde paydada \(k\) çıkacağı için \(a_0 = \frac{1}{\pi}\int_{-\pi}^\pi f(x)\,dx\) terimini mutlaka ayrı hesapla ve formüle <strong>\(\frac{a_0}{2}\)</strong> olarak yerleştir!</li>
     <li><strong>Trigonometrik Sınır Sadeleştirmeleri:</strong> \(\sin(k\pi) = 0\), \(\cos(k\pi) = (-1)^k\), \(\cos(2k\pi) = 1\). Çıkan \((-1)^k - 1\) ifadesini çift \(k\) için \(0\), tek \(k = 2m+1\) için \(-2\) diye sadeleştir.</li>
-    <li><strong>\(c_k\) İsteniyorsa:</strong> Sıfırdan integral alma; Lemma 8.4 ile \(c_0 = \frac{a_0}{2}\) ve \(k \ge 1\) için \(c_k = \frac{1}{2}(a_k - i b_k),\; c_{-k} = \frac{1}{2}(a_k + i b_k)\) dönüşümünü kullan!</li>
+    <li><strong>\(c_k\) İsteniyorsa:</strong> Sıfırdan integral alma; Lemma 8.4 (gerçel–karmaşık Fourier dönüşümü: \(c_0 = \frac{a_0}{2}\), \(c_k = \frac{1}{2}(a_k - ib_k)\), \(c_{-k} = \frac{1}{2}(a_k + ib_k)\) (\(a_k = c_k+c_{-k}\), \(b_k = i(c_k-c_{-k})\))) ile \(c_0 = \frac{a_0}{2}\) ve \(k \ge 1\) için \(c_k = \frac{1}{2}(a_k - i b_k),\; c_{-k} = \frac{1}{2}(a_k + i b_k)\) dönüşümünü kullan!</li>
   </ol>
 </div>
 
@@ -380,8 +380,8 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
   </div>
   <p>\([-\pi, \pi]\) aralığında \(f(x) = |x|\) olarak tanımlanıp tüm \(\mathbb{R}\)'ye \(2\pi\)-periyodik genişletilen fonksiyon veriliyor.</p>
   <ol>
-    <li>Simetri kuralını (Lemma 8.6) kullanarak gerçel Fourier katsayıları \(a_0\), \(a_k\) (\(k \ge 1\)) ve \(b_k\) değerlerini eksiksiz hesaplayınız.</li>
-    <li>Karmaşık Fourier katsayıları \(c_k\) (\(k \in \mathbb{Z}\)) değerlerini Lemma 8.4 ile yazınız.</li>
+    <li>Simetri kuralını (Lemma 8.6 — Fourier hesap kuralları: gerçel \(f \Rightarrow c_{-k}=\overline{c_k}\); çift \(\Rightarrow b_k=0\); tek \(\Rightarrow a_k=0\); öteleme \(f(x+\tau)\mapsto e^{ik\tau}c_k\); türev \(f'\mapsto ik\,c_k\)) kullanarak gerçel Fourier katsayıları \(a_0\), \(a_k\) (\(k \ge 1\)) ve \(b_k\) değerlerini eksiksiz hesaplayınız.</li>
+    <li>Karmaşık Fourier katsayıları \(c_k\) (\(k \in \mathbb{Z}\)) değerlerini Lemma 8.4 (gerçel–karmaşık Fourier dönüşümü: \(c_0 = \frac{a_0}{2}\), \(c_k = \frac{1}{2}(a_k - ib_k)\), \(c_{-k} = \frac{1}{2}(a_k + ib_k)\) (\(a_k = c_k+c_{-k}\), \(b_k = i(c_k-c_{-k})\))) ile yazınız.</li>
     <li>Elde ettiğin serinin tüm \(\mathbb{R}\)'de düzgün yakınsadığını Weierstraß M-Testi ile doğrulayınız.</li>
   </ol>
   <div class="hint-row">
@@ -390,7 +390,7 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
     <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
   </div>
   <div class="hint-panel" data-hint-panel="1">
-    <p>\(f(-x) = |-x| = |x| = f(x)\) olduğu için fonksiyon <strong>çifttir</strong> (gerade)! O hâlde Lemma 8.6 (ii) gereği tüm \(b_k = 0\)'dır ve \(a_k\) integrali \([0, \pi]\) üzerinde \(|x| = x\) alınarak yarıya iner.</p>
+    <p>\(f(-x) = |-x| = |x| = f(x)\) olduğu için fonksiyon <strong>çifttir</strong> (gerade)! O hâlde Lemma 8.6 (ii) (çift fonksiyon kuralı: \(f(-x)=f(x) \implies b_k = 0\)) gereği tüm \(b_k = 0\)'dır ve \(a_k\) integrali \([0, \pi]\) üzerinde \(|x| = x\) alınarak yarıya iner.</p>
   </div>
   <div class="hint-panel" data-hint-panel="2">
     <p>\(k = 0\) için \(a_0 = \frac{2}{\pi}\int_0^\pi x\,dx\). \(k \ge 1\) için \(a_k = \frac{2}{\pi}\int_0^\pi x\cos(kx)\,dx\) integralini kısmi integrasyonla (\(u = x,\; v' = \cos(kx)\)) hesapla; \(\cos(k\pi) = (-1)^k\) kullan.</p>
@@ -402,7 +402,7 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
     <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
       <p><strong>1. Simetri ve Gerçel Katsayılar:</strong></p>
-      <p>\(f(-x) = |-x| = |x| = f(x)\) olduğundan \(f\) <strong>çift</strong> bir fonksiyondur. Lemma 8.6 (ii) ile tüm \(k \ge 1\) için \(b_k = 0\).</p>
+      <p>\(f(-x) = |-x| = |x| = f(x)\) olduğundan \(f\) <strong>çift</strong> bir fonksiyondur. Lemma 8.6 (ii) (çift fonksiyon kuralı: \(f(-x)=f(x) \implies b_k = 0\)) ile tüm \(k \ge 1\) için \(b_k = 0\).</p>
       <ul>
         <li><strong>\(k = 0\):</strong>
           \[ a_0 = \frac{2}{\pi}\int_0^\pi x\,dx = \frac{2}{\pi}\left[\frac{x^2}{2}\right]_0^\pi = \frac{2}{\pi}\cdot\frac{\pi^2}{2} = \pi \implies \frac{a_0}{2} = \frac{\pi}{2}. \]
@@ -416,7 +416,7 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
       \[ Tf(x) = \frac{\pi}{2} - \frac{4}{\pi}\sum_{m=0}^\infty \frac{\cos\bigl((2m+1)x\bigr)}{(2m+1)^2}. \]
 
       <p><strong>2. Karmaşık Katsayılar \(c_k\):</strong></p>
-      <p>Lemma 8.4 ve \(b_k = 0\) sayesinde \(c_0 = \frac{a_0}{2} = \frac{\pi}{2}\) ve \(k \neq 0\) için \(c_k = \frac{1}{2}a_{|k|}\):</p>
+      <p>Lemma 8.4 (gerçel–karmaşık Fourier dönüşümü: \(c_0 = \frac{a_0}{2}\), \(c_k = \frac{1}{2}(a_k - ib_k)\), \(c_{-k} = \frac{1}{2}(a_k + ib_k)\) (\(a_k = c_k+c_{-k}\), \(b_k = i(c_k-c_{-k})\))) ve \(b_k = 0\) sayesinde \(c_0 = \frac{a_0}{2} = \frac{\pi}{2}\) ve \(k \neq 0\) için \(c_k = \frac{1}{2}a_{|k|}\):</p>
       \[ c_0 = \frac{\pi}{2}, \qquad c_k = \begin{cases} 0, & k \neq 0 \text{ çift} \\ -\frac{2}{\pi k^2}, & k \text{ tek} \end{cases}. \]
 
       <p><strong>3. M-Testi ile Düzgün Yakınsaklık:</strong></p>
@@ -437,7 +437,7 @@ window.SECTIONS['sec-hm3-k8-poly'] = String.raw`
   <button type="button" class="mq-opt" data-idx="1">B) \(a_0\) sıfırdan farklı olabilir ama \(k \ge 1\) için \(a_k = 0\).</button>
   <button type="button" class="mq-opt" data-idx="2">C) \(c_k = c_{-k}\) ve \(c_k \in \mathbb{R}\).</button>
   <button type="button" class="mq-opt" data-idx="3">D) \(k = 0\) dâhil tüm \(a_k = 0\), \(b_k \in \mathbb{R}\) ve \(c_k = -\frac{i}{2}b_k\) (saf sanal!) olur.</button>
-  <div class="mq-fb" data-fb-correct="✓ Doğru! Lemma 8.6 (i) ve (iii) birleştirildiğinde: f tek olduğu için k=0 dâhil tüm aₖ=0, f gerçel olduğu için bₖ∈ℝ ve Lemma 8.4 ile cₖ = ½(0 − i bₖ) = −(i/2)bₖ saf sanal çıkar!" data-fb-wrong="✗ Yanlış! Tek fonksiyonda a₀ = (1/π)∫_{-π}^{π} f(x)dx = 0 da dâhil TÜM aₖ'lar sıfırdır! Ayrıca cₖ = ½(aₖ − ibₖ) = −(i/2)bₖ saf sanal olur (D şıkkı)."></div>
+  <div class="mq-fb" data-fb-correct="✓ Doğru! Lemma 8.6 (i) (gerçel fonksiyon kuralı: f(x)∈ℝ ⇒ aₖ, bₖ∈ℝ ve cₖ = c̄₋ₖ) ve (iii) birleştirildiğinde: f tek olduğu için k=0 dâhil tüm aₖ=0, f gerçel olduğu için bₖ∈ℝ ve Lemma 8.4 (gerçel–karmaşık dönüşüm: c₀ = a₀/2, cₖ = ½(aₖ − ibₖ), c₋ₖ = ½(aₖ + ibₖ)) ile cₖ = ½(0 − i bₖ) = −(i/2)bₖ saf sanal çıkar!" data-fb-wrong="✗ Yanlış! Tek fonksiyonda a₀ = (1/π)∫_{-π}^{π} f(x)dx = 0 da dâhil TÜM aₖ'lar sıfırdır! Ayrıca cₖ = ½(aₖ − ibₖ) = −(i/2)bₖ saf sanal olur (D şıkkı)."></div>
 </div>
 
 <div style="text-align:right;margin-top:16px"><button class="done-toggle" data-done="sec-hm3-k8-poly" type="button">☐ Tamamlandı İşaretle</button></div>
@@ -457,7 +457,7 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
     <span class="hero-tag">Lab 6: Fourier Sentezi &amp; Gibbs</span>
   </div>
   <h1>Kap. 8.5 — Fourier Serilerinin Yakınsaklığı, Dirichlet Çekirdeği &amp; Parseval</h1>
-  <p>Bir Fourier serisi <strong>gerçekten</strong> \(f(x)\)'e yakınsar mı? Sıçrama noktalarında hangi değeri alır? Ne zaman tüm \(\mathbb{R}\)'de düzgün yakınsar, ne zaman terim terim türevlenebilir? Bu modülde önce <strong>Kap. 8.3 köprüsü</strong> ile Bessel eşitsizliğini, Parseval özdeşliğini ve \(\sum \frac{1}{k^2} = \frac{\pi^2}{6}\) hesaplarını kuracak; ardından <strong>Kap. 8.5</strong>'in zirvesi olan <strong>Dirichlet çekirdeği \(D_N\)</strong>, noktasal yakınsaklık (Satz 8.21), düzgün yakınsaklık (Satz 8.25) ve katsayı sönümünden pürüzsüzlük okuma (Satz 8.26) teoremlerini eksiksiz öğreneceksin!</p>
+  <p>Bir Fourier serisi <strong>gerçekten</strong> \(f(x)\)'e yakınsar mı? Sıçrama noktalarında hangi değeri alır? Ne zaman tüm \(\mathbb{R}\)'de düzgün yakınsar, ne zaman terim terim türevlenebilir? Bu modülde önce <strong>Kap. 8.3 köprüsü</strong> ile Bessel eşitsizliğini, Parseval özdeşliğini ve \(\sum \frac{1}{k^2} = \frac{\pi^2}{6}\) hesaplarını kuracak; ardından <strong>Kap. 8.5</strong>'in zirvesi olan <strong>Dirichlet çekirdeği \(D_N\)</strong>, noktasal yakınsaklık (Satz 8.21 — noktasal yakınsaklık teoremi: parçalı \(C^1\) periyodik \(f\) için \(T_N f(x) \to \frac{1}{2}(f(x^+)+f(x^-))\)), düzgün yakınsaklık (Satz 8.25 — düzgün yakınsaklık teoremi: \(2\pi\)-periyodik, her yerde sürekli (\(f(0)=f(2\pi)\)) ve parçalı \(C^1\) ise \(T_N f \to f\) düzgün yakınsar) ve katsayı sönümünden pürüzsüzlük okuma (Satz 8.26 — katsayı sönümünden pürüzsüzlük: \(\sum |k|^m |c_k| < \infty \implies f \in C^m(\mathbb{R})\) ve seri \(m\) kez terim terim türevlenebilir) teoremlerini eksiksiz öğreneceksin!</p>
 </div>
 
 <!-- KISALTMALAR -->
@@ -468,13 +468,13 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
     </div>
     <span class="slide-badge">WS 2026/27 Skript S. 65–69 &amp; 72–75</span>
   </div>
-  <p><strong>Numaralandırma Eşleşmesi:</strong> WS 2026/27 Skript <strong>Kap. 8.5</strong> = eski <strong>Kap. 7.5</strong> (S. 72–75); ayrıca aşağıda temel taş olarak verilen <strong>Kap. 8.3</strong> = eski <strong>Kap. 7.3</strong> (S. 65–69) bölümü, Satz 8.21 ispatının son adımında kullanılan Bessel/Riemann-Lebesgue sonucunu sağlar!</p>
+  <p><strong>Numaralandırma Eşleşmesi:</strong> WS 2026/27 Skript <strong>Kap. 8.5</strong> = eski <strong>Kap. 7.5</strong> (S. 72–75); ayrıca aşağıda temel taş olarak verilen <strong>Kap. 8.3</strong> = eski <strong>Kap. 7.3</strong> (S. 65–69) bölümü, Satz 8.21 (noktasal yakınsaklık teoremi: parçalı \(C^1\) periyodik \(f\) için \(T_N f(x) \to \frac{1}{2}(f(x^+)+f(x^-))\)) ispatının son adımında kullanılan Bessel/Riemann-Lebesgue sonucunu sağlar!</p>
   <div class="abbr-grid">
     <div class="abbr-chip"><strong>\(V_N\)</strong> — <em>Unterraum der trigonometrischen Polynome vom Grad \(\le N\)</em> (\((2N+1)\)-boyutlu alt uzay)</div>
     <div class="abbr-chip"><strong>\(D_N(x)\)</strong> — <em>Dirichlet-Kern</em> (\(N\). dereceden Dirichlet çekirdeği: \(\sum_{|k|\le N} e^{ikx}\))</div>
     <div class="abbr-chip"><strong>\(D_N \ast f\)</strong> — <em>Periodische Faltung</em> (\(2\pi\)-periyodik konvolüsyon: \(\frac{1}{2\pi}\int_0^{2\pi} D_N(x-y)f(y)\,dy\))</div>
     <div class="abbr-chip"><strong>\(f(x^+),\; f(x^-)\)</strong> — <em>Rechts-/Linksseitiger Grenzwert</em> (Sağdan ve soldan tek yönlü limitler: \(\lim_{h\searrow 0} f(x\pm h)\))</div>
-    <div class="abbr-chip"><strong>\(f'(x^+),\; f'(x^-)\)</strong> — <em>Einseitige Ableitungen</em> (Tek yönlü sağ/sol türevler, Bem. 8.22)</div>
+    <div class="abbr-chip"><strong>\(f'(x^+),\; f'(x^-)\)</strong> — <em>Einseitige Ableitungen</em> (Tek yönlü sağ/sol türevler, Bem. 8.22: tek yönlü limit ve türevler (\(f(x^\pm), f'(x^\pm)\)) mevcutsa noktasal yakınsaklık yine \(\frac{1}{2}(f(x^+)+f(x^-))\)'ye olur)</div>
     <div class="abbr-chip"><strong>stückw. \(C^1\)</strong> — <em>Stückweise stetig differenzierbar</em> (Sonlu parçada sürekli türevlenebilir, sonlu sıçramalı)</div>
   </div>
 </div>
@@ -504,7 +504,7 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
         \[ \|T_N f\|_2^2 = \sum_{|k|\le N} |c_k|^2 \le \|f\|_2^2 = \frac{1}{2\pi}\int_0^{2\pi} |f(x)|^2\,dx. \]
       </li>
     </ol>
-    <p><strong>Bemerkung 8.12 (Riemann-Lebesgue Çıkarımı — Satz 8.21'in Anahtarı!):</strong> Tüm \(N\)'ler için kısmi toplamlar \(\|f\|_2^2\) ile üstten sınırlı olduğundan \(\sum_{k\in\mathbb{Z}} |c_k|^2 < \infty\) yakınsar. Bir serinin genel terimi sıfıra gitmek zorunda olduğundan <strong>Fourier katsayıları her R-integre edilebilir \(f\) için sıfır dizisi oluşturur</strong>:</p>
+    <p><strong>Bemerkung 8.12 (Riemann-Lebesgue Çıkarımı — Satz 8.21'in — noktasal yakınsaklık teoremi: parçalı \(C^1\) periyodik \(f\) için \(T_N f(x) \to \frac{1}{2}(f(x^+)+f(x^-))\) — Anahtarı!):</strong> Tüm \(N\)'ler için kısmi toplamlar \(\|f\|_2^2\) ile üstten sınırlı olduğundan \(\sum_{k\in\mathbb{Z}} |c_k|^2 < \infty\) yakınsar. Bir serinin genel terimi sıfıra gitmek zorunda olduğundan <strong>Fourier katsayıları her R-integre edilebilir \(f\) için sıfır dizisi oluşturur</strong>:</p>
     \[ \lim_{|k|\to\infty} c_k = 0 \qquad \Longleftrightarrow \qquad \lim_{|k|\to\infty} \int_0^{2\pi} f(x)\,e^{ikx}\,dx = 0 \quad \forall f \in \mathcal{R}([0,2\pi];\mathbb{C}). \]
   </div>
 
@@ -512,33 +512,33 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
     <h4>Satz 8.13, Bemerkung 8.14 &amp; Satz 8.15 — <span class="de-term" data-tr="Parseval özdeşliği: Zaman/uzay alanındaki toplam enerji ile frekans katsayılarının kareler toplamının eşitliği.">Parseval-Identität</span> (Skript S. 67–68)</h4>
     <p>\(f\), \(2\pi\)-periyodik ve \([0,2\pi]\)'de R-integre edilebilir ise \(T_N f \to f\) karesel ortalamada (\(L^2\)) yakınsar ve Bessel eşitsizliği <strong>eşitliğe</strong> dönüşür:</p>
     <ul>
-      <li><strong>Karmaşık Parseval (Satz 8.13):</strong>
+      <li><strong>Karmaşık Parseval (Satz 8.13 — karmaşık Parseval özdeşliği: \(\sum_{k\in\mathbb{Z}} |c_k|^2 = \frac{1}{2\pi}\int_0^{2\pi} |f(x)|^2\,dx\)):</strong>
         \[ \frac{1}{2\pi}\int_0^{2\pi} |f(x)|^2\,dx = \sum_{n\in\mathbb{Z}} |c_n|^2. \]
       </li>
-      <li><strong>Gerçel Parseval (Bemerkung 8.14):</strong> \(|c_n|^2 + |c_{-n}|^2 = \frac{1}{4}(a_n^2+b_n^2) + \frac{1}{4}(a_n^2+b_n^2) = \frac{1}{2}(a_n^2+b_n^2)\) ve \(|c_0|^2 = \frac{1}{4}a_0^2\) ifadelerini \(2\) ile çarpınca:
+      <li><strong>Gerçel Parseval (Bemerkung 8.14 — gerçel Parseval özdeşliği: \(\frac{a_0^2}{2} + \sum_{k=1}^\infty (a_k^2 + b_k^2) = \frac{1}{\pi}\int_0^{2\pi} |f(x)|^2\,dx\)):</strong> \(|c_n|^2 + |c_{-n}|^2 = \frac{1}{4}(a_n^2+b_n^2) + \frac{1}{4}(a_n^2+b_n^2) = \frac{1}{2}(a_n^2+b_n^2)\) ve \(|c_0|^2 = \frac{1}{4}a_0^2\) ifadelerini \(2\) ile çarpınca:
         \[ \frac{1}{\pi}\int_0^{2\pi} |f(x)|^2\,dx = \frac{1}{2}|a_0|^2 + \sum_{n=1}^\infty \bigl(|a_n|^2 + |b_n|^2\bigr) \quad \left(\text{gerçel } f:\; \frac{1}{\pi}\int_0^{2\pi} f(x)^2\,dx = \frac{1}{2}a_0^2 + \sum_{n=1}^\infty (a_n^2 + b_n^2)\right). \]
       </li>
-      <li><strong>Genel İç Çarpım Parseval (Satz 8.15):</strong> \(\frac{1}{2\pi}\int_0^{2\pi} f(x)\overline{g(x)}\,dx = \sum_{k\in\mathbb{Z}} c_k\,\overline{d_k}\).</li>
+      <li><strong>Genel İç Çarpım Parseval (Satz 8.15 — genel iç çarpım Parseval özdeşliği: \(\frac{1}{2\pi}\int_0^{2\pi} f(x)\overline{g(x)}\,dx = \sum_{k\in\mathbb{Z}} c_k\overline{d_k}\)):</strong> \(\frac{1}{2\pi}\int_0^{2\pi} f(x)\overline{g(x)}\,dx = \sum_{k\in\mathbb{Z}} c_k\,\overline{d_k}\).</li>
     </ul>
   </div>
 
   <h3>Parseval Uygulaması: İki Ünlü Seri Toplamının Tam Hesabı (Skript S. 68–69)</h3>
   <div class="stepper">
     <div class="step-item" data-step-title="Ünlü Toplam 1: Basel Problemi ∑ 1/k² = π²/6">
-      <p>Kap. 8.2'de Sägezahn fonksiyonu \(f(x) = \frac{\pi - x}{2}\) (\((0,2\pi)\)) için \(a_k = 0\) ve \(b_k = \frac{1}{k}\) bulmuştuk. Gerçel Parseval (Bem. 8.14) formülünü uygulayalım:</p>
+      <p>Kap. 8.2'de Sägezahn fonksiyonu \(f(x) = \frac{\pi - x}{2}\) (\((0,2\pi)\)) için \(a_k = 0\) ve \(b_k = \frac{1}{k}\) bulmuştuk. Gerçel Parseval (Bem. 8.14 — gerçel Parseval özdeşliği: \(\frac{a_0^2}{2} + \sum_{k=1}^\infty (a_k^2 + b_k^2) = \frac{1}{\pi}\int_0^{2\pi} |f(x)|^2\,dx\)) formülünü uygulayalım:</p>
       \[ \sum_{k=1}^\infty \frac{1}{k^2} = \sum_{k=1}^\infty b_k^2 = \frac{1}{\pi}\int_0^{2\pi} \left(\frac{\pi - x}{2}\right)^2 dx. \]
       <p>İntegrali \(u = \pi - x \implies du = -dx\) (sınırlar \(x=0 \to u=\pi\), \(x=2\pi \to u=-\pi\)) ile adım adım hesaplayalım:</p>
       \[ \frac{1}{4\pi}\int_{-\pi}^{\pi} u^2\,du = \frac{1}{4\pi}\left[\frac{u^3}{3}\right]_{-\pi}^{\pi} = \frac{1}{4\pi}\cdot \frac{\pi^3 - (-\pi^3)}{3} = \frac{2\pi^3}{12\pi} = \frac{\pi^2}{6} \implies \boxed{\sum_{k=1}^\infty \frac{1}{k^2} = \frac{\pi^2}{6}.} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Basel problemini (Euler'in ünlü toplamını) sadece testere dişinin basit bir polinom integralini alarak 2 satırda çıkardık!</div>
     </div>
     <div class="step-item" data-step-title="Ünlü Toplam 2: Alterne Seri ∑ (−1)^(k+1)/k² = π²/12">
-      <p>Kap. 8.2 Lemma 8.9'dan tüm \(x \in [0, 2\pi]\) için şunu kanıtlamıştık:</p>
+      <p>Kap. 8.2 Lemma 8.9'dan (Sägezahn integrali: \(\frac{(\pi-x)^2}{4} = \sum_{k=1}^\infty \frac{\cos(kx)}{k^2} + \frac{\pi^2}{12}\) (\(x\in[0,2\pi]\))) tüm \(x \in [0, 2\pi]\) için şunu kanıtlamıştık:</p>
       \[ \frac{(\pi - x)^2}{4} = \sum_{k=1}^\infty \frac{\cos(kx)}{k^2} + \sum_{k=1}^\infty \frac{(-1)^{k+1}}{k^2}. \]
       <p>Bu eşitlikte \(x = 0\) yerleştirelim (\(\cos(0) = 1\)):</p>
       \[ \frac{\pi^2}{4} = \sum_{k=1}^\infty \frac{1}{k^2} + \sum_{k=1}^\infty \frac{(-1)^{k+1}}{k^2}. \]
       <p>Adım 1'de bulduğumuz \(\sum_{k=1}^\infty \frac{1}{k^2} = \frac{\pi^2}{6}\) değerini yerine koyup alterne toplamı yalnız bırakalım:</p>
       \[ \boxed{\sum_{k=1}^\infty \frac{(-1)^{k+1}}{k^2} = \frac{\pi^2}{4} - \frac{\pi^2}{6} = \frac{3\pi^2 - 2\pi^2}{12} = \frac{\pi^2}{12}.} \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Lemma 8.9'da gizemli kalan \(C\) sabiti tam olarak \(\frac{\pi^2}{12}\) çıktı! Böylece \(\frac{(\pi-x)^2}{4} = \frac{\pi^2}{12} + \sum_{k=1}^\infty \frac{\cos(kx)}{k^2}\) formülü tamamen eksiksiz hâle geldi.</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Lemma 8.9'da (Sägezahn integrali: \(\frac{(\pi-x)^2}{4} = \sum_{k=1}^\infty \frac{\cos(kx)}{k^2} + \frac{\pi^2}{12}\) (\(x\in[0,2\pi]\))) gizemli kalan \(C\) sabiti tam olarak \(\frac{\pi^2}{12}\) çıktı! Böylece \(\frac{(\pi-x)^2}{4} = \frac{\pi^2}{12} + \sum_{k=1}^\infty \frac{\cos(kx)}{k^2}\) formülü tamamen eksiksiz hâle geldi.</div>
     </div>
   </div>
 </div>
@@ -606,22 +606,22 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
   </div>
 
   <div class="stepper">
-    <div class="step-item" data-step-title="Lemma 8.19 İspatı (Adım 1): x=0 Değeri, Çiftlik ve Periyodiklik">
-      <p>\((0, 2\pi)\) üzerindeki kapalı form doğrudan Lemma 8.8'den gelir. \(x = 0\)'daki değerini iki yoldan da görürüz: (1) Tanımda \(x=0\) koyunca \(\sum_{k=-N}^{N} e^0 = 2N + 1\); (2) L'Hospital kuralıyla:</p>
+    <div class="step-item" data-step-title="Lemma 8.19 (Dirichlet çekirdeği D_N: çift, (1/2π)∫D_N = 1 ve T_N f(x) = (1/2π)∫ f(x−y)D_N(y) dy) İspatı (Adım 1): x=0 Değeri, Çiftlik ve Periyodiklik">
+      <p>\((0, 2\pi)\) üzerindeki kapalı form doğrudan Lemma 8.8'den (Dirichlet toplamı: \(\sum_{|k|\le N} e^{ikx} = \frac{\sin((N+\frac{1}{2})x)}{\sin(x/2)}\) (\(x\notin 2\pi\mathbb{Z}\))) gelir. \(x = 0\)'daki değerini iki yoldan da görürüz: (1) Tanımda \(x=0\) koyunca \(\sum_{k=-N}^{N} e^0 = 2N + 1\); (2) L'Hospital kuralıyla:</p>
       \[ \lim_{x\to 0} \frac{\sin\!\left(\left(N + \frac{1}{2}\right)x\right)}{\sin\frac{x}{2}} = \lim_{x\to 0} \frac{\left(N + \frac{1}{2}\right)\cos\!\left(\left(N + \frac{1}{2}\right)x\right)}{\frac{1}{2}\cos\frac{x}{2}} = \frac{N + \frac{1}{2}}{\frac{1}{2}} = 2N + 1. \]
       <p>Böylece \(D_N\), \(x=0\) (ve \(2\pi\mathbb{Z}\)) noktalarında süreklidir! Ayrıca \(D_N(-x) = \sum_{|k|\le N} e^{-ikx} = \sum_{|m|\le N} e^{imx} = D_N(x)\) (çift) ve her \(e^{ikx}\) \(2\pi\)-periyodik olduğundan \(D_N\) de \(2\pi\)-periyodiktir.</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Paydadaki \(\sin(x/2)\) sıfır olduğu için \(x=0\)'da görünürde \(0/0\) belirsizliği vardı; hem toplamdan hem L'Hospital ile bu deliğin \(2N+1\) değeriyle pürüzsüzce kapandığını kanıtladık.</div>
     </div>
-    <div class="step-item" data-step-title="Lemma 8.19 İspatı (Adım 2): Özellik (i) — Normalizasyon İntegrali = 1">
-      <p>Sonlu toplam ile integrali yer değiştirelim ve Lemma 8.1'deki ortonormallik integralini kullanalım:</p>
+    <div class="step-item" data-step-title="Lemma 8.19 (Dirichlet çekirdeği D_N: çift, (1/2π)∫D_N = 1 ve T_N f(x) = (1/2π)∫ f(x−y)D_N(y) dy) İspatı (Adım 2): Özellik (i) — Normalizasyon İntegrali = 1">
+      <p>Sonlu toplam ile integrali yer değiştirelim ve Lemma 8.1'deki (\(\hat{e}_k(x) = e^{ikx}\) tabanının ortonormalliği: \(\langle \hat{e}_k, \hat{e}_\ell\rangle = \frac{1}{2\pi}\int_0^{2\pi} e^{i(k-\ell)x}\,dx = \delta_{k\ell}\)) ortonormallik integralini kullanalım:</p>
       \[ \frac{1}{2\pi}\int_0^{2\pi} D_N(x)\,dx = \sum_{|k|\le N} \frac{1}{2\pi}\int_0^{2\pi} e^{ikx}\,dx = \sum_{|k|\le N} \delta_{k,0} = 1. \]
       <p>(Yalnızca \(k=0\) terimi \(1\) verir; \(k\neq 0\) olan tüm terimlerin tam periyottaki integrali \(0\)'dır!)</p>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Bu özellik, Satz 8.21 ispatında sabit bir sayıyı \(C = C \cdot \frac{1}{2\pi}\int_0^{2\pi} D_N(y)\,dy\) şeklinde integralin içine çekmemize izin verecek!</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Bu özellik, Satz 8.21 (noktasal yakınsaklık teoremi: parçalı \(C^1\) periyodik \(f\) için \(T_N f(x) \to \frac{1}{2}(f(x^+)+f(x^-))\)) ispatında sabit bir sayıyı \(C = C \cdot \frac{1}{2\pi}\int_0^{2\pi} D_N(y)\,dy\) şeklinde integralin içine çekmemize izin verecek!</div>
     </div>
-    <div class="step-item" data-step-title="Lemma 8.19 İspatı (Adım 3): Özellik (ii) — Hem f(x−y) Hem f(x+y) Formları">
+    <div class="step-item" data-step-title="Lemma 8.19 (Dirichlet çekirdeği D_N: çift, (1/2π)∫D_N = 1 ve T_N f(x) = (1/2π)∫ f(x−y)D_N(y) dy) İspatı (Adım 3): Özellik (ii) — Hem f(x−y) Hem f(x+y) Formları">
       <p>Başlangıç: \(T_N f(x) = \frac{1}{2\pi}\int_0^{2\pi} f(z)\,D_N(x - z)\,dz\). Birinci değişken değiştirme \(y = x - z\) (\(z = x - y,\; dz = -dy\); \(z=0 \to y=x,\; z=2\pi \to y=x-2\pi\)):</p>
       \[ T_N f(x) = \frac{1}{2\pi}\int_{x}^{x-2\pi} f(x-y)\,D_N(y)\,(-dy) = \frac{1}{2\pi}\int_{x-2\pi}^{x} f(x-y)\,D_N(y)\,dy = \frac{1}{2\pi}\int_0^{2\pi} f(x-y)\,D_N(y)\,dy, \]
-      <p>çünkü \(f(x-y)D_N(y)\) fonksiyonu \(y\)'ye göre \(2\pi\)-periyodiktir (Bem. 8.3)! Şimdi ikinci olarak \(z = x + y\) (Skript'teki eşdeğer \(y' = -y\) / \(z = y + x\) veya \(z = x - (-y)\)) koyup \(D_N(-y) = D_N(y)\) <strong>çiftlik</strong> özelliğini kullanalım:</p>
+      <p>çünkü \(f(x-y)D_N(y)\) fonksiyonu \(y\)'ye göre \(2\pi\)-periyodiktir (Bem. 8.3: \(2\pi\)-periyodik integral herhangi bir \([\delta, \delta+2\pi]\) (ör. \([-\pi, \pi]\)) aralığında alınabilir)! Şimdi ikinci olarak \(z = x + y\) (Skript'teki eşdeğer \(y' = -y\) / \(z = y + x\) veya \(z = x - (-y)\)) koyup \(D_N(-y) = D_N(y)\) <strong>çiftlik</strong> özelliğini kullanalım:</p>
       \[ T_N f(x) = \frac{1}{2\pi}\int_0^{2\pi} f(x + y)\,D_N(-y)\,dy = \frac{1}{2\pi}\int_0^{2\pi} f(x + y)\,D_N(y)\,dy. \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İki formun ortalamasını alınca \(\frac{f(x+y)+f(x-y)}{2}\) simetrik ortalamasını elde edeceğiz — işte sıçrama noktalarındaki meşhur \(\frac{1}{2}(f(x^+)+f(x^-))\) orta değerinin kaynağı tam olarak bu çiftlik simetrisidir!</div>
     </div>
@@ -661,10 +661,10 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
 
   <h3>Satz 8.21'in Eksiksiz İspatı (Skript S. 74–75 — Tek Bir Adım Atlamadan!)</h3>
   <div class="stepper">
-    <div class="step-item" data-step-title="Adım 1: Lemma 8.19 (ii) ile Simetrik Ortalama &amp; Hata İntegrali I_N">
-      <p>Lemma 8.19 (ii)'deki \(+\) ve \(-\) formlarını taraf tarafa toplayıp \(2\)'ye bölelim:</p>
+    <div class="step-item" data-step-title="Adım 1: Lemma 8.19 (ii) (Dirichlet faltung gösterimi: T_N f(x) = (1/2π)∫₀^{2π} f(x−y)D_N(y) dy) ile Simetrik Ortalama &amp; Hata İntegrali I_N">
+      <p>Lemma 8.19 (ii)'deki (Dirichlet faltung gösterimi: \(T_N f(x) = \frac{1}{2\pi}\int_0^{2\pi} f(x-y)D_N(y)\,dy = \frac{1}{2\pi}\int_0^{2\pi} f(x+y)D_N(y)\,dy\)) \(+\) ve \(-\) formlarını taraf tarafa toplayıp \(2\)'ye bölelim:</p>
       \[ T_N f(x) = \frac{1}{2\pi}\int_0^{2\pi} \frac{f(x+y) + f(x-y)}{2}\,D_N(y)\,dy. \]
-      <p>Hedefimiz bunun \(\frac{1}{2}\bigl(f(x^+) + f(x^-)\bigr)\)'ye yakınsadığını göstermektir. Lemma 8.19 (i) gereği \(\frac{1}{2\pi}\int_0^{2\pi} D_N(y)\,dy = 1\) olduğundan, hedef sabiti integralin içine sokup farkı \(I_N\) diye adlandıralım:</p>
+      <p>Hedefimiz bunun \(\frac{1}{2}\bigl(f(x^+) + f(x^-)\bigr)\)'ye yakınsadığını göstermektir. Lemma 8.19 (i) (Dirichlet çekirdeği normalizasyonu: \(D_N\) çift, \(2\pi\)-periyodik ve \(\frac{1}{2\pi}\int_0^{2\pi} D_N(x)\,dx = 1\)) gereği \(\frac{1}{2\pi}\int_0^{2\pi} D_N(y)\,dy = 1\) olduğundan, hedef sabiti integralin içine sokup farkı \(I_N\) diye adlandıralım:</p>
       \[ I_N := T_N f(x) - \frac{f(x^+) + f(x^-)}{2} = \frac{1}{2\pi}\int_0^{2\pi} \frac{\bigl(f(x+y) - f(x^+)\bigr) + \bigl(f(x-y) - f(x^-)\bigr)}{2}\,D_N(y)\,dy. \]
       <p>Artık kanıtlamamız gereken tek şey \(\lim_{N\to\infty} I_N = 0\) olmasıdır!</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(\frac{1}{2}(f(x^+)+f(x^-))\) sabitini \(D_N(y)\) ile çarpıp aynı integralin içine alarak, \(y \searrow 0\) iken payı sıfıra giden bir fark ifadesi oluşturduk!</div>
@@ -684,15 +684,15 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
       \[ \varphi(y) := \frac{1}{2}\cos\!\left(\frac{y}{2}\right) g(y), \qquad \psi(y) := \frac{1}{2}\sin\!\left(\frac{y}{2}\right) g(y). \]
       <p>\(g\) parçalı sürekli, \(\cos(y/2)\) ve \(\sin(y/2)\) sürekli olduğundan \(\varphi\) ve \(\psi\) de parçalı sürekli (yani R-integre edilebilir) fonksiyonlardır! \(I_N\)'yi bu iki fonksiyonla yazalım (\(\frac{1}{2\pi} = \frac{1}{\pi}\cdot\frac{1}{2}\)):</p>
       \[ I_N = \frac{1}{\pi}\int_0^{2\pi} \psi(y)\cos(Ny)\,dy + \frac{1}{\pi}\int_0^{2\pi} \varphi(y)\sin(Ny)\,dy = a_N(\psi) + b_N(\varphi). \]
-      <p><strong>Final Hamlesi (Bessel / Bem. 8.12):</strong> \(\psi\) ve \(\varphi\) fonksiyonları \(\mathcal{R}([0,2\pi];\mathbb{C})\) içinde oldukları için, Bessel eşitsizliği (Lemma 8.11 (iv) &amp; Bem. 8.12) gereği Fourier katsayıları sıfır dizisidir: \(a_N(\psi) \to 0\) ve \(b_N(\varphi) \to 0\) (\(N\to\infty\)). Dolayısıyla:</p>
+      <p><strong>Final Hamlesi (Bessel / Bem. 8.12 — Riemann–Lebesgue çıkarımı: \(\sum|c_k|^2 < \infty \implies c_k \to 0\) (\(|k|\to\infty\))):</strong> \(\psi\) ve \(\varphi\) fonksiyonları \(\mathcal{R}([0,2\pi];\mathbb{C})\) içinde oldukları için, Bessel eşitsizliği (Lemma 8.11 (iv) — Bessel eşitsizliği: \(\sum_{k\in\mathbb{Z}} |c_k|^2 \le \|f\|_2^2\) &amp; Bem. 8.12) gereği Fourier katsayıları sıfır dizisidir: \(a_N(\psi) \to 0\) ve \(b_N(\varphi) \to 0\) (\(N\to\infty\)). Dolayısıyla:</p>
       \[ \lim_{N\to\infty} I_N = 0 + 0 = 0 \implies \lim_{N\to\infty} T_N f(x) = \frac{1}{2}\bigl(f(x^+) + f(x^-)\bigr). \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \((N+\frac{1}{2})y\) şeklindeki yarım tamsayılı frekansı toplama teoremiyle saf tamsayılı \(\cos(Ny)\) ve \(\sin(Ny)\) terimlerine böldük; böylece \(I_N\) tam olarak \(\psi\)'nin \(N\). kosinüs katsayısı ile \(\varphi\)'nin \(N\). sinüs katsayısının toplamı oldu ve Bessel eşitsizliği ikisini de sıfıra yolladı!</div>
     </div>
   </div>
 
   <ul>
-    <li><strong>Beispiel 8.23 (Sägezahn):</strong> Testere dişi fonksiyonu Satz 8.21'in kusursuz prototipidir: pürüzsüz iç bölgelerde \((0, 2\pi)\) düzgün yakınsar, sıçrama noktaları \(x = 2\pi m\)'de ise sol limit \(-\frac{\pi}{2}\) ve sağ limit \(+\frac{\pi}{2}\)'nin ortalaması olan \(\frac{1}{2}(\frac{\pi}{2} - \frac{\pi}{2}) = 0\)'a noktasal yakınsar!</li>
-    <li><strong>Bemerkung 8.24 (Tarihsel Ders — Du Bois-Reymond Karşı-Örneği):</strong> Fourier, kendi makalelerinde <em>her sürekli \(2\pi\)-periyodik fonksiyonun</em> Fourier serisinin noktasal yakınsadığını iddia etmişti! Ancak 1873'te <strong>Paul du Bois-Reymond</strong>, Fourier serisi bir noktada ıraksayan <em>sürekli</em> bir fonksiyon inşa ederek bu iddiayı çürüttü! Yani Satz 8.21'deki <strong>parçalı \(C^1\) şartı keyfi değil, zorunludur!</strong></li>
+    <li><strong>Beispiel 8.23 (Sägezahn):</strong> Testere dişi fonksiyonu Satz 8.21'in (noktasal yakınsaklık teoremi: parçalı \(C^1\) periyodik \(f\) için \(T_N f(x) \to \frac{1}{2}(f(x^+)+f(x^-))\)) kusursuz prototipidir: pürüzsüz iç bölgelerde \((0, 2\pi)\) düzgün yakınsar, sıçrama noktaları \(x = 2\pi m\)'de ise sol limit \(-\frac{\pi}{2}\) ve sağ limit \(+\frac{\pi}{2}\)'nin ortalaması olan \(\frac{1}{2}(\frac{\pi}{2} - \frac{\pi}{2}) = 0\)'a noktasal yakınsar!</li>
+    <li><strong>Bemerkung 8.24 (Tarihsel Ders — Du Bois-Reymond Karşı-Örneği):</strong> Fourier, kendi makalelerinde <em>her sürekli \(2\pi\)-periyodik fonksiyonun</em> Fourier serisinin noktasal yakınsadığını iddia etmişti! Ancak 1873'te <strong>Paul du Bois-Reymond</strong>, Fourier serisi bir noktada ıraksayan <em>sürekli</em> bir fonksiyon inşa ederek bu iddiayı çürüttü! Yani Satz 8.21'deki (noktasal yakınsaklık teoremi: parçalı \(C^1\) periyodik \(f\) için \(T_N f(x) \to \frac{1}{2}(f(x^+)+f(x^-))\)) <strong>parçalı \(C^1\) şartı keyfi değil, zorunludur!</strong></li>
   </ul>
 </div>
 
@@ -707,7 +707,7 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
 
   <div class="intuition-box">
     <div class="intuition-title">10 Saniyede Sezgi</div>
-    <p>Sıçrama yoksa (<span class="de-term" data-tr="Sürekli + parçalı C¹: Kırık köşeler (ör. |x|) serbesttir ama kopma/sıçrama yasaktır!">stetig + stückweise \(C^1\)</span>), Gibbs aşımı da yoktur — Fourier serisi tüm \(\mathbb{R}\) boyunca <strong>düzgün</strong> yakınsar (Satz 8.25)! Ters yönden bakarsan (ör. bir diferansiyel denklemin çözümünü doğrudan seri olarak yazdığında): Katsayılar \(|c_k|\) ne kadar hızlı küçülüyorsa fonksiyonun o kadar pürüzsüz (\(C^0, C^1, \dots, C^m\)) olduğunu <strong>Satz 8.26</strong> ile tek bakışta okursun!</p>
+    <p>Sıçrama yoksa (<span class="de-term" data-tr="Sürekli + parçalı C¹: Kırık köşeler (ör. |x|) serbesttir ama kopma/sıçrama yasaktır!">stetig + stückweise \(C^1\)</span>), Gibbs aşımı da yoktur — Fourier serisi tüm \(\mathbb{R}\) boyunca <strong>düzgün</strong> yakınsar (Satz 8.25 — düzgün yakınsaklık teoremi: \(2\pi\)-periyodik, her yerde sürekli (\(f(0)=f(2\pi)\)) ve parçalı \(C^1\) ise \(T_N f \to f\) düzgün yakınsar)! Ters yönden bakarsan (ör. bir diferansiyel denklemin çözümünü doğrudan seri olarak yazdığında): Katsayılar \(|c_k|\) ne kadar hızlı küçülüyorsa fonksiyonun o kadar pürüzsüz (\(C^0, C^1, \dots, C^m\)) olduğunu <strong>Satz 8.26</strong> (katsayı sönümünden pürüzsüzlük: \(\sum |k|^m |c_k| < \infty \implies f \in C^m(\mathbb{R})\) ve seri \(m\) kez terim terim türevlenebilir) ile tek bakışta okursun!</p>
   </div>
 
   <div class="formula-card">
@@ -759,17 +759,17 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
 
   <div class="trap-box">
     <div class="trap-title">1 Numaralı Klausur Tuzağı: Periyodiklik Sınır Kontrolü \(f(0) = f(2\pi)\) / \(f(-\pi) = f(\pi)\)!</div>
-    <p>Sınavda sana \([0, 2\pi]\)'de \(f(x) = x^2\) verilip "Fourier serisi \(\mathbb{R}\)'de düzgün yakınsar mı?" diye sorulursa sakın "\(x^2\) polinom, tabii ki sürekli!" deme! \(2\pi\)-periyodik uzantıya bak: \(f(0^+) = 0\) ama \(f(2\pi^-) = 4\pi^2 \neq 0\)! Yani her \(2\pi m\) noktasında dev bir kopma var \(\implies\) <strong>düzgün yakınsaklık YOK!</strong> (Oysa \([-\pi, \pi]\)'de \(f(x) = x^2\) verilseydi \(f(-\pi) = \pi^2 = f(\pi)\) tuttuğu için periyodik uzantı sürekli olur ve Satz 8.25 ile <strong>düzgün yakınsardı!</strong>)</p>
+    <p>Sınavda sana \([0, 2\pi]\)'de \(f(x) = x^2\) verilip "Fourier serisi \(\mathbb{R}\)'de düzgün yakınsar mı?" diye sorulursa sakın "\(x^2\) polinom, tabii ki sürekli!" deme! \(2\pi\)-periyodik uzantıya bak: \(f(0^+) = 0\) ama \(f(2\pi^-) = 4\pi^2 \neq 0\)! Yani her \(2\pi m\) noktasında dev bir kopma var \(\implies\) <strong>düzgün yakınsaklık YOK!</strong> (Oysa \([-\pi, \pi]\)'de \(f(x) = x^2\) verilseydi \(f(-\pi) = \pi^2 = f(\pi)\) tuttuğu için periyodik uzantı sürekli olur ve Satz 8.25 — düzgün yakınsaklık teoremi: \(2\pi\)-periyodik, her yerde sürekli (\(f(0)=f(2\pi)\)) ve parçalı \(C^1\) ise \(T_N f \to f\) düzgün yakınsar — ile <strong>düzgün yakınsardı!</strong>)</p>
   </div>
 
   <div class="formula-card">
     <h4>Satz 8.26 — Katsayıların Sönümünden Süreklilik &amp; \(C^m\)-Pürüzsüzlük (Skript S. 76)</h4>
     <p>Doğrudan bir trigonometrik seri \(f(x) := \sum_{k\in\mathbb{Z}} c_k e^{ikx}\) verildiğinde:</p>
     <ul>
-      <li>Eğer \(\sum_{k\in\mathbb{Z}} |c_k| < \infty\) ise, Fourier serisi <strong>düzgün yakınsar</strong> (çünkü \(|c_k e^{ikx}| = |c_k|\), Weierstraß M-Testi Satz 7.9!) ve dolayısıyla \(f(x)\) <strong>süreklidir</strong> (\(f \in C^0(\mathbb{R})\)).</li>
+      <li>Eğer \(\sum_{k\in\mathbb{Z}} |c_k| < \infty\) ise, Fourier serisi <strong>düzgün yakınsar</strong> (çünkü \(|c_k e^{ikx}| = |c_k|\), Weierstraß M-Testi Satz 7.9 — Weierstraß M-Testi: \(|g_k(x)| \le M_k\) ve \(\sum M_k < \infty \implies \sum g_k(x)\) düzgün (ve mutlak) yakınsar!) ve dolayısıyla \(f(x)\) <strong>süreklidir</strong> (\(f \in C^0(\mathbb{R})\)).</li>
       <li>Eğer bir \(m \in \mathbb{N}\) için
         \[ \sum_{k\in\mathbb{Z}} |k|^m\,|c_k| < \infty \]
-        ise, \(\ell \le m\) mertebesindeki tüm formal türev serileri de M-Testiyle düzgün yakınsar (çünkü \(|(ik)^\ell c_k e^{ikx}| = |k|^\ell |c_k| \le |k|^m |c_k|\) for \(k \neq 0\)), dolayısıyla Satz 7.8 gereği \(f\) <strong>\(m\) kez sürekli türevlenebilirdir (\(C^m\))</strong> ve terim terim türev alınabilir:
+        ise, \(\ell \le m\) mertebesindeki tüm formal türev serileri de M-Testiyle düzgün yakınsar (çünkü \(|(ik)^\ell c_k e^{ikx}| = |k|^\ell |c_k| \le |k|^m |c_k|\) for \(k \neq 0\)), dolayısıyla Satz 7.8 (limit ve türevin yer değiştirmesi: \(f_n \to f\) noktasal ve \(f_n' \to g\) düzgün yakınsarsa \(f \in C^1\) ve \(f' = g\)) gereği \(f\) <strong>\(m\) kez sürekli türevlenebilirdir (\(C^m\))</strong> ve terim terim türev alınabilir:
         \[ \boxed{\frac{d^\ell}{dx^\ell} f(x) = \sum_{k\in\mathbb{Z}} (ik)^\ell c_k\,e^{ikx} \qquad \forall\, 1 \le \ell \le m.} \]
       </li>
     </ul>
@@ -778,7 +778,7 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
   <div class="table-wrap">
     <table class="sym-table">
       <thead>
-        <tr><th>Katsayı Sönüm Hızı \(|c_k|\)</th><th>\(\sum |k|^m |c_k| < \infty\) En Büyük \(m\)</th><th>Satz 8.26 Garantisi</th><th>Tipik Örnek</th></tr>
+        <tr><th>Katsayı Sönüm Hızı \(|c_k|\)</th><th>\(\sum |k|^m |c_k| < \infty\) En Büyük \(m\)</th><th>Satz 8.26 (katsayı sönümünden pürüzsüzlük: \(\sum |k|^m |c_k| < \infty \implies f \in C^m(\mathbb{R})\) ve seri \(m\) kez terim terim türevlenebilir) Garantisi</th><th>Tipik Örnek</th></tr>
       </thead>
       <tbody>
         <tr><td>\(|c_k| \sim \frac{1}{|k|}\)</td><td>\(\sum |c_k| = \infty\) (ama \(\sum |c_k|^2 < \infty\))</td><td>\(L^2\)-yakınsaklık (sıçrama olabilir!)</td><td>Sägezahn, Kare Dalga</td></tr>
@@ -807,21 +807,21 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
   <div class="rezept-title">Soru Tipi 4 (Kap. 8.5 &amp; 8.3): Noktasal/Düzgün Fourier Yakınsaklığı, \(C^m\)-Pürüzsüzlük &amp; Parseval Toplamı — Çözüm Tarifi (Rezept)</div>
   <p><strong>Sınavda nereden tanırsın?</strong> Sana parçalı bir \(2\pi\)-periyodik fonksiyon veya doğrudan katsayıları \(c_k\) verilip: (a) belli noktalardaki Fourier serisi limiti, (b) düzgün yakınsaklık, (c) \(C^m\) pürüzsüzlük mertebesi veya (d) Parseval ile sonsuz seri toplamı sorulur.</p>
   <ol>
-    <li><strong>Noktasal Limit (Satz 8.21):</strong> Fonksiyon parçalı \(C^1\) ise her \(x_0\)'da sağ limit \(f(x_0^+)\) ve sol limit \(f(x_0^-)\) değerlerini bul (uç noktalarda mutlaka \(2\pi\)-periyodikliği kullanarak komşu periyottan gelen limiti al!) ve \(\frac{1}{2}(f(x_0^+) + f(x_0^-))\) hesapla.</li>
-    <li><strong>Düzgün Yakınsaklık (Satz 8.25):</strong> Parçalı \(C^1\) yanında <strong>hem iç sıçrama noktalarını hem de periyot sınırını \(f(-\pi^+) = f(\pi^-)\)</strong> kontrol et! Tek bir sıçrama varsa düzgün yakınsaklık <strong>yoktur</strong>; hiç sıçrama yoksa <strong>vardır</strong>!</li>
-    <li><strong>Katsayıdan Pürüzsüzlük (Satz 8.26):</strong> \(|k|^m |c_k| \sim |k|^{m - p}\) üssünü incele. \(\sum |k|^{m-p} < \infty \iff p - m > 1 \iff m < p - 1\).</li>
-    <li><strong>Parseval ile Seri Toplamı (Satz 8.13 / Bem. 8.14):</strong> Sol tarafta \(\frac{1}{\pi}\int_{-\pi}^\pi f(x)^2\,dx\) (veya karmaşıkta \(\frac{1}{2\pi}\int |f|^2\,dx\)) hesapla, sağ tarafta \(\frac{1}{2}a_0^2 + \sum_{n=1}^\infty (a_n^2 + b_n^2)\) (veya \(\sum |c_n|^2\)) ile eşitleyip istenen toplamı yalnız bırak!</li>
+    <li><strong>Noktasal Limit (Satz 8.21 — noktasal yakınsaklık teoremi: parçalı \(C^1\) periyodik \(f\) için \(T_N f(x) \to \frac{1}{2}(f(x^+)+f(x^-))\)):</strong> Fonksiyon parçalı \(C^1\) ise her \(x_0\)'da sağ limit \(f(x_0^+)\) ve sol limit \(f(x_0^-)\) değerlerini bul (uç noktalarda mutlaka \(2\pi\)-periyodikliği kullanarak komşu periyottan gelen limiti al!) ve \(\frac{1}{2}(f(x_0^+) + f(x_0^-))\) hesapla.</li>
+    <li><strong>Düzgün Yakınsaklık (Satz 8.25 — düzgün yakınsaklık teoremi: \(2\pi\)-periyodik, her yerde sürekli (\(f(0)=f(2\pi)\)) ve parçalı \(C^1\) ise \(T_N f \to f\) düzgün yakınsar):</strong> Parçalı \(C^1\) yanında <strong>hem iç sıçrama noktalarını hem de periyot sınırını \(f(-\pi^+) = f(\pi^-)\)</strong> kontrol et! Tek bir sıçrama varsa düzgün yakınsaklık <strong>yoktur</strong>; hiç sıçrama yoksa <strong>vardır</strong>!</li>
+    <li><strong>Katsayıdan Pürüzsüzlük (Satz 8.26 — katsayı sönümünden pürüzsüzlük: \(\sum |k|^m |c_k| < \infty \implies f \in C^m(\mathbb{R})\) ve seri \(m\) kez terim terim türevlenebilir):</strong> \(|k|^m |c_k| \sim |k|^{m - p}\) üssünü incele. \(\sum |k|^{m-p} < \infty \iff p - m > 1 \iff m < p - 1\).</li>
+    <li><strong>Parseval ile Seri Toplamı (Satz 8.13 — karmaşık Parseval özdeşliği: \(\sum_{k\in\mathbb{Z}} |c_k|^2 = \frac{1}{2\pi}\int_0^{2\pi} |f(x)|^2\,dx\) / Bem. 8.14 — gerçel Parseval özdeşliği: \(\frac{a_0^2}{2} + \sum_{k=1}^\infty (a_k^2 + b_k^2) = \frac{1}{\pi}\int_0^{2\pi} |f(x)|^2\,dx\)):</strong> Sol tarafta \(\frac{1}{\pi}\int_{-\pi}^\pi f(x)^2\,dx\) (veya karmaşıkta \(\frac{1}{2\pi}\int |f|^2\,dx\)) hesapla, sağ tarafta \(\frac{1}{2}a_0^2 + \sum_{n=1}^\infty (a_n^2 + b_n^2)\) (veya \(\sum |c_n|^2\)) ile eşitleyip istenen toplamı yalnız bırak!</li>
   </ol>
 </div>
 
 <div class="practice-card">
   <div class="practice-head">
-    <div class="practice-title">Sana Özel Özgün Alıştırma (Soru Tipi 4 — Sıçrama Limiti, Satz 8.25/8.26 &amp; Parseval)</div>
+    <div class="practice-title">Sana Özel Özgün Alıştırma (Soru Tipi 4 — Sıçrama Limiti, Satz 8.25 — düzgün yakınsaklık teoremi: \(2\pi\)-periyodik, her yerde sürekli (\(f(0)=f(2\pi)\)) ve parçalı \(C^1\) ise \(T_N f \to f\) düzgün yakınsar/8.26 &amp; Parseval)</div>
     <span class="badge purple">1'e 1 Pratik</span>
   </div>
   <ol>
     <li><strong>Noktasal &amp; Düzgün Yakınsaklık:</strong> \(2\pi\)-periyodik \(f\) fonksiyonu \([-\pi, \pi)\) üzerinde \(f(x) = \begin{cases} 0, & -\pi \le x < 0 \\ x, & 0 \le x < \pi \end{cases}\) olarak veriliyor. Fourier serisi \(Tf(x)\) değerini \(x = 0\), \(x = \pi\), \(x = -\pi\) ve \(x = \frac{\pi}{2}\) noktalarında bulunuz. \(T_N f \to f\) tüm \(\mathbb{R}\)'de düzgün yakınsar mı?</li>
-    <li><strong>Satz 8.26 Pürüzsüzlük:</strong> \(h(x) = \sum_{k\in\mathbb{Z}} \frac{1}{(1 + k^2)^2}\,e^{ikx}\) serisi için Satz 8.26'nın garanti ettiği en büyük \(m \in \mathbb{N}_0\) (\(h \in C^m(\mathbb{R})\)) değeri kaçtır?</li>
+    <li><strong>Satz 8.26 (katsayı sönümünden pürüzsüzlük: \(\sum |k|^m |c_k| < \infty \implies f \in C^m(\mathbb{R})\) ve seri \(m\) kez terim terim türevlenebilir) Pürüzsüzlük:</strong> \(h(x) = \sum_{k\in\mathbb{Z}} \frac{1}{(1 + k^2)^2}\,e^{ikx}\) serisi için Satz 8.26'nın garanti ettiği en büyük \(m \in \mathbb{N}_0\) (\(h \in C^m(\mathbb{R})\)) değeri kaçtır?</li>
     <li><strong>Parseval Uygulaması:</strong> \([-\pi, \pi)\) üzerinde \(g(x) = \begin{cases} -1, & -\pi \le x < 0 \\ +1, & 0 \le x < \pi \end{cases}\) (kare dalga) fonksiyonunun gerçel Fourier katsayıları \(a_k = 0\), çift \(k\) için \(b_k = 0\) ve tek \(k = 2m+1\) için \(b_{2m+1} = \frac{4}{\pi(2m+1)}\) olduğuna göre, Parseval özdeşliği (Bem. 8.14) ile \(\sum_{m=0}^\infty \frac{1}{(2m+1)^2}\) toplamını tam olarak hesaplayınız!</li>
   </ol>
   <div class="hint-row">
@@ -842,25 +842,25 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
     <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
       <p><strong>1. Noktasal Limitler &amp; Düzgün Yakınsaklık:</strong></p>
-      <p>\(f\) fonksiyonu \([-\pi, 0)\) ve \((0, \pi)\) parçalarında pürüzsüz (\(f'=0\) ve \(f'=1\)) olduğundan <strong>parçalı \(C^1\)</strong>'dir; dolayısıyla Satz 8.21 her \(x \in \mathbb{R}\) için geçerlidir:</p>
+      <p>\(f\) fonksiyonu \([-\pi, 0)\) ve \((0, \pi)\) parçalarında pürüzsüz (\(f'=0\) ve \(f'=1\)) olduğundan <strong>parçalı \(C^1\)</strong>'dir; dolayısıyla Satz 8.21 (noktasal yakınsaklık teoremi: parçalı \(C^1\) periyodik \(f\) için \(T_N f(x) \to \frac{1}{2}(f(x^+)+f(x^-))\)) her \(x \in \mathbb{R}\) için geçerlidir:</p>
       <ul>
         <li>\(x = 0\): \(f(0^-) = 0\) ve \(f(0^+) = 0 \implies Tf(0) = \frac{0 + 0}{2} = 0\). (Burada sıçrama yok, yalnızca kırık köşe var!)</li>
         <li>\(x = \frac{\pi}{2}\): İç süreklilik noktası olduğundan \(Tf\!\left(\frac{\pi}{2}\right) = f\!\left(\frac{\pi}{2}\right) = \frac{\pi}{2}\).</li>
         <li>\(x = \pi\): Soldan \(f(\pi^-) = \pi\). Sağdan yeni periyot \(-\pi\)'den başlar: \(f(\pi^+) = f(-\pi^+) = 0\). Dolayısıyla \(Tf(\pi) = \frac{\pi + 0}{2} = \frac{\pi}{2}\)!</li>
         <li>\(x = -\pi\): \(2\pi\)-periyodiklikle \(Tf(-\pi) = Tf(\pi) = \frac{\pi}{2}\) (soldan \(f(-\pi^-)=f(\pi^-)=\pi\), sağdan \(f(-\pi^+)=0\)).</li>
-        <li><strong>Düzgün Yakınsaklık?</strong> <strong>HAYIR!</strong> Çünkü \(x = \pm\pi\) (ve tüm \((2n+1)\pi\)) noktalarında \(f\) süreksizdir (sıçrama yapar). Sürekli \(T_N f\) polinomları süreksiz bir limite düzgün yakınsayamaz (Satz 7.4 / Satz 8.25).</li>
+        <li><strong>Düzgün Yakınsaklık?</strong> <strong>HAYIR!</strong> Çünkü \(x = \pm\pi\) (ve tüm \((2n+1)\pi\)) noktalarında \(f\) süreksizdir (sıçrama yapar). Sürekli \(T_N f\) polinomları süreksiz bir limite düzgün yakınsayamaz (Satz 7.4 — limit fonksiyonunun sürekliliği: sürekli \(f_n \to f\) düzgün yakınsarsa \(f\) de süreklidir / Satz 8.25 — düzgün yakınsaklık teoremi: \(2\pi\)-periyodik, her yerde sürekli (\(f(0)=f(2\pi)\)) ve parçalı \(C^1\) ise \(T_N f \to f\) düzgün yakınsar).</li>
       </ul>
 
-      <p><strong>2. Satz 8.26 ile En Büyük \(m\):</strong></p>
+      <p><strong>2. Satz 8.26 (katsayı sönümünden pürüzsüzlük: \(\sum |k|^m |c_k| < \infty \implies f \in C^m(\mathbb{R})\) ve seri \(m\) kez terim terim türevlenebilir) ile En Büyük \(m\):</strong></p>
       <p>\(|c_k| = \frac{1}{(1 + k^2)^2}\). \(k \neq 0\) için \(\frac{|k|^m}{(1+k^2)^2} \le \frac{|k|^m}{k^4} = \frac{1}{|k|^{4 - m}}\) ve aynı zamanda \(1 + k^2 \le 2k^2\) olduğundan \(\frac{|k|^m}{(1+k^2)^2} \ge \frac{1}{4 |k|^{4-m}}\).</p>
       <ul>
         <li>\(m = 2\): \(4 - m = 2 > 1 \implies \sum_{k\neq 0} \frac{1}{|k|^2} < \infty \implies \sum_{k\in\mathbb{Z}} |k|^2 |c_k| < \infty\) (yakınsak!).</li>
         <li>\(m = 3\): \(4 - m = 1 \implies \sum_{k\neq 0} \frac{1}{4|k|} = \infty\) (harmonik seri ıraksak!).</li>
       </ul>
-      <p>Dolayısıyla Satz 8.26'nın garanti ettiği en büyük mertebe <strong>\(m = 2\)</strong>, yani <strong>\(h \in C^2(\mathbb{R})\)</strong>'dir!</p>
+      <p>Dolayısıyla Satz 8.26'nın (katsayı sönümünden pürüzsüzlük: \(\sum |k|^m |c_k| < \infty \implies f \in C^m(\mathbb{R})\) ve seri \(m\) kez terim terim türevlenebilir) garanti ettiği en büyük mertebe <strong>\(m = 2\)</strong>, yani <strong>\(h \in C^2(\mathbb{R})\)</strong>'dir!</p>
 
       <p><strong>3. Parseval Özdeşliği ile Seri Toplamı:</strong></p>
-      <p>Gerçel Parseval (Bem. 8.14): \(\frac{1}{\pi}\int_{-\pi}^{\pi} g(x)^2\,dx = \frac{1}{2}a_0^2 + \sum_{k=1}^\infty (a_k^2 + b_k^2)\).</p>
+      <p>Gerçel Parseval (Bem. 8.14 — gerçel Parseval özdeşliği: \(\frac{a_0^2}{2} + \sum_{k=1}^\infty (a_k^2 + b_k^2) = \frac{1}{\pi}\int_0^{2\pi} |f(x)|^2\,dx\)): \(\frac{1}{\pi}\int_{-\pi}^{\pi} g(x)^2\,dx = \frac{1}{2}a_0^2 + \sum_{k=1}^\infty (a_k^2 + b_k^2)\).</p>
       <ul>
         <li><strong>Sol Taraf:</strong> \(x \neq 0, \pm\pi\) için \(g(x)^2 = (\pm 1)^2 = 1\) olduğundan:
           \[ \frac{1}{\pi}\int_{-\pi}^{\pi} 1\,dx = \frac{2\pi}{\pi} = 2. \]
@@ -887,7 +887,7 @@ window.SECTIONS['sec-hm3-k8-konv'] = String.raw`
   <button type="button" class="mq-opt" data-idx="1">B) \(x = \pi\) noktasında Fourier serisi \(e^\pi\) değerine yakınsar.</button>
   <button type="button" class="mq-opt" data-idx="2">C) \(f(-\pi) = e^{-\pi} \neq e^{\pi} = f(\pi)\) olduğundan periyodik uzantı süreksizdir; yakınsaklık düzgün değildir ve \(x = \pi\)'de \(\frac{e^\pi + e^{-\pi}}{2} = \cosh(\pi)\) değerine yakınsar.</button>
   <button type="button" class="mq-opt" data-idx="3">D) \(e^x\) sürekli ama periyodik olmadığı için Fourier serisi hiçbir noktada yakınsamaz.</button>
-  <div class="mq-fb" data-fb-correct="✓ Doğru! Harika yakaladın! Periyodik uzantıda x=π'ye soldan e^π, sağdan ise yeni periyodun başlangıcı f(−π⁺)=e^{−π} gelir. İkisi farklı olduğu için sıçrama vardır (Satz 8.25 çalışmaz, düzgün değil!) ve Satz 8.21 gereği Tf(π) = ½(e^π + e^{−π}) = cosh(π) olur!" data-fb-wrong="✗ Yanlış! Periyodik sınır tuzağına dikkat: e^x kendi içinde pürüzsüz olsa da f(−π)=e^{−π} ≠ e^π=f(π) olduğundan 2π-periyodik uzantı ±π'de sıçrama yapar! Bu yüzden düzgün yakınsaklık yoktur ve Satz 8.21 gereği Tf(π) = ½(e^π + e^{−π}) = cosh(π) çıkar (C şıkkı)."></div>
+  <div class="mq-fb" data-fb-correct="✓ Doğru! Harika yakaladın! Periyodik uzantıda x=π'ye soldan e^π, sağdan ise yeni periyodun başlangıcı f(−π⁺)=e^{−π} gelir. İkisi farklı olduğu için sıçrama vardır (Satz 8.25 — düzgün yakınsaklık teoremi: 2π-periyodik sürekli (f(0)=f(2π)) + parçalı C¹ ⇒ T_N f → f düzgün — çalışmaz, düzgün değil!) ve Satz 8.21 (noktasal yakınsaklık teoremi: parçalı C¹ periyodik f için T_N f(x) → ½(f(x⁺)+f(x⁻))) gereği Tf(π) = ½(e^π + e^{−π}) = cosh(π) olur!" data-fb-wrong="✗ Yanlış! Periyodik sınır tuzağına dikkat: e^x kendi içinde pürüzsüz olsa da f(−π)=e^{−π} ≠ e^π=f(π) olduğundan 2π-periyodik uzantı ±π'de sıçrama yapar! Bu yüzden düzgün yakınsaklık yoktur ve Satz 8.21 gereği Tf(π) = ½(e^π + e^{−π}) = cosh(π) çıkar (C şıkkı)."></div>
 </div>
 
 <div style="text-align:right;margin-top:16px"><button class="done-toggle" data-done="sec-hm3-k8-konv" type="button">☐ Tamamlandı İşaretle</button></div>

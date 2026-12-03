@@ -45,7 +45,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
     <div class="abbr-chip"><strong>W-Raum / W-Maß</strong> — <em>Wahrscheinlichkeitsraum / -maß</em> (Olasılık uzayı \((\Omega, \mathcal{E}, \mathbb{P})\) / olasılık ölçüsü \(\mathbb{P}\))</div>
     <div class="abbr-chip"><strong>ZV</strong> — <em>Zufallsvariable</em> (Rassal değişken \(X: \Omega \to \mathbb{R}\))</div>
     <div class="abbr-chip"><strong>VF</strong> — <em>Verteilungsfunktion</em> (Dağılım fonksiyonu \(F_X(x) = \mathbb{P}(X \le x)\))</div>
-    <div class="abbr-chip"><strong>GTW</strong> — <em>Gesetz der totalen Wahrscheinlichkeit</em> (Toplam olasılık yasası, Satz 9.14)</div>
+    <div class="abbr-chip"><strong>GTW</strong> — <em>Gesetz der totalen Wahrscheinlichkeit</em> (Toplam olasılık yasası, Satz 9.14: Toplam Olasılık Yasası \(\mathbb{P}(B) = \sum_i \mathbb{P}(B\mid A_i)\mathbb{P}(A_i)\) ve Bayes Formülü \(\mathbb{P}(A_k\mid B) = \frac{\mathbb{P}(B\mid A_k)\mathbb{P}(A_k)}{\sum_i \mathbb{P}(B\mid A_i)\mathbb{P}(A_i)}\))</div>
     <div class="abbr-chip"><strong>\(\mathcal{P}(\Omega)\) / \(\mathcal{B}\)</strong> — <em>Potenzmenge / Borel-Algebra</em> (Tüm alt kümeler kümesi / Borel \(\sigma\)-cebiri)</div>
     <div class="abbr-chip"><strong>\(\mathbb{N},\; \mathbb{N}_0,\; \mathbb{R},\; \mathbb{C}\)</strong> — Pozitif doğal sayılar \(\{1,2,\dots\}\), sıfır dâhil \(\{0,1,2,\dots\}\), gerçel sayılar, karmaşık sayılar</div>
     <div class="abbr-chip"><strong>Def. / Bem. / Bsp.</strong> — <em>Definition / Bemerkung / Beispiel</em> (Tanım / Not / Örnek)</div>
@@ -129,7 +129,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
     <p>Bu üçlüyü birleştirdiğimizde \((\Omega, \mathcal{E}, \mathbb{P})\) yapısına <span class="de-term" data-tr="Olasılık uzayı — örneklem uzayı Ω, olay σ-cebiri E ve olasılık ölçüsü P üçlüsü.">Wahrscheinlichkeitsraum</span> (olasılık uzayı) denir.</p>
   </div>
 
-  <p><strong>Def. 9.3'ten Sıfır Adım Atlamadan Çıkan 3 Temel Özellik:</strong></p>
+  <p><strong>Def. 9.3'ten (olasılık ölçüsü \(\mathbb{P}\): \(\mathbb{P}(A)\ge 0\), \(\mathbb{P}(\Omega)=1\) ve ayrık olaylarda \(\sigma\)-toplamsallık) Sıfır Adım Atlamadan Çıkan 3 Temel Özellik:</strong></p>
   <ul>
     <li><strong>Boş kümenin olasılığı \(\mathbb{P}(\emptyset) = 0\):</strong> \(A_1 = \Omega\) ve \(A_2 = A_3 = \dots = \emptyset\) alalım (hepsi ikişer ayrık ve birleşimleri \(\Omega\)). \(\sigma\)-toplamsallık: \(1 = \mathbb{P}(\Omega) = \mathbb{P}(\Omega) + \sum_{i=2}^\infty \mathbb{P}(\emptyset) \implies \mathbb{P}(\emptyset) = 0\).</li>
     <li><strong>Karşıt Olasılık İlkesi (<span class="de-term" data-tr="Karşıt olasılık ilkesi — bir olayın olmama olasılığı 1 eksi olma olasılığıdır.">Prinzip der Gegenwahrscheinlichkeit</span>):</strong> \(A\) ve \(A^c\) ayrıktır (\(A \cap A^c = \emptyset\)) ve \(A \cup A^c = \Omega\). Dolayısıyla \(1 = \mathbb{P}(\Omega) = \mathbb{P}(A) + \mathbb{P}(A^c) \implies \boxed{\mathbb{P}(A^c) = 1 - \mathbb{P}(A)}\). (Ayrıca \(\mathbb{P}(A) \le 1\) çünkü \(\mathbb{P}(A^c) \ge 0\).)</li>
@@ -454,7 +454,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
     </div>
   </div>
 
-  <p><strong>Bemerkung 9.11'in Sıfır Adım Atlamadan İspatı:</strong> \(A\) kümesini, \(B\)'nin içinde kalanlar ve dışında kalanlar diye iki ayrık parçaya ayırırız: \(A = (A \cap B) \cup (A \cap B^c)\) ve \((A \cap B) \cap (A \cap B^c) = \emptyset\). Sonlu toplamsallıktan \(\mathbb{P}(A) = \mathbb{P}(A \cap B) + \mathbb{P}(A \cap B^c)\), dolayısıyla:</p>
+  <p><strong>Bemerkung 9.11'in (\(A, B\) bağımsızsa \(A\) ile \(B^c\) de bağımsızdır (\(\mathbb{P}(A\cap B^c) = \mathbb{P}(A)\mathbb{P}(B^c)\))) Sıfır Adım Atlamadan İspatı:</strong> \(A\) kümesini, \(B\)'nin içinde kalanlar ve dışında kalanlar diye iki ayrık parçaya ayırırız: \(A = (A \cap B) \cup (A \cap B^c)\) ve \((A \cap B) \cap (A \cap B^c) = \emptyset\). Sonlu toplamsallıktan \(\mathbb{P}(A) = \mathbb{P}(A \cap B) + \mathbb{P}(A \cap B^c)\), dolayısıyla:</p>
   \[ \mathbb{P}(A \cap B^c) = \mathbb{P}(A) - \mathbb{P}(A \cap B) \stackrel{\text{Def. 9.10}}{=} \mathbb{P}(A) - \mathbb{P}(A)\mathbb{P}(B) = \mathbb{P}(A)\bigl(1 - \mathbb{P}(B)\bigr) = \mathbb{P}(A)\mathbb{P}(B^c). \]
 
   <h3>4.1 Beispiel 9.12 — Geometrik Bağımsızlık (\(\Omega = [0,1]^2\), Skript S. 86)</h3>
@@ -568,7 +568,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
     <div class="step-item" data-step-title="Adım 2: Koşullu Olasılığı Doğrula ve GTW Formülünü Yaz">
       <p>Tura olayı \(B := \{\text{Kopf}\} = \{(n, 1) : n \in \mathbb{N}\}\) olur. Her \(n \in \mathbb{N}\) için \(B \cap A_n = \{(n,1)\}\) olduğundan:</p>
       \[ \mathbb{P}(B \mid A_n) = \frac{\mathbb{P}(B \cap A_n)}{\mathbb{P}(A_n)} = \frac{e^{-n}/2^n}{1/2^n} = e^{-n}. \]
-      <p>Satz 9.14 (ii) gereği:</p>
+      <p>Satz 9.14 (ii) (Bayes Formülü: \(\mathbb{P}(A_k\mid B) = \frac{\mathbb{P}(B\mid A_k)\mathbb{P}(A_k)}{\sum_i \mathbb{P}(B\mid A_i)\mathbb{P}(A_i)}\)) gereği:</p>
       \[ \mathbb{P}(B) = \sum_{n=1}^{\infty} \mathbb{P}(B \mid A_n)\,\mathbb{P}(A_n) = \sum_{n=1}^{\infty} e^{-n} \cdot \left(\frac{1}{2}\right)^n = \sum_{n=1}^{\infty} \left(\frac{1}{2e}\right)^n. \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(e^{-n} = (e^{-1})^n = (1/e)^n\) üs kuralıyla iki üssü tek tabanda birleştirip saf bir geometrik seri elde ettik!</div>
     </div>
@@ -613,7 +613,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
     <p>Herhangi bir \(X\) rassal değişkeninin \(F_X: \mathbb{R} \to [0,1]\) dağılım fonksiyonu için şunlar daima geçerlidir:</p>
     <ol>
       <li><strong>Monoton artan (monoton steigend):</strong> \(x_1 \le x_2 \implies \{X \le x_1\} \subset \{X \le x_2\} \implies F_X(x_1) \le F_X(x_2)\).</li>
-      <li><strong>Sağdan sürekli (rechtsseitig stetig):</strong> Her \(x_0 \in \mathbb{R}\) için \(\lim_{x \to x_0^+} F_X(x) = F_X(x_0)\) (çünkü \(x_n \downarrow x_0\) için \(\bigcap_n \{X \le x_n\} = \{X \le x_0\}\), Satz 9.4 azalan durum!).</li>
+      <li><strong>Sağdan sürekli (rechtsseitig stetig):</strong> Her \(x_0 \in \mathbb{R}\) için \(\lim_{x \to x_0^+} F_X(x) = F_X(x_0)\) (çünkü \(x_n \downarrow x_0\) için \(\bigcap_n \{X \le x_n\} = \{X \le x_0\}\), Satz 9.4 — olasılık ölçüsünün sürekliliği: \(A_n\uparrow A \implies \mathbb{P}(A_n)\to\mathbb{P}(A)\) ve \(A_n\downarrow A \implies \mathbb{P}(A_n)\to\mathbb{P}(A)\) — azalan durum!).</li>
       <li><strong>Sol sınır \(0\):</strong> \(\lim_{x \to -\infty} F_X(x) = 0\) (Satz 9.4: \(x_n \to -\infty\) için \(\bigcap_n \{X \le x_n\} = \emptyset\)).</li>
       <li><strong>Sağ sınır \(1\):</strong> \(\lim_{x \to +\infty} F_X(x) = 1\) (Satz 9.4: \(x_n \to +\infty\) için \(\bigcup_n \{X \le x_n\} = \Omega\)).</li>
     </ol>
@@ -868,7 +868,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
   <p><strong>Sınavda nereden tanırsın?</strong> İki aşamalı bir senaryo verilir (ör. farklı fabrikalar/torbalar/hastalık durumu \(\to\) test/kusur sonucu) ve <em>"Test pozitif çıktığına göre, arızanın 2. hattan gelmiş olma olasılığı nedir?"</em> gibi <strong>ters yönlü koşullu olasılık</strong> sorulur.</p>
   <ol>
     <li><strong>Bölünümü (\(A_1, \dots, A_m\)) ve Gözlenen Olayı (\(B\)) Adlandır:</strong> Öncül (a-priori) olasılıkları \(\mathbb{P}(A_i)\) (toplamları \(1\) olmalı!) ve ileri koşullu olasılıkları \(\mathbb{P}(B \mid A_i)\) tablo yap.</li>
-    <li><strong>Önce Paydayı (GTW, Satz 9.14) Hesapla:</strong> \(\mathbb{P}(B) = \sum_{i=1}^m \mathbb{P}(B \mid A_i)\,\mathbb{P}(A_i)\).</li>
+    <li><strong>Önce Paydayı (GTW, Satz 9.14: Toplam Olasılık Yasası \(\mathbb{P}(B) = \sum_i \mathbb{P}(B\mid A_i)\mathbb{P}(A_i)\) ve Bayes Formülü \(\mathbb{P}(A_k\mid B) = \frac{\mathbb{P}(B\mid A_k)\mathbb{P}(A_k)}{\sum_i \mathbb{P}(B\mid A_i)\mathbb{P}(A_i)}\)) Hesapla:</strong> \(\mathbb{P}(B) = \sum_{i=1}^m \mathbb{P}(B \mid A_i)\,\mathbb{P}(A_i)\).</li>
     <li><strong>Bayes ile Ters Çevir:</strong> İstenen \(A_k\) terimini (bu değer paydadaki \(k\)-ıncı toplananın kendisidir!) tüm toplama böl: \(\mathbb{P}(A_k \mid B) = \frac{\mathbb{P}(B \mid A_k)\mathbb{P}(A_k)}{\mathbb{P}(B)}\).</li>
   </ol>
 </div>
@@ -900,7 +900,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
   <details class="sol-box">
     <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
-      <p><strong>1. Toplam Olasılık Yasası (Satz 9.14):</strong> \(M_1, M_2, M_3\) ikişer ayrık ve birleşimleri \(\Omega\)'dır:</p>
+      <p><strong>1. Toplam Olasılık Yasası (Satz 9.14: Toplam Olasılık Yasası \(\mathbb{P}(B) = \sum_i \mathbb{P}(B\mid A_i)\mathbb{P}(A_i)\) ve Bayes Formülü \(\mathbb{P}(A_k\mid B) = \frac{\mathbb{P}(B\mid A_k)\mathbb{P}(A_k)}{\sum_i \mathbb{P}(B\mid A_i)\mathbb{P}(A_i)}\)):</strong> \(M_1, M_2, M_3\) ikişer ayrık ve birleşimleri \(\Omega\)'dır:</p>
       \[
         \begin{aligned}
           \mathbb{P}(D) &= \mathbb{P}(D \mid M_1)\mathbb{P}(M_1) + \mathbb{P}(D \mid M_2)\mathbb{P}(M_2) + \mathbb{P}(D \mid M_3)\mathbb{P}(M_3) \\
@@ -988,7 +988,7 @@ window.SECTIONS['sec-hm3-k9-grund'] = String.raw`
   </div>
 
   <div class="mini-quiz" data-ans="2">
-    <div class="mq-q">1. Üç değişkenli \(f(x, y, z)\) fonksiyonunun \(4\)-kez sürekli türevlenebilir olduğu biliniyor. Schwarz teoremi gereği sırası önemsiz olan kaç farklı \(4\). mertebeden kısmi türev vardır? (Bsp. 9.7)</div>
+    <div class="mq-q">1. Üç değişkenli \(f(x, y, z)\) fonksiyonunun \(4\)-kez sürekli türevlenebilir olduğu biliniyor. Schwarz teoremi gereği sırası önemsiz olan kaç farklı \(4\). mertebeden kısmi türev vardır? (Bsp. 9.7: Kısmi Türev Sayısı)</div>
     <button type="button" class="mq-opt" data-idx="0">A) \(3^4 = 81\)</button>
     <button type="button" class="mq-opt" data-idx="1">B) \(\binom{4}{3} = 4\)</button>
     <button type="button" class="mq-opt" data-idx="2">C) \(\binom{3 + 4 - 1}{4} = \binom{6}{4} = 15\)</button>
@@ -1043,8 +1043,8 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
   <a href="#k9-4-ew">9.4 Erwartungswert</a>
   <a href="#k9-4-var">Varianz &amp; Kovarianz</a>
   <a href="#k9-4-cheb">Tschebyschew</a>
-  <a href="#k9-5-unabh">9.5 Bağımsızlık &amp; Bsp. 9.42</a>
-  <a href="#k9-5-2d">Randdichten &amp; Bsp. 9.48</a>
+  <a href="#k9-5-unabh">9.5 Bağımsızlık &amp; Bsp. 9.42 (\(\operatorname{Cov}=0 \neq\) Bağımsız)</a>
+  <a href="#k9-5-2d">Randdichten &amp; Bsp. 9.48 (2B Normal \(\rho\))</a>
   <a href="#k9-lab8">Lab 8</a>
   <a href="#k9-m-st1">ST 1–3 &amp; Pratik</a>
   <a href="#k9-mq-2">Mini Quiz</a>
@@ -1063,7 +1063,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
     <div class="abbr-chip"><strong>\(\operatorname{Var}(X)\)</strong> — <em>Varianz</em> (Varyans — ortalamadan karesel sapmanın beklenen değeri, yayılım ölçüsü)</div>
     <div class="abbr-chip"><strong>\(\sigma_X\)</strong> — <em>Standardabweichung</em> (Standart sapma: \(\sigma_X = \sqrt{\operatorname{Var}(X)}\), \(X\) ile aynı birimde!)</div>
     <div class="abbr-chip"><strong>\(\operatorname{Cov}(X,Y)\)</strong> — <em>Kovarianz</em> (Kovaryans — iki rassal değişkenin birlikte doğrusal değişim ölçüsü)</div>
-    <div class="abbr-chip"><strong>\(\rho\)</strong> — <em>Korrelationsparameter</em> (Korelasyon parametresi, Bsp. 9.48'de \(0 \le \rho < 1\))</div>
+    <div class="abbr-chip"><strong>\(\rho\)</strong> — <em>Korrelationsparameter</em> (Korelasyon parametresi, Bsp. 9.48'de — korelasyonlu 2B normal dağılım: kenarları \(\mathcal{N}(0,1)\), \(\operatorname{Cov}(X,Y) = \rho\), bağımsızlık \(\iff \rho = 0\) — \(0 \le \rho < 1\))</div>
     <div class="abbr-chip"><strong>\(F_{X,Y}(x,y)\)</strong> — <em>Gemeinsame Verteilungsfunktion</em> (Ortak dağılım fonksiyonu: \(\mathbb{P}(X \le x, Y \le y)\))</div>
     <div class="abbr-chip"><strong>\(f_{X,Y}(x,y)\)</strong> — <em>Gemeinsame Dichte</em> (2B ortak olasılık yoğunluğu)</div>
     <div class="abbr-chip"><strong>\(f_X(x),\; f_Y(y)\)</strong> — <em>Randdichten</em> (Marjinal / kenar yoğunluklar — diğer değişken üzerinden integre ederek elde edilir)</div>
@@ -1182,17 +1182,17 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
         &= \mathbb{E}(X^2) - 2\mu\,\mathbb{E}(X) + \mu^2 = \mathbb{E}(X^2) - 2\mu^2 + \mu^2 = \boxed{\mathbb{E}(X^2) - \mathbb{E}(X)^2.}
       \end{aligned}
     \]
-    <p>Burada \(\mathbb{E}(X^2)\) kesikli hâlde \(\sum_i X(\omega_i)^2 \mathbb{P}(\omega_i)\), mutlak sürekli hâlde (Satz 9.31, \(g(x)=x^2\)) \(\int_{\mathbb{R}} x^2 f_X(x)\,dx\) olur.</p>
+    <p>Burada \(\mathbb{E}(X^2)\) kesikli hâlde \(\sum_i X(\omega_i)^2 \mathbb{P}(\omega_i)\), mutlak sürekli hâlde (Satz 9.31 — fonksiyonun beklenen değeri: \(\mathbb{E}(g(X)) = \int_{-\infty}^\infty g(x)f_X(x)\,dx\) (kesiklide \(\sum g(x_i)p_X(x_i)\)), \(g(x)=x^2\)) \(\int_{\mathbb{R}} x^2 f_X(x)\,dx\) olur.</p>
   </div>
 
   <h4>Beispiel 9.33 — Poisson Dağılımında \(\operatorname{Var}(X) = \lambda\) (Skript S. 94)</h4>
   <div class="stepper">
     <div class="step-item" data-step-title="Adım 1: Verschiebungssatz'ı Yaz ve k² = k(k−1) + k Parçalamasını Uygula">
-      <p>Beispiel 9.28'den \(\mathbb{E}(X) = \lambda\) bulduk. Verschiebungssatz: \(\operatorname{Var}(X) = \mathbb{E}(X^2) - \lambda^2\).</p>
+      <p>Beispiel 9.28'den (Poisson dağılımında beklenen değer: \(\mathbb{E}(X) = \lambda\)) \(\mathbb{E}(X) = \lambda\) bulduk. Verschiebungssatz: \(\operatorname{Var}(X) = \mathbb{E}(X^2) - \lambda^2\).</p>
       \[ \operatorname{Var}(X) = \sum_{k=0}^{\infty} k^2 \frac{\lambda^k}{k!} e^{-\lambda} - \lambda^2. \]
       <p><strong>Altın Cebirsel Hile:</strong> \(k^2\)'yi tek başına \(k!\) ile sadeleştirirsek payda \((k-1)!\) olur ama payda bir \(k\) daha kalır! Bunun yerine \(k^2 = k^2 - k + k = k(k - 1) + k\) yazarız:</p>
       \[ \operatorname{Var}(X) = -\lambda^2 + e^{-\lambda} \sum_{k=0}^{\infty} \bigl(k(k - 1) + k\bigr)\frac{\lambda^k}{k!}. \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(k(k-1)\) çarpımı \(k! = k(k-1)(k-2)!\) ile doğrudan iki basamak sadeleşir; kalan \(+k\) terimi ise Bsp. 9.28'de hesapladığımız toplama eşittir!</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(k(k-1)\) çarpımı \(k! = k(k-1)(k-2)!\) ile doğrudan iki basamak sadeleşir; kalan \(+k\) terimi ise Bsp. 9.28'de (Poisson dağılımında beklenen değer: \(\mathbb{E}(X) = \lambda\)) hesapladığımız toplama eşittir!</div>
     </div>
     <div class="step-item" data-step-title="Adım 2: İki Toplamı Ayır, Sıfır Terimleri At ve Üstel Serileri Topla">
       <p>İlk toplamda \(k=0\) ve \(k=1\) için \(k(k-1)=0\)'dır, bu yüzden \(k=2\)'den başlar; ikinci toplamda \(k=0\) sıfırdır, \(k=1\)'den başlar:</p>
@@ -1217,7 +1217,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
           &= \frac{1}{\sigma\sqrt{2\pi}} \int_{\mathbb{R}} \bigl[(x - \mu)^2 + 2\mu(x - \mu)\bigr] e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2}\,dx.
         \end{aligned}
       \]
-      <p>Ortadaki \(2\mu(x-\mu)\) teriminin integrali, Bsp. 9.29'da kanıtladığımız nokta simetrisi yüzünden \(0\)'dır! Geriye kalır:</p>
+      <p>Ortadaki \(2\mu(x-\mu)\) teriminin integrali, Bsp. 9.29'da (Normal dağılımda beklenen değer: \(\mathbb{E}(X) = \mu\)) kanıtladığımız nokta simetrisi yüzünden \(0\)'dır! Geriye kalır:</p>
       \[ \operatorname{Var}(X) = \frac{1}{\sigma\sqrt{2\pi}} \int_{\mathbb{R}} (x - \mu)^2 e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2}\,dx. \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Skript'in ilk 3 satırını tek tek açarak \(\operatorname{Var}(X) = \mathbb{E}((X-\mu)^2)\) formuna getirdik.</div>
     </div>
@@ -1246,11 +1246,11 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
         \operatorname{Var}(X + Y) &= \operatorname{Var}(X) + \operatorname{Var}(Y) + 2\operatorname{Cov}(X, Y),
       \end{aligned}
     \]
-    <p>burada <span class="de-term" data-tr="Kovaryans — X ve Y'nin kendi ortalamalarından sapmalarının çarpımının beklenen değeri.">Kovarianz</span> şöyle tanımlanır ve Bem. 9.36 ile sadeleşir:</p>
+    <p>burada <span class="de-term" data-tr="Kovaryans — X ve Y'nin kendi ortalamalarından sapmalarının çarpımının beklenen değeri.">Kovarianz</span> şöyle tanımlanır ve Bem. 9.36 (kovaryans tanımı ve kaydırma formülü: \(\operatorname{Cov}(X,Y) = \mathbb{E}(XY) - \mathbb{E}(X)\mathbb{E}(Y)\)) ile sadeleşir:</p>
     \[ \operatorname{Cov}(X, Y) := \mathbb{E}\Bigl[\bigl(X - \mathbb{E}(X)\bigr)\bigl(Y - \mathbb{E}(Y)\bigr)\Bigr] = \mathbb{E}(XY) - \mathbb{E}(X)\,\mathbb{E}(Y). \]
   </div>
 
-  <p><strong>Lemma 9.35 &amp; Bem. 9.36'nın Tam Doğrulaması:</strong></p>
+  <p><strong>Lemma 9.35 (varyans kuralları: \(\operatorname{Var}(cX+b) = c^2\operatorname{Var}(X)\) ve \(\operatorname{Var}(X+Y) = \operatorname{Var}(X) + \operatorname{Var}(Y) + 2\operatorname{Cov}(X,Y)\)) &amp; Bem. 9.36'nın (kovaryans tanımı ve kaydırma formülü: \(\operatorname{Cov}(X,Y) = \mathbb{E}(XY) - \mathbb{E}(X)\mathbb{E}(Y)\)) Tam Doğrulaması:</strong></p>
   <ul>
     <li>\(\operatorname{Var}(cX) = \mathbb{E}\bigl((cX - \mathbb{E}(cX))^2\bigr) = \mathbb{E}\bigl(c^2(X - \mathbb{E}(X))^2\bigr) = c^2\operatorname{Var}(X)\).</li>
     <li>\(U := X - \mathbb{E}(X)\) ve \(V := Y - \mathbb{E}(Y)\) dersek \((X+Y) - \mathbb{E}(X+Y) = U + V\), dolayısıyla \(\operatorname{Var}(X+Y) = \mathbb{E}((U+V)^2) = \mathbb{E}(U^2) + \mathbb{E}(V^2) + 2\mathbb{E}(UV) = \operatorname{Var}(X) + \operatorname{Var}(Y) + 2\operatorname{Cov}(X,Y)\).</li>
@@ -1407,7 +1407,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
   </div>
 
   <h4>Beispiel 9.39 (\(\Omega = [0,1]^2\)) &amp; Çarpım Özelliği (Skript S. 97)</h4>
-  <p>\(\Omega = [0,1]^2\) üzerinde alan ölçüsü \(\mathbb{P}(d\omega) = ds\,dt\) (Lebesgue ölçüsü, vgl. Bsp. 9.12) ve \([0,1]\) üzerinde sürekli \(g, h\) fonksiyonlarıyla \(X(s,t) = g(s)\), \(Y(s,t) = h(t)\) tanımlayalım. \(\{X \le x\}\) yalnızca \(s\)'ye bağlı <strong>dikey şeritlerden</strong>, \(\{Y \le y\}\) ise yalnızca \(t\)'ye bağlı <strong>yatay şeritlerden</strong> oluşur; dikey ve yatay şeritlerin kesişim alanı kenar uzunluklarının çarpımı olduğundan \(X\) ve \(Y\) bağımsızdır! Ayrıca Fubini ile:</p>
+  <p>\(\Omega = [0,1]^2\) üzerinde alan ölçüsü \(\mathbb{P}(d\omega) = ds\,dt\) (Lebesgue ölçüsü, vgl. Bsp. 9.12: \(\Omega = [0,1]^2\) birim karesinde alan ölçüsüyle geometrik bağımsızlık örneği) ve \([0,1]\) üzerinde sürekli \(g, h\) fonksiyonlarıyla \(X(s,t) = g(s)\), \(Y(s,t) = h(t)\) tanımlayalım. \(\{X \le x\}\) yalnızca \(s\)'ye bağlı <strong>dikey şeritlerden</strong>, \(\{Y \le y\}\) ise yalnızca \(t\)'ye bağlı <strong>yatay şeritlerden</strong> oluşur; dikey ve yatay şeritlerin kesişim alanı kenar uzunluklarının çarpımı olduğundan \(X\) ve \(Y\) bağımsızdır! Ayrıca Fubini ile:</p>
   \[ \mathbb{E}(X) = \int_0^1 g(s)\,ds, \qquad \mathbb{E}(Y) = \int_0^1 h(t)\,dt, \qquad \mathbb{E}(XY) = \int_0^1\int_0^1 g(s)h(t)\,ds\,dt = \left(\int_0^1 g(s)\,ds\right)\left(\int_0^1 h(t)\,dt\right) = \mathbb{E}(X)\,\mathbb{E}(Y). \]
 
   <div class="formula-card">
@@ -1416,7 +1416,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
     <ol>
       <li><strong>Çarpım özelliği (Produkteigenschaft):</strong> \(\mathbb{E}(XY) = \mathbb{E}(X)\,\mathbb{E}(Y)\).</li>
       <li><strong>Kovaryans sıfırlanır:</strong> \(\operatorname{Cov}(X, Y) = \mathbb{E}(XY) - \mathbb{E}(X)\mathbb{E}(Y) = 0\).</li>
-      <li><strong>Varyans toplamsallığı (Lemma 9.35):</strong> \(\operatorname{Var}(X + Y) = \operatorname{Var}(X) + \operatorname{Var}(Y)\).</li>
+      <li><strong>Varyans toplamsallığı (Lemma 9.35 — varyans kuralları: \(\operatorname{Var}(cX+b) = c^2\operatorname{Var}(X)\) ve \(\operatorname{Var}(X+Y) = \operatorname{Var}(X) + \operatorname{Var}(Y) + 2\operatorname{Cov}(X,Y)\)):</strong> \(\operatorname{Var}(X + Y) = \operatorname{Var}(X) + \operatorname{Var}(Y)\).</li>
     </ol>
     <p><strong>Definition 9.40:</strong> \(\operatorname{Cov}(X, Y) = 0\) sağlayan \(X, Y\) rassal değişkenlerine <span class="de-term" data-tr="Korelasyonsuz — kovaryansı sıfır olan (Cov(X,Y) = 0) iki rassal değişken; doğrusal bağımlılık yoktur ama doğrusal olmayan bağımlılık olabilir!">unkorreliert</span> (korelasyonsuz) denir.</p>
     <p><strong>Lemma 9.41:</strong> <strong>Bağımsızlık \(\implies\) Unkorreliertheit.</strong> Ancak tersi (<span class="de-term" data-tr="Tersi / karşıt önerme — Unkorreliertheit ⇒ Bağımsızlık önermesi GENELDE YANLIŞTIR!">Umkehrung</span>) <strong>GEÇERLİ DEĞİLDİR!</strong></p>
@@ -1498,7 +1498,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
   </div>
 
   <h4>Beispiel 9.47 — Bağımsız 2B Standart Normal Dağılım (Skript S. 99)</h4>
-  <p>\(X, Y \sim \mathcal{N}(0,1)\) bağımsız ise Satz 9.45(ii) / Bem. 9.46 ile ortak yoğunluk:</p>
+  <p>\(X, Y \sim \mathcal{N}(0,1)\) bağımsız ise Satz 9.45(ii) (sürekli bağımsızlık kriteri: \(X, Y\text{ bağımsız} \iff f_{X,Y}(x,y) = f_X(x)\,f_Y(y)\)) / Bem. 9.46 (bağımsız yoğunluklu \(X,Y\) için \(f_{X,Y}=f_X f_Y\) daima vardır; bağımlıysa ortak yoğunluk olmayabilir (ör. \(Y=X\))) ile ortak yoğunluk:</p>
   \[ f_{X,Y}(x, y) = f_X(x)\,f_Y(y) = \left(\frac{1}{\sqrt{2\pi}} e^{-\frac{x^2}{2}}\right)\left(\frac{1}{\sqrt{2\pi}} e^{-\frac{y^2}{2}}\right) = \frac{1}{2\pi} \exp\!\left(-\frac{x^2 + y^2}{2}\right). \]
   <p>Üstteki \(x^2 + y^2\) yalnızca orijine uzaklığın karesine bağlıdır \(\implies\) eş-yoğunluk eğrileri <strong>tam dairelerdir</strong>!</p>
 
@@ -1511,7 +1511,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
 
   <div class="stepper">
     <div class="step-item" data-step-title="Adım 1: Randdichte fₓ(x) İntegralini Yaz">
-      <p>Satz 9.45(i) gereği \(f_X(x)\)'i bulmak için \(y\) değişkenini \(-\infty\)'dan \(+\infty\)'a integre ederiz (bu integral sırasında \(x\) bir <strong>sabit</strong> gibi davranır!):</p>
+      <p>Satz 9.45(i) (kenar yoğunluklar: \(f_X(x) = \int_{-\infty}^\infty f_{X,Y}(x,y)\,dy\) ve \(f_Y(y) = \int_{-\infty}^\infty f_{X,Y}(x,y)\,dx\)) gereği \(f_X(x)\)'i bulmak için \(y\) değişkenini \(-\infty\)'dan \(+\infty\)'a integre ederiz (bu integral sırasında \(x\) bir <strong>sabit</strong> gibi davranır!):</p>
       \[ f_X(x) = \int_{-\infty}^{\infty} f_{X,Y}(x, y)\,dy = \frac{1}{2\pi\sqrt{1 - \rho^2}} \int_{-\infty}^{\infty} \exp\!\left(-\frac{x^2 - 2\rho x y + y^2}{2(1 - \rho^2)}\right) dy. \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İntegrasyon değişkeni \(y\) olduğu için, üssün payındaki ifadeyi \(y\)'ye bağlı bir tam kare + yalnızca \(x\)'e bağlı bir sabit biçimine dönüştürmemiz gerekiyor.</div>
     </div>
@@ -1542,7 +1542,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
     <div class="step-item" data-step-title="Adım 5: Sonuç — Her ρ İçin N(0,1) Kenarlar, Yalnızca ρ = 0 İçin Bağımsızlık!">
       <p>\(I(x) = 1\) olduğundan \(f_X(x)\) şöyle elde edilir; ortak yoğunluk \(x\) ve \(y\)'ye göre tamamen simetrik olduğundan (\(x\) ile \(y\)'nin yerini değiştirince \(f_{X,Y}\) değişmez!) \(f_Y(y)\) de aynı formüldür:</p>
       \[ f_X(x) = \frac{1}{\sqrt{2\pi}} \exp\!\left(-\frac{1}{2}x^2\right), \qquad f_Y(y) = \frac{1}{\sqrt{2\pi}} \exp\!\left(-\frac{1}{2}y^2\right) \implies X, Y \sim \mathcal{N}(0, 1). \]
-      <p>Şimdi Satz 9.45(ii) bağımsızlık koşulunu kontrol edelim: \(f_X(x)f_Y(y) = \frac{1}{2\pi}\exp\left(-\frac{x^2+y^2}{2}\right)\). Bu çarpımın \(f_{X,Y}(x,y)\)'ye her \((x,y)\)'de eşit olması gerekir; özellikle \((x, y) = (0, 0)\) koyalım:</p>
+      <p>Şimdi Satz 9.45(ii) (sürekli bağımsızlık kriteri: \(X, Y\text{ bağımsız} \iff f_{X,Y}(x,y) = f_X(x)\,f_Y(y)\)) bağımsızlık koşulunu kontrol edelim: \(f_X(x)f_Y(y) = \frac{1}{2\pi}\exp\left(-\frac{x^2+y^2}{2}\right)\). Bu çarpımın \(f_{X,Y}(x,y)\)'ye her \((x,y)\)'de eşit olması gerekir; özellikle \((x, y) = (0, 0)\) koyalım:</p>
       \[ f_{X,Y}(0, 0) = f_X(0)\,f_Y(0) \iff \frac{1}{2\pi\sqrt{1 - \rho^2}} = \frac{1}{2\pi} \iff \sqrt{1 - \rho^2} = 1 \iff \boxed{\rho = 0.} \]
       <p>Tersine \(\rho = 0\) iken \(f_{X,Y}(x,y) = \frac{1}{2\pi}\exp(-\frac{x^2+y^2}{2}) = f_X(x)f_Y(y)\) her \((x,y)\)'de sağlanır! Sonuç: <strong>\(X\) ve \(Y\) ancak ve ancak \(\rho = 0\) iken bağımsızdır!</strong></p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İki değişkenin kenar yoğunlukları aynı \(\mathcal{N}(0,1)\) olsa bile ortak dağılımları \(\rho\)'ya göre bambaşka (bağımlı) olabilir; bu yüzden marjinal dağılımlar ortak dağılımı tek başına belirlemez!</div>
@@ -1599,15 +1599,15 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
       <text x="416" y="49" text-anchor="middle" font-size="10" font-weight="800" fill="var(--accent-cyan)">Aynı f_Y!</text>
       <text x="545" y="229" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent-red)">f_{X,Y} ≠ fₓ · f_Y (Bağımsız DEĞİL ✗)</text>
     </svg>
-    <div class="diagram-caption">Beispiel 9.48 görselleştirmesi: \(\rho = 0\)'dan \(\rho = 0{,}8\)'e geçince eş-yoğunluk eğrileri \(y = x\) ekseni boyunca sıkışıp elipse dönüşür, ama \(x\) ve \(y\) eksenlerine düşen gölgeler (Randdichten \(f_X, f_Y\)) birebir aynı \(\mathcal{N}(0,1)\) olarak kalır!</div>
+    <div class="diagram-caption">Beispiel 9.48 (korelasyonlu 2B normal dağılım: kenarları \(\mathcal{N}(0,1)\), \(\operatorname{Cov}(X,Y) = \rho\), bağımsızlık \(\iff \rho = 0\)) görselleştirmesi: \(\rho = 0\)'dan \(\rho = 0{,}8\)'e geçince eş-yoğunluk eğrileri \(y = x\) ekseni boyunca sıkışıp elipse dönüşür, ama \(x\) ve \(y\) eksenlerine düşen gölgeler (Randdichten \(f_X, f_Y\)) birebir aynı \(\mathcal{N}(0,1)\) olarak kalır!</div>
   </div>
 
   <div class="trap-box">
     <div class="trap-title">Klausur Tuzağı: Kenar Dağılımlar Ortak Dağılımı Belirlemez &amp; Destek Bölgesi Kontrolü!</div>
     <ul>
-      <li><strong>Aynı kenarlar \(\neq\) bağımsızlık:</strong> Bsp. 9.48 bunun en çarpıcı kanıtıdır — hem \(\rho = 0\) hem \(\rho = 0{,}9\) için \(X, Y \sim \mathcal{N}(0,1)\), ama bağımsızlık yalnızca \(\rho = 0\)'da vardır!</li>
+      <li><strong>Aynı kenarlar \(\neq\) bağımsızlık:</strong> Bsp. 9.48 (korelasyonlu 2B normal dağılım: kenarları \(\mathcal{N}(0,1)\), \(\operatorname{Cov}(X,Y) = \rho\), bağımsızlık \(\iff \rho = 0\)) bunun en çarpıcı kanıtıdır — hem \(\rho = 0\) hem \(\rho = 0{,}9\) için \(X, Y \sim \mathcal{N}(0,1)\), ama bağımsızlık yalnızca \(\rho = 0\)'da vardır!</li>
       <li><strong>Dikdörtgen olmayan destek \(\implies\) anında bağımlı:</strong> Bir 2B yoğunluğun sıfırdan farklı olduğu bölge eksenlere paralel bir dikdörtgen değilse (ör. üçgen \(0 \le y \le x \le 1\) veya disk \(x^2 + y^2 \le 1\)), \(X\) ve \(Y\) <em>asla</em> bağımsız olamaz!</li>
-      <li><strong>Korelasyonsuz \(\neq\) Bağımsız:</strong> \(\operatorname{Cov}(X,Y) = 0\) bulduğun anda "bağımsızdır" deme (Bsp. 9.42 karşı-örneği!); bağımsızlık için mutlaka \(F_{X,Y} = F_X F_Y\) (veya \(f_{X,Y} = f_X f_Y\)) kanıtlanmalıdır!</li>
+      <li><strong>Korelasyonsuz \(\neq\) Bağımsız:</strong> \(\operatorname{Cov}(X,Y) = 0\) bulduğun anda "bağımsızdır" deme (Bsp. 9.42 — \(\Omega=\{1,2,3\}\) karşı-örneği: \(\operatorname{Cov}(X,Y)=0\) (korelasyonsuz) ama bağımlı! — karşı-örneği!); bağımsızlık için mutlaka \(F_{X,Y} = F_X F_Y\) (veya \(f_{X,Y} = f_X f_Y\)) kanıtlanmalıdır!</li>
     </ul>
   </div>
 
@@ -1634,7 +1634,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
     </div>
     <span class="slide-badge">Canlı SVG Simülasyonu</span>
   </div>
-  <p><strong>Sekme A:</strong> \(\sigma\) ve \(\lambda\) kaydırıcılarıyla Normal \(\mathcal{N}(0,\sigma^2)\) dağılımının gerçek kuyruk olasılığı \(\mathbb{P}(|X|\ge\lambda)\) ile Çebişev üst sınırı \(\sigma^2/\lambda^2\)'yi anlık karşılaştır. <strong>Sekme B:</strong> Bsp. 9.48'de \(\rho \in [0, 0{,}92]\) korelasyonunu artırırken eş-yoğunluk elipslerinin nasıl büküldüğünü ve kenar yoğunlukların \(f_X, f_Y \sim \mathcal{N}(0,1)\) nasıl sabit kaldığını canlı izle!</p>
+  <p><strong>Sekme A:</strong> \(\sigma\) ve \(\lambda\) kaydırıcılarıyla Normal \(\mathcal{N}(0,\sigma^2)\) dağılımının gerçek kuyruk olasılığı \(\mathbb{P}(|X|\ge\lambda)\) ile Çebişev üst sınırı \(\sigma^2/\lambda^2\)'yi anlık karşılaştır. <strong>Sekme B:</strong> Bsp. 9.48'de (korelasyonlu 2B normal dağılım: kenarları \(\mathcal{N}(0,1)\), \(\operatorname{Cov}(X,Y) = \rho\), bağımsızlık \(\iff \rho = 0\)) \(\rho \in [0, 0{,}92]\) korelasyonunu artırırken eş-yoğunluk elipslerinin nasıl büküldüğünü ve kenar yoğunlukların \(f_X, f_Y \sim \mathcal{N}(0,1)\) nasıl sabit kaldığını canlı izle!</p>
   <div id="lab-hm3-cheb-2dnorm" class="lab-mount"></div>
 </div>
 
@@ -1669,7 +1669,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
     <p>\(\mathbb{E}(X) = \int_0^6 x \cdot \frac{1}{6}\,dx\) ve \(\mathbb{E}(X^2) = \int_0^6 x^2 \cdot \frac{1}{6}\,dx\) integrallerini al, sonra \(\operatorname{Var}(X) = \mathbb{E}(X^2) - \mathbb{E}(X)^2\) hesapla.</p>
   </div>
   <div class="hint-panel" data-hint-panel="2">
-    <p>2. şıkta Lemma 9.30 ve Lemma 9.35: \(\mathbb{E}(2X - 5) = 2\mathbb{E}(X) - 5\), \(\operatorname{Var}(2X - 5) = 2^2\operatorname{Var}(X)\). 3. şıkta \(\mu = 3\), \(\lambda = 3\) koy: \(\frac{\sigma^2}{\lambda^2}\).</p>
+    <p>2. şıkta Lemma 9.30 (beklenen değerin lineerliği \(\mathbb{E}(X+cY) = \mathbb{E}(X)+c\mathbb{E}(Y)\) ve monotonluğu \(X\le Y \implies \mathbb{E}(X)\le\mathbb{E}(Y)\)) ve Lemma 9.35: \(\mathbb{E}(2X - 5) = 2\mathbb{E}(X) - 5\), \(\operatorname{Var}(2X - 5) = 2^2\operatorname{Var}(X)\). 3. şıkta \(\mu = 3\), \(\lambda = 3\) koy: \(\frac{\sigma^2}{\lambda^2}\).</p>
   </div>
   <div class="hint-panel" data-hint-panel="3">
     <p>Ara kontrol: \(\mathbb{E}(X) = 3\), \(\mathbb{E}(X^2) = 12\), \(\operatorname{Var}(X) = 3\) ve \(\operatorname{Var}(Y) = 12\) çıkmalıdır!</p>
@@ -1699,8 +1699,8 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
   <p><strong>Sınavda nereden tanırsın?</strong> Kesikli \((X, Y)\) için ortak olasılık tablosu \(\mathbb{P}(X=x_k, Y=y_\ell)\) verilir; kenar dağılımları, \(\operatorname{Cov}(X,Y)\) hesaplanması ve "\(X, Y\) korelasyonsuz mu? Bağımsız mı?" sorularının cevaplanması istenir.</p>
   <ol>
     <li><strong>Kenar Toplamlarını Al:</strong> Satırları toplayarak \(\mathbb{P}(X = x_k)\), sütunları toplayarak \(\mathbb{P}(Y = y_\ell)\) çıkar (genel toplam \(= 1\) kontrolü!).</li>
-    <li><strong>Bağımsızlık Testi (Satz 9.43):</strong> Her \((k, \ell)\) hücresinde \(\mathbb{P}(X=x_k, Y=y_\ell) \stackrel{?}{=} \mathbb{P}(X=x_k)\mathbb{P}(Y=y_\ell)\) kontrol et! Tek bir hücrede bile bozuluyorsa bağımsız DEĞİLDİR (özellikle tablo içinde bir hücre \(0\) iken kenar olasılıkları pozitifse anında bağımlı olduğunu yakalarsın!).</li>
-    <li><strong>Kovaryans Hesabı (Bem. 9.36):</strong> \(\mathbb{E}(X)\), \(\mathbb{E}(Y)\) ve \(\mathbb{E}(XY) = \sum_{k,\ell} x_k y_\ell \mathbb{P}(X=x_k, Y=y_\ell)\) hesaplayıp \(\operatorname{Cov}(X,Y) = \mathbb{E}(XY) - \mathbb{E}(X)\mathbb{E}(Y)\) bul! \(\operatorname{Cov}=0\) çıkması bağımsızlık demek değildir (Lemma 9.41)!</li>
+    <li><strong>Bağımsızlık Testi (Satz 9.43 — kesikli bağımsızlık kriteri: tüm \((k,\ell)\) için \(\mathbb{P}(X=x_k, Y=y_\ell) = \mathbb{P}(X=x_k)\mathbb{P}(Y=y_\ell)\)):</strong> Her \((k, \ell)\) hücresinde \(\mathbb{P}(X=x_k, Y=y_\ell) \stackrel{?}{=} \mathbb{P}(X=x_k)\mathbb{P}(Y=y_\ell)\) kontrol et! Tek bir hücrede bile bozuluyorsa bağımsız DEĞİLDİR (özellikle tablo içinde bir hücre \(0\) iken kenar olasılıkları pozitifse anında bağımlı olduğunu yakalarsın!).</li>
+    <li><strong>Kovaryans Hesabı (Bem. 9.36 — kovaryans tanımı ve kaydırma formülü: \(\operatorname{Cov}(X,Y) = \mathbb{E}(XY) - \mathbb{E}(X)\mathbb{E}(Y)\)):</strong> \(\mathbb{E}(X)\), \(\mathbb{E}(Y)\) ve \(\mathbb{E}(XY) = \sum_{k,\ell} x_k y_\ell \mathbb{P}(X=x_k, Y=y_\ell)\) hesaplayıp \(\operatorname{Cov}(X,Y) = \mathbb{E}(XY) - \mathbb{E}(X)\mathbb{E}(Y)\) bul! \(\operatorname{Cov}=0\) çıkması bağımsızlık demek değildir (Lemma 9.41: bağımsızlık \(\implies\) korelasyonsuzluk (\(\operatorname{Cov}(X,Y)=0\)), ancak tersi genel olarak geçerli değildir)!</li>
   </ol>
 </div>
 
@@ -1735,7 +1735,7 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
     <p>Satır toplamları \(p_X(-1)=1/4,\; p_X(0)=1/2,\; p_X(1)=1/4\). Sütun toplamları \(p_Y(0)=1/2,\; p_Y(2)=1/2\). Toplamları \(1\) mi kontrol et!</p>
   </div>
   <div class="hint-panel" data-hint-panel="2">
-    <p>\(\mathbb{E}(XY)\) hesaplarken sıfır olmayan olasılıklı 3 hücrede \(x \cdot y\) çarpımına bak! Bağımsızlık için \((X=0, Y=0)\) hücresini Satz 9.43 ile test et.</p>
+    <p>\(\mathbb{E}(XY)\) hesaplarken sıfır olmayan olasılıklı 3 hücrede \(x \cdot y\) çarpımına bak! Bağımsızlık için \((X=0, Y=0)\) hücresini Satz 9.43 (kesikli bağımsızlık kriteri: tüm \((k,\ell)\) için \(\mathbb{P}(X=x_k, Y=y_\ell) = \mathbb{P}(X=x_k)\mathbb{P}(Y=y_\ell)\)) ile test et.</p>
   </div>
   <div class="hint-panel" data-hint-panel="3">
     <p>Ara kontrol: Her olasılığı pozitif hücrede \(x \cdot y = 0\) çıkıyor! Dolayısıyla \(\mathbb{E}(XY) = 0\), \(\mathbb{E}(X) = 0\), \(\mathbb{E}(Y) = 1\) ve \(\operatorname{Cov}(X,Y) = 0\)!</p>
@@ -1753,21 +1753,21 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
         <li>Çarpımın beklenen değeri \(\mathbb{E}(XY)\):
           \[ \mathbb{E}(XY) = (-1)(0)\frac{1}{4} + (0)(2)\frac{1}{2} + (1)(0)\frac{1}{4} = 0 + 0 + 0 = 0. \]
         </li>
-        <li>Kovaryans (Bem. 9.36):
+        <li>Kovaryans (Bem. 9.36 — kovaryans tanımı ve kaydırma formülü: \(\operatorname{Cov}(X,Y) = \mathbb{E}(XY) - \mathbb{E}(X)\mathbb{E}(Y)\)):
           \[ \operatorname{Cov}(X, Y) = \mathbb{E}(XY) - \mathbb{E}(X)\,\mathbb{E}(Y) = 0 - 0 \cdot 1 = \boxed{0.} \]
         </li>
       </ul>
       <p><strong>2. Korelasyonsuzluk vs. Bağımsızlık:</strong></p>
       <ul>
-        <li>\(\operatorname{Cov}(X, Y) = 0\) olduğundan \(X\) ve \(Y\) <strong>unkorreliert (korelasyonsuzdur)</strong> (Def. 9.40).</li>
-        <li>Bağımsızlık kontrolü (Satz 9.43): Örneğin \((x, y) = (0, 0)\) noktasında:
+        <li>\(\operatorname{Cov}(X, Y) = 0\) olduğundan \(X\) ve \(Y\) <strong>unkorreliert (korelasyonsuzdur)</strong> (Def. 9.40 — korelasyonsuzluk (unkorreliert): \(\operatorname{Cov}(X,Y) = 0 \iff \mathbb{E}(XY) = \mathbb{E}(X)\mathbb{E}(Y)\)).</li>
+        <li>Bağımsızlık kontrolü (Satz 9.43 — kesikli bağımsızlık kriteri: tüm \((k,\ell)\) için \(\mathbb{P}(X=x_k, Y=y_\ell) = \mathbb{P}(X=x_k)\mathbb{P}(Y=y_\ell)\)): Örneğin \((x, y) = (0, 0)\) noktasında:
           \[ \mathbb{P}(X = 0,\, Y = 0) = 0 \neq \frac{1}{2} \cdot \frac{1}{2} = \frac{1}{4} = \mathbb{P}(X = 0)\,\mathbb{P}(Y = 0). \]
           Dolayısıyla \(X\) ve \(Y\) <strong>stokastik bağımsız DEĞİLDİR!</strong>
         </li>
       </ul>
       <div class="plaus-box">
         <div class="plaus-title">✓ Plausibilitätsprüfung</div>
-        <p>Aslında \(Y = 2(1 - X^2)\) şeklinde tamamen deterministik (kuadratik!) bir bağ vardır! \(X\) simetrik olduğu için doğrusal ilişki (\(\operatorname{Cov}\)) sıfırlanır ama \(X\)'i bilince \(Y\)'yi %100 kesin bilirsin — Lemma 9.41'in kusursuz bir uygulaması!</p>
+        <p>Aslında \(Y = 2(1 - X^2)\) şeklinde tamamen deterministik (kuadratik!) bir bağ vardır! \(X\) simetrik olduğu için doğrusal ilişki (\(\operatorname{Cov}\)) sıfırlanır ama \(X\)'i bilince \(Y\)'yi %100 kesin bilirsin — Lemma 9.41'in (bağımsızlık \(\implies\) korelasyonsuzluk (\(\operatorname{Cov}(X,Y)=0\)), ancak tersi genel olarak geçerli değildir) kusursuz bir uygulaması!</p>
       </div>
     </div>
   </details>
@@ -1779,8 +1779,8 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
   <ol>
     <li><strong>Bölgeyi (Destek Kümesini) Çiz!</strong> Önce hızlı kontrol: Eğer destek bölgesi eksenlere paralel bir <em>dikdörtgen</em> \([a,b] \times [c,d]\) değilse (örneğin bir üçgen \(0 \le y \le x \le 1\) ise), kenar yoğunluklar pozitifken ortak yoğunluğun \(0\) olduğu noktalar çıkacağı için \(X\) ve \(Y\) <strong>anında bağımlıdır</strong>!</li>
     <li><strong>Sabiti Bul:</strong> \(\iint_{\mathbb{R}^2} f_{X,Y}(x,y)\,dx\,dy = 1\) (Kap. 3 Fubini / Normalbereich teknikleri!).</li>
-    <li><strong>Randdichten (Satz 9.45(i)):</strong> \(f_X(x)\) için \(x\)'i sabit tut, \(y\)'nin <em>o \(x\)'e ait sınırlarında</em> integre et! \(f_Y(y)\) için \(y\)'yi sabit tut, \(x\)'in sınırlarında integre et! (Her ikisinin de integrali \(1\) çıkmalı!)</li>
-    <li><strong>Bağımsızlık (Satz 9.45(ii)):</strong> Tüm \((x,y) \in \mathbb{R}^2\) için \(f_{X,Y}(x,y) = f_X(x) f_Y(y)\) mi kontrol et!</li>
+    <li><strong>Randdichten (Satz 9.45(i) — kenar yoğunluklar: \(f_X(x) = \int_{-\infty}^\infty f_{X,Y}(x,y)\,dy\) ve \(f_Y(y) = \int_{-\infty}^\infty f_{X,Y}(x,y)\,dx\)):</strong> \(f_X(x)\) için \(x\)'i sabit tut, \(y\)'nin <em>o \(x\)'e ait sınırlarında</em> integre et! \(f_Y(y)\) için \(y\)'yi sabit tut, \(x\)'in sınırlarında integre et! (Her ikisinin de integrali \(1\) çıkmalı!)</li>
+    <li><strong>Bağımsızlık (Satz 9.45(ii) — sürekli bağımsızlık kriteri: \(X, Y\text{ bağımsız} \iff f_{X,Y}(x,y) = f_X(x)\,f_Y(y)\)):</strong> Tüm \((x,y) \in \mathbb{R}^2\) için \(f_{X,Y}(x,y) = f_X(x) f_Y(y)\) mi kontrol et!</li>
   </ol>
 </div>
 
@@ -1813,9 +1813,9 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
   <details class="sol-box">
     <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
-      <p><strong>1. Sabit \(c\) (Def. 9.44):</strong></p>
+      <p><strong>1. Sabit \(c\) (Def. 9.44 — ortak yoğunluk \(f_{X,Y}\): \(F_{X,Y}(x,y) = \int_{-\infty}^x\int_{-\infty}^y f_{X,Y}(s,t)\,ds\,dt\) ve \(\iint_{\mathbb{R}^2} f_{X,Y} = 1\)):</strong></p>
       \[ 1 = \int_0^1 \left(\int_0^x c\,x\,dy\right) dx = c \int_0^1 x \cdot [y]_0^x\,dx = c \int_0^1 x^2\,dx = c \left[\frac{x^3}{3}\right]_0^1 = \frac{c}{3} \implies \boxed{c = 3.} \]
-      <p><strong>2. Randdichten \(f_X(x)\) ve \(f_Y(y)\) (Satz 9.45(i)):</strong></p>
+      <p><strong>2. Randdichten \(f_X(x)\) ve \(f_Y(y)\) (Satz 9.45(i) — kenar yoğunluklar: \(f_X(x) = \int_{-\infty}^\infty f_{X,Y}(x,y)\,dy\) ve \(f_Y(y) = \int_{-\infty}^\infty f_{X,Y}(x,y)\,dx\)):</strong></p>
       <ul>
         <li><strong>\(f_X(x)\):</strong> \(x \notin [0,1]\) için \(f_X(x) = 0\). \(x \in [0,1]\) sabitken \(y\) yalnızca \([0, x]\) aralığında sıfırdan farklıdır:
           \[ f_X(x) = \int_0^x 3x\,dy = 3x \cdot [y]_0^x = \boxed{3x^2 \quad (x \in [0, 1]), \quad 0 \text{ aksi hâlde.}} \]
@@ -1825,8 +1825,8 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
         </li>
       </ul>
       <p><strong>3. Bağımsızlık Kontrolü ve \(\mathbb{E}(XY)\):</strong></p>
-      <p>Örneğin \((x, y) = (\frac{1}{4}, \frac{1}{2})\) noktasında \(y > x\) olduğu için \(f_{X,Y}(\frac{1}{4}, \frac{1}{2}) = 0\), ama \(f_X(\frac{1}{4})\,f_Y(\frac{1}{2}) = 3\left(\frac{1}{16}\right) \cdot \frac{3}{2}\left(\frac{3}{4}\right) = \frac{27}{128} \neq 0\)! Satz 9.45(ii) uyarınca \(X\) ve \(Y\) <strong>bağımsız DEĞİLDİR!</strong></p>
-      <p>Bem. 9.46 ile \(\mathbb{E}(XY)\):</p>
+      <p>Örneğin \((x, y) = (\frac{1}{4}, \frac{1}{2})\) noktasında \(y > x\) olduğu için \(f_{X,Y}(\frac{1}{4}, \frac{1}{2}) = 0\), ama \(f_X(\frac{1}{4})\,f_Y(\frac{1}{2}) = 3\left(\frac{1}{16}\right) \cdot \frac{3}{2}\left(\frac{3}{4}\right) = \frac{27}{128} \neq 0\)! Satz 9.45(ii) (sürekli bağımsızlık kriteri: \(X, Y\text{ bağımsız} \iff f_{X,Y}(x,y) = f_X(x)\,f_Y(y)\)) uyarınca \(X\) ve \(Y\) <strong>bağımsız DEĞİLDİR!</strong></p>
+      <p>Bem. 9.46 (bağımsız yoğunluklu \(X,Y\) için \(f_{X,Y}=f_X f_Y\) daima vardır; bağımlıysa ortak yoğunluk olmayabilir (ör. \(Y=X\))) ile \(\mathbb{E}(XY)\):</p>
       \[
         \begin{aligned}
           \mathbb{E}(XY) &= \int_0^1 \int_0^x x y \cdot (3x)\,dy\,dx = 3 \int_0^1 x^2 \left[\frac{y^2}{2}\right]_0^x dx \\
@@ -1860,21 +1860,21 @@ window.SECTIONS['sec-hm3-k9-momente'] = String.raw`
   </div>
 
   <div class="mini-quiz" data-ans="1">
-    <div class="mq-q">2. \(\mathbb{E}(X) = 10\) ve \(\operatorname{Var}(X) = 4\) (yani \(\sigma = 2\)) olan keyfi bir \(X\) için Çebişev eşitsizliği \(\mathbb{P}(|X - 10| \ge \lambda) \le \frac{4}{\lambda^2}\) aşağıdaki hangi \(\lambda\) değerinde <strong>anlamlı (önemsiz olmayan, \(< 1\))</strong> bir üst sınır verir? (Bem. 9.38)</div>
+    <div class="mq-q">2. \(\mathbb{E}(X) = 10\) ve \(\operatorname{Var}(X) = 4\) (yani \(\sigma = 2\)) olan keyfi bir \(X\) için Çebişev eşitsizliği \(\mathbb{P}(|X - 10| \ge \lambda) \le \frac{4}{\lambda^2}\) aşağıdaki hangi \(\lambda\) değerinde <strong>anlamlı (önemsiz olmayan, \(< 1\))</strong> bir üst sınır verir? (Bem. 9.38: λ > σ Koşulu)</div>
     <button type="button" class="mq-opt" data-idx="0">A) \(\lambda = 1\)</button>
     <button type="button" class="mq-opt" data-idx="1">B) \(\lambda = 4\)</button>
     <button type="button" class="mq-opt" data-idx="2">C) \(\lambda = 2\)</button>
     <button type="button" class="mq-opt" data-idx="3">D) \(\lambda = \sqrt{2}\)</button>
-    <div class="mq-fb" data-fb-correct="✓ Tam doğru! Anlamlı sınır için λ >σ = 2 gerekir; λ = 4 için σ²/λ² = 4/16 = 1/4 = 0,25 < 1 elde edilir!" data-fb-wrong="✗ Bemerkung 9.38'e bak: λ ≤ σ = 2 için σ²/λ² ≥ 1 çıkar ve P(A) ≤ 1 her olay için daima doğru olduğundan bilgi vermez! λ > 2 yani λ = 4 seçilmelidir (4/16 = 1/4)."></div>
+    <div class="mq-fb" data-fb-correct="✓ Tam doğru! Anlamlı sınır için λ >σ = 2 gerekir; λ = 4 için σ²/λ² = 4/16 = 1/4 = 0,25 < 1 elde edilir!" data-fb-wrong="✗ Bemerkung 9.38'e (Çebişev sınırı σ²/λ² ancak λ > σ iken 1'den küçük ve anlamlı bilgi verir) bak: λ ≤ σ = 2 için σ²/λ² ≥ 1 çıkar ve P(A) ≤ 1 her olay için daima doğru olduğundan bilgi vermez! λ > 2 yani λ = 4 seçilmelidir (4/16 = 1/4)."></div>
   </div>
 
   <div class="mini-quiz" data-ans="0">
-    <div class="mq-q">3. Bsp. 9.48'deki korelasyonlu 2B Normal dağılımda \(\rho = 0{,}6\) seçilirse, kenar yoğunluklar \(f_X, f_Y\) ve bağımsızlık hakkında ne söylenebilir?</div>
+    <div class="mq-q">3. Bsp. 9.48'deki (2B Normal (ρ)) korelasyonlu 2B Normal dağılımda \(\rho = 0{,}6\) seçilirse, kenar yoğunluklar \(f_X, f_Y\) ve bağımsızlık hakkında ne söylenebilir?</div>
     <button type="button" class="mq-opt" data-idx="0">A) \(X \sim \mathcal{N}(0, 1)\) ve \(Y \sim \mathcal{N}(0, 1)\) olur, ancak \(X\) ve \(Y\) bağımsız DEĞİLDİR.</button>
     <button type="button" class="mq-opt" data-idx="1">B) \(X, Y \sim \mathcal{N}(0, 1 - \rho^2)\) olur ve bağımsızdırlar.</button>
     <button type="button" class="mq-opt" data-idx="2">C) Her ikisi de \(\mathcal{N}(0, 1)\) olduğundan \(f_{X,Y} = f_X f_Y\) otomatik sağlanır.</button>
     <button type="button" class="mq-opt" data-idx="3">D) \(X\) ve \(Y\) bağımsızdır ancak korelasyonludur.</button>
-    <div class="mq-fb" data-fb-correct="✓ Harika! Tam kareye tamamlama her 0 ≤ ρ < 1 için f_X, f_Y ~ N(0,1) verir; fakat f_{X,Y}(0,0) = 1/(2π√(1−ρ²)) ≠ 1/(2π) olduğundan yalnızca ρ = 0 iken bağımsızdırlar!" data-fb-wrong="✗ Dikkat! Bsp. 9.48'de her 0 ≤ ρ < 1 için kenar yoğunluklar tam olarak N(0,1) çıkar; ancak ortak yoğunluk f_X·f_Y çarpımına yalnızca ρ = 0 için eşittir — yani ρ = 0,6'da bağımlıdırlar!"></div>
+    <div class="mq-fb" data-fb-correct="✓ Harika! Tam kareye tamamlama her 0 ≤ ρ < 1 için f_X, f_Y ~ N(0,1) verir; fakat f_{X,Y}(0,0) = 1/(2π√(1−ρ²)) ≠ 1/(2π) olduğundan yalnızca ρ = 0 iken bağımsızdırlar!" data-fb-wrong="✗ Dikkat! Bsp. 9.48'de (korelasyonlu 2B normal dağılım: kenarları N(0,1), Cov(X,Y) = ρ, bağımsızlık ⇔ ρ = 0) her 0 ≤ ρ < 1 için kenar yoğunluklar tam olarak N(0,1) çıkar; ancak ortak yoğunluk f_X·f_Y çarpımına yalnızca ρ = 0 için eşittir — yani ρ = 0,6'da bağımlıdırlar!"></div>
   </div>
 </div>
 

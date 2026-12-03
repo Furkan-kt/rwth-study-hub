@@ -20,9 +20,9 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
 <div class="sub-jump" aria-label="Kapitel 1.1 hızlı atlama çubuğu">
   <a href="#k1-abbr">Kısaltmalar</a>
   <a href="#k1-def11">Def. 1.1 &amp; Totale Diff.</a>
-  <a href="#k1-satz12">Satz 1.2 &amp; Bsp. 1.3–1.4</a>
+  <a href="#k1-satz12">Satz 1.2 (Zincir Kuralı) &amp; Bsp. 1.3–1.4 (\(\nabla r\))</a>
   <a href="#k1-coulomb">Def. 1.5–1.8 Coulomb</a>
-  <a href="#k1-satz110">Def. 1.9 &amp; Satz 1.10</a>
+  <a href="#k1-satz110">Def. 1.9 &amp; Satz 1.10 (Radyal Potansiyel)</a>
   <a href="#k1-st1">Soru Tipi 1–2</a>
   <a href="#k1-mq1">Mini Quiz</a>
 </div>
@@ -224,16 +224,16 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
       <p>İç fonksiyon \(\gamma : [a,b] \to \mathbb{R}^n\) (\(1\) girdili, \(n\) çıktılı) olduğundan Jacobi matrisi \(n \times 1\) sütun vektörü olan hız vektörüdür:</p>
       \[ D\gamma(t) = \dot{\gamma}(t) = \begin{pmatrix} \dot{\gamma}_1(t) \\ \vdots \\ \dot{\gamma}_n(t) \end{pmatrix} \in \mathbb{R}^{n \times 1} \]
       <p>Dış fonksiyon \(h : U \subset \mathbb{R}^n \to \mathbb{R}\) (\(n\) girdili, \(1\) çıktılı) olduğundan Jacobi matrisi \(1 \times n\) satır vektörüdür: \(Dh(\mathbf{y}) = (\nabla h(\mathbf{y}))^T = \left(\frac{\partial h}{\partial y_1}, \dots, \frac{\partial h}{\partial y_n}\right)\).</p>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Satz 1.2'deki matris çarpımı \(Dh(\gamma(t))\,D\gamma(t)\)'nin uyumlu olduğunu (\(1\times n\) ile \(n\times 1\) çarpılınca \(1\times 1\) tek bir sayı çıkar!) görmek için her iki matrisin boyutunu açıkça yazdık.</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Satz 1.2'deki (çok değişkenli zincir kuralı: \(D(f \circ \mathbf{g})(\mathbf{x}) = Df(\mathbf{g}(\mathbf{x}))\,D\mathbf{g}(\mathbf{x})\)) matris çarpımı \(Dh(\gamma(t))\,D\gamma(t)\)'nin uyumlu olduğunu (\(1\times n\) ile \(n\times 1\) çarpılınca \(1\times 1\) tek bir sayı çıkar!) görmek için her iki matrisin boyutunu açıkça yazdık.</div>
     </div>
     <div class="step-item" data-step-title="Adım 2: Matris Çarpımını İç Çarpım Olarak Aç">
-      <p>Satz 1.2'yi uygulayıp satır vektörü ile sütun vektörünü bileşen bileşen çarpalım:</p>
+      <p>Satz 1.2'yi (çok değişkenli zincir kuralı: \(D(f \circ \mathbf{g})(\mathbf{x}) = Df(\mathbf{g}(\mathbf{x}))\,D\mathbf{g}(\mathbf{x})\)) uygulayıp satır vektörü ile sütun vektörünü bileşen bileşen çarpalım:</p>
       \[ \frac{d}{dt}h(\gamma(t)) = Dh(\gamma(t))\,D\gamma(t) = \sum_{j=1}^n \frac{\partial h}{\partial y_j}(\gamma(t))\,\dot{\gamma}_j(t) \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İki vektörün aynı sıradaki bileşenlerini çarpıp toplamak, Öklid uzayındaki standart iç çarpımın (<span class="de-term" data-tr="İç çarpım (nokta çarpım): a · b = a₁b₁ + ... + aₙbₙ şeklinde tanımlanan skaler çarpım.">Skalarprodukt</span>) tam tanımıdır.</div>
     </div>
     <div class="step-item" data-step-title="Adım 3: Kapalı Vektör Formülünü Paketle">
       \[ \boxed{\frac{d}{dt}h(\gamma(t)) = \nabla h(\gamma(t)) \cdot \dot{\gamma}(t)} \qquad (\text{Skalarprodukt}) \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Bu formül tüm Vektör Analizi boyunca (Bem. 1.7'de potansiyel enerjinin azalışı, Satz 2.11'de 1. Temel Teorem ispatı!) en sık kullanacağımız temel köprüdür.</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Bu formül tüm Vektör Analizi boyunca (Bem. 1.7'de — fiziksel potansiyel işaret konvansiyonu: \(\mathbf{E} = -\nabla\phi\) — potansiyel enerjinin azalışı, Satz 2.11'de — eğri integralleri için 1. Temel Teorem: \(\mathbf{F}\text{ konservatif} \iff \mathbf{F} = \nabla h\) ve \(\int_\gamma \nabla h\cdot d\mathbf{x} = h(\gamma(b)) - h(\gamma(a))\) — 1. Temel Teorem ispatı!) en sık kullanacağımız temel köprüdür.</div>
     </div>
   </div>
 
@@ -299,7 +299,7 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
 
   <div class="callout">
     <div class="callout-title">Bemerkung 1.7 (Skript S. 3) — Fiziksel Potansiyellerde Eksi İşareti Konvansiyonu</div>
-    <p>Fizikte elektrostatik veya kütleçekim potansiyeli \(\phi\) ile çalışırken geleneksel olarak işaret ters seçilir: \(\mathbf{E} = -\nabla \phi\) (<span class="de-term" data-tr="Potansiyel alanı: fiziksel gelenekte E = −∇ϕ olarak tanımlanan kuvvet/alan vektörü.">Potentialfeld</span>). <strong>Neden?</strong> Alan çizgileri (<span class="de-term" data-tr="Alan çizgileri: her noktada vektör alanına teğet olan eğriler.">Feldlinien</span>) boyunca hareket eden bir parçacığın hız vektörü \(\dot{\gamma}(t)\), alan vektörü \(\mathbf{E}(\gamma(t))\) ile aynı yönlüdür (yani \(\mathbf{E}(\gamma(t))\cdot\dot{\gamma}(t) > 0\)). Beispiel 1.3'teki zincir kuralını \(\phi\)'ye uygularsak:</p>
+    <p>Fizikte elektrostatik veya kütleçekim potansiyeli \(\phi\) ile çalışırken geleneksel olarak işaret ters seçilir: \(\mathbf{E} = -\nabla \phi\) (<span class="de-term" data-tr="Potansiyel alanı: fiziksel gelenekte E = −∇ϕ olarak tanımlanan kuvvet/alan vektörü.">Potentialfeld</span>). <strong>Neden?</strong> Alan çizgileri (<span class="de-term" data-tr="Alan çizgileri: her noktada vektör alanına teğet olan eğriler.">Feldlinien</span>) boyunca hareket eden bir parçacığın hız vektörü \(\dot{\gamma}(t)\), alan vektörü \(\mathbf{E}(\gamma(t))\) ile aynı yönlüdür (yani \(\mathbf{E}(\gamma(t))\cdot\dot{\gamma}(t) > 0\)). Beispiel 1.3'teki (eğri boyunca türev: \(\frac{d}{dt}h(\gamma(t)) = \nabla h(\gamma(t)) \cdot \dot{\gamma}(t)\)) zincir kuralını \(\phi\)'ye uygularsak:</p>
     \[ \frac{d}{dt}\phi(\gamma(t)) = \nabla\phi(\gamma(t)) \cdot \dot{\gamma}(t) = -\mathbf{E}(\gamma(t)) \cdot \dot{\gamma}(t) < 0 \]
     <p>Bu negatif türev, alan yönünde serbest bırakılan bir parçacığın <strong>potansiyel enerjisinin daima azaldığını</strong> (yokuş aşağı aktığını) gösterir! Matematikte bir alanın Gradientenfeld olup olmadığını incelerken işaret önemsizdir; çünkü \(\mathbf{E} = -\nabla\phi = \nabla(-\phi)\) olduğundan \(\varphi := -\phi\) yine bir skaler potansiyeldir.</p>
   </div>
@@ -325,13 +325,13 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
       \[ g'(r) = \frac{d}{dr}\left(\frac{Q}{4\pi r}\right) = \frac{Q}{4\pi}\cdot\left(-\frac{1}{r^2}\right) = -\frac{Q}{4\pi r^2} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Her bileşene tek tek \(\sqrt{x_1^2+x_2^2+x_3^2}\) üzerinden uzun bölüm türevi almak yerine, \(u\)'yu \(r\)'nin fonksiyonu olarak yazdık.</div>
     </div>
-    <div class="step-item" data-step-title="Adım 2: Satz 1.2 (Zincir Kuralı) ve Bsp. 1.4'ü Birleştir">
+    <div class="step-item" data-step-title="Adım 2: Satz 1.2 (Zincir Kuralı) ve Bsp. 1.4'ü (Öklid normu gradienti: ∇r = x/r = êᵣ) Birleştir">
       <p>Her \(j \in \{1, 2, 3\}\) için \(\frac{\partial u}{\partial x_j} = g'(r)\,\frac{\partial r}{\partial x_j}\), yani vektör biçiminde \(\nabla u(\mathbf{x}) = g'(r)\,\nabla r\). Beispiel 1.4'ten \(\nabla r = \hat{\mathbf{e}}_r\) olduğunu biliyoruz:</p>
       \[ \nabla u(\mathbf{x}) = -\frac{Q}{4\pi r^2}\,\hat{\mathbf{e}}_r \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(Q > 0\) iken orijine yaklaştıkça potansiyel \(u = \frac{Q}{4\pi r}\) büyür; bu yüzden en dik artış yönü olan \(\nabla u\) eksi işaretiyle <strong>orijine doğru</strong> (\(-\hat{\mathbf{e}}_r\)) bakar!</div>
     </div>
     <div class="step-item" data-step-title="Adım 3: Fiziksel Elektrik Alanı E = −∇u">
-      <p>Bemerkung 1.7'deki fiziksel işaret konvansiyonuyla \(\mathbf{E}(\mathbf{x}) = -\nabla u(\mathbf{x})\) tanımlarsak iki eksi birbirini artı yapar:</p>
+      <p>Bemerkung 1.7'deki (fiziksel potansiyel işaret konvansiyonu: \(\mathbf{E} = -\nabla\phi\)) fiziksel işaret konvansiyonuyla \(\mathbf{E}(\mathbf{x}) = -\nabla u(\mathbf{x})\) tanımlarsak iki eksi birbirini artı yapar:</p>
       \[ \boxed{\mathbf{E}(\mathbf{x}) = -\nabla u(\mathbf{x}) = \frac{Q}{4\pi r^2}\,\hat{\mathbf{e}}_r = \frac{Q}{4\pi r^3}\,\mathbf{x}} \]
       <p>Bu ifade (uygun birimlerde, \(\varepsilon_0 = 1\)) orijindeki bir \(Q\) nokta yükünün (<span class="de-term" data-tr="Nokta yük: uzayda tek bir noktada (burada orijinde) yoğunlaşmış ideal elektrik yükü.">Punktladung</span>) oluşturduğu <strong>elektrik alanıdır</strong>: \(Q > 0\) için oklar merkezden dışarı iter, şiddeti uzaklığın karesiyle ters orantılı (\(1/r^2\)) azalır.</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(\hat{\mathbf{e}}_r = \mathbf{x}/r\) yerine konduğunda paydadaki kuvvetin \(r^2\)'den \(r^3\)'e çıktığına özellikle dikkat et — bu sınavların klasik ayrıntısıdır!</div>
@@ -389,7 +389,7 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
       <text x="386" y="184" font-size="11.5" fill="var(--text)"> Şiddet ~ 1/r² hızla azalır</text>
       <text x="386" y="206" font-size="11.5" fill="var(--accent-red)" font-weight="700">• Kırmızı ok: ∇u = −E (içe)</text>
     </svg>
-    <div class="diagram-caption">Orijindeki \(+Q\) nokta yükünün kesit görünümü: Eşpotansiyel çemberlere dik, \(1/r^2\) ile zayıflayan radyal elektrik alanı \(\mathbf{E} = -\nabla u\) (Bsp. 1.8).</div>
+    <div class="diagram-caption">Orijindeki \(+Q\) nokta yükünün kesit görünümü: Eşpotansiyel çemberlere dik, \(1/r^2\) ile zayıflayan radyal elektrik alanı \(\mathbf{E} = -\nabla u\) (Bsp. 1.8: Coulomb potansiyeli \(u(\mathbf{x}) = \frac{Q}{4\pi r}\) ve alanı \(\mathbf{E} = -\nabla u = \frac{Q}{4\pi r^2}\hat{\mathbf{e}}_r\)).</div>
   </div>
 </div>
 
@@ -435,7 +435,7 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
     <div class="step-item" data-step-title="Adım 1: İlkel Fonksiyonun Varlığı ve Kısmi Türevi">
       <p>\(f\), \((0, \infty)\) üzerinde sürekli olduğu için Analiz'in Temel Teoremi gereği türevi \(\phi'(r) = f(r)\) olan türevlenebilir bir \(\phi(r) = \int f(r)\,dr + \operatorname{const.}\) ilkel fonksiyonu daima vardır. Şimdi \(\varphi(\mathbf{x}) := \phi(r(\mathbf{x}))\) için \(j\)-inci kısmi türevi Satz 1.2 (zincir kuralı) ile alalım:</p>
       \[ \frac{\partial \varphi}{\partial x_j}(\mathbf{x}) = \phi'(r)\,\frac{\partial r}{\partial x_j} = f(r)\,\frac{x_j}{r} \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Beispiel 1.4'te kanıtladığımız \(\frac{\partial r}{\partial x_j} = \frac{x_j}{r}\) sonucunu yerine koyarak \(j\)-inci bileşeni açıkça yazdık.</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Beispiel 1.4'te (Öklid normu gradienti: \(\nabla r = \frac{\mathbf{x}}{r} = \hat{\mathbf{e}}_r\)) kanıtladığımız \(\frac{\partial r}{\partial x_j} = \frac{x_j}{r}\) sonucunu yerine koyarak \(j\)-inci bileşeni açıkça yazdık.</div>
     </div>
     <div class="step-item" data-step-title="Adım 2: Gradient Vektörünü Toparla">
       <p>Tüm \(j = 1, \dots, n\) bileşenlerini sütun vektörü olarak birleştirdiğimizde:</p>
@@ -461,7 +461,7 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
     <li><strong>Kısmi türevleri tek tek hesapla:</strong> \(\frac{\partial h}{\partial x}\), \(\frac{\partial h}{\partial y}\), \(\frac{\partial h}{\partial z}\) (diğer değişkenleri sabit tut).</li>
     <li><strong>Biçime dikkat et:</strong> \(Dh\) istenirse satır vektörü \((h_x, h_y, h_z)\), \(\nabla h\) istenirse sütun vektörü \((h_x, h_y, h_z)^T\) yaz.</li>
     <li><strong>Hız vektörünü bul:</strong> \(\dot{\gamma}(t) = (\dot{\gamma}_1(t), \dot{\gamma}_2(t), \dot{\gamma}_3(t))^T\).</li>
-    <li><strong>Beispiel 1.3'ü uygula:</strong> \(\nabla h\)'de \((x,y,z)\) yerine \(\gamma(t)\) koordinatlarını yaz ve \(\dot{\gamma}(t)\) ile iç çarpım (nokta çarpım) al: \(\frac{d}{dt}h(\gamma(t)) = \nabla h(\gamma(t))\cdot \dot{\gamma}(t)\).</li>
+    <li><strong>Beispiel 1.3'ü (eğri boyunca türev: \(\frac{d}{dt}h(\gamma(t)) = \nabla h(\gamma(t)) \cdot \dot{\gamma}(t)\)) uygula:</strong> \(\nabla h\)'de \((x,y,z)\) yerine \(\gamma(t)\) koordinatlarını yaz ve \(\dot{\gamma}(t)\) ile iç çarpım (nokta çarpım) al: \(\frac{d}{dt}h(\gamma(t)) = \nabla h(\gamma(t))\cdot \dot{\gamma}(t)\).</li>
     <li><strong>Elle sağlama (Plausibilitätsprüfung):</strong> Küçük fonksiyonlarda \(\gamma(t)\)'yi doğrudan \(h\) içine koyup tek değişkenli türev alarak aynı sayıyı bulduğunu doğrula!</li>
   </ol>
 </div>
@@ -474,7 +474,7 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
   <p>\(h(x,y,z) = x^2 y + \sin(yz)\) skaler fonksiyonu ve \(\gamma(t) = \bigl(t,\; t^2,\; \pi t\bigr)^T\) eğrisi veriliyor.</p>
   <ol>
     <li>\(h\)'nin Jacobi matrisi \(Dh(x,y,z)\)'yi ve gradienti \(\nabla h(x,y,z)\)'yi hesaplayınız.</li>
-    <li>Satz 1.2 / Beispiel 1.3'ü kullanarak \(t = 1\) anındaki \(\left.\frac{d}{dt}h(\gamma(t))\right|_{t=1}\) değişim hızını bulunuz.</li>
+    <li>Satz 1.2 (çok değişkenli zincir kuralı: \(D(f \circ \mathbf{g})(\mathbf{x}) = Df(\mathbf{g}(\mathbf{x}))\,D\mathbf{g}(\mathbf{x})\)) / Beispiel 1.3'ü (eğri boyunca türev: \(\frac{d}{dt}h(\gamma(t)) = \nabla h(\gamma(t)) \cdot \dot{\gamma}(t)\)) kullanarak \(t = 1\) anındaki \(\left.\frac{d}{dt}h(\gamma(t))\right|_{t=1}\) değişim hızını bulunuz.</li>
   </ol>
   <div class="hint-row">
     <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
@@ -485,7 +485,7 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
     <p>Önce \(x, y, z\) değişkenlerine göre 3 kısmi türevi ayrı ayrı al. \(\sin(yz)\) teriminin \(y\)'ye göre türevinde zincir kuralından \(z\cos(yz)\), \(z\)'ye göre türevinde ise \(y\cos(yz)\) çıkar!</p>
   </div>
   <div class="hint-panel" data-hint-panel="2">
-    <p>Beispiel 1.3 formülü: \(\left.\frac{d}{dt}h(\gamma(t))\right|_{t=1} = \nabla h(\gamma(1)) \cdot \dot{\gamma}(1)\). Önce \(\gamma(1)\) noktasını ve \(\dot{\gamma}(1)\) hız vektörünü sayısal olarak hesapla — fonksiyonu genel \(t\)'de açmak zorunda değilsin!</p>
+    <p>Beispiel 1.3 (Eğri Boyunca Türev) formülü: \(\left.\frac{d}{dt}h(\gamma(t))\right|_{t=1} = \nabla h(\gamma(1)) \cdot \dot{\gamma}(1)\). Önce \(\gamma(1)\) noktasını ve \(\dot{\gamma}(1)\) hız vektörünü sayısal olarak hesapla — fonksiyonu genel \(t\)'de açmak zorunda değilsin!</p>
   </div>
   <div class="hint-panel" data-hint-panel="3">
     <p>Ara kontrol: \(\gamma(1) = (1, 1, \pi)^T\), \(\dot{\gamma}(1) = (1, 2, \pi)^T\) ve \(\cos(\pi) = -1\) olduğundan \(\nabla h(1,1,\pi) = (2,\; 1-\pi,\; -1)^T\) çıkmalıdır!</p>
@@ -508,7 +508,7 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
         <li>\(\gamma(1)\)'de gradient (\(\cos(1\cdot\pi) = \cos(\pi) = -1\)):
           \[ \nabla h(1, 1, \pi) = \begin{pmatrix} 2(1)(1) \\ 1^2 + \pi\cos(\pi) \\ 1\cdot\cos(\pi) \end{pmatrix} = \begin{pmatrix} 2 \\ 1 - \pi \\ -1 \end{pmatrix} \]
         </li>
-        <li>İç çarpım (Bsp. 1.3):
+        <li>İç çarpım (Bsp. 1.3 — eğri boyunca türev: \(\frac{d}{dt}h(\gamma(t)) = \nabla h(\gamma(t)) \cdot \dot{\gamma}(t)\)):
           \[ \left.\frac{d}{dt}h(\gamma(t))\right|_{t=1} = \begin{pmatrix} 2 \\ 1-\pi \\ -1 \end{pmatrix} \cdot \begin{pmatrix} 1 \\ 2 \\ \pi \end{pmatrix} = 2\cdot 1 + (1-\pi)\cdot 2 + (-1)\cdot\pi = 2 + 2 - 2\pi - \pi = \boxed{4 - 3\pi} \]
         </li>
       </ul>
@@ -521,11 +521,11 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
 </div>
 
 <div class="rezept-box" id="k1-st2">
-  <div class="rezept-title">Soru Tipi 2: Radyal Simetrik Alanın Skaler Potansiyelini Satz 1.10 ile Bulma — Çözüm Tarifi (Rezept)</div>
+  <div class="rezept-title">Soru Tipi 2: Radyal Simetrik Alanın Skaler Potansiyelini Satz 1.10 (radyal simetrik alan potansiyeli: \(\mathbf{F}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r \implies \varphi(\mathbf{x}) = \int f(r)\,dr + C\)) ile Bulma — Çözüm Tarifi (Rezept)</div>
   <p><strong>Sınavda nereden tanırsın?</strong> \(\mathbf{F}(\mathbf{x}) = g(r)\,\mathbf{x}\) veya \(\mathbf{F}(\mathbf{x}) = f(r)\,\hat{\mathbf{e}}_r\) (burada \(r = |\mathbf{x}|\), \(\mathbf{x} \in \mathbb{R}^n \setminus \{\mathbf{0}\}\)) verilip skaler potansiyel \(\varphi(\mathbf{x})\) istenir.</p>
   <ol>
     <li><strong>Standart forma çevir:</strong> Eğer formülde \(\mathbf{x}\) varsa mutlaka \(\mathbf{x} = r\,\hat{\mathbf{e}}_r\) yazarak \(\mathbf{F}(\mathbf{x}) = f(r)\,\hat{\mathbf{e}}_r\) biçimine getir (bu adım \(r\) çarpanını unutma tuzağını %100 engeller!).</li>
-    <li><strong>Sürekliliği not et:</strong> \(f(r)\) fonksiyonu \((0, \infty)\) üzerinde sürekli olduğundan Satz 1.10 uygulanabilir.</li>
+    <li><strong>Sürekliliği not et:</strong> \(f(r)\) fonksiyonu \((0, \infty)\) üzerinde sürekli olduğundan Satz 1.10 (radyal simetrik alan potansiyeli: \(\mathbf{F}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r \implies \varphi(\mathbf{x}) = \int f(r)\,dr + C\)) uygulanabilir.</li>
     <li><strong>1D integral al:</strong> \(\phi(r) = \int f(r)\,dr + C\) hesapla ve \(\varphi(\mathbf{x}) = \phi(|\mathbf{x}|)\) yaz.</li>
     <li><strong>Fiziksel işaret kontrolü:</strong> Soruda \(\mathbf{F} = +\nabla\varphi\) mi yoksa fiziksel \(\mathbf{E} = -\nabla u\) mi istendiğini kontrol et!</li>
     <li><strong>Sağlama:</strong> \(\nabla \varphi(\mathbf{x}) = \phi'(r)\hat{\mathbf{e}}_r\) hesabını yapıp başlangıçtaki \(\mathbf{F}(\mathbf{x})\)'i geri aldığını doğrula.</li>
@@ -534,13 +534,13 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
 
 <div class="practice-card" id="k1-p2">
   <div class="practice-head">
-    <div class="practice-title">Sana Özel Özgün Alıştırma 2 (Soru Tipi 2 — Satz 1.10 &amp; r-Çarpanı Tuzağı)</div>
+    <div class="practice-title">Sana Özel Özgün Alıştırma 2 (Soru Tipi 2 — Satz 1.10 — radyal simetrik alan potansiyeli: \(\mathbf{F}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r \implies \varphi(\mathbf{x}) = \int f(r)\,dr + C\) &amp; r-Çarpanı Tuzağı)</div>
     <span class="badge purple">1'e 1 Pratik</span>
   </div>
   <p>\(\mathbb{R}^3 \setminus \{\mathbf{0}\}\) uzayında \(r = |\mathbf{x}|\) olmak üzere \(\mathbf{F}(\mathbf{x}) = \frac{3}{r^4}\,\mathbf{x}\) vektör alanı veriliyor.</p>
   <ol>
     <li>Bu alanın radyal simetrik olduğunu gösterip \(f(r)\hat{\mathbf{e}}_r\) biçiminde yazınız.</li>
-    <li>Satz 1.10 yardımıyla \(\mathbf{F} = \nabla \varphi\) sağlayan tüm skaler potansiyelleri \(\varphi(\mathbf{x})\) bulunuz ve \(\nabla\varphi = \mathbf{F}\) sağlamasını yapınız.</li>
+    <li>Satz 1.10 (radyal simetrik alan potansiyeli: \(\mathbf{F}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r \implies \varphi(\mathbf{x}) = \int f(r)\,dr + C\)) yardımıyla \(\mathbf{F} = \nabla \varphi\) sağlayan tüm skaler potansiyelleri \(\varphi(\mathbf{x})\) bulunuz ve \(\nabla\varphi = \mathbf{F}\) sağlamasını yapınız.</li>
   </ol>
   <div class="hint-row">
     <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
@@ -551,7 +551,7 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
     <p>Dikkat: Verilen ifadede \(\hat{\mathbf{e}}_r\) değil \(\mathbf{x}\) var! Önce \(\mathbf{x} = r\hat{\mathbf{e}}_r\) yazarak paydadaki \(r^4\) ile sadeleştir.</p>
   </div>
   <div class="hint-panel" data-hint-panel="2">
-    <p>\(f(r) = 3r^{-3}\) elde ettikten sonra Satz 1.10 gereği \(\phi(r) = \int 3r^{-3}\,dr + C\) integralini üs kuralı \(\int r^p\,dr = \frac{r^{p+1}}{p+1}\) (\(p \neq -1\)) ile hesapla.</p>
+    <p>\(f(r) = 3r^{-3}\) elde ettikten sonra Satz 1.10 (radyal simetrik alan potansiyeli: \(\mathbf{F}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r \implies \varphi(\mathbf{x}) = \int f(r)\,dr + C\)) gereği \(\phi(r) = \int 3r^{-3}\,dr + C\) integralini üs kuralı \(\int r^p\,dr = \frac{r^{p+1}}{p+1}\) (\(p \neq -1\)) ile hesapla.</p>
   </div>
   <div class="hint-panel" data-hint-panel="3">
     <p>Ara kontrol: \(p = -3\) için \(p + 1 = -2\) olur; yani katsayı \(-\frac{3}{2}\) ve paydada \(r^2 = |\mathbf{x}|^2 = x_1^2 + x_2^2 + x_3^2\) kalmalıdır!</p>
@@ -563,7 +563,7 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
       <p>\(\hat{\mathbf{e}}_r = \frac{\mathbf{x}}{r}\) tanımından \(\mathbf{x} = r\hat{\mathbf{e}}_r\) yazılır. Bunu \(\mathbf{F}(\mathbf{x})\)'te yerine koyalım:</p>
       \[ \mathbf{F}(\mathbf{x}) = \frac{3}{r^4}\cdot(r\hat{\mathbf{e}}_r) = \frac{3}{r^3}\,\hat{\mathbf{e}}_r = \underbrace{3r^{-3}}_{f(r)}\,\hat{\mathbf{e}}_r \]
       <p>Katsayı \(f(r) = 3r^{-3}\) yalnızca \(r\)'ye bağlı ve \((0, \infty)\) üzerinde sürekli olduğu için \(\mathbf{F}\) radyal simetriktir.</p>
-      <p><strong>2. Skaler Potansiyel Hesabı (Satz 1.10):</strong></p>
+      <p><strong>2. Skaler Potansiyel Hesabı (Satz 1.10 — radyal simetrik alan potansiyeli: \(\mathbf{F}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r \implies \varphi(\mathbf{x}) = \int f(r)\,dr + C\)):</strong></p>
       \[ \phi(r) = \int 3r^{-3}\,dr + C = 3 \cdot \frac{r^{-3+1}}{-3+1} + C = 3 \cdot \frac{r^{-2}}{-2} + C = -\frac{3}{2r^2} + C \]
       <p>Dolayısıyla \(\mathbf{x} = (x_1, x_2, x_3)^T \in \mathbb{R}^3 \setminus \{\mathbf{0}\}\) için tüm skaler potansiyeller:</p>
       \[ \boxed{\varphi(\mathbf{x}) = -\frac{3}{2|\mathbf{x}|^2} + C = -\frac{3}{2(x_1^2 + x_2^2 + x_3^2)} + C, \qquad C \in \mathbb{R}} \]
@@ -594,12 +594,12 @@ window.SECTIONS['sec-hm3-k1-grad'] = String.raw`
   </div>
 
   <div class="mini-quiz" data-ans="1">
-    <div class="mq-q"><strong>Soru 2:</strong> \(\mathbb{R}^3 \setminus \{\mathbf{0}\}\) üzerinde \(\mathbf{F}(\mathbf{x}) = \frac{1}{r}\mathbf{x}\) (\(r = |\mathbf{x}|\)) vektör alanı için Satz 1.10'a göre skaler potansiyel \(\varphi(\mathbf{x})\) aşağıdakilerden hangisidir?</div>
+    <div class="mq-q"><strong>Soru 2:</strong> \(\mathbb{R}^3 \setminus \{\mathbf{0}\}\) üzerinde \(\mathbf{F}(\mathbf{x}) = \frac{1}{r}\mathbf{x}\) (\(r = |\mathbf{x}|\)) vektör alanı için Satz 1.10'a (Radyal Potansiyel) göre skaler potansiyel \(\varphi(\mathbf{x})\) aşağıdakilerden hangisidir?</div>
     <button type="button" class="mq-opt" data-idx="0">A) \(\varphi(\mathbf{x}) = \ln(r) + C\)</button>
     <button type="button" class="mq-opt" data-idx="1">B) \(\varphi(\mathbf{x}) = r + C = |\mathbf{x}| + C\)</button>
     <button type="button" class="mq-opt" data-idx="2">C) \(\varphi(\mathbf{x}) = -\frac{1}{r} + C\)</button>
     <button type="button" class="mq-opt" data-idx="3">D) \(\varphi(\mathbf{x}) = \frac{1}{2}r^2 + C\)</button>
-    <div class="mq-fb" data-fb-correct="✓ Harika! F(x) = (1/r)x = x/r = 1 · êᵣ olduğundan f(r) = 1'dir! Dolayısıyla ϕ(r) = ∫ 1 dr = r + C bulunur (zaten Bsp. 1.4'ten ∇r = êᵣ!)." data-fb-wrong="✗ r-çarpanı tuzağına dikkat! Verilen ifadede êᵣ değil x var: (1/r)x = x/r = 1 · êᵣ olur. Yani f(r) = 1/r değil, f(r) = 1'dir ve ∫ 1 dr = r + C çıkar!"></div>
+    <div class="mq-fb" data-fb-correct="✓ Harika! F(x) = (1/r)x = x/r = 1 · êᵣ olduğundan f(r) = 1'dir! Dolayısıyla ϕ(r) = ∫ 1 dr = r + C bulunur (zaten Bsp. 1.4'ten — Öklid normu gradienti: ∇r = x/r = êᵣ — ∇r = êᵣ!)." data-fb-wrong="✗ r-çarpanı tuzağına dikkat! Verilen ifadede êᵣ değil x var: (1/r)x = x/r = 1 · êᵣ olur. Yani f(r) = 1/r değil, f(r) = 1'dir ve ∫ 1 dr = r + C çıkar!"></div>
   </div>
 
   <div style="text-align:right;margin-top:16px">
@@ -734,7 +734,7 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
   </div>
 
   <h3>Beispiel 1.14 — Coulomb Potansiyelinin Harmonikliği (Skript S. 5)</h3>
-  <p>\(\mathbf{x} \in \mathbb{R}^3 \setminus \{\mathbf{0}\}\) (\(n = 3\)) uzayında \(u(\mathbf{x}) = \frac{Q}{4\pi r}\) için Beispiel 1.8'de \(\mathbf{E}(\mathbf{x}) = -\nabla u(\mathbf{x}) = \frac{Q}{4\pi r^2}\,\hat{\mathbf{e}}_r\) bulmuştuk. Burada \(f(r) = \frac{Q}{4\pi}r^{-2}\) olup türevi \(f'(r) = \frac{Q}{4\pi}(-2)r^{-3} = -\frac{2Q}{4\pi r^3}\)'tür. Şimdi Beispiel 1.13'te \(n = 3\) yazalım:</p>
+  <p>\(\mathbf{x} \in \mathbb{R}^3 \setminus \{\mathbf{0}\}\) (\(n = 3\)) uzayında \(u(\mathbf{x}) = \frac{Q}{4\pi r}\) için Beispiel 1.8'de (Coulomb potansiyeli \(u(\mathbf{x}) = \frac{Q}{4\pi r}\) ve alanı \(\mathbf{E} = -\nabla u = \frac{Q}{4\pi r^2}\hat{\mathbf{e}}_r\)) \(\mathbf{E}(\mathbf{x}) = -\nabla u(\mathbf{x}) = \frac{Q}{4\pi r^2}\,\hat{\mathbf{e}}_r\) bulmuştuk. Burada \(f(r) = \frac{Q}{4\pi}r^{-2}\) olup türevi \(f'(r) = \frac{Q}{4\pi}(-2)r^{-3} = -\frac{2Q}{4\pi r^3}\)'tür. Şimdi Beispiel 1.13'te (radyal simetrik alan diverjansı: \(\operatorname{div}\!\bigl(f(r)\hat{\mathbf{e}}_r\bigr) = f'(r) + \frac{n-1}{r}f(r)\)) \(n = 3\) yazalım:</p>
   <div class="formula-card">
     \[ -\Delta u = \operatorname{div}(-\nabla u) = \operatorname{div}\mathbf{E} = f'(r) + \frac{3 - 1}{r}\,f(r) = -\frac{2Q}{4\pi r^3} + \frac{2}{r}\cdot\frac{Q}{4\pi r^2} = -\frac{2Q}{4\pi r^3} + \frac{2Q}{4\pi r^3} = \mathbf{0} \qquad \text{in } \mathbb{R}^3 \setminus \{\mathbf{0}\} \]
   </div>
@@ -850,7 +850,7 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
       <text x="474" y="168" font-size="12" font-weight="800" fill="var(--rwth-blue)">• Girdap → Kuyu olur!</text>
       <text x="474" y="182" font-size="11.5" fill="var(--text)"> div F⊥ = −rot F</text>
     </svg>
-    <div class="diagram-caption">Lemma 1.18'in geometrik anlamı: 2D kaynak alanı \(\mathbf{F}=(x,y)^T\)'yi saat yönünün tersine \(90^\circ\) döndürünce saf girdap alanı \(\mathbf{F}^\perp=(-y,x)^T\) oluşur!</div>
+    <div class="diagram-caption">Lemma 1.18'in (2B 90° döndürme köprüsü: \(\mathbf{F}^\perp = (-F_2, F_1)^T\) için \(\operatorname{div}\mathbf{F} = \operatorname{rot}\mathbf{F}^\perp\) ve \(\operatorname{div}\mathbf{F}^\perp = -\operatorname{rot}\mathbf{F}\)) geometrik anlamı: 2D kaynak alanı \(\mathbf{F}=(x,y)^T\)'yi saat yönünün tersine \(90^\circ\) döndürünce saf girdap alanı \(\mathbf{F}^\perp=(-y,x)^T\) oluşur!</div>
   </div>
 
   <h3>Bemerkung 1.19 — Her Boyutta (\(n \ge 2\)) Matris Rotasyonu &amp; Integrabilitätsbedingungen (Skript S. 6–7)</h3>
@@ -934,7 +934,7 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
     <div class="step-item" data-step-title="Adım 3: İç Çarpım Olarak Paketle">
       \[ \boxed{\operatorname{div}(\mathbf{E}\times\mathbf{B}) = \mathbf{B}\cdot\operatorname{rot}\mathbf{E} - \mathbf{E}\cdot\operatorname{rot}\mathbf{B}} \]
       <p>(İkinci formül \(\operatorname{rot}(\mathbf{E}\times\mathbf{B})\) aynı yöntemle ve Graßmann indis özdeşliği \(\sum_k \varepsilon_{ijk}\varepsilon_{klm} = \delta_{il}\delta_{jm} - \delta_{im}\delta_{jl}\) kullanılarak türetilir.)</p>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Bu özdeşlik elektrodinamikte Poynting enerji akışı teoreminin ve Kap. 2.3'teki vektör potansiyeli ispatının (Lemma 2.13) temel taşıdır.</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Bu özdeşlik elektrodinamikte Poynting enerji akışı teoreminin ve Kap. 2.3'teki vektör potansiyeli ispatının (Lemma 2.13 — açık kürede Poincaré potansiyel formülleri: \(\varphi(\mathbf{x}) = \int_0^1 \mathbf{F}(t\mathbf{x})\cdot\mathbf{x}\,dt\) ve \(\mathbf{A}(\mathbf{x}) = \int_0^1 t\,\mathbf{F}(t\mathbf{x})\times\mathbf{x}\,dt\)) temel taşıdır.</div>
     </div>
   </div>
 
@@ -968,7 +968,7 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
     <div class="step-item" data-step-title="Adım 1 (Lemma 1.22 İspatı): Schwarz Teoremi ile rot(∇φ) = 0">
       <p>\(\varphi\) iki kez sürekli türevlenebilir (\(C^2\)) olduğundan <span class="de-term" data-tr="Schwarz Teoremi: C² fonksiyonlarda karışık ikinci kısmi türevlerin sırası değiştirilebilir (∂²φ/∂x_j∂x_k = ∂²φ/∂x_k∂x_j).">Satz von Schwarz</span> gereği tüm karışık 2. kısmi türevlerin sırası değişebilir:</p>
       \[ \frac{\partial}{\partial x_j}\left(\frac{\partial\varphi}{\partial x_k}\right) = \frac{\partial}{\partial x_k}\left(\frac{\partial\varphi}{\partial x_j}\right) \qquad \forall j, k \]
-      <p>Eğer \(\mathbf{F} := \nabla\varphi\) dersek \(F_k = \frac{\partial\varphi}{\partial x_k}\) ve \(F_j = \frac{\partial\varphi}{\partial x_j}\) olduğundan yukarıdaki eşitlik tam olarak \(\frac{\partial F_k}{\partial x_j} = \frac{\partial F_j}{\partial x_k}\) (Integrabilitätsbedingungen, Bem. 1.19) demektir. Bu da \(\operatorname{rot}\mathbf{F} = \operatorname{rot}(\nabla\varphi) = \mathbf{0}\) ile eşdeğerdir!</p>
+      <p>Eğer \(\mathbf{F} := \nabla\varphi\) dersek \(F_k = \frac{\partial\varphi}{\partial x_k}\) ve \(F_j = \frac{\partial\varphi}{\partial x_j}\) olduğundan yukarıdaki eşitlik tam olarak \(\frac{\partial F_k}{\partial x_j} = \frac{\partial F_j}{\partial x_k}\) (Integrabilitätsbedingungen, Bem. 1.19 — her boyutta (\(n\ge 2\)) integrabilite koşulu: \((\operatorname{Rot}\mathbf{F})_{jk} = \partial_k F_j - \partial_j F_k = 0\)) demektir. Bu da \(\operatorname{rot}\mathbf{F} = \operatorname{rot}(\nabla\varphi) = \mathbf{0}\) ile eşdeğerdir!</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Biçimsel \(\nabla \times \nabla = \mathbf{0}\) yazısı sadece bir hatırlatmadır; matematiksel gerçek ispat \(\varphi \in C^2\) varsayımı ve Schwarz teoremine dayanır!</div>
     </div>
     <div class="step-item" data-step-title="Adım 2 (Lemma 1.23a İspatı): İndis Değişimiyle div(rot E) = 0">
@@ -995,8 +995,8 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
 
   <p><strong>Zorunlu vs. Yeterli Koşul Uyarısı (Skript S. 9–10):</strong></p>
   <ul>
-    <li>Lemma 1.22 gereği \(\operatorname{rot}\mathbf{F} = \mathbf{0}\), \(\mathbf{F}\)'nin Gradientenfeld olması için <strong>zorunlu</strong> (<span class="de-term" data-tr="Zorunlu koşul: sağlanmazsa özellik kesinlikle yoktur, ama sağlanması tek başına yetmeyebilir.">notwendig</span>) bir koşuldur; ancak genel bölgede <strong>yeterli değildir</strong>!</li>
-    <li>Benzer biçimde Lemma 1.23 gereği \(\operatorname{div}\mathbf{B} = 0\), \(\mathbf{B}\)'nin \(C^2\) vektör potansiyeline sahip olması için <strong>zorunlu</strong> koşuldur; ancak genel bölgede <strong>yeterli değildir</strong>! (Hangi bölgelerde yeterli olduğunu Kap. 2.3 Poincaré Lemması ile göreceğiz!)</li>
+    <li>Lemma 1.22 (her \(C^2\) gradient alanı rotasyonsuzdur: \(\operatorname{rot}(\nabla\varphi) = \mathbf{0}\)) gereği \(\operatorname{rot}\mathbf{F} = \mathbf{0}\), \(\mathbf{F}\)'nin Gradientenfeld olması için <strong>zorunlu</strong> (<span class="de-term" data-tr="Zorunlu koşul: sağlanmazsa özellik kesinlikle yoktur, ama sağlanması tek başına yetmeyebilir.">notwendig</span>) bir koşuldur; ancak genel bölgede <strong>yeterli değildir</strong>!</li>
+    <li>Benzer biçimde Lemma 1.23 (\(\operatorname{div}(\operatorname{rot}\mathbf{E}) = 0\) ve \(\operatorname{rot}(\operatorname{rot}\mathbf{E}) = \nabla(\operatorname{div}\mathbf{E}) - \Delta\mathbf{E}\)) gereği \(\operatorname{div}\mathbf{B} = 0\), \(\mathbf{B}\)'nin \(C^2\) vektör potansiyeline sahip olması için <strong>zorunlu</strong> koşuldur; ancak genel bölgede <strong>yeterli değildir</strong>! (Hangi bölgelerde yeterli olduğunu Kap. 2.3 Poincaré Lemması ile göreceğiz!)</li>
   </ul>
 
   <p><strong>Teklik Eksikliği ve <span class="de-term" data-tr="Ayar serbestliği: potansiyelin tek olmaması; skaler potansiyele sabit, vektör potansiyeline ise gradyan alanı eklenebilir.">Eichfreiheit</span> (Skript S. 10):</strong> Ne skaler potansiyeller ne de vektör potansiyelleri tektir!</p>
@@ -1014,7 +1014,7 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
     <div class="trap-title">Nazik Ders Notu Düzeltmesi (Skript S. 10 Son Satır)</div>
     <p>Ders notunun 10. sayfasının son cümlesinde Coulomb-Eichung (\(\operatorname{div}\mathbf{A}' = 0\)) altında \(\operatorname{rot}\mathbf{B} = \Delta\mathbf{A}'\) yazılmıştır. Oysa Lemma 1.23'ü (\(\operatorname{rot}\operatorname{rot}\mathbf{E} = \nabla\operatorname{div}\mathbf{E} - \Delta\mathbf{E}\)) \(\mathbf{B} = \operatorname{rot}\mathbf{A}'\) için adım adım uygularsak:</p>
     \[ \operatorname{rot}\mathbf{B} = \operatorname{rot}(\operatorname{rot}\mathbf{A}') = \nabla(\underbrace{\operatorname{div}\mathbf{A}'}_{= 0}) - \Delta\mathbf{A}' = \mathbf{-\Delta\mathbf{A}'} \]
-    <p>Buradaki küçük eksi işareti eksikliği ders notunda bir dizgi hatasıdır (<em>Druckfehler</em>). Sınavda veya Maxwell denklemlerinde her zaman Lemma 1.23'ten doğrulayarak <strong>\(\operatorname{rot}\mathbf{B} = -\Delta\mathbf{A}'\)</strong> yaz!</p>
+    <p>Buradaki küçük eksi işareti eksikliği ders notunda bir dizgi hatasıdır (<em>Druckfehler</em>). Sınavda veya Maxwell denklemlerinde her zaman Lemma 1.23'ten (\(\operatorname{div}(\operatorname{rot}\mathbf{E}) = 0\) ve \(\operatorname{rot}(\operatorname{rot}\mathbf{E}) = \nabla(\operatorname{div}\mathbf{E}) - \Delta\mathbf{E}\)) doğrulayarak <strong>\(\operatorname{rot}\mathbf{B} = -\Delta\mathbf{A}'\)</strong> yaz!</p>
   </div>
 </div>
 
@@ -1026,7 +1026,7 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
     </div>
     <span class="badge purple">Canlı SVG Simülasyonu</span>
   </div>
-  <p>Aşağıdaki canlı simülasyonda 4 klasik vektör alanını (Kaynak, Girdap, Radyal Coulomb ve Kap. 2'deki meşhur Bsp. 2.12 alanı) değiştir, \((x_0, y_0)\) noktasını kaydır ve o noktadaki yerel \(\operatorname{div}\), \(\operatorname{rot}\) değerleri ile konservatiflik durumunu anlık gözlemle!</p>
+  <p>Aşağıdaki canlı simülasyonda 4 klasik vektör alanını (Kaynak, Girdap, Radyal Coulomb ve Kap. 2'deki meşhur Bsp. 2.12 — delikli düzlemde girdap alanı: \(\mathbf{F}(x,y) = \frac{1}{x^2+y^2}(-y, x)^T\) üzerinde \(\operatorname{rot}\mathbf{F} = 0\) ama \(\oint_{K_R}\mathbf{F}\cdot d\mathbf{x} = 2\pi \neq 0\) — alanı) değiştir, \((x_0, y_0)\) noktasını kaydır ve o noktadaki yerel \(\operatorname{div}\), \(\operatorname{rot}\) değerleri ile konservatiflik durumunu anlık gözlemle!</p>
   <div id="lab-hm3-vecfield" class="lab-mount"></div>
 </div>
 
@@ -1036,9 +1036,9 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
   <p><strong>Sınavda nereden tanırsın?</strong> Bileşenleri açıkça verilmiş bir \(\mathbf{F}(x,y,z) = (F_1, F_2, F_3)^T\) için diverjans, rotasyonel, Laplace operatörü veya rotasyonsuzluk/kaynaksızlık kontrolü istenir.</p>
   <ol>
     <li><strong>Divergenz:</strong> Sadece köşegen türevleri topla: \(\operatorname{div}\mathbf{F} = \frac{\partial F_1}{\partial x} + \frac{\partial F_2}{\partial y} + \frac{\partial F_3}{\partial z}\) (sonuç tek bir skaler fonksiyon!).</li>
-    <li><strong>Rotation:</strong> Bemerkung 1.16 determinantını yaz veya döngüsel sırayı kullan: 1. bileşen \(\partial_y F_3 - \partial_z F_2\), 2. bileşen \(\partial_z F_1 - \partial_x F_3\), 3. bileşen \(\partial_x F_2 - \partial_y F_1\) (sonuç 3 bileşenli vektör!).</li>
+    <li><strong>Rotation:</strong> Bemerkung 1.16 (3B rotasyonun determinant kuralı: \(\operatorname{rot}\mathbf{F} = \det(\hat{\mathbf{e}}_i,\; \partial_{x_i},\; F_i)\)) determinantını yaz veya döngüsel sırayı kullan: 1. bileşen \(\partial_y F_3 - \partial_z F_2\), 2. bileşen \(\partial_z F_1 - \partial_x F_3\), 3. bileşen \(\partial_x F_2 - \partial_y F_1\) (sonuç 3 bileşenli vektör!).</li>
     <li><strong>Laplace \(\Delta\mathbf{F}\):</strong> Her bir \(F_i\) bileşenine ayrı ayrı \(\frac{\partial^2 F_i}{\partial x^2} + \frac{\partial^2 F_i}{\partial y^2} + \frac{\partial^2 F_i}{\partial z^2}\) uygula.</li>
-    <li><strong>Elle sağlama:</strong> Hesapladığın \(\operatorname{rot}\mathbf{F}\)'nin diverjansını zihinden al — mutlaka \(0\) çıkmalıdır (Lemma 1.23)! Sıfır çıkmıyorsa bir işaret hatası yapmışsındır!</li>
+    <li><strong>Elle sağlama:</strong> Hesapladığın \(\operatorname{rot}\mathbf{F}\)'nin diverjansını zihinden al — mutlaka \(0\) çıkmalıdır (Lemma 1.23: \(\operatorname{div}(\operatorname{rot}\mathbf{E}) = 0\) ve \(\operatorname{rot}(\operatorname{rot}\mathbf{E}) = \nabla(\operatorname{div}\mathbf{E}) - \Delta\mathbf{E}\))! Sıfır çıkmıyorsa bir işaret hatası yapmışsındır!</li>
   </ol>
 </div>
 
@@ -1076,39 +1076,39 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
         <li>\(\frac{\partial F_3}{\partial z} = \frac{\partial}{\partial z}(xy + z^2) = 2z\)</li>
       </ul>
       \[ \operatorname{div}\mathbf{F} = 2x - 2 + 2z \]
-      <p><strong>\(\operatorname{rot}\mathbf{F}\) Hesabı (Def. 1.15):</strong></p>
+      <p><strong>\(\operatorname{rot}\mathbf{F}\) Hesabı (Def. 1.15 — 3B rotasyon tanımı: \(\operatorname{rot}\mathbf{E} = \nabla \times \mathbf{E} = (\partial_2 E_3 - \partial_3 E_2,\; \partial_3 E_1 - \partial_1 E_3,\; \partial_1 E_2 - \partial_2 E_1)^T\)):</strong></p>
       <ul>
         <li>1. bileşen: \(\frac{\partial F_3}{\partial y} - \frac{\partial F_2}{\partial z} = x - x = 0\)</li>
         <li>2. bileşen: \(\frac{\partial F_1}{\partial z} - \frac{\partial F_3}{\partial x} = y - y = 0\)</li>
         <li>3. bileşen: \(\frac{\partial F_2}{\partial x} - \frac{\partial F_1}{\partial y} = z - z = 0\)</li>
       </ul>
       \[ \operatorname{rot}\mathbf{F} = \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix} = \mathbf{0} \qquad (\text{Alan rotasyonsuzdur!}) \]
-      <p><strong>2. \(\Delta\mathbf{F}\) ve Lemma 1.23 Doğrulaması:</strong></p>
+      <p><strong>2. \(\Delta\mathbf{F}\) ve Lemma 1.23 (\(\operatorname{div}(\operatorname{rot}\mathbf{E}) = 0\) ve \(\operatorname{rot}(\operatorname{rot}\mathbf{E}) = \nabla(\operatorname{div}\mathbf{E}) - \Delta\mathbf{E}\)) Doğrulaması:</strong></p>
       <ul>
         <li>\(\Delta F_1 = \partial_{xx}(yz+x^2) + \partial_{yy}(yz+x^2) + \partial_{zz}(yz+x^2) = 2 + 0 + 0 = 2\)</li>
         <li>\(\Delta F_2 = \partial_{xx}(xz-2y) + \partial_{yy}(xz-2y) + \partial_{zz}(xz-2y) = 0 + 0 + 0 = 0\)</li>
         <li>\(\Delta F_3 = \partial_{xx}(xy+z^2) + \partial_{yy}(xy+z^2) + \partial_{zz}(xy+z^2) = 0 + 0 + 2 = 2\)</li>
       </ul>
       \[ \Delta\mathbf{F} = \begin{pmatrix} 2 \\ 0 \\ 2 \end{pmatrix} \]
-      <p>Şimdi Lemma 1.23'ün iki tarafını kıyaslayalım:</p>
+      <p>Şimdi Lemma 1.23'ün (\(\operatorname{div}(\operatorname{rot}\mathbf{E}) = 0\) ve \(\operatorname{rot}(\operatorname{rot}\mathbf{E}) = \nabla(\operatorname{div}\mathbf{E}) - \Delta\mathbf{E}\)) iki tarafını kıyaslayalım:</p>
       <ul>
         <li>Sol taraf: \(\operatorname{rot}(\operatorname{rot}\mathbf{F}) = \operatorname{rot}(\mathbf{0}) = \mathbf{0}\).</li>
         <li>Sağ taraf: \(\nabla(\operatorname{div}\mathbf{F}) = \nabla(2x - 2 + 2z) = (2, 0, 2)^T\), dolayısıyla \(\nabla(\operatorname{div}\mathbf{F}) - \Delta\mathbf{F} = (2, 0, 2)^T - (2, 0, 2)^T = \mathbf{0}\).</li>
       </ul>
       <div class="plaus-box">
         <div class="plaus-title">✓ Bonus İçgörü</div>
-        <p>Bu alan aslında \(\varphi(x,y,z) = xyz + \frac{1}{3}x^3 - y^2 + \frac{1}{3}z^3\) skaler potansiyelinin gradientidir (\(\mathbf{F} = \nabla\varphi\)); bu yüzden Lemma 1.22 gereği \(\operatorname{rot}\mathbf{F} = \mathbf{0}\) çıkması şaşırtıcı değil!</p>
+        <p>Bu alan aslında \(\varphi(x,y,z) = xyz + \frac{1}{3}x^3 - y^2 + \frac{1}{3}z^3\) skaler potansiyelinin gradientidir (\(\mathbf{F} = \nabla\varphi\)); bu yüzden Lemma 1.22 (her \(C^2\) gradient alanı rotasyonsuzdur: \(\operatorname{rot}(\nabla\varphi) = \mathbf{0}\)) gereği \(\operatorname{rot}\mathbf{F} = \mathbf{0}\) çıkması şaşırtıcı değil!</p>
       </div>
     </div>
   </details>
 </div>
 
 <div class="rezept-box" id="k1d-st4">
-  <div class="rezept-title">Soru Tipi 4: Radyal Alanlarda Divergenz &amp; Kaynaksızlık Parametresi (Bsp. 1.13–1.14 Tipi) — Çözüm Tarifi</div>
+  <div class="rezept-title">Soru Tipi 4: Radyal Alanlarda Divergenz &amp; Kaynaksızlık Parametresi (Bsp. 1.13–1.14 — Radyal Diverjans & Harmonik 1/r — Tipi) — Çözüm Tarifi</div>
   <p><strong>Sınavda nereden tanırsın?</strong> \(\mathbb{R}^n \setminus \{\mathbf{0}\}\) uzayında \(\mathbf{E}(\mathbf{x}) = r^\alpha \mathbf{x}\) veya \(f(r)\hat{\mathbf{e}}_r\) verilip \(\operatorname{div}\mathbf{E}\) veya \(\operatorname{div}\mathbf{E} = 0\) yapan \(\alpha\) üssü sorulur.</p>
   <ol>
     <li><strong>Birim vektör formuna çevir:</strong> \(\mathbf{x} = r\hat{\mathbf{e}}_r\) yazarak \(\mathbf{E}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r\) biçiminde \(f(r)\)'yi belirle (ör. \(r^\alpha \mathbf{x} = r^{\alpha+1}\hat{\mathbf{e}}_r \implies f(r) = r^{\alpha+1}\)).</li>
-    <li><strong>Beispiel 1.13 formülünü uygula:</strong> \(\operatorname{div}\mathbf{E} = f'(r) + \frac{n-1}{r}f(r)\) (uzayın boyutu \(n\)'yi sorudan mutlaka oku!).</li>
+    <li><strong>Beispiel 1.13 (Radyal Diverjans) formülünü uygula:</strong> \(\operatorname{div}\mathbf{E} = f'(r) + \frac{n-1}{r}f(r)\) (uzayın boyutu \(n\)'yi sorudan mutlaka oku!).</li>
     <li><strong>\(r\)'li ortak paranteze al:</strong> Üsleri eşitleyip katsayıyı sıfıra eşitle.</li>
     <li><strong>Hızlı kontrol (Produktregel alternatifi):</strong> \(\operatorname{div}(r^\alpha\mathbf{x}) = \nabla(r^\alpha)\cdot\mathbf{x} + r^\alpha\operatorname{div}\mathbf{x} = \alpha r^{\alpha-1}(\hat{\mathbf{e}}_r\cdot\mathbf{x}) + n r^\alpha = (\alpha + n)r^\alpha\)!</li>
   </ol>
@@ -1121,7 +1121,7 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
   </div>
   <p>\(\mathbb{R}^4 \setminus \{\mathbf{0}\}\) uzayında \(r = |\mathbf{x}| = \sqrt{x_1^2 + x_2^2 + x_3^2 + x_4^2}\) olmak üzere \(\mathbf{E}(\mathbf{x}) = r^\alpha\,\mathbf{x}\) vektör alanı veriliyor.</p>
   <ol>
-    <li>Beispiel 1.13 formülünü kullanarak \(\operatorname{div}\mathbf{E}\) ifadesini \(\alpha\) ve \(r\) cinsinden hesaplayınız.</li>
+    <li>Beispiel 1.13 (radyal simetrik alan diverjansı: \(\operatorname{div}\!\bigl(f(r)\hat{\mathbf{e}}_r\bigr) = f'(r) + \frac{n-1}{r}f(r)\)) formülünü kullanarak \(\operatorname{div}\mathbf{E}\) ifadesini \(\alpha\) ve \(r\) cinsinden hesaplayınız.</li>
     <li>Hangi \(\alpha \in \mathbb{R}\) değeri için \(\mathbf{E}\) alanı \(\mathbb{R}^4 \setminus \{\mathbf{0}\}\) üzerinde kaynaksız (\(\operatorname{div}\mathbf{E} = 0\)) olur? Bu \(\alpha\) için karşılık gelen harmonik skaler potansiyel \(u(\mathbf{x})\)'i (\(\mathbf{E} = -\nabla u\)) bulunuz.</li>
   </ol>
   <div class="hint-row">
@@ -1133,7 +1133,7 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
     <p>Önce \(\mathbf{E}(\mathbf{x}) = r^\alpha (r\hat{\mathbf{e}}_r) = r^{\alpha+1}\hat{\mathbf{e}}_r\) yazarak \(f(r) = r^{\alpha+1}\) olduğunu belirle. Uzayın boyutu burada \(n = 4\)!</p>
   </div>
   <div class="hint-panel" data-hint-panel="2">
-    <p>Beispiel 1.13: \(\operatorname{div}\mathbf{E} = f'(r) + \frac{4 - 1}{r}f(r) = (\alpha + 1)r^\alpha + \frac{3}{r}r^{\alpha+1}\). İkinci adım için Satz 1.10'da \(u(r) = -\int f(r)\,dr\) kullan.</p>
+    <p>Beispiel 1.13: \(\operatorname{div}\mathbf{E} = f'(r) + \frac{4 - 1}{r}f(r) = (\alpha + 1)r^\alpha + \frac{3}{r}r^{\alpha+1}\). İkinci adım için Satz 1.10'da (radyal simetrik alan potansiyeli: \(\mathbf{F}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r \implies \varphi(\mathbf{x}) = \int f(r)\,dr + C\)) \(u(r) = -\int f(r)\,dr\) kullan.</p>
   </div>
   <div class="hint-panel" data-hint-panel="3">
     <p>Ara kontrol: \(\operatorname{div}\mathbf{E} = (\alpha + 4)r^\alpha\) çıkar! Dolayısıyla \(\alpha = -4\) ve \(f(r) = r^{-3}\), buradan \(u(\mathbf{x}) = \frac{1}{2r^2} + C\) elde edilir.</p>
@@ -1141,14 +1141,14 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
   <details class="sol-box">
     <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
-      <p><strong>1. \(\operatorname{div}\mathbf{E}\) Hesabı (Bsp. 1.13, \(n = 4\)):</strong></p>
+      <p><strong>1. \(\operatorname{div}\mathbf{E}\) Hesabı (Bsp. 1.13 — radyal simetrik alan diverjansı: \(\operatorname{div}\!\bigl(f(r)\hat{\mathbf{e}}_r\bigr) = f'(r) + \frac{n-1}{r}f(r)\), \(n = 4\)):</strong></p>
       <p>\(\mathbf{x} = r\hat{\mathbf{e}}_r\) yerine koyarak \(f(r)\)'yi okuyalım:</p>
       \[ \mathbf{E}(\mathbf{x}) = r^\alpha\,(r\hat{\mathbf{e}}_r) = r^{\alpha+1}\,\hat{\mathbf{e}}_r \implies f(r) = r^{\alpha+1}, \qquad f'(r) = (\alpha + 1)\,r^\alpha \]
-      <p>Şimdi \(n = 4\) için Beispiel 1.13'ü uygulayalım:</p>
+      <p>Şimdi \(n = 4\) için Beispiel 1.13'ü (radyal simetrik alan diverjansı: \(\operatorname{div}\!\bigl(f(r)\hat{\mathbf{e}}_r\bigr) = f'(r) + \frac{n-1}{r}f(r)\)) uygulayalım:</p>
       \[ \operatorname{div}\mathbf{E} = f'(r) + \frac{4 - 1}{r}\,f(r) = (\alpha + 1)r^\alpha + \frac{3}{r}\,r^{\alpha+1} = (\alpha + 1)r^\alpha + 3r^\alpha = \boxed{(\alpha + 4)\,r^\alpha} \]
       <p><strong>2. Kaynaksızlık Koşulu ve Harmonik Potansiyel:</strong></p>
       <p>Her \(r > 0\) için \(r^\alpha > 0\) olduğundan \(\operatorname{div}\mathbf{E} = 0 \iff \alpha + 4 = 0 \iff \boxed{\alpha = -4}\).</p>
-      <p>\(\alpha = -4\) iken \(\mathbf{E}(\mathbf{x}) = r^{-4}\mathbf{x} = r^{-3}\hat{\mathbf{e}}_r\) olur. \(\mathbf{E} = -\nabla u \iff \nabla u = -r^{-3}\hat{\mathbf{e}}_r\) için Satz 1.10 uygularsak:</p>
+      <p>\(\alpha = -4\) iken \(\mathbf{E}(\mathbf{x}) = r^{-4}\mathbf{x} = r^{-3}\hat{\mathbf{e}}_r\) olur. \(\mathbf{E} = -\nabla u \iff \nabla u = -r^{-3}\hat{\mathbf{e}}_r\) için Satz 1.10 (radyal simetrik alan potansiyeli: \(\mathbf{F}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r \implies \varphi(\mathbf{x}) = \int f(r)\,dr + C\)) uygularsak:</p>
       \[ u(\mathbf{x}) = \int (-r^{-3})\,dr + C = -\frac{r^{-2}}{-2} + C = \boxed{\frac{1}{2r^2} + C = \frac{1}{2|\mathbf{x}|^2} + C} \]
       <div class="plaus-box">
         <div class="plaus-title">✓ Elle Sağlama &amp; Boyut Genellemesi</div>
@@ -1168,7 +1168,7 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
   </div>
 
   <div class="mini-quiz" data-ans="3">
-    <div class="mq-q"><strong>Soru 1:</strong> \(\mathbf{A}' \in C^2(\mathbb{R}^3; \mathbb{R}^3)\) Coulomb ayarında (\(\operatorname{div}\mathbf{A}' = 0\)) bir vektör potansiyeli ve \(\mathbf{B} = \operatorname{rot}\mathbf{A}'\) olsun. Lemma 1.23'e göre \(\operatorname{rot}\mathbf{B}\) aşağıdakilerden hangisine eşittir?</div>
+    <div class="mq-q"><strong>Soru 1:</strong> \(\mathbf{A}' \in C^2(\mathbb{R}^3; \mathbb{R}^3)\) Coulomb ayarında (\(\operatorname{div}\mathbf{A}' = 0\)) bir vektör potansiyeli ve \(\mathbf{B} = \operatorname{rot}\mathbf{A}'\) olsun. Lemma 1.23'e (div(rot)=0 & rot(rot)) göre \(\operatorname{rot}\mathbf{B}\) aşağıdakilerden hangisine eşittir?</div>
     <button type="button" class="mq-opt" data-idx="0">A) \(\mathbf{0}\)</button>
     <button type="button" class="mq-opt" data-idx="1">B) \(+\Delta\mathbf{A}'\)</button>
     <button type="button" class="mq-opt" data-idx="2">C) \(\nabla(\operatorname{div}\mathbf{B})\)</button>
@@ -1177,12 +1177,12 @@ window.SECTIONS['sec-hm3-k1-divrot'] = String.raw`
   </div>
 
   <div class="mini-quiz" data-ans="0">
-    <div class="mq-q"><strong>Soru 2:</strong> 2D'de \(\mathbf{F}(x,y) = (F_1, F_2)^T\) için \(\mathbf{F}^\perp = (-F_2, F_1)^T\) tanımlanıyor (Lemma 1.18). Eğer \(\operatorname{div}\mathbf{F} = 5\) ve \(\operatorname{rot}\mathbf{F} = 3\) ise, \(\operatorname{div}\mathbf{F}^\perp\) ve \(\operatorname{rot}\mathbf{F}^\perp\) değerleri sırasıyla kaçtır?</div>
+    <div class="mq-q"><strong>Soru 2:</strong> 2D'de \(\mathbf{F}(x,y) = (F_1, F_2)^T\) için \(\mathbf{F}^\perp = (-F_2, F_1)^T\) tanımlanıyor (Lemma 1.18: F⊥ İkiliği). Eğer \(\operatorname{div}\mathbf{F} = 5\) ve \(\operatorname{rot}\mathbf{F} = 3\) ise, \(\operatorname{div}\mathbf{F}^\perp\) ve \(\operatorname{rot}\mathbf{F}^\perp\) değerleri sırasıyla kaçtır?</div>
     <button type="button" class="mq-opt" data-idx="0">A) \(\operatorname{div}\mathbf{F}^\perp = -3\) ve \(\operatorname{rot}\mathbf{F}^\perp = 5\)</button>
     <button type="button" class="mq-opt" data-idx="1">B) \(\operatorname{div}\mathbf{F}^\perp = 3\) ve \(\operatorname{rot}\mathbf{F}^\perp = -5\)</button>
     <button type="button" class="mq-opt" data-idx="2">C) \(\operatorname{div}\mathbf{F}^\perp = 5\) ve \(\operatorname{rot}\mathbf{F}^\perp = 3\)</button>
     <button type="button" class="mq-opt" data-idx="3">D) \(\operatorname{div}\mathbf{F}^\perp = -5\) ve \(\operatorname{rot}\mathbf{F}^\perp = -3\)</button>
-    <div class="mq-fb" data-fb-correct="✓ Doğru! Lemma 1.18 gereği rot(F⊥) = div F = 5 ve div(F⊥) = −rot F = −3 olur." data-fb-wrong="✗ İşaretlere dikkat! Lemma 1.18: div F = rot(F⊥) = 5, ama div(F⊥) = −rot F = −3'tür."></div>
+    <div class="mq-fb" data-fb-correct="✓ Doğru! Lemma 1.18 (2B 90° döndürme köprüsü: F⊥ = (−F₂, F₁)ᵀ için div F = rot F⊥ ve div F⊥ = −rot F) gereği rot(F⊥) = div F = 5 ve div(F⊥) = −rot F = −3 olur." data-fb-wrong="✗ İşaretlere dikkat! Lemma 1.18: div F = rot(F⊥) = 5, ama div(F⊥) = −rot F = −3'tür."></div>
   </div>
 
   <div style="text-align:right;margin-top:16px">

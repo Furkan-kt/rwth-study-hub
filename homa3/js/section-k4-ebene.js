@@ -113,7 +113,7 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
     <h4>Satz 4.3 (Stokesscher Integralsatz in der Ebene) &amp; Bemerkung 4.4 (Greensche Formel)</h4>
     <p>\(D \subset \mathbb{R}^2\) pozitif yönlendirilmiş \(\partial D\) sınırına sahip bir düzenli bölge ve \(\mathbf{F} = (P, Q)^T : U \to \mathbb{R}^2\), \(D\)'yi içeren bir \(U \supset D\) komşuluğunda sürekli türevlenebilir (\(C^1\)) olsun. O hâlde:</p>
     \[ \int_D \operatorname{rot}\mathbf{F}(\mathbf{x})\,d\mathbf{x} = \int_{\partial D} \mathbf{F} \cdot d\mathbf{x} \qquad \text{(Satz 4.3 — Stokes 2D)} \]
-    <p>Bileşenler \(F_1 = P\), \(F_2 = Q\) ve \(\mathbf{x} = (x, y)\) ile yazıldığında buna <span class="de-term" data-tr="Green formülü — 2D Stokes teoreminin P(x,y) ve Q(x,y) bileşenleriyle açık yazılışı.">Greensche Formel</span> (Bemerkung 4.4) denir:</p>
+    <p>Bileşenler \(F_1 = P\), \(F_2 = Q\) ve \(\mathbf{x} = (x, y)\) ile yazıldığında buna <span class="de-term" data-tr="Green formülü — 2D Stokes teoreminin P(x,y) ve Q(x,y) bileşenleriyle açık yazılışı.">Greensche Formel</span> (Bemerkung 4.4 — Green formülü: \(\oint_{\partial D}(P\,dx + Q\,dy) = \iint_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dx\,dy\)) denir:</p>
     \[ \int_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right) dx\,dy = \int_{\partial D} \bigl(P\,dx + Q\,dy\bigr). \]
   </div>
 
@@ -132,7 +132,7 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
   </div>
 
   <h3>Skript S. 31'deki "(warum?)"Sorusu: Neden Tek Bir Regulärer Normalbereich Yeterlidir?</h3>
-  <p>Bemerkung 3.20 gereği her düzenli bölge \(D\), en fazla kenarları boyunca temas eden sonlu sayıda düzenli normal bölgenin \(D = D_1 \cup \dots \cup D_N\) birleşimidir. Her \(D_j\)'ye pozitif yönlendirme (sol el kuralı) verildiğinde, iki komşu parça \(D_j\) ve \(D_k\)'nin paylaştığı <strong>ortak iç kesit eğrisi</strong> bir parçada yukarı doğru taranırken komşusunda tam tersine aşağı doğru taranır! İki zıt yönlü çizgi integrali birbirini sıfırladığı (\(\int_{\gamma} + \int_{\gamma^{-1}} = 0\)) için tüm iç kesitler yok olur ve geriye yalnızca dış sınır \(\partial D\) kalır!</p>
+  <p>Bemerkung 3.20 (her düzenli bölge sonlu sayıda düzenli normal bölgenin birleşimine parçalanır (\(D = D_1 \cup \dots \cup D_N\))) gereği her düzenli bölge \(D\), en fazla kenarları boyunca temas eden sonlu sayıda düzenli normal bölgenin \(D = D_1 \cup \dots \cup D_N\) birleşimidir. Her \(D_j\)'ye pozitif yönlendirme (sol el kuralı) verildiğinde, iki komşu parça \(D_j\) ve \(D_k\)'nin paylaştığı <strong>ortak iç kesit eğrisi</strong> bir parçada yukarı doğru taranırken komşusunda tam tersine aşağı doğru taranır! İki zıt yönlü çizgi integrali birbirini sıfırladığı (\(\int_{\gamma} + \int_{\gamma^{-1}} = 0\)) için tüm iç kesitler yok olur ve geriye yalnızca dış sınır \(\partial D\) kalır!</p>
 
   <div class="diagram-box">
     <svg viewBox="0 0 720 220" width="720" height="220" role="img" aria-label="Solda regulärer Normalbereich'in 4 pozitif yönlü kenarı Γ1..Γ4; sağda iki bitişik bölgede iç kesit oklarının birbirini yok etmesi">
@@ -188,11 +188,11 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
   <p>Tip I bir düzenli normal bölge \(D = \{(x, y) \in \mathbb{R}^2 : \alpha(y) \le x \le \beta(y),\; c \le y \le d\}\) alalım (\(\alpha, \beta \in C^1([c, d])\)).</p>
   <div class="stepper">
     <div class="step-item" data-step-title="Adım 1: ∂Q/∂x İntegrali — Analizin Temel Teoremi (HDI)">
-      <p>Satz 3.18 ile bölge integralini iterasyonlu yazıp içteki \(x\)-integralini HDI ile doğrudan çözelim:</p>
+      <p>Satz 3.18 (Normalbereich üzerinde integral, alan \(|D| = \int_D 1\,dx\,dy\) ve tahmin \(\left|\int_D f\right| \le \sup_D |f|\cdot |D|\)) ile bölge integralini iterasyonlu yazıp içteki \(x\)-integralini HDI ile doğrudan çözelim:</p>
       \[ \int_D \frac{\partial Q}{\partial x}(x, y)\,dx\,dy = \int_c^d \left(\int_{\alpha(y)}^{\beta(y)} \frac{\partial Q}{\partial x}(x, y)\,dx\right)dy = \int_c^d Q\bigl(\beta(y), y\bigr)\,dy - \int_c^d Q\bigl(\alpha(y), y\bigr)\,dy. \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(\frac{\partial Q}{\partial x}\)'in \(x\)'e göre ilkel fonksiyonu doğrudan \(Q(x, y)\) olduğu için çift integral tek hamlede iki tek katlı sınır integraline dönüştü!</div>
     </div>
-    <div class="step-item" data-step-title="Adım 2: ∂P/∂y İntegrali — Leibniz Kuralı (Satz 3.3)">
+    <div class="step-item" data-step-title="Adım 2: ∂P/∂y İntegrali — Leibniz Kuralı (Satz 3.3 — Leibniz kuralı: d/dy ∫_{α(y)}^{β(y)} f(x,y) dx = ∫ ∂_y f dx + f(β(y),y)β′(y) − f(α(y),y)α′(y))">
       <p>Burada türev \(y\)'ye göre ama iç integral \(x\)'e göredir! İşte Satz 3.3 (Leibnizregel) devreye girer:</p>
       \[ \frac{d}{dy}\left(\int_{\alpha(y)}^{\beta(y)} P(x, y)\,dx\right) = \int_{\alpha(y)}^{\beta(y)} \frac{\partial P}{\partial y}(x, y)\,dx + P\bigl(\beta(y), y\bigr)\beta'(y) - P\bigl(\alpha(y), y\bigr)\alpha'(y). \]
       <p>İçteki \(\int \frac{\partial P}{\partial y}\,dx\) terimini yalnız bırakıp \(y \in [c, d]\) üzerinden integre edelim ve HDI uygulayalım:</p>
@@ -260,7 +260,7 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
   <h4>2D Stokes ile 2D Gauß'un Eşdeğerlik İspatı (3 Satırda Sıfır Eksik!)</h4>
   <div class="stepper">
     <div class="step-item" data-step-title="Adım 1: Vektör Alanını 90° Döndür — G := F^⊥ = (−F₂, F₁)^T">
-      <p>\(\mathbf{F} = (F_1, F_2)^T\) alanı için döndürülmüş yardımcı alan \(\mathbf{G} := \mathbf{F}^\perp = (-F_2, F_1)^T\) tanımlayalım. 2D rotasyonunu hesaplayalım (Lemma 1.18):</p>
+      <p>\(\mathbf{F} = (F_1, F_2)^T\) alanı için döndürülmüş yardımcı alan \(\mathbf{G} := \mathbf{F}^\perp = (-F_2, F_1)^T\) tanımlayalım. 2D rotasyonunu hesaplayalım (Lemma 1.18 — 2B 90° döndürme köprüsü: \(\mathbf{F}^\perp = (-F_2, F_1)^T\) için \(\operatorname{div}\mathbf{F} = \operatorname{rot}\mathbf{F}^\perp\) ve \(\operatorname{div}\mathbf{F}^\perp = -\operatorname{rot}\mathbf{F}\)):</p>
       \[ \operatorname{rot}\mathbf{G} = \frac{\partial G_2}{\partial x_1} - \frac{\partial G_1}{\partial x_2} = \frac{\partial F_1}{\partial x_1} - \frac{\partial (-F_2)}{\partial x_2} = \frac{\partial F_1}{\partial x_1} + \frac{\partial F_2}{\partial x_2} = \operatorname{div}\mathbf{F}. \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> 90° döndürülmüş alanın girdabı (\(\operatorname{rot}\mathbf{G}\)), orijinal alanın kaynağına (\(\operatorname{div}\mathbf{F}\)) tam olarak eşittir!</div>
     </div>
@@ -269,7 +269,7 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
       \[ \mathbf{G} \cdot \mathbf{\tau} = (-F_2)(-\nu_2) + F_1 \nu_1 = F_1 \nu_1 + F_2 \nu_2 = \mathbf{F} \cdot \mathbf{\nu}. \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İki vektörü aynı anda 90° döndürünce aralarındaki açı ve boyları değişmez; bu yüzden skaler çarpımları da birebir aynı kalır!</div>
     </div>
-    <div class="step-item" data-step-title="Adım 3: G'ye 2D Stokes (Satz 4.3) Uygula → 2D Gauß Çıkar!">
+    <div class="step-item" data-step-title="Adım 3: G'ye 2D Stokes (Satz 4.3 — düzlemde Stokes teoremi: ∬_D rot F dx dy = ∮_{∂D} F·dx) Uygula → 2D Gauß Çıkar!">
       <p>Satz 4.3'ü \(\mathbf{G}\) alanına uygulayıp \(\int_{\partial D} \mathbf{G}\cdot d\mathbf{x} = \int_{\partial D} \mathbf{G}\cdot \mathbf{\tau}\,ds\) (Def 2.6) yazalım:</p>
       \[ \int_D \operatorname{div}\mathbf{F}\,d\mathbf{x} = \int_D \operatorname{rot}\mathbf{G}\,d\mathbf{x} = \int_{\partial D} \mathbf{G} \cdot \mathbf{\tau}\,ds = \int_{\partial D} \mathbf{F} \cdot \mathbf{\nu}\,ds. \]
       <p>Tersi yönde de Bem 4.6 (\((\mathbf{\nu}^\perp)^\perp = -\mathbf{\nu}\)) ile \(\mathbf{F} = -\mathbf{G}^\perp\) seçilerek Gauß'tan Stokes'a geçilir — yani iki teorem tamamen <strong>eşdeğerdir</strong>!</p>
@@ -363,17 +363,17 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
 
   <h4>Stokes ile İspat &amp; Kesik Düzlemde Argumentfunktion \(\varphi(x, y)\) (Skript S. 34)</h4>
   <div class="stepper">
-    <div class="step-item" data-step-title="Adım 1: Satz 4.10'un Stokes ile Kısa ve Kesin İspatı">
+    <div class="step-item" data-step-title="Adım 1: Satz 4.10'un (düzlemde 2. Temel Teorem: basit bağlantılı G⊂ℝ²'de F konservatif ⇔ rot F = 0) Stokes ile Kısa ve Kesin İspatı">
       <ul>
-        <li><strong>\((\Longrightarrow)\):</strong> \(\mathbf{F}\) konservatif ise Satz 2.11 (1. Temel Teorem) gereği \(\mathbf{F} = \nabla\varphi\) bir gradyan alanıdır; Schwarz teoremi (Lemma 1.22) ile \(\operatorname{rot}\mathbf{F} = \operatorname{rot}(\nabla\varphi) = 0\).</li>
-        <li><strong>\((\Longleftarrow)\):</strong> \(\operatorname{rot}\mathbf{F} = 0\) olsun. Lemma 2.10 gereği \(\mathbf{F}\)'nin konservatif olması, her kapalı düzenli \(\Gamma \subset G\) eğrisi üzerinde \(\oint_\Gamma \mathbf{F}\cdot d\mathbf{x} = 0\) olmasına eşdeğerdir. Basit kapalı her \(\Gamma \subset G\) için, \(G\) basit bağlantılı olduğundan \(\Gamma = \partial G'\) sağlayan bir \(G' \subset G\) alt bölgesi vardır. Satz 4.3 (2D Stokes) ile:
+        <li><strong>\((\Longrightarrow)\):</strong> \(\mathbf{F}\) konservatif ise Satz 2.11 (1. Temel Teorem) gereği \(\mathbf{F} = \nabla\varphi\) bir gradyan alanıdır; Schwarz teoremi (Lemma 1.22 — her \(C^2\) gradient alanı rotasyonsuzdur: \(\operatorname{rot}(\nabla\varphi) = \mathbf{0}\)) ile \(\operatorname{rot}\mathbf{F} = \operatorname{rot}(\nabla\varphi) = 0\).</li>
+        <li><strong>\((\Longleftarrow)\):</strong> \(\operatorname{rot}\mathbf{F} = 0\) olsun. Lemma 2.10 (kapalı eğri kriteri: \(\mathbf{F}\text{ konservatif} \iff \text{her kapalı }\Gamma\text{ için }\oint_\Gamma \mathbf{F}\cdot d\mathbf{x} = 0\)) gereği \(\mathbf{F}\)'nin konservatif olması, her kapalı düzenli \(\Gamma \subset G\) eğrisi üzerinde \(\oint_\Gamma \mathbf{F}\cdot d\mathbf{x} = 0\) olmasına eşdeğerdir. Basit kapalı her \(\Gamma \subset G\) için, \(G\) basit bağlantılı olduğundan \(\Gamma = \partial G'\) sağlayan bir \(G' \subset G\) alt bölgesi vardır. Satz 4.3 (2D Stokes) ile:
           \[ \oint_\Gamma \mathbf{F}\cdot d\mathbf{x} = \int_{G'} \operatorname{rot}\mathbf{F}(\mathbf{x})\,d\mathbf{x} = \int_{G'} 0\,d\mathbf{x} = 0! \]
           (Kendini kesen kapalı eğriler sonlu sayıda basit kapalı döngüye ayrılıp aynı sonuç toplanır.)</li>
       </ul>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(G' \subset G\) şartı tam da burada kritiktir! Eğer \(G'\)'nin içinde \(G\)'ye ait olmayan bir delik (ör. orijin) varsa \(\mathbf{F}\) o delikte tanımlı olmayacağından Satz 4.3 uygulanamaz!</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(G' \subset G\) şartı tam da burada kritiktir! Eğer \(G'\)'nin içinde \(G\)'ye ait olmayan bir delik (ör. orijin) varsa \(\mathbf{F}\) o delikte tanımlı olmayacağından Satz 4.3 (düzlemde Stokes teoremi: \(\iint_D \operatorname{rot}\mathbf{F}\,dx\,dy = \oint_{\partial D} \mathbf{F}\cdot d\mathbf{x}\)) uygulanamaz!</div>
     </div>
     <div class="step-item" data-step-title="Adım 2: Delinmiş Düzlem vs. Kesik Düzlem (Geschlitzte Ebene) ve φ(x, y)">
-      <p>Beispiel 2.12'deki girdap alanı \(\mathbf{F}(x, y) = \frac{1}{x^2 + y^2}\begin{pmatrix}-y \\ x\end{pmatrix}\) tüm \(\mathbb{R}^2 \setminus \{\mathbf{0}\}\)'da \(\operatorname{rot}\mathbf{F} = 0\) sağlar, fakat orijini saran çemberde \(\oint \mathbf{F}\cdot d\mathbf{x} = 2\pi \neq 0\) olduğundan konservatif değildir. Ancak negatif \(x\)-eksenini kesip çıkarırsak elde edilen <span class="de-term" data-tr="Kesik düzlem — orijinden sola uzanan yarı eksenin çıkarılmasıyla elde edilen basit bağlantılı bölge G = ℝ² \ {(x,0) : x ≤ 0}.">geschlitzte Ebene</span> \(G = \mathbb{R}^2 \setminus \{(x, 0) \in \mathbb{R}^2 : x \le 0\}\) <strong>basit bağlantılıdır</strong>! Bu yüzden Satz 4.10 burada \(\mathbf{F}\)'nin bir potansiyeli olduğunu garanti eder; o potansiyel değerleri \((-\pi, \pi)\) aralığında olan <span class="de-term" data-tr="Argüman (kutup açısı) fonksiyonu — (x,y) noktasının pozitif x-ekseniyle yaptığı (-π, π) aralığındaki açı.">Argumentfunktion</span>'dur:</p>
+      <p>Beispiel 2.12'deki (delikli düzlemde girdap alanı: \(\mathbf{F}(x,y) = \frac{1}{x^2+y^2}(-y, x)^T\) üzerinde \(\operatorname{rot}\mathbf{F} = 0\) ama \(\oint_{K_R}\mathbf{F}\cdot d\mathbf{x} = 2\pi \neq 0\)) girdap alanı \(\mathbf{F}(x, y) = \frac{1}{x^2 + y^2}\begin{pmatrix}-y \\ x\end{pmatrix}\) tüm \(\mathbb{R}^2 \setminus \{\mathbf{0}\}\)'da \(\operatorname{rot}\mathbf{F} = 0\) sağlar, fakat orijini saran çemberde \(\oint \mathbf{F}\cdot d\mathbf{x} = 2\pi \neq 0\) olduğundan konservatif değildir. Ancak negatif \(x\)-eksenini kesip çıkarırsak elde edilen <span class="de-term" data-tr="Kesik düzlem — orijinden sola uzanan yarı eksenin çıkarılmasıyla elde edilen basit bağlantılı bölge G = ℝ² \ {(x,0) : x ≤ 0}.">geschlitzte Ebene</span> \(G = \mathbb{R}^2 \setminus \{(x, 0) \in \mathbb{R}^2 : x \le 0\}\) <strong>basit bağlantılıdır</strong>! Bu yüzden Satz 4.10 (düzlemde 2. Temel Teorem: basit bağlantılı \(G\subset\mathbb{R}^2\)'de \(\mathbf{F}\text{ konservatif} \iff \operatorname{rot}\mathbf{F} = 0\)) burada \(\mathbf{F}\)'nin bir potansiyeli olduğunu garanti eder; o potansiyel değerleri \((-\pi, \pi)\) aralığında olan <span class="de-term" data-tr="Argüman (kutup açısı) fonksiyonu — (x,y) noktasının pozitif x-ekseniyle yaptığı (-π, π) aralığındaki açı.">Argumentfunktion</span>'dur:</p>
       \[ \varphi(x, y) = \begin{cases} \arctan\!\left(\dfrac{y}{x}\right), & x > 0 \\ \dfrac{\pi}{2} - \arctan\!\left(\dfrac{x}{y}\right), & x \le 0,\; y > 0 \\ -\dfrac{\pi}{2} - \arctan\!\left(\dfrac{x}{y}\right), & x \le 0,\; y < 0 \end{cases} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Üç parçanın her biri kutup açısını \(-\pi\) ile \(+\pi\) arasında sürekli tanımlar. \(x < 0,\; y = 0\) kesik çizgisinde üstten \(+\pi\), alttan \(-\pi\) limiti geldiği için \(2\pi\) sıçraması yaşanır; bu kesik atılınca \(\varphi \in C^1(G)\) olur!</div>
     </div>
@@ -426,7 +426,7 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
     <button type="button" class="hint-btn" data-hint="2">İpucu 2: Hangi formül/yöntem?</button>
     <button type="button" class="hint-btn" data-hint="3">İpucu 3: Ara kontrol değeri</button>
   </div>
-  <div class="hint-panel" data-hint-panel="1">Doğrudan parametrizasyon yaparsan \(\int e^{x^3}\,dx\) ve \(\int \cos(y^2)\,dy\) elemanter değildir! \(\mathbf{F}\) tüm \(\mathbb{R}^2\)'de \(C^1\) olduğu için Satz 4.3 / Bem 4.4 (Green) uygula.</div>
+  <div class="hint-panel" data-hint-panel="1">Doğrudan parametrizasyon yaparsan \(\int e^{x^3}\,dx\) ve \(\int \cos(y^2)\,dy\) elemanter değildir! \(\mathbf{F}\) tüm \(\mathbb{R}^2\)'de \(C^1\) olduğu için Satz 4.3 (düzlemde Stokes teoremi: \(\iint_D \operatorname{rot}\mathbf{F}\,dx\,dy = \oint_{\partial D} \mathbf{F}\cdot d\mathbf{x}\)) / Bem 4.4 (Green) uygula.</div>
   <div class="hint-panel" data-hint-panel="2">\(P(x,y) = e^{x^3} - y^2 \implies \frac{\partial P}{\partial y} = -2y\) ve \(Q(x,y) = 2xy + x^2 + \cos(y^2) \implies \frac{\partial Q}{\partial x} = 2y + 2x\). Farkları \(\operatorname{rot}\mathbf{F} = 2x + 4y\) olur!</div>
   <div class="hint-panel" data-hint-panel="3">Üçgen \(D = \{(x,y) : 0 \le x \le 2,\; 0 \le y \le x\}\) (Typ II). İç \(y\)-integrali \(4x^2\) verir; sonuç \(I = \frac{32}{3}\).</div>
   <details class="sol-box">
@@ -449,7 +449,7 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
   <ol>
     <li><strong>Normal Yönünü Kontrol Et:</strong> \(\mathbf{\nu}\) bölgenin dışına mı bakıyor? (Halka bölgesinde dış çemberde dışarı, iç delik çemberinde merkeze — yani yine bölgenin dışına! — bakar.)</li>
     <li><strong>Divergenzi Hesapla:</strong> \(\operatorname{div}\mathbf{F} = \frac{\partial F_1}{\partial x} + \frac{\partial F_2}{\partial y}\).</li>
-    <li><strong>Satz 4.7 Uygula:</strong> \(\int_{\partial D} \mathbf{F}\cdot\mathbf{\nu}\,ds = \iint_D \operatorname{div}\mathbf{F}\,dx\,dy\). Eğer \(\operatorname{div}\mathbf{F} = c\) sabitse sonuç tek satırda \(c \cdot |D|\) çıkar!</li>
+    <li><strong>Satz 4.7 (düzlemde Gauß (diverjans) teoremi: \(\iint_D \operatorname{div}\mathbf{F}\,d\mathbf{x} = \oint_{\partial D} \mathbf{F}\cdot\mathbf{\nu}\,ds\)) Uygula:</strong> \(\int_{\partial D} \mathbf{F}\cdot\mathbf{\nu}\,ds = \iint_D \operatorname{div}\mathbf{F}\,dx\,dy\). Eğer \(\operatorname{div}\mathbf{F} = c\) sabitse sonuç tek satırda \(c \cdot |D|\) çıkar!</li>
   </ol>
 </div>
 
@@ -491,7 +491,7 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
   </div>
 
   <div class="mini-quiz" data-ans="1">
-    <div class="mq-q">1) \(D = \{1 \le x^2 + y^2 \le 4\}\) halka bölgesinin <strong>pozitif yönlendirilmiş</strong> sınırı \(\partial D\) nasıl taranır (Beispiel 4.2)?</div>
+    <div class="mq-q">1) \(D = \{1 \le x^2 + y^2 \le 4\}\) halka bölgesinin <strong>pozitif yönlendirilmiş</strong> sınırı \(\partial D\) nasıl taranır (Beispiel 4.2: Daire & Halka Yönü)?</div>
     <button type="button" class="mq-opt" data-idx="0">A) Hem dış çember hem iç çember saat yönünün tersine (CCW).</button>
     <button type="button" class="mq-opt" data-idx="1">B) Dış çember saat yönünün tersine (CCW), iç çember saat yönünde (CW).</button>
     <button type="button" class="mq-opt" data-idx="2">C) Dış çember saat yönünde (CW), iç çember saat yönünün tersine (CCW).</button>
@@ -500,12 +500,12 @@ window.SECTIONS['sec-hm3-k4-stokes'] = String.raw`
   </div>
 
   <div class="mini-quiz" data-ans="2">
-    <div class="mq-q">2) Satz 4.10'a göre hangi bölgede \(\operatorname{rot}\mathbf{F} = 0\) koşulu \(\mathbf{F}\)'nin konservatif olmasını <strong>kesin olarak garanti eder</strong>?</div>
+    <div class="mq-q">2) Satz 4.10'a (2B 2. Hauptsatz) göre hangi bölgede \(\operatorname{rot}\mathbf{F} = 0\) koşulu \(\mathbf{F}\)'nin konservatif olmasını <strong>kesin olarak garanti eder</strong>?</div>
     <button type="button" class="mq-opt" data-idx="0">A) Delinmiş düzlem \(\mathbb{R}^2 \setminus \{\mathbf{0}\}\)</button>
     <button type="button" class="mq-opt" data-idx="1">B) Halka bölgesi \(\{1 < x^2 + y^2 < 4\}\)</button>
     <button type="button" class="mq-opt" data-idx="2">C) Kesik düzlem (geschlitzte Ebene) \(\mathbb{R}^2 \setminus \{(x, 0) : x \le 0\}\)</button>
     <button type="button" class="mq-opt" data-idx="3">D) İki deliği olan düzlem \(\mathbb{R}^2 \setminus \{(-1,0), (1,0)\}\)</button>
-    <div class="mq-fb" data-fb-correct="Doğru! Kesik düzlemde orijini saran hiçbir kapalı eğri çizilemez; dolayısıyla basit bağlantılıdır (einfach zusammenhängend) ve Satz 4.10 doğrudan uygulanır." data-fb-wrong="Satz 4.10'un ana şartı bölgenin 2D'de basit bağlantılı (deliksiz) olmasıdır! Delinmiş düzlem, halka ve iki delikli düzlemde deliği saran kapalı eğriler içeride kalan bir alt bölgeyi çevrelemez; oysa kesik düzlem basit bağlantılıdır."></div>
+    <div class="mq-fb" data-fb-correct="Doğru! Kesik düzlemde orijini saran hiçbir kapalı eğri çizilemez; dolayısıyla basit bağlantılıdır (einfach zusammenhängend) ve Satz 4.10 (düzlemde 2. Temel Teorem: basit bağlantılı G⊂ℝ²'de F konservatif ⇔ rot F = 0) doğrudan uygulanır." data-fb-wrong="Satz 4.10'un ana şartı bölgenin 2D'de basit bağlantılı (deliksiz) olmasıdır! Delinmiş düzlem, halka ve iki delikli düzlemde deliği saran kapalı eğriler içeride kalan bir alt bölgeyi çevrelemez; oysa kesik düzlem basit bağlantılıdır."></div>
   </div>
 
   <div style="text-align:right;margin-top:16px">

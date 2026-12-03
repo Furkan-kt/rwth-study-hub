@@ -14,13 +14,13 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
     <span class="hero-tag">Bsp. 2.12 Girdap Tuzağı</span>
   </div>
   <h1>Kap 2.1–2.2 — Eğrisel İntegraller, Yay Uzunluğu ve 1. Temel Teorem</h1>
-  <p>Bir kuvvet alanı boyunca hareket eden parçacığın yaptığı iş (<span class="de-term" data-tr="İş: bir kuvvet alanı F içinde γ eğrisi boyunca yapılan fiziksel mekanik iş ∫_γ F · dx.">Arbeit</span>) nasıl hesaplanır? Skript S. 11–15 eksiksiz anlatımı: düzenli parametreli eğriler, yeniden parametrelendirme ve yön tersleme, yay uzunluğu \(L(\Gamma)\), standart tahmin, korunumlu (<span class="de-term" data-tr="Korunumlu alan: eğrisel integrali yalnızca başlangıç ve bitiş noktalarına bağlı olup ara yoldan bağımsız olan vektör alanı.">konservativ</span>) alanlar, <strong>1. Temel Teorem</strong> ispatı ve \(\operatorname{rot}\mathbf{F} = 0\) olduğu hâlde kapalı integrali \(2\pi\) çıkan meşhur <strong>Beispiel 2.12</strong>!</p>
+  <p>Bir kuvvet alanı boyunca hareket eden parçacığın yaptığı iş (<span class="de-term" data-tr="İş: bir kuvvet alanı F içinde γ eğrisi boyunca yapılan fiziksel mekanik iş ∫_γ F · dx.">Arbeit</span>) nasıl hesaplanır? Skript S. 11–15 eksiksiz anlatımı: düzenli parametreli eğriler, yeniden parametrelendirme ve yön tersleme, yay uzunluğu \(L(\Gamma)\), standart tahmin, korunumlu (<span class="de-term" data-tr="Korunumlu alan: eğrisel integrali yalnızca başlangıç ve bitiş noktalarına bağlı olup ara yoldan bağımsız olan vektör alanı.">konservativ</span>) alanlar, <strong>1. Temel Teorem</strong> ispatı ve \(\operatorname{rot}\mathbf{F} = 0\) olduğu hâlde kapalı integrali \(2\pi\) çıkan meşhur <strong>Beispiel 2.12</strong> (delikli düzlemde girdap alanı: \(\mathbf{F}(x,y) = \frac{1}{x^2+y^2}(-y, x)^T\) üzerinde \(\operatorname{rot}\mathbf{F} = 0\) ama \(\oint_{K_R}\mathbf{F}\cdot d\mathbf{x} = 2\pi \neq 0\))!</p>
 </div>
 
 <div class="sub-jump" aria-label="Kapitel 2.1-2.2 hızlı atlama çubuğu">
   <a href="#k2-abbr">Kısaltmalar</a>
   <a href="#k2-def21">Def. 2.1–2.2 Kurvenintegral</a>
-  <a href="#k2-umparam">Lemma 2.3–2.7 &amp; L(Γ)</a>
+  <a href="#k2-umparam">Lemma 2.3–2.7 (Yön &amp; Tahmin) &amp; L(\(\Gamma\))</a>
   <a href="#k2-satz211">Satz 2.11 (1. Hauptsatz)</a>
   <a href="#k2-bsp212">Bsp. 2.12 Girdap</a>
   <a href="#k2-st5">Soru Tipi 5–6</a>
@@ -108,7 +108,7 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
 
   <div class="intuition-box">
     <div class="intuition-title">10 Saniyede Sezgi</div>
-    <p>Aynı dağ yolunu ister koşarak (hızlı parametre), ister yürüyerek (yavaş parametre) çık: aynı yönü koruduğun sürece kuvvet alanının yaptığı iş <strong>birebir aynıdır</strong> (Lemma 2.3)! Ama yolu <strong>tersten</strong> (zirveden aşağı) inersen tüm itme kuvvetleri artık frenleme olur, bu yüzden integralin sadece <strong>işareti ters döner</strong> (Bem. 2.4)!</p>
+    <p>Aynı dağ yolunu ister koşarak (hızlı parametre), ister yürüyerek (yavaş parametre) çık: aynı yönü koruduğun sürece kuvvet alanının yaptığı iş <strong>birebir aynıdır</strong> (Lemma 2.3 — yeniden parametrelendirme değişmezliği: artan \(\tau\) için \(\int_{\gamma\circ\tau}\mathbf{F}\cdot d\mathbf{x} = \int_\gamma \mathbf{F}\cdot d\mathbf{x}\))! Ama yolu <strong>tersten</strong> (zirveden aşağı) inersen tüm itme kuvvetleri artık frenleme olur, bu yüzden integralin sadece <strong>işareti ters döner</strong> (Bem. 2.4 — yön tersleme kuralı: \(\int_{\gamma^{-1}}\mathbf{F}\cdot d\mathbf{x} = -\int_\gamma \mathbf{F}\cdot d\mathbf{x}\))!</p>
   </div>
 
   <div class="grid-2">
@@ -128,7 +128,7 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
 
   <h3>Spur \(\Gamma\), Başlangıç Noktası (Bem. 2.5) &amp; Eğri Bileşimi \(\gamma_1 \oplus \gamma_2\) (Skript S. 12–13)</h3>
   <ul>
-    <li><strong><span class="de-term" data-tr="Eğri izi: parametrenin uzayda çizdiği geometrik nokta kümesi Γ = γ([a, b]).">Spur</span> \(\Gamma = \gamma([a,b])\) ve Yönelim (<span class="de-term" data-tr="Yönelim / katetme yönü: eğrinin hangi uçtan hangi uca doğru izlendiği bilgisi.">Orientierung / Durchlaufsinn</span>):</strong> \(\Gamma \subset \mathbb{R}^n\) kümesi düzenli ve çift noktasız bir parametrelendirmeye \(\mathbf{x}(t)\) sahipse \(\Gamma\)'ya <em>reguläre Kurve</em> denir. Lemma 2.3 ve Bem. 2.4 gereği \(\int_\Gamma \mathbf{F}\cdot d\mathbf{x} = \int_a^b \mathbf{F}(\mathbf{x}(t))\cdot\dot{\mathbf{x}}(t)\,dt\) parametrenin hızından bağımsızdır; sadece \(\Gamma\) izine ve yönelimine bağlıdır!</li>
+    <li><strong><span class="de-term" data-tr="Eğri izi: parametrenin uzayda çizdiği geometrik nokta kümesi Γ = γ([a, b]).">Spur</span> \(\Gamma = \gamma([a,b])\) ve Yönelim (<span class="de-term" data-tr="Yönelim / katetme yönü: eğrinin hangi uçtan hangi uca doğru izlendiği bilgisi.">Orientierung / Durchlaufsinn</span>):</strong> \(\Gamma \subset \mathbb{R}^n\) kümesi düzenli ve çift noktasız bir parametrelendirmeye \(\mathbf{x}(t)\) sahipse \(\Gamma\)'ya <em>reguläre Kurve</em> denir. Lemma 2.3 (yeniden parametrelendirme değişmezliği: artan \(\tau\) için \(\int_{\gamma\circ\tau}\mathbf{F}\cdot d\mathbf{x} = \int_\gamma \mathbf{F}\cdot d\mathbf{x}\)) ve Bem. 2.4 (yön tersleme kuralı: \(\int_{\gamma^{-1}}\mathbf{F}\cdot d\mathbf{x} = -\int_\gamma \mathbf{F}\cdot d\mathbf{x}\)) gereği \(\int_\Gamma \mathbf{F}\cdot d\mathbf{x} = \int_a^b \mathbf{F}(\mathbf{x}(t))\cdot\dot{\mathbf{x}}(t)\,dt\) parametrenin hızından bağımsızdır; sadece \(\Gamma\) izine ve yönelimine bağlıdır!</li>
     <li><strong>Bemerkung 2.5 (Skript S. 13):</strong> <strong>Kapalı</strong> eğrilerde (\(\mathbf{x}(a) = \mathbf{x}(b)\)) eğrisel integral, turu çemberin hangi başlangıç noktasından başlattığından da <strong>tamamen bağımsızdır</strong>!</li>
     <li><strong>Eğri Bileşimi (<span class="de-term" data-tr="Eğri bileşimi: birincinin bitiş noktasından ikincinin başlamasıyla iki eğrinin uç uca eklenmesi.">Komposition</span> \(\gamma_1 \oplus \gamma_2\)):</strong> \(\gamma_1 : [a,b] \to \mathbb{R}^n\) ve \(\gamma_2 : [c,d] \to \mathbb{R}^n\) eğrileri \(\gamma_1(b) = \gamma_2(c)\) ucunda birleşiyorsa:
       \[ (\gamma_1 \oplus \gamma_2)(t) := \begin{cases} \gamma_1(t), & t \in [a, b] \\ \gamma_2(c - b + t), & t \in (b,\; b + d - c] \end{cases} \]
@@ -259,7 +259,7 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
       </div>
     </div>
     <div class="step-item" data-step-title="Adım 1: (i) İfadesinin ve (ii) (⇐) Yönünün İspatı">
-      <p>\(\mathbf{F} = \nabla h\) yerine koyup Beispiel 1.3'teki zincir kuralını (\(\nabla h(\gamma(t))\cdot\dot{\gamma}(t) = \frac{d}{dt}h(\gamma(t))\)) ve 1D Analiz'in Temel Teoremi'ni uygularız:</p>
+      <p>\(\mathbf{F} = \nabla h\) yerine koyup Beispiel 1.3'teki (eğri boyunca türev: \(\frac{d}{dt}h(\gamma(t)) = \nabla h(\gamma(t)) \cdot \dot{\gamma}(t)\)) zincir kuralını (\(\nabla h(\gamma(t))\cdot\dot{\gamma}(t) = \frac{d}{dt}h(\gamma(t))\)) ve 1D Analiz'in Temel Teoremi'ni uygularız:</p>
       \[ \int_\gamma \mathbf{F}\cdot d\mathbf{x} = \int_0^1 \nabla h(\gamma(t)) \cdot \dot{\gamma}(t)\,dt = \int_0^1 \frac{d}{dt}h(\gamma(t))\,dt = h(\gamma(1)) - h(\gamma(0)) = h(\mathbf{x}_1) - h(\mathbf{x}_0) \]
       <p>Sonuç yalnızca \(\mathbf{x}_0\) ve \(\mathbf{x}_1\)'e bağlı olduğundan her Gradientenfeld yoldan bağımsız (konservatif) olur! Bu da (ii)'deki (\(\Leftarrow\)) yönünü hemen kanıtlar.</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> (Parçalı \(C^1\) eğrilerde de kırılma noktaları teleskopik toplam olarak birbirini götürür ve geriye yine \(h(\mathbf{x}_1) - h(\mathbf{x}_0)\) kalır!)</div>
@@ -284,7 +284,7 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
       <p>\(s \to 0\) iken \(t_0\) da \(0\) ile \(s\) arasında sıkıştığından \(t_0 \to 0\) olur. \(F_k\) sürekli olduğu için:</p>
       \[ \frac{\partial h}{\partial x_k}(\mathbf{x}) = \lim_{s \to 0} \frac{h(\mathbf{x} + s\hat{\mathbf{e}}_k) - h(\mathbf{x})}{s} = \lim_{s \to 0} F_k(\mathbf{x} + t_0\hat{\mathbf{e}}_k) = F_k(\mathbf{x}) \]
       <p>Bu eşitlik tüm \(k = 1, \dots, n\) ve tüm \(\mathbf{x} \in G\) için geçerli olduğundan \(\nabla h = \mathbf{F}\), yani \(\mathbf{F}\) bir <strong>Gradientenfeld</strong>'dir! (İspat tamam!)</p>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Ayrıca Satz 2.11 ile Lemma 1.22'yi birleştirince \(n = 2, 3\) için önemli bir sonuç çıkar: <strong>\(G\)'de konservatif (\(C^1\)) \(\implies \operatorname{rot}\mathbf{F} = \mathbf{0}\) in \(G\)!</strong></div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Ayrıca Satz 2.11 (eğri integralleri için 1. Temel Teorem: \(\mathbf{F}\text{ konservatif} \iff \mathbf{F} = \nabla h\) ve \(\int_\gamma \nabla h\cdot d\mathbf{x} = h(\gamma(b)) - h(\gamma(a))\)) ile Lemma 1.22'yi (her \(C^2\) gradient alanı rotasyonsuzdur: \(\operatorname{rot}(\nabla\varphi) = \mathbf{0}\)) birleştirince \(n = 2, 3\) için önemli bir sonuç çıkar: <strong>\(G\)'de konservatif (\(C^1\)) \(\implies \operatorname{rot}\mathbf{F} = \mathbf{0}\) in \(G\)!</strong></div>
     </div>
   </div>
 </div>
@@ -340,7 +340,7 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
     </div>
     <div class="step-item" data-step-title="Adım 4: Kapalı İntegrali Hesapla ve Sonucu Çıkar">
       \[ \boxed{\oint_{K_R} \mathbf{F}\cdot d\mathbf{x} = \int_0^{2\pi} 1\,dt = \bigl[t\bigr]_0^{2\pi} = 2\pi \neq 0} \]
-      <p><strong>Çarpıcı Sonuç:</strong> Lemma 2.10 gereği kapalı bir eğri boyunca integral \(2\pi \neq 0\) çıktığı için, \(\mathbf{F}\) alanı \(G = \mathbb{R}^2 \setminus \{\mathbf{0}\}\) üzerinde <strong>konservatif DEĞİLDİR</strong> ve Satz 2.11 gereği <strong>Gradientenfeld DEĞİLDİR</strong> — her ne kadar \(\operatorname{rot}\mathbf{F} = 0\) olsa da!</p>
+      <p><strong>Çarpıcı Sonuç:</strong> Lemma 2.10 (kapalı eğri kriteri: \(\mathbf{F}\text{ konservatif} \iff \text{her kapalı }\Gamma\text{ için }\oint_\Gamma \mathbf{F}\cdot d\mathbf{x} = 0\)) gereği kapalı bir eğri boyunca integral \(2\pi \neq 0\) çıktığı için, \(\mathbf{F}\) alanı \(G = \mathbb{R}^2 \setminus \{\mathbf{0}\}\) üzerinde <strong>konservatif DEĞİLDİR</strong> ve Satz 2.11 (eğri integralleri için 1. Temel Teorem: \(\mathbf{F}\text{ konservatif} \iff \mathbf{F} = \nabla h\) ve \(\int_\gamma \nabla h\cdot d\mathbf{x} = h(\gamma(b)) - h(\gamma(a))\)) gereği <strong>Gradientenfeld DEĞİLDİR</strong> — her ne kadar \(\operatorname{rot}\mathbf{F} = 0\) olsa da!</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Bu örnek, \(\operatorname{rot}\mathbf{F} = 0\) koşulunun tek başına yeterli olmadığını ve bölgenin topolojisinin (delik olup olmaması) belirleyici olduğunu kanıtlar — bir sonraki bölümün (Poincaré Lemması &amp; 2. Hauptsatz) doğrudan motivasyonudur!</div>
     </div>
   </div>
@@ -394,7 +394,7 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
 
 <!-- SORU TİPLERİ 5 & 6 + 1'E 1 PRATİKLER -->
 <div class="rezept-box" id="k2-st5">
-  <div class="rezept-title">Soru Tipi 5: Doğrudan Parametrelendirme ile Eğrisel İntegral &amp; Yay Uzunluğu (Def. 2.2 &amp; 2.6) — Çözüm Tarifi</div>
+  <div class="rezept-title">Soru Tipi 5: Doğrudan Parametrelendirme ile Eğrisel İntegral &amp; Yay Uzunluğu (Def. 2.2 — eğrisel integral tanımı: \(\int_\gamma \mathbf{F}\cdot d\mathbf{x} := \int_a^b \mathbf{F}(\gamma(t))\cdot\dot{\gamma}(t)\,dt\) &amp; 2.6) — Çözüm Tarifi</div>
   <p><strong>Sınavda nereden tanırsın?</strong> Alan rotasyonsuz değildir (\(\operatorname{rot}\mathbf{F} \neq \mathbf{0}\)) ya da eğrinin yay uzunluğu \(L(\Gamma)\) doğrudan sorulur.</p>
   <ol>
     <li><strong>Parametreyi ve sınırları belirle:</strong> \(\gamma : [a, b] \to \mathbb{R}^n\) (doğru parçası: \((1-t)\mathbf{p} + t\mathbf{q},\; t\in[0,1]\); çember: \((R\cos t, R\sin t)^T\)). Yönü kontrol et!</li>
@@ -413,7 +413,7 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
   <p>\(\mathbf{F}(x, y) = \begin{pmatrix} y \\ x^2 \end{pmatrix}\) vektör alanı ve \(\gamma(t) = \begin{pmatrix} t \\ t^2 \end{pmatrix}\) (\(t \in [0, 1]\)) parabol yayı \(\Gamma\) veriliyor.</p>
   <ol>
     <li>Bu alanın konservatif olup olmadığını \(\operatorname{rot}\mathbf{F}\) ile kontrol ediniz.</li>
-    <li>Definition 2.2 ile \(\int_\Gamma \mathbf{F}\cdot d\mathbf{x}\) integralini adım adım hesaplayınız ve ters yönlü eğri \(-\Gamma\) üzerindeki integral değerini belirtiniz.</li>
+    <li>Definition 2.2 (eğrisel integral tanımı: \(\int_\gamma \mathbf{F}\cdot d\mathbf{x} := \int_a^b \mathbf{F}(\gamma(t))\cdot\dot{\gamma}(t)\,dt\)) ile \(\int_\Gamma \mathbf{F}\cdot d\mathbf{x}\) integralini adım adım hesaplayınız ve ters yönlü eğri \(-\Gamma\) üzerindeki integral değerini belirtiniz.</li>
   </ol>
   <div class="hint-row">
     <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
@@ -434,8 +434,8 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
     <div class="sol-body">
       <p><strong>1. Rotasyon Kontrolü:</strong></p>
       \[ \operatorname{rot}\mathbf{F}(x,y) = \frac{\partial F_2}{\partial x} - \frac{\partial F_1}{\partial y} = 2x - 1 \not\equiv 0 \]
-      <p>Satz 2.11 ve Lemma 1.22 gereği \(\mathbf{F}\) konservatif değildir (integrali yola bağlıdır).</p>
-      <p><strong>2. Doğrudan İntegral Hesabı (Def. 2.2):</strong></p>
+      <p>Satz 2.11 (eğri integralleri için 1. Temel Teorem: \(\mathbf{F}\text{ konservatif} \iff \mathbf{F} = \nabla h\) ve \(\int_\gamma \nabla h\cdot d\mathbf{x} = h(\gamma(b)) - h(\gamma(a))\)) ve Lemma 1.22 (her \(C^2\) gradient alanı rotasyonsuzdur: \(\operatorname{rot}(\nabla\varphi) = \mathbf{0}\)) gereği \(\mathbf{F}\) konservatif değildir (integrali yola bağlıdır).</p>
+      <p><strong>2. Doğrudan İntegral Hesabı (Def. 2.2 — eğrisel integral tanımı: \(\int_\gamma \mathbf{F}\cdot d\mathbf{x} := \int_a^b \mathbf{F}(\gamma(t))\cdot\dot{\gamma}(t)\,dt\)):</strong></p>
       <ul>
         <li>Hız vektörü: \(\dot{\gamma}(t) = \begin{pmatrix} 1 \\ 2t \end{pmatrix}\).</li>
         <li>Eğri üzerinde alan (\(x = t,\; y = t^2\)): \(\mathbf{F}(\gamma(t)) = \begin{pmatrix} t^2 \\ t^2 \end{pmatrix}\).</li>
@@ -443,10 +443,10 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
         <li>İntegral:
           \[ \int_\Gamma \mathbf{F}\cdot d\mathbf{x} = \int_0^1 (t^2 + 2t^3)\,dt = \left[\frac{t^3}{3} + \frac{2t^4}{4}\right]_0^1 = \frac{1}{3} + \frac{1}{2} = \frac{2 + 3}{6} = \boxed{\frac{5}{6}} \]
         </li>
-        <li>Ters yön \(-\Gamma\) (Bemerkung 2.4): \(\int_{-\Gamma} \mathbf{F}\cdot d\mathbf{x} = -\int_\Gamma \mathbf{F}\cdot d\mathbf{x} = \boxed{-\frac{5}{6}}\).</li>
+        <li>Ters yön \(-\Gamma\) (Bemerkung 2.4 — yön tersleme kuralı: \(\int_{\gamma^{-1}}\mathbf{F}\cdot d\mathbf{x} = -\int_\gamma \mathbf{F}\cdot d\mathbf{x}\)): \(\int_{-\Gamma} \mathbf{F}\cdot d\mathbf{x} = -\int_\Gamma \mathbf{F}\cdot d\mathbf{x} = \boxed{-\frac{5}{6}}\).</li>
       </ul>
       <div class="plaus-box">
-        <div class="plaus-title">✓ Elle Sağlama (Lemma 2.7 Üst Sınırı)</div>
+        <div class="plaus-title">✓ Elle Sağlama (Lemma 2.7 — standart tahmin: \(\left|\int_\Gamma \mathbf{F}\cdot d\mathbf{x}\right| \le \sup_{\mathbf{x}\in\Gamma}|\mathbf{F}(\mathbf{x})|\cdot L(\Gamma)\) — Üst Sınırı)</div>
         <p>\([0,1]\)'de \(|\mathbf{F}(\gamma(t))| = \sqrt{t^4 + t^4} = \sqrt{2}\,t^2 \le \sqrt{2} \approx 1{,}414\) ve \(L(\Gamma) = \int_0^1 \sqrt{1 + 4t^2}\,dt \le \int_0^1 \sqrt{5}\,dt = \sqrt{5} \approx 2{,}236\). Bulduğumuz \(\frac{5}{6} \approx 0{,}833 \le \sqrt{10} \approx 3{,}16\) — tamamen mantıklı ve üst sınır içinde!</p>
       </div>
     </div>
@@ -454,13 +454,13 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
 </div>
 
 <div class="rezept-box" id="k2-st6">
-  <div class="rezept-title">Soru Tipi 6: Karmaşık Eğride 1. Hauptsatz (Satz 2.11) ile Hızlı İntegral — Çözüm Tarifi</div>
+  <div class="rezept-title">Soru Tipi 6: Karmaşık Eğride 1. Hauptsatz (Satz 2.11 — eğri integralleri için 1. Temel Teorem: \(\mathbf{F}\text{ konservatif} \iff \mathbf{F} = \nabla h\) ve \(\int_\gamma \nabla h\cdot d\mathbf{x} = h(\gamma(b)) - h(\gamma(a))\)) ile Hızlı İntegral — Çözüm Tarifi</div>
   <p><strong>Sınavda nereden tanırsın?</strong> Sana bilerek korkunç görünen bir eğri (\(\gamma(t) = (t^3, 1 + t + \sin(\pi t))^T\) gibi!) ve bir vektör alanı verilir. Doğrudan yerine koymak imkânsızdır — bu, alanın <strong>Gradientenfeld</strong> olduğuna dair kesin işarettir!</p>
   <ol>
     <li><strong>Önce integrabiliteyi kontrol et:</strong> \(\operatorname{rot}\mathbf{F} = \mathbf{0}\) mı? (Sıfır çıkıyorsa potansiyel avına başla!)</li>
     <li><strong>Skaler potansiyel \(h\)'yi bul:</strong> \(h_x = F_1\) integralini al, geriye kalan bilinmeyen fonksiyonu \(h_y = F_2\) (ve 3D'de \(h_z = F_3\)) ile belirle.</li>
     <li><strong>Başlangıç ve bitiş noktalarını oku:</strong> \(\mathbf{x}_0 = \gamma(a)\) ve \(\mathbf{x}_1 = \gamma(b)\). (Ara yolun karmaşıklığını tamamen unut!)</li>
-    <li><strong>Satz 2.11(i)'yi uygula:</strong> \(\int_\gamma \mathbf{F}\cdot d\mathbf{x} = h(\mathbf{x}_1) - h(\mathbf{x}_0)\).</li>
+    <li><strong>Satz 2.11(i)'yi (1. Temel Teorem: \(\mathbf{F} = \nabla h\) ise \(\int_\gamma \mathbf{F}\cdot d\mathbf{x} = h(\gamma(b)) - h(\gamma(a))\)) uygula:</strong> \(\int_\gamma \mathbf{F}\cdot d\mathbf{x} = h(\mathbf{x}_1) - h(\mathbf{x}_0)\).</li>
     <li><strong>Sağlama:</strong> \(\nabla h = \mathbf{F}\) olduğunu türev alarak doğrula!</li>
   </ol>
 </div>
@@ -480,7 +480,7 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
     <p>\(\gamma(t)\)'yi asla \(\mathbf{F}\)'nin içine koymaya çalışma! Önce \(\operatorname{rot}\mathbf{F} = \partial_x(x^2+3y^2) - \partial_y(2xy+e^x) = 2x - 2x = 0\) olduğunu gör.</p>
   </div>
   <div class="hint-panel" data-hint-panel="2">
-    <p>\(h_x = 2xy + e^x\) ifadesinin \(x\)'e göre integralini al: \(h(x,y) = x^2 y + e^x + c(y)\). Sonra \(y\)'ye göre türev alıp \(F_2 = x^2 + 3y^2\) ile eşitleyerek \(c(y)\)'yi bul ve Satz 2.11(i)'yi uygula.</p>
+    <p>\(h_x = 2xy + e^x\) ifadesinin \(x\)'e göre integralini al: \(h(x,y) = x^2 y + e^x + c(y)\). Sonra \(y\)'ye göre türev alıp \(F_2 = x^2 + 3y^2\) ile eşitleyerek \(c(y)\)'yi bul ve Satz 2.11(i)'yi (1. Temel Teorem: \(\mathbf{F} = \nabla h\) ise \(\int_\gamma \mathbf{F}\cdot d\mathbf{x} = h(\gamma(b)) - h(\gamma(a))\)) uygula.</p>
   </div>
   <div class="hint-panel" data-hint-panel="3">
     <p>Ara kontrol: \(h(x,y) = x^2 y + e^x + y^3\), \(\mathbf{x}_0 = \gamma(0) = (0, 1)^T\), \(\mathbf{x}_1 = \gamma(1) = (1, 2)^T\). Sonuç \(8 + e\) çıkmalıdır!</p>
@@ -499,7 +499,7 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
         <li>\(t = 0\): \(\mathbf{x}_0 = \gamma(0) = (0^3,\; 1 + 0 + \sin 0)^T = (0,\; 1)^T\).</li>
         <li>\(t = 1\): \(\mathbf{x}_1 = \gamma(1) = (1^3,\; 1 + 1 + \sin\pi)^T = (1,\; 2)^T\).</li>
       </ul>
-      <p><strong>Adım 3 — 1. Hauptsatz (Satz 2.11(i)):</strong></p>
+      <p><strong>Adım 3 — 1. Hauptsatz (Satz 2.11(i) — 1. Temel Teorem: \(\mathbf{F} = \nabla h\) ise \(\int_\gamma \mathbf{F}\cdot d\mathbf{x} = h(\gamma(b)) - h(\gamma(a))\)):</strong></p>
       \[ \int_\gamma \mathbf{F}\cdot d\mathbf{x} = h(1, 2) - h(0, 1) = (1^2\cdot 2 + e^1 + 2^3) - (0^2\cdot 1 + e^0 + 1^3) = (2 + e + 8) - (0 + 1 + 1) = (10 + e) - 2 = \boxed{8 + e} \]
     </div>
   </details>
@@ -520,16 +520,16 @@ window.SECTIONS['sec-hm3-k2-kurve'] = String.raw`
     <button type="button" class="mq-opt" data-idx="1">B) \(-2\pi\)</button>
     <button type="button" class="mq-opt" data-idx="2">C) \(0\)</button>
     <button type="button" class="mq-opt" data-idx="3">D) \(+2\pi\)</button>
-    <div class="mq-fb" data-fb-correct="✓ Mükemmel! Yarıçap R = 5 tamamen sadeleşir (saat yönünün tersinde sonuç hep +2π), ama burada çember SAAT YÖNÜNDE (−K₅) dönüyor! Bem. 2.4'ten işaret ters döner: −2π!" data-fb-wrong="✗ İki detaya dikkat: (1) Bsp. 2.12'de integral yarıçap R'den bağımsızdır, (2) çember saat yönünde (−K_R) döndüğü için Bem. 2.4 gereği sonuç −2π olur!"></div>
+    <div class="mq-fb" data-fb-correct="✓ Mükemmel! Yarıçap R = 5 tamamen sadeleşir (saat yönünün tersinde sonuç hep +2π), ama burada çember SAAT YÖNÜNDE (−K₅) dönüyor! Bem. 2.4'ten (yön tersleme kuralı: ∫_{γ⁻¹} F·dx = −∫_γ F·dx) işaret ters döner: −2π!" data-fb-wrong="✗ İki detaya dikkat: (1) Bsp. 2.12'de (delikli düzlemde girdap alanı: F = (−y, x)ᵀ/(x²+y²), rot F = 0 ama ∮ F·dx = 2π ≠ 0) integral yarıçap R'den bağımsızdır, (2) çember saat yönünde (−K_R) döndüğü için Bem. 2.4 gereği sonuç −2π olur!"></div>
   </div>
 
   <div class="mini-quiz" data-ans="2">
-    <div class="mq-q"><strong>Soru 2:</strong> Bir \(G \subset \mathbb{R}^3\) bölgesinde sürekli \(\mathbf{F}\) vektör alanı için aşağıdakilerden hangisi \(\mathbf{F}\)'nin <strong>konservatif</strong> olması ile <em>her zaman</em> eşdeğerdir (Satz 2.11 &amp; Lemma 2.10)?</div>
+    <div class="mq-q"><strong>Soru 2:</strong> Bir \(G \subset \mathbb{R}^3\) bölgesinde sürekli \(\mathbf{F}\) vektör alanı için aşağıdakilerden hangisi \(\mathbf{F}\)'nin <strong>konservatif</strong> olması ile <em>her zaman</em> eşdeğerdir (Satz 2.11: 1. Hauptsatz &amp; Lemma 2.10: ∮ F·dx = 0 Kriteri)?</div>
     <button type="button" class="mq-opt" data-idx="0">A) \(\operatorname{div}\mathbf{F} = 0\)</button>
     <button type="button" class="mq-opt" data-idx="1">B) \(\operatorname{rot}\mathbf{F} = \mathbf{0}\) (bölgenin şeklinden bağımsız olarak)</button>
     <button type="button" class="mq-opt" data-idx="2">C) \(\mathbf{F}\), \(G\) üzerinde bir Gradientenfeld'dir (\(\mathbf{F} = \nabla h\))</button>
     <button type="button" class="mq-opt" data-idx="3">D) \(|\mathbf{F}(\mathbf{x})|\) sabit bir sayıdır</button>
-    <div class="mq-fb" data-fb-correct="✓ Tam isabet! Satz 2.11(ii): Herhangi bir G bölgesinde konservatiflik ⇔ Gradientenfeld (ve Lemma 2.10 ile ⇔ her kapalı eğride ∮ F·dx = 0). rot F = 0 ise tek başına delikli bölgelerde yeterli değildir!" data-fb-wrong="✗ Dikkat! Satz 2.11(ii) konservatifliğin her bölgede tam olarak Gradientenfeld (F = ∇h) olmakla eşdeğer olduğunu söyler; rot F = 0 delikli bölgelerde yetmez (Bsp. 2.12)."></div>
+    <div class="mq-fb" data-fb-correct="✓ Tam isabet! Satz 2.11(ii): Herhangi bir G bölgesinde konservatiflik ⇔ Gradientenfeld (ve Lemma 2.10 — kapalı eğri kriteri: F konservatif ⇔ her kapalı Γ için ∮_Γ F·dx = 0 — ile ⇔ her kapalı eğride ∮ F·dx = 0). rot F = 0 ise tek başına delikli bölgelerde yeterli değildir!" data-fb-wrong="✗ Dikkat! Satz 2.11(ii) konservatifliğin her bölgede tam olarak Gradientenfeld (F = ∇h) olmakla eşdeğer olduğunu söyler; rot F = 0 delikli bölgelerde yetmez (Bsp. 2.12 — delikli düzlemde girdap alanı: F = (−y, x)ᵀ/(x²+y²), rot F = 0 ama ∮ F·dx = 2π ≠ 0)."></div>
   </div>
 
   <div style="text-align:right;margin-top:16px">
@@ -553,13 +553,13 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
     <span class="hero-tag">Lab 2: Kurvenintegral &amp; Wegunabhängigkeit</span>
   </div>
   <h1>Kap 2.3–2.4 — Poincaré Lemması, Yıldız Bölgeler, Homotopi ve 2. Temel Teorem</h1>
-  <p>Büyük sorunun kesin yanıtı (Skript S. 16–20): \(\operatorname{rot}\mathbf{F} = \mathbf{0}\) ne zaman skaler potansiyeli, \(\operatorname{div}\mathbf{F} = 0\) ne zaman vektör potansiyelini <strong>garanti eder</strong>? Açık kürelerde <span class="de-term" data-tr="Poincaré Lemması: yıldız bölgelerde rot F = 0 ⇔ Gradientenfeld ve div F = 0 ⇔ Rotationsfeld eşdeğerliğini kuran temel teorem.">Poincaré Lemma</span> formülleri, yıldız bölgeler (<span class="de-term" data-tr="Yıldız bölge: içinde öyle bir x₀ merkezi bulunan açık küme ki x₀'dan kümedeki her noktaya düz doğru parçası tamamen kümenin içinde kalır.">Sterngebiete</span>), koordinat eksenleri boyunca potansiyel inşası (Bsp. 2.19), <span class="de-term" data-tr="Homotopi değişmezliği: integrabilite koşulunu sağlayan alanlarda eğri sürekli deforme edildiğinde eğrisel integralin değişmemesi.">Homotopieinvarianz</span>, basit bağlantılı bölgelerde <strong>2. Hauptsatz</strong> ve kesik düzlemdeki (<span class="de-term" data-tr="Kesik düzlem: negatif x-ekseni ve orijin çıkarılmış ℝ² düzlemi; artık basit bağlantılı ve yıldız bölgedir.">geschlitzte Ebene</span>) açık argüman potansiyeli!</p>
+  <p>Büyük sorunun kesin yanıtı (Skript S. 16–20): \(\operatorname{rot}\mathbf{F} = \mathbf{0}\) ne zaman skaler potansiyeli, \(\operatorname{div}\mathbf{F} = 0\) ne zaman vektör potansiyelini <strong>garanti eder</strong>? Açık kürelerde <span class="de-term" data-tr="Poincaré Lemması: yıldız bölgelerde rot F = 0 ⇔ Gradientenfeld ve div F = 0 ⇔ Rotationsfeld eşdeğerliğini kuran temel teorem.">Poincaré Lemma</span> formülleri, yıldız bölgeler (<span class="de-term" data-tr="Yıldız bölge: içinde öyle bir x₀ merkezi bulunan açık küme ki x₀'dan kümedeki her noktaya düz doğru parçası tamamen kümenin içinde kalır.">Sterngebiete</span>), koordinat eksenleri boyunca potansiyel inşası (Bsp. 2.19 — eksenler boyunca potansiyel örneği: \(\mathbf{F} = (y^2\cos x,\; 2y\sin x + e^{2z},\; 2y e^{2z})^T \implies \varphi = y^2\sin x + y e^{2z} + C\)), <span class="de-term" data-tr="Homotopi değişmezliği: integrabilite koşulunu sağlayan alanlarda eğri sürekli deforme edildiğinde eğrisel integralin değişmemesi.">Homotopieinvarianz</span>, basit bağlantılı bölgelerde <strong>2. Hauptsatz</strong> ve kesik düzlemdeki (<span class="de-term" data-tr="Kesik düzlem: negatif x-ekseni ve orijin çıkarılmış ℝ² düzlemi; artık basit bağlantılı ve yıldız bölgedir.">geschlitzte Ebene</span>) açık argüman potansiyeli!</p>
 </div>
 
 <div class="sub-jump" aria-label="Kapitel 2.3-2.4 hızlı atlama çubuğu">
   <a href="#k2p-abbr">Kısaltmalar</a>
   <a href="#k2p-poincare">Lemma 2.13–2.17 Poincaré</a>
-  <a href="#k2p-achsen">Lemma 2.18–2.20 &amp; Bsp. 2.19</a>
+  <a href="#k2p-achsen">Lemma 2.18–2.20 (Eksen Potansiyeli) &amp; Bsp. 2.19</a>
   <a href="#k2p-homotopie">Lemma 2.21–Satz 2.25 Homotopie</a>
   <a href="#k2p-lab">Lab 2</a>
   <a href="#k2p-st7">Soru Tipi 7–8</a>
@@ -595,7 +595,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
 
   <div class="intuition-box">
     <div class="intuition-title">10 Saniyede Sezgi</div>
-    <p>Beispiel 2.12'de başımıza dert açan şey bölgenin ortasındaki delikti. Peki bölgenin içinde öyle bir "gözetleme kulesi" (\(\mathbf{x}_0\)) varsa ki oradan bölgenin <strong>her noktasına dümdüz, hiçbir duvara/deliğe çarpmadan lazer ışını</strong> çekilebiliyorsa? Bu şekle <span class="de-term" data-tr="Yıldız bölge: bir yıldız merkezinden her noktaya çekilen doğru parçasının tamamen bölgenin içinde kaldığı açık küme.">Sterngebiet</span> denir! Bu düz ışınlar (\(\mathbf{y}(t) = t\mathbf{x}\)) boyunca integral alarak hem skaler potansiyeli hem vektör potansiyelini <strong>açık formülle</strong> kurabiliriz!</p>
+    <p>Beispiel 2.12'de (delikli düzlemde girdap alanı: \(\mathbf{F}(x,y) = \frac{1}{x^2+y^2}(-y, x)^T\) üzerinde \(\operatorname{rot}\mathbf{F} = 0\) ama \(\oint_{K_R}\mathbf{F}\cdot d\mathbf{x} = 2\pi \neq 0\)) başımıza dert açan şey bölgenin ortasındaki delikti. Peki bölgenin içinde öyle bir "gözetleme kulesi" (\(\mathbf{x}_0\)) varsa ki oradan bölgenin <strong>her noktasına dümdüz, hiçbir duvara/deliğe çarpmadan lazer ışını</strong> çekilebiliyorsa? Bu şekle <span class="de-term" data-tr="Yıldız bölge: bir yıldız merkezinden her noktaya çekilen doğru parçasının tamamen bölgenin içinde kaldığı açık küme.">Sterngebiet</span> denir! Bu düz ışınlar (\(\mathbf{y}(t) = t\mathbf{x}\)) boyunca integral alarak hem skaler potansiyeli hem vektör potansiyelini <strong>açık formülle</strong> kurabiliriz!</p>
   </div>
 
   <div class="formula-card">
@@ -625,12 +625,12 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
       </div>
     </div>
     <div class="step-item" data-step-title="Adım 1 (1. Formül): Gradienti İntegralin İçine Al ve Çarpım Türevi Uygula">
-      <p>\(\mathbf{F} \in C^1\) pürüzsüzlüğü sayesinde kısmi türev integralin içine alınabilir (Kap. 3'te Satz 3.1 olarak göreceğimiz parametre integrali türev kuralı). \(\varphi(\mathbf{x}) := \int_0^1 \sum_{j=1}^3 F_j(t\mathbf{x}) x_j\,dt\) ifadesinin \(k\)-inci kısmi türevini (\(\mathbf{y} := t\mathbf{x} \implies \frac{\partial y_i}{\partial x_k} = t\delta_{ik}\) ve \(\frac{\partial x_j}{\partial x_k} = \delta_{jk}\)) hesaplayalım:</p>
+      <p>\(\mathbf{F} \in C^1\) pürüzsüzlüğü sayesinde kısmi türev integralin içine alınabilir (Kap. 3'te Satz 3.1 — sonlu aralıkta parametre integrali: sürekli \(f\) için \(F(\mathbf{x}) = \int_a^b f(\mathbf{x},t)\,dt\) süreklidir ve \(\partial_{x_k} F = \int_a^b \partial_{x_k} f(\mathbf{x},t)\,dt\) — olarak göreceğimiz parametre integrali türev kuralı). \(\varphi(\mathbf{x}) := \int_0^1 \sum_{j=1}^3 F_j(t\mathbf{x}) x_j\,dt\) ifadesinin \(k\)-inci kısmi türevini (\(\mathbf{y} := t\mathbf{x} \implies \frac{\partial y_i}{\partial x_k} = t\delta_{ik}\) ve \(\frac{\partial x_j}{\partial x_k} = \delta_{jk}\)) hesaplayalım:</p>
       \[ \frac{\partial\varphi}{\partial x_k}(\mathbf{x}) = \int_0^1 \frac{\partial}{\partial x_k}\left(\sum_{j=1}^3 F_j(t\mathbf{x})\,x_j\right)dt = \int_0^1 \left(\sum_{j=1}^3 \frac{\partial F_j}{\partial y_k}(t\mathbf{x})\cdot t x_j + F_k(t\mathbf{x})\right)dt \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Çarpım türevinde birinci parça \(F_j(t\mathbf{x})\)'in \(x_k\)'ye göre türevinden \(t\frac{\partial F_j}{\partial y_k}(t\mathbf{x})\) verdi, ikinci parça ise \(x_j\)'nin \(x_k\)'ye göre türevi \(\delta_{jk}\) olduğu için toplamdan sadece \(F_k(t\mathbf{x})\)'i seçti!</div>
     </div>
     <div class="step-item" data-step-title="Adım 2 (1. Formül): Integrabilite Koşuluyla Tam t-Türevine Dönüştür">
-      <p>Varsayımdan \(\operatorname{rot}\mathbf{F} = \mathbf{0}\), dolayısıyla Bemerkung 1.19 gereği her \(j, k\) için \(\frac{\partial F_j}{\partial y_k} = \frac{\partial F_k}{\partial y_j}\) geçerlidir! Bunu toplamın içine yazalım:</p>
+      <p>Varsayımdan \(\operatorname{rot}\mathbf{F} = \mathbf{0}\), dolayısıyla Bemerkung 1.19 (her boyutta (\(n\ge 2\)) integrabilite koşulu: \((\operatorname{Rot}\mathbf{F})_{jk} = \partial_k F_j - \partial_j F_k = 0\)) gereği her \(j, k\) için \(\frac{\partial F_j}{\partial y_k} = \frac{\partial F_k}{\partial y_j}\) geçerlidir! Bunu toplamın içine yazalım:</p>
       \[ \sum_{j=1}^3 \frac{\partial F_k}{\partial y_j}(t\mathbf{x})\,t x_j + F_k(t\mathbf{x}) = t\cdot\underbrace{\left(\sum_{j=1}^3 \frac{\partial F_k}{\partial y_j}(t\mathbf{x})\,x_j\right)}_{=\,\frac{d}{dt}F_k(t\mathbf{x})} + 1\cdot F_k(t\mathbf{x}) = \frac{d}{dt}\bigl(t\,F_k(t\mathbf{x})\bigr) \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> İndis değişimi (\(\partial_{y_k} F_j \to \partial_{y_j} F_k\)) sayesinde toplam tam olarak \(F_k(t\mathbf{x})\)'in \(t\)'ye göre zincir kuralı türevine, tüm integrand ise \(t\cdot F_k(t\mathbf{x})\) çarpımının tam \(t\)-türevine dönüştü!</div>
     </div>
@@ -639,7 +639,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
       <p>Dolayısıyla \(\nabla\varphi(\mathbf{x}) = \mathbf{F}(\mathbf{x})\)! (Dikkat: Bu ispat \(3\) yerine herhangi bir boyut \(n \ge 2\) için de aynen geçerlidir!)</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Dikkat edersen \(\varphi(\mathbf{x}) = \int_0^1 \mathbf{F}(t\mathbf{x})\cdot\mathbf{x}\,dt\), orijinden \(\mathbf{x}\)'e giden düz radyal ışın \(\gamma(t) = t\mathbf{x}\) (\(\dot{\gamma}(t) = \mathbf{x}\)) boyunca alınan eğrisel integralin ta kendisidir!</div>
     </div>
-    <div class="step-item" data-step-title="Adım 4 (2. Formül — Vektör Potansiyel): Lemma 1.21 ile rot(F(tx) × tx)">
+    <div class="step-item" data-step-title="Adım 4 (2. Formül — Vektör Potansiyel): Lemma 1.21 (çapraz çarpım özdeşlikleri: div(E×B) = B·rot E − E·rot B ve rot(E×B)) ile rot(F(tx) × tx)">
       <p>İkinci formülde \(\operatorname{rot}_{\mathbf{x}}\) operatörünü integralin içine alıp \(\mathbf{E}(\mathbf{x}) := \mathbf{F}(t\mathbf{x})\) ve \(\mathbf{B}(\mathbf{x}) := t\mathbf{x}\) için Lemma 1.21'i (\(\operatorname{rot}(\mathbf{E}\times\mathbf{B}) = \mathbf{E}\operatorname{div}\mathbf{B} - \mathbf{B}\operatorname{div}\mathbf{E} + (\mathbf{B}\cdot\nabla)\mathbf{E} - (\mathbf{E}\cdot\nabla)\mathbf{B}\)) adım adım hesaplayalım:</p>
       <ul>
         <li>\(\operatorname{div}_{\mathbf{x}}(t\mathbf{x}) = 3t \implies \mathbf{E}\operatorname{div}\mathbf{B} = 3t\,\mathbf{F}(t\mathbf{x})\).</li>
@@ -655,7 +655,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
     <div class="step-item" data-step-title="Adım 5 (3. Formül — Harmoniklik): ΔF = 0">
       <p>1. formülden \(\operatorname{rot}\mathbf{F} = \mathbf{0} \implies \mathbf{F} = \nabla\varphi\). O hâlde \(\Delta\varphi = \operatorname{div}(\nabla\varphi) = \operatorname{div}\mathbf{F} = 0\). İkinci ve üçüncü türevlerin sırası değiştiğinden:</p>
       \[ \Delta\mathbf{F} = \Delta(\nabla\varphi) = \nabla(\Delta\varphi) = \nabla(0) = \mathbf{0} \]
-      <p>(Not: \(\mathbf{F} \in C^2\) olduğundan doğrudan Lemma 1.23'ten de \(\Delta\mathbf{F} = \nabla(\operatorname{div}\mathbf{F}) - \operatorname{rot}(\operatorname{rot}\mathbf{F}) = \mathbf{0} - \mathbf{0} = \mathbf{0}\) çıkar!)</p>
+      <p>(Not: \(\mathbf{F} \in C^2\) olduğundan doğrudan Lemma 1.23'ten — \(\operatorname{div}(\operatorname{rot}\mathbf{E}) = 0\) ve \(\operatorname{rot}(\operatorname{rot}\mathbf{E}) = \nabla(\operatorname{div}\mathbf{E}) - \Delta\mathbf{E}\) — de \(\Delta\mathbf{F} = \nabla(\operatorname{div}\mathbf{F}) - \operatorname{rot}(\operatorname{rot}\mathbf{F}) = \mathbf{0} - \mathbf{0} = \mathbf{0}\) çıkar!)</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Hem kaynaksız (\(\operatorname{div}\mathbf{F}=0\)) hem rotasyonsuz (\(\operatorname{rot}\mathbf{F}=\mathbf{0}\)) bir alanın her bileşeninin Laplace denklemini sağladığını iki farklı yoldan da doğruladık.</div>
     </div>
   </div>
@@ -721,7 +721,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
       <text x="585" y="185" text-anchor="middle" font-size="11" fill="var(--text-muted)">Hiçbir nokta iki ucu birden düz görmez</text>
       <text x="585" y="199" text-anchor="middle" font-size="11" fill="var(--accent-cyan)" font-weight="700">(Yıldız değil ama einfach zus.!)</text>
     </svg>
-    <div class="diagram-caption">Üç kritik bölge tipi: (1) Sterngebiet — Poincaré Lemması doğrudan geçerli; (2) Ringgebiet — delikli, yıldız değil; (3) U-şekli — yıldız değil ama deliksiz (einfach zusammenhängend, Satz 2.25 geçerli!).</div>
+    <div class="diagram-caption">Üç kritik bölge tipi: (1) Sterngebiet — Poincaré Lemması doğrudan geçerli; (2) Ringgebiet — delikli, yıldız değil; (3) U-şekli — yıldız değil ama deliksiz (einfach zusammenhängend, Satz 2.25 — 2. Temel Teorem: basit bağlantılı bölgede \(\mathbf{F}\text{ konservatif} \iff \mathbf{F}\text{ integrabel}\) (\(\operatorname{rot}\mathbf{F} = \mathbf{0}\)) — geçerli!).</div>
   </div>
 </div>
 
@@ -736,7 +736,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
 
   <div class="intuition-box">
     <div class="intuition-title">10 Saniyede Sezgi</div>
-    <p>Lemma 2.13'teki radyal yol \(\mathbf{y}(t) = t\mathbf{x}\) yerine yoldan bağımsızlık süper gücümüzü kullanalım: \(\mathbf{x}_0 = (x_0, y_0, z_0)\)'dan \((x, y, z)\)'ye çapraz gitmek yerine dik açılı 3 adımda yürüyelim — önce sadece \(x\)'i değiştir, sonra sadece \(y\)'yi değiştir, en son sadece \(z\)'yi değiştir! Böylece her adımda yalnızca tek bir bileşen integrali alırız!</p>
+    <p>Lemma 2.13'teki (açık kürede Poincaré potansiyel formülleri: \(\varphi(\mathbf{x}) = \int_0^1 \mathbf{F}(t\mathbf{x})\cdot\mathbf{x}\,dt\) ve \(\mathbf{A}(\mathbf{x}) = \int_0^1 t\,\mathbf{F}(t\mathbf{x})\times\mathbf{x}\,dt\)) radyal yol \(\mathbf{y}(t) = t\mathbf{x}\) yerine yoldan bağımsızlık süper gücümüzü kullanalım: \(\mathbf{x}_0 = (x_0, y_0, z_0)\)'dan \((x, y, z)\)'ye çapraz gitmek yerine dik açılı 3 adımda yürüyelim — önce sadece \(x\)'i değiştir, sonra sadece \(y\)'yi değiştir, en son sadece \(z\)'yi değiştir! Böylece her adımda yalnızca tek bir bileşen integrali alırız!</p>
   </div>
 
   <div class="formula-card">
@@ -765,8 +765,8 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
         <li>\(\frac{\partial F_1}{\partial z} - \frac{\partial F_3}{\partial x} = 0 - 0 = 0\)</li>
         <li>\(\frac{\partial F_2}{\partial x} - \frac{\partial F_1}{\partial y} = 2y\cos x - 2y\cos x = 0\)</li>
       </ul>
-      <p>Dolayısıyla \(\operatorname{rot}\mathbf{F} = \mathbf{0}\) in \(\mathbb{R}^3\) ve Satz 2.15 gereği bir skaler potansiyel kesinlikle vardır!</p>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Lemma 2.18 formülü ancak \(\operatorname{rot}\mathbf{F} = \mathbf{0}\) ise potansiyel üretir; önce bu ön koşulu eksiksiz kanıtladık.</div>
+      <p>Dolayısıyla \(\operatorname{rot}\mathbf{F} = \mathbf{0}\) in \(\mathbb{R}^3\) ve Satz 2.15 (Poincaré Lemması (yıldız bölgede): \(\mathbf{F} = \nabla\varphi \iff \operatorname{rot}\mathbf{F} = \mathbf{0}\) ve \(\mathbf{F} = \operatorname{rot}\mathbf{A} \iff \operatorname{div}\mathbf{F} = 0\)) gereği bir skaler potansiyel kesinlikle vardır!</p>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Lemma 2.18 (eksenler boyunca skaler potansiyel formülü: \(\varphi(x,y,z) = \int_{x_0}^x F_1(t,y_0,z_0)\,dt + \int_{y_0}^y F_2(x,t,z_0)\,dt + \int_{z_0}^z F_3(x,y,t)\,dt\)) formülü ancak \(\operatorname{rot}\mathbf{F} = \mathbf{0}\) ise potansiyel üretir; önce bu ön koşulu eksiksiz kanıtladık.</div>
     </div>
     <div class="step-item" data-step-title="Adım 2: Akıllı Başlangıç Noktası x₀ = (0, 0, 0) Seç ve 1. İntegrali Al">
       <p>\(\mathbf{x}_0 = (0, 0, 0)\) seçmek birçok terimi anında sıfırlar! 1. integralde \(y_0 = 0,\; z_0 = 0\) koyarız:</p>
@@ -787,7 +787,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
     <div class="step-item" data-step-title="Adım 5: Üç İntegrali Topla ve ∇φ = F Sağlamasını Yap">
       \[ \varphi(x, y, z) = 0 + (y^2\sin x + y) + (y e^{2z} - y) = \boxed{y^2\sin x + y e^{2z}} \]
       <p><strong>Sağlama (\(\nabla\varphi \stackrel{?}{=} \mathbf{F}\)):</strong> \(\frac{\partial\varphi}{\partial x} = y^2\cos x = F_1\), \(\frac{\partial\varphi}{\partial y} = 2y\sin x + e^{2z} = F_2\), \(\frac{\partial\varphi}{\partial z} = 2y e^{2z} = F_3\). Her üç bileşen %100 tuttu!</p>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(+y\) ve \(-y\) birbirini götürdü; genel çözüm istenirse sonuna \(+C\) (\(C \in \mathbb{R}\)) eklenir (Bemerkung 2.20).</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(+y\) ve \(-y\) birbirini götürdü; genel çözüm istenirse sonuna \(+C\) (\(C \in \mathbb{R}\)) eklenir (Bemerkung 2.20 — potansiyel tekliği: skaler potansiyel sabit \(+C\) farkıyla, vektör potansiyeli \(+\nabla\psi\) farkıyla tektir).</div>
     </div>
   </div>
 
@@ -813,7 +813,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
 
   <div class="intuition-box">
     <div class="intuition-title">10 Saniyede Sezgi</div>
-    <p>Masanın üstünde kapalı bir lastik bant (\(\gamma_0\)) var. Masada hiç çivi (delik) yoksa lastiği masadan kaldırmadan yavaşça büzüp tek bir noktaya (\(\gamma_1 = \text{sabit}\)) kadar küçültebilirsin! Bu sürekli şekil değiştirmeye <span class="de-term" data-tr="Homotopi: s ∈ [0, 1] parametresiyle bir eğriyi bölgeden çıkmadan sürekli olarak başka bir eğriye deforme eden h(s, t) dönüşümü.">Homotopie</span> denir. İntegrabilite koşulunu (\(\operatorname{rot}\mathbf{F} = \mathbf{0}\)) sağlayan alanlarda, lastik bandı kaydırdıkça <strong>eğrisel integralin değeri kımıldamaz</strong> (Satz 2.22)! Lastik tek noktaya büzüldüğünde ise integral \(0\)'dır — işte deliksiz (basit bağlantılı) bölgelerde her rotasyonsuz alanın konservatif olmasının sırrı budur!</p>
+    <p>Masanın üstünde kapalı bir lastik bant (\(\gamma_0\)) var. Masada hiç çivi (delik) yoksa lastiği masadan kaldırmadan yavaşça büzüp tek bir noktaya (\(\gamma_1 = \text{sabit}\)) kadar küçültebilirsin! Bu sürekli şekil değiştirmeye <span class="de-term" data-tr="Homotopi: s ∈ [0, 1] parametresiyle bir eğriyi bölgeden çıkmadan sürekli olarak başka bir eğriye deforme eden h(s, t) dönüşümü.">Homotopie</span> denir. İntegrabilite koşulunu (\(\operatorname{rot}\mathbf{F} = \mathbf{0}\)) sağlayan alanlarda, lastik bandı kaydırdıkça <strong>eğrisel integralin değeri kımıldamaz</strong> (Satz 2.22 — homotopi değişmezliği: \(\operatorname{Rot}\mathbf{F} = 0\) iken homotopik eğrilerde \(\int_{\gamma_0}\mathbf{F}\cdot d\mathbf{x} = \int_{\gamma_1}\mathbf{F}\cdot d\mathbf{x}\))! Lastik tek noktaya büzüldüğünde ise integral \(0\)'dır — işte deliksiz (basit bağlantılı) bölgelerde her rotasyonsuz alanın konservatif olmasının sırrı budur!</p>
   </div>
 
   <div class="formula-card">
@@ -832,20 +832,20 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
         <button type="button" class="step-btn" data-step-action="all">Tüm Adımları Göster</button>
       </div>
     </div>
-    <div class="step-item" data-step-title="Adım 1 (Lemma 2.21): İki Tarafı Çarpım ve Zincir Kuralıyla Aç">
+    <div class="step-item" data-step-title="Adım 1 (Lemma 2.21 — homotopi türev takas özdeşliği: ∂_s(F(h)·∂_t h) = ∂_t(F(h)·∂_s h)): İki Tarafı Çarpım ve Zincir Kuralıyla Aç">
       <p>Sol tarafı bileşen toplamı \(\sum_{k=1}^n F_k(h)\,\partial_t h_k\) olarak yazıp \(s\)'ye göre türev alalım:</p>
       \[ \text{Sol} = \sum_{k=1}^n \sum_{j=1}^n \frac{\partial F_k}{\partial x_j}(h)\,\frac{\partial h_j}{\partial s}\,\frac{\partial h_k}{\partial t} + \sum_{k=1}^n F_k(h)\,\frac{\partial^2 h_k}{\partial s \partial t} \]
       <p>Sağ tarafı da \(t\)'ye göre türevleyelim:</p>
       \[ \text{Sağ} = \sum_{j=1}^n \sum_{k=1}^n \frac{\partial F_j}{\partial x_k}(h)\,\frac{\partial h_k}{\partial t}\,\frac{\partial h_j}{\partial s} + \sum_{k=1}^n F_k(h)\,\frac{\partial^2 h_k}{\partial t \partial s} \]
       <p>\(\mathbf{F}\)'nin integrabilite koşulundan \(\frac{\partial F_k}{\partial x_j} = \frac{\partial F_j}{\partial x_k}\) olduğu için 1. çift toplamlar birebir eşittir; \(h \in C^2\) olduğundan Schwarz teoremiyle \(\frac{\partial^2 h_k}{\partial s\partial t} = \frac{\partial^2 h_k}{\partial t\partial s}\) olduğu için 2. toplamlar da birebir eşittir! \(\implies \text{Sol} = \text{Sağ}\).</p>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Lemma 2.21'in arkasında gizli hiçbir büyü yok: sadece çarpım türevi + integrabilite (\(\partial_j F_k = \partial_k F_j\)) + Schwarz teoremi!</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Lemma 2.21'in (homotopi türev takas özdeşliği: integrabilite altında \(\partial_s(\mathbf{F}(h)\cdot \partial_t h) = \partial_t(\mathbf{F}(h)\cdot \partial_s h)\)) arkasında gizli hiçbir büyü yok: sadece çarpım türevi + integrabilite (\(\partial_j F_k = \partial_k F_j\)) + Schwarz teoremi!</div>
     </div>
-    <div class="step-item" data-step-title="Adım 2 (Satz 2.22): Eğri Ailesi γ_s(t) = h(s,t) İntegralinin s-Türevi">
-      <p>\(\gamma_s(t) := h(s, t)\) eğri ailesi boyunca integralin \(s\)'ye göre değişim hızını hesaplayıp Lemma 2.21'i ve 1D Temel Teoremi kullanalım:</p>
+    <div class="step-item" data-step-title="Adım 2 (Satz 2.22 — homotopi değişmezliği: Rot F = 0 iken homotopik eğrilerde ∫_{γ₀} F·dx = ∫_{γ₁} F·dx): Eğri Ailesi γ_s(t) = h(s,t) İntegralinin s-Türevi">
+      <p>\(\gamma_s(t) := h(s, t)\) eğri ailesi boyunca integralin \(s\)'ye göre değişim hızını hesaplayıp Lemma 2.21'i (homotopi türev takas özdeşliği: integrabilite altında \(\partial_s(\mathbf{F}(h)\cdot \partial_t h) = \partial_t(\mathbf{F}(h)\cdot \partial_s h)\)) ve 1D Temel Teoremi kullanalım:</p>
       \[ \begin{aligned} \frac{d}{ds}\int_{\gamma_s} \mathbf{F}\cdot d\mathbf{x} &= \int_a^b \frac{\partial}{\partial s}\left(\mathbf{F}(h(s,t))\cdot\frac{\partial h}{\partial t}(s,t)\right)dt \\ &= \int_a^b \frac{\partial}{\partial t}\left(\mathbf{F}(h(s,t))\cdot\frac{\partial h}{\partial s}(s,t)\right)dt = \left[\mathbf{F}(h(s,t))\cdot\frac{\partial h}{\partial s}(s,t)\right]_{t=a}^{t=b} \end{aligned} \]
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> \(s\)'ye göre türev integralin içinde \(t\)'ye göre tam türeve dönüştü, böylece tüm integral sadece \(t=a\) ve \(t=b\) uç noktalarının farkına indirgendi!</div>
     </div>
-    <div class="step-item" data-step-title="Adım 3 (Satz 2.22): Uç Nokta Teriminin Sıfır Olduğu İki Durum">
+    <div class="step-item" data-step-title="Adım 3 (Satz 2.22 — homotopi değişmezliği: Rot F = 0 iken homotopik eğrilerde ∫_{γ₀} F·dx = ∫_{γ₁} F·dx): Uç Nokta Teriminin Sıfır Olduğu İki Durum">
       <p>Sağdaki sınır farkı şu iki durumda tüm \(s \in [0, 1]\) için sıfır olur (\(\frac{d}{ds}\int_{\gamma_s}\mathbf{F}\cdot d\mathbf{x} = 0 \implies\) integral \(s\)'den bağımsızdır!):</p>
       <ul>
         <li><strong>(i) Kapalı eğrilerin homotopisi:</strong> \(h(s, a) = h(s, b)\) tüm \(s \in [0, 1]\) için. (Başlangıç ve bitiş her an aynı nokta olduğundan hem \(\mathbf{F}(h(s,a))=\mathbf{F}(h(s,b))\) hem \(\partial_s h(s,a)=\partial_s h(s,b)\) eşit olur ve fark \(0\) çıkar!)</li>
@@ -921,11 +921,11 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
     <h4>Satz 2.25 — 2. Hauptsatz für Kurvenintegrale <span class="badge">Skript S. 20</span></h4>
     <p>\(G \subset \mathbb{R}^n\) <strong>basit bağlantılı</strong> (<em>einfach zusammenhängend</em>) bir bölge ve \(\mathbf{F} \in C^1(G; \mathbb{R}^n)\) olsun. O hâlde:</p>
     \[ \boxed{\mathbf{F}\text{ ist konservativ in }G \iff \mathbf{F}\text{ ist integrabel in }G \quad \bigl(\text{yani } n = 2, 3\text{ için } \operatorname{rot}\mathbf{F} = \mathbf{0}\bigr)} \]
-    <p><strong>Kanıt (Skript S. 20):</strong> (\(\Rightarrow\)) zaten Satz 2.11 + Lemma 1.22'den bilinmektedir. (\(\Leftarrow\)) için \(G\) içinde düzenli kapalı herhangi bir \(\gamma : [a,b] \to G\) eğrisi alalım. \(G\) basit bağlantılı olduğundan \(h(0,t) = \gamma(t)\) ve \(h(1,t) = \gamma_1(t) \equiv \text{sabit nokta}\) sağlayan bir homotopi \(h\) vardır. Sabit nokta eğrisinde \(\dot{\gamma}_1 \equiv \mathbf{0}\) olduğundan \(\oint_{\gamma_1}\mathbf{F}\cdot d\mathbf{x} = 0\)'dır. \(h \in C^2\) ise Satz 2.22 (Homotopieinvarianz) gereği \(\oint_\gamma \mathbf{F}\cdot d\mathbf{x} = \oint_{\gamma_1}\mathbf{F}\cdot d\mathbf{x} = 0\) bulunur (genel sürekli \(h\) pürüzsüzleştirme / <em>Glättung</em> ile elde edilir). Lemma 2.10'dan \(\mathbf{F}\) konservatiftir!</p>
+    <p><strong>Kanıt (Skript S. 20):</strong> (\(\Rightarrow\)) zaten Satz 2.11 (eğri integralleri için 1. Temel Teorem: \(\mathbf{F}\text{ konservatif} \iff \mathbf{F} = \nabla h\) ve \(\int_\gamma \nabla h\cdot d\mathbf{x} = h(\gamma(b)) - h(\gamma(a))\)) + Lemma 1.22'den (her \(C^2\) gradient alanı rotasyonsuzdur: \(\operatorname{rot}(\nabla\varphi) = \mathbf{0}\)) bilinmektedir. (\(\Leftarrow\)) için \(G\) içinde düzenli kapalı herhangi bir \(\gamma : [a,b] \to G\) eğrisi alalım. \(G\) basit bağlantılı olduğundan \(h(0,t) = \gamma(t)\) ve \(h(1,t) = \gamma_1(t) \equiv \text{sabit nokta}\) sağlayan bir homotopi \(h\) vardır. Sabit nokta eğrisinde \(\dot{\gamma}_1 \equiv \mathbf{0}\) olduğundan \(\oint_{\gamma_1}\mathbf{F}\cdot d\mathbf{x} = 0\)'dır. \(h \in C^2\) ise Satz 2.22 (Homotopieinvarianz) gereği \(\oint_\gamma \mathbf{F}\cdot d\mathbf{x} = \oint_{\gamma_1}\mathbf{F}\cdot d\mathbf{x} = 0\) bulunur (genel sürekli \(h\) pürüzsüzleştirme / <em>Glättung</em> ile elde edilir). Lemma 2.10'dan (kapalı eğri kriteri: \(\mathbf{F}\text{ konservatif} \iff \text{her kapalı }\Gamma\text{ için }\oint_\Gamma \mathbf{F}\cdot d\mathbf{x} = 0\)) \(\mathbf{F}\) konservatiftir!</p>
   </div>
 
   <h3>Kesik Düzlemde Açık Argüman Potansiyeli \(\varphi(x, y)\) (Skript S. 20)</h3>
-  <p>Beispiel 2.12'deki \(\mathbf{F}(x,y) = \frac{1}{x^2+y^2}\begin{pmatrix}-y \\ x\end{pmatrix}\) alanının tanım kümesini \(\mathbb{R}^2 \setminus \{\mathbf{0}\}\) yerine <strong>kesik düzlem</strong> \(G = \mathbb{R}^2 \setminus \{(x,0) \in \mathbb{R}^2 : x \le 0\}\) seçersek, \(G\) artık basit bağlantılıdır (hatta yıldız bölgedir!). Dolayısıyla Satz 2.25 gereği bir skaler potansiyel <strong>var olmak zorundadır</strong>! Bu potansiyel, \((-\pi, \pi)\) değer aralıklı <span class="de-term" data-tr="Argüman fonksiyonu (kutup açısı): kesik düzlemdeki her (x, y) noktasının pozitif x-ekseniyle yaptığı (−π, π) aralığındaki açı.">Argumentfunktion</span> \(\varphi(x,y)\)'dir:</p>
+  <p>Beispiel 2.12'deki \(\mathbf{F}(x,y) = \frac{1}{x^2+y^2}\begin{pmatrix}-y \\ x\end{pmatrix}\) alanının tanım kümesini \(\mathbb{R}^2 \setminus \{\mathbf{0}\}\) yerine <strong>kesik düzlem</strong> \(G = \mathbb{R}^2 \setminus \{(x,0) \in \mathbb{R}^2 : x \le 0\}\) seçersek, \(G\) artık basit bağlantılıdır (hatta yıldız bölgedir!). Dolayısıyla Satz 2.25 (2. Temel Teorem: basit bağlantılı bölgede \(\mathbf{F}\text{ konservatif} \iff \mathbf{F}\text{ integrabel}\) (\(\operatorname{rot}\mathbf{F} = \mathbf{0}\))) gereği bir skaler potansiyel <strong>var olmak zorundadır</strong>! Bu potansiyel, \((-\pi, \pi)\) değer aralıklı <span class="de-term" data-tr="Argüman fonksiyonu (kutup açısı): kesik düzlemdeki her (x, y) noktasının pozitif x-ekseniyle yaptığı (−π, π) aralığındaki açı.">Argumentfunktion</span> \(\varphi(x,y)\)'dir:</p>
 
   <div class="formula-card">
     \[ \varphi(x, y) = \begin{cases} \arctan(y/x), & x > 0 \\ \frac{\pi}{2} - \arctan(x/y), & x \le 0,\;\; y > 0 \\ -\frac{\pi}{2} - \arctan(x/y), & x \le 0,\;\; y < 0 \end{cases} \implies \nabla\varphi(x, y) = \frac{1}{x^2 + y^2}\begin{pmatrix} -y \\ x \end{pmatrix} \quad \forall (x,y) \in G \]
@@ -957,8 +957,8 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
     <div class="step-item" data-step-title="Adım 3: Neden Delikli Düzlem ℝ² \ {0}'da Çalışmaz?">
       <p>Negatif \(x\)-eksenine (\(x < 0\)) yukarıdan (\(y \to 0^+\)) yaklaşalım: \(x/y \to -\infty \implies \arctan(x/y) \to -\frac{\pi}{2} \implies \varphi \to \frac{\pi}{2} - (-\frac{\pi}{2}) = \mathbf{+\pi}\).</p>
       <p>Aynı noktaya aşağıdan (\(y \to 0^-\)) yaklaşalım: \(x/y \to +\infty \implies \arctan(x/y) \to +\frac{\pi}{2} \implies \varphi \to -\frac{\pi}{2} - (+\frac{\pi}{2}) = \mathbf{-\pi}\).</p>
-      <p>Negatif \(x\)-ekseni boyunca <strong>\((+\pi) - (-\pi) = 2\pi\)</strong> büyüklüğünde kapatılamaz bir uçurum (süreksizlik sıçraması) oluşur — tam olarak Bsp. 2.12'deki \(\oint_{K_R}\mathbf{F}\cdot d\mathbf{x} = 2\pi\) değeri! İşte yarığı kesmek bu sıçrama çizgisini bölgeden çıkarır!</p>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Bsp. 2.12'deki \(2\pi\) sayısının, çok değerli kutup açısı \(\theta\)'nın bir tam turdaki sıçramasından ibaret olduğunu görmüş olduk!</div>
+      <p>Negatif \(x\)-ekseni boyunca <strong>\((+\pi) - (-\pi) = 2\pi\)</strong> büyüklüğünde kapatılamaz bir uçurum (süreksizlik sıçraması) oluşur — tam olarak Bsp. 2.12'deki (delikli düzlemde girdap alanı: \(\mathbf{F}(x,y) = \frac{1}{x^2+y^2}(-y, x)^T\) üzerinde \(\operatorname{rot}\mathbf{F} = 0\) ama \(\oint_{K_R}\mathbf{F}\cdot d\mathbf{x} = 2\pi \neq 0\)) \(\oint_{K_R}\mathbf{F}\cdot d\mathbf{x} = 2\pi\) değeri! İşte yarığı kesmek bu sıçrama çizgisini bölgeden çıkarır!</p>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Bsp. 2.12'deki (delikli düzlemde girdap alanı: \(\mathbf{F}(x,y) = \frac{1}{x^2+y^2}(-y, x)^T\) üzerinde \(\operatorname{rot}\mathbf{F} = 0\) ama \(\oint_{K_R}\mathbf{F}\cdot d\mathbf{x} = 2\pi \neq 0\)) \(2\pi\) sayısının, çok değerli kutup açısı \(\theta\)'nın bir tam turdaki sıçramasından ibaret olduğunu görmüş olduk!</div>
     </div>
   </div>
 </div>
@@ -971,17 +971,17 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
     </div>
     <span class="badge purple">Canlı SVG Simülasyonu</span>
   </div>
-  <p>Aşağıdaki canlı simülasyonda konservatif \(\nabla(x^2 y + y^2)\) alanı ile Bsp. 2.12 girdap alanı arasında geçiş yap; iki nokta arasındaki farklı yolların (düz doğru vs. eğri yay) aynı sonucu verip vermediğini ve kapalı çemberde \(R\) yarıçapı değişirken \(2\pi\)'nin nasıl sabit kaldığını canlı gözlemle!</p>
+  <p>Aşağıdaki canlı simülasyonda konservatif \(\nabla(x^2 y + y^2)\) alanı ile Bsp. 2.12 (delikli düzlemde girdap alanı: \(\mathbf{F}(x,y) = \frac{1}{x^2+y^2}(-y, x)^T\) üzerinde \(\operatorname{rot}\mathbf{F} = 0\) ama \(\oint_{K_R}\mathbf{F}\cdot d\mathbf{x} = 2\pi \neq 0\)) girdap alanı arasında geçiş yap; iki nokta arasındaki farklı yolların (düz doğru vs. eğri yay) aynı sonucu verip vermediğini ve kapalı çemberde \(R\) yarıçapı değişirken \(2\pi\)'nin nasıl sabit kaldığını canlı gözlemle!</p>
   <div id="lab-hm3-lineint" class="lab-mount"></div>
 </div>
 
 <!-- SORU TİPLERİ 7 & 8 + 1'E 1 ÖZGÜN PRATİKLER -->
 <div class="rezept-box" id="k2p-st7">
-  <div class="rezept-title">Soru Tipi 7: 3D Rotasyonsuz Alana Lemma 2.18 ile Skaler Potansiyel Kurma (Bsp. 2.19 Tipi) — Çözüm Tarifi</div>
+  <div class="rezept-title">Soru Tipi 7: 3D Rotasyonsuz Alana Lemma 2.18 (eksenler boyunca skaler potansiyel formülü: \(\varphi(x,y,z) = \int_{x_0}^x F_1(t,y_0,z_0)\,dt + \int_{y_0}^y F_2(x,t,z_0)\,dt + \int_{z_0}^z F_3(x,y,t)\,dt\)) ile Skaler Potansiyel Kurma (Bsp. 2.19 — eksenler boyunca potansiyel örneği: \(\mathbf{F} = (y^2\cos x,\; 2y\sin x + e^{2z},\; 2y e^{2z})^T \implies \varphi = y^2\sin x + y e^{2z} + C\) — Tipi) — Çözüm Tarifi</div>
   <p><strong>Sınavda nereden tanırsın?</strong> 3D bir \(\mathbf{F}(x,y,z)\) verilip <em>"Zeigen Sie, dass \(\mathbf{F}\) ein Gradientenfeld ist und bestimmen Sie ein Skalarpotential \(\varphi\)"</em> sorulur.</p>
   <ol>
     <li><strong>Bölgeyi adlandır:</strong> Tanım kümesi \(\mathbb{R}^3\) (veya \(x > 0\) yarı uzayı) bir <strong>Sterngebiet</strong> (dolayısıyla <em>einfach zusammenhängend</em>) olduğunu 1 cümleyle yaz! (Bunu yazmazsan Klausur'da 1 puan kesilir!)</li>
-    <li><strong>\(\operatorname{rot}\mathbf{F} = \mathbf{0}\) olduğunu göster:</strong> Her 3 bileşeni açıkça yazarak sıfır olduğunu kanıtla (Satz 2.15).</li>
+    <li><strong>\(\operatorname{rot}\mathbf{F} = \mathbf{0}\) olduğunu göster:</strong> Her 3 bileşeni açıkça yazarak sıfır olduğunu kanıtla (Satz 2.15 — Poincaré Lemması (yıldız bölgede): \(\mathbf{F} = \nabla\varphi \iff \operatorname{rot}\mathbf{F} = \mathbf{0}\) ve \(\mathbf{F} = \operatorname{rot}\mathbf{A} \iff \operatorname{div}\mathbf{F} = 0\)).</li>
     <li><strong>Lemma 2.18 (veya kısmi integral) uygula:</strong> Akıllı bir \(\mathbf{x}_0 = (x_0, y_0, z_0)\) seç (genellikle \((0,0,0)\); eğer \(\ln\) veya \(1/x\) varsa \((1,1,1)\)):
       \[ \varphi(x,y,z) = \int_{x_0}^x F_1(t, y_0, z_0)\,dt + \int_{y_0}^y F_2(x, t, z_0)\,dt + \int_{z_0}^z F_3(x, y, t)\,dt \]
     </li>
@@ -992,13 +992,13 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
 
 <div class="practice-card" id="k2p-p7">
   <div class="practice-head">
-    <div class="practice-title">Sana Özel Özgün Alıştırma 7 (Soru Tipi 7 — 3D Potansiyel İnşası, Lemma 2.18)</div>
+    <div class="practice-title">Sana Özel Özgün Alıştırma 7 (Soru Tipi 7 — 3D Potansiyel İnşası, Lemma 2.18 — eksenler boyunca skaler potansiyel formülü: \(\varphi(x,y,z) = \int_{x_0}^x F_1(t,y_0,z_0)\,dt + \int_{y_0}^y F_2(x,t,z_0)\,dt + \int_{z_0}^z F_3(x,y,t)\,dt\))</div>
     <span class="badge purple">1'e 1 Pratik</span>
   </div>
   <p>\(\mathbb{R}^3\) üzerinde \(\mathbf{F}(x, y, z) = \bigl(2xz + \cos y,\;\; -x\sin y + 3y^2,\;\; x^2 + 4z\bigr)^T\) vektör alanı veriliyor.</p>
   <ol>
     <li>Satz 2.15 (Poincaré Lemma) yardımıyla \(\mathbf{F}\)'nin \(\mathbb{R}^3\) üzerinde bir Gradientenfeld olduğunu kanıtlayınız.</li>
-    <li>\(\mathbf{x}_0 = (0, 0, 0)\) seçerek Lemma 2.18 formülüyle \(\varphi(x, y, z)\) skaler potansiyelini adım adım bulunuz ve \(\nabla\varphi = \mathbf{F}\) sağlamasını yapınız.</li>
+    <li>\(\mathbf{x}_0 = (0, 0, 0)\) seçerek Lemma 2.18 (eksenler boyunca skaler potansiyel formülü: \(\varphi(x,y,z) = \int_{x_0}^x F_1(t,y_0,z_0)\,dt + \int_{y_0}^y F_2(x,t,z_0)\,dt + \int_{z_0}^z F_3(x,y,t)\,dt\)) formülüyle \(\varphi(x, y, z)\) skaler potansiyelini adım adım bulunuz ve \(\nabla\varphi = \mathbf{F}\) sağlamasını yapınız.</li>
   </ol>
   <div class="hint-row">
     <button type="button" class="hint-btn" data-hint="1">İpucu 1: Nereden başlanır?</button>
@@ -1009,7 +1009,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
     <p>Önce \(\mathbb{R}^3\)'ün bir Sterngebiet olduğunu belirt, sonra 3 rotasyon bileşeninin sıfır olduğunu göster (\(\partial_y F_3 - \partial_z F_2 = 0\), \(\partial_z F_1 - \partial_x F_3 = 2x - 2x = 0\), \(\partial_x F_2 - \partial_y F_1 = -\sin y - (-\sin y) = 0\)).</p>
   </div>
   <div class="hint-panel" data-hint-panel="2">
-    <p>Lemma 2.18'de \(F_1(t, 0, 0) = 2t(0) + \cos 0 = 1\) (DİKKAT: \(\cos 0 = 1\)!), \(F_2(x, t, 0) = -x\sin t + 3t^2\), \(F_3(x, y, t) = x^2 + 4t\).</p>
+    <p>Lemma 2.18'de (eksenler boyunca skaler potansiyel formülü: \(\varphi(x,y,z) = \int_{x_0}^x F_1(t,y_0,z_0)\,dt + \int_{y_0}^y F_2(x,t,z_0)\,dt + \int_{z_0}^z F_3(x,y,t)\,dt\)) \(F_1(t, 0, 0) = 2t(0) + \cos 0 = 1\) (DİKKAT: \(\cos 0 = 1\)!), \(F_2(x, t, 0) = -x\sin t + 3t^2\), \(F_3(x, y, t) = x^2 + 4t\).</p>
   </div>
   <div class="hint-panel" data-hint-panel="3">
     <p>Ara kontrol: Üç integral sırasıyla \(x\), \((x\cos y - x + y^3)\), \((x^2 z + 2z^2)\) çıkmalıdır! Toplamda \(+x\) ve \(-x\) götürür ve \(\varphi(x,y,z) = x\cos y + y^3 + x^2 z + 2z^2\) kalır!</p>
@@ -1017,15 +1017,15 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
   <details class="sol-box">
     <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
-      <p><strong>1. Gradientenfeld Kanıtı (Satz 2.15):</strong></p>
+      <p><strong>1. Gradientenfeld Kanıtı (Satz 2.15 — Poincaré Lemması (yıldız bölgede): \(\mathbf{F} = \nabla\varphi \iff \operatorname{rot}\mathbf{F} = \mathbf{0}\) ve \(\mathbf{F} = \operatorname{rot}\mathbf{A} \iff \operatorname{div}\mathbf{F} = 0\)):</strong></p>
       <p>\(\mathbf{F} \in C^1(\mathbb{R}^3; \mathbb{R}^3)\) ve tanım kümesi \(\mathbb{R}^3\) bir <strong>Sterngebiet</strong>'tir. Rotasyon bileşenleri:</p>
       <ul>
         <li>\(\frac{\partial F_3}{\partial y} - \frac{\partial F_2}{\partial z} = 0 - 0 = 0\)</li>
         <li>\(\frac{\partial F_1}{\partial z} - \frac{\partial F_3}{\partial x} = 2x - 2x = 0\)</li>
         <li>\(\frac{\partial F_2}{\partial x} - \frac{\partial F_1}{\partial y} = (-\sin y) - (-\sin y) = 0\)</li>
       </ul>
-      <p>Dolayısıyla \(\operatorname{rot}\mathbf{F} = \mathbf{0}\) ve Satz 2.15 gereği \(\mathbf{F}\) bir Gradientenfeld'dir.</p>
-      <p><strong>2. Lemma 2.18 ile Potansiyel İnşası (\(\mathbf{x}_0 = (0,0,0)\)):</strong></p>
+      <p>Dolayısıyla \(\operatorname{rot}\mathbf{F} = \mathbf{0}\) ve Satz 2.15 (Poincaré Lemması (yıldız bölgede): \(\mathbf{F} = \nabla\varphi \iff \operatorname{rot}\mathbf{F} = \mathbf{0}\) ve \(\mathbf{F} = \operatorname{rot}\mathbf{A} \iff \operatorname{div}\mathbf{F} = 0\)) gereği \(\mathbf{F}\) bir Gradientenfeld'dir.</p>
+      <p><strong>2. Lemma 2.18 (eksenler boyunca skaler potansiyel formülü: \(\varphi(x,y,z) = \int_{x_0}^x F_1(t,y_0,z_0)\,dt + \int_{y_0}^y F_2(x,t,z_0)\,dt + \int_{z_0}^z F_3(x,y,t)\,dt\)) ile Potansiyel İnşası (\(\mathbf{x}_0 = (0,0,0)\)):</strong></p>
       <ul>
         <li><strong>1. İntegral:</strong> \(F_1(t, 0, 0) = 2t\cdot 0 + \cos(0) = 1 \implies \int_0^x 1\,dt = x\).</li>
         <li><strong>2. İntegral:</strong> \(F_2(x, t, 0) = -x\sin t + 3t^2\):
@@ -1046,11 +1046,11 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
 </div>
 
 <div class="rezept-box" id="k2p-st8">
-  <div class="rezept-title">Soru Tipi 8: Poincaré Vektör Potansiyeli İnşası (Lemma 2.13) &amp; Coulomb-Eichung Testi — Çözüm Tarifi</div>
+  <div class="rezept-title">Soru Tipi 8: Poincaré Vektör Potansiyeli İnşası (Lemma 2.13 — açık kürede Poincaré potansiyel formülleri: \(\varphi(\mathbf{x}) = \int_0^1 \mathbf{F}(t\mathbf{x})\cdot\mathbf{x}\,dt\) ve \(\mathbf{A}(\mathbf{x}) = \int_0^1 t\,\mathbf{F}(t\mathbf{x})\times\mathbf{x}\,dt\)) &amp; Coulomb-Eichung Testi — Çözüm Tarifi</div>
   <p><strong>Sınavda nereden tanırsın?</strong> \(\operatorname{div}\mathbf{B} = 0\) olan bir 3D vektör alanı verilip \(\mathbf{B} = \operatorname{rot}\mathbf{A}\) sağlayan bir <strong>Vektorpotential \(\mathbf{A}\)</strong> bulman istenir.</p>
   <ol>
-    <li><strong>Ön koşul kontrolü:</strong> Tanım kümesinin yıldız bölge (ör. \(\mathbb{R}^3\)) olduğunu ve \(\operatorname{div}\mathbf{B} = 0\) sağlandığını göster (Satz 2.15).</li>
-    <li><strong>Lemma 2.13 formülünü uygula:</strong>
+    <li><strong>Ön koşul kontrolü:</strong> Tanım kümesinin yıldız bölge (ör. \(\mathbb{R}^3\)) olduğunu ve \(\operatorname{div}\mathbf{B} = 0\) sağlandığını göster (Satz 2.15 — Poincaré Lemması (yıldız bölgede): \(\mathbf{F} = \nabla\varphi \iff \operatorname{rot}\mathbf{F} = \mathbf{0}\) ve \(\mathbf{F} = \operatorname{rot}\mathbf{A} \iff \operatorname{div}\mathbf{F} = 0\)).</li>
+    <li><strong>Lemma 2.13 (açık kürede Poincaré potansiyel formülleri: \(\varphi(\mathbf{x}) = \int_0^1 \mathbf{F}(t\mathbf{x})\cdot\mathbf{x}\,dt\) ve \(\mathbf{A}(\mathbf{x}) = \int_0^1 t\,\mathbf{F}(t\mathbf{x})\times\mathbf{x}\,dt\)) formülünü uygula:</strong>
       \[ \mathbf{A}(\mathbf{x}) = \int_0^1 \mathbf{B}(t\mathbf{x}) \times (t\mathbf{x})\,dt \]
     </li>
     <li><strong>Çapraz çarpımı bileşen bileşen hesapla:</strong> Determinant veya \(\mathbf{a}\times\mathbf{b} = (a_2 b_3 - a_3 b_2,\; a_3 b_1 - a_1 b_3,\; a_1 b_2 - a_2 b_1)^T\) ile her bileşeni \(t\)'ye göre \(0\)'dan \(1\)'e entegre et!</li>
@@ -1065,7 +1065,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
   </div>
   <p>\(\mathbb{R}^3\) üzerinde sabit bir homojen manyetik alan \(\mathbf{B}(x, y, z) = \begin{pmatrix} 0 \\ 0 \\ B_0 \end{pmatrix}\) (\(B_0 \in \mathbb{R}\) sabit) veriliyor.</p>
   <ol>
-    <li>\(\operatorname{div}\mathbf{B} = 0\) olduğunu doğrulayıp Lemma 2.13 formülüyle \(\mathbf{A}(\mathbf{x}) = \int_0^1 \mathbf{B}(t\mathbf{x}) \times t\mathbf{x}\,dt\) vektör potansiyelini hesaplayınız.</li>
+    <li>\(\operatorname{div}\mathbf{B} = 0\) olduğunu doğrulayıp Lemma 2.13 (açık kürede Poincaré potansiyel formülleri: \(\varphi(\mathbf{x}) = \int_0^1 \mathbf{F}(t\mathbf{x})\cdot\mathbf{x}\,dt\) ve \(\mathbf{A}(\mathbf{x}) = \int_0^1 t\,\mathbf{F}(t\mathbf{x})\times\mathbf{x}\,dt\)) formülüyle \(\mathbf{A}(\mathbf{x}) = \int_0^1 \mathbf{B}(t\mathbf{x}) \times t\mathbf{x}\,dt\) vektör potansiyelini hesaplayınız.</li>
     <li>\(\operatorname{rot}\mathbf{A} = \mathbf{B}\) olduğunu doğrulayınız ve bu \(\mathbf{A}\)'nın Coulomb ayarında (\(\operatorname{div}\mathbf{A} = 0\)) olup olmadığını kontrol ediniz.</li>
   </ol>
   <div class="hint-row">
@@ -1085,7 +1085,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
   <details class="sol-box">
     <summary>Adım Adım Tam Çözümü Göster</summary>
     <div class="sol-body">
-      <p><strong>1. \(\operatorname{div}\mathbf{B} = 0\) ve Vektör Potansiyeli İnşası (Lemma 2.13):</strong></p>
+      <p><strong>1. \(\operatorname{div}\mathbf{B} = 0\) ve Vektör Potansiyeli İnşası (Lemma 2.13 — açık kürede Poincaré potansiyel formülleri: \(\varphi(\mathbf{x}) = \int_0^1 \mathbf{F}(t\mathbf{x})\cdot\mathbf{x}\,dt\) ve \(\mathbf{A}(\mathbf{x}) = \int_0^1 t\,\mathbf{F}(t\mathbf{x})\times\mathbf{x}\,dt\)):</strong></p>
       <p>\(\mathbf{B}\) sabit olduğundan tüm kısmi türevleri sıfırdır: \(\operatorname{div}\mathbf{B} = 0 + 0 + 0 = 0\). Tanım kümesi \(\mathbb{R}^3\) bir Sterngebiet'tir. Şimdi çapraz çarpımı hesaplayalım:</p>
       \[ \mathbf{B}(t\mathbf{x}) \times (t\mathbf{x}) = \begin{pmatrix} 0 \\ 0 \\ B_0 \end{pmatrix} \times \begin{pmatrix} tx \\ ty \\ tz \end{pmatrix} = \begin{pmatrix} 0\cdot tz - B_0\cdot ty \\ B_0\cdot tx - 0\cdot tz \\ 0\cdot ty - 0\cdot tx \end{pmatrix} = \begin{pmatrix} -B_0 t y \\ B_0 t x \\ 0 \end{pmatrix} \]
       <p>Her bileşeni \(t = 0\)'dan \(t = 1\)'e entegre edelim (\(\int_0^1 t\,dt = \left[\frac{t^2}{2}\right]_0^1 = \frac{1}{2}\)):</p>
@@ -1097,7 +1097,7 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
       </ul>
       <div class="plaus-box">
         <div class="plaus-title">✓ Eichfreiheit Notu</div>
-        <p>Alternatif olarak Landau ayarı \(\mathbf{A}_{\text{Landau}} = (0,\; B_0 x,\; 0)^T\) de aynı \(\mathbf{B}\)'yi verir; farkları \(\mathbf{A}_{\text{Landau}} - \mathbf{A} = \frac{B_0}{2}(y, x, 0)^T = \nabla\left(\frac{B_0}{2}xy\right)\) tam bir gradient alanıdır (Bemerkung 2.20)!</p>
+        <p>Alternatif olarak Landau ayarı \(\mathbf{A}_{\text{Landau}} = (0,\; B_0 x,\; 0)^T\) de aynı \(\mathbf{B}\)'yi verir; farkları \(\mathbf{A}_{\text{Landau}} - \mathbf{A} = \frac{B_0}{2}(y, x, 0)^T = \nabla\left(\frac{B_0}{2}xy\right)\) tam bir gradient alanıdır (Bemerkung 2.20 — potansiyel tekliği: skaler potansiyel sabit \(+C\) farkıyla, vektör potansiyeli \(+\nabla\psi\) farkıyla tektir)!</p>
       </div>
     </div>
   </details>
@@ -1122,12 +1122,12 @@ window.SECTIONS['sec-hm3-k2-poincare'] = String.raw`
   </div>
 
   <div class="mini-quiz" data-ans="0">
-    <div class="mq-q"><strong>Soru 2:</strong> Bir yıldız bölge \(G \subset \mathbb{R}^3\) üzerinde \(\mathbf{F} \in C^2(G; \mathbb{R}^3)\) hem \(\operatorname{div}\mathbf{F} = 0\) hem de \(\operatorname{rot}\mathbf{F} = \mathbf{0}\) koşullarını sağlıyor. Lemma 2.13 ve Satz 2.15'e göre aşağıdakilerden hangisi kesinlikle doğrudur?</div>
+    <div class="mq-q"><strong>Soru 2:</strong> Bir yıldız bölge \(G \subset \mathbb{R}^3\) üzerinde \(\mathbf{F} \in C^2(G; \mathbb{R}^3)\) hem \(\operatorname{div}\mathbf{F} = 0\) hem de \(\operatorname{rot}\mathbf{F} = \mathbf{0}\) koşullarını sağlıyor. Lemma 2.13 (Poincaré Formülleri) ve Satz 2.15'e (Poincaré Lemması) göre aşağıdakilerden hangisi kesinlikle doğrudur?</div>
     <button type="button" class="mq-opt" data-idx="0">A) \(\mathbf{F}\) hem Gradientenfeld, hem Rotationsfeld, hem de harmoniktir (\(\Delta\mathbf{F} = \mathbf{0}\)).</button>
     <button type="button" class="mq-opt" data-idx="1">B) \(\mathbf{F}\) sadece Gradientenfeld'dir, vektör potansiyeli olamaz.</button>
     <button type="button" class="mq-opt" data-idx="2">C) \(\mathbf{F}\) kesinlikle sabit sıfır vektör alanı (\(\mathbf{F} \equiv \mathbf{0}\)) olmalıdır.</button>
     <button type="button" class="mq-opt" data-idx="3">D) \(\mathbf{F}\)'nin kapalı eğrilerdeki integrali \(2\pi\)'dir.</button>
-    <div class="mq-fb" data-fb-correct="✓ Harika! Sterngebiet üzerinde rot F = 0 ⇒ Gradientenfeld, div F = 0 ⇒ Rotationsfeld, ikisi birlikte ⇒ ΔF = 0 (harmonisch). (Üstelik F ≡ 0 olmak zorunda değildir; örneğin F(x,y,z) = (1, 0, 0)ᵀ veya (x, −y, 0)ᵀ!)" data-fb-wrong="✗ Lemma 2.13 ve Satz 2.15'e tekrar bakalım: Sterngebiet'te rot F = 0 skaler potansiyeli, div F = 0 vektör potansiyelini, ikisi birlikte ise harmonikliği (ΔF = 0) garanti eder (F = (1,0,0)ᵀ gibi sıfırdan farklı alanlar da bunu sağlar!)."></div>
+    <div class="mq-fb" data-fb-correct="✓ Harika! Sterngebiet üzerinde rot F = 0 ⇒ Gradientenfeld, div F = 0 ⇒ Rotationsfeld, ikisi birlikte ⇒ ΔF = 0 (harmonisch). (Üstelik F ≡ 0 olmak zorunda değildir; örneğin F(x,y,z) = (1, 0, 0)ᵀ veya (x, −y, 0)ᵀ!)" data-fb-wrong="✗ Lemma 2.13 (Poincaré potansiyel formülleri: φ(x) = ∫₀¹ F(tx)·x dt ve A(x) = ∫₀¹ t F(tx)×x dt) ve Satz 2.15'e (Poincaré Lemması (yıldız bölgede): F=∇φ ⇔ rot F=0 ve F=rot A ⇔ div F=0) tekrar bakalım: Sterngebiet'te rot F = 0 skaler potansiyeli, div F = 0 vektör potansiyelini, ikisi birlikte ise harmonikliği (ΔF = 0) garanti eder (F = (1,0,0)ᵀ gibi sıfırdan farklı alanlar da bunu sağlar!)."></div>
   </div>
 
   <div style="text-align:right;margin-top:16px">

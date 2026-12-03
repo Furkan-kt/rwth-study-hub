@@ -174,7 +174,7 @@ window.HM3_UK_SECTIONS['sec-huk-b1'] = String.raw`
           \[ \operatorname{rot}\mathbf{F}(\mathbf{x}) = \begin{pmatrix} \partial_2 F_3 - \partial_3 F_2 \\ \partial_3 F_1 - \partial_1 F_3 \\ \partial_1 F_2 - \partial_2 F_1 \end{pmatrix} = \begin{pmatrix} J_{32} - J_{23} \\ J_{13} - J_{31} \\ J_{21} - J_{12} \end{pmatrix} = \begin{pmatrix} 0 - x_2 \\ 0 - 0 \\ 0 - 0 \end{pmatrix} = \boxed{\begin{pmatrix} -x_2 \\ 0 \\ 0 \end{pmatrix}} \]
           <strong>Matristen okuma:</strong> \(\operatorname{rot}\mathbf{F}\)'nin bileşenleri, Jacobi matrisinin köşegen dışındaki elemanlarının <strong>ters simetrik farklarıdır</strong> (\(D\mathbf{F}^T - D\mathbf{F}\) matrisinin elemanları: \(J_{32}-J_{23},\; J_{13}-J_{31},\; J_{21}-J_{12}\))! Özel olarak \(D\mathbf{F}\) simetrik bir matris ise (\(J_{ij}=J_{ji}\)) tüm farklar sıfır olur ve \(\operatorname{rot}\mathbf{F} = \mathbf{0}\) çıkar!</li>
       </ul>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Hem istenen açık formülleri hesapladık hem de Skript Bem. 1.19'daki \(\operatorname{rot}\mathbf{F}=\mathbf{0} \iff D\mathbf{F} = D\mathbf{F}^T\) bağıntısının somut matris mekanizmasını gördük.</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Hem istenen açık formülleri hesapladık hem de Skript Bem. 1.19'daki (her boyutta (\(n\ge 2\)) integrabilite koşulu: \((\operatorname{Rot}\mathbf{F})_{jk} = \partial_k F_j - \partial_j F_k = 0\)) \(\operatorname{rot}\mathbf{F}=\mathbf{0} \iff D\mathbf{F} = D\mathbf{F}^T\) bağıntısının somut matris mekanizmasını gördük.</div>
     </div>
   </div>
 
@@ -984,7 +984,7 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
         <tr><th>Sembol</th><th>Orijinal Adı</th><th>Türkçe Anlamı</th><th>Not</th></tr>
       </thead>
       <tbody>
-        <tr><td>Leibniz-Regel</td><td>Ableitung nach Parameter mit variablen Grenzen</td><td>\(\frac{d}{dt}\int_{a(t)}^{b(t)} \Phi(t,s)\,ds = \Phi(t,b(t))b'(t) - \Phi(t,a(t))a'(t) + \int_{a(t)}^{b(t)}\partial_t\Phi(t,s)\,ds\)</td><td>Skript Satz 3.3</td></tr>
+        <tr><td>Leibniz-Regel</td><td>Ableitung nach Parameter mit variablen Grenzen</td><td>\(\frac{d}{dt}\int_{a(t)}^{b(t)} \Phi(t,s)\,ds = \Phi(t,b(t))b'(t) - \Phi(t,a(t))a'(t) + \int_{a(t)}^{b(t)}\partial_t\Phi(t,s)\,ds\)</td><td>Skript Satz 3.3 (Leibniz kuralı: \(\frac{d}{dy}\int_{\alpha(y)}^{\beta(y)} f(x,y)\,dx = \int_{\alpha(y)}^{\beta(y)}\partial_y f(x,y)\,dx + f(\beta(y),y)\beta'(y) - f(\alpha(y),y)\alpha'(y)\))</td></tr>
         <tr><td>\(\alpha > 0,\; \beta \in \mathbb{R}\)</td><td>Parameter</td><td>Gauss genişlik parametresi ve frekans parametresi</td><td>\(I(\beta)\)'da \(\beta\) değişken</td></tr>
       </tbody>
     </table>
@@ -1158,10 +1158,10 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Bu yöntem doğrudan 1D \((fg)''\) kuralının 3 boyutlu versiyonu olduğunu gösterir — üstelik herhangi bir \(n\) boyutunda da geçerlidir!</div>
     </div>
     <div class="step-item" data-step-title="Adım 3 — (b) 2D Senkrechtfeld F⊥ İçin div ve rot">
-      <p>\(\mathbf{F}^\perp = (G_1, G_2)^T\) ile \(G_1 := -F_2\) ve \(G_2 := F_1\) koyup 2D tanımlarını (Def. 1.11 ve Def. 1.17) doğrudan yazalım:</p>
+      <p>\(\mathbf{F}^\perp = (G_1, G_2)^T\) ile \(G_1 := -F_2\) ve \(G_2 := F_1\) koyup 2D tanımlarını (Def. 1.11 — diverjans tanımı: \(\operatorname{div}\mathbf{E} = \nabla\cdot\mathbf{E} = \sum_{j=1}^n \frac{\partial E_j}{\partial x_j}\) ve Def. 1.17 — 2B skaler rotasyon tanımı: \(\operatorname{rot}\mathbf{E} = \frac{\partial E_2}{\partial x_1} - \frac{\partial E_1}{\partial x_2}\)) doğrudan yazalım:</p>
       \[ \operatorname{div}(\mathbf{F}^\perp) = \frac{\partial G_1}{\partial x_1} + \frac{\partial G_2}{\partial x_2} = \frac{\partial(-F_2)}{\partial x_1} + \frac{\partial F_1}{\partial x_2} = -\left(\frac{\partial F_2}{\partial x_1} - \frac{\partial F_1}{\partial x_2}\right) = \boxed{-\operatorname{rot}(\mathbf{F})} \]
       \[ \operatorname{rot}(\mathbf{F}^\perp) = \frac{\partial G_2}{\partial x_1} - \frac{\partial G_1}{\partial x_2} = \frac{\partial F_1}{\partial x_1} - \frac{\partial(-F_2)}{\partial x_2} = \frac{\partial F_1}{\partial x_1} + \frac{\partial F_2}{\partial x_2} = \boxed{\operatorname{div}(\mathbf{F})} \]
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> 2D Gauß teoremi ile 2D Stokes (Green) teoreminin birbirine tek satırda dönüşmesini sağlayan temel köprü (Skript Lemma 1.18) tam olarak budur!</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> 2D Gauß teoremi ile 2D Stokes (Green) teoreminin birbirine tek satırda dönüşmesini sağlayan temel köprü (Skript Lemma 1.18 — 2B 90° döndürme köprüsü: \(\mathbf{F}^\perp = (-F_2, F_1)^T\) için \(\operatorname{div}\mathbf{F} = \operatorname{rot}\mathbf{F}^\perp\) ve \(\operatorname{div}\mathbf{F}^\perp = -\operatorname{rot}\mathbf{F}\)) tam olarak budur!</div>
     </div>
   </div>
 
@@ -1235,7 +1235,7 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
       \[ \begin{aligned} \bigl(\operatorname{rot}(f(r)\mathbf{x})\bigr)_1 &= \partial_2\bigl(f(r)x_3\bigr) - \partial_3\bigl(f(r)x_2\bigr) \\ &= f'(r)\frac{x_2}{r}\,x_3 + f(r)\cdot 0 - f'(r)\frac{x_3}{r}\,x_2 - f(r)\cdot 0 = \frac{f'(r)}{r}(x_2 x_3 - x_3 x_2) = 0 \end{aligned} \]
       <p>2. bileşen: \(\partial_3(f(r)x_1) - \partial_1(f(r)x_3) = \frac{f'(r)}{r}(x_3 x_1 - x_1 x_3) = 0\).<br />
       3. bileşen: \(\partial_1(f(r)x_2) - \partial_2(f(r)x_1) = \frac{f'(r)}{r}(x_1 x_2 - x_2 x_1) = 0\). Dolayısıyla tüm \(\mathbf{x} \in \mathbb{R}^3\setminus\{\mathbf{0}\}\) için \(\operatorname{rot}(f(|\mathbf{x}|)\mathbf{x}) = \mathbf{0}\)!</p>
-      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Skript Satz 1.10 ile uyum: Her radyal simetrik alan bir Gradientenfeld (\(\varphi(\mathbf{x}) = \int r f(r)\,dr\)) olduğundan Lemma 1.22 gereği rotasyonelinin \(\mathbf{0}\) çıkması kesinlikle beklenir!</div>
+      <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Skript Satz 1.10 (radyal simetrik alan potansiyeli: \(\mathbf{F}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r \implies \varphi(\mathbf{x}) = \int f(r)\,dr + C\)) ile uyum: Her radyal simetrik alan bir Gradientenfeld (\(\varphi(\mathbf{x}) = \int r f(r)\,dr\)) olduğundan Lemma 1.22 (her \(C^2\) gradient alanı rotasyonsuzdur: \(\operatorname{rot}(\nabla\varphi) = \mathbf{0}\)) gereği rotasyonelinin \(\mathbf{0}\) çıkması kesinlikle beklenir!</div>
     </div>
   </div>
 
@@ -1403,7 +1403,7 @@ window.HM3_UK_SECTIONS['sec-huk-b2'] = String.raw`
         <li><strong>Aynı \(\mathbf{B}\) koşulu:</strong> \(\operatorname{rot}\mathbf{A}' = \operatorname{rot}\mathbf{A} + \operatorname{rot}\mathbf{f} \stackrel{!}{=} \mathbf{B} = \operatorname{rot}\mathbf{A} \iff \operatorname{rot}\mathbf{f}(\mathbf{x}, t) = \mathbf{0}\) tüm \((\mathbf{x}, t)\) için.</li>
         <li><strong>Aynı \(\mathbf{E}\) koşulu:</strong> \(-\partial_t\mathbf{A}' = -\partial_t\mathbf{A} - \partial_t\mathbf{f} \stackrel{!}{=} \mathbf{E} = -\partial_t\mathbf{A} \iff \partial_t\mathbf{f}(\mathbf{x}, t) = \mathbf{0}\) tüm \((\mathbf{x}, t)\) için.</li>
       </ol>
-      <p>İkinci koşul (\(\partial_t\mathbf{f} \equiv \mathbf{0}\) bağlantılı \([0, \infty)\) aralığında) \(\mathbf{f}\)'nin <strong>zamandan bağımsız</strong> olduğu anlamına gelir: \(\mathbf{f}(\mathbf{x}, t) = \mathbf{f}(\mathbf{x}) \in C^2(\mathbb{R}^3; \mathbb{R}^3)\). Şimdi 1. koşul \(\operatorname{rot}\mathbf{f}(\mathbf{x}) = \mathbf{0}\)'dır. Tanım kümesi \(\mathbb{R}^3\) <strong>basit bağlantılı / yıldız bölge</strong> (<span class="de-term" data-tr="Basit bağlantılı: her kapalı döngü noktaya büzülebilir; Poincaré Lemması gereği rot f = 0 ⇔ f = ∇ϕ.">einfach zusammenhängend / Sterngebiet</span>) olduğundan, Poincaré Lemması (Satz 2.15) gereği:</p>
+      <p>İkinci koşul (\(\partial_t\mathbf{f} \equiv \mathbf{0}\) bağlantılı \([0, \infty)\) aralığında) \(\mathbf{f}\)'nin <strong>zamandan bağımsız</strong> olduğu anlamına gelir: \(\mathbf{f}(\mathbf{x}, t) = \mathbf{f}(\mathbf{x}) \in C^2(\mathbb{R}^3; \mathbb{R}^3)\). Şimdi 1. koşul \(\operatorname{rot}\mathbf{f}(\mathbf{x}) = \mathbf{0}\)'dır. Tanım kümesi \(\mathbb{R}^3\) <strong>basit bağlantılı / yıldız bölge</strong> (<span class="de-term" data-tr="Basit bağlantılı: her kapalı döngü noktaya büzülebilir; Poincaré Lemması gereği rot f = 0 ⇔ f = ∇ϕ.">einfach zusammenhängend / Sterngebiet</span>) olduğundan, Poincaré Lemması (Satz 2.15 — Poincaré Lemması (yıldız bölgede): \(\mathbf{F} = \nabla\varphi \iff \operatorname{rot}\mathbf{F} = \mathbf{0}\) ve \(\mathbf{F} = \operatorname{rot}\mathbf{A} \iff \operatorname{div}\mathbf{F} = 0\)) gereği:</p>
       \[ \boxed{\mathbf{f}(\mathbf{x}, t) = \nabla\phi(\mathbf{x}) \qquad \text{zamandan bağımsız bir } \phi \in C^3(\mathbb{R}^3; \mathbb{R}) \text{ için!}} \]
       <p>(Not: \(\mathbf{f} \in C^2\) istendiği için \(\nabla\phi = \mathbf{f}\) eşitliğindeki \(\phi\)'nin 1. kısmi türevleri \(C^2\), dolayısıyla \(\phi \in C^3(\mathbb{R}^3; \mathbb{R})\) olmalıdır! Tersine, zamandan bağımsız her \(\phi \in C^3\) için \(\mathbf{f} = \nabla\phi \in C^2\) hem \(\operatorname{rot}(\nabla\phi) = \mathbf{0}\) hem \(\partial_t(\nabla\phi) = \mathbf{0}\) koşullarını sağlar.)</p>
       <div class="why-note"><strong>Bu adımda ne yaptık ve neden?</strong> Pek çok öğrenci sadece \(\operatorname{rot}\mathbf{f} = \mathbf{0} \implies \mathbf{f} = \nabla\phi(\mathbf{x}, t)\) yazıp 2. koşulu (\(\partial_t\mathbf{f} = \mathbf{0}\)) unutur! Oysa \(\phi\)'nin zamana bağlı olması \(\mathbf{E} = -\partial_t\mathbf{A}\)'yı bozardı!</div>
