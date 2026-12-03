@@ -265,8 +265,9 @@
       maxRow.weightPercent = Math.round((maxRow.weightPercent + drift) * 10) / 10;
     }
 
-    // Convert percentages to weekly hours, minutes, and 2-hour RWTH blocks (using Largest Remainder Method)
-    var totalBlocks = Math.max(activeRows.length, Math.round(weeklyHours / 2));
+    // Convert percentages to weekly hours, minutes, and RWTH blocks (using Largest Remainder Method, max 12 normal slots/week)
+    var maxSlots = (typeof opts.maxSlots === 'number' && opts.maxSlots >= 1) ? Math.floor(opts.maxSlots) : 12;
+    var totalBlocks = Math.min(maxSlots, Math.max(1, Math.round(weeklyHours / 2)));
     var blockQuotas = activeRows.map(function (r) {
       var exact = (r.weightPercent / 100) * totalBlocks;
       var floorBlk = Math.floor(exact);
@@ -309,7 +310,7 @@
       if (r.daysUntilExam < 0) return;
       r.allocatedHoursWeek = Math.round((r.weightPercent / 100) * weeklyHours * 10) / 10;
       r.allocatedMinutesWeek = Math.round((r.weightPercent / 100) * weeklyHours * 60);
-      r.allocatedMinutesDay = Math.round(r.allocatedMinutesWeek / 6); // 6 active study days (Sunday = buffer)
+      r.allocatedMinutesDay = Math.round(r.allocatedMinutesWeek / 6); // 6 active study days (1 rest day)
       r.recommendedBlocks2h = blockMap[r.courseId] || 0;
     });
 
@@ -579,23 +580,24 @@
   }
 
   /* --------------------------------------------------------------------------
-     5. RWTH CONSTRAINT-SAFE WEEKLY BLOCK GENERATOR (For Planlayıcı v3 Sync)
+     5. PLANNER V3 NORMALIZATION, INSPECTION & CONSTRAINT-SAFE BLOCK SOLVER
      Hard Rules:
-       - Max 2 normal courses per day (+ Praktikum = max 3 total)
+       - Max 2 normal courses per day (+ Praktikum/Lab = max 3 total)
        - HÖMA 3 ONLY on Pazartesi, Salı, Çarşamba
        - ET 3 != MMET on the same day
-       - Pazar = Boş / Tampon Gün (0 blocks)
+       - Active Rest Day (Pazar by default, or swapped day) = 0 study blocks
        - Praktikum & Sabit Lab blocks preserved verbatim!
      -------------------------------------------------------------------------- */
-  var STUDY_DAYS = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+  var ALL_DAYS = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
   var HOMA_ALLOWED_DAYS = ['Pazartesi', 'Salı', 'Çarşamba'];
-  var DAY_SLOTS = {
-    'Pazartesi': ['09:00 - 11:00', '14:00 - 16:00'],
-    'Salı': ['09:00 - 11:00', '11:15 - 13:15'],
-    'Çarşamba': ['09:00 - 11:00', '11:30 - 13:30'],
-    'Perşembe': ['09:00 - 11:00', '11:30 - 13:30'],
-    'Cuma': ['09:00 - 11:00', '11:30 - 13:30'],
-    'Cumartesi': ['09:00 - 11:00', '11:30 - 13:30']
+  var DAY_START_MINUTES = {
+    'Pazartesi': [9 * 60, 14 * 60],
+    'Salı': [9 * 60, 11 * 60 + 15],
+    'Çarşamba': [9 * 60, 11 * 60 + 30],
+    'Perşembe': [9 * 60, 11 * 60 + 30],
+    'Cuma': [9 * 60, 11 * 60 + 30],
+    'Cumartesi': [9 * 60, 11 * 60 + 30],
+    'Pazar': [9 * 60, 11 * 60 + 30]
   };
 
   var COURSE_PLANNER_META = {
@@ -605,6 +607,186 @@
     HOMA3: { ders: 'HÖMA 3', kategori: 'Dönem Dersi' },
     ET3: { ders: 'ET 3', kategori: 'Dönem Dersi' }
   };
+
+  function normalizeTrAscii(text) {
+    return String(text || '')
+      .toLocaleLowerCase('tr')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/ı/g, 'i');
+  }
+
+  function normalizeCourseCodeFromPlanner(text) {
+    var norm = normalizeTrAscii(text);
+    if (norm.indexOf('praktik') !== -1 || norm.indexOf('lab') !== -1 || norm.indexOf('bos') !== -1 || norm.indexOf('tampon') !== -1) {
+      return null;
+    }
+    if (norm.indexOf('mmet') !== -1) return 'MMET';
+    if (norm.indexOf('info') !== -1) return 'INFO1';
+    if (norm.indexOf('homa') !== -1) return 'HOMA3';
+    if (/et\s*3\b/.test(norm) || norm.indexOf('et3') !== -1) return 'ET3';
+    if (/et\s*1\b/.test(norm) || norm.indexOf('et1') !== -1 || norm.indexOf('get1') !== -1) return 'ET1';
+    return null;
+  }
+
+  function isPraktikumOrLabBlock(block) {
+    if (!block) return false;
+    if (block.kategori === 'Praktikum' || block.kategori === 'Sabit Lab') return true;
+    var norm = normalizeTrAscii(block.ders);
+    return norm.indexOf('praktik') !== -1 || norm.indexOf('lab') !== -1;
+  }
+
+  function isRestDayBlock(block) {
+    if (!block) return false;
+    if (block.kategori === 'Boş / Tampon Gün') return true;
+    return block.kategori !== 'Sabit Lab' && (Number(block.sure) || 0) <= 0;
+  }
+
+  function parseSlotRangeMinutes(saatAraligi) {
+    var m = String(saatAraligi || '').match(/(\d{1,2}):(\d{2})\s*[-–—]\s*(\d{1,2}):(\d{2})/);
+    if (!m) return null;
+    return {
+      start: parseInt(m[1], 10) * 60 + parseInt(m[2], 10),
+      end: parseInt(m[3], 10) * 60 + parseInt(m[4], 10)
+    };
+  }
+
+  function formatMinutesHHMM(totalMin) {
+    var h = Math.floor(totalMin / 60) % 24;
+    var m = totalMin % 60;
+    return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  }
+
+  function inspectPlannerConstraints(planner) {
+    var defaultByCourse = { MMET: 4, INFO1: 4, ET1: 6, HOMA3: 6, ET3: 4 };
+    var byCourse = { MMET: 0, INFO1: 0, ET1: 0, HOMA3: 0, ET3: 0 };
+    var totalNonPrak = 0;
+    var isLive = !!(planner && Array.isArray(planner.weeklyBlocks));
+
+    var preservedBlocks = [];
+    var preservedByDay = {};
+    var dayStudyHours = {};
+    var dayPrakCount = {};
+    var dayOtherNormalCount = {};
+    ALL_DAYS.forEach(function (d) {
+      preservedByDay[d] = [];
+      dayStudyHours[d] = 0;
+      dayPrakCount[d] = 0;
+      dayOtherNormalCount[d] = 0;
+    });
+
+    var restDay = null;
+    var blocks = isLive ? planner.weeklyBlocks : [];
+
+    blocks.forEach(function (b) {
+      if (!b || !b.gun || !preservedByDay[b.gun]) return;
+      var cid = normalizeCourseCodeFromPlanner(b.ders);
+      var hrs = Number(b.sure) || 0;
+      var isPrak = isPraktikumOrLabBlock(b);
+      var isRest = isRestDayBlock(b);
+
+      if (isRest) {
+        if (!restDay && b.kategori === 'Boş / Tampon Gün') restDay = b.gun;
+        preservedBlocks.push(b);
+        return;
+      }
+
+      if (hrs > 0 && b.kategori !== 'Sabit Lab') {
+        dayStudyHours[b.gun] += hrs;
+      }
+
+      if (cid && !isPrak && b.kategori !== 'Sabit Lab' && hrs > 0) {
+        byCourse[cid] += hrs;
+        totalNonPrak += hrs;
+      } else {
+        preservedBlocks.push(b);
+        preservedByDay[b.gun].push(b);
+        if (isPrak) {
+          dayPrakCount[b.gun] += 1;
+        } else if (hrs > 0) {
+          dayOtherNormalCount[b.gun] += 1;
+        }
+      }
+    });
+
+    if (!restDay && isLive) {
+      var zeroDay = ALL_DAYS.find(function (d) { return dayStudyHours[d] === 0 && dayPrakCount[d] === 0; });
+      restDay = zeroDay || ALL_DAYS.find(function (d) { return dayStudyHours[d] === 0; }) || 'Pazar';
+    }
+    if (!restDay) restDay = 'Pazar';
+
+    var dayNormalCapacity = {};
+    var totalCapacitySlots = 0;
+    ALL_DAYS.forEach(function (d) {
+      if (d === restDay) {
+        dayNormalCapacity[d] = 0;
+      } else {
+        var prak = dayPrakCount[d] || 0;
+        var otherN = dayOtherNormalCount[d] || 0;
+        var maxTotal = prak > 0 ? 3 : 2;
+        var cap = Math.max(0, Math.min(2 - otherN, maxTotal - prak - otherN));
+        dayNormalCapacity[d] = cap;
+        totalCapacitySlots += cap;
+      }
+    });
+
+    var klausurDates = {};
+    var lskByCourse = { MMET: [], INFO1: [], ET1: [], HOMA3: [], ET3: [] };
+    if (planner && Array.isArray(planner.exams)) {
+      planner.exams.forEach(function (ex) {
+        if (!ex || !ex.tarih) return;
+        var cid = normalizeCourseCodeFromPlanner(ex.ders);
+        if (!cid) return;
+        var isLsk = String(ex.tur || '').toLowerCase().indexOf('lsk') !== -1 ||
+          String(ex.ders || '').toLowerCase().indexOf('lsk') !== -1;
+        if (isLsk) {
+          lskByCourse[cid].push({ label: String(ex.ders || '').replace(/^.*—\s*/, '') || 'LSK', date: ex.tarih });
+        } else {
+          klausurDates[cid] = ex.tarih;
+        }
+      });
+    }
+
+    return {
+      isLive: isLive,
+      savedAt: (planner && planner.meta && planner.meta.savedAt) || null,
+      restDay: restDay,
+      preservedBlocks: preservedBlocks,
+      preservedByDay: preservedByDay,
+      dayNormalCapacity: dayNormalCapacity,
+      totalCapacitySlots: totalCapacitySlots || 12,
+      byCourseHours: isLive ? byCourse : defaultByCourse,
+      totalNonPrakHours: isLive ? (totalNonPrak > 0 ? totalNonPrak : 24) : 24,
+      klausurDates: klausurDates,
+      lskByCourse: lskByCourse
+    };
+  }
+
+  function buildDayFocusText(dayName, weeklyBlocks) {
+    var list = (weeklyBlocks || []).filter(function (b) { return b && b.gun === dayName; });
+    var hasLab = list.some(function (b) { return b.kategori === 'Sabit Lab'; });
+    var active = list.filter(function (b) { return !isRestDayBlock(b) && b.kategori !== 'Sabit Lab' && (Number(b.sure) || 0) > 0; });
+    if (!active.length) {
+      return hasLab
+        ? 'Boş / Tampon Gün (+ 13:45 Sabit Lab)'
+        : 'Boş / Tampon Gün (Dinlenme veya Telafi)';
+    }
+    var names = [];
+    var prakCount = 0;
+    var normalCount = 0;
+    var totalHrs = 0;
+    active.forEach(function (b) {
+      var clean = String(b.ders || '').split('—')[0].split(' - ')[0].trim() || 'Ders';
+      names.push(clean);
+      totalHrs += Number(b.sure) || 0;
+      if (isPraktikumOrLabBlock(b)) prakCount += 1;
+      else normalCount += 1;
+    });
+    var detail = prakCount > 0
+      ? (normalCount + ' Ders + ' + prakCount + ' Pr. • ' + (Math.round(totalHrs * 10) / 10).toString().replace('.', ',') + 's')
+      : (active.length + ' Blok • ' + (Math.round(totalHrs * 10) / 10).toString().replace('.', ',') + 's');
+    return names.join(' + ') + ' (' + detail + ')' + (hasLab ? ' + Sabit Lab' : '');
+  }
 
   function pickMethodForPhaseAndIndex(phase, idx, totalForCourse) {
     if (phase === 'FINAL_SPRINT') return 'Tekrar yap';
@@ -620,15 +802,179 @@
     return seqFound[idx % seqFound.length];
   }
 
-  function generateWeeklyAllocation(weightResult, courseCatalogMap) {
-    var totalSlots = 12; // 6 study days * 2 normal 2h blocks = 24h non-praktikum capacity in Planlayıcı v3
-    var active = (weightResult.courses || []).filter(function (c) { return c.daysUntilExam >= 0; });
+  function solveExactDayPlacement(countsMap, studyDays, dayNormalCapacity) {
+    var placementOrder = ['HOMA3', 'MMET', 'ET3', 'INFO1', 'ET1'];
+    var sequence = [];
+    placementOrder.forEach(function (cid) {
+      var n = countsMap[cid] || 0;
+      for (var i = 0; i < n; i++) sequence.push(cid);
+    });
 
-    // Allocate exactly 12 blocks proportional to weightPercent, capping HOMA3 at 3 blocks (since HOMA3 only Mon-Wed and max 1-2/day)
-    var counts = {};
+    var dayAssignments = {};
+    studyDays.forEach(function (d) { dayAssignments[d] = []; });
+
+    if (sequence.length === 0) return dayAssignments;
+
+    var dayIndexMap = {};
+    studyDays.forEach(function (d, idx) { dayIndexMap[d] = idx; });
+
+    function isValidForDay(day, cid) {
+      var list = dayAssignments[day];
+      if (list.length >= (dayNormalCapacity[day] || 0)) return false;
+      if (cid === 'HOMA3' && HOMA_ALLOWED_DAYS.indexOf(day) === -1) return false;
+      if (cid === 'ET3' && list.indexOf('MMET') !== -1) return false;
+      if (cid === 'MMET' && list.indexOf('ET3') !== -1) return false;
+      return true;
+    }
+
+    var steps = 0;
+    var MAX_STEPS = 12000;
+
+    function backtrack(idx, lastDayIdxByCourse) {
+      if (idx === sequence.length) return true;
+      if (++steps > MAX_STEPS) return false;
+
+      var cid = sequence[idx];
+      var minDayIdx = (idx > 0 && sequence[idx - 1] === cid) ? (lastDayIdxByCourse[cid] || 0) : 0;
+
+      // Build ordered candidate days: prefer distinct courses per day & fewer blocks (Bjork Interleaving)
+      var candidates = [];
+      for (var dIdx = minDayIdx; dIdx < studyDays.length; dIdx++) {
+        var day = studyDays[dIdx];
+        if (!isValidForDay(day, cid)) continue;
+        var list = dayAssignments[day];
+        var sameCoursePenalty = list.indexOf(cid) !== -1 ? 1 : 0;
+        var load = list.length;
+        // Encourage spacing across odd/even study days for interleaving
+        var spacing = (dIdx % 2);
+        candidates.push({ day: day, dIdx: dIdx, sameCoursePenalty: sameCoursePenalty, load: load, spacing: spacing });
+      }
+
+      candidates.sort(function (a, b) {
+        if (a.sameCoursePenalty !== b.sameCoursePenalty) return a.sameCoursePenalty - b.sameCoursePenalty;
+        if (a.load !== b.load) return a.load - b.load;
+        if (a.spacing !== b.spacing) return a.spacing - b.spacing;
+        return a.dIdx - b.dIdx;
+      });
+
+      var prevLast = lastDayIdxByCourse[cid];
+      for (var c = 0; c < candidates.length; c++) {
+        var cand = candidates[c];
+        dayAssignments[cand.day].push(cid);
+        lastDayIdxByCourse[cid] = cand.dIdx;
+        if (backtrack(idx + 1, lastDayIdxByCourse)) return true;
+        dayAssignments[cand.day].pop();
+      }
+      lastDayIdxByCourse[cid] = prevLast;
+      return false;
+    }
+
+    var ok = backtrack(0, {});
+    return ok ? dayAssignments : null;
+  }
+
+  function assignNonOverlappingSlotTimes(day, blocksOnDay, preservedOnDay) {
+    var busy = [];
+    (preservedOnDay || []).forEach(function (pb) {
+      var rng = parseSlotRangeMinutes(pb.saatAraligi);
+      if (rng) busy.push(rng);
+    });
+
+    function overlapsBusy(start, end) {
+      for (var i = 0; i < busy.length; i++) {
+        if (start < busy[i].end && end > busy[i].start) return true;
+      }
+      return false;
+    }
+
+    var preferredStarts = (DAY_START_MINUTES[day] || [9 * 60, 11 * 60 + 30]).slice();
+    var cursorMin = preferredStarts[0] || 9 * 60;
+
+    blocksOnDay.forEach(function (blk, slotIdx) {
+      var durMin = Math.max(30, Math.round((Number(blk.sure) || 2) * 60));
+      var pref = preferredStarts[slotIdx];
+      var start = (pref !== undefined && pref >= cursorMin) ? pref : cursorMin;
+
+      // Try preferred / cursor start first, avoiding any overlap with preserved Lab/Praktikum blocks
+      var candidateStarts = [start];
+      if (slotIdx === 0 && start > 8 * 60) candidateStarts.push(8 * 60 + 30, 8 * 60);
+      for (var t = Math.max(8 * 60, cursorMin); t <= 20 * 60; t += 15) {
+        candidateStarts.push(t);
+      }
+
+      var chosenStart = start;
+      for (var c = 0; c < candidateStarts.length; c++) {
+        var st = candidateStarts[c];
+        if (st < cursorMin && slotIdx > 0) continue;
+        if (!overlapsBusy(st, st + durMin)) {
+          chosenStart = st;
+          break;
+        }
+      }
+
+      var chosenEnd = chosenStart + durMin;
+      blk.saatAraligi = formatMinutesHHMM(chosenStart) + ' - ' + formatMinutesHHMM(chosenEnd);
+      busy.push({ start: chosenStart, end: chosenEnd });
+      cursorMin = chosenEnd + 15;
+    });
+  }
+
+  function generateWeeklyAllocation(weightResult, courseCatalogMap, options) {
+    var opts = options || {};
+    var restDay = (opts.restDay && ALL_DAYS.indexOf(opts.restDay) !== -1) ? opts.restDay : 'Pazar';
+    var preservedByDay = opts.preservedByDay || {};
+
+    var dayNormalCapacity = {};
+    ALL_DAYS.forEach(function (d) {
+      if (opts.dayNormalCapacity && typeof opts.dayNormalCapacity[d] === 'number') {
+        dayNormalCapacity[d] = Math.max(0, Math.min(2, Math.floor(opts.dayNormalCapacity[d])));
+      } else {
+        dayNormalCapacity[d] = d === restDay ? 0 : 2;
+      }
+    });
+
+    var studyDays = ALL_DAYS.filter(function (d) { return (dayNormalCapacity[d] || 0) > 0; });
+    var maxCapacitySlots = studyDays.reduce(function (s, d) { return s + dayNormalCapacity[d]; }, 0);
+    var targetWeeklyHours = (typeof weightResult.weeklyHours === 'number' && weightResult.weeklyHours > 0)
+      ? weightResult.weeklyHours
+      : 24;
+
+    var active = (weightResult.courses || []).filter(function (c) { return c.daysUntilExam >= 0; });
+    var totalSlots = Math.min(maxCapacitySlots, Math.max(1, Math.round(targetWeeklyHours / 2)));
+
+    if (!active.length || maxCapacitySlots === 0) {
+      return {
+        blocks: [],
+        countsByCourse: {},
+        hoursByCourse: {},
+        totalHours: 0,
+        totalBlocks: 0,
+        restDay: restDay,
+        studyDays: studyDays,
+        dayAssignments: {},
+        unplaced: [],
+        quotaAdjustedForRules: false,
+        rulesVerified: {
+          homaMonWed: true,
+          et3NotMmet: true,
+          maxTwoPerDay: true,
+          restDayPreserved: true,
+          allPlaced: true,
+          allOk: true
+        }
+      };
+    }
+
+    // 1. Allocate `totalSlots` proportional to weightPercent
     var quotas = active.map(function (c) {
       var exact = (c.weightPercent / 100) * totalSlots;
-      return { id: c.courseId, weight: c.weightPercent, floor: Math.floor(exact), rem: exact - Math.floor(exact), phase: c.phase };
+      return {
+        id: c.courseId,
+        weight: c.weightPercent,
+        floor: Math.floor(exact),
+        rem: exact - Math.floor(exact),
+        phase: c.phase
+      };
     });
 
     if (!weightResult.hasFinalSprint && active.length <= totalSlots) {
@@ -661,105 +1007,106 @@
       if (!reduced) break;
     }
 
-    // Cap HOMA3 to at most 4 blocks across Mon-Wed (max 2 per day * 3 days = 6 theoretical, keep <= 4 so ET1/ET3/MMET fit cleanly)
+    // 2. Cap HÖMA 3 to available Mon–Wed capacity (up to 4 in normal phases, up to full Mon–Wed capacity in Crunch/Final Sprint or <=2 active courses)
+    var homaMaxCapacity = HOMA_ALLOWED_DAYS.reduce(function (s, d) { return s + (dayNormalCapacity[d] || 0); }, 0);
     var homaQ = quotas.find(function (q) { return q.id === 'HOMA3'; });
-    if (homaQ && homaQ.floor > 4) {
-      var overflow = homaQ.floor - 4;
-      homaQ.floor = 4;
-      var others = quotas.filter(function (q) { return q.id !== 'HOMA3'; }).sort(function (a, b) { return b.weight - a.weight; });
-      for (var o = 0; o < overflow && others.length > 0; o++) {
-        others[o % others.length].floor += 1;
+    if (homaQ) {
+      var homaUrgent = homaQ.phase === 'FINAL_SPRINT' || homaQ.phase === 'CRUNCH' || active.length <= 2;
+      var homaLimit = homaUrgent ? homaMaxCapacity : Math.min(4, homaMaxCapacity);
+      if (homaQ.floor > homaLimit) {
+        var overflow = homaQ.floor - homaLimit;
+        homaQ.floor = homaLimit;
+        var others = quotas
+          .filter(function (q) { return q.id !== 'HOMA3'; })
+          .sort(function (a, b) { return b.weight - a.weight; });
+        for (var o = 0; o < overflow && others.length > 0; o++) {
+          others[o % others.length].floor += 1;
+        }
       }
     }
 
+    var counts = {};
     quotas.forEach(function (q) { counts[q.id] = q.floor; });
 
-    // Place blocks onto days obeying ALL 3 hard constraints
-    var dayAssignments = {};
-    STUDY_DAYS.forEach(function (d) { dayAssignments[d] = []; });
+    // 3. Exact constraint solver with automatic minimal feasibility adjustment if ET3 != MMET + HOMA3 Mon–Wed creates parity deadlock
+    var quotaAdjustedForRules = false;
+    var dayAssignments = solveExactDayPlacement(counts, studyDays, dayNormalCapacity);
 
-    // Reserve minimum distinct days for ET3 so MMET never starves ET3 out of all 6 days (ET3 != MMET rule)
-    var needEt3 = counts.ET3 || 0;
-    var needMmet = counts.MMET || 0;
-    var minDaysForEt3 = needEt3 > 0 ? Math.ceil(needEt3 / 2) : 0;
-    var maxDistinctDaysForMmet = Math.max(1, STUDY_DAYS.length - minDaysForEt3);
-
-    function countDistinctDaysWith(cid) {
-      return STUDY_DAYS.filter(function (d) { return dayAssignments[d].indexOf(cid) !== -1; }).length;
-    }
-
-    function canPlace(day, cid, allowSameCourseTwice) {
-      var list = dayAssignments[day];
-      if (list.length >= 2) return false;
-      if (cid === 'HOMA3' && HOMA_ALLOWED_DAYS.indexOf(day) === -1) return false;
-      if (cid === 'ET3' && list.indexOf('MMET') !== -1) return false;
-      if (cid === 'MMET' && list.indexOf('ET3') !== -1) return false;
-      if (cid === 'MMET' && list.indexOf('MMET') === -1 && countDistinctDaysWith('MMET') >= maxDistinctDaysForMmet) {
-        return false;
+    if (!dayAssignments) {
+      // Try shifting 1 block between active courses to resolve parity conflict (e.g. odd MMET with no INFO1/ET1 to pair)
+      var activeIdsByWeight = active.slice().sort(function (a, b) { return b.weightPercent - a.weightPercent; }).map(function (c) { return c.courseId; });
+      outerShift:
+      for (var sFrom = 0; sFrom < activeIdsByWeight.length; sFrom++) {
+        var fromId = activeIdsByWeight[sFrom];
+        if ((counts[fromId] || 0) <= 1) continue;
+        for (var sTo = 0; sTo < activeIdsByWeight.length; sTo++) {
+          var toId = activeIdsByWeight[sTo];
+          if (toId === fromId) continue;
+          if (toId === 'HOMA3' && (counts.HOMA3 || 0) >= homaMaxCapacity) continue;
+          var trial = Object.assign({}, counts);
+          trial[fromId] -= 1;
+          trial[toId] = (trial[toId] || 0) + 1;
+          var solved = solveExactDayPlacement(trial, studyDays, dayNormalCapacity);
+          if (solved) {
+            counts = trial;
+            dayAssignments = solved;
+            quotaAdjustedForRules = true;
+            break outerShift;
+          }
+        }
       }
-      if (!allowSameCourseTwice && list.indexOf(cid) !== -1) return false;
-      return true;
     }
 
-    // Placement order: most constrained first (HOMA3 -> MMET -> ET3 -> INFO1 -> ET1)
-    var placementOrder = ['HOMA3', 'MMET', 'ET3', 'INFO1', 'ET1'];
+    // Ultra-safe fallback (should never be hit unless studyDays capacity itself is insufficient)
     var unplaced = [];
-
-    placementOrder.forEach(function (cid) {
-      var need = counts[cid] || 0;
-      for (var n = 0; n < need; n++) {
-        var candidateDays = cid === 'HOMA3' ? HOMA_ALLOWED_DAYS.slice() : STUDY_DAYS.slice();
-        // Prefer days with fewer blocks and spaced apart from previous day of same course
-        candidateDays.sort(function (a, b) {
-          var la = dayAssignments[a].length;
-          var lb = dayAssignments[b].length;
-          if (la !== lb) return la - lb;
-          var idxA = STUDY_DAYS.indexOf(a);
-          var idxB = STUDY_DAYS.indexOf(b);
-          return (idxA % 2) - (idxB % 2) || idxA - idxB;
-        });
-
-        var placed = false;
-        // Pass 1: distinct courses per day (best interleaving!)
-        for (var d1 = 0; d1 < candidateDays.length; d1++) {
-          if (canPlace(candidateDays[d1], cid, false)) {
-            dayAssignments[candidateDays[d1]].push(cid);
+    if (!dayAssignments) {
+      dayAssignments = {};
+      studyDays.forEach(function (d) { dayAssignments[d] = []; });
+      ['HOMA3', 'MMET', 'ET3', 'INFO1', 'ET1'].forEach(function (cid) {
+        var need = counts[cid] || 0;
+        for (var n = 0; n < need; n++) {
+          var placed = false;
+          for (var si = 0; si < studyDays.length; si++) {
+            var d = studyDays[si];
+            var lst = dayAssignments[d];
+            if (lst.length >= dayNormalCapacity[d]) continue;
+            if (cid === 'HOMA3' && HOMA_ALLOWED_DAYS.indexOf(d) === -1) continue;
+            if (cid === 'ET3' && lst.indexOf('MMET') !== -1) continue;
+            if (cid === 'MMET' && lst.indexOf('ET3') !== -1) continue;
+            lst.push(cid);
             placed = true;
             break;
           }
+          if (!placed) unplaced.push(cid);
         }
-        // Pass 2: allow 2 blocks of same course on a day (prefer days that already have this course first!)
-        if (!placed) {
-          var stackDays = candidateDays.slice().sort(function (a, b) {
-            var hasA = dayAssignments[a].indexOf(cid) !== -1 ? 0 : 1;
-            var hasB = dayAssignments[b].indexOf(cid) !== -1 ? 0 : 1;
-            return hasA - hasB || dayAssignments[a].length - dayAssignments[b].length;
-          });
-          for (var d2 = 0; d2 < stackDays.length; d2++) {
-            if (canPlace(stackDays[d2], cid, true)) {
-              dayAssignments[stackDays[d2]].push(cid);
-              placed = true;
-              break;
-            }
-          }
-        }
-        if (!placed) unplaced.push(cid);
-      }
+      });
+    }
+
+    // 4. Build structured blocks & match exact targetWeeklyHours in clean 0.5h increments
+    var weightByCourse = {};
+    var phaseByCourse = {};
+    active.forEach(function (c) {
+      weightByCourse[c.courseId] = c.weightPercent;
+      phaseByCourse[c.courseId] = c.phase;
     });
 
-    // Build structured blocks ready for display or Planlayıcı v3 export
-    var courseSeenIndex = {};
-    var phaseByCourse = {};
-    active.forEach(function (c) { phaseByCourse[c.courseId] = c.phase; });
+    // Compute exact actual counts from placed dayAssignments
+    var actualCounts = {};
+    studyDays.forEach(function (day) {
+      (dayAssignments[day] || []).forEach(function (cid) {
+        actualCounts[cid] = (actualCounts[cid] || 0) + 1;
+      });
+    });
 
+    var courseSeenIndex = {};
     var scheduleBlocks = [];
     var blockCounter = 1;
-    STUDY_DAYS.forEach(function (day) {
-      var list = dayAssignments[day];
-      list.forEach(function (cid, slotIdx) {
+    studyDays.forEach(function (day) {
+      var list = dayAssignments[day] || [];
+      list.forEach(function (cid) {
         var seen = courseSeenIndex[cid] || 0;
         courseSeenIndex[cid] = seen + 1;
-        var totalC = counts[cid] || 1;
+        var totalC = actualCounts[cid] || 1;
         var phase = phaseByCourse[cid] || 'FOUNDATION';
         var method = pickMethodForPhaseAndIndex(phase, seen, totalC);
         var meta = COURSE_PLANNER_META[cid] || { ders: cid, kategori: 'Dönem Dersi' };
@@ -771,7 +1118,7 @@
           id: 'srs_wb_' + (blockCounter++),
           courseId: cid,
           gun: day,
-          saatAraligi: (DAY_SLOTS[day] && DAY_SLOTS[day][slotIdx]) || '14:00 - 16:00',
+          saatAraligi: '09:00 - 11:00',
           ders: meta.ders,
           kategori: meta.kategori,
           metot: method,
@@ -783,34 +1130,116 @@
       });
     });
 
-    // Verify all hard rules
+    // Adjust block durations in 0.5h steps so total weekly hours == targetWeeklyHours while keeping max 2 courses/day!
+    if (scheduleBlocks.length > 0) {
+      // Min 1.0h (2 half-hours) per block, max 6.0h (12 half-hours) per block
+      var minHalf = scheduleBlocks.length * 2;
+      var maxHalf = scheduleBlocks.length * 12;
+      var targetHalfHours = clamp(Math.round(targetWeeklyHours * 2), minHalf, maxHalf);
+      var currentHalfHours = scheduleBlocks.length * 4; // starts at 2.0h each
+
+      function currentCourseHoursMap() {
+        var m = {};
+        scheduleBlocks.forEach(function (b) { m[b.courseId] = (m[b.courseId] || 0) + b.sure; });
+        return m;
+      }
+
+      while (currentHalfHours < targetHalfHours) {
+        var curMapUp = currentCourseHoursMap();
+        var bestUp = null;
+        var bestUpScore = -Infinity;
+        scheduleBlocks.forEach(function (b) {
+          if (b.sure >= 6.0) return;
+          var idealCourseHrs = ((weightByCourse[b.courseId] || 0) / 100) * targetWeeklyHours;
+          var deficit = idealCourseHrs - (curMapUp[b.courseId] || 0);
+          // Prefer blocks that are shorter first, then courses most under their ideal weight
+          var score = deficit * 10 - b.sure * 2;
+          if (score > bestUpScore) {
+            bestUpScore = score;
+            bestUp = b;
+          }
+        });
+        if (!bestUp) break;
+        bestUp.sure = Math.round((bestUp.sure + 0.5) * 10) / 10;
+        currentHalfHours += 1;
+      }
+
+      while (currentHalfHours > targetHalfHours) {
+        var curMapDn = currentCourseHoursMap();
+        var bestDn = null;
+        var bestDnScore = -Infinity;
+        scheduleBlocks.forEach(function (b) {
+          if (b.sure <= 1.0) return;
+          var idealCourseHrs = ((weightByCourse[b.courseId] || 0) / 100) * targetWeeklyHours;
+          var surplus = (curMapDn[b.courseId] || 0) - idealCourseHrs;
+          var score = surplus * 10 + b.sure * 2;
+          if (score > bestDnScore) {
+            bestDnScore = score;
+            bestDn = b;
+          }
+        });
+        if (!bestDn) break;
+        bestDn.sure = Math.round((bestDn.sure - 0.5) * 10) / 10;
+        currentHalfHours -= 1;
+      }
+    }
+
+    // 5. Assign clean, non-overlapping time slots per day (avoiding preserved Sabit Lab / Praktikum hours!)
+    studyDays.forEach(function (day) {
+      var dayBlocks = scheduleBlocks.filter(function (b) { return b.gun === day; });
+      assignNonOverlappingSlotTimes(day, dayBlocks, preservedByDay[day]);
+    });
+
+    // 6. Compute final verified totals directly from scheduleBlocks (single source of truth!)
+    var finalCounts = {};
+    var finalHours = {};
+    var totalHours = 0;
+    scheduleBlocks.forEach(function (b) {
+      finalCounts[b.courseId] = (finalCounts[b.courseId] || 0) + 1;
+      finalHours[b.courseId] = Math.round(((finalHours[b.courseId] || 0) + b.sure) * 10) / 10;
+      totalHours = Math.round((totalHours + b.sure) * 10) / 10;
+    });
+
+    // 7. Verify ALL hard rules
     var homaOk = scheduleBlocks.every(function (b) {
       return b.courseId !== 'HOMA3' || HOMA_ALLOWED_DAYS.indexOf(b.gun) !== -1;
     });
-    var et3MmetOk = STUDY_DAYS.every(function (day) {
-      var cids = dayAssignments[day];
+    var et3MmetOk = studyDays.every(function (day) {
+      var cids = dayAssignments[day] || [];
       return !(cids.indexOf('ET3') !== -1 && cids.indexOf('MMET') !== -1);
     });
-    var maxTwoOk = STUDY_DAYS.every(function (day) {
-      return dayAssignments[day].length <= 2;
+    var maxTwoOk = ALL_DAYS.every(function (day) {
+      var cids = dayAssignments[day] || [];
+      return cids.length <= (dayNormalCapacity[day] || 0);
     });
+    var restDayPreserved = (dayAssignments[restDay] || []).length === 0;
+    var allPlaced = unplaced.length === 0;
 
     return {
       blocks: scheduleBlocks,
-      countsByCourse: counts,
+      countsByCourse: finalCounts,
+      hoursByCourse: finalHours,
+      totalHours: totalHours,
+      totalBlocks: scheduleBlocks.length,
+      restDay: restDay,
+      studyDays: studyDays,
       dayAssignments: dayAssignments,
       unplaced: unplaced,
+      quotaAdjustedForRules: quotaAdjustedForRules,
       rulesVerified: {
         homaMonWed: homaOk,
         et3NotMmet: et3MmetOk,
         maxTwoPerDay: maxTwoOk,
-        allOk: homaOk && et3MmetOk && maxTwoOk
+        restDayPreserved: restDayPreserved,
+        allPlaced: allPlaced,
+        allOk: homaOk && et3MmetOk && maxTwoOk && restDayPreserved && allPlaced
       }
     };
   }
 
   return {
     PHASE_META: PHASE_META,
+    ALL_DAYS: ALL_DAYS,
     toISODate: toISODate,
     parseISODate: parseISODate,
     addDays: addDays,
@@ -823,6 +1252,11 @@
     previewRatingIntervals: previewRatingIntervals,
     scheduleNextReview: scheduleNextReview,
     buildInterleavedQueue: buildInterleavedQueue,
+    normalizeCourseCodeFromPlanner: normalizeCourseCodeFromPlanner,
+    isPraktikumOrLabBlock: isPraktikumOrLabBlock,
+    isRestDayBlock: isRestDayBlock,
+    inspectPlannerConstraints: inspectPlannerConstraints,
+    buildDayFocusText: buildDayFocusText,
     generateWeeklyAllocation: generateWeeklyAllocation
   };
 });

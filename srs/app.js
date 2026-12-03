@@ -82,21 +82,6 @@
     return E.addDays(getRealTodayISO(), ui.simOffsetDays || 0);
   }
 
-  function normalizeCourseCodeFromPlanner(text) {
-    var norm = String(text || '')
-      .toLocaleLowerCase('tr')
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/ı/g, 'i');
-    if (norm.indexOf('praktik') !== -1 || norm.indexOf('lab') !== -1 || norm.indexOf('bos') !== -1) return null;
-    if (norm.indexOf('mmet') !== -1) return 'MMET';
-    if (norm.indexOf('info') !== -1) return 'INFO1';
-    if (norm.indexOf('homa') !== -1) return 'HOMA3';
-    if (/et\s*3\b/.test(norm) || norm.indexOf('et3') !== -1) return 'ET3';
-    if (/et\s*1\b/.test(norm) || norm.indexOf('et1') !== -1 || norm.indexOf('get1') !== -1) return 'ET1';
-    return null;
-  }
-
   function readPlannerSnapshot() {
     try {
       var raw = safeGet(PLANNER_STORAGE_KEY);
@@ -109,44 +94,98 @@
     }
   }
 
-  function getPlannerCurrentHoursByCourse() {
-    var planner = readPlannerSnapshot();
-    var map = { MMET: 4, INFO1: 4, ET1: 6, HOMA3: 6, ET3: 4 }; // default Planlayıcı v3 non-praktikum hours (24h)
-    var totalNonPrak = 24;
-    var isLive = false;
-
-    if (planner && Array.isArray(planner.weeklyBlocks)) {
-      map = { MMET: 0, INFO1: 0, ET1: 0, HOMA3: 0, ET3: 0 };
-      totalNonPrak = 0;
-      isLive = true;
-      planner.weeklyBlocks.forEach(function (b) {
-        var cid = normalizeCourseCodeFromPlanner(b.ders);
-        var hrs = Number(b.sure) || 0;
-        if (cid && hrs > 0 && b.kategori !== 'Sabit Lab' && b.kategori !== 'Praktikum' && b.kategori !== 'Boş / Tampon Gün') {
-          map[cid] += hrs;
-          totalNonPrak += hrs;
-        }
-      });
+  function getPlannerInfo() {
+    var snap = readPlannerSnapshot();
+    if (typeof E.inspectPlannerConstraints === 'function') {
+      return E.inspectPlannerConstraints(snap);
     }
-    return { byCourse: map, totalNonPrak: totalNonPrak || 24, isLive: isLive };
+    return {
+      isLive: false,
+      savedAt: null,
+      restDay: 'Pazar',
+      preservedBlocks: [],
+      preservedByDay: {},
+      dayNormalCapacity: { Pazartesi: 2, Salı: 2, Çarşamba: 2, Perşembe: 2, Cuma: 2, Cumartesi: 2, Pazar: 0 },
+      totalCapacitySlots: 12,
+      byCourseHours: { MMET: 4, INFO1: 4, ET1: 6, HOMA3: 6, ET3: 4 },
+      totalNonPrakHours: 24,
+      klausurDates: {},
+      lskByCourse: { MMET: [], INFO1: [], ET1: [], HOMA3: [], ET3: [] }
+    };
   }
 
-  function extractPlannerExamDates(planner) {
-    var klausurDates = {};
-    var lskByCourse = { MMET: [], INFO1: [], ET1: [], HOMA3: [], ET3: [] };
-    if (!planner || !Array.isArray(planner.exams)) return { klausurDates: klausurDates, lskByCourse: lskByCourse };
+  function syncFromPlannerSnapshot(opts) {
+    var options = opts || {};
+    var planner = readPlannerSnapshot();
+    if (!planner || !state) return { synced: false, updatedDates: 0, updatedHours: false, hasPlanner: false };
 
-    planner.exams.forEach(function (ex) {
-      var cid = normalizeCourseCodeFromPlanner(ex.ders);
-      if (!cid || !ex.tarih) return;
-      var isLsk = String(ex.tur || '').toLowerCase().indexOf('lsk') !== -1 || String(ex.ders || '').toLowerCase().indexOf('lsk') !== -1;
-      if (isLsk) {
-        lskByCourse[cid].push({ label: ex.ders.replace(/^.*—\s*/, '') || 'LSK', date: ex.tarih });
-      } else {
-        klausurDates[cid] = ex.tarih;
+    var info = E.inspectPlannerConstraints(planner);
+    var plannerTime = Date.parse(info.savedAt || 0) || 0;
+    var lastSyncTime = Date.parse(state.lastPlannerSyncAt || 0) || 0;
+    var srsTime = Date.parse(state.updatedAt || 0) || 0;
+
+    if (!options.force && plannerTime > 0 && plannerTime <= Math.max(lastSyncTime, srsTime)) {
+      return { synced: false, updatedDates: 0, updatedHours: false, hasPlanner: true };
+    }
+
+    var updatedDates = 0;
+    var updatedHours = false;
+    var lskChanged = false;
+
+    state.courses.forEach(function (c) {
+      if (info.klausurDates[c.id] && info.klausurDates[c.id] !== c.examDate) {
+        c.examDate = info.klausurDates[c.id];
+        updatedDates++;
+      }
+      if (info.lskByCourse[c.id] && info.lskByCourse[c.id].length) {
+        var prevJson = JSON.stringify(c.lskDates || []);
+        var nextJson = JSON.stringify(info.lskByCourse[c.id]);
+        if (prevJson !== nextJson) {
+          c.lskDates = info.lskByCourse[c.id];
+          lskChanged = true;
+        }
       }
     });
-    return { klausurDates: klausurDates, lskByCourse: lskByCourse };
+
+    if (info.isLive && info.totalNonPrakHours >= 6 && info.totalNonPrakHours !== state.weeklyHours) {
+      state.weeklyHours = Math.round(info.totalNonPrakHours * 2) / 2;
+      updatedHours = true;
+    }
+
+    state.lastPlannerSyncAt = info.savedAt || new Date().toISOString();
+    var changed = updatedDates > 0 || updatedHours || lskChanged;
+    if (changed || options.force) {
+      saveState();
+    }
+    return { synced: changed, updatedDates: updatedDates, updatedHours: updatedHours, hasPlanner: true };
+  }
+
+  function pushExamDateToPlanner(courseId, isoDate) {
+    var planner = readPlannerSnapshot();
+    if (!planner || !Array.isArray(planner.exams)) return false;
+
+    var touched = false;
+    planner.exams.forEach(function (ex) {
+      var cid = E.normalizeCourseCodeFromPlanner(ex.ders);
+      var isLsk = String(ex.tur || '').toLowerCase().indexOf('lsk') !== -1 ||
+        String(ex.ders || '').toLowerCase().indexOf('lsk') !== -1;
+      if (cid === courseId && !isLsk && ex.tarih !== isoDate) {
+        ex.tarih = isoDate;
+        touched = true;
+      }
+    });
+
+    if (touched) {
+      var nowIso = new Date().toISOString();
+      planner.meta = Object.assign({}, planner.meta, {
+        version: 3,
+        schemaRevision: 4,
+        savedAt: nowIso
+      });
+      safeSet(PLANNER_STORAGE_KEY, JSON.stringify(planner));
+      state.lastPlannerSyncAt = nowIso;
+    }
+    return touched;
   }
 
   /* --------------------------------------------------------------------------
@@ -154,29 +193,34 @@
      -------------------------------------------------------------------------- */
   function buildDefaultState() {
     var todayISO = getRealTodayISO();
-    var planner = readPlannerSnapshot();
-    var synced = extractPlannerExamDates(planner);
-    var plannerHrs = getPlannerCurrentHoursByCourse();
+    var info = getPlannerInfo();
 
     var courses = D.DEFAULT_COURSES.map(function (c) {
       var copy = Object.assign({}, c, {
         baseIntervals: c.baseIntervals.slice(),
-        lskDates: (synced.lskByCourse[c.id] && synced.lskByCourse[c.id].length)
-          ? synced.lskByCourse[c.id]
+        lskDates: (info.lskByCourse[c.id] && info.lskByCourse[c.id].length)
+          ? info.lskByCourse[c.id]
           : (c.lskDates || []).slice()
       });
-      if (synced.klausurDates[c.id]) {
-        copy.examDate = synced.klausurDates[c.id];
+      if (info.klausurDates[c.id]) {
+        copy.examDate = info.klausurDates[c.id];
       }
       return copy;
     });
 
     var topics = D.createDefaultTopics(todayISO);
 
+    courses.forEach(function (c) {
+      if (c.autoMastery !== false) {
+        c.masteryScore = E.computeCourseAutoMastery(c.id, topics, todayISO);
+      }
+    });
+
     return {
       version: 1,
       updatedAt: new Date().toISOString(),
-      weeklyHours: plannerHrs.totalNonPrak || 24,
+      lastPlannerSyncAt: info.savedAt || null,
+      weeklyHours: info.totalNonPrakHours || 24,
       alpha: 10,
       courses: courses,
       topics: topics,
@@ -212,6 +256,7 @@
     return {
       version: 1,
       updatedAt: raw.updatedAt || new Date().toISOString(),
+      lastPlannerSyncAt: raw.lastPlannerSyncAt || null,
       weeklyHours: typeof raw.weeklyHours === 'number' && raw.weeklyHours >= 6 ? raw.weeklyHours : def.weeklyHours,
       alpha: typeof raw.alpha === 'number' && raw.alpha > 0 ? raw.alpha : 10,
       courses: mergedCourses,
@@ -225,6 +270,7 @@
       var raw = safeGet(SRS_STORAGE_KEY);
       if (raw) {
         state = hydrateState(JSON.parse(raw));
+        syncFromPlannerSnapshot({ force: false });
         return;
       }
     } catch (e) {}
@@ -239,26 +285,48 @@
   }
 
   function syncCourseAutoMasteries(effectiveToday) {
+    var changed = false;
     state.courses.forEach(function (c) {
       if (c.autoMastery !== false) {
-        c.masteryScore = E.computeCourseAutoMastery(c.id, state.topics, effectiveToday);
+        var nextM = E.computeCourseAutoMastery(c.id, state.topics, effectiveToday);
+        if (nextM !== c.masteryScore) {
+          c.masteryScore = nextM;
+          changed = true;
+        }
       }
     });
+    return changed;
   }
 
   function getComputedBundle() {
     var effectiveToday = getEffectiveTodayISO();
-    syncCourseAutoMasteries(effectiveToday);
+    var plannerInfo = getPlannerInfo();
+    var masteryChanged = syncCourseAutoMasteries(effectiveToday);
     var weights = E.calculateDynamicWeights(state.courses, effectiveToday, {
       alpha: state.alpha,
-      weeklyHours: state.weeklyHours
+      weeklyHours: state.weeklyHours,
+      maxSlots: plannerInfo.totalCapacitySlots
     });
-    // Mirror currentWeightPercent onto CourseConfig objects
+    var allocation = E.generateWeeklyAllocation(weights, COURSE_CATALOG, {
+      restDay: plannerInfo.restDay,
+      dayNormalCapacity: plannerInfo.dayNormalCapacity,
+      preservedByDay: plannerInfo.preservedByDay
+    });
+
+    // Mirror currentWeightPercent onto CourseConfig objects & persist live values when not simulating future date
     var wByCourse = {};
+    var weightChanged = false;
     weights.courses.forEach(function (w) { wByCourse[w.courseId] = w; });
     state.courses.forEach(function (c) {
-      c.currentWeightPercent = wByCourse[c.id] ? wByCourse[c.id].weightPercent : 0;
+      var nextPct = wByCourse[c.id] ? wByCourse[c.id].weightPercent : 0;
+      if (c.currentWeightPercent !== nextPct) {
+        c.currentWeightPercent = nextPct;
+        weightChanged = true;
+      }
     });
+    if ((ui.simOffsetDays || 0) === 0 && (masteryChanged || weightChanged)) {
+      saveState();
+    }
 
     var dueAll = E.buildInterleavedQueue(state.topics, weights, effectiveToday, { mode: 'DUE', courseId: 'ALL' });
     var queue = E.buildInterleavedQueue(state.topics, weights, effectiveToday, {
@@ -270,7 +338,9 @@
 
     return {
       effectiveToday: effectiveToday,
+      plannerInfo: plannerInfo,
       weights: weights,
+      allocation: allocation,
       wByCourse: wByCourse,
       dueAll: dueAll,
       queue: queue,
@@ -314,6 +384,22 @@
         document.body.classList.toggle('dark', nextDark);
         syncBtn();
       } else if (ev.key === PLANNER_STORAGE_KEY) {
+        var res = syncFromPlannerSnapshot({ force: false });
+        render();
+        if (res.synced) {
+          showToast('Planlayıcı v3 değişikliği otomatik senkronlandı.');
+        }
+      } else if (ev.key === SRS_STORAGE_KEY && ev.newValue) {
+        try {
+          state = hydrateState(JSON.parse(ev.newValue));
+          render();
+        } catch (e) {}
+      }
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') {
+        syncFromPlannerSnapshot({ force: false });
         render();
       }
     });
@@ -605,7 +691,7 @@
           '</label>' +
           '<div class="radar-weight-col">' +
             '<div class="radar-weight-pct">%' + fmtNum(w.weightPercent, 1) + '</div>' +
-            '<div class="radar-weight-hrs">' + fmtNum(w.allocatedHoursWeek, 1) + 's/hf · ' + w.recommendedBlocks2h + ' blok</div>' +
+            '<div class="radar-weight-hrs">' + fmtNum(bundle.allocation.hoursByCourse[c.id] || 0, 1) + 's/hf · ' + (bundle.allocation.countsByCourse[c.id] || 0) + ' blok</div>' +
           '</div>' +
         '</div>'
       );
@@ -617,7 +703,7 @@
       return (
         '<div class="donut-legend-row' + (isSel ? ' is-selected' : '') + '" data-select-course="' + w.courseId + '">' +
           '<span class="donut-legend-left"><span class="course-dot" style="background:' + esc(meta.color) + '"></span>' + esc(w.shortName) + '</span>' +
-          '<span class="donut-legend-val">%' + fmtNum(w.weightPercent, 1) + ' · ' + fmtNum(w.allocatedHoursWeek, 1) + 's</span>' +
+          '<span class="donut-legend-val">%' + fmtNum(w.weightPercent, 1) + ' · ' + fmtNum(bundle.allocation.hoursByCourse[w.courseId] || 0, 1) + 's</span>' +
         '</div>'
       );
     }).join('');
@@ -645,7 +731,7 @@
           '</div>' +
           '<div class="sim-group">' +
             '<label class="sim-label" for="weeklyHoursInput">Haftalık Saat (5 Ders):</label>' +
-            '<input type="number" id="weeklyHoursInput" class="sim-hours-input" min="10" max="50" step="2" value="' + state.weeklyHours + '" />' +
+            '<input type="number" id="weeklyHoursInput" class="sim-hours-input" min="6" max="50" step="1" value="' + state.weeklyHours + '" />' +
           '</div>' +
           '<div class="sim-group" style="width:100%;padding-top:4px;border-top:1px solid var(--border)">' +
             '<span style="font-size:11.4px;font-weight:700;color:var(--text-muted)">Hızlı Dönem Önizleme:</span>' +
@@ -935,20 +1021,23 @@
      -------------------------------------------------------------------------- */
   function renderPlannerSyncView(bundle) {
     var weights = bundle.weights;
-    var plannerNow = getPlannerCurrentHoursByCourse();
-    var allocation = E.generateWeeklyAllocation(weights, COURSE_CATALOG);
+    var plannerNow = bundle.plannerInfo;
+    var allocation = bundle.allocation;
 
     var formulaHtml = renderMath(
       '\\[ W_i = \\left( \\frac{\\alpha}{D_i + 1} \\right) \\cdot (1 - M_i + 0.2) \\cdot C_i \\cdot P_{\\text{phase}}(D_i) \\qquad \\text{Share}_i(\\%) = \\frac{W_i}{\\sum_{j=1}^{5} W_j} \\times 100 \\]'
     );
 
+    var diffCoursesCount = 0;
     var tableRows = weights.courses.map(function (w) {
       var meta = COURSE_CATALOG[w.courseId];
-      var curHrs = plannerNow.byCourse[w.courseId] || 0;
-      var recHrs = (allocation.countsByCourse[w.courseId] || 0) * 2;
-      var delta = recHrs - curHrs;
+      var curHrs = Math.round((plannerNow.byCourseHours[w.courseId] || 0) * 10) / 10;
+      var recHrs = Math.round((allocation.hoursByCourse[w.courseId] || 0) * 10) / 10;
+      var recBlks = allocation.countsByCourse[w.courseId] || 0;
+      var delta = Math.round((recHrs - curHrs) * 10) / 10;
+      if (Math.abs(delta) >= 0.1) diffCoursesCount++;
       var deltaCls = delta > 0 ? 'delta-up' : (delta < 0 ? 'delta-down' : 'delta-eq');
-      var deltaStr = delta > 0 ? ('+' + delta + 's') : (delta < 0 ? (delta + 's') : 'Aynı');
+      var deltaStr = delta > 0 ? ('+' + fmtNum(delta, 1) + 's') : (delta < 0 ? (fmtNum(delta, 1) + 's') : 'Aynı');
 
       return (
         '<tr>' +
@@ -959,20 +1048,33 @@
           '<td class="num">' + fmtNum(w.difficultyMultiplier, 2) + '</td>' +
           '<td class="num">' + fmtNum(w.rawWeight, 3) + '</td>' +
           '<td class="num"><strong>%' + fmtNum(w.weightPercent, 1) + '</strong>' + (w.starvationGuarded ? ' <span class="guard-pill">%5</span>' : '') + '</td>' +
-          '<td class="num">' + curHrs + 's/hf</td>' +
-          '<td class="num"><strong>' + recHrs + 's/hf</strong> (' + (recHrs / 2) + ' blok)</td>' +
+          '<td class="num">' + fmtNum(curHrs, 1) + 's/hf</td>' +
+          '<td class="num"><strong>' + fmtNum(recHrs, 1) + 's/hf</strong> (' + recBlks + ' blok)</td>' +
           '<td class="num ' + deltaCls + '">' + deltaStr + '</td>' +
         '</tr>'
       );
     }).join('');
 
-    var days = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+    var syncStatePill = diffCoursesCount === 0
+      ? '<span class="phase-badge phase-foundation" style="margin-left:6px">✓ Planlayıcı ile Senkron</span>'
+      : '<span class="phase-badge phase-crunch" style="margin-left:6px">' + diffCoursesCount + ' derste fark var</span>';
+
+    var days = E.ALL_DAYS || ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
     var blueprintCards = days.map(function (day) {
+      var isRest = day === allocation.restDay;
       var dayBlocks = allocation.blocks.filter(function (b) { return b.gun === day; });
+      var dayHrs = dayBlocks.reduce(function (s, b) { return s + (Number(b.sure) || 0); }, 0);
+      var preservedList = (plannerNow.preservedByDay && plannerNow.preservedByDay[day]) || [];
       var fixedNote = '';
-      if (day === 'Salı') fixedNote = '<div class="week-slot-desc">+ Sabit: 13:45–15:45 Elektro Praktikum 2 (korunur)</div>';
-      if (day === 'Çarşamba') fixedNote = '<div class="week-slot-desc">+ Sabit: 14:30–16:30 Praktikum İnfo (korunur)</div>';
-      if (day === 'Perşembe') fixedNote = '<div class="week-slot-desc">+ Sabit: 14:30–16:30 Praktikum 3 (korunur)</div>';
+      if (preservedList.length) {
+        fixedNote = preservedList.map(function (pb) {
+          return '<div class="week-slot-desc">+ Sabit: ' + esc(pb.saatAraligi || '') + ' ' + esc(pb.ders || '') + ' (korunur)</div>';
+        }).join('');
+      } else if (!plannerNow.isLive) {
+        if (day === 'Salı') fixedNote = '<div class="week-slot-desc">+ Sabit: 13:45–15:45 Elektro Praktikum 2 (korunur)</div>';
+        if (day === 'Çarşamba') fixedNote = '<div class="week-slot-desc">+ Sabit: 14:30–16:30 Praktikum İnfo (korunur)</div>';
+        if (day === 'Perşembe') fixedNote = '<div class="week-slot-desc">+ Sabit: 14:30–16:30 Praktikum 3 (korunur)</div>';
+      }
 
       var slotsHtml = dayBlocks.map(function (blk) {
         var meta = COURSE_CATALOG[blk.courseId];
@@ -982,7 +1084,7 @@
               '<strong>' + esc(blk.ders) + '</strong>' +
               '<span class="week-slot-time">' + esc(blk.saatAraligi) + '</span>' +
             '</div>' +
-            '<div class="week-slot-method">' + esc(blk.metot) + ' · 2,0s</div>' +
+            '<div class="week-slot-method">' + esc(blk.metot) + ' · ' + fmtNum(blk.sure, 1) + 's</div>' +
             '<div class="week-slot-desc">' + esc(blk.icerik) + '</div>' +
           '</div>'
         );
@@ -990,8 +1092,8 @@
 
       return (
         '<div class="week-day-card">' +
-          '<div class="week-day-head"><span>' + day + '</span><span style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted)">' + (dayBlocks.length * 2) + 's</span></div>' +
-          (slotsHtml || '<div class="week-slot-desc">Blok atanmadı</div>') +
+          '<div class="week-day-head"><span>' + day + (isRest ? ' (Boş Gün)' : '') + '</span><span style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted)">' + (isRest ? '0s' : (fmtNum(dayHrs, 1) + 's')) + '</span></div>' +
+          (slotsHtml || '<div class="week-slot-desc">' + (isRest ? 'Boş / Tampon Gün (dinlenme veya telafi)' : 'Blok atanmadı') + '</div>') +
           fixedNote +
         '</div>'
       );
@@ -1001,8 +1103,8 @@
       '<section class="srs-panel">' +
         '<div class="srs-panel-head">' +
           '<div>' +
-            '<h2 class="srs-panel-title">Dinamik Ders Ağırlıklandırma Matematiği (Canlı Hesap)</h2>' +
-            '<p class="srs-panel-sub">Referans tarih: <strong>' + fmtTRDate(bundle.effectiveToday) + '</strong> · Aciliyet sabiti α=' + state.alpha + ' · Planlayıcı v3 ' + (plannerNow.isLive ? 'canlı bağlı' : 'varsayılan modda') + '.</p>' +
+            '<h2 class="srs-panel-title">Dinamik Ders Ağırlıklandırma Matematiği (Canlı Hesap) ' + syncStatePill + '</h2>' +
+            '<p class="srs-panel-sub">Referans tarih: <strong>' + fmtTRDate(bundle.effectiveToday) + '</strong> · Hedef: <strong>' + fmtNum(allocation.totalHours, 1) + 's/hf</strong> · Aciliyet sabiti α=' + state.alpha + ' · Planlayıcı v3 ' + (plannerNow.isLive ? 'canlı bağlı' : 'varsayılan modda') + '.</p>' +
           '</div>' +
           '<button type="button" class="srs-btn" data-jump-view="cockpit">Simülasyon Tarihini Değiştir</button>' +
         '</div>' +
@@ -1022,8 +1124,8 @@
       '<section class="srs-panel">' +
         '<div class="srs-panel-head">' +
           '<div>' +
-            '<h2 class="srs-panel-title">RWTH Kısıt-Güvenli Haftalık Blok Önerisi (24s / 12 Blok + Praktikumlar)</h2>' +
-            '<p class="srs-panel-sub">Planlayıcı v3\'teki tüm kurallarınızı (HÖMA 3 yalnızca Pzt–Çar, ET 3 ≠ MMET aynı gün, Maks. 2 ders/gün, Pazar Tampon Gün) %100 koruyarak ağırlıkları yeniden dağıtır.</p>' +
+            '<h2 class="srs-panel-title">RWTH Kısıt-Güvenli Haftalık Blok Önerisi (' + fmtNum(allocation.totalHours, 1) + 's / ' + allocation.totalBlocks + ' Blok + Praktikumlar)</h2>' +
+            '<p class="srs-panel-sub">Planlayıcı v3\'teki tüm kurallarınızı (HÖMA 3 yalnızca Pzt–Çar, ET 3 ≠ MMET aynı gün, Maks. 2 ders/gün, ' + esc(allocation.restDay) + ' Tampon Gün) %100 koruyarak ağırlıkları yeniden dağıtır.</p>' +
           '</div>' +
           '<button type="button" class="srs-btn primary" id="btnApplyToPlanner">Bu Ağırlıkları Planlayıcı v3\'e Uygula</button>' +
         '</div>' +
@@ -1032,7 +1134,8 @@
           '<span class="rule-ok-chip">✓ HÖMA 3 Yalnızca Pzt–Çar: ' + (allocation.rulesVerified.homaMonWed ? 'Uyumlu' : 'Uyarı') + '</span>' +
           '<span class="rule-ok-chip">✓ ET 3 ≠ MMET Aynı Gün Yok: ' + (allocation.rulesVerified.et3NotMmet ? 'Uyumlu' : 'Uyarı') + '</span>' +
           '<span class="rule-ok-chip">✓ Günlük Maks. 2 Ders (+Pr.): ' + (allocation.rulesVerified.maxTwoPerDay ? 'Uyumlu' : 'Uyarı') + '</span>' +
-          '<span class="rule-ok-chip">✓ Praktikumlar, Sabit Lab &amp; Pazar Korunur</span>' +
+          '<span class="rule-ok-chip">✓ Praktikumlar, Sabit Lab &amp; ' + esc(allocation.restDay) + ' Korunur</span>' +
+          '<span class="rule-ok-chip">✓ Yerleşim: ' + allocation.totalBlocks + '/' + allocation.totalBlocks + ' Blok (' + (allocation.rulesVerified.allPlaced ? 'Eksiksiz' : 'Uyarı') + ')</span>' +
         '</div>' +
 
         '<div class="week-blueprint-grid">' + blueprintCards + '</div>' +
@@ -1184,44 +1287,27 @@
   }
 
   function handleSyncFromPlanner() {
-    var planner = readPlannerSnapshot();
-    if (!planner) {
+    var res = syncFromPlannerSnapshot({ force: true });
+    if (!res.hasPlanner) {
       showToast('Planlayıcı v3 kaydı bulunamadı — varsayılan RWTH WS 2026/27 takvimi aktif.', { tone: 'warn' });
       return;
     }
-    var synced = extractPlannerExamDates(planner);
-    var hrsInfo = getPlannerCurrentHoursByCourse();
-    var updatedCount = 0;
-
-    state.courses.forEach(function (c) {
-      if (synced.klausurDates[c.id] && synced.klausurDates[c.id] !== c.examDate) {
-        c.examDate = synced.klausurDates[c.id];
-        updatedCount++;
-      }
-      if (synced.lskByCourse[c.id] && synced.lskByCourse[c.id].length) {
-        c.lskDates = synced.lskByCourse[c.id];
-      }
-    });
-    if (hrsInfo.totalNonPrak >= 10) {
-      state.weeklyHours = hrsInfo.totalNonPrak;
-    }
-
-    saveState();
     render();
-    showToast('Planlayıcı v3 ile senkronlandı (' + updatedCount + ' sınav tarihi güncellendi, hedef ' + state.weeklyHours + 's/hf).');
+    showToast('Planlayıcı v3 ile senkronlandı (' + res.updatedDates + ' sınav tarihi güncellendi, hedef ' + fmtNum(state.weeklyHours, 1) + 's/hf).');
   }
 
   function openApplyToPlannerModal(bundle) {
-    var allocation = E.generateWeeklyAllocation(bundle.weights, COURSE_CATALOG);
+    var allocation = bundle.allocation;
     var summaryRows = D.COURSE_ORDER.map(function (cid) {
       var cnt = allocation.countsByCourse[cid] || 0;
-      return '<li><strong>' + esc(COURSE_CATALOG[cid].shortName) + ':</strong> ' + (cnt * 2) + ' saat (' + cnt + ' × 2s blok)</li>';
+      var hrs = allocation.hoursByCourse[cid] || 0;
+      return '<li><strong>' + esc(COURSE_CATALOG[cid].shortName) + ':</strong> ' + fmtNum(hrs, 1) + ' saat (' + cnt + ' blok)</li>';
     }).join('');
 
     var body =
-      '<p>Dinamik Ağırlık Motoru\'nun <strong>' + fmtTRDate(bundle.effectiveToday) + '</strong> tarihine göre hesapladığı 12 adet 2 saatlik ders bloğu <strong>Planlayıcı v3</strong> (`sinav_lsk_plan_v3`) haftalık planına uygulanacak.</p>' +
+      '<p>Dinamik Ağırlık Motoru\'nun <strong>' + fmtTRDate(bundle.effectiveToday) + '</strong> tarihine göre hesapladığı <strong>' + allocation.totalBlocks + ' adet ders bloğu (toplam ' + fmtNum(allocation.totalHours, 1) + ' saat)</strong> <strong>Planlayıcı v3</strong> (`sinav_lsk_plan_v3`) haftalık planına uygulanacak.</p>' +
       '<ul style="margin-left:18px;display:flex;flex-direction:column;gap:4px">' + summaryRows + '</ul>' +
-      '<div class="guard-note"><strong>Güvenlik Garantisi:</strong> Tüm Praktikum blokları (Elektro Praktikum 2, Praktikum İnfo, Praktikum 3), Pazar Boş/Tampon Günü, Günlük Takip kayıtları ve Odak Zamanlayıcı geçmişin <strong>hiç bozulmadan korunur</strong>.</div>' +
+      '<div class="guard-note"><strong>Güvenlik Garantisi:</strong> Tüm Praktikum ve Sabit Lab blokları, <strong>' + esc(allocation.restDay) + '</strong> Boş/Tampon Günü, Günlük Takip kayıtları (gerçekleşen saatlerin &amp; notların) ve Odak Zamanlayıcı geçmişin <strong>hiç bozulmadan korunur</strong>; Günlük Takip odak metinleri yeni programa göre güncellenir.</div>' +
       '<label class="check-row-inline"><input type="checkbox" id="modalSyncExamDates" checked /><span>Sınav tarihlerini de Planlayıcı v3 takvimiyle senkronize et</span></label>';
 
     openModal('Dinamik Ağırlıkları Planlayıcı v3\'e Uygula', body, [
@@ -1265,9 +1351,9 @@
       };
     }
 
-    // Preserve ALL fixed / praktikum / rest blocks verbatim
+    // Preserve ALL fixed / praktikum / rest / non-5-course blocks verbatim
     var preserved = (planner.weeklyBlocks || []).filter(function (b) {
-      return normalizeCourseCodeFromPlanner(b.ders) === null;
+      return E.normalizeCourseCodeFromPlanner(b.ders) === null || E.isPraktikumOrLabBlock(b) || E.isRestDayBlock(b);
     });
 
     var newStudyBlocks = allocation.blocks.map(function (b) {
@@ -1285,7 +1371,7 @@
       };
     });
 
-    var dayOrder = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
+    var dayOrder = E.ALL_DAYS || ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
     planner.weeklyBlocks = newStudyBlocks.concat(preserved).sort(function (a, b) {
       var da = dayOrder.indexOf(a.gun);
       var db = dayOrder.indexOf(b.gun);
@@ -1297,7 +1383,7 @@
       var dateByCourse = {};
       state.courses.forEach(function (c) { dateByCourse[c.id] = c.examDate; });
       planner.exams.forEach(function (ex) {
-        var cid = normalizeCourseCodeFromPlanner(ex.ders);
+        var cid = E.normalizeCourseCodeFromPlanner(ex.ders);
         var isLsk = String(ex.tur || '').toLowerCase().indexOf('lsk') !== -1 || String(ex.ders || '').toLowerCase().indexOf('lsk') !== -1;
         if (cid && !isLsk && dateByCourse[cid]) {
           ex.tarih = dateByCourse[cid];
@@ -1305,15 +1391,37 @@
       });
     }
 
+    // Keep Daily Logs (Günlük Takip) focus texts synced with the newly applied weeklyBlocks without touching logged hours or exam days
+    if (Array.isArray(planner.dailyLogs) && planner.dailyLogs.length) {
+      var examDatesSet = {};
+      (planner.exams || []).forEach(function (ex) {
+        if (ex && ex.tarih) examDatesSet[ex.tarih] = true;
+      });
+      var todayIso = getRealTodayISO();
+      planner.dailyLogs.forEach(function (row) {
+        if (!row || !row.gun) return;
+        if (row.gunTuru === 'LSK Günü' || row.gunTuru === 'Klausur Günü' || examDatesSet[row.tarih]) return;
+        var isUnloggedOrFuture = (Number(row.gerceklesen) || 0) === 0 || String(row.tarih || '') >= todayIso;
+        if (!isUnloggedOrFuture) return;
+        var isRestDay = row.gun === allocation.restDay;
+        row.gunTuru = isRestDay ? 'Boş / Tampon Gün' : 'Çalışma Günü';
+        row.odak = E.buildDayFocusText(row.gun, planner.weeklyBlocks);
+      });
+    }
+
+    var nowIso = new Date().toISOString();
     planner.meta = Object.assign({}, planner.meta, {
       version: 3,
       schemaRevision: 4,
-      savedAt: new Date().toISOString()
+      savedAt: nowIso
     });
 
     safeSet(PLANNER_STORAGE_KEY, JSON.stringify(planner));
+    state.weeklyHours = allocation.totalHours || state.weeklyHours;
+    state.lastPlannerSyncAt = nowIso;
+    saveState();
     render();
-    showToast('Planlayıcı v3 haftalık blokları yeni dinamik ağırlıklarla güncellendi!');
+    showToast('Planlayıcı v3 haftalık blokları ve Günlük Takip odakları (' + fmtNum(allocation.totalHours, 1) + 's / ' + allocation.totalBlocks + ' blok) güncellendi!');
   }
 
   /* --------------------------------------------------------------------------
@@ -1375,14 +1483,15 @@
     var hrsInput = document.getElementById('weeklyHoursInput');
     if (hrsInput) {
       hrsInput.addEventListener('change', function () {
-        var val = Math.min(50, Math.max(10, parseInt(hrsInput.value, 10) || 24));
+        var parsed = parseFloat(hrsInput.value);
+        var val = Math.min(50, Math.max(6, isNaN(parsed) ? 24 : Math.round(parsed * 2) / 2));
         state.weeklyHours = val;
         saveState();
         render();
       });
     }
 
-    // Exam date inputs
+    // Exam date inputs (bi-directional sync to Planlayıcı v3!)
     mount.querySelectorAll('[data-exam-date]').forEach(function (inp) {
       inp.addEventListener('click', function (ev) { ev.stopPropagation(); });
       inp.addEventListener('change', function () {
@@ -1390,9 +1499,10 @@
         var c = state.courses.find(function (x) { return x.id === cid; });
         if (c && inp.value) {
           c.examDate = inp.value;
+          var pushed = pushExamDateToPlanner(cid, inp.value);
           saveState();
           render();
-          showToast(c.shortName + ' sınav tarihi ' + fmtTRDate(inp.value) + ' olarak güncellendi.');
+          showToast(c.shortName + ' sınav tarihi ' + fmtTRDate(inp.value) + ' olarak güncellendi' + (pushed ? ' (Planlayıcı v3 senkronlandı).' : '.'));
         }
       });
     });

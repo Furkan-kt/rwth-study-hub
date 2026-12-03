@@ -1610,6 +1610,8 @@
   </main>
   </div>
 
+  <script src="srs/engine.js"></script>
+  <script src="srs/data.js"></script>
   <script>
     (function () {
       'use strict';
@@ -2978,101 +2980,136 @@
       renderPlannerSummary();
 
       var SRS_KEY = 'rwth_smart_srs_v1';
-      var SRS_DEFAULTS = [
-        { id: 'MMET',  shortName: 'MMET',   examDate: '2027-02-10', difficultyMultiplier: 1.25, masteryScore: 0.46, color: '#D97706' },
-        { id: 'INFO1', shortName: 'İNFO 1', examDate: '2027-02-11', difficultyMultiplier: 1.00, masteryScore: 0.50, color: '#15803D' },
-        { id: 'ET1',   shortName: 'ET 1',   examDate: '2027-02-17', difficultyMultiplier: 1.10, masteryScore: 0.56, color: '#0F766E' },
-        { id: 'HOMA3', shortName: 'HÖMA 3', examDate: '2027-02-22', difficultyMultiplier: 1.20, masteryScore: 0.52, color: '#5B21B6' },
-        { id: 'ET3',   shortName: 'ET 3',   examDate: '2027-03-17', difficultyMultiplier: 1.30, masteryScore: 0.44, color: '#00549F' }
-      ];
 
       function renderSrsSummary() {
         var grid = document.getElementById('srsHubWeightsGrid');
         var badge = document.getElementById('srsDueBadge');
         var sub = document.getElementById('srsHubSub');
-        if (!grid) return;
+        var E = window.SmartSRSEngine;
+        var D = window.SMART_SRS_DATA;
+        if (!grid || !E || !D) return;
 
-        var courses = SRS_DEFAULTS.map(function (c) { return Object.assign({}, c); });
-        var dueCount = 12;
-        var errorCount = 5;
-        var weeklyHours = 24;
-        var fromSrsStorage = false;
-
-        var today = new Date();
-        today.setHours(0, 0, 0, 0);
-        var todayIso = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
-
+        var todayIso = E.toISODate(new Date());
+        var parsedPlanner = null;
+        var parsedSrs = null;
+        try {
+          var rawPlan = localStorage.getItem(PLAN_KEY);
+          if (rawPlan) parsedPlanner = JSON.parse(rawPlan);
+        } catch (e) {}
         try {
           var rawSrs = localStorage.getItem(SRS_KEY);
-          if (rawSrs) {
-            var parsedSrs = JSON.parse(rawSrs);
-            if (parsedSrs && Array.isArray(parsedSrs.courses) && parsedSrs.courses.length) {
-              fromSrsStorage = true;
-              weeklyHours = Number(parsedSrs.weeklyHours) || 24;
-              var mapById = {};
-              parsedSrs.courses.forEach(function (sc) { mapById[sc.id] = sc; });
-              courses.forEach(function (c) {
-                var sc = mapById[c.id];
-                if (sc) {
-                  c.examDate = sc.examDate || c.examDate;
-                  if (typeof sc.difficultyMultiplier === 'number') c.difficultyMultiplier = sc.difficultyMultiplier;
-                  if (typeof sc.masteryScore === 'number') c.masteryScore = sc.masteryScore;
-                }
-              });
-            }
-            if (parsedSrs && Array.isArray(parsedSrs.topics)) {
-              dueCount = parsedSrs.topics.filter(function (t) {
-                return (t.nextReviewAt && t.nextReviewAt <= todayIso) || t.isErrorLogItem;
-              }).length;
-              errorCount = parsedSrs.topics.filter(function (t) { return !!t.isErrorLogItem; }).length;
-            }
-          }
+          if (rawSrs) parsedSrs = JSON.parse(rawSrs);
         } catch (e) {}
 
-        var rawTotal = 0;
-        var rows = courses.map(function (c) {
-          var dt = parseLocalDate(c.examDate);
-          var d = dt ? Math.round((dt.getTime() - today.getTime()) / 86400000) : 60;
-          var phaseMul = d < 0 ? 0 : (d <= 3 ? 3.0 : (d <= 14 ? 2.5 : (d <= 30 ? 1.5 : 1.0)));
-          var phaseLbl = d < 0 ? 'Tamamlandı' : (d <= 3 ? 'Son Düzlük' : (d <= 14 ? 'Kritik Kamp' : (d <= 30 ? 'Yoğunlaşma' : 'Dönem İçi')));
-          var w = d < 0 ? 0 : ((10 / (d + 1)) * (1 - c.masteryScore + 0.2) * c.difficultyMultiplier * phaseMul);
-          rawTotal += w;
-          return { c: c, d: d, phaseLbl: phaseLbl, w: w, pct: 0 };
+        var plannerInfo = (typeof E.inspectPlannerConstraints === 'function')
+          ? E.inspectPlannerConstraints(parsedPlanner)
+          : {
+              isLive: false,
+              savedAt: null,
+              restDay: 'Pazar',
+              preservedBlocks: [],
+              preservedByDay: {},
+              dayNormalCapacity: { Pazartesi: 2, Salı: 2, Çarşamba: 2, Perşembe: 2, Cuma: 2, Cumartesi: 2, Pazar: 0 },
+              totalCapacitySlots: 12,
+              byCourseHours: { MMET: 4, INFO1: 4, ET1: 6, HOMA3: 6, ET3: 4 },
+              totalNonPrakHours: 24,
+              klausurDates: {},
+              lskByCourse: {}
+            };
+        var fromSrsStorage = !!(parsedSrs && Array.isArray(parsedSrs.courses) && parsedSrs.courses.length);
+        var alpha = (parsedSrs && typeof parsedSrs.alpha === 'number' && parsedSrs.alpha > 0) ? parsedSrs.alpha : 10;
+        var weeklyHours = (parsedSrs && typeof parsedSrs.weeklyHours === 'number' && parsedSrs.weeklyHours >= 6)
+          ? parsedSrs.weeklyHours
+          : (plannerInfo.totalNonPrakHours || 24);
+
+        var srsById = {};
+        if (fromSrsStorage) {
+          parsedSrs.courses.forEach(function (sc) { if (sc && sc.id) srsById[sc.id] = sc; });
+        }
+
+        var plannerTime = Date.parse(plannerInfo.savedAt || 0) || 0;
+        var srsTime = Date.parse((parsedSrs && parsedSrs.updatedAt) || 0) || 0;
+        var lastSyncTime = Date.parse((parsedSrs && parsedSrs.lastPlannerSyncAt) || 0) || 0;
+        var plannerIsNewer = !fromSrsStorage || (plannerTime > 0 && plannerTime > Math.max(srsTime, lastSyncTime));
+
+        if (plannerIsNewer && plannerInfo.isLive && plannerInfo.totalNonPrakHours >= 6) {
+          weeklyHours = Math.round(plannerInfo.totalNonPrakHours * 2) / 2;
+        }
+
+        var catalogById = {};
+        var courses = D.DEFAULT_COURSES.map(function (dc) {
+          catalogById[dc.id] = dc;
+          var copy = Object.assign({}, dc);
+          var saved = srsById[dc.id];
+          if (saved) {
+            copy.examDate = saved.examDate || copy.examDate;
+            if (typeof saved.difficultyMultiplier === 'number') copy.difficultyMultiplier = saved.difficultyMultiplier;
+            if (typeof saved.masteryScore === 'number') copy.masteryScore = saved.masteryScore;
+            copy.autoMastery = saved.autoMastery !== undefined ? !!saved.autoMastery : true;
+          }
+          if (plannerIsNewer && plannerInfo.klausurDates[dc.id]) {
+            copy.examDate = plannerInfo.klausurDates[dc.id];
+          }
+          return copy;
         });
 
-        var hasSprint = rows.some(function (r) { return r.d >= 0 && r.d <= 3; });
-        rows.forEach(function (r) {
-          r.pct = rawTotal > 0 ? (r.w / rawTotal) * 100 : 20;
-        });
-        if (!hasSprint) {
-          var guarded = rows.filter(function (r) { return r.d >= 0 && r.pct < 5; });
-          if (guarded.length) {
-            guarded.forEach(function (r) { r.pct = 5; });
-            var free = rows.filter(function (r) { return r.d >= 0 && r.pct > 5; });
-            var freeW = free.reduce(function (acc, r) { return acc + r.w; }, 0);
-            var remPct = Math.max(0, 100 - guarded.length * 5);
-            free.forEach(function (r) { r.pct = freeW > 0 ? (r.w / freeW) * remPct : 0; });
+        var topics = (parsedSrs && Array.isArray(parsedSrs.topics) && parsedSrs.topics.length)
+          ? parsedSrs.topics
+          : D.createDefaultTopics(todayIso);
+
+        courses.forEach(function (c) {
+          if (c.autoMastery !== false) {
+            c.masteryScore = E.computeCourseAutoMastery(c.id, topics, todayIso);
           }
-        }
+        });
+
+        var dueCount = topics.filter(function (t) {
+          return (t.nextReviewAt && t.nextReviewAt <= todayIso) || t.isErrorLogItem;
+        }).length;
+        var errorCount = topics.filter(function (t) { return !!t.isErrorLogItem; }).length;
+
+        var weights = E.calculateDynamicWeights(courses, todayIso, {
+          alpha: alpha,
+          weeklyHours: weeklyHours,
+          maxSlots: plannerInfo.totalCapacitySlots
+        });
+        var allocation = E.generateWeeklyAllocation(weights, catalogById, {
+          restDay: plannerInfo.restDay,
+          dayNormalCapacity: plannerInfo.dayNormalCapacity,
+          preservedByDay: plannerInfo.preservedByDay
+        });
+
+        var diffCount = 0;
+        weights.courses.forEach(function (w) {
+          var curH = Math.round((plannerInfo.byCourseHours[w.courseId] || 0) * 10) / 10;
+          var recH = Math.round(((allocation.hoursByCourse ? allocation.hoursByCourse[w.courseId] : ((allocation.countsByCourse[w.courseId] || 0) * 2)) || 0) * 10) / 10;
+          if (Math.abs(recH - curH) >= 0.1) diffCount++;
+        });
 
         if (badge) {
-          badge.textContent = fromSrsStorage ? (dueCount + ' Tekrar · ' + errorCount + ' Alarm') : 'FSRS · 5 Ders Hazır';
+          var syncTag = diffCount === 0 ? ' · ✓ Planla Senkron' : (' · ' + diffCount + ' Derste Fark');
+          badge.textContent = (dueCount + ' Tekrar · ' + errorCount + ' Alarm') + syncTag;
         }
         if (sub) {
-          sub.textContent = 'Bugün ' + dueCount + ' tekrar kartı & ' + errorCount + ' Kırmızı Alarm · Dinamik ' + weeklyHours + 's/hafta dağılımı (Praktikumlar hariç)';
+          var totH = typeof allocation.totalHours === 'number' ? allocation.totalHours : weeklyHours;
+          var totB = typeof allocation.totalBlocks === 'number' ? allocation.totalBlocks : (allocation.blocks ? allocation.blocks.length : 12);
+          var totalHrsStr = (Math.round(totH * 10) / 10).toFixed(1).replace('.', ',');
+          sub.textContent = 'Bugün ' + dueCount + ' tekrar kartı & ' + errorCount + ' Kırmızı Alarm · Dinamik ' + totalHrsStr + 's/hafta (' + totB + ' blok, Praktikumlar hariç)';
         }
 
-        grid.innerHTML = rows.map(function (r) {
-          var pctStr = (Math.round(r.pct * 10) / 10).toFixed(1).replace('.', ',');
-          var hrsStr = (Math.round((r.pct / 100) * weeklyHours * 10) / 10).toFixed(1).replace('.', ',');
-          var dStr = r.d < 0 ? 'Geçti' : (r.d + 'g');
+        grid.innerHTML = weights.courses.map(function (w) {
+          var meta = catalogById[w.courseId] || {};
+          var pctStr = (Math.round(w.weightPercent * 10) / 10).toFixed(1).replace('.', ',');
+          var allocHrs = (allocation.hoursByCourse ? allocation.hoursByCourse[w.courseId] : ((allocation.countsByCourse[w.courseId] || 0) * 2)) || 0;
+          var hrsStr = (Math.round(allocHrs * 10) / 10).toFixed(1).replace('.', ',');
+          var dStr = w.daysUntilExam < 0 ? 'Geçti' : (w.daysUntilExam + 'g');
           return (
-            '<div class="srs-hub-chip" style="--chip-color:' + r.c.color + '">' +
+            '<div class="srs-hub-chip" style="--chip-color:' + (meta.color || '#00549F') + '">' +
               '<div class="srs-hub-chip-top">' +
-                '<span>' + esc(r.c.shortName) + '</span>' +
+                '<span>' + esc(w.shortName) + '</span>' +
                 '<span class="srs-hub-chip-pct">%' + pctStr + '</span>' +
               '</div>' +
-              '<div class="srs-hub-chip-meta">' + hrsStr + 's/hf · ' + dStr + ' · ' + esc(r.phaseLbl) + '</div>' +
+              '<div class="srs-hub-chip-meta">' + hrsStr + 's/hf · ' + dStr + ' · ' + esc(w.phaseLabel) + '</div>' +
             '</div>'
           );
         }).join('');
@@ -3092,6 +3129,13 @@
           document.documentElement.classList.toggle('dark', nextDark);
           document.body.classList.toggle('dark', nextDark);
           syncBtn();
+        }
+      });
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') {
+          renderPlannerSummary();
+          renderSrsSummary();
         }
       });
     })();

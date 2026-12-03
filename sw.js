@@ -6,8 +6,8 @@
 
 'use strict';
 
-const SHELL_CACHE = 'rwth-hub-shell-v12';
-const RUNTIME_CACHE = 'rwth-hub-runtime-v12';
+const SHELL_CACHE = 'rwth-hub-shell-v13';
+const RUNTIME_CACHE = 'rwth-hub-runtime-v13';
 
 const PRECACHE_PATHS = [
   './',
@@ -240,6 +240,11 @@ async function staleWhileRevalidateAsset(request) {
   };
 }
 
+function isCodeOrDocRequest(request, url) {
+  if (isHtmlRequest(request, url)) return true;
+  return /\.(?:js|css|json|webmanifest)$/i.test(url.pathname);
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
@@ -248,7 +253,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (!url.href.startsWith(self.registration.scope)) return;
 
-  if (isHtmlRequest(request, url)) {
+  if (isCodeOrDocRequest(request, url)) {
     event.respondWith(networkFirstHtml(request, url));
     return;
   }

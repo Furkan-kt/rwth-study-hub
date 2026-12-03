@@ -1607,7 +1607,61 @@
     /* ========================================================================
        DEFAULT STATE (v3 Rev.4 — Max 2 Courses/Day + Praktikum, 4 Study Methods)
        ======================================================================== */
-    function buildInitialDailyLogs() {
+    function buildDayFocusText(dayName, blocks) {
+      const list = (blocks || []).filter(b => b && b.gun === dayName);
+      const hasLab = list.some(b => b.kategori === 'Sabit Lab');
+      const active = list.filter(b => {
+        if (!b || b.kategori === 'Boş / Tampon Gün' || b.kategori === 'Sabit Lab') return false;
+        return (Number(b.sure) || 0) > 0;
+      });
+      if (!active.length) {
+        return hasLab
+          ? 'Boş / Tampon Gün (+ 13:45 Sabit Lab)'
+          : 'Boş / Tampon Gün (Dinlenme veya Telafi)';
+      }
+      const names = [];
+      let prakCount = 0;
+      let normalCount = 0;
+      let totalHrs = 0;
+      active.forEach(b => {
+        const clean = String(b.ders || '').split('—')[0].split(' - ')[0].trim() || 'Ders';
+        names.push(clean);
+        totalHrs += Number(b.sure) || 0;
+        const norm = String(b.ders || '').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
+        if (b.kategori === 'Praktikum' || norm.includes('praktik')) prakCount += 1;
+        else normalCount += 1;
+      });
+      const hrsText = (Math.round(totalHrs * 10) / 10).toString().replace('.', ',');
+      const detail = prakCount > 0
+        ? `${normalCount} Ders + ${prakCount} Pr. • ${hrsText}s`
+        : `${active.length} Blok • ${hrsText}s`;
+      return `${names.join(' + ')} (${detail})${hasLab ? ' + Sabit Lab' : ''}`;
+    }
+
+    function syncDailyLogsWithWeeklyBlocks(targetState) {
+      if (!targetState || !Array.isArray(targetState.dailyLogs) || !Array.isArray(targetState.weeklyBlocks)) return;
+      const examDateSet = new Set((targetState.exams || []).map(ex => ex && ex.tarih).filter(Boolean));
+      const todayISO = getTodayISO();
+      const activeHoursByDay = {};
+      DAYS_ORDER.forEach(d => { activeHoursByDay[d] = 0; });
+      targetState.weeklyBlocks.forEach(b => {
+        if (b && b.gun && b.kategori !== 'Sabit Lab' && b.kategori !== 'Boş / Tampon Gün') {
+          activeHoursByDay[b.gun] = (activeHoursByDay[b.gun] || 0) + (Number(b.sure) || 0);
+        }
+      });
+
+      targetState.dailyLogs.forEach(row => {
+        if (!row || !row.gun) return;
+        if (row.gunTuru === 'LSK Günü' || row.gunTuru === 'Klausur Günü' || examDateSet.has(row.tarih)) return;
+        const isUnloggedOrFuture = (Number(row.gerceklesen) || 0) === 0 || String(row.tarih || '') >= todayISO;
+        if (!isUnloggedOrFuture) return;
+        const isRest = (activeHoursByDay[row.gun] || 0) === 0;
+        row.gunTuru = isRest ? 'Boş / Tampon Gün' : 'Çalışma Günü';
+        row.odak = buildDayFocusText(row.gun, targetState.weeklyBlocks);
+      });
+    }
+
+    function buildInitialDailyLogs(blocks) {
       const logs = [];
       const start = new Date(2026, 10, 25); // 2026-11-25 Çarşamba
       const dayFocusMap = {
@@ -1619,20 +1673,31 @@
         'Cumartesi': 'ET 1 LSK + İNFO 1 (2 × 2s • HÖMA 3 & MMET YOK)',
         'Pazar': 'Boş / Tampon Gün (Dinlenme veya Telafi)'
       };
+      const hasCustomBlocks = Array.isArray(blocks) && blocks.length > 0;
+      const activeHoursByDay = {};
+      if (hasCustomBlocks) {
+        DAYS_ORDER.forEach(d => { activeHoursByDay[d] = 0; });
+        blocks.forEach(b => {
+          if (b && b.gun && b.kategori !== 'Sabit Lab' && b.kategori !== 'Boş / Tampon Gün') {
+            activeHoursByDay[b.gun] = (activeHoursByDay[b.gun] || 0) + (Number(b.sure) || 0);
+          }
+        });
+      }
 
       for (let i = 0; i < 28; i++) {
         const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
         const iso = toISODate(d);
         const dayName = JS_DAY_TO_TR[d.getDay()];
-        const isSunday = dayName === 'Pazar';
+        const isRestDay = hasCustomBlocks ? ((activeHoursByDay[dayName] || 0) === 0) : (dayName === 'Pazar');
         const isFirstLsk = iso === '2026-11-25';
+        const dynamicFocus = hasCustomBlocks ? buildDayFocusText(dayName, blocks) : (dayFocusMap[dayName] || '');
 
         logs.push({
           id: 'day_' + iso,
           tarih: iso,
           gun: dayName,
-          gunTuru: isFirstLsk ? 'LSK Günü' : (isSunday ? 'Boş / Tampon Gün' : 'Çalışma Günü'),
-          odak: isFirstLsk ? 'ET 1 — LSK 1 (25.11) + HÖMA 3 + MMET + Praktikum İnfo (ET 3 YOK)' : (dayFocusMap[dayName] || ''),
+          gunTuru: isFirstLsk ? 'LSK Günü' : (isRestDay ? 'Boş / Tampon Gün' : 'Çalışma Günü'),
+          odak: isFirstLsk ? ('ET 1 — LSK 1 (25.11) + ' + dynamicFocus) : dynamicFocus,
           gerceklesen: 0,
           not: isFirstLsk ? 'Bugün ET 1 LSK 1 bonus quiz günü!' : ''
         });
@@ -2031,7 +2096,7 @@
         changed = true;
       }
       if (!Array.isArray(target.dailyLogs) || !target.dailyLogs.length) {
-        target.dailyLogs = defaults.dailyLogs;
+        target.dailyLogs = buildInitialDailyLogs(target.weeklyBlocks);
         changed = true;
       }
       if (!Array.isArray(target.timerSessions)) {
@@ -3372,6 +3437,7 @@
               } else {
                 state.weeklyBlocks.push({ id: uid('wb'), ...payload });
               }
+              syncDailyLogsWithWeeklyBlocks(state);
               saveState();
               closeModal();
               renderActiveTab();
@@ -3470,6 +3536,7 @@
                 className: 'btn btn-primary',
                 onClick: () => {
                   state.weeklyBlocks = state.weeklyBlocks.filter(x => x.id !== id);
+                  syncDailyLogsWithWeeklyBlocks(state);
                   saveState();
                   closeModal();
                   renderActiveTab();
@@ -3567,6 +3634,7 @@
                   state.weeklyBlocks.forEach(b => {
                     if (b.gun === '__TEMP__') b.gun = targetDay;
                   });
+                  syncDailyLogsWithWeeklyBlocks(state);
                   saveState();
                   closeModal();
                   renderActiveTab();
@@ -4364,10 +4432,10 @@
             const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate() + i);
             const iso = toISODate(d);
             const dayName = JS_DAY_TO_TR[d.getDay()];
-            const isSunday = dayName === 'Pazar';
+            const isRestDay = getTargetHoursForWeekday(dayName) === 0;
             const dayExams = state.exams.filter(ex => ex.tarih === iso);
-            let gunTuru = isSunday ? 'Boş / Tampon Gün' : 'Çalışma Günü';
-            let odak = isSunday ? 'Boş / Tampon Gün (Dinlenme veya Telafi)' : `${dayName} 2 Saatlik Bloklar`;
+            let gunTuru = isRestDay ? 'Boş / Tampon Gün' : 'Çalışma Günü';
+            let odak = buildDayFocusText(dayName, state.weeklyBlocks);
 
             if (dayExams.length) {
               gunTuru = dayExams.some(e => e.tur === 'Klausur (Ana Sınav)') ? 'Klausur Günü' : 'LSK Günü';
@@ -5026,7 +5094,27 @@
         if (ev.key === HUB_THEME_KEY && (ev.newValue === 'dark' || ev.newValue === 'light')) {
           state.theme = ev.newValue;
           applyTheme();
+        } else if (ev.key === STORAGE_KEY && ev.newValue) {
+          loadState();
+          applyTheme();
+          renderActiveTab();
+          showToast('Ders programı Smart SRS / başka sekme ile canlı senkronlandı!', 'info');
         }
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState !== 'visible') return;
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          const remoteTime = Date.parse(parsed && parsed.meta && parsed.meta.savedAt ? parsed.meta.savedAt : 0) || 0;
+          const localTime = Date.parse(state && state.meta && state.meta.savedAt ? state.meta.savedAt : 0) || 0;
+          if (remoteTime > localTime) {
+            loadState();
+            applyTheme();
+            renderActiveTab();
+          }
+        } catch (e) {}
       });
       bindGlobalEvents();
       initPwaSupport();
