@@ -296,30 +296,7 @@
       if (nextCourse === state.course) return;
       state.course = nextCourse;
       state.topic = 'all';
-      function applyHashRecipe() {
-      var h = (window.location.hash || '').replace(/^#/, '');
-      if (!h) return;
-      var target = document.getElementById(h);
-      if (!target) {
-        var found = data.recipes.find(function (r) { return r.id === h; });
-        if (found) {
-          state.course = 'all';
-          state.topic = 'all';
-          renderAll();
-          target = document.getElementById(h);
-        }
-      }
-      if (target && target.tagName === 'DETAILS') {
-        target.open = true;
-        setTimeout(function () {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 40);
-      }
-    }
-
-    renderAll();
-    applyHashRecipe();
-    window.addEventListener('hashchange', applyHashRecipe);
+      renderAll();
     });
 
     selectEl.addEventListener('change', function () {

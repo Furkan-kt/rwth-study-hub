@@ -488,7 +488,7 @@
         title: r`Radyal Simetrik Alanlar \(\mathbf{F}(\mathbf{x})=f(r)\hat{\mathbf{e}}_r\), Radyal \(\operatorname{div}/\Delta\) ve Coulomb`,
         teaser: r`Yalnızca \(r=\|\mathbf{x}\|\)'e bağlı alanın potansiyeli \(\varphi(r)\), radyal divergenz/Laplace \(\Delta h(r)\) veya harmonik kuvvet \(\alpha = 2-n\) sorulduğunda.`,
         cue: r`Soruda \(\mathbf{F}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r\) veya \(h(r) = \|\mathbf{x}\|^\alpha\), <code>radialsymmetrisch</code> vs <code>Zentralfeld</code>, \(\operatorname{div}(f(r)\hat{\mathbf{e}}_r)\), \(\Delta h(r) = 0\) ya da Coulomb alanı \(\mathbf{E}(\mathbf{x})=\frac{\mathbf{x}}{\|\mathbf{x}\|^3}\) geçiyorsa.`,
-        keywords: ['Radialsymmetrisch', 'Satz 1.10 (radyal simetrik alan potansiyeli: \(\mathbf{F}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r \implies \varphi(\mathbf{x}) = \int f(r)\,dr + C\))', r`\(\Delta h(r) = h'' + \frac{n-1}{r}h'\)`, 'Coulomb'],
+        keywords: ['Radialsymmetrisch', r`Satz 1.10 (radyal simetrik alan potansiyeli: \(\mathbf{F}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r \implies \varphi(\mathbf{x}) = \int f(r)\,dr + C\))`, r`\(\Delta h(r) = h'' + \frac{n-1}{r}h'\)`, 'Coulomb'],
         steps: [
           r`Önce alanın <strong>gerçekten radyal simetrik</strong> (yalnızca \(r=\|\mathbf{x}\|\)'e bağlı, açıdan bağımsız) olduğunu doğrula; öyleyse Satz 1.10 (radyal simetrik alan potansiyeli: \(\mathbf{F}(\mathbf{x}) = f(r)\hat{\mathbf{e}}_r \implies \varphi(\mathbf{x}) = \int f(r)\,dr + C\)) gereği potansiyel tek değişkenli integraldir: \(\varphi(\mathbf{x}) = \int f(r)\,dr + c\).`,
           r`Radyal divergenz için bileşen açmadan kısa yolu kullan: \(\operatorname{div}(f(r)\hat{\mathbf{e}}_r) = f'(r) + \frac{n-1}{r}f(r)\).`,
@@ -601,7 +601,7 @@
         title: r`Sonlu ve Değişken Sınırlı Parameterintegral (Leibniz Kuralı)`,
         teaser: r`\(F(y) = \int_{\alpha(y)}^{\beta(y)} f(x,y)\,dx\) türevi \(F'(y)\) veya bunun bir DGL'yi (\(y''+k^2 y = f\)) sağladığının kanıtı sorulduğunda.`,
         cue: r`İntegralin içinde ve/veya alt-üst sınırlarında parametre \(y\) (veya \(x\)) bulunup \(F'(y)\), \(F''(y)\) hesabı veya integral gösterimli bir fonksiyonun DGL çözümü olduğu isteniyorsa.`,
-        keywords: ['Parameterintegral', 'Leibnizregel', 'Satz 3.1 (sonlu aralıkta parametre integrali: sürekli \(f\) için \(F(\mathbf{x}) = \int_a^b f(\mathbf{x},t)\,dt\) süreklidir ve \(\partial_{x_k} F = \int_a^b \partial_{x_k} f(\mathbf{x},t)\,dt\)) & Satz 3.3 (Leibniz kuralı: \(\frac{d}{dy}\int_{\alpha(y)}^{\beta(y)} f(x,y)\,dx = \int_{\alpha(y)}^{\beta(y)}\partial_y f(x,y)\,dx + f(\beta(y),y)\beta'(y) - f(\alpha(y),y)\alpha'(y)\))', r`\(y''+k^2y=f\)`],
+        keywords: ['Parameterintegral', 'Leibnizregel', r`Satz 3.1 (sonlu aralıkta parametre integrali: sürekli \(f\) için \(F(\mathbf{x}) = \int_a^b f(\mathbf{x},t)\,dt\) süreklidir ve \(\partial_{x_k} F = \int_a^b \partial_{x_k} f(\mathbf{x},t)\,dt\)) & Satz 3.3 (Leibniz kuralı: \(\frac{d}{dy}\int_{\alpha(y)}^{\beta(y)} f(x,y)\,dx = \int_{\alpha(y)}^{\beta(y)}\partial_y f(x,y)\,dx + f(\beta(y),y)\beta'(y) - f(\alpha(y),y)\alpha'(y)\))`, r`\(y''+k^2y=f\)`],
         steps: [
           r`\(f\) ve \(\frac{\partial f}{\partial y}\)'nin kapalı bölgede sürekli, \(\alpha(y),\beta(y)\)'nin \(C^1\) olduğunu kısaca belirt.`,
           r`Sınırlar sabitse türevi doğrudan içeri al: \(F'(y) = \int_a^b \frac{\partial f}{\partial y}(x,y)\,dx\).`,
@@ -687,7 +687,7 @@
         title: r`Noktasal vs Düzgün Yakınsaklık (\(\sup\)-Norm) ve Limit–İntegral / Limit–Türev Değişimi`,
         teaser: r`\(f_n(x)\) fonksiyon dizisinin düzgün yakınsaklık testi veya \(\lim \int f_n\) / \((\lim f_n)'\) yer değiştirme izni sorulduğunda.`,
         cue: r`Bir \(f_n(x)\) dizisinin \(I\) aralığında <code>punktweise</code> ve <code>gleichmäßige Konvergenz</code> analizi, \(\|f_n - f\|_{\sup} \to 0\) veya limitin integral/türevle yer değiştirebilirliği (Satz 7.4 — limit fonksiyonunun sürekliliği: sürekli \(f_n \to f\) düzgün yakınsarsa \(f\) de süreklidir, 7.6, 7.8) isteniyorsa.`,
-        keywords: ['Punktweise vs Gleichmäßig', r`\(\sup_{x\in I}|f_n(x)-f(x)|\)`, 'Satz 7.4 (limit fonksiyonunun sürekliliği: sürekli \(f_n \to f\) düzgün yakınsarsa \(f\) de süreklidir)', 'Satz 7.6 (İntegral)', 'Satz 7.8 (Türev)'],
+        keywords: ['Punktweise vs Gleichmäßig', r`\(\sup_{x\in I}|f_n(x)-f(x)|\)`, r`Satz 7.4 (limit fonksiyonunun sürekliliği: sürekli \(f_n \to f\) düzgün yakınsarsa \(f\) de süreklidir)`, 'Satz 7.6 (İntegral)', 'Satz 7.8 (Türev)'],
         steps: [
           r`Önce her sabit \(x\in I\) için noktasal limiti bul: \(f(x) = \lim_{n\to\infty} f_n(x)\). Tüm \(f_n\) sürekli ama \(f\) süreksizse (ör. \(x^n\) üzerinde \([0,1]\)), Satz 7.4 (limit fonksiyonunun sürekliliği: sürekli \(f_n \to f\) düzgün yakınsarsa \(f\) de süreklidir) gereği hemen "düzgün yakınsak DEĞİL" de.`,
           r`Aksi halde \(a_n = \sup_{x\in I}|f_n(x)-f(x)|\) değerini türev (ekstremum \(x_n\)) veya üst kestirimle hesapla: \(a_n \to 0 \iff\) düzgün yakınsak.`,
@@ -729,7 +729,7 @@
         title: r`\(2\pi\)-Periyodik Fourier Katsayıları (\(c_k \leftrightarrow a_k, b_k\)) & Simetri/Türev Kuralları`,
         teaser: r`Skript Kap. 8 standardıyla \(c_k\) veya \(a_k, b_k\) hesabı, öteleme/türev katsayı ilişkisi veya testere dişi/parabol açılımı sorulduğunda.`,
         cue: r`\(2\pi\)-periyodik bir \(f\) fonksiyonu verilip kompleks \(c_k\), reel \(a_k, b_k\) Fourier katsayıları, \(f(x+\tau)\) veya \(f'(x)\)'in katsayıları (Lemma 8.6 — Fourier hesap kuralları: gerçel \(f \Rightarrow c_{-k}=\overline{c_k}\); çift \(\Rightarrow b_k=0\); tek \(\Rightarrow a_k=0\); öteleme \(f(x+\tau)\mapsto e^{ik\tau}c_k\); türev \(f'\mapsto ik\,c_k\)) isteniyorsa.`,
-        keywords: [r`\(c_k = \frac{1}{2\pi}\int_0^{2\pi}f(x)e^{-ikx}dx\)`, r`\(\frac{a_0}{2}\)`, r`\(b_k = -2\operatorname{Im}(c_k)\)`, 'Lemma 8.6 (Fourier hesap kuralları: gerçel \(f \Rightarrow c_{-k}=\overline{c_k}\); çift \(\Rightarrow b_k=0\); tek \(\Rightarrow a_k=0\); öteleme \(f(x+\tau)\mapsto e^{ik\tau}c_k\); türev \(f'\mapsto ik\,c_k\))'],
+        keywords: [r`\(c_k = \frac{1}{2\pi}\int_0^{2\pi}f(x)e^{-ikx}dx\)`, r`\(\frac{a_0}{2}\)`, r`\(b_k = -2\operatorname{Im}(c_k)\)`, r`Lemma 8.6 (Fourier hesap kuralları: gerçel \(f \Rightarrow c_{-k}=\overline{c_k}\); çift \(\Rightarrow b_k=0\); tek \(\Rightarrow a_k=0\); öteleme \(f(x+\tau)\mapsto e^{ik\tau}c_k\); türev \(f'\mapsto ik\,c_k\))`],
         steps: [
           r`Simetriyi hemen kullan: \(f\) çiftse \(b_k = 0\) (yalnızca \(\cos\)), tekse \(a_k = 0\) (yalnızca \(\sin\)). \(k=0\) terimini (\(c_0 = \frac{a_0}{2}\)) mutlaka ayrı hesapla.`,
           r`Kompleks veya reel integrali al: \(c_k = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)e^{-ikx}\,dx\); dönüşümde \(c_k = \frac{1}{2}(a_k - i b_k)\) (\(k\ge 1\)), \(a_k = 2\operatorname{Re}(c_k)\), \(b_k = -2\operatorname{Im}(c_k)\).`,
