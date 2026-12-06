@@ -44,6 +44,33 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
   }
+  function normTr(s) {
+    if (window.RWTHHub && typeof window.RWTHHub.normTr === 'function') return window.RWTHHub.normTr(s);
+    return String(s || '').replace(/İ/g, 'i').replace(/I/g, 'ı').toLocaleLowerCase('tr-TR').replace(/\u0307/g, '');
+  }
+  function openConfirmModal(title, message, onConfirm) {
+    let bd = document.getElementById('izConfirmBackdrop');
+    if (bd) bd.remove();
+    bd = document.createElement('div');
+    bd.id = 'izConfirmBackdrop';
+    bd.style.cssText = 'position:fixed;inset:0;z-index:9992;background:rgba(7,10,18,.58);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:16px';
+    bd.innerHTML =
+      '<div role="dialog" aria-modal="true" style="width:100%;max-width:410px;background:var(--surface,#fff);color:var(--text,#0f172a);border:1px solid var(--border-strong,#cbd5e1);border-radius:14px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.35)">' +
+        '<h3 style="margin:0 0 8px;font-size:16px;font-weight:700">' + escHtml(title) + '</h3>' +
+        '<p style="margin:0 0 18px;font-size:13.5px;line-height:1.55;color:var(--text-muted,#475569)">' + escHtml(message) + '</p>' +
+        '<div style="display:flex;justify-content:flex-end;gap:8px">' +
+          '<button type="button" class="iz-btn subtle" id="izModalCancel">Vazgeç</button>' +
+          '<button type="button" class="iz-btn primary" id="izModalOk">Evet, Sıfırla</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(bd);
+    const close = () => { if (bd && bd.parentNode) bd.parentNode.removeChild(bd); };
+    bd.addEventListener('click', (e) => { if (e.target === bd) close(); });
+    bd.querySelector('#izModalCancel').addEventListener('click', close);
+    bd.querySelector('#izModalOk').addEventListener('click', () => { close(); onConfirm(); });
+    const onEsc = (e) => { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', onEsc); } };
+    document.addEventListener('keydown', onEsc);
+  }
   function pad2(n) {
     return n < 10 ? '0' + n : String(n);
   }
@@ -459,7 +486,7 @@
     const viewMount = document.getElementById('viewMount');
     if (!searchMount || !viewMount) return;
 
-    const q = query.trim().toLowerCase();
+    const q = normTr(query.trim());
     if (!q) {
       searchMount.hidden = true;
       searchMount.innerHTML = '';
@@ -468,7 +495,7 @@
     }
 
     const matches = getAllVideosFlat().filter(({ chapter, video }) => {
-      const hay = `${chapter.code} ${chapter.title} ${video.title} ${video.channel} ${video.lang} ${video.ref} ${video.note}`.toLowerCase();
+      const hay = normTr(`${chapter.code} ${chapter.title} ${video.title} ${video.channel} ${video.lang} ${video.ref} ${video.note}`);
       return hay.includes(q);
     });
 
@@ -651,11 +678,15 @@
 
       const resetBtn = e.target.closest('#resetProgressBtn');
       if (resetBtn) {
-        if (window.confirm('Tüm izlenen video işaretlerini sıfırlamak istiyor musun?')) {
-          watchedSet.clear();
-          persistDone();
-          renderAll(false);
-        }
+        openConfirmModal(
+          'İzleme İlerlemesini Sıfırla',
+          'Tüm izlenen video işaretleri temizlenecek. Onaylıyor musun?',
+          () => {
+            watchedSet.clear();
+            persistDone();
+            renderAll(false);
+          }
+        );
         return;
       }
 

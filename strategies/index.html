@@ -11,34 +11,55 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
   <link rel="manifest" href="../manifest.webmanifest" />
   <script id="rwth-theme-init">(function(){try{var d=document.documentElement;if(localStorage.getItem('rwth_hub_theme_v1')==='dark')d.classList.add('dark');if(localStorage.getItem('rwth_hub_notebook_mode_v1')!=='academic')d.classList.add('notebook-mode');}catch(e){}})();</script>
+  <link rel="stylesheet" href="../shared/tokens.css" />
   <link rel="stylesheet" href="../shared/math.css" />
   <link rel="stylesheet" href="../shared/study-ui.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="strat-topbar">
-    <div class="strat-topbar-inner">
-      <div class="strat-brand">
-        <a class="brand-logo-link" href="../index.html?intro=1" title="Hoş Geldiniz Ekranına Dön" aria-label="RWTH Study Hub — Hoş Geldiniz Ekranına Dön"><img class="strat-brand-logo" src="../assets/icon.svg" alt="RWTH Study Hub" width="34" height="34" /></a>
-        <div class="brand-badge">REÇETELER</div>
-        <div>
-          <div class="strat-brand-title">Soru Tarzları &amp; Çözüm Reçeteleri</div>
-          <div class="strat-brand-sub">ET3 · HÖMA 3 · GET1 — Gerçek RWTH Müfredatı</div>
-        </div>
+  <header class="rwth-nav strat-topbar">
+    <div class="rwth-nav-inner">
+      <div class="rwth-nav-left">
+        <button class="rwth-icon-btn" id="rwthBackBtn" type="button" aria-label="Önceki adıma dön" title="Önceki adıma dön">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        </button>
+        <a class="rwth-brand-mark brand-logo-link" href="../index.html?intro=1" title="Karşılama Ekranına Dön" aria-label="RWTH Study Hub — Karşılama Ekranına Dön">
+          <img src="../assets/icon.svg" alt="RWTH Study Hub" width="30" height="30" />
+          <span class="rwth-brand-stack">
+            <span class="rwth-brand-name">Soru Reçeteleri</span>
+            <span class="rwth-brand-sep" aria-hidden="true">/</span>
+            <span class="rwth-brand-ctx">46 Kalıp</span>
+          </span>
+        </a>
       </div>
-      <div class="strat-topbar-actions">
-        <a class="top-hub-link" href="../srs/index.html">
-          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 15"></polyline></svg>
-          Akıllı Tekrar (SRS)
-        </a>
-        <a class="top-hub-link" href="../index.html">
-          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-          Study Hub
-        </a>
-        <button class="theme-btn" id="themeBtn" type="button" aria-label="Tema Değiştir">
+
+      <nav class="rwth-nav-center" aria-label="Ana Bölümler">
+        <a class="rwth-nav-link" href="../index.html">Dersler</a>
+        <a class="rwth-nav-link" href="../srs/index.html">Tekrar</a>
+        <a class="rwth-nav-link" href="../planner/index.html">Planlayıcı</a>
+        <a class="rwth-nav-link" href="index.html" aria-current="page">Reçeteler</a>
+      </nav>
+
+      <div class="rwth-nav-right">
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Tema Değiştir" title="Gece / Gündüz Teması">
           <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
           <span>Gece</span>
         </button>
+        <details class="rwth-mobile-menu hub-jump-menu">
+          <summary class="rwth-icon-btn" aria-label="Menü">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+          </summary>
+          <div class="rwth-mobile-sheet hub-jump-panel" role="menu">
+            <a href="../index.html" role="menuitem"><span>Ders Portalları</span><small>Ana Sayfa</small></a>
+            <a href="../srs/index.html" role="menuitem"><span>Akıllı Tekrar</span><small>SRS</small></a>
+            <a href="../planner/index.html" role="menuitem"><span>Planlayıcı v3</span><small>Takvim</small></a>
+            <a href="index.html" aria-current="page" role="menuitem"><span>Soru Reçeteleri</span><small>46 Kalıp</small></a>
+            <div class="rwth-mobile-sep" role="separator"></div>
+            <a href="../et3/index.html" role="menuitem"><span>ET3</span><small>Signale</small></a>
+            <a href="../homa3/index.html" role="menuitem"><span>HÖMA 3</span><small>Math</small></a>
+            <a href="../get1/index.html" role="menuitem"><span>GET1</span><small>LSK</small></a>
+          </div>
+        </details>
       </div>
     </div>
   </header>
@@ -72,6 +93,7 @@
   <script src="recipes.js"></script>
   <script src="app.js"></script>
   <script src="../shared/notebook-mode.js"></script>
+  <script src="../shared/hub-tools.js"></script>
   <script src="../shared/pwa.js"></script>
 </body>
 </html>

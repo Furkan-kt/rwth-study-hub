@@ -14,7 +14,8 @@ uebung_css_path = os.path.join(et3_root, 'uebung', 'uebung.css')
 et3_build_path = os.path.join(et3_root, 'build.py')
 
 standalone_path = os.path.join(et3_root, 'ET3-KGU-Master.html')
-artifact_path = r'C:\Users\hp victus\.gemini\antigravity\brain\366b8b18-ff64-46ca-bce7-506d7f669d62\et3-kgu-master.html'
+_artifact_dir = os.environ.get('RWTH_ARTIFACT_DIR', '').strip()
+artifact_path = os.path.join(_artifact_dir, 'et3-kgu-master.html') if _artifact_dir else None
 
 js_order = [
     'section-k0-overview.js',
@@ -116,13 +117,16 @@ def main():
     uebung_css = open(uebung_css_path, encoding='utf-8').read()
     shared_dir = os.path.dirname(shared_study_ui_css_path)
     shared_notebook_js_path = os.path.join(shared_dir, 'notebook-mode.js')
+    shared_hub_tools_js_path = os.path.join(shared_dir, 'hub-tools.js')
     assert os.path.isfile(shared_notebook_js_path), f'Missing shared notebook JS: {shared_notebook_js_path}'
+    assert os.path.isfile(shared_hub_tools_js_path), f'Missing shared hub-tools JS: {shared_hub_tools_js_path}'
     study_ui_css = re.sub(
         r"url\(['\"]?\./fonts/([^'\")]+)['\"]?\)",
         lambda m: "url('data:font/woff2;base64," + base64.b64encode(open(os.path.join(shared_dir, 'fonts', m.group(1)), 'rb').read()).decode('ascii') + "')",
         open(shared_study_ui_css_path, encoding='utf-8').read(),
     )
     bundled_js_parts.append('/* === shared/notebook-mode.js === */\n' + open(shared_notebook_js_path, encoding='utf-8').read())
+    bundled_js_parts.append("/* === shared/hub-tools.js === */\nwindow.__RWTH_HUB_ROOT = '../';\n" + open(shared_hub_tools_js_path, encoding='utf-8').read())
 
     m_body = re.search(r'<body>(.*?)<!-- Modular content scripts', idx_html, re.S)
     assert m_body, 'Could not locate "<!-- Modular content scripts" marker in kgu/index.html'
@@ -131,7 +135,7 @@ def main():
     body_inner = body_inner.replace('href="../uebung/index.html"', 'href="ET3-Uebung-Master.html"')
     body_inner = body_inner.replace('href="../index.html"', 'href="ET3-Master.html"')
     body_inner = body_inner.replace('href="../../strategies/index.html', 'href="../strategies/index.html')
-    body_inner = body_inner.replace('href="../../index.html"', 'href="../index.html"')
+    body_inner = body_inner.replace('href="../../index.html', 'href="../index.html')
     body_inner = body_inner.replace('src="../../assets/icon.svg"', f'src="{icon_data_uri}"')
 
     final_html = f"""<!DOCTYPE html>
@@ -164,12 +168,14 @@ def main():
     assert not ext_refs, f'External http/https <script> or <link> detected: {ext_refs}'
     assert final_html.count('<script>') == 1 and final_html.count('<script id="rwth-theme-init">') == 1 and final_html.count('</script>') == 2, 'Expected 1 head init script + 1 bundled <script> tag'
     assert '<!-- artifact-status -->' in final_html, 'Missing <!-- artifact-status --> marker'
+    assert 'href="../../' not in final_html, 'Unrewritten ../../ href detected in standalone HTML!'
 
-    os.makedirs(os.path.dirname(artifact_path), exist_ok=True)
     with open(standalone_path, 'w', encoding='utf-8') as f:
         f.write(final_html)
-    with open(artifact_path, 'w', encoding='utf-8') as f:
-        f.write(final_html)
+    if artifact_path:
+        os.makedirs(os.path.dirname(artifact_path), exist_ok=True)
+        with open(artifact_path, 'w', encoding='utf-8') as f:
+            f.write(final_html)
 
     print(
         f'ALL CHECKS PASSED! Sections: {len(html_secs)}, '

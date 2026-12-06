@@ -7,7 +7,7 @@ iz_root = os.path.dirname(os.path.abspath(__file__))
 homa3_root = os.path.normpath(os.path.join(iz_root, '..'))
 shared_dir = os.path.normpath(os.path.join(homa3_root, '..', 'shared'))
 shared_study_ui_css_path = os.path.join(shared_dir, 'study-ui.css')
-shared_notebook_js_path = os.path.join(shared_dir, 'notebook-mode.js')
+shared_hub_tools_js_path = os.path.join(shared_dir, 'hub-tools.js')
 brand_icon_svg_path = os.path.normpath(os.path.join(homa3_root, '..', 'assets', 'icon.svg'))
 homa3_css_path = os.path.join(homa3_root, 'styles.css')
 iz_css_path = os.path.join(iz_root, 'izlenecekler.css')
@@ -24,7 +24,7 @@ def fail(msg):
 def main():
     for p in (
         shared_study_ui_css_path,
-        shared_notebook_js_path,
+        shared_hub_tools_js_path,
         brand_icon_svg_path,
         homa3_css_path,
         iz_css_path,
@@ -47,7 +47,7 @@ def main():
     )
     data_js = open(os.path.join(iz_root, 'js', 'data.js'), encoding='utf-8').read()
     app_js = open(os.path.join(iz_root, 'js', 'app.js'), encoding='utf-8').read()
-    notebook_js = open(shared_notebook_js_path, encoding='utf-8').read()
+    hub_tools_js = open(shared_hub_tools_js_path, encoding='utf-8').read()
 
     # Rewrite studyLinks inside bundled data_js for standalone file living in homa3/
     data_js_standalone = (
@@ -82,7 +82,7 @@ def main():
   <meta name="theme-color" content="#0B0F17" />
   <title>RWTH Aachen HÖMA 3 — İzlenecekler (Kap. 1–9 Video Sırası · TR / DE / EN)</title>
   <link rel="icon" type="image/svg+xml" href="{icon_data_uri}" />
-  <script id="rwth-theme-init">(function(){{try{{var d=document.documentElement;if(localStorage.getItem('rwth_hub_theme_v1')==='dark')d.classList.add('dark');if(localStorage.getItem('rwth_sidebar_collapsed_v1')==='1')d.classList.add('sidebar-collapsed');if(localStorage.getItem('rwth_hub_notebook_mode_v1')!=='academic')d.classList.add('notebook-mode');}}catch(e){{}}}})();</script>
+  <script id="rwth-theme-init">(function(){{try{{var d=document.documentElement;if(localStorage.getItem('rwth_hub_theme_v1')==='dark')d.classList.add('dark');if(localStorage.getItem('rwth_sidebar_collapsed_v1')==='1')d.classList.add('sidebar-collapsed');}}catch(e){{}}}})();</script>
   <style>
 {homa3_css}
 {study_ui_css}
@@ -96,8 +96,9 @@ def main():
 {data_js_standalone}
 /* === app.js === */
 {app_js}
-/* === shared/notebook-mode.js === */
-{notebook_js}
+/* === shared/hub-tools.js === */
+window.__RWTH_HUB_ROOT = '../';
+{hub_tools_js}
 </script>
 <!-- artifact-status -->
 </body>

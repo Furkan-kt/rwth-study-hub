@@ -9,6 +9,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
   <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="stylesheet" href="../shared/tokens.css">
   <script id="rwth-theme-init">(function(){try{var t=localStorage.getItem('rwth_hub_theme_v1');if(!t){var raw=localStorage.getItem('sinav_lsk_plan_v3');if(raw){var p=JSON.parse(raw);if(p&&p.theme)t=p.theme;}}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
   <style>
     /* ==========================================================================
@@ -263,16 +264,16 @@
     .btn-primary {
       background: var(--accent-primary);
       color: #FFFFFF;
-      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.3);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
     }
     .btn-primary:hover { background: var(--accent-primary-hover); }
 
     .btn-download {
-      background: linear-gradient(135deg, #10B981, #059669);
+      background: #047857;
       color: #FFFFFF;
-      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.36);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
     }
-    .btn-download:hover { filter: brightness(1.07); }
+    .btn-download:hover { background: #065F46; }
 
     .btn-header-ghost {
       background: rgba(255, 255, 255, 0.08);
@@ -338,22 +339,20 @@
       margin: 0 auto;
       padding: 0 20px;
       display: flex;
-      gap: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
+      flex-wrap: wrap;
+      gap: 2px 4px;
     }
-    .nav-inner::-webkit-scrollbar { display: none; }
 
     .tab-btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 13px 15px;
+      gap: 6px;
+      padding: 11px 13px;
       background: transparent;
       border: none;
-      border-bottom: 3px solid transparent;
+      border-bottom: 2.5px solid transparent;
       color: var(--text-secondary);
-      font-size: 0.87rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
@@ -367,7 +366,7 @@
       align-items: center;
       padding: 2px 8px;
       border-radius: var(--radius-pill);
-      background: #10B981;
+      background: #047857;
       color: #FFFFFF;
       font-size: 0.72rem;
       font-weight: 700;
@@ -443,14 +442,6 @@
       justify-content: space-between;
       gap: 10px;
       position: relative;
-      overflow: hidden;
-    }
-    .kpi-card::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 4px;
-      background: var(--kpi-accent, var(--accent-primary));
     }
     .kpi-label {
       font-size: 0.76rem;
@@ -505,11 +496,9 @@
        ========================================================================== */
     .day-selector-grid {
       display: grid;
-      grid-template-columns: repeat(7, minmax(115px, 1fr));
+      grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 9px;
       margin-bottom: 18px;
-      overflow-x: auto;
-      padding-bottom: 4px;
     }
 
     .day-pill-card {
@@ -561,7 +550,6 @@
     .timeline-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-left: 5px solid var(--accent-primary);
       border-radius: var(--radius-lg);
       padding: 16px 18px;
       box-shadow: var(--shadow-sm);
@@ -572,12 +560,12 @@
       transition: all var(--transition);
     }
     .timeline-card:hover { box-shadow: var(--shadow-md); }
-    .timeline-card.cat-alttan { border-left-color: #E11D48; }
-    .timeline-card.cat-donem  { border-left-color: #0284C7; }
-    .timeline-card.cat-lsk    { border-left-color: #D97706; }
-    .timeline-card.cat-prak   { border-left-color: #7C3AED; }
-    .timeline-card.cat-lab    { border-left-color: #0F766E; background: rgba(20, 184, 166, 0.05); }
-    .timeline-card.cat-bos    { border-left-color: #94A3B8; background: var(--bg-subtle); }
+    .timeline-card.cat-alttan { border-color: rgba(225, 29, 72, 0.36); }
+    .timeline-card.cat-donem  { border-color: rgba(2, 132, 199, 0.36); }
+    .timeline-card.cat-lsk    { border-color: rgba(217, 119, 6, 0.38); }
+    .timeline-card.cat-prak   { border-color: rgba(124, 58, 237, 0.36); }
+    .timeline-card.cat-lab    { border-color: rgba(15, 118, 110, 0.38); background: rgba(20, 184, 166, 0.05); }
+    .timeline-card.cat-bos    { border-color: var(--border-strong); background: var(--bg-subtle); }
     .timeline-card.is-done    { opacity: 0.82; background: rgba(34, 197, 94, 0.04); }
 
     .tl-time-box {
@@ -738,9 +726,8 @@
        BANNERS, CARDS GRID & TOOLBARS
        ========================================================================== */
     .alert-banner {
-      background: linear-gradient(135deg, rgba(225, 29, 72, 0.08), rgba(217, 119, 6, 0.09));
-      border: 1px solid rgba(225, 29, 72, 0.28);
-      border-left: 5px solid #E11D48;
+      background: rgba(225, 29, 72, 0.06);
+      border: 1px solid rgba(225, 29, 72, 0.34);
       border-radius: var(--radius-lg);
       padding: 16px 20px;
       margin-bottom: 20px;
@@ -836,19 +823,18 @@
     .block-mini-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-left: 4px solid var(--accent-primary);
       border-radius: var(--radius-sm);
       padding: 10px 11px;
       display: flex;
       flex-direction: column;
       gap: 5px;
     }
-    .block-mini-card.cat-alttan { border-left-color: #E11D48; }
-    .block-mini-card.cat-donem  { border-left-color: #0284C7; }
-    .block-mini-card.cat-lsk    { border-left-color: #D97706; }
-    .block-mini-card.cat-prak   { border-left-color: #7C3AED; }
-    .block-mini-card.cat-lab    { border-left-color: #0F766E; }
-    .block-mini-card.cat-bos    { border-left-color: #94A3B8; opacity: 0.88; }
+    .block-mini-card.cat-alttan { border-color: rgba(225, 29, 72, 0.36); }
+    .block-mini-card.cat-donem  { border-color: rgba(2, 132, 199, 0.36); }
+    .block-mini-card.cat-lsk    { border-color: rgba(217, 119, 6, 0.38); }
+    .block-mini-card.cat-prak   { border-color: rgba(124, 58, 237, 0.36); }
+    .block-mini-card.cat-lab    { border-color: rgba(15, 118, 110, 0.38); }
+    .block-mini-card.cat-bos    { border-color: var(--border-strong); opacity: 0.88; }
 
     .toolbar {
       display: flex;
@@ -1082,12 +1068,12 @@
       box-shadow: var(--shadow-lg);
       font-size: 0.84rem;
       font-weight: 600;
-      border-left: 4px solid #14B8A6;
+      border: 1px solid #14B8A6;
       animation: toast-in 0.2s ease;
     }
-    .toast-success { border-left-color: #10B981; }
-    .toast-error   { border-left-color: #EF4444; }
-    .toast-warn    { border-left-color: #F59E0B; }
+    .toast-success { border-color: #10B981; }
+    .toast-error   { border-color: #EF4444; }
+    .toast-warn    { border-color: #F59E0B; }
     @keyframes toast-in { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: translateX(0); } }
 
     /* ==========================================================================
@@ -1262,22 +1248,122 @@
       background: var(--badge-alttan-bg);
     }
 
+    /* Unified Modern Light/Dark Header Override for Planner v3 */
+    .app-header.rwth-nav {
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: none;
+    }
+    html[data-theme="dark"] .app-header.rwth-nav {
+      background: rgba(15, 22, 36, 0.92);
+      border-bottom-color: var(--border-color);
+    }
+    .nav-bar-inner-wrap {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-bar-inner-wrap .nav-inner {
+      margin: 0;
+      padding: 0;
+      max-width: none;
+    }
+    .planner-rules-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0;
+      flex-wrap: wrap;
+    }
+    .header-meta-summary {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .header-rules-details {
+      position: relative;
+      display: inline-block;
+    }
+    .header-rules-details > summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      width: fit-content;
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+      padding: 3px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      white-space: nowrap;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+    .header-rules-details > summary:hover {
+      border-color: var(--accent-primary);
+    }
+    .header-rules-details > summary::-webkit-details-marker { display: none; }
+    .header-rules-details .rule-pills {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      left: auto;
+      z-index: 155;
+      min-width: 260px;
+      max-width: min(440px, calc(100vw - 32px));
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+      margin-top: 0;
+    }
+    .header-rules-details .rule-pill {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border-color: var(--border-color);
+    }
+    .header-rules-details .rule-pill-amber { background: var(--badge-lsk-bg); color: var(--badge-lsk-fg); }
+    .header-rules-details .rule-pill-teal { background: var(--accent-soft); color: var(--accent-soft-text); }
+    .header-rules-details .rule-pill-rose { background: var(--badge-alttan-bg); color: var(--badge-alttan-fg); }
+
     /* ==========================================================================
-       RESPONSIVE BREAKPOINTS
+       RESPONSIVE BREAKPOINTS & CLEAN DOCKING
        ========================================================================== */
+    html, body {
+      overflow-x: clip;
+    }
+
+    .app-main {
+      padding-bottom: 88px;
+    }
+
     @media (max-width: 1020px) {
       .grid-2, .timer-grid { grid-template-columns: 1fr; }
       .nav-bar, .app-header { position: relative; top: 0; }
       .timeline-card { grid-template-columns: 1fr; gap: 12px; }
       .tl-actions { flex-direction: row; flex-wrap: wrap; min-width: 0; }
+      .day-selector-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .tab-btn { padding: 10px 11px; font-size: 0.82rem; }
     }
 
     @media (max-width: 640px) {
       .header-inner { padding: 12px 14px; }
-      .app-main { padding: 14px 12px 76px; }
+      .nav-inner { padding: 4px 10px; gap: 2px; }
+      .tab-btn { padding: 8px 10px; font-size: 0.78rem; }
+      .app-main { padding: 14px 12px 88px; }
       .form-row-2 { grid-template-columns: 1fr; }
       .btn-label-hide-sm { display: none; }
-      .day-selector-grid { grid-template-columns: repeat(7, minmax(125px, 1fr)); }
+      .day-selector-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .settings-widget { right: 14px; bottom: 14px; }
       .toast-container { right: 14px; bottom: 68px; left: 14px; max-width: none; }
     }
@@ -1286,105 +1372,51 @@
 <body>
 
   <!-- ======================================================================
-       TOP ACTION BAR
+       UNIFIED MODERN TOP PANEL
        ====================================================================== -->
-  <header class="app-header">
-    <div class="header-inner">
-      <div class="brand">
-        <a class="brand-icon" href="../index.html?intro=1" title="Hoş Geldiniz Ekranına Dön" aria-label="RWTH Study Hub — Hoş Geldiniz Ekranına Dön">
-          <svg id="rwth-brand-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="44" height="44" aria-hidden="true">
-            <defs>
-              <linearGradient id="plBgBase" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#0E1C4A" />
-                <stop offset="46%" stop-color="#08102B" />
-                <stop offset="100%" stop-color="#040714" />
-              </linearGradient>
-              <radialGradient id="plCobaltGlow" cx="28%" cy="22%" r="72%">
-                <stop offset="0%" stop-color="#2563EB" stop-opacity="0.56" />
-                <stop offset="48%" stop-color="#1E1B4B" stop-opacity="0.34" />
-                <stop offset="100%" stop-color="#05060D" stop-opacity="0" />
-              </radialGradient>
-              <radialGradient id="plIndigoAura" cx="76%" cy="78%" r="60%">
-                <stop offset="0%" stop-color="#4338CA" stop-opacity="0.52" />
-                <stop offset="100%" stop-color="#05060D" stop-opacity="0" />
-              </radialGradient>
-              <linearGradient id="plGlassSheen" x1="20%" y1="0%" x2="55%" y2="52%">
-                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14" />
-                <stop offset="38%" stop-color="#93C5FD" stop-opacity="0.04" />
-                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
-              </linearGradient>
-              <linearGradient id="plRimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#E2E8F0" stop-opacity="0.34" />
-                <stop offset="35%" stop-color="#60A5FA" stop-opacity="0.20" />
-                <stop offset="70%" stop-color="#6366F1" stop-opacity="0.14" />
-                <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.22" />
-              </linearGradient>
-              <linearGradient id="plOrbitA" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#F8FAFC" stop-opacity="0.96" />
-                <stop offset="45%" stop-color="#93C5FD" stop-opacity="0.90" />
-                <stop offset="100%" stop-color="#818CF8" stop-opacity="0.88" />
-              </linearGradient>
-              <linearGradient id="plOrbitB" x1="100%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#E2E8F0" stop-opacity="0.94" />
-                <stop offset="50%" stop-color="#818CF8" stop-opacity="0.86" />
-                <stop offset="100%" stop-color="#CBD5E1" stop-opacity="0.90" />
-              </linearGradient>
-              <linearGradient id="plHexStroke" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#FFFFFF" />
-                <stop offset="45%" stop-color="#93C5FD" />
-                <stop offset="100%" stop-color="#6366F1" />
-              </linearGradient>
-              <linearGradient id="plHexFill" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#132357" />
-                <stop offset="55%" stop-color="#09112D" />
-                <stop offset="100%" stop-color="#0F0C2B" />
-              </linearGradient>
-              <linearGradient id="plSilverLetter" x1="15%" y1="0%" x2="85%" y2="100%">
-                <stop offset="0%" stop-color="#FFFFFF" />
-                <stop offset="48%" stop-color="#E2E8F0" />
-                <stop offset="100%" stop-color="#94A3B8" />
-              </linearGradient>
-              <linearGradient id="plCobaltAccent" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#38BDF8" />
-                <stop offset="50%" stop-color="#60A5FA" />
-                <stop offset="100%" stop-color="#818CF8" />
-              </linearGradient>
-              <clipPath id="plSquircleClip">
-                <path d="M 256.0 16.0 C 374.0 16.0, 426.2 16.1, 461.0 51.0 C 495.9 85.8, 496.0 138.0, 496.0 256.0 C 496.0 374.0, 495.9 426.2, 461.0 461.0 C 426.2 495.9, 374.0 496.0, 256.0 496.0 C 138.0 496.0, 85.8 495.9, 51.0 461.0 C 16.1 426.2, 16.0 374.0, 16.0 256.0 C 16.0 138.0, 16.1 85.8, 51.0 51.0 C 85.8 16.1, 138.0 16.0, 256.0 16.0 Z" />
-              </clipPath>
-            </defs>
-            <g clip-path="url(#plSquircleClip)">
-              <rect x="16" y="16" width="480" height="480" fill="url(#plBgBase)" />
-              <rect x="16" y="16" width="480" height="480" fill="url(#plCobaltGlow)" />
-              <rect x="16" y="16" width="480" height="480" fill="url(#plIndigoAura)" />
-              <rect x="16" y="16" width="480" height="480" fill="url(#plGlassSheen)" />
-              <circle cx="256" cy="256" r="190" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-opacity="0.22" />
-              <ellipse cx="256" cy="256" rx="178" ry="74" fill="none" stroke="url(#plOrbitA)" stroke-width="7.5" transform="rotate(-30 256 256)" />
-              <ellipse cx="256" cy="256" rx="178" ry="74" fill="none" stroke="url(#plOrbitB)" stroke-width="7.5" transform="rotate(30 256 256)" />
-              <circle cx="410.2" cy="167" r="7" fill="#FFFFFF" />
-              <circle cx="101.8" cy="167" r="6" fill="#F1F5F9" />
-              <polygon points="256,142 354.7,199 354.7,313 256,370 157.3,313 157.3,199" fill="url(#plHexFill)" stroke="url(#plHexStroke)" stroke-width="4.5" stroke-linejoin="round" />
-              <path fill="url(#plSilverLetter)" fill-rule="evenodd" d="M 202 190 L 266 190 C 293 190 309 205 309 227 C 309 245 298 257 281 262 L 313 309 L 284 309 L 255 265 L 228 265 L 228 309 L 202 309 Z M 228 212 L 228 243 L 263 243 C 276 243 283 237 283 227.5 C 283 218 276 212 263 212 Z" />
-              <rect x="218" y="323" width="76" height="5.5" rx="2.75" fill="url(#plCobaltAccent)" />
-            </g>
-            <path d="M 256.0 17.5 C 373.3 17.5, 425.1 17.6, 459.7 52.3 C 494.4 86.9, 494.5 138.7, 494.5 256.0 C 494.5 373.3, 494.4 425.1, 459.7 459.7 C 425.1 494.4, 373.3 494.5, 256.0 494.5 C 138.7 494.5, 86.9 494.4, 52.3 459.7 C 17.6 425.1, 17.5 373.3, 17.5 256.0 C 17.5 138.7, 17.6 86.9, 52.3 52.3 C 86.9 17.6, 138.7 17.5, 256.0 17.5 Z" fill="none" stroke="url(#plRimGrad)" stroke-width="2" />
-          </svg>
+  <header class="rwth-nav app-header">
+    <div class="rwth-nav-inner">
+      <div class="rwth-nav-left">
+        <button class="rwth-icon-btn" id="rwthBackBtn" type="button" aria-label="Önceki adıma dön" title="Önceki adıma dön">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        </button>
+        <a class="rwth-brand-mark" href="../index.html?intro=1" title="Karşılama Ekranına Dön" aria-label="RWTH Study Hub — Karşılama Ekranına Dön">
+          <img src="../assets/icon.svg" alt="RWTH Study Hub" width="30" height="30" />
+          <span class="rwth-brand-stack">
+            <span class="rwth-brand-name">Planlayıcı</span>
+            <span class="rwth-brand-sep" aria-hidden="true">/</span>
+            <span class="rwth-brand-ctx">Sınav &amp; LSK v3</span>
+          </span>
         </a>
-        <div>
-          <div class="brand-title">Sınav &amp; LSK Çalışma Programı</div>
-          <div class="rule-pills">
-            <span class="rule-pill rule-pill-teal">2s Bloklar</span>
-            <span class="rule-pill" id="header-hours-pill">28s/Hafta • Maks. 2 Ders/Gün (+Pr.)</span>
-            <span class="rule-pill rule-pill-amber">HÖMA 3: Pzt–Çar</span>
-            <span class="rule-pill rule-pill-teal">ET 3 ≠ MMET Gün</span>
-            <span class="rule-pill rule-pill-rose">Alttan: ET1, İNFO1, MMET, Pr. İnfo</span>
-          </div>
-        </div>
       </div>
 
-      <div class="header-actions">
-        <a class="btn btn-header-ghost" href="../srs/index.html" style="text-decoration:none" title="Akıllı Tekrar & Dinamik Ağırlık Merkezi">Akıllı Tekrar (SRS)</a>
-        <a class="btn btn-header-ghost" href="../index.html" style="text-decoration:none" title="RWTH Study Hub Ana Sayfasına Dön">← RWTH Study Hub</a>
+      <nav class="rwth-nav-center" aria-label="Ana Bölümler">
+        <a class="rwth-nav-link" href="../index.html">Dersler</a>
+        <a class="rwth-nav-link" href="../srs/index.html">Tekrar</a>
+        <a class="rwth-nav-link" href="index.html" aria-current="page">Planlayıcı</a>
+        <a class="rwth-nav-link" href="../strategies/index.html">Reçeteler</a>
+      </nav>
+
+      <div class="rwth-nav-right">
+        <button class="theme-btn" id="plannerTopThemeBtn" type="button" aria-label="Tema Değiştir" title="Gece / Gündüz Teması">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <span>Gece</span>
+        </button>
+        <details class="rwth-mobile-menu hub-jump-menu">
+          <summary class="rwth-icon-btn" aria-label="Menü">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+          </summary>
+          <div class="rwth-mobile-sheet hub-jump-panel" role="menu">
+            <a href="../index.html" role="menuitem"><span>Ders Portalları</span><small>Ana Sayfa</small></a>
+            <a href="../srs/index.html" role="menuitem"><span>Akıllı Tekrar</span><small>SRS</small></a>
+            <a href="index.html" aria-current="page" role="menuitem"><span>Planlayıcı v3</span><small>Takvim</small></a>
+            <a href="../strategies/index.html" role="menuitem"><span>Soru Reçeteleri</span><small>46 Kalıp</small></a>
+            <div class="rwth-mobile-sep" role="separator"></div>
+            <a href="../et3/index.html" role="menuitem"><span>ET3</span><small>Signale</small></a>
+            <a href="../homa3/index.html" role="menuitem"><span>HÖMA 3</span><small>Math</small></a>
+            <a href="../get1/index.html" role="menuitem"><span>GET1</span><small>LSK</small></a>
+          </div>
+        </details>
       </div>
     </div>
   </header>
@@ -1393,6 +1425,7 @@
        NAVIGATION TABS (6 Views — Tab 1: Günlük Çalışma Planı Primary!)
        ====================================================================== -->
   <nav class="nav-bar" aria-label="Ana Menü">
+    <div class="nav-bar-inner-wrap">
     <div class="nav-inner" id="main-tabs">
       <button class="tab-btn active" data-tab="dailyPlan">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1439,6 +1472,18 @@
         <span>Odak Zamanlayıcı</span>
         <span class="timer-pill" id="nav-timer-pill" style="display:none">00:00</span>
       </button>
+    </div>
+    <div class="planner-rules-bar">
+      <span class="header-meta-summary" id="header-hours-pill">28s/Hafta • Maks. 2 Ders/Gün (+Pr.)</span>
+      <details class="header-rules-details">
+        <summary>Kurallar</summary>
+        <div class="rule-pills">
+          <span class="rule-pill rule-pill-amber">HÖMA 3: Pzt–Çar</span>
+          <span class="rule-pill rule-pill-teal">ET 3 ≠ MMET Gün</span>
+          <span class="rule-pill rule-pill-rose">Alttan: ET1, İNFO1, MMET, Pr. İnfo</span>
+        </div>
+      </details>
+    </div>
     </div>
   </nav>
 
@@ -1661,9 +1706,10 @@
       });
     }
 
-    function buildInitialDailyLogs(blocks) {
+    function buildInitialDailyLogs(blocks, examsList) {
       const logs = [];
       const start = new Date(2026, 10, 25); // 2026-11-25 Çarşamba
+      const end = new Date(2027, 2, 17);    // 2027-03-17 (ET3 Klausur — tüm WS 2026/27 sınav dönemi)
       const dayFocusMap = {
         'Pazartesi': 'ET 1 + HÖMA 3 (2 × 2s • ET 3 YOK)',
         'Salı': 'ET 3 + HÖMA 3 (2 × 2s • MMET YOK) + 13:45 Sabit Lab',
@@ -1684,22 +1730,52 @@
         });
       }
 
-      for (let i = 0; i < 28; i++) {
-        const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
-        const iso = toISODate(d);
-        const dayName = JS_DAY_TO_TR[d.getDay()];
+      const defaultExamMap = {
+        '2026-11-25': [{ ders: 'ET 1 — LSK 1', tur: 'LSK (Bonus Quiz)', not: 'Bugün ET 1 LSK 1 bonus quiz günü!' }],
+        '2027-01-13': [{ ders: 'ET 1 — LSK 2', tur: 'LSK (Bonus Quiz)', not: "ET 3 LSK'dan 1 gün önce" }],
+        '2027-01-14': [{ ders: 'ET 3 — LSK 1', tur: 'LSK (Bonus Quiz)', not: 'ET 1 LSK 2 ile art arda günler' }],
+        '2027-02-03': [{ ders: 'ET 1 — LSK 3', tur: 'LSK (Bonus Quiz)', not: 'Final öncesi son bonus puan fırsatı' }],
+        '2027-02-10': [{ ders: 'MMET — Klausur', tur: 'Klausur (Ana Sınav)', not: "En erken ana sınav (İNFO 1'den 1 gün önce)" }],
+        '2027-02-11': [{ ders: 'İNFO 1 — Klausur', tur: 'Klausur (Ana Sınav)', not: "MMET'in ertesi günü" }],
+        '2027-02-17': [{ ders: 'ET 1 — Klausur', tur: 'Klausur (Ana Sınav)', not: '3 LSK bonusu + çıkmış Klausur çözümü' }],
+        '2027-02-22': [{ ders: 'HÖMA 3 — Klausur', tur: 'Klausur (Ana Sınav)', not: 'Hesap makinesiz Hauptklausur' }],
+        '2027-03-17': [{ ders: 'ET 3 — Klausur', tur: 'Klausur (Ana Sınav)', not: 'Dönemin son ana sınavı' }]
+      };
+      const examsByDate = {};
+      if (Array.isArray(examsList) && examsList.length) {
+        examsList.forEach(ex => {
+          if (!ex || !ex.tarih) return;
+          if (!examsByDate[ex.tarih]) examsByDate[ex.tarih] = [];
+          examsByDate[ex.tarih].push(ex);
+        });
+      } else {
+        Object.assign(examsByDate, defaultExamMap);
+      }
+
+      for (let cur = new Date(start.getTime()); cur <= end; cur.setDate(cur.getDate() + 1)) {
+        const iso = toISODate(cur);
+        const dayName = JS_DAY_TO_TR[cur.getDay()];
         const isRestDay = hasCustomBlocks ? ((activeHoursByDay[dayName] || 0) === 0) : (dayName === 'Pazar');
-        const isFirstLsk = iso === '2026-11-25';
         const dynamicFocus = hasCustomBlocks ? buildDayFocusText(dayName, blocks) : (dayFocusMap[dayName] || '');
+        const dayExams = examsByDate[iso] || [];
+        let gunTuru = isRestDay ? 'Boş / Tampon Gün' : 'Çalışma Günü';
+        let odak = dynamicFocus;
+        let notStr = '';
+        if (dayExams.length) {
+          const hasKlausur = dayExams.some(x => String(x.tur || '').includes('Klausur'));
+          gunTuru = hasKlausur ? 'Klausur Günü' : 'LSK Günü';
+          odak = dayExams.map(x => x.ders).join(' + ') + ' + ' + dynamicFocus;
+          notStr = dayExams[0].not || '';
+        }
 
         logs.push({
           id: 'day_' + iso,
           tarih: iso,
           gun: dayName,
-          gunTuru: isFirstLsk ? 'LSK Günü' : (isRestDay ? 'Boş / Tampon Gün' : 'Çalışma Günü'),
-          odak: isFirstLsk ? ('ET 1 — LSK 1 (25.11) + ' + dynamicFocus) : dynamicFocus,
+          gunTuru,
+          odak,
           gerceklesen: 0,
-          not: isFirstLsk ? 'Bugün ET 1 LSK 1 bonus quiz günü!' : ''
+          not: notStr
         });
       }
       return logs;
@@ -2096,8 +2172,23 @@
         changed = true;
       }
       if (!Array.isArray(target.dailyLogs) || !target.dailyLogs.length) {
-        target.dailyLogs = buildInitialDailyLogs(target.weeklyBlocks);
+        target.dailyLogs = buildInitialDailyLogs(target.weeklyBlocks, target.exams);
         changed = true;
+      } else if (!options.fromImport) {
+        // Ensure full WS 2026/27 semester dates (through 2027-03-17) exist without overwriting user logs
+        const existingDates = new Set(target.dailyLogs.map(r => r && r.tarih).filter(Boolean));
+        const fullSemester = buildInitialDailyLogs(target.weeklyBlocks, target.exams);
+        let addedRows = 0;
+        fullSemester.forEach(row => {
+          if (!existingDates.has(row.tarih)) {
+            target.dailyLogs.push(row);
+            addedRows += 1;
+          }
+        });
+        if (addedRows > 0) {
+          target.dailyLogs.sort((a, b) => String(a.tarih || '').localeCompare(String(b.tarih || '')));
+          changed = true;
+        }
       }
       if (!Array.isArray(target.timerSessions)) {
         target.timerSessions = [];
@@ -2506,6 +2597,9 @@
         if (pwaInstallBtn) pwaInstallBtn.style.display = 'none';
         const pwaInstallDiv = clone.querySelector('#pwa-install-divider');
         if (pwaInstallDiv) pwaInstallDiv.style.display = 'none';
+
+        // Strip external hub-tools script & injected runtime widgets for 100% standalone HTML
+        clone.querySelectorAll('script[src*="hub-tools.js"], #rwthCmdkBackdrop, #rwthFloatingFocusPill, #rwthHtToastWrap, #rwthCmdkTriggerBtn, #rwth-hub-tools-style').forEach(el => el.remove());
 
         const brandSvg = clone.querySelector('#rwth-brand-svg');
         if (brandSvg) {
@@ -4578,6 +4672,7 @@
             timer.phaseIndex += 1;
             const nextPhase = timer.phases[timer.phaseIndex];
             timer.remainingSeconds = nextPhase.seconds;
+            savePlannerTimerState();
             showToast(`Yeni aşama başladı: ${nextPhase.label}`, 'info');
             if (activeTab === 'timer') renderActiveTab();
           } else {
@@ -4594,6 +4689,56 @@
       if (activeTab === 'timer') updateTimerLiveNodes();
     }
 
+    const PLANNER_TIMER_KEY = 'rwth_planner_timer_v1';
+    function savePlannerTimerState() {
+      try {
+        localStorage.setItem(PLANNER_TIMER_KEY, JSON.stringify({
+          presetMode: timer.presetMode,
+          selectedBlockId: timer.selectedBlockId,
+          phaseIndex: timer.phaseIndex,
+          remainingSeconds: timer.remainingSeconds,
+          elapsedStudySeconds: timer.elapsedStudySeconds,
+          running: timer.running,
+          soundEnabled: timer.soundEnabled,
+          markCompletedOnSave: timer.markCompletedOnSave,
+          targetDate: timer.targetDate,
+          lastTickAt: timer.lastTickAt || Date.now()
+        }));
+      } catch (e) {}
+    }
+
+    function restorePlannerTimerState() {
+      try {
+        const raw = localStorage.getItem(PLANNER_TIMER_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (!saved || typeof saved !== 'object') return;
+        if (saved.presetMode) applyTimerPreset(saved.presetMode);
+        if (saved.selectedBlockId) timer.selectedBlockId = saved.selectedBlockId;
+        if (typeof saved.phaseIndex === 'number' && saved.phaseIndex >= 0 && saved.phaseIndex < timer.phases.length) {
+          timer.phaseIndex = saved.phaseIndex;
+        }
+        if (typeof saved.remainingSeconds === 'number') timer.remainingSeconds = Math.max(0, saved.remainingSeconds);
+        if (typeof saved.elapsedStudySeconds === 'number') timer.elapsedStudySeconds = Math.max(0, saved.elapsedStudySeconds);
+        if (typeof saved.soundEnabled === 'boolean') timer.soundEnabled = saved.soundEnabled;
+        if (typeof saved.markCompletedOnSave === 'boolean') timer.markCompletedOnSave = saved.markCompletedOnSave;
+        if (saved.targetDate) timer.targetDate = saved.targetDate;
+        if (saved.running) {
+          const dtSec = Math.max(0, Math.round((Date.now() - (saved.lastTickAt || Date.now())) / 1000));
+          const curPhase = timer.phases[timer.phaseIndex] || timer.phases[0];
+          if (!curPhase.isBreak) timer.elapsedStudySeconds += dtSec;
+          if (timer.presetMode !== 'stopwatch') {
+            timer.remainingSeconds = Math.max(0, timer.remainingSeconds - dtSec);
+          }
+          if (timer.presetMode === 'stopwatch' || timer.remainingSeconds > 0) {
+            startTimer();
+          } else {
+            savePlannerTimerState();
+          }
+        }
+      } catch (e) {}
+    }
+
     function startTimer() {
       if (timer.running) return;
       if (timer.soundEnabled) unlockTimerAudio();
@@ -4604,6 +4749,7 @@
       timer.running = true;
       timer.lastTickAt = Date.now();
       timer.intervalId = setInterval(tickTimer, 1000);
+      savePlannerTimerState();
       updateNavTimerPill();
       if (activeTab === 'timer') renderActiveTab();
     }
@@ -4611,6 +4757,7 @@
     function pauseTimer() {
       timer.running = false;
       if (timer.intervalId) { clearInterval(timer.intervalId); timer.intervalId = null; }
+      savePlannerTimerState();
       updateNavTimerPill();
       if (activeTab === 'timer') renderActiveTab();
     }
@@ -4620,6 +4767,7 @@
       timer.elapsedStudySeconds = 0;
       timer.phaseIndex = 0;
       timer.remainingSeconds = timer.phases[0].seconds;
+      savePlannerTimerState();
       if (activeTab === 'timer') renderActiveTab();
     }
 
@@ -5118,6 +5266,7 @@
       });
       bindGlobalEvents();
       initPwaSupport();
+      restorePlannerTimerState();
       renderActiveTab();
       if (migrationNotice) {
         showToast(migrationNotice, 'info');
@@ -5132,5 +5281,6 @@
     }
   })();
   </script>
+  <script src="../shared/hub-tools.js"></script>
 
 </body></html>

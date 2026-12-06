@@ -12,6 +12,10 @@
   function safeSet(k, v) {
     try { localStorage.setItem(k, v); } catch (e) {}
   }
+  function normTr(s) {
+    if (window.RWTHHub && typeof window.RWTHHub.normTr === 'function') return window.RWTHHub.normTr(s);
+    return String(s || '').toLocaleLowerCase('tr-TR').replace(/\u0307/g, '');
+  }
 
   /* ---------- 1. MOUNT SECTIONS + OFFLINE MATH ---------- */
   function mountSections() {
@@ -173,12 +177,12 @@
     const navSearch = document.getElementById('navSearch');
     if (navSearch) {
       navSearch.addEventListener('input', () => {
-        const q = navSearch.value.trim().toLowerCase();
+        const q = normTr(navSearch.value.trim());
         document.querySelectorAll('.nav-group').forEach((grp) => {
           let visible = 0;
           grp.querySelectorAll('.nav-item[data-sec]').forEach((btn) => {
             const secEl = document.getElementById(btn.dataset.sec);
-            const hay = (btn.textContent + ' ' + (secEl ? secEl.textContent : '')).toLowerCase();
+            const hay = normTr(btn.textContent + ' ' + (secEl ? secEl.textContent : ''));
             const show = !q || hay.includes(q);
             btn.style.display = show ? '' : 'none';
             if (show) visible++;
@@ -199,9 +203,9 @@
     const abbrFilter = document.getElementById('abbrFilter');
     if (abbrFilter) {
       abbrFilter.addEventListener('input', () => {
-        const q = abbrFilter.value.trim().toLowerCase();
+        const q = normTr(abbrFilter.value.trim());
         document.querySelectorAll('#abbrGrid .abbr-chip').forEach((chip) => {
-          chip.style.display = (!q || chip.textContent.toLowerCase().includes(q)) ? '' : 'none';
+          chip.style.display = (!q || normTr(chip.textContent).includes(q)) ? '' : 'none';
         });
       });
     }

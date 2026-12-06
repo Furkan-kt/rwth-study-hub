@@ -7,7 +7,8 @@ root = os.path.dirname(os.path.abspath(__file__))
 shared_math_css_path = os.path.normpath(os.path.join(root, '..', 'shared', 'math.css'))
 shared_study_ui_css_path = os.path.normpath(os.path.join(root, '..', 'shared', 'study-ui.css'))
 brand_icon_svg_path = os.path.normpath(os.path.join(root, '..', 'assets', 'icon.svg'))
-artifact_path = r'C:\Users\hp victus\.gemini\antigravity\brain\3ce554c1-5672-4e91-acd7-6046b3dc8333\homa3-master.html'
+_artifact_dir = os.environ.get('RWTH_ARTIFACT_DIR', '').strip()
+artifact_path = os.path.join(_artifact_dir, 'homa3-master.html') if _artifact_dir else None
 standalone_path = os.path.join(root, 'HOMA3-Master.html')
 
 FORBIDDEN_CALC_WORD = 'ca' + 'sio'
@@ -116,7 +117,9 @@ def main():
     assert os.path.isfile(shared_study_ui_css_path), f'Missing shared study UI CSS: {shared_study_ui_css_path}'
     shared_dir = os.path.dirname(shared_study_ui_css_path)
     shared_notebook_js_path = os.path.join(shared_dir, 'notebook-mode.js')
+    shared_hub_tools_js_path = os.path.join(shared_dir, 'hub-tools.js')
     assert os.path.isfile(shared_notebook_js_path), f'Missing shared notebook JS: {shared_notebook_js_path}'
+    assert os.path.isfile(shared_hub_tools_js_path), f'Missing shared hub-tools JS: {shared_hub_tools_js_path}'
     math_css = open(shared_math_css_path, encoding='utf-8').read()
     css = open(css_path, encoding='utf-8').read()
     study_ui_css = re.sub(
@@ -125,6 +128,7 @@ def main():
         open(shared_study_ui_css_path, encoding='utf-8').read(),
     )
     bundled_js_parts.append('/* === shared/notebook-mode.js === */\n' + open(shared_notebook_js_path, encoding='utf-8').read())
+    bundled_js_parts.append("/* === shared/hub-tools.js === */\nwindow.__RWTH_HUB_ROOT = '../';\n" + open(shared_hub_tools_js_path, encoding='utf-8').read())
     m_body = re.search(r'<body>(.*?)<!-- Modular content scripts', idx_html, re.S)
     assert m_body, 'Could not locate "<!-- Modular content scripts" marker in homa3/index.html'
     body_inner = (
@@ -165,11 +169,12 @@ def main():
     assert '<!-- artifact-status -->' in final_html, 'Missing <!-- artifact-status --> marker'
     assert FORBIDDEN_CALC_WORD not in final_html.lower(), f'Forbidden calculator reference detected in {standalone_path}'
 
-    os.makedirs(os.path.dirname(artifact_path), exist_ok=True)
     with open(standalone_path, 'w', encoding='utf-8') as f:
         f.write(final_html)
-    with open(artifact_path, 'w', encoding='utf-8') as f:
-        f.write(final_html)
+    if artifact_path:
+        os.makedirs(os.path.dirname(artifact_path), exist_ok=True)
+        with open(artifact_path, 'w', encoding='utf-8') as f:
+            f.write(final_html)
 
     forbidden_hits = scan_forbidden_word_in_homa3()
     assert not forbidden_hits, f'Forbidden calculator references found in homa3/: {forbidden_hits}'

@@ -126,7 +126,12 @@
   const STORAGE_DONE = 'rwth_hm3_done_v1';
   const STORAGE_THEME = 'rwth_hub_theme_v1';
   const STORAGE_SIDEBAR = 'rwth_sidebar_collapsed_v1';
-  let doneSet = new Set(safeJsonParse(safeGet(STORAGE_DONE, '[]'), []));
+  const _savedDone = safeJsonParse(safeGet(STORAGE_DONE, '[]'), []);
+  let doneSet = new Set(Array.isArray(_savedDone) ? _savedDone : []);
+  function normTr(s) {
+    if (window.RWTHHub && typeof window.RWTHHub.normTr === 'function') return window.RWTHHub.normTr(s);
+    return String(s || '').toLocaleLowerCase('tr-TR').replace(/\u0307/g, '');
+  }
 
   function mountSections() {
     if (!window.SECTIONS) return;
@@ -290,12 +295,12 @@
     const search = document.getElementById('navSearch');
     if (search) {
       search.addEventListener('input', () => {
-        const q = search.value.trim().toLowerCase();
+        const q = normTr(search.value.trim());
         document.querySelectorAll('.nav-group').forEach((grp) => {
           let visibleInGroup = 0;
           grp.querySelectorAll('.nav-item[data-sec]').forEach((btn) => {
             const secEl = document.getElementById(btn.dataset.sec);
-            const hay = (btn.textContent + ' ' + (secEl ? secEl.textContent : '')).toLowerCase();
+            const hay = normTr(btn.textContent + ' ' + (secEl ? secEl.textContent : ''));
             const show = !q || hay.includes(q);
             btn.style.display = show ? '' : 'none';
             if (show) visibleInGroup++;
@@ -839,11 +844,11 @@
     let activeCat = 'all';
 
     function render() {
-      const q = (search.value || '').trim().toLowerCase();
+      const q = normTr((search.value || '').trim());
       const filtered = ITEMS.filter((it) => {
         if (activeCat !== 'all' && it.cat !== activeCat) return false;
         if (!q) return true;
-        return (it.title + ' ' + it.cue + ' ' + it.recipe + ' ' + it.trap + ' ' + it.check + ' ' + it.badge).toLowerCase().includes(q);
+        return normTr(it.title + ' ' + it.cue + ' ' + it.recipe + ' ' + it.trap + ' ' + it.check + ' ' + it.badge).includes(q);
       });
       countEl.textContent = `${filtered.length} / ${ITEMS.length} kalıp`;
       if (!filtered.length) {
@@ -1207,11 +1212,11 @@
       let gCat = 'all';
 
       function renderTable() {
-        const q = (search.value || '').trim().toLowerCase();
+        const q = normTr((search.value || '').trim());
         const rows = TERMS.filter((t) => {
           if (gCat !== 'all' && t.cat !== gCat) return false;
           if (!q) return true;
-          return (t.de + ' ' + t.tr + ' ' + t.note).toLowerCase().includes(q);
+          return normTr(t.de + ' ' + t.tr + ' ' + t.note).includes(q);
         });
         cntEl.textContent = `${rows.length} terim`;
         tbody.innerHTML = rows.length

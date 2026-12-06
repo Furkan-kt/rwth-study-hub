@@ -89,7 +89,6 @@ body {
 .strat-intro {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--rwth-blue);
   border-radius: var(--radius);
   padding: 20px 24px;
   margin-bottom: 18px;
@@ -458,7 +457,6 @@ body {
 .recipe-block {
   border-radius: 8px;
   border: 1px solid var(--border);
-  border-left-width: 3px;
   padding: 13px 16px;
 }
 

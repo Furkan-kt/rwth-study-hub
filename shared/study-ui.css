@@ -116,22 +116,121 @@ body {
   height: 14px;
 }
 
-/* ---------- TOP HEADER (Clean Academic Engineering Bar) ---------- */
+/* ---------- TOP HEADER (Unified Modern 56px Bar — Zero Overlap) ---------- */
 .topbar {
-  min-height: var(--header-h);
-  height: auto;
-  background: var(--surface);
+  min-height: 56px;
+  height: 56px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
   box-shadow: none;
-  padding: 8px 18px;
-  gap: 10px 14px;
+  padding: 0 18px;
+  gap: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+}
+
+html.dark .topbar,
+body.dark .topbar {
+  background: rgba(15, 22, 36, 0.94);
 }
 
 .topbar-left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
   min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+.topbar .brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+.topbar .brand > div:not(.brand-badge):not(.uebung-badge):not(.uk-badge) {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.topbar .brand-logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+
+.topbar .brand-badge,
+.topbar .uebung-badge,
+.topbar .uk-badge {
+  background: var(--surface-alt) !important;
+  color: var(--rwth-blue) !important;
+  border: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+
+.topbar .brand-title {
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar .brand-sub {
+  display: none;
+}
+
+/* Calm center text nav inside Course Portals (matches Hub/SRS/Planner/Strategies) */
+.rwth-course-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 56px;
+  flex-shrink: 0;
+}
+.rwth-course-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 11px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 140ms ease;
+}
+.rwth-course-nav a:hover {
+  color: var(--text);
+}
+.rwth-course-nav a[aria-current="page"] {
+  color: var(--text);
+  font-weight: 650;
+}
+.rwth-course-nav a[aria-current="page"]::after {
+  content: '';
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--rwth-blue);
+}
+@media (max-width: 1180px) {
+  .rwth-course-nav { display: none; }
 }
 
 .sidebar-toggle-btn,
@@ -139,22 +238,21 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  min-width: 36px;
-  min-height: 36px;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
   padding: 0;
-  border-radius: 7px;
-  border: 1px solid var(--border);
+  border-radius: 8px;
+  border: 1px solid transparent;
   background: transparent;
   color: var(--text-muted);
   cursor: pointer;
   flex-shrink: 0;
-  transition: transform 150ms var(--ease-ui), opacity 150ms var(--ease-ui), border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+  transition: transform 140ms var(--ease-ui), opacity 140ms var(--ease-ui), border-color 140ms ease, color 140ms ease, background-color 140ms ease;
 }
 .sidebar-toggle-btn:hover,
 .menu-btn:hover {
-  border-color: var(--border-strong);
   background: var(--surface-alt);
   color: var(--text);
 }
@@ -201,6 +299,153 @@ body {
   outline-offset: 2px;
 }
 
+/* Crisp Back Button left of R logo (borderless-at-rest ghost icon) */
+.rwth-back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 140ms ease, color 140ms ease, transform 120ms var(--ease-ui);
+}
+.rwth-back-btn:hover {
+  background: var(--surface-alt);
+  color: var(--text);
+}
+.rwth-back-btn:active {
+  transform: scale(0.95);
+}
+.rwth-back-btn:focus-visible {
+  outline: 2px solid var(--rwth-blue);
+  outline-offset: 2px;
+}
+
+.topbar .theme-btn {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0;
+  border-color: transparent;
+  border-radius: 8px;
+}
+.topbar .theme-btn span {
+  display: none;
+}
+.topbar .progress-pill {
+  background: transparent;
+  border-color: transparent;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+.topbar .progress-bar-wrap {
+  width: 46px;
+}
+.topbar .hub-jump-menu {
+  display: none;
+}
+@media (max-width: 1180px) {
+  .topbar .hub-jump-menu { display: block; }
+}
+@media (max-width: 720px) {
+  .topbar .progress-pill { display: none; }
+}
+
+/* Calm compact Portallar jump dropdown (replaces noisy row of boxed nav buttons) */
+.hub-jump-menu {
+  position: relative;
+}
+.hub-jump-summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+.hub-jump-summary::-webkit-details-marker {
+  display: none;
+}
+.hub-jump-summary:hover,
+.hub-jump-menu[open] .hub-jump-summary {
+  border-color: var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--text);
+}
+.hub-jump-chevron {
+  transition: transform 160ms var(--ease-ui);
+}
+.hub-jump-menu[open] .hub-jump-chevron {
+  transform: rotate(180deg);
+}
+.hub-jump-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  left: auto;
+  min-width: 210px;
+  max-width: calc(100vw - 24px);
+  padding: 6px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  z-index: 160;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.hub-jump-panel.is-align-left {
+  left: 0;
+  right: auto;
+}
+.hub-jump-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  color: var(--text);
+  font-size: 12.8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 130ms ease, color 130ms ease;
+}
+.hub-jump-item:hover {
+  background: var(--surface-alt);
+  color: var(--rwth-blue);
+}
+.hub-jump-item small {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.hub-jump-sep {
+  height: 1px;
+  background: var(--border);
+  margin: 4px 6px;
+}
+
 .brand-logo {
   width: 34px;
   height: 34px;
@@ -243,8 +488,15 @@ body {
 .topbar-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex-shrink: 0;
+  flex-wrap: nowrap;
+}
+
+/* Course portal topbar: hide duplicate portal links (already present in sidebar + Back button) */
+.topbar-right .top-hub-link,
+.topbar-right .top-vorlesung-link {
+  display: none !important;
 }
 
 /* Topbar quick links: calm 1px hairline style instead of loud neon pills */
@@ -379,6 +631,75 @@ body {
   }
   html.sidebar-collapsed .main {
     max-width: 1080px;
+  }
+}
+
+/* ---------- DISTRACTION-FREE AUTO-HIDE TOPBAR (Desktop Pointer Only) ---------- */
+.rwth-topbar-sensor {
+  display: none;
+}
+
+@media (min-width: 961px) and (hover: hover) and (pointer: fine) {
+  html.rwth-autohide-bar .layout {
+    padding-top: 18px;
+  }
+
+  html.rwth-autohide-bar .sidebar {
+    top: 0;
+  }
+
+  html.rwth-autohide-bar [id] {
+    scroll-margin-top: 24px;
+  }
+
+  html.rwth-autohide-bar .topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 120;
+    transform: translateY(calc(-100% - 4px));
+    transition: transform 220ms var(--ease-ui), box-shadow 220ms ease;
+    will-change: transform;
+  }
+
+  html.rwth-autohide-bar.rwth-topbar-open .topbar {
+    transform: translateY(0);
+    box-shadow: var(--shadow-md);
+  }
+
+  html.rwth-autohide-bar .rwth-topbar-sensor {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 16px;
+    z-index: 115;
+    pointer-events: auto;
+    background: transparent;
+  }
+
+  html.rwth-autohide-bar .rwth-topbar-pill {
+    margin-top: 5px;
+    width: 44px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--border-strong);
+    opacity: 0.55;
+    transition: opacity 180ms ease, width 180ms var(--ease-ui), background-color 180ms ease;
+  }
+
+  html.rwth-autohide-bar .rwth-topbar-sensor:hover .rwth-topbar-pill {
+    width: 64px;
+    opacity: 0.9;
+    background: var(--rwth-blue);
+  }
+
+  html.rwth-autohide-bar.rwth-topbar-open .rwth-topbar-pill {
+    opacity: 0;
   }
 }
 
@@ -611,16 +932,7 @@ body {
   background: var(--rwth-blue-light);
   color: var(--rwth-blue);
   font-weight: 600;
-}
-.nav-item.active::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 5px;
-  bottom: 5px;
-  width: 2.5px;
-  border-radius: 2px;
-  background: var(--rwth-blue);
+  box-shadow: inset 0 0 0 1px var(--rwth-blue-border, rgba(0, 84, 159, 0.22));
 }
 
 .nav-item-main {
@@ -713,7 +1025,6 @@ body.dark .zbridge-hero {
   background: var(--surface);
   color: var(--text);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--rwth-blue);
   box-shadow: var(--shadow-sm);
 }
 .section-header.section-hero h1,
@@ -782,8 +1093,7 @@ body.dark .zbridge-hero {
 
 .aufgabe-prompt {
   background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent-amber);
+  border: 1px solid var(--border-strong, var(--border));
   border-radius: 8px;
 }
 
@@ -795,42 +1105,36 @@ body.dark .zbridge-hero {
 .formula-box,
 .formula-card,
 .practice-card {
-  border-radius: 9px;
+  border-radius: 10px;
   border-width: 1px;
-  border-left-width: 3px;
+  border-style: solid;
   box-shadow: none;
 }
 
 .intuition-box {
   background: var(--accent-cyan-bg);
-  border-color: var(--border);
-  border-left-color: var(--accent-cyan);
+  border-color: color-mix(in srgb, var(--accent-cyan) 28%, var(--border));
 }
 .rezept-box {
   background: var(--rwth-blue-light);
-  border-color: var(--border);
-  border-left-color: var(--rwth-blue);
+  border-color: color-mix(in srgb, var(--rwth-blue) 26%, var(--border));
 }
 .practice-card {
   background: var(--surface);
-  border-color: var(--border);
-  border-left-color: var(--accent-purple);
+  border-color: color-mix(in srgb, var(--accent-purple) 26%, var(--border));
 }
 .trap-box {
   background: var(--accent-red-bg);
-  border-color: var(--border);
-  border-left-color: var(--accent-red);
+  border-color: color-mix(in srgb, var(--accent-red) 30%, var(--border));
 }
 .plaus-box {
   background: var(--accent-green-bg);
-  border-color: var(--border);
-  border-left-color: var(--accent-green);
+  border-color: color-mix(in srgb, var(--accent-green) 28%, var(--border));
 }
 
 .blatt-divider {
   background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--rwth-blue);
+  border: 1px solid var(--border-strong, var(--border));
   border-radius: 8px;
   color: var(--text);
 }
@@ -842,8 +1146,7 @@ body.dark .zbridge-hero {
 
 .lab-card {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--rwth-blue);
+  border: 1px solid var(--border-strong, var(--border));
   border-radius: 10px;
   box-shadow: var(--shadow-sm);
 }
@@ -855,7 +1158,6 @@ body.dark .zbridge-hero {
 }
 .step-item {
   border: 1px solid var(--border);
-  border-left: 3px solid var(--rwth-blue);
   border-radius: 8px;
 }
 
@@ -928,8 +1230,10 @@ body.dark .zbridge-hero {
   }
   .main {
     margin-left: 0 !important;
-    padding: 18px 14px 72px;
+    padding: 18px 14px 88px;
     max-width: 100%;
+    min-width: 0;
+    overflow-x: clip;
   }
   .nav-item {
     min-height: 42px;
@@ -1092,8 +1396,7 @@ html.notebook-mode .stepper {
 
 html.notebook-mode .step-item {
   background: var(--nb-paper-card);
-  border-color: var(--nb-border);
-  border-left: 3px solid var(--nb-ink);
+  border: 1px solid var(--nb-border);
   color: var(--nb-text);
 }
 
@@ -1242,5 +1545,68 @@ html.notebook-mode pre {
   }
   .notebook-btn {
     padding: 6px 9px;
+  }
+}
+
+/* ============================================================================
+   DIN-A4 PRINT / FORMELSAMMLUNG SHEET OPTIMIZATION
+   ============================================================================ */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  html, body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    font-size: 11pt !important;
+  }
+  .topbar,
+  .sidebar,
+  .strat-topbar,
+  .srs-topbar,
+  .filter-panel,
+  .step-controls,
+  .hint-btn,
+  .done-toggle,
+  .rwth-pwa-widget,
+  .rwth-focus-pill,
+  .rwth-srs-flag-btn,
+  .rwth-cmdk-trigger,
+  .rwth-cmdk-backdrop,
+  .sub-jump {
+    display: none !important;
+  }
+  .layout {
+    display: block !important;
+    padding-top: 0 !important;
+  }
+  .layout::before {
+    display: none !important;
+  }
+  .main,
+  .strat-container {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  .card,
+  .aufgabe-card,
+  .formula-box,
+  .formula-card,
+  .rezept-box,
+  .trap-box,
+  .recipe-card {
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    background: #FFFFFF !important;
+    background-image: none !important;
+    border: 1px solid #CBD5E1 !important;
+  }
+  .step-item {
+    display: block !important;
+    opacity: 1 !important;
+    break-inside: avoid;
   }
 }

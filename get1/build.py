@@ -4,7 +4,8 @@ root = os.path.dirname(os.path.abspath(__file__))
 shared_math_css_path = os.path.normpath(os.path.join(root, '..', 'shared', 'math.css'))
 shared_study_ui_css_path = os.path.normpath(os.path.join(root, '..', 'shared', 'study-ui.css'))
 brand_icon_svg_path = os.path.normpath(os.path.join(root, '..', 'assets', 'icon.svg'))
-artifact_path = r'C:\Users\hp victus\.gemini\antigravity\brain\366b8b18-ff64-46ca-bce7-506d7f669d62\get1-lsk-master.html'
+_artifact_dir = os.environ.get('RWTH_ARTIFACT_DIR', '').strip()
+artifact_path = os.path.join(_artifact_dir, 'get1-lsk-master.html') if _artifact_dir else None
 standalone_path = os.path.join(root, 'GET1-LSK-Master.html')
 
 import importlib.util as _ilu
@@ -74,13 +75,16 @@ css = open(os.path.join(root, 'styles.css'), encoding='utf-8').read()
 math_css = open(shared_math_css_path, encoding='utf-8').read()
 shared_dir = os.path.dirname(shared_study_ui_css_path)
 shared_notebook_js_path = os.path.join(shared_dir, 'notebook-mode.js')
+shared_hub_tools_js_path = os.path.join(shared_dir, 'hub-tools.js')
 assert os.path.isfile(shared_notebook_js_path), f'Missing shared notebook JS: {shared_notebook_js_path}'
+assert os.path.isfile(shared_hub_tools_js_path), f'Missing shared hub-tools JS: {shared_hub_tools_js_path}'
 study_ui_css = re.sub(
     r"url\(['\"]?\./fonts/([^'\")]+)['\"]?\)",
     lambda m: "url('data:font/woff2;base64," + base64.b64encode(open(os.path.join(shared_dir, 'fonts', m.group(1)), 'rb').read()).decode('ascii') + "')",
     open(shared_study_ui_css_path, encoding='utf-8').read(),
 )
 bundled_js_parts.append('/* === shared/notebook-mode.js === */\n' + open(shared_notebook_js_path, encoding='utf-8').read())
+bundled_js_parts.append("/* === shared/hub-tools.js === */\nwindow.__RWTH_HUB_ROOT = '../';\n" + open(shared_hub_tools_js_path, encoding='utf-8').read())
 
 body_inner = re.search(r'<body>(.*?)<!-- Modular content scripts', idx_html, re.S).group(1)
 body_inner = body_inner.replace('src="../assets/icon.svg"', f'src="{icon_data_uri}"')
@@ -90,7 +94,7 @@ final_html = f"""<!DOCTYPE html>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B0F17" />
-  <title>RWTH Aachen GET1 — 25.11.2026 LSK Master Çalışma Platformu</title>
+  <title>RWTH Aachen GET1 — LSK 1–3 &amp; Klausur (17 Şub) Master Çalışma Platformu</title>
   <link rel="icon" type="image/svg+xml" href="{icon_data_uri}" />
   <script id="rwth-theme-init">(function(){{try{{var d=document.documentElement;if(localStorage.getItem('rwth_hub_theme_v1')==='dark')d.classList.add('dark');if(localStorage.getItem('rwth_sidebar_collapsed_v1')==='1')d.classList.add('sidebar-collapsed');if(localStorage.getItem('rwth_hub_notebook_mode_v1')!=='academic')d.classList.add('notebook-mode');}}catch(e){{}}}})();</script>
   <style>
@@ -108,7 +112,8 @@ final_html = f"""<!DOCTYPE html>
 </html>
 """
 
-os.makedirs(os.path.dirname(artifact_path), exist_ok=True)
 open(standalone_path, 'w', encoding='utf-8').write(final_html)
-open(artifact_path, 'w', encoding='utf-8').write(final_html)
+if artifact_path:
+    os.makedirs(os.path.dirname(artifact_path), exist_ok=True)
+    open(artifact_path, 'w', encoding='utf-8').write(final_html)
 print(f'ALL CHECKS PASSED! Modules: {len(html_secs)}, Script tags: {final_html.count("<script>")}/{final_html.count("</script>")}, Size: {len(final_html)} chars')

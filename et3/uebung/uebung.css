@@ -28,7 +28,7 @@
 .rezept-box {
   background: linear-gradient(135deg, var(--rwth-blue-light) 0%, var(--surface-alt) 100%);
   border: 1.5px solid var(--rwth-blue);
-  border-left: 5px solid var(--rwth-blue);
+  border: 1px solid color-mix(in srgb, var(--rwth-blue) 34%, var(--border, #DCE3EE));
   border-radius: 12px;
   padding: 15px 18px;
   margin: 16px 0;
@@ -47,7 +47,7 @@
 .plaus-box {
   background: var(--accent-green-bg);
   border: 1px solid rgba(21, 128, 61, 0.3);
-  border-left: 5px solid var(--accent-green);
+  border: 1px solid color-mix(in srgb, var(--accent-green) 34%, var(--border, #DCE3EE));
   border-radius: 11px;
   padding: 13px 16px;
   margin: 12px 0;
@@ -109,7 +109,7 @@
 .aufgabe-prompt {
   background: var(--surface-alt);
   border: 1px solid var(--border);
-  border-left: 4px solid var(--accent-amber);
+  border: 1px solid color-mix(in srgb, var(--accent-amber) 34%, var(--border, #DCE3EE));
   border-radius: 10px;
   padding: 12px 15px;
   margin-bottom: 13px;
@@ -128,7 +128,7 @@
 .practice-card {
   background: linear-gradient(180deg, var(--accent-purple-bg) 0%, var(--surface) 45%);
   border: 1.5px solid var(--accent-purple);
-  border-left: 5px solid var(--accent-purple);
+  border: 1px solid color-mix(in srgb, var(--accent-purple) 34%, var(--border, #DCE3EE));
   border-radius: 13px;
   padding: 18px 20px;
   margin: 18px 0 24px;
@@ -176,7 +176,7 @@
   display: none;
   background: var(--surface);
   border: 1px solid var(--accent-amber);
-  border-left: 4px solid var(--accent-amber);
+  border: 1px solid color-mix(in srgb, var(--accent-amber) 34%, var(--border, #DCE3EE));
   border-radius: 9px;
   padding: 11px 14px;
   margin: 8px 0;

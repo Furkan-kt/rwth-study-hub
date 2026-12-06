@@ -122,9 +122,8 @@
     var info = E.inspectPlannerConstraints(planner);
     var plannerTime = Date.parse(info.savedAt || 0) || 0;
     var lastSyncTime = Date.parse(state.lastPlannerSyncAt || 0) || 0;
-    var srsTime = Date.parse(state.updatedAt || 0) || 0;
 
-    if (!options.force && plannerTime > 0 && plannerTime <= Math.max(lastSyncTime, srsTime)) {
+    if (!options.force && plannerTime > 0 && plannerTime <= lastSyncTime) {
       return { synced: false, updatedDates: 0, updatedHours: false, hasPlanner: true };
     }
 
@@ -717,27 +716,33 @@
       '<section class="srs-panel" aria-labelledby="radarTitle">' +
         '<div class="srs-panel-head">' +
           '<div>' +
-            '<h2 class="srs-panel-title" id="radarTitle">1. Dinamik Ağırlık &amp; Sınav Radarı <span class="phase-badge phase-foundation">Praktikumlar Hariç · 5 Ders</span></h2>' +
-            '<p class="srs-panel-sub">Sınav tarihleri, hakimiyet (M) ve zorluk katsayısına (C) göre haftalık ders ağırlıkları anlık hesaplanır. Bir derse tıkla → sağda taktiği, altta unutma eğrisi güncellensin.</p>' +
+            '<h2 class="srs-panel-title" id="radarTitle">Dinamik Ağırlık &amp; Sınav Radarı <span class="phase-badge phase-foundation">Praktikumlar Hariç · 5 Ders</span></h2>' +
+            '<p class="srs-panel-sub">Sınav tarihleri, hakimiyet (M) ve zorluk katsayısına (C) göre haftalık ders ağırlıkları otomatik hesaplanır.</p>' +
           '</div>' +
           '<button type="button" class="srs-btn teal" data-jump-view="plannerSync">Planlayıcı v3\'e Dağıt ' + ICON_EXT + '</button>' +
         '</div>' +
 
-        '<div class="sim-strip">' +
-          '<div class="sim-group">' +
-            '<span class="sim-label">Tarih Simülasyonu:</span>' +
-            '<span id="simDateBadge" class="sim-date-badge' + (ui.simOffsetDays > 0 ? ' is-sim' : '') + '">' + fmtTRDate(bundle.effectiveToday) + (ui.simOffsetDays > 0 ? (' (+' + ui.simOffsetDays + 'g)') : ' (Bugün)') + '</span>' +
-            '<input type="range" class="sim-range" id="simOffsetRange" min="0" max="110" value="' + ui.simOffsetDays + '" aria-label="Sınav tarih simülasyonu" />' +
+        '<details class="sim-disclosure"' + (ui.simOffsetDays > 0 ? ' open' : '') + '>' +
+          '<summary class="sim-disclosure-summary">' +
+            '<span>Tarih Simülasyonu &amp; Haftalık Hedef (' + state.weeklyHours + ' saat/hf' + (ui.simOffsetDays > 0 ? (' · +' + ui.simOffsetDays + 'g simülasyon') : '') + ')</span>' +
+            '<span class="sim-disclosure-hint">Ayarla</span>' +
+          '</summary>' +
+          '<div class="sim-strip">' +
+            '<div class="sim-group">' +
+              '<span class="sim-label">Tarih Simülasyonu:</span>' +
+              '<span id="simDateBadge" class="sim-date-badge' + (ui.simOffsetDays > 0 ? ' is-sim' : '') + '">' + fmtTRDate(bundle.effectiveToday) + (ui.simOffsetDays > 0 ? (' (+' + ui.simOffsetDays + 'g)') : ' (Bugün)') + '</span>' +
+              '<input type="range" class="sim-range" id="simOffsetRange" min="0" max="110" value="' + ui.simOffsetDays + '" aria-label="Sınav tarih simülasyonu" />' +
+            '</div>' +
+            '<div class="sim-group">' +
+              '<label class="sim-label" for="weeklyHoursInput">Haftalık Saat (5 Ders):</label>' +
+              '<input type="number" id="weeklyHoursInput" class="sim-hours-input" min="6" max="50" step="1" value="' + state.weeklyHours + '" />' +
+            '</div>' +
+            '<div class="sim-group sim-presets-row">' +
+              '<span style="font-size:11.4px;font-weight:700;color:var(--text-muted)">Hızlı Dönem Önizleme:</span>' +
+              milestoneBtns +
+            '</div>' +
           '</div>' +
-          '<div class="sim-group">' +
-            '<label class="sim-label" for="weeklyHoursInput">Haftalık Saat (5 Ders):</label>' +
-            '<input type="number" id="weeklyHoursInput" class="sim-hours-input" min="6" max="50" step="1" value="' + state.weeklyHours + '" />' +
-          '</div>' +
-          '<div class="sim-group" style="width:100%;padding-top:4px;border-top:1px solid var(--border)">' +
-            '<span style="font-size:11.4px;font-weight:700;color:var(--text-muted)">Hızlı Dönem Önizleme:</span>' +
-            milestoneBtns +
-          '</div>' +
-        '</div>' +
+        '</details>' +
 
         '<div class="radar-grid">' +
           '<div class="radar-courses">' + radarRowsHtml + '</div>' +
@@ -803,7 +808,7 @@
                   (item.isErrorLogItem ? '<span class="error-alarm-chip">Kırmızı Alarm</span>' : '') +
                   dueBadge +
                 '</div>' +
-                '<div class="topic-title">' + esc(item.title) + '</div>' +
+                '<div class="topic-title">' + renderMath(esc(item.title)) + '</div>' +
               '</div>' +
             '</div>' +
 
@@ -817,7 +822,7 @@
               '<span>Tekrar: <strong>' + item.repetitionCount + '×</strong></span>' +
             '</div>' +
 
-            (item.notes ? '<div class="topic-note">' + esc(item.notes) + '</div>' : '') +
+            (item.notes ? '<div class="topic-note">' + renderMath(esc(item.notes)) + '</div>' : '') +
 
             '<div class="topic-actions-row">' +
               '<div class="rating-group" role="group" aria-label="Tekrar değerlendirme">' +
@@ -841,8 +846,8 @@
       '<section class="srs-panel" aria-labelledby="queueTitle">' +
         '<div class="srs-panel-head">' +
           '<div>' +
-            '<h2 class="srs-panel-title" id="queueTitle">2. Bugünün Akıllı Tekrar Kuyruğu (Today\'s SRS Queue)</h2>' +
-            '<p class="srs-panel-sub">Boş kâğıda kapalı kitap aktif hatırlama ile çöz, ardından dürüstçe puanla — sistem bir sonraki en verimli tekrar gününü hesaplar.</p>' +
+            '<h2 class="srs-panel-title" id="queueTitle">Bugünün Tekrar Kuyruğu</h2>' +
+            '<p class="srs-panel-sub">Kapalı kitap aktif hatırlama ile çöz ve puanla — sistem bir sonraki en verimli tekrar gününü hesaplar.</p>' +
           '</div>' +
         '</div>' +
 
@@ -893,13 +898,13 @@
         '<section class="srs-panel">' +
           '<div class="srs-panel-head" style="margin-bottom:10px">' +
             '<div>' +
-              '<h2 class="srs-panel-title">3. Hoca Tavsiyesi &amp; Ders Taktiği</h2>' +
+              '<h2 class="srs-panel-title">Ders Taktiği &amp; Hoca Tavsiyesi</h2>' +
               '<p class="srs-panel-sub">' + esc(selectedMeta.name) + '</p>' +
             '</div>' +
           '</div>' +
           '<div class="coach-course-tabs">' + coachTabsHtml + '</div>' +
           '<div class="coach-card">' +
-            '<div class="coach-block" style="border-left-color:' + esc(selectedMeta.color) + '">' +
+            '<div class="coach-block">' +
               '<div class="coach-block-lbl">En Etkili Aktif Tekrar Tekniği</div>' +
               '<p>' + esc(selectedMeta.recommendedStrategy) + '</p>' +
               '<div class="interval-pills">' + intervalStepsHtml + '</div>' +
@@ -995,7 +1000,7 @@
       '<section class="srs-panel" aria-labelledby="curveTitle">' +
         '<div class="srs-panel-head">' +
           '<div>' +
-            '<h2 class="srs-panel-title" id="curveTitle">4. Unutma Eğrisi &amp; Hakimiyet Özeti — ' + esc(selectedCfg.shortName) + '</h2>' +
+            '<h2 class="srs-panel-title" id="curveTitle">Unutma Eğrisi &amp; Hakimiyet Özeti — ' + esc(selectedCfg.shortName) + '</h2>' +
             '<p class="srs-panel-sub">Model: ' + renderMath('\\(R(t) = e^{-t/S}\\)') + ' — Tekrarsız hızlı unutma ile ' + esc(selectedCfg.shortName) + ' dersinin ' + selectedCfg.baseIntervals.join('–') + ' günlük tekrar eğrisi karşılaştırması.</p>' +
           '</div>' +
           '<div class="coach-course-tabs" style="margin-bottom:0">' + coachTabsHtml + '</div>' +
@@ -1013,7 +1018,7 @@
         '</div>' +
       '</section>';
 
-    return kpiHtml + panel1Html + '<div class="cockpit-split">' + panel2Html + panel3Html + '</div>' + panel4Html;
+    return kpiHtml + '<div class="cockpit-split">' + panel2Html + panel3Html + '</div>' + panel1Html + panel4Html;
   }
 
   /* --------------------------------------------------------------------------
@@ -1325,30 +1330,31 @@
   function applyAllocationToPlanner(allocation, syncExamDates) {
     var planner = readPlannerSnapshot();
     if (!planner) {
-      // Create minimal v3-compatible payload so Planlayıcı v3 hydrates cleanly on next visit
-      planner = {
-        meta: { version: 3, schemaRevision: 4, savedAt: new Date().toISOString() },
-        theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
-        exams: [
-          { id: 'ex_1', ders: 'ET 1 — LSK 1', kategori: 'Alttan Ders', tur: 'LSK (Bonus Quiz)', tarih: '2026-11-25', not: 'Bonus puan quiz', durum: 'Hazır' },
-          { id: 'ex_2', ders: 'ET 1 — LSK 2', kategori: 'Alttan Ders', tur: 'LSK (Bonus Quiz)', tarih: '2027-01-13', not: "ET 3 LSK'dan 1 gün önce", durum: 'Devam Ediyor' },
-          { id: 'ex_3', ders: 'ET 3 — LSK 1', kategori: 'Dönem Dersi', tur: 'LSK (Bonus Quiz)', tarih: '2027-01-14', not: 'ET 1 LSK 2 ile art arda günler', durum: 'Başlanmadı' },
-          { id: 'ex_4', ders: 'ET 1 — LSK 3', kategori: 'Alttan Ders', tur: 'LSK (Bonus Quiz)', tarih: '2027-02-03', not: 'Final öncesi son bonus puan', durum: 'Başlanmadı' },
-          { id: 'ex_5', ders: 'MMET — İlk Sınav (Klausur)', kategori: 'Alttan Ders', tur: 'Klausur (Ana Sınav)', tarih: '2027-02-10', not: 'En erken ana sınav', durum: 'Devam Ediyor' },
-          { id: 'ex_6', ders: 'İNFO 1 — İlk Sınav (Klausur)', kategori: 'Alttan Ders', tur: 'Klausur (Ana Sınav)', tarih: '2027-02-11', not: "MMET'in ertesi günü", durum: 'Devam Ediyor' },
-          { id: 'ex_7', ders: 'ET 1 — İlk Sınav (Klausur)', kategori: 'Alttan Ders', tur: 'Klausur (Ana Sınav)', tarih: '2027-02-17', not: '3 LSK bonusu + Altklausur', durum: 'Devam Ediyor' },
-          { id: 'ex_8', ders: 'HÖMA 3 — İlk Sınav (Klausur)', kategori: 'Dönem Dersi', tur: 'Klausur (Ana Sınav)', tarih: '2027-02-22', not: 'Pzt–Çar düzenli bloklar', durum: 'Devam Ediyor' },
-          { id: 'ex_9', ders: 'ET 3 — İlk Sınav (Klausur)', kategori: 'Dönem Dersi', tur: 'Klausur (Ana Sınav)', tarih: '2027-03-17', not: 'En geç ana sınav', durum: 'Başlanmadı' }
-        ],
-        weeklyBlocks: [
-          { id: 'wb_5', gun: 'Salı', saatAraligi: '13:45 - 15:45', ders: 'ELEKTRO PRAKTİKUM 2', kategori: 'Sabit Lab', metot: '', icerik: 'Her hafta Salı zorunlu laboratuvar (sınavsız)', sure: 0.0, durum: 'Bekliyor', not: 'Sabit 2,0s Lab' },
-          { id: 'wb_8', gun: 'Çarşamba', saatAraligi: '14:30 - 16:30', ders: 'PRAKTİKUM İNFO', kategori: 'Alttan Ders', metot: 'Übung çöz', icerik: 'Alttan praktikum görevleri, kodlama & teslim hazırlığı', sure: 2.0, durum: 'Bekliyor', not: '' },
-          { id: 'wb_11', gun: 'Perşembe', saatAraligi: '14:30 - 16:30', ders: 'PRAKTİKUM 3', kategori: 'Praktikum', metot: 'Übung çöz', icerik: 'Haftalık 2 saatlik Praktikum 3 uygulama bloğu', sure: 2.0, durum: 'Bekliyor', not: 'Sınavsız' },
-          { id: 'wb_16', gun: 'Pazar', saatAraligi: 'Tam Gün', ders: 'BOŞ GÜN / TAMPON GÜN', kategori: 'Boş / Tampon Gün', metot: '', icerik: 'Dinlenme veya telafi günü', sure: 0.0, durum: 'Bekliyor', not: 'Haftada 1 boş gün kuralı' }
-        ],
-        dailyLogs: [],
-        timerSessions: []
-      };
+      planner = (window.RWTHHub && window.RWTHHub.planner)
+        ? window.RWTHHub.planner.createCompleteDefaultPlannerState()
+        : {
+          meta: { version: 3, schemaRevision: 4, savedAt: new Date().toISOString() },
+          theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+          exams: [
+            { id: 'ex_1', ders: 'ET 1 — LSK 1', kategori: 'Alttan Ders', tur: 'LSK (Bonus Quiz)', tarih: '2026-11-25', not: 'Bonus puan quiz', durum: 'Hazır' },
+            { id: 'ex_2', ders: 'ET 1 — LSK 2', kategori: 'Alttan Ders', tur: 'LSK (Bonus Quiz)', tarih: '2027-01-13', not: "ET 3 LSK'dan 1 gün önce", durum: 'Devam Ediyor' },
+            { id: 'ex_3', ders: 'ET 3 — LSK 1', kategori: 'Dönem Dersi', tur: 'LSK (Bonus Quiz)', tarih: '2027-01-14', not: 'ET 1 LSK 2 ile art arda günler', durum: 'Başlanmadı' },
+            { id: 'ex_4', ders: 'ET 1 — LSK 3', kategori: 'Alttan Ders', tur: 'LSK (Bonus Quiz)', tarih: '2027-02-03', not: 'Final öncesi son bonus puan', durum: 'Başlanmadı' },
+            { id: 'ex_5', ders: 'MMET — İlk Sınav (Klausur)', kategori: 'Alttan Ders', tur: 'Klausur (Ana Sınav)', tarih: '2027-02-10', not: 'En erken ana sınav', durum: 'Devam Ediyor' },
+            { id: 'ex_6', ders: 'İNFO 1 — İlk Sınav (Klausur)', kategori: 'Alttan Ders', tur: 'Klausur (Ana Sınav)', tarih: '2027-02-11', not: "MMET'in ertesi günü", durum: 'Devam Ediyor' },
+            { id: 'ex_7', ders: 'ET 1 — İlk Sınav (Klausur)', kategori: 'Alttan Ders', tur: 'Klausur (Ana Sınav)', tarih: '2027-02-17', not: '3 LSK bonusu + Altklausur', durum: 'Devam Ediyor' },
+            { id: 'ex_8', ders: 'HÖMA 3 — İlk Sınav (Klausur)', kategori: 'Dönem Dersi', tur: 'Klausur (Ana Sınav)', tarih: '2027-02-22', not: 'Pzt–Çar düzenli bloklar', durum: 'Devam Ediyor' },
+            { id: 'ex_9', ders: 'ET 3 — İlk Sınav (Klausur)', kategori: 'Dönem Dersi', tur: 'Klausur (Ana Sınav)', tarih: '2027-03-17', not: 'En geç ana sınav', durum: 'Başlanmadı' }
+          ],
+          weeklyBlocks: [
+            { id: 'wb_5', gun: 'Salı', saatAraligi: '13:45 - 15:45', ders: 'ELEKTRO PRAKTİKUM 2', kategori: 'Sabit Lab', metot: '', icerik: 'Her hafta Salı zorunlu laboratuvar (sınavsız)', sure: 0.0, durum: 'Bekliyor', not: 'Sabit 2,0s Lab' },
+            { id: 'wb_8', gun: 'Çarşamba', saatAraligi: '14:30 - 16:30', ders: 'PRAKTİKUM İNFO', kategori: 'Alttan Ders', metot: 'Übung çöz', icerik: 'Alttan praktikum görevleri, kodlama & teslim hazırlığı', sure: 2.0, durum: 'Bekliyor', not: '' },
+            { id: 'wb_11', gun: 'Perşembe', saatAraligi: '14:30 - 16:30', ders: 'PRAKTİKUM 3', kategori: 'Praktikum', metot: 'Übung çöz', icerik: 'Haftalık 2 saatlik Praktikum 3 uygulama bloğu', sure: 2.0, durum: 'Bekliyor', not: 'Sınavsız' },
+            { id: 'wb_16', gun: 'Pazar', saatAraligi: 'Tam Gün', ders: 'BOŞ GÜN / TAMPON GÜN', kategori: 'Boş / Tampon Gün', metot: '', icerik: 'Dinlenme veya telafi günü', sure: 0.0, durum: 'Bekliyor', not: 'Haftada 1 boş gün kuralı' }
+          ],
+          dailyLogs: [],
+          timerSessions: []
+        };
     }
 
     // Preserve ALL fixed / praktikum / rest / non-5-course blocks verbatim

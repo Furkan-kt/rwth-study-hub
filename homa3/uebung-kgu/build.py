@@ -14,7 +14,8 @@ uk_css_path = os.path.join(uk_root, 'uebung-kgu.css')
 homa3_build_path = os.path.join(homa3_root, 'build.py')
 
 standalone_path = os.path.join(homa3_root, 'HOMA3-Uebung-KGU-Master.html')
-artifact_path = r'C:\Users\hp victus\.gemini\antigravity\brain\3ce554c1-5672-4e91-acd7-6046b3dc8333\homa3-uebung-kgu-master.html'
+_artifact_dir = os.environ.get('RWTH_ARTIFACT_DIR', '').strip()
+artifact_path = os.path.join(_artifact_dir, 'homa3-uebung-kgu-master.html') if _artifact_dir else None
 
 FORBIDDEN_CALC_WORD = 'ca' + 'sio'
 
@@ -188,8 +189,11 @@ def main():
         fail(f'Missing shared study UI CSS: {shared_study_ui_css_path}')
     shared_dir = os.path.dirname(shared_study_ui_css_path)
     shared_notebook_js_path = os.path.join(shared_dir, 'notebook-mode.js')
+    shared_hub_tools_js_path = os.path.join(shared_dir, 'hub-tools.js')
     if not os.path.isfile(shared_notebook_js_path):
         fail(f'Missing shared notebook JS: {shared_notebook_js_path}')
+    if not os.path.isfile(shared_hub_tools_js_path):
+        fail(f'Missing shared hub-tools JS: {shared_hub_tools_js_path}')
     math_css = open(shared_math_css_path, encoding='utf-8').read()
     homa3_css = open(homa3_css_path, encoding='utf-8').read()
     uk_css = open(uk_css_path, encoding='utf-8').read()
@@ -199,6 +203,7 @@ def main():
         open(shared_study_ui_css_path, encoding='utf-8').read(),
     )
     notebook_js_raw = open(shared_notebook_js_path, encoding='utf-8').read()
+    hub_tools_js_raw = open(shared_hub_tools_js_path, encoding='utf-8').read()
 
     m_body = re.search(r'<body>(.*?)<!-- Modular content scripts', idx_html, re.S)
     if not m_body:
@@ -219,7 +224,7 @@ def main():
     body_inner = body_inner.replace('href="../index.html"', 'href="HOMA3-Master.html"')
     body_inner = body_inner.replace('href="../izlenecekler/index.html"', 'href="HOMA3-Izlenecekler-Master.html"')
     body_inner = body_inner.replace('href="../../strategies/index.html', 'href="../strategies/index.html')
-    body_inner = body_inner.replace('href="../../index.html"', 'href="../index.html"')
+    body_inner = body_inner.replace('href="../../index.html', 'href="../index.html')
     body_inner = body_inner.replace('src="../../assets/icon.svg"', f'src="{icon_data_uri}"')
 
     final_html = f"""<!DOCTYPE html>
@@ -245,6 +250,9 @@ def main():
 {app_raw}
 /* === shared/notebook-mode.js === */
 {notebook_js_raw}
+/* === shared/hub-tools.js === */
+window.__RWTH_HUB_ROOT = '../';
+{hub_tools_js_raw}
 </script>
 <!-- artifact-status -->
 </body>
@@ -258,6 +266,8 @@ def main():
         fail(f'Expected 1 head init script + 1 bundled <script> tag, found {final_html.count("<script")}/{final_html.count("</script>")}')
     if '<!-- artifact-status -->' not in final_html:
         fail('Missing <!-- artifact-status --> marker')
+    if 'href="../../' in final_html:
+        fail('Unrewritten ../../ href detected in standalone HTML!')
     if FORBIDDEN_CALC_WORD in final_html.lower():
         fail(f'Forbidden calculator reference detected in {standalone_path}')
 
@@ -265,11 +275,12 @@ def main():
     if forbidden_uk_hits:
         fail(f'Forbidden calculator references found in homa3/uebung-kgu/: {forbidden_uk_hits}')
 
-    os.makedirs(os.path.dirname(artifact_path), exist_ok=True)
     with open(standalone_path, 'w', encoding='utf-8') as f:
         f.write(final_html)
-    with open(artifact_path, 'w', encoding='utf-8') as f:
-        f.write(final_html)
+    if artifact_path:
+        os.makedirs(os.path.dirname(artifact_path), exist_ok=True)
+        with open(artifact_path, 'w', encoding='utf-8') as f:
+            f.write(final_html)
 
     print(
         f'ALL CHECKS PASSED! Sections: {len(html_secs)} ({len(section_scripts)} files), '

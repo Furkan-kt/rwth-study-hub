@@ -6,12 +6,13 @@
 
 'use strict';
 
-const SHELL_CACHE = 'rwth-hub-shell-v34';
-const RUNTIME_CACHE = 'rwth-hub-runtime-v34';
+const SHELL_CACHE = 'rwth-hub-shell-v44';
+const RUNTIME_CACHE = 'rwth-hub-runtime-v44';
 
 const PRECACHE_PATHS = [
   './',
   './index.html',
+  './hub.css',
   './manifest.webmanifest',
 
   './assets/icon.svg',
@@ -20,10 +21,12 @@ const PRECACHE_PATHS = [
   './assets/icon-512.png',
   './assets/apple-touch-icon.png',
 
+  './shared/tokens.css',
   './shared/math.css',
   './shared/math-render.js',
   './shared/study-ui.css',
   './shared/notebook-mode.js',
+  './shared/hub-tools.js',
   './shared/fonts/shantell-sans-latin-400.woff2',
   './shared/fonts/shantell-sans-latin-600.woff2',
   './shared/fonts/shantell-sans-latin-ext-400.woff2',
@@ -189,12 +192,17 @@ async function matchRuntimeFirst(request, opts) {
 }
 
 async function networkFirstHtml(request, url) {
+  const htmlReq = isHtmlRequest(request, url);
   try {
     const networkResponse = await fetch(request);
     if (networkResponse && networkResponse.ok && networkResponse.type === 'basic') {
       const cache = await caches.open(RUNTIME_CACHE);
       await cache.put(request, networkResponse.clone());
+      return networkResponse;
     }
+    // If server returned 404/5xx, prefer a valid cached copy when available
+    const cachedFallback = await matchRuntimeFirst(request) || await matchRuntimeFirst(request, { ignoreSearch: true });
+    if (cachedFallback) return cachedFallback;
     return networkResponse;
   } catch (err) {
     const exactMatch = await matchRuntimeFirst(request);
@@ -203,18 +211,18 @@ async function networkFirstHtml(request, url) {
     const cleanMatch = await matchRuntimeFirst(request, { ignoreSearch: true });
     if (cleanMatch) return cleanMatch;
 
-    if (url.pathname.endsWith('/')) {
+    if (htmlReq && url.pathname.endsWith('/')) {
       const dirIndexUrl = new URL('index.html', url.href).href;
       const dirIndexMatch = await matchRuntimeFirst(dirIndexUrl);
       if (dirIndexMatch) return dirIndexMatch;
     }
 
-    if (!/-Master\.html$/i.test(url.pathname)) {
+    if (htmlReq && !/-Master\.html$/i.test(url.pathname)) {
       const rootFallback = await matchRuntimeFirst(new URL('./index.html', self.registration.scope).href);
       if (rootFallback) return rootFallback;
     }
 
-    return new Response('Çevrimdışı önbellekte bu sayfa bulunamadı.', {
+    return new Response(htmlReq ? 'Çevrimdışı önbellekte bu sayfa bulunamadı.' : '', {
       status: 503,
       headers: { 'Content-Type': 'text/plain; charset=utf-8' }
     });

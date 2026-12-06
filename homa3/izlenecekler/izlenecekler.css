@@ -95,7 +95,7 @@ html.theme-switching *::after {
 .iz-hero {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 3px solid var(--rwth-blue);
+  border: 1px solid color-mix(in srgb, var(--rwth-blue) 34%, var(--border, #DCE3EE));
   border-radius: 14px;
   padding: 22px 24px;
   margin-bottom: 18px;
@@ -190,16 +190,16 @@ html.theme-switching *::after {
   color: var(--text-muted);
 }
 
-.iz-stat-card.t1 { border-left: 3px solid var(--tier1); }
-.iz-stat-card.t2 { border-left: 3px solid var(--tier2); }
-.iz-stat-card.t3 { border-left: 3px solid var(--tier3); }
-.iz-stat-card.all { border-left: 3px solid var(--accent-green); }
+.iz-stat-card.t1 { border: 1px solid color-mix(in srgb, var(--tier1) 34%, var(--border, #DCE3EE)); }
+.iz-stat-card.t2 { border: 1px solid color-mix(in srgb, var(--tier2) 34%, var(--border, #DCE3EE)); }
+.iz-stat-card.t3 { border: 1px solid color-mix(in srgb, var(--tier3) 34%, var(--border, #DCE3EE)); }
+.iz-stat-card.all { border: 1px solid color-mix(in srgb, var(--accent-green) 34%, var(--border, #DCE3EE)); }
 
 /* ---------- CONTINUE WATCHING ("SIRADAKİ VİDEO") ---------- */
 .iz-next-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 4px solid var(--tier1);
+  border: 1px solid color-mix(in srgb, var(--tier1) 34%, var(--border, #DCE3EE));
   border-radius: 12px;
   padding: 16px 20px;
   margin-bottom: 18px;
@@ -453,9 +453,9 @@ body.dark .iz-pill-btn.active.t1 { color: #0B0F17; }
   box-shadow: var(--shadow-sm);
 }
 
-.iz-tier-block.tier-1 { border-top: 3px solid var(--tier1); }
-.iz-tier-block.tier-2 { border-top: 3px solid var(--tier2); }
-.iz-tier-block.tier-3 { border-top: 3px solid var(--tier3); }
+.iz-tier-block.tier-1 { border: 1px solid color-mix(in srgb, var(--tier1) 34%, var(--border, #DCE3EE)); }
+.iz-tier-block.tier-2 { border: 1px solid color-mix(in srgb, var(--tier2) 34%, var(--border, #DCE3EE)); }
+.iz-tier-block.tier-3 { border: 1px solid color-mix(in srgb, var(--tier3) 34%, var(--border, #DCE3EE)); }
 
 .iz-tier-head {
   display: flex;
@@ -740,7 +740,7 @@ html.dark .iz-chip.lang-EN, body.dark .iz-chip.lang-EN { color: #93C5FD; backgro
 .iz-bridge-note {
   background: var(--surface-alt);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--accent-amber);
+  border: 1px solid color-mix(in srgb, var(--accent-amber) 34%, var(--border, #DCE3EE));
   border-radius: 10px;
   padding: 12px 15px;
   margin-bottom: 16px;

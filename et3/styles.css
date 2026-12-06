@@ -383,7 +383,7 @@ code {
   border-radius: 10px;
   padding: 14px 16px;
   margin: 14px 0;
-  border-left: 4px solid var(--rwth-blue);
+  border: 1px solid color-mix(in srgb, var(--rwth-blue) 34%, var(--border, #DCE3EE));
   background: var(--rwth-blue-light);
 }
 .callout.warn { border-left-color: var(--accent-amber); background: var(--accent-amber-bg); }
@@ -398,7 +398,7 @@ code {
 .intuition-box {
   background: linear-gradient(135deg, var(--accent-cyan-bg) 0%, var(--rwth-blue-light) 100%);
   border: 1px solid rgba(0, 152, 161, 0.35);
-  border-left: 5px solid var(--accent-cyan);
+  border: 1px solid color-mix(in srgb, var(--accent-cyan) 34%, var(--border, #DCE3EE));
   border-radius: 12px;
   padding: 15px 18px;
   margin: 14px 0;
@@ -412,7 +412,7 @@ code {
 .trap-box {
   background: var(--accent-red-bg);
   border: 1px solid rgba(220, 38, 38, 0.28);
-  border-left: 5px solid var(--accent-red);
+  border: 1px solid color-mix(in srgb, var(--accent-red) 34%, var(--border, #DCE3EE));
   border-radius: 11px;
   padding: 14px 17px;
   margin: 14px 0;
@@ -423,7 +423,7 @@ code {
 .casio-tip {
   background: var(--accent-purple-bg);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--accent-purple);
+  border: 1px solid color-mix(in srgb, var(--accent-purple) 34%, var(--border, #DCE3EE));
   border-radius: 9px;
   padding: 14px 17px;
   margin: 14px 0;
@@ -434,7 +434,7 @@ code {
 .formula-box, .formula-card {
   background: var(--surface-alt);
   border: 1px solid var(--border);
-  border-left: 4px solid var(--accent-cyan);
+  border: 1px solid color-mix(in srgb, var(--accent-cyan) 34%, var(--border, #DCE3EE));
   border-radius: 11px;
   padding: 14px 18px;
   margin: 13px 0;
@@ -443,7 +443,7 @@ code {
 }
 .formula-card {
   border-top: 1px solid var(--border);
-  border-left: 4px solid var(--rwth-blue);
+  border: 1px solid color-mix(in srgb, var(--rwth-blue) 34%, var(--border, #DCE3EE));
   box-shadow: var(--shadow-sm);
 }
 .math-block {
@@ -494,7 +494,7 @@ code {
   display: none;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 4px solid var(--rwth-blue);
+  border: 1px solid color-mix(in srgb, var(--rwth-blue) 34%, var(--border, #DCE3EE));
   border-radius: 10px;
   padding: 13px 16px;
   margin-bottom: 10px;
@@ -721,7 +721,7 @@ tr:nth-child(even) td, .compare-table tr:nth-child(even) td { background: var(--
 .lab-readout {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 4px solid var(--accent-cyan);
+  border: 1px solid color-mix(in srgb, var(--accent-cyan) 34%, var(--border, #DCE3EE));
   border-radius: 9px;
   padding: 11px 14px;
   font-size: 13.5px;

@@ -329,7 +329,7 @@ li { margin-bottom: 5px; }
   border-radius: 10px;
   padding: 14px 16px;
   margin: 14px 0;
-  border-left: 4px solid var(--rwth-blue);
+  border: 1px solid color-mix(in srgb, var(--rwth-blue) 34%, var(--border, #DCE3EE));
   background: var(--rwth-blue-light);
 }
 .callout.warn { border-left-color: var(--accent-amber); background: var(--accent-amber-bg); }
@@ -345,7 +345,7 @@ li { margin-bottom: 5px; }
 .formula-box {
   background: var(--surface-alt);
   border: 1px solid var(--border);
-  border-left: 4px solid var(--accent-cyan);
+  border: 1px solid color-mix(in srgb, var(--accent-cyan) 34%, var(--border, #DCE3EE));
   border-radius: 10px;
   padding: 14px 18px;
   margin: 12px 0;
@@ -435,6 +435,16 @@ details.solution .sol-body {
   margin: 14px 0;
   text-align: center;
   overflow-x: auto;
+}
+html.dark .diagram-box,
+body.dark .diagram-box {
+  background: #0F172A;
+  color: #E2E8F0;
+  border-color: var(--border-strong);
+}
+html.dark .diagram-box .diagram-caption,
+body.dark .diagram-box .diagram-caption {
+  color: #94A3B8;
 }
 .diagram-box svg { max-width: 100%; height: auto; display: inline-block; }
 .diagram-caption {

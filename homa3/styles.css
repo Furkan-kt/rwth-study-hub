@@ -406,7 +406,7 @@ code {
   border-radius: 10px;
   padding: 14px 16px;
   margin: 14px 0;
-  border-left: 4px solid var(--rwth-blue);
+  border: 1px solid color-mix(in srgb, var(--rwth-blue) 34%, var(--border, #DCE3EE));
   background: var(--rwth-blue-light);
   min-width: 0;
   max-width: 100%;
@@ -427,7 +427,7 @@ code {
 .intuition-box {
   background: linear-gradient(135deg, var(--accent-indigo-bg) 0%, var(--accent-cyan-bg) 100%);
   border: 1px solid rgba(67, 56, 202, 0.28);
-  border-left: 5px solid var(--accent-indigo);
+  border: 1px solid color-mix(in srgb, var(--accent-indigo) 34%, var(--border, #DCE3EE));
   border-radius: 12px;
   padding: 15px 18px;
   margin: 14px 0;
@@ -444,7 +444,7 @@ code {
 .trap-box {
   background: var(--accent-red-bg);
   border: 1px solid rgba(220, 38, 38, 0.28);
-  border-left: 5px solid var(--accent-red);
+  border: 1px solid color-mix(in srgb, var(--accent-red) 34%, var(--border, #DCE3EE));
   border-radius: 11px;
   padding: 14px 17px;
   margin: 14px 0;
@@ -459,7 +459,7 @@ code {
 .rezept-box {
   background: linear-gradient(135deg, var(--rwth-blue-light) 0%, var(--surface-alt) 100%);
   border: 1.5px solid var(--rwth-blue);
-  border-left: 5px solid var(--rwth-blue);
+  border: 1px solid color-mix(in srgb, var(--rwth-blue) 34%, var(--border, #DCE3EE));
   border-radius: 12px;
   padding: 15px 18px;
   margin: 16px 0;
@@ -478,7 +478,7 @@ code {
 .plaus-box {
   background: var(--accent-green-bg);
   border: 1px solid rgba(21, 128, 61, 0.3);
-  border-left: 5px solid var(--accent-green);
+  border: 1px solid color-mix(in srgb, var(--accent-green) 34%, var(--border, #DCE3EE));
   border-radius: 11px;
   padding: 13px 16px;
   margin: 12px 0;
@@ -493,7 +493,7 @@ code {
 .plaus-tip {
   background: var(--accent-teal-bg);
   border: 1px solid rgba(15, 118, 110, 0.3);
-  border-left: 5px solid var(--accent-teal);
+  border: 1px solid color-mix(in srgb, var(--accent-teal) 34%, var(--border, #DCE3EE));
   border-radius: 11px;
   padding: 13px 16px;
   margin: 12px 0;
@@ -522,7 +522,7 @@ body.dark .plaus-tip {
 .formula-box, .formula-card {
   background: var(--surface-alt);
   border: 1px solid var(--border);
-  border-left: 4px solid var(--accent-indigo);
+  border: 1px solid color-mix(in srgb, var(--accent-indigo) 34%, var(--border, #DCE3EE));
   border-radius: 11px;
   padding: 14px 18px;
   margin: 13px 0;
@@ -531,7 +531,7 @@ body.dark .plaus-tip {
 }
 .formula-card {
   border-top: 1px solid var(--border);
-  border-left: 4px solid var(--rwth-blue);
+  border: 1px solid color-mix(in srgb, var(--rwth-blue) 34%, var(--border, #DCE3EE));
   box-shadow: var(--shadow-sm);
 }
 .math-block {
@@ -610,7 +610,7 @@ body.dark .plaus-tip {
 .aufgabe-prompt {
   background: var(--surface-alt);
   border: 1px solid var(--border);
-  border-left: 4px solid var(--accent-amber);
+  border: 1px solid color-mix(in srgb, var(--accent-amber) 34%, var(--border, #DCE3EE));
   border-radius: 10px;
   padding: 12px 15px;
   margin-bottom: 13px;
@@ -629,7 +629,7 @@ body.dark .plaus-tip {
 .practice-card {
   background: linear-gradient(180deg, var(--accent-purple-bg) 0%, var(--surface) 45%);
   border: 1.5px solid var(--accent-purple);
-  border-left: 5px solid var(--accent-purple);
+  border: 1px solid color-mix(in srgb, var(--accent-purple) 34%, var(--border, #DCE3EE));
   border-radius: 13px;
   padding: 18px 20px;
   margin: 18px 0 24px;
@@ -677,7 +677,7 @@ body.dark .plaus-tip {
   display: none;
   background: var(--surface);
   border: 1px solid var(--accent-amber);
-  border-left: 4px solid var(--accent-amber);
+  border: 1px solid color-mix(in srgb, var(--accent-amber) 34%, var(--border, #DCE3EE));
   border-radius: 9px;
   padding: 11px 14px;
   margin: 8px 0;
@@ -740,7 +740,7 @@ body.dark .plaus-tip {
   display: none;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 4px solid var(--accent-indigo);
+  border: 1px solid color-mix(in srgb, var(--accent-indigo) 34%, var(--border, #DCE3EE));
   border-radius: 10px;
   padding: 13px 16px;
   margin-bottom: 10px;
@@ -765,7 +765,7 @@ body.dark .plaus-tip {
 .mini-quiz {
   background: var(--surface);
   border: 1.5px solid var(--border);
-  border-left: 5px solid var(--accent-indigo);
+  border: 1px solid color-mix(in srgb, var(--accent-indigo) 34%, var(--border, #DCE3EE));
   border-radius: 12px;
   padding: 16px 18px;
   margin: 16px 0;
@@ -1062,7 +1062,7 @@ tr:nth-child(even) td, .compare-table tr:nth-child(even) td { background: var(--
 .lab-readout {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 4px solid var(--accent-cyan);
+  border: 1px solid color-mix(in srgb, var(--accent-cyan) 34%, var(--border, #DCE3EE));
   border-radius: 9px;
   padding: 11px 14px;
   font-size: 13.5px;

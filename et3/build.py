@@ -7,7 +7,8 @@ root = os.path.dirname(os.path.abspath(__file__))
 shared_math_css_path = os.path.normpath(os.path.join(root, '..', 'shared', 'math.css'))
 shared_study_ui_css_path = os.path.normpath(os.path.join(root, '..', 'shared', 'study-ui.css'))
 brand_icon_svg_path = os.path.normpath(os.path.join(root, '..', 'assets', 'icon.svg'))
-artifact_path = r'C:\Users\hp victus\.gemini\antigravity\brain\366b8b18-ff64-46ca-bce7-506d7f669d62\et3-master.html'
+_artifact_dir = os.environ.get('RWTH_ARTIFACT_DIR', '').strip()
+artifact_path = os.path.join(_artifact_dir, 'et3-master.html') if _artifact_dir else None
 standalone_path = os.path.join(root, 'ET3-Master.html')
 
 js_order = [
@@ -100,7 +101,9 @@ def main():
     assert os.path.isfile(shared_study_ui_css_path), f'Missing shared study UI CSS: {shared_study_ui_css_path}'
     shared_dir = os.path.dirname(shared_study_ui_css_path)
     shared_notebook_js_path = os.path.join(shared_dir, 'notebook-mode.js')
+    shared_hub_tools_js_path = os.path.join(shared_dir, 'hub-tools.js')
     assert os.path.isfile(shared_notebook_js_path), f'Missing shared notebook JS: {shared_notebook_js_path}'
+    assert os.path.isfile(shared_hub_tools_js_path), f'Missing shared hub-tools JS: {shared_hub_tools_js_path}'
     math_css = open(shared_math_css_path, encoding='utf-8').read()
     css = open(css_path, encoding='utf-8').read()
     study_ui_css = re.sub(
@@ -109,6 +112,7 @@ def main():
         open(shared_study_ui_css_path, encoding='utf-8').read(),
     )
     bundled_js_parts.append('/* === shared/notebook-mode.js === */\n' + open(shared_notebook_js_path, encoding='utf-8').read())
+    bundled_js_parts.append("/* === shared/hub-tools.js === */\nwindow.__RWTH_HUB_ROOT = '../';\n" + open(shared_hub_tools_js_path, encoding='utf-8').read())
     m_body = re.search(r'<body>(.*?)<!-- Modular content scripts', idx_html, re.S)
     assert m_body, 'Could not locate "<!-- Modular content scripts" marker in et3/index.html'
     body_inner = (
@@ -148,11 +152,12 @@ def main():
     assert final_html.count('<script>') == 1 and final_html.count('<script id="rwth-theme-init">') == 1 and final_html.count('</script>') == 2, 'Expected 1 head init script + 1 bundled <script> tag'
     assert '<!-- artifact-status -->' in final_html, 'Missing <!-- artifact-status --> marker'
 
-    os.makedirs(os.path.dirname(artifact_path), exist_ok=True)
     with open(standalone_path, 'w', encoding='utf-8') as f:
         f.write(final_html)
-    with open(artifact_path, 'w', encoding='utf-8') as f:
-        f.write(final_html)
+    if artifact_path:
+        os.makedirs(os.path.dirname(artifact_path), exist_ok=True)
+        with open(artifact_path, 'w', encoding='utf-8') as f:
+            f.write(final_html)
 
     print(
         f'ALL CHECKS PASSED! Modules: {len(html_secs)}, '

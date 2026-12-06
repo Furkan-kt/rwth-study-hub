@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RWTH Study Hub — Unit &amp; Integration Test Runner</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      background: #F5F7FA;
+      color: #0F172A;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+      line-height: 1.5;
+    }
+    h1 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+    .summary {
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      border: 1px solid #DCE3EE;
+      background: #FFFFFF;
+      margin: 1rem 0 1.5rem;
+      font-weight: 600;
+    }
+    .summary.pass { border-color: #15803D; background: #ECF8F0; color: #14532D; }
+    .summary.fail { border-color: #B91C1C; background: #FEF2F2; color: #7F1D1D; }
+    .suite { margin-bottom: 1.25rem; background: #FFF; border: 1px solid #DCE3EE; border-radius: 10px; padding: 0.85rem 1rem; }
+    .suite h2 { font-size: 1rem; margin: 0 0 0.5rem; }
+    .case { font-size: 0.9rem; padding: 0.25rem 0; display: flex; gap: 0.5rem; }
+    .case.pass .tag { color: #15803D; font-weight: 700; }
+    .case.fail .tag { color: #B91C1C; font-weight: 700; }
+    pre.err { margin: 0.25rem 0 0.5rem 2.2rem; padding: 0.5rem; background: #FEF2F2; border-radius: 6px; font-size: 0.8rem; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>RWTH Study Hub — JS Unit &amp; Integration Test Suite</h1>
+  <div id="summary" class="summary">Running tests...</div>
+  <div id="results"></div>
+  <script id="test-results-json" type="application/json">{}</script>
+
+  <script>
+    (function () {
+      'use strict';
+      var suites = [];
+      var currentSuite = null;
+
+      function fail(msg) {
+        throw new Error(msg || 'Assertion failed');
+      }
+
+      var assert = {
+        ok: function (val, msg) {
+          if (!val) fail(msg || ('Expected truthy, got ' + JSON.stringify(val)));
+        },
+        equal: function (actual, expected, msg) {
+          if (actual !== expected) {
+            fail((msg ? msg + ': ' : '') + 'expected ' + JSON.stringify(expected) + ', got ' + JSON.stringify(actual));
+          }
+        },
+        deepEqual: function (a, b, msg) {
+          if (JSON.stringify(a) !== JSON.stringify(b)) {
+            fail((msg ? msg + ': ' : '') + 'expected ' + JSON.stringify(b) + ', got ' + JSON.stringify(a));
+          }
+        }
+      };
+
+      window.RWTH_TEST_HARNESS = {
+        suites: suites,
+        assert: assert,
+        describe: function (name, fn) {
+          var s = { name: name, tests: [] };
+          suites.push(s);
+          currentSuite = s;
+          try {
+            fn();
+          } finally {
+            currentSuite = null;
+          }
+        },
+        test: function (name, fn) {
+          if (!currentSuite) {
+            currentSuite = { name: 'Default', tests: [] };
+            suites.push(currentSuite);
+          }
+          currentSuite.tests.push({ name: name, fn: fn });
+        }
+      };
+    })();
+  </script>
+
+  <!-- System Under Test -->
+  <script src="../shared/math-render.js"></script>
+  <script src="../srs/engine.js"></script>
+  <script src="../srs/data.js"></script>
+
+  <!-- Test Suites -->
+  <script src="./unit/srs_engine.test.js"></script>
+  <script src="./integration/srs_planner_sync.test.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+      var total = 0;
+      var passed = 0;
+      var failed = 0;
+      var report = { total: 0, passed: 0, failed: 0, suites: [] };
+      var container = document.getElementById('results');
+
+      window.RWTH_TEST_HARNESS.suites.forEach(function (suite) {
+        var suiteEl = document.createElement('div');
+        suiteEl.className = 'suite';
+        var h2 = document.createElement('h2');
+        h2.textContent = suite.name;
+        suiteEl.appendChild(h2);
+
+        var sReport = { name: suite.name, cases: [] };
+        suite.tests.forEach(function (tc) {
+          total++;
+          var row = document.createElement('div');
+          try {
+            tc.fn();
+            passed++;
+            row.className = 'case pass';
+            row.innerHTML = '<span class="tag">PASS</span><span></span>';
+            row.children[1].textContent = tc.name;
+            suiteEl.appendChild(row);
+            sReport.cases.push({ name: tc.name, passed: true });
+          } catch (err) {
+            failed++;
+            row.className = 'case fail';
+            row.innerHTML = '<span class="tag">FAIL</span><span></span>';
+            row.children[1].textContent = tc.name;
+            suiteEl.appendChild(row);
+            var pre = document.createElement('pre');
+            pre.className = 'err';
+            pre.textContent = err && err.message ? err.message : String(err);
+            suiteEl.appendChild(pre);
+            sReport.cases.push({ name: tc.name, passed: false, error: pre.textContent });
+          }
+        });
+        container.appendChild(suiteEl);
+        report.suites.push(sReport);
+      });
+
+      report.total = total;
+      report.passed = passed;
+      report.failed = failed;
+
+      var summaryEl = document.getElementById('summary');
+      summaryEl.className = 'summary ' + (failed === 0 ? 'pass' : 'fail');
+      summaryEl.textContent = (failed === 0 ? 'ALL PASSED: ' : 'FAILED: ') + passed + ' / ' + total + ' tests passed (' + failed + ' failed)';
+      document.getElementById('test-results-json').textContent = JSON.stringify(report);
+      document.documentElement.setAttribute('data-tests-done', '1');
+    })();
+  </script>
+</body>
+</html>
