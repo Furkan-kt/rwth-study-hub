@@ -6,8 +6,8 @@
 
 'use strict';
 
-const SHELL_CACHE = 'rwth-hub-shell-v17';
-const RUNTIME_CACHE = 'rwth-hub-runtime-v17';
+const SHELL_CACHE = 'rwth-hub-shell-v34';
+const RUNTIME_CACHE = 'rwth-hub-runtime-v34';
 
 const PRECACHE_PATHS = [
   './',
@@ -28,6 +28,15 @@ const PRECACHE_PATHS = [
   './shared/fonts/shantell-sans-latin-600.woff2',
   './shared/fonts/shantell-sans-latin-ext-400.woff2',
   './shared/fonts/shantell-sans-latin-ext-600.woff2',
+  './shared/fonts/instrument-sans-latin.woff2',
+  './shared/fonts/instrument-sans-latin-ext.woff2',
+  './shared/fonts/manrope-latin.woff2',
+  './shared/fonts/manrope-latin-ext.woff2',
+  './shared/fonts/syne-latin-var.woff2',
+  './shared/fonts/syne-latin-ext-var.woff2',
+  './shared/fonts/jura-latin-var.woff2',
+  './shared/fonts/jura-latin-ext-var.woff2',
+  './shared/vendor/gsap.min.js',
   './shared/pwa.js',
 
   './planner/',
