@@ -314,8 +314,16 @@
 .m-stacktop { font-size: 0.68em; line-height: 1.05; }
 .m-stackbot { line-height: 1.08; }
 
-/* Matrices, determinants, cases, aligned */
-.m-mat { display: inline-flex; align-items: center; vertical-align: middle; margin: 0 3px; padding: 3px 6px; }
+/* Matrices, determinants, binomials, cases, aligned (phrasing <span> layout so HTML5 never splits <p>) */
+.m-mat {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  padding: 2px 6px;
+  line-height: 1.25;
+  font-family: inherit;
+}
 .m-pmat { border-left: 1.8px solid currentColor; border-right: 1.8px solid currentColor; border-radius: 10px / 50%; }
 .m-bmat {
   border-left: 1.8px solid currentColor;
@@ -327,12 +335,38 @@
     linear-gradient(currentColor, currentColor) bottom right / 6px 1.8px no-repeat;
 }
 .m-vmat { border-left: 1.8px solid currentColor; border-right: 1.8px solid currentColor; }
+.m-Bmat { border-left: 2.2px solid currentColor; border-right: 2.2px solid currentColor; border-radius: 8px / 22%; }
+.m-Vmat { border-left: 4px double currentColor; border-right: 4px double currentColor; }
+.m-smat { font-size: 0.84em; padding: 1px 4px; }
 .m-cases { border-left: 2.4px solid currentColor; border-radius: 8px 0 0 8px / 22% 0 0 22%; padding-left: 8px; }
-.m-cases .m-mat-tbl td { text-align: left !important; padding: 3px 7px !important; }
-.m-aligned .m-mat-tbl td { text-align: left !important; padding: 3px 6px !important; }
-.m-mat-tbl { border-collapse: collapse; width: auto !important; margin: 0; }
-.m-mat-tbl td { border: none !important; background: transparent !important; padding: 3px 7px !important; text-align: center !important; vertical-align: middle !important; line-height: 1.35; }
-.m-mat-tbl td.m-bar { border-right: 1.6px solid currentColor !important; padding-right: 10px !important; }
+.m-mat-tbl {
+  display: inline-table;
+  border-collapse: collapse;
+  width: auto;
+  margin: 0;
+  vertical-align: middle;
+  font-family: inherit;
+  font-size: inherit;
+}
+.m-mat-row { display: table-row; }
+.m-mat-cell {
+  display: table-cell;
+  border: none;
+  background: transparent;
+  padding: 3px 7px;
+  text-align: center;
+  vertical-align: middle;
+  line-height: 1.35;
+}
+.m-mat-cell.m-bar { border-right: 1.6px solid currentColor; padding-right: 10px; }
+.m-cases > .m-mat-tbl > .m-mat-row > .m-mat-cell { text-align: left; padding: 3px 7px; }
+.m-aligned > .m-mat-tbl > .m-mat-row > .m-mat-cell { text-align: left; padding: 3px 6px; }
+.m-inline .m-mat { padding: 1px 5px; }
+.m-inline .m-mat-cell { padding: 1px 6px; line-height: 1.25; }
+.m-inline .m-cases > .m-mat-tbl > .m-mat-row > .m-mat-cell { padding: 1px 6px; }
+.m-mat.m-binom { border-radius: 7px / 50%; padding: 1px 4px; margin: 0 2px; }
+.m-mat.m-binom > .m-mat-tbl > .m-mat-row > .m-mat-cell { padding: 0 4px; line-height: 1.15; }
+.m-frac .m-mat.m-binom { font-size: 0.9em; padding: 0 3px; }
 
 .m-ub { display: inline-flex; flex-direction: column; align-items: center; vertical-align: top; margin: 0 2px; }
 .m-ubmain { border-bottom: 1.5px solid var(--rwth-blue, #00549f); padding: 0 3px 2px; }

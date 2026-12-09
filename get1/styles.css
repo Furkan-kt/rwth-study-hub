@@ -288,7 +288,8 @@ body {
   box-shadow: var(--shadow-sm);
 }
 .card-header {
-  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px 12px;
+  flex-wrap: wrap;
   margin-bottom: 14px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--border);
@@ -686,6 +687,19 @@ body.dark .diagram-box .diagram-caption {
   .menu-btn { display: inline-flex; }
   .sidebar { transform: translateX(-100%); box-shadow: var(--shadow-md); }
   .sidebar.open { transform: translateX(0); }
-  .main { margin-left: 0; padding: 20px 16px 70px; }
+  .main { margin-left: 0; padding: 16px 12px 84px; }
   .casio-layout, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .casio-body { max-width: 360px; width: 100%; margin: 0 auto; }
+}
+@media (max-width: 640px) {
+  .gauss-matrix {
+    grid-template-columns: repeat(4, minmax(46px, 54px)) 10px minmax(52px, 60px);
+    gap: 4px;
+    padding: 10px 10px;
+    font-size: 12.5px;
+  }
+  .gm-cell { padding: 6px 3px; }
+  .casio-body { padding: 14px 12px 16px; }
+  .sub-tabs { top: calc(var(--header-h, 56px) + 6px); gap: 6px; padding: 5px; }
+  .sub-tab-btn { min-height: 36px; padding: 6px 11px; font-size: 12.5px; }
 }

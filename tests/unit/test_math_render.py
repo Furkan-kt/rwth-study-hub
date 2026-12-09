@@ -53,6 +53,33 @@ class TestMathRenderUnit(unittest.TestCase):
         mr.tex_to_html(r'\nonexistentrwthcmd{x}')
         self.assertIn('nonexistentrwthcmd', mr.UNKNOWN_CMDS)
 
+    def test_matrices_and_binom_use_phrasing_spans_never_table(self):
+        cases = [
+            r'\mathbf{B}(x, y, z) = \begin{pmatrix} 0 \\ 0 \\ B_0 \end{pmatrix}',
+            r'\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}',
+            r'\begin{vmatrix} a & b \\ c & d \end{vmatrix}',
+            r'f(x) = \begin{cases} 0, & x < 0 \\ x, & x \ge 0 \end{cases}',
+            r'\begin{aligned} A &= B \\ &= C \end{aligned}',
+            r'\begin{array}{cc|c} 1 & 0 & 2 \\ 0 & 1 & 3 \end{array}',
+            r'\frac{\binom{M}{k}\binom{N-M}{n-k}}{\binom{N}{n}}',
+        ]
+        for tex in cases:
+            out = mr.tex_to_html(tex, False)
+            self.assertNotIn('<table', out, f'Flow <table> emitted for {tex}')
+            self.assertNotIn('<tr', out, f'<tr> emitted for {tex}')
+            self.assertNotIn('<td', out, f'<td> emitted for {tex}')
+            self.assertIn('m-mat-tbl', out)
+            self.assertIn('m-mat-row', out)
+            self.assertIn('m-mat-cell', out)
+        self.assertEqual(len(mr.UNKNOWN_CMDS), 0)
+
+    def test_inline_matrix_inside_paragraph_stays_phrasing_valid(self):
+        src = r'<p>Alan \(\mathbf{B}(x, y, z) = \begin{pmatrix} 0 \\ 0 \\ B_0 \end{pmatrix}\) veriliyor.</p>'
+        out = mr.convert_all_math(src)
+        self.assertNotIn('<table', out)
+        self.assertIn('m-mat m-pmat', out)
+        self.assertIn('B<sub>0</sub>', out)
+
 
 if __name__ == '__main__':
     unittest.main()

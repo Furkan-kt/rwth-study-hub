@@ -6,12 +6,13 @@
 
 'use strict';
 
-const SHELL_CACHE = 'rwth-hub-shell-v44';
-const RUNTIME_CACHE = 'rwth-hub-runtime-v44';
+const SHELL_CACHE = 'rwth-hub-shell-v52';
+const RUNTIME_CACHE = 'rwth-hub-runtime-v52';
 
 const PRECACHE_PATHS = [
   './',
   './index.html',
+  './404.html',
   './hub.css',
   './manifest.webmanifest',
 
@@ -27,6 +28,7 @@ const PRECACHE_PATHS = [
   './shared/study-ui.css',
   './shared/notebook-mode.js',
   './shared/hub-tools.js',
+  './shared/signal-bench.js',
   './shared/fonts/shantell-sans-latin-400.woff2',
   './shared/fonts/shantell-sans-latin-600.woff2',
   './shared/fonts/shantell-sans-latin-ext-400.woff2',
@@ -122,6 +124,8 @@ const PRECACHE_PATHS = [
   './homa3/uebung-kgu/js/section-uk1-blatt12.js',
   './homa3/uebung-kgu/js/section-uk2-blatt34.js',
   './homa3/uebung-kgu/js/section-uk3-blatt5-t1.js',
+  './homa3/uebung-kgu/js/section-uk5-blatt67.js',
+  './homa3/uebung-kgu/js/section-uk6-blatt89.js',
   './homa3/uebung-kgu/js/section-uk4-labs-quiz.js',
 
   './homa3/izlenecekler/',

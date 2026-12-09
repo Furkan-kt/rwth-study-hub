@@ -126,6 +126,19 @@ input, textarea, select {
   caret-color: var(--rwth-blue);
 }
 
+button, a, summary, [role="button"], [role="tab"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-padding-top: 72px;
+}
+
+[id] {
+  scroll-margin-top: 72px;
+}
+
 a {
   text-underline-offset: 3px;
 }
@@ -151,6 +164,78 @@ a {
 
 *::-webkit-scrollbar-thumb:hover {
   background: var(--text-muted);
+}
+
+/* Skip-to-content link (Awwwards Accessibility Pillar) */
+.skip-link {
+  position: fixed;
+  top: -64px;
+  left: 12px;
+  z-index: 9999;
+  padding: 9px 15px;
+  border-radius: 8px;
+  background: var(--rwth-blue);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow-md);
+  transition: top 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.skip-link:focus-visible {
+  top: 10px;
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+/* Continuous page-settle transition (respects prefers-reduced-motion) */
+html.rwth-page-entering main,
+html.rwth-page-entering .srs-container,
+html.rwth-page-entering .app-main,
+html.rwth-page-entering .strat-container {
+  animation: rwthPageEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+html.rwth-page-leaving main,
+html.rwth-page-leaving .srs-container,
+html.rwth-page-leaving .app-main,
+html.rwth-page-leaving .strat-container {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 130ms ease, transform 130ms ease;
+}
+@keyframes rwthPageEnter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Calibrated sliding active tab rail */
+.rwth-sliding-tabs {
+  position: relative;
+}
+.rwth-tab-ink {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2.5px;
+  border-radius: 2px 2px 0 0;
+  background: var(--rwth-blue);
+  pointer-events: none;
+  transform-origin: left center;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.rwth-page-entering main,
+  html.rwth-page-entering .srs-container,
+  html.rwth-page-entering .app-main,
+  html.rwth-page-entering .strat-container {
+    animation: none;
+  }
+  .rwth-tab-ink,
+  .rwth-nav-link::after {
+    transition: none;
+  }
 }
 
 .tabular-nums,
@@ -322,8 +407,26 @@ html[data-theme="dark"] .rwth-nav {
   transition: color 150ms ease;
 }
 
+.rwth-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 13px;
+  right: 13px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--border-strong);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+}
+
 .rwth-nav-link:hover {
   color: var(--text);
+}
+
+.rwth-nav-link:hover::after {
+  transform: scaleX(1);
 }
 
 .rwth-nav-link[aria-current="page"] {
@@ -332,14 +435,8 @@ html[data-theme="dark"] .rwth-nav {
 }
 
 .rwth-nav-link[aria-current="page"]::after {
-  content: '';
-  position: absolute;
-  left: 13px;
-  right: 13px;
-  bottom: 0;
-  height: 2px;
-  border-radius: 2px 2px 0 0;
   background: var(--rwth-blue);
+  transform: scaleX(1);
 }
 
 /* Right Zone: Soft Search Pill + Icon-Only Theme + Compact Mobile Menu */
@@ -480,13 +577,37 @@ html[data-theme="dark"] .rwth-nav {
 @media (max-width: 900px) {
   .rwth-nav-inner {
     grid-template-columns: minmax(0, 1fr) auto;
-    padding: 0 14px;
+    padding: 0 12px;
+    gap: 8px;
   }
   .rwth-nav-center {
     display: none;
   }
   .rwth-mobile-menu {
     display: block;
+  }
+  .rwth-icon-btn,
+  .rwth-nav .theme-btn,
+  .rwth-nav .rwth-cmdk-trigger {
+    min-width: 38px;
+    min-height: 38px;
+  }
+  .rwth-icon-btn,
+  .rwth-nav .theme-btn {
+    width: 38px;
+    height: 38px;
+  }
+  .rwth-mobile-sheet a {
+    min-height: 44px;
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="file"]),
+  select,
+  textarea {
+    font-size: 16px;
   }
 }
 
@@ -497,8 +618,15 @@ html[data-theme="dark"] .rwth-nav {
   .rwth-nav .rwth-cmdk-trigger > span:not(.rwth-cmdk-kbd) {
     display: none;
   }
+  .rwth-nav-left {
+    gap: 6px;
+  }
+  .rwth-nav-right {
+    gap: 4px;
+  }
   .rwth-nav .rwth-cmdk-trigger {
-    width: 34px;
+    width: 38px;
+    height: 38px;
     padding: 0;
     justify-content: center;
     background: transparent;
@@ -506,5 +634,77 @@ html[data-theme="dark"] .rwth-nav {
   }
   .rwth-nav .rwth-cmdk-trigger:hover {
     background: var(--surface-alt);
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Native Cross-Document View Transitions (Progressive Enhancement) */
+@view-transition {
+  navigation: auto;
+}
+
+/* Precision Instrument Pointer-Sheen & Editorial Scroll Reveal */
+.rwth-sheen-surface {
+  position: relative;
+}
+.rwth-sheen-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, -400px) var(--my, -400px),
+    rgba(0, 84, 159, 0.055),
+    transparent 62%
+  );
+  transition: opacity 240ms ease;
+  z-index: 2;
+}
+html.dark .rwth-sheen-surface::after,
+html[data-theme="dark"] .rwth-sheen-surface::after {
+  background: radial-gradient(
+    420px circle at var(--mx, -400px) var(--my, -400px),
+    rgba(79, 150, 255, 0.085),
+    transparent 62%
+  );
+}
+@media (hover: hover) and (pointer: fine) {
+  .rwth-sheen-surface:hover::after {
+    opacity: 1;
+  }
+}
+
+.rwth-reveal-pending {
+  opacity: 0;
+  transform: translateY(14px);
+}
+.rwth-reveal-in {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1), transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rwth-reveal-pending,
+  .rwth-reveal-in {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .rwth-sheen-surface::after {
+    display: none;
   }
 }

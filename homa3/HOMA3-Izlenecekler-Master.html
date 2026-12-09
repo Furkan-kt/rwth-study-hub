@@ -794,10 +794,9 @@ body.dark .plaus-tip {
   gap: 8px;
 }
 .mq-opt {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
+  display: block;
   width: 100%;
+  max-width: 100%;
   text-align: left;
   min-height: 44px;
   padding: 10px 14px;
@@ -809,7 +808,8 @@ body.dark .plaus-tip {
   font-family: inherit;
   font-size: 13.8px;
   font-weight: 600;
-  line-height: 1.45;
+  line-height: 1.5;
+  overflow-wrap: break-word;
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
 }
@@ -1256,13 +1256,13 @@ tr:nth-child(even) td, .compare-table tr:nth-child(even) td { background: var(--
   .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 960px) {
-  .topbar { padding: 8px 12px; gap: 8px; }
-  .topbar-left { flex: 1 1 100%; }
-  .topbar-right { width: 100%; justify-content: flex-start; gap: 6px; }
+  .topbar { padding: 0 12px; gap: 8px; flex-wrap: nowrap; }
+  .topbar-left { flex: 1 1 auto; min-width: 0; }
+  .topbar-right { width: auto; flex: 0 0 auto; justify-content: flex-end; gap: 4px; }
   .menu-btn { display: inline-flex; }
   .sidebar { transform: translateX(-100%); box-shadow: var(--shadow-md); }
   .sidebar.open { transform: translateX(0); }
-  .main { margin-left: 0; padding: 18px 14px 72px; }
+  .main { margin-left: 0; padding: 16px 12px 84px; }
   .grid-2, .grid-3, .grid-4, .detector-grid { grid-template-columns: 1fr; }
   .top-hub-link {
     min-height: 36px;
@@ -1278,18 +1278,12 @@ tr:nth-child(even) td, .compare-table tr:nth-child(even) td { background: var(--
   .progress-bar-wrap { width: 44px; }
 }
 @media (max-width: 640px) {
-  .topbar { padding: 6px 10px; gap: 5px; }
-  .menu-btn { min-width: 38px; min-height: 38px; padding: 6px 9px; font-size: 16px; }
-  .brand { gap: 7px; }
-  .brand-badge { font-size: 11px; padding: 5px 8px; }
+  .topbar { padding: 0 8px; gap: 5px; }
+  .brand { gap: 6px; }
+  .brand-badge { font-size: 11px; padding: 4px 7px; }
   .brand-title { font-size: 13px; }
   .brand-sub { display: none; }
-  .topbar-right { gap: 5px; }
-  .top-hub-link, .top-vorlesung-link, .progress-pill, .theme-btn {
-    min-height: 34px;
-    padding: 4px 8px;
-    font-size: 11.5px;
-  }
+  .topbar-right { gap: 3px; }
   .progress-bar-wrap { display: none; }
 }
 
@@ -1336,7 +1330,7 @@ tr:nth-child(even) td, .compare-table tr:nth-child(even) td { background: var(--
   --sidebar-w: 288px;
   --header-h: 60px;
   --ease-ui: cubic-bezier(0.2, 0, 0, 1);
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
 }
 
@@ -1387,6 +1381,88 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: none;
+}
+
+button, a, summary, [role="button"], [role="tab"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card,
+.aufgabe-card,
+.quiz-q,
+.detector-card,
+.gen-box,
+.mini-quiz,
+.practice-card,
+.callout,
+.intuition-box,
+.trap-box,
+.rezept-box,
+.plaus-box,
+.why-note,
+.formula-box,
+.formula-card,
+.step-item,
+.lab-card {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.main p,
+.main li {
+  overflow-wrap: break-word;
+}
+
+.card-header,
+.aufgabe-head,
+.practice-head {
+  flex-wrap: wrap;
+}
+
+.card-title,
+.aufgabe-title,
+.practice-title {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.quiz-opt > span {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+
+.de-popover {
+  max-width: min(320px, calc(100vw - 24px));
+}
+
+.rwth-sidebar-backdrop {
+  position: fixed;
+  top: var(--header-h, 56px);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 88;
+  background: rgba(7, 10, 18, 0.44);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms var(--ease-ui);
+}
+.rwth-sidebar-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+body.rwth-drawer-open {
+  overflow: hidden;
 }
 
 [id] {
@@ -1507,14 +1583,7 @@ body.dark .topbar {
   white-space: nowrap;
   transition: color 140ms ease;
 }
-.rwth-course-nav a:hover {
-  color: var(--text);
-}
-.rwth-course-nav a[aria-current="page"] {
-  color: var(--text);
-  font-weight: 650;
-}
-.rwth-course-nav a[aria-current="page"]::after {
+.rwth-course-nav a::after {
   content: '';
   position: absolute;
   left: 11px;
@@ -1523,6 +1592,57 @@ body.dark .topbar {
   height: 2px;
   border-radius: 2px 2px 0 0;
   background: var(--rwth-blue);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease;
+}
+.rwth-course-nav a:hover {
+  color: var(--text);
+}
+.rwth-course-nav a:hover::after,
+.rwth-course-nav a:focus-visible::after {
+  transform: scaleX(1);
+  opacity: 0.45;
+}
+.rwth-course-nav a[aria-current="page"] {
+  color: var(--text);
+  font-weight: 650;
+}
+.rwth-course-nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Calibrated 2px top reading-progress hairline on course portals */
+.rwth-read-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--rwth-blue);
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  z-index: 125;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+/* Continuous cross-page settle transition (standalone portals) */
+html.rwth-page-entering body {
+  animation: rwthPortalEnter 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+html.rwth-page-leaving body {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 130ms ease, transform 130ms ease;
+  pointer-events: none;
+}
+@keyframes rwthPortalEnter {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 @media (max-width: 1180px) {
   .rwth-course-nav { display: none; }
@@ -2090,10 +2210,13 @@ body.dark .topbar {
   text-decoration: none;
   border: 1px solid transparent;
   white-space: nowrap;
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 120ms ease;
 }
 .portal-tab:hover {
   color: var(--text);
+}
+.portal-tab:active {
+  transform: scale(0.97);
 }
 .portal-tab.is-current {
   background: var(--surface);
@@ -2120,12 +2243,16 @@ body.dark .topbar {
   font-size: 12.2px;
   font-weight: 600;
   text-decoration: none;
-  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease, transform 160ms var(--ease-ui);
 }
 .sidebar-strategy-link:hover {
   border-color: var(--rwth-blue);
   color: var(--rwth-blue);
   background: var(--rwth-blue-light);
+  transform: translateY(-1px);
+}
+.sidebar-strategy-link:active {
+  transform: scale(0.98);
 }
 .sidebar-strategy-link-main {
   display: inline-flex;
@@ -2167,6 +2294,7 @@ body.dark .topbar {
   outline: none;
   border-color: var(--rwth-blue);
   background: var(--surface);
+  box-shadow: 0 0 0 3px var(--rwth-blue-light);
 }
 /* Standalone search inputs inside content (e.g. #abbrFilter) */
 .card .sidebar-search {
@@ -2217,17 +2345,19 @@ body.dark .topbar {
   font-weight: 500;
   line-height: 1.38;
   cursor: pointer;
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 140ms var(--ease-ui);
 }
 .nav-item:hover {
   background: var(--surface-alt);
   color: var(--text);
+  transform: translateX(2px);
 }
 .nav-item.active {
   background: var(--rwth-blue-light);
   color: var(--rwth-blue);
   font-weight: 600;
   box-shadow: inset 0 0 0 1px var(--rwth-blue-border, rgba(0, 84, 159, 0.22));
+  transform: none;
 }
 
 .nav-item-main {
@@ -2294,17 +2424,34 @@ body.dark .nav-item.done .nav-check {
   padding: 7px 10px;
 }
 
-/* ---------- REFINED ACADEMIC HERO, CARDS, CALLOUTS & BADGES ---------- */
+/* Native Cross-Document View Transitions (Standalone Portals) */
+@view-transition {
+  navigation: auto;
+}
+
+/* ---------- MONOGRAPH HERO, CARDS, CALLOUTS & PRECISION BUTTONS ---------- */
 .hero,
 .section-hero,
 .zbridge-hero {
-  background: linear-gradient(135deg, #0B2545 0%, #00549F 100%);
+  position: relative;
+  background-color: #0B162C;
+  background-image:
+    radial-gradient(rgba(147, 197, 253, 0.14) 1px, transparent 1px),
+    linear-gradient(135deg, #0A1628 0%, #0E254B 58%, #004A8C 100%);
+  background-size: 22px 22px, 100% 100%;
   color: #F8FAFC;
-  padding: 24px 28px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  margin-bottom: 20px;
-  box-shadow: var(--shadow-sm);
+  padding: 28px 32px;
+  border-radius: 14px;
+  border: 1px solid rgba(147, 197, 253, 0.16);
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-md);
+}
+.hero h1,
+.section-hero h1,
+.zbridge-hero h1 {
+  letter-spacing: -0.028em;
+  line-height: 1.18;
+  font-weight: 750;
 }
 html.dark .hero,
 html.dark .section-hero,
@@ -2312,12 +2459,16 @@ html.dark .zbridge-hero,
 body.dark .hero,
 body.dark .section-hero,
 body.dark .zbridge-hero {
-  background: linear-gradient(135deg, #0F172A 0%, #172554 100%);
-  border-color: #1E3A5F;
+  background-color: #091120;
+  background-image:
+    radial-gradient(rgba(147, 197, 253, 0.11) 1px, transparent 1px),
+    linear-gradient(135deg, #090F1E 0%, #101D38 62%, #132C58 100%);
+  border-color: rgba(79, 150, 255, 0.22);
 }
 
 .section-header.section-hero {
   background: var(--surface);
+  background-image: none;
   color: var(--text);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
@@ -2331,13 +2482,14 @@ body.dark .zbridge-hero {
 }
 
 .hero-tag {
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  padding: 3px 9px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 3.5px 9px;
   border-radius: 6px;
-  font-size: 11.5px;
+  font-size: 11.4px;
   font-weight: 600;
   letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
 }
 .hero .de-term,
 .section-hero .de-term {
@@ -2378,8 +2530,15 @@ body.dark .zbridge-hero {
 .gen-box {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: 12px;
   box-shadow: var(--shadow-sm);
+  transition: border-color 160ms ease, box-shadow 180ms ease;
+}
+
+.card-title {
+  color: var(--text);
+  letter-spacing: -0.02em;
+  font-weight: 750;
 }
 
 .aufgabe-head {
@@ -2392,6 +2551,7 @@ body.dark .zbridge-hero {
   border-radius: 8px;
 }
 
+/* Monograph Callouts: restrained tinted surface + 1px structural hairline */
 .callout,
 .intuition-box,
 .trap-box,
@@ -2406,25 +2566,93 @@ body.dark .zbridge-hero {
   box-shadow: none;
 }
 
+.callout {
+  background: color-mix(in srgb, var(--rwth-blue) 4.5%, var(--surface));
+  border-color: color-mix(in srgb, var(--rwth-blue) 22%, var(--border));
+}
+.callout.warn {
+  background: color-mix(in srgb, var(--accent-amber) 5%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent-amber) 26%, var(--border));
+}
+.callout.danger,
+.trap-box {
+  background: color-mix(in srgb, var(--accent-red) 4.5%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent-red) 26%, var(--border));
+}
+.callout.success,
+.plaus-box {
+  background: color-mix(in srgb, var(--accent-green) 4.5%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent-green) 24%, var(--border));
+}
 .intuition-box {
-  background: var(--accent-cyan-bg);
-  border-color: color-mix(in srgb, var(--accent-cyan) 28%, var(--border));
+  background: color-mix(in srgb, var(--accent-cyan) 4.5%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent-cyan) 24%, var(--border));
 }
 .rezept-box {
-  background: var(--rwth-blue-light);
-  border-color: color-mix(in srgb, var(--rwth-blue) 26%, var(--border));
+  background: color-mix(in srgb, var(--rwth-blue) 4.5%, var(--surface));
+  border-color: color-mix(in srgb, var(--rwth-blue) 24%, var(--border));
 }
 .practice-card {
   background: var(--surface);
-  border-color: color-mix(in srgb, var(--accent-purple) 26%, var(--border));
+  border-color: color-mix(in srgb, var(--accent-purple) 24%, var(--border));
 }
-.trap-box {
-  background: var(--accent-red-bg);
-  border-color: color-mix(in srgb, var(--accent-red) 30%, var(--border));
+.formula-box,
+.formula-card {
+  background: var(--surface-alt);
+  border-color: var(--border);
 }
-.plaus-box {
-  background: var(--accent-green-bg);
-  border-color: color-mix(in srgb, var(--accent-green) 28%, var(--border));
+
+/* Harmonized Precision Button Hierarchy inside Course Portals */
+.main .btn,
+.main .scenario-btn,
+.main .step-btn,
+.main .lab-preset-btn,
+.main .hint-btn {
+  border-radius: 8px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.main .btn.purple,
+.main .btn.cyan,
+.main .btn.secondary,
+.main .btn-mini {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border-strong) !important;
+  box-shadow: var(--shadow-sm);
+}
+.main .btn.purple:hover,
+.main .btn.cyan:hover,
+.main .btn.secondary:hover,
+.main .btn-mini:hover {
+  border-color: var(--rwth-blue) !important;
+  color: var(--rwth-blue) !important;
+  background: var(--rwth-blue-light) !important;
+  transform: translateY(-1px);
+}
+.main .btn.primary:hover,
+.main .btn:not(.purple):not(.cyan):not(.secondary):hover {
+  transform: translateY(-1px);
+}
+.main .btn:active,
+.main .scenario-btn:active,
+.main .step-btn:active,
+.main .done-toggle:active,
+.main .lab-preset-btn:active,
+.main .hint-btn:active {
+  transform: scale(0.97);
+}
+
+/* Crisp Editorial Tables inside Portals */
+.main table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.main tbody tr {
+  transition: background-color 140ms ease;
+}
+.main tbody tr:hover {
+  background: var(--surface-alt);
 }
 
 .blatt-divider {
@@ -2495,9 +2723,61 @@ body.dark .zbridge-hero {
 
 /* ---------- RESPONSIVE MOBILE DRAWER (<= 960px) ---------- */
 @media (max-width: 960px) {
+  .topbar {
+    height: 56px;
+    min-height: 56px;
+    padding: 0 12px;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .topbar-left {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    gap: 5px;
+  }
+  .topbar-right {
+    flex: 0 0 auto;
+    width: auto;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
   .sidebar-toggle-btn { display: none; }
-  .menu-btn { display: inline-flex; }
-  .sidebar-collapse-btn { display: inline-flex; }
+  .menu-btn {
+    display: inline-flex;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    min-height: 38px;
+    padding: 0;
+  }
+  .rwth-back-btn,
+  .topbar .theme-btn,
+  .topbar .notebook-btn,
+  .topbar .rwth-cmdk-trigger {
+    min-width: 36px;
+    min-height: 36px;
+    height: 36px;
+  }
+  .rwth-back-btn,
+  .topbar .theme-btn {
+    width: 36px;
+    padding: 0;
+  }
+  .sidebar-collapse-btn {
+    display: inline-flex;
+    width: 36px;
+    height: 36px;
+  }
+  .sidebar-hub-link {
+    min-height: 36px;
+    padding: 6px 8px;
+  }
+  .hub-jump-item {
+    min-height: 44px;
+    padding: 10px 12px;
+  }
 
   .layout {
     display: block;
@@ -2512,6 +2792,7 @@ body.dark .zbridge-hero {
     left: 0;
     bottom: 0;
     width: min(300px, 86vw);
+    padding-bottom: max(40px, calc(env(safe-area-inset-bottom) + 28px));
     transform: translateX(-100%);
     opacity: 0;
     pointer-events: none;
@@ -2525,13 +2806,13 @@ body.dark .zbridge-hero {
   }
   .main {
     margin-left: 0 !important;
-    padding: 18px 14px 88px;
+    padding: 16px 12px max(96px, calc(env(safe-area-inset-bottom) + 84px));
     max-width: 100%;
     min-width: 0;
     overflow-x: clip;
   }
   .nav-item {
-    min-height: 42px;
+    min-height: 44px;
   }
   .top-hub-link,
   .top-vorlesung-link {
@@ -2539,11 +2820,93 @@ body.dark .zbridge-hero {
   }
 }
 
+@media (max-width: 768px) {
+  .badge,
+  .slide-badge,
+  .page-ref,
+  .teil-badge {
+    white-space: normal;
+    max-width: 100%;
+    overflow-wrap: break-word;
+    line-height: 1.35;
+    text-align: left;
+  }
+  .hero,
+  .section-hero,
+  .zbridge-hero {
+    padding: 20px 16px;
+  }
+  .hero h1,
+  .section-hero h1,
+  .zbridge-hero h1 {
+    font-size: clamp(20px, 5.6vw, 25px);
+  }
+  .card,
+  .aufgabe-card,
+  .quiz-q,
+  .practice-card,
+  .lab-card {
+    padding: 15px 14px;
+  }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="file"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .topbar {
+    padding: 0 8px;
+    gap: 5px;
+  }
+  .topbar-left {
+    gap: 3px;
+  }
+  .topbar-right {
+    gap: 3px;
+  }
+  .topbar .brand {
+    gap: 6px;
+  }
+  .topbar .brand-logo {
+    width: 28px;
+    height: 28px;
+  }
+  .topbar .brand-badge,
+  .topbar .uebung-badge,
+  .topbar .uk-badge {
+    font-size: 10.5px;
+    padding: 3px 6px;
+    min-width: 0;
+    max-width: 100%;
+    flex-shrink: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .topbar .brand-badge ~ div,
+  .topbar .uebung-badge ~ div,
+  .topbar .uk-badge ~ div {
+    display: none;
+  }
+  .topbar .notebook-btn,
+  .topbar .rwth-cmdk-trigger {
+    width: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .layout,
   .sidebar,
+  .topbar,
   .section-view,
-  .ckey.highlight {
+  .ckey.highlight,
+  .rwth-course-nav a::after,
+  .rwth-read-progress,
+  html.rwth-page-entering body,
+  html.rwth-page-leaving body {
     transition: none !important;
     animation: none !important;
   }
@@ -2869,6 +3232,7 @@ html.notebook-mode pre {
   .rwth-srs-flag-btn,
   .rwth-cmdk-trigger,
   .rwth-cmdk-backdrop,
+  .rwth-read-progress,
   .sub-jump {
     display: none !important;
   }
@@ -3121,7 +3485,7 @@ html.theme-switching *::after {
 
 .iz-next-info {
   min-width: 0;
-  flex: 1 1 320px;
+  flex: 1 1 240px;
 }
 
 .iz-next-eyebrow {
@@ -3158,7 +3522,8 @@ html.theme-switching *::after {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  flex-shrink: 0;
+  flex-shrink: 1;
+  max-width: 100%;
 }
 
 /* ---------- CHAPTER ROADMAP GRID (OVERVIEW) ---------- */
@@ -3708,6 +4073,12 @@ html.dark .iz-chip.lang-EN, body.dark .iz-chip.lang-EN { color: #93C5FD; backgro
 
 @media (max-width: 640px) {
   .iz-hero { padding: 16px; }
+  .iz-next-card { padding: 14px 15px; gap: 12px; }
+  .iz-next-actions { width: 100%; }
+  .iz-next-actions .iz-btn { flex: 1 1 auto; min-height: 38px; }
+  .iz-btn { min-height: 36px; }
+  .iz-pill-btn { min-height: 36px; padding: 6px 12px; }
+  .iz-check-btn { width: 28px; height: 28px; }
   .iz-video-row {
     grid-template-columns: auto minmax(0, 1fr);
     gap: 8px 10px;
@@ -3718,6 +4089,7 @@ html.dark .iz-chip.lang-EN, body.dark .iz-chip.lang-EN { color: #93C5FD; backgro
     grid-column: 2;
     justify-self: start;
     margin-top: 2px;
+    min-height: 36px;
   }
 }
 
@@ -3869,8 +4241,9 @@ window.HM3_WATCHLIST_DATA = (function () {
       subtitle: 'Vektör Alanları, Gradient, Yönlü Türev, Divergenz, Rotation & Vektorpotential',
       studyHubNote: 'Videolar bittikten sonra RWTH Study Hub Kap. 1 ve Übungsblatt 1–2 üzerinden Levi-Civita (ε_ijk), Graßmann özdeşliği, radyal alanlar ve Coulomb potansiyelini tamamla.',
       studyLinks: [
-        { label: 'Skript Kap. 1', href: 'HOMA3-Master.html' },
-        { label: 'Übung Blatt 1–2', href: 'HOMA3-Uebung-KGU-Master.html' }
+        { label: 'Skript Kap. 1', href: 'HOMA3-Master.html#sec-hm3-k1-grad' },
+        { label: 'Übung Blatt 1–2', href: 'HOMA3-Uebung-KGU-Master.html#sec-huk-b1' },
+        { label: 'Kap. 1 Reçeteleri', href: '../strategies/index.html?course=homa3&topic=hm3-k1' }
       ],
       playlists: [
         { label: 'Senin 51’lik Liste (BUders)', url: PL.BUDERS_51, lang: 'TR' },
@@ -3908,8 +4281,9 @@ window.HM3_WATCHLIST_DATA = (function () {
       subtitle: 'Eğri İntegrali (1. & 2. Tür), 1. Hauptsatz, Konservatif Alanlar & Potansiyel',
       studyHubNote: 'RWTH sınavında Poincaré Lemması, Sterngebiet (yıldız bölge), Homotopi ve delikli düzlem (R²\\{0\} vs R³\\{0\}) ayrımı çok kritiktir — Study Hub Kap. 2 ve Blatt 3–4 ile pekiştir.',
       studyLinks: [
-        { label: 'Skript Kap. 2', href: 'HOMA3-Master.html' },
-        { label: 'Übung Blatt 3–4', href: 'HOMA3-Uebung-KGU-Master.html' }
+        { label: 'Skript Kap. 2', href: 'HOMA3-Master.html#sec-hm3-k2-kurve' },
+        { label: 'Übung Blatt 3–4', href: 'HOMA3-Uebung-KGU-Master.html#sec-huk-b3' },
+        { label: 'Kap. 2 Reçeteleri', href: '../strategies/index.html?course=homa3&topic=hm3-k2' }
       ],
       playlists: [
         { label: 'Senin 51’lik Liste (BUders)', url: PL.BUDERS_51, lang: 'TR' },
@@ -3955,10 +4329,13 @@ window.HM3_WATCHLIST_DATA = (function () {
       group: 'vektor',
       title: 'Kapitel 3 — Parameter- & Mehrfachintegrale',
       subtitle: 'Leibniz Kuralı, Majorantenkriterium, Çift & Üç Katlı İntegraller, Fubini & Normalbereich',
-      studyHubNote: 'Kap. 3.1–3.2 (Parameterintegrale & Majorantenkriterium) 51’lik listede hiç yoktur; aşağıdaki MathePeter + EN videolarla birlikte Study Hub Kap. 3 ve Blatt 2 / Blatt 5’i mutlaka çalış.',
+      studyHubNote: 'Kap. 3.1–3.2 (Parameterintegrale & Majorantenkriterium) 51’lik listede hiç yoktur; Blatt 2 & 5 (Gauß integrali, Leibniz) ile birlikte Blatt 6 (A21 Fubini sınırları, A22 Cavalieri, A23/B15 Normalbereich, B13 sıra değişimi, B14 Schwerpunkt) ve Blatt 7 (A25–A26, B16 3B hacim) çözümlerini mutlaka tamamla.',
       studyLinks: [
-        { label: 'Skript Kap. 3', href: 'HOMA3-Master.html' },
-        { label: 'Übung Blatt 2 & 5', href: 'HOMA3-Uebung-KGU-Master.html' }
+        { label: 'Skript Kap. 3', href: 'HOMA3-Master.html#sec-hm3-k3-mehrfach' },
+        { label: 'Blatt 5 (Param. & Gauß)', href: 'HOMA3-Uebung-KGU-Master.html#sec-huk-b5' },
+        { label: 'Blatt 6 (Fubini & 2B)', href: 'HOMA3-Uebung-KGU-Master.html#sec-huk-b6' },
+        { label: 'Blatt 7 (3B Normalbereich)', href: 'HOMA3-Uebung-KGU-Master.html#sec-huk-b7' },
+        { label: 'Kap. 3 Reçeteleri', href: '../strategies/index.html?course=homa3&topic=hm3-k3' }
       ],
       playlists: [
         { label: 'Senin 51’lik Liste (BUders)', url: PL.BUDERS_51, lang: 'TR' },
@@ -3979,20 +4356,20 @@ window.HM3_WATCHLIST_DATA = (function () {
         v('k3-08', 2, 'Feynman\'s Technique of Integration', 'blackpenredpen', 'EN', 'Feynman #1', 'https://www.youtube.com/watch?v=YO38MCdj-GM', 'Parametreye göre türev alma pratiği.'),
         v('k3-09', 2, 'Integral of sin(x)/x from 0 to inf by Feynman\'s Technique', 'blackpenredpen', 'EN', 'Feynman #2', 'https://www.youtube.com/watch?v=s1zhYD4x6mY', 'Genelleştirilmiş parametre integrali örneği.'),
         v('k3-10', 2, 'Sınırları Verilmiş Çift Katlı İntegralleri Hesaplama', 'BUders', 'TR', '51’lik Liste #24', 'https://www.youtube.com/watch?v=G2TqwCO_Q2U'),
-        v('k3-11', 2, 'Çift Katlı İntegralde İntegral Alma Sırasını Değiştirme', 'BUders', 'TR', '51’lik Liste #25', 'https://www.youtube.com/watch?v=t1zi6vFd0p8', 'Fubini ile sıra değiştirme (Bsp. 3.10 — ∫₀^{2π}∫₀^{2π} x cos(xy) dx dy örneğinde Fubini ile önce y\'ye göre integre etme — mantığı).'),
-        v('k3-12', 2, 'Çift Katlı İntegral Yardımıyla Alan Hesaplama', 'BUders', 'TR', '51’lik Liste #39', 'https://www.youtube.com/watch?v=6RHaY_OaE5c'),
+        v('k3-11', 2, 'Çift Katlı İntegralde İntegral Alma Sırasını Değiştirme', 'BUders', 'TR', '51’lik Liste #25', 'https://www.youtube.com/watch?v=t1zi6vFd0p8', 'Fubini ile sıra değiştirme: Skript Bsp. 3.10 ile Blatt 6 B13(a)–(b) (ln(y)·y^x ve x·e^(xy)) ve A23 iki yönlü Normalbereich kurulumunun doğrudan temeli.'),
+        v('k3-12', 2, 'Çift Katlı İntegral Yardımıyla Alan Hesaplama', 'BUders', 'TR', '51’lik Liste #39', 'https://www.youtube.com/watch?v=6RHaY_OaE5c', 'Blatt 6 B14 (parabol dilimi Schwerpunkt) ve B15 (kutupsalsız 4 parçalı halka) için ön ısınma.'),
         v('k3-13', 2, 'Sınırları Verilmiş Üç Katlı İntegralleri Hesaplama', 'BUders', 'TR', '51’lik Liste #44', 'https://www.youtube.com/watch?v=8aGTGtpqrmE'),
-        v('k3-14', 2, 'Üç Katlı İntegralde Sınır Belirleme', 'BUders', 'TR', '51’lik Liste #46', 'https://www.youtube.com/watch?v=NKprMVm1sRI', '3B Normalbereich kurma.'),
+        v('k3-14', 2, 'Üç Katlı İntegralde Sınır Belirleme', 'BUders', 'TR', '51’lik Liste #46', 'https://www.youtube.com/watch?v=NKprMVm1sRI', '3B Normalbereich kurma — Blatt 7 A25 (kesik koni & oktaeder), A26 (eğik silindir) ve B16 (çeyrek küre) ile birebir.'),
         v('k3-15', 2, 'PRÜFUNG Gebietsintegral mit zwei Variablen: Doppelintegral cos(x+y)', 'MathePeter', 'DE', 'Mehrdim. Int. #7', 'https://www.youtube.com/watch?v=bfL0kO6zcck'),
         // Seviye 3
         v('k3-16', 3, 'The Leibniz rule for integrals: The Derivation', 'Flammable Maths', 'EN', 'Tekil Video · 17 dk', 'https://www.youtube.com/watch?v=wkh1Y7R1sOw', 'Skript Satz 3.3 — Leibniz kuralı: d/dy ∫_{α(y)}^{β(y)} f(x,y) dx = ∫ ∂_y f dx + f(β(y),y)β′(y) − f(α(y),y)α′(y) — tam türetimi.'),
         v('k3-17', 3, 'The Dirichlet Integral is destroyed by Feynman\'s Trick', 'Trefor Bazett', 'EN', 'Tekil Video · 8 dk', 'https://www.youtube.com/watch?v=ZZccxuOpb4k'),
         v('k3-18', 3, 'The integral that breaks Feynman\'s trick', 'Michael Penn', 'EN', 'Tekil Video · 11 dk', 'https://www.youtube.com/watch?v=fOfNSxl_AUQ', 'Majorantenkriterium olmadan neden türev alınamaz? (Skript Bsp. 3.4 — Dirichlet integrali karşı-örneği: ∫₀^∞ (sin(tx)/t) dt = (π/2)sgn(x) (x=0\'da süreksiz)).'),
-        v('k3-19', 3, 'Multidimensional Integration 3 | Fubini\'s Theorem', 'Bright Side of Maths', 'EN', 'Multidim. Int. #3', 'https://www.youtube.com/watch?v=enVTN9kIuE4'),
-        v('k3-20', 3, 'Multidimensional Integration 4 | Fubini\'s Theorem in Action', 'Bright Side of Maths', 'EN', 'Multidim. Int. #4', 'https://www.youtube.com/watch?v=mUrJgqmTFds'),
+        v('k3-19', 3, 'Multidimensional Integration 3 | Fubini\'s Theorem', 'Bright Side of Maths', 'EN', 'Multidim. Int. #3', 'https://www.youtube.com/watch?v=enVTN9kIuE4', 'Fubini koşullarının ne zaman bozulduğunu Blatt 6 A21 ((2−xy)xy·e^(−xy) karşı-örneği: 0 ≠ 1) ile karşılaştır.'),
+        v('k3-20', 3, 'Multidimensional Integration 4 | Fubini\'s Theorem in Action', 'Bright Side of Maths', 'EN', 'Multidim. Int. #4', 'https://www.youtube.com/watch?v=mUrJgqmTFds', 'Cavalieri kesit yöntemi (Blatt 6 A22 koni & Blatt 7 B16 çeyrek küre) ile eşleştir.'),
         v('k3-21', 3, 'Multidimensional Integration 12 | Differentiation Under The Integral Sign', 'Bright Side of Maths', 'EN', 'Multidim. Int. #12', 'https://www.youtube.com/watch?v=wVHf7eZfUl0', 'Majorantenkriterium teorik ispatı.'),
         v('k3-22', 3, 'Gaußsches Fehlerintegral: Integral e^(-t²/2) von -∞ bis +∞', 'MathePeter', 'DE', 'Mehrdim. Int. #6', 'https://www.youtube.com/watch?v=Ge5IWPttZ08', 'Übungsblatt 5 Gauß integrali ile birebir.'),
-        v('k3-23', 3, 'KLAUSUR Doppelintegral lösen: x·e^(x·y) über [0,a]×[0,b]', 'MathePeter', 'DE', 'Mehrdim. Int. #8', 'https://www.youtube.com/watch?v=FhEGl5JrgsM'),
+        v('k3-23', 3, 'KLAUSUR Doppelintegral lösen: x·e^(x·y) über [0,a]×[0,b]', 'MathePeter', 'DE', 'Mehrdim. Int. #8', 'https://www.youtube.com/watch?v=FhEGl5JrgsM', 'Blatt 6 B13(b) KGÜ görevi ile birebir aynı integral (a=b=1 → e−2)! Önce y’ye göre integre et.'),
         v('k3-24', 3, 'Volumenintegral Grenzen bestimmen + Polarkoordinaten', 'MathePeter', 'DE', 'Mehrdim. Int. #9', 'https://www.youtube.com/watch?v=lHmjB1rt5I0'),
         v('k3-25', 3, 'Zylinder durchstößt Kugel — Volumen berechnen', 'MathePeter', 'DE', 'Mehrdim. Int. #10', 'https://www.youtube.com/watch?v=5DkgebXzF-M', 'Skript Bsp. 3.22 — iki birim silindirin 1. oktanttaki kesişimi (0≤x≤1, 0≤y,z≤√(1−x²)) üzerinde 3B integral — tarzı 3B kesişim hacmi.')
       ]
@@ -4004,9 +4381,12 @@ window.HM3_WATCHLIST_DATA = (function () {
       group: 'vektor',
       title: 'Kapitel 4 — Düzlemde İntegral Teoremleri',
       subtitle: '2B Stokes / Green Teoremi, 2B Gauß Diverjans Teoremi & Planimeter Alan Formülü',
-      studyHubNote: 'Pozitif sınır yönelimi (sol el kuralı), halka bölgede iç sınırın CW dönüşü ve F⊥ = (-F₂, F₁) köprüsünü Study Hub Kap. 4’ten mutlaka kontrol et.',
+      studyHubNote: 'Pozitif sınır yönelimi (sol el kuralı), çok delikli bölgede iç sınırların CW dönüşü ve F⊥ = (−F₂, F₁) köprüsünü Study Hub Kap. 4 ile birlikte Blatt 6 A24 (üçgende 2B Stokes = 2) ve Blatt 7 B17 (iki delikli diskte alan = 17π/2) çözümlerinden pekiştir.',
       studyLinks: [
-        { label: 'Skript Kap. 4', href: 'HOMA3-Master.html' }
+        { label: 'Skript Kap. 4', href: 'HOMA3-Master.html#sec-hm3-k4-stokes' },
+        { label: 'Blatt 6 · A24 (2B Stokes)', href: 'HOMA3-Uebung-KGU-Master.html#sec-huk-b6/auf-a24' },
+        { label: 'Blatt 7 · B17 (2 Delikli Yönelim)', href: 'HOMA3-Uebung-KGU-Master.html#sec-huk-b7/auf-b17' },
+        { label: 'Kap. 4 Reçeteleri', href: '../strategies/index.html?course=homa3&topic=hm3-k4' }
       ],
       playlists: [
         { label: 'Senin 51’lik Liste (BUders)', url: PL.BUDERS_51, lang: 'TR' },
@@ -4015,10 +4395,10 @@ window.HM3_WATCHLIST_DATA = (function () {
       ],
       videos: [
         // Seviye 1
-        v('k4-01', 1, 'Green Teoremi (Green\'s Theorem)', 'BUders', 'TR', '51’lik Liste #8', 'https://www.youtube.com/watch?v=lGgv2TJAv5A', 'RWTH Skript’te Satz 4.3 (2B Stokes).'),
+        v('k4-01', 1, 'Green Teoremi (Green\'s Theorem)', 'BUders', 'TR', '51’lik Liste #8', 'https://www.youtube.com/watch?v=lGgv2TJAv5A', 'RWTH Skript’te Satz 4.3 (2B Stokes) — Blatt 6 A24 üçgeninde doğrudan sınır + alan karşılaştırmasını çöz.'),
         v('k4-02', 1, 'Integralsatz von Green Einfach erklärt | Herleitung + Beispiel', 'MathePeter', 'DE', 'Integralsätze #6', 'https://www.youtube.com/watch?v=krzWPY9cy7o'),
         // Seviye 2
-        v('k4-03', 2, 'Green Teoremi ile Alan Hesaplama (Area with Green\'s Theorem)', 'BUders', 'TR', '51’lik Liste #9', 'https://www.youtube.com/watch?v=31Ka3z1qR00', 'Skript Bsp. 4.8 — Planimeter alan formülü: |D| = ½∮_{∂D}(x dy − y dx) = ∮ x dy = −∮ y dx — Planimeter alan formülü (1/2 çarpanına dikkat!).'),
+        v('k4-03', 2, 'Green Teoremi ile Alan Hesaplama (Area with Green\'s Theorem)', 'BUders', 'TR', '51’lik Liste #9', 'https://www.youtube.com/watch?v=31Ka3z1qR00', 'Skript Bsp. 4.8 Planimeter formülü ½∮(x dy − y dx) ve Blatt 7 B17 (iki delikli diskte dış CCW +9π, iç delikler CW −π/4−π/4 = 17π/2) ile birebir.'),
         v('k4-04', 2, 'Curl, Circulation, and Green\'s Theorem', 'Trefor Bazett', 'EN', 'Vector Calc #18', 'https://www.youtube.com/watch?v=JB99RbQAilI'),
         v('k4-05', 2, 'Divergence, Flux, and Green\'s Theorem (2D Gauß)', 'Trefor Bazett', 'EN', 'Vector Calc #19', 'https://www.youtube.com/watch?v=GsjJs71SBec', 'Skript Satz 4.7 (2B Gauß / Diverjans).'),
         // Seviye 3
@@ -4134,7 +4514,8 @@ window.HM3_WATCHLIST_DATA = (function () {
       subtitle: 'Noktasal vs. Düzgün Yakınsaklık, Limit–Türev/İntegral Değişimi, Weierstraß M-Test & L²',
       studyHubNote: 'Banach uzayı (C⁰, ‖·‖_sup), Cauchy-Hadamard yakınsaklık yarıçapı sınır noktaları (|z−z₀| = R) ve L² yarı-norm tuzağı için videoların hemen ardından Study Hub Kap. 7’ye geç.',
       studyLinks: [
-        { label: 'Skript Kap. 7', href: 'HOMA3-Master.html' }
+        { label: 'Skript Kap. 7', href: 'HOMA3-Master.html#sec-hm3-k7-konv' },
+        { label: 'Kap. 7 Reçeteleri', href: '../strategies/index.html?course=homa3&topic=hm3-k7' }
       ],
       playlists: [
         { label: 'BUders — Noktasal & Düzgün Yakınsaklık (26)', url: PL.BUDERS_UNIFORM, lang: 'TR' },
@@ -4184,9 +4565,13 @@ window.HM3_WATCHLIST_DATA = (function () {
       group: 'analiz',
       title: 'Kapitel 8 — Fourierreihen',
       subtitle: 'Reel & Kompleks Fourier Serileri, Tek/Çift Simetri, Parseval, Dirichlet Çekirdeği & Yakınsaklık',
-      studyHubNote: 'RWTH Skript’te a₀/2 normalizasyonu, b_k = -2·Im(c_k) işareti, Dirichlet çekirdeği D_N(x) ve f(0) = f(2π) düzgün yakınsaklık koşulunu Study Hub Kap. 8’den mutlaka kontrol et.',
+      studyHubNote: 'RWTH Skript’te a₀/2 normalizasyonu, b_k = −2·Im(c_k) işareti, Dirichlet çekirdeği D_N(t) (Blatt 7 B18), tek/çift simetri & |sin x| (Blatt 7 A27–A28) ve Blatt 8’deki ileri teknikleri (A29 x·sin x, A30 Faltung χ∗χ, A31 2L-periyot e^t, A32/B19 yarım dalga & testere, B20 parçalı C¹ türev, B21 Gibbs ~%8,95 aşım) mutlaka birlikte çalış.',
       studyLinks: [
-        { label: 'Skript Kap. 8', href: 'HOMA3-Master.html' }
+        { label: 'Skript Kap. 8', href: 'HOMA3-Master.html#sec-hm3-k8-poly' },
+        { label: 'Blatt 7 (A27–28 & B18)', href: 'HOMA3-Uebung-KGU-Master.html#sec-huk-b7/auf-a27' },
+        { label: 'Blatt 8 (Faltung & Gibbs)', href: 'HOMA3-Uebung-KGU-Master.html#sec-huk-b8' },
+        { label: 'Lab 4: Fourier & Gibbs', href: 'HOMA3-Uebung-KGU-Master.html#sec-huk-labs-quiz/lab-huk-fourier-gibbs' },
+        { label: 'Kap. 8 Reçeteleri', href: '../strategies/index.html?course=homa3&topic=hm3-k8' }
       ],
       playlists: [
         { label: 'Trefor Bazett — Fourier Series (5)', url: PL.TREFOR_FS, lang: 'EN' },
@@ -4197,14 +4582,14 @@ window.HM3_WATCHLIST_DATA = (function () {
         v('k8-01', 1, 'But what is a Fourier series? From heat flow to drawing with circles', '3Blue1Brown', 'EN', 'Sezgi · 24 dk', 'https://www.youtube.com/watch?v=r6sGWTCMz2k', 'Fourier fikrini bir daha unutmayacağın şekilde görselleştirir.'),
         v('k8-02', 1, 'Intro to FOURIER SERIES: The Big Idea', 'Trefor Bazett', 'EN', 'Fourier #1', 'https://www.youtube.com/watch?v=wmCIrpLBFds'),
         v('k8-03', 1, 'How to Compute a FOURIER SERIES // Formulas & Full Example', 'Trefor Bazett', 'EN', 'Fourier #2', 'https://www.youtube.com/watch?v=ijQaTAT3kOg'),
-        v('k8-04', 1, 'Computing the Fourier Series of EVEN or ODD Functions', 'Trefor Bazett', 'EN', 'Fourier #3', 'https://www.youtube.com/watch?v=Gs14OvCSxF4'),
-        v('k8-05', 1, 'The beautiful geometric view of FOURIER SERIES // Linear Algebra Perspective', 'Trefor Bazett', 'EN', 'Fourier #4', 'https://www.youtube.com/watch?v=1Ez1tn1mei8', 'L² ortonormal taban (ONS) sezgisi.'),
+        v('k8-04', 1, 'Computing the Fourier Series of EVEN or ODD Functions', 'Trefor Bazett', 'EN', 'Fourier #3', 'https://www.youtube.com/watch?v=Gs14OvCSxF4', 'Blatt 7 A27 (periyot kaydırma + tek/çift simetri) ve A28 (|sin x| çift → b_k=0) görevlerinin doğrudan temeli.'),
+        v('k8-05', 1, 'The beautiful geometric view of FOURIER SERIES // Linear Algebra Perspective', 'Trefor Bazett', 'EN', 'Fourier #4', 'https://www.youtube.com/watch?v=1Ez1tn1mei8', 'L² ortonormal taban (ONS) sezgisi — Blatt 7 B18 (T_N(T_N f) = T_N f dik izdüşüm) ve A28(b) ||T_N − T_M||₂² ile bağla.'),
         v('k8-06', 1, 'Parseval\'s Identity, Fourier Series, and Solving the Classic Pi Formula', 'Trefor Bazett', 'EN', 'Fourier #5', 'https://www.youtube.com/watch?v=WPeU34jndSw'),
         v('k8-07', 1, 'Fourier Serileri Kavramı Nedir?', 'BUders', 'TR', 'Fourier #1', 'https://www.youtube.com/watch?v=h5DUvcbdgzA'),
         v('k8-08', 1, 'Çift ve Tek Fonksiyon Nedir?', 'BUders', 'TR', 'Fourier #2', 'https://www.youtube.com/watch?v=N-D_XBdTs7w'),
         v('k8-09', 1, 'Çift ve Tek Fonksiyonlara Ait İntegral Kuralları', 'BUders', 'TR', 'Fourier #3', 'https://www.youtube.com/watch?v=UsdhiRe5A7c'),
         v('k8-10', 1, 'Fourier Serilerini Bulma Formülleri', 'BUders', 'TR', 'Fourier #4', 'https://www.youtube.com/watch?v=rFXlFkV5q80'),
-        v('k8-11', 1, 'Kompleks Fourier Serileri (Complex Fourier Series)', 'BUders', 'TR', 'Fourier #22', 'https://www.youtube.com/watch?v=Q0B00MUs8n8', 'RWTH’de c_k formu çok sık istenir.'),
+        v('k8-11', 1, 'Kompleks Fourier Serileri (Complex Fourier Series)', 'BUders', 'TR', 'Fourier #22', 'https://www.youtube.com/watch?v=Q0B00MUs8n8', 'RWTH’de c_k formu çok sık istenir — Blatt 8 A30 (Faltung), A31 (2L-periyot e^t), A32 (yarım dalga), B19 (yarım testere) ve B20 (öteleme/türev) c_k ile çözülür.'),
         // Seviye 2
         v('k8-12', 2, 'Fourier Serilerini Bulma Örnek Soru-1', 'BUders', 'TR', 'Fourier #5', 'https://www.youtube.com/watch?v=7GjJOpczf7I'),
         v('k8-13', 2, 'Fourier Serilerini Bulma Örnek Soru-2', 'BUders', 'TR', 'Fourier #6', 'https://www.youtube.com/watch?v=kwIQHPwKoSw'),
@@ -4218,11 +4603,11 @@ window.HM3_WATCHLIST_DATA = (function () {
         v('k8-21', 2, 'Kompleks Fourier Serileri Örnek Soru-1', 'BUders', 'TR', 'Fourier #23', 'https://www.youtube.com/watch?v=DTSax2RM47Y'),
         v('k8-22', 2, 'Kompleks Fourier Serileri Örnek Soru-2', 'BUders', 'TR', 'Fourier #24', 'https://www.youtube.com/watch?v=AfjEglNV43M'),
         // Seviye 3
-        v('k8-23', 3, 'Fourier Serilerinin Yakınsaklığı (Convergence of Fourier Series)', 'BUders', 'TR', 'Fourier #18', 'https://www.youtube.com/watch?v=RBdgdiQp45M', 'Sıçrama noktalarında (f(x⁺)+f(x⁻))/2 ortalaması.'),
+        v('k8-23', 3, 'Fourier Serilerinin Yakınsaklığı (Convergence of Fourier Series)', 'BUders', 'TR', 'Fourier #18', 'https://www.youtube.com/watch?v=RBdgdiQp45M', 'Sıçrama noktalarında (f(x⁺)+f(x⁻))/2 ortalaması — Blatt 8 A29(c) (T_N(0) = −1/N − 1/(N+1) → 0) ve B21 (Gibbs ~%8,95 aşım kanıtı) ile pekiştir.'),
         v('k8-24', 3, 'Fourier Serilerinin Yakınsaklığı Örnek Soru-1', 'BUders', 'TR', 'Fourier #19', 'https://www.youtube.com/watch?v=OQ9-XpFwd9g'),
         v('k8-25', 3, 'Fourier Serilerinin Yakınsaklığı Örnek Soru-2', 'BUders', 'TR', 'Fourier #20', 'https://www.youtube.com/watch?v=40lvFawtAmE'),
         v('k8-26', 3, 'Fourier Serilerinin Grafiğini Çizme', 'BUders', 'TR', 'Fourier #21', 'https://www.youtube.com/watch?v=YG002LBHSkw'),
-        v('k8-27', 3, 'Parseval Teoremi (Parseval\'s Theorem)', 'BUders', 'TR', 'Fourier #25', 'https://www.youtube.com/watch?v=Obpo9jwHmfA', 'Seri toplamı hesaplamalarının anahtarı.'),
+        v('k8-27', 3, 'Parseval Teoremi (Parseval\'s Theorem)', 'BUders', 'TR', 'Fourier #25', 'https://www.youtube.com/watch?v=Obpo9jwHmfA', 'Seri toplamı hesaplamalarının ve Blatt 7 A28(b) ||T_N f − T_M f||₂² = ½∑a_k² L² hata analizinin anahtarı.'),
         v('k8-28', 3, 'Parseval Teoremi Örnek Soru-1', 'BUders', 'TR', 'Fourier #26', 'https://www.youtube.com/watch?v=MgE1Eym_3bo'),
         v('k8-29', 3, 'Parseval Teoremi Örnek Soru-2', 'BUders', 'TR', 'Fourier #27', 'https://www.youtube.com/watch?v=kBCZHfILVp8'),
         v('k8-30', 3, 'Fourier-Analysis in 100 Minuten (Komplett-Überblick)', 'Prof. Weitz', 'DE', 'Tekil Ders · 100 dk', 'https://www.youtube.com/watch?v=zXd743X6I0w', 'Alman profesörden bütün teoriyi tek parça oturtma.'),
@@ -4236,9 +4621,12 @@ window.HM3_WATCHLIST_DATA = (function () {
       group: 'analiz',
       title: 'Kapitel 9 — Stochastik',
       subtitle: 'Kombinatorik (4 Urnenmodell), Bayes, Dağılımlar, Beklenen Değer, Varyans, Tschebyschew & 2B Normal',
-      studyHubNote: 'MathePeter’ın Stochastik listesi dağılımlarda (#55) biter; Kap. 9.4–9.5 (E(X), Var, Cov, Tschebyschew, 2B Normal) için Seviye 3’teki Harvard Stat 110 derslerini ve Study Hub Kap. 9’u kullan.',
+      studyHubNote: 'MathePeter’ın Stochastik listesi dağılımlarda (#55) biter; Kap. 9.1–9.2 temellerini hemen Blatt 9 (A33 Borel–Cantelli, A34 zincir kuralı, A35 Pólya Urne, A36 Radarkontrolle, B22 keskin sınırlar & minimal |Ω|=4, B23 2 vs 4 motor, B24 Diabetes, ★ Ziegenproblem) + Lab 5 ile pekiştir; Kap. 9.4–9.5 için Harvard Stat 110 + Study Hub Kap. 9’a geç.',
       studyLinks: [
-        { label: 'Skript Kap. 9', href: 'HOMA3-Master.html' }
+        { label: 'Skript Kap. 9', href: 'HOMA3-Master.html#sec-hm3-k9-grund' },
+        { label: 'Blatt 9 (8 Görev + ★ Monty Hall)', href: 'HOMA3-Uebung-KGU-Master.html#sec-huk-b9' },
+        { label: 'Lab 5: Motor, Monty Hall & Pólya', href: 'HOMA3-Uebung-KGU-Master.html#sec-huk-labs-quiz/lab-huk-stochastik' },
+        { label: 'Kap. 9 Reçeteleri', href: '../strategies/index.html?course=homa3&topic=hm3-k9' }
       ],
       playlists: [
         { label: 'MathePeter — Stochastik (60)', url: PL.MP_STOCH, lang: 'DE' },
@@ -4251,10 +4639,10 @@ window.HM3_WATCHLIST_DATA = (function () {
         v('k9-03', 1, 'Übersicht Kombinatorik: Variation, Kombination, Permutation', 'MathePeter', 'DE', 'Stochastik #2', 'https://www.youtube.com/watch?v=ihUUxabyGJo'),
         v('k9-04', 1, 'KOMBINATORIK: n und k richtig bestimmen', 'MathePeter', 'DE', 'Stochastik #3', 'https://www.youtube.com/watch?v=ogGMMAR5f4I'),
         v('k9-05', 1, 'Laplace Wahrscheinlichkeit SUPER EINFACH!', 'MathePeter', 'DE', 'Stochastik #44', 'https://www.youtube.com/watch?v=464CtKy1XhQ'),
-        v('k9-06', 1, 'Stochastische Unabhängigkeit (mit / ohne Zurücklegen)', 'MathePeter', 'DE', 'Stochastik #46', 'https://www.youtube.com/watch?v=TmJXfgqVZ74'),
-        v('k9-07', 1, 'Bedingte Wahrscheinlichkeit | Venn- & Baumdiagramm', 'MathePeter', 'DE', 'Stochastik #47', 'https://www.youtube.com/watch?v=sgd6lVrG7Wk'),
-        v('k9-08', 1, 'Satz der totalen Wahrscheinlichkeit (GTW)', 'MathePeter', 'DE', 'Stochastik #48', 'https://www.youtube.com/watch?v=gyYarap5pUw', 'Skript Satz 9.14: Toplam Olasılık P(B)=∑P(B|Aᵢ)P(Aᵢ) & Bayes Formülü P(Aₖ|B)=P(B|Aₖ)P(Aₖ)/P(B).'),
-        v('k9-09', 1, 'Satz von Bayes | Herleitung + Beispiel', 'MathePeter', 'DE', 'Stochastik #49', 'https://www.youtube.com/watch?v=m24LhKjJoYk'),
+        v('k9-06', 1, 'Stochastische Unabhängigkeit (mit / ohne Zurücklegen)', 'MathePeter', 'DE', 'Stochastik #46', 'https://www.youtube.com/watch?v=TmJXfgqVZ74', 'Blatt 9 A34(b) ortak bağımsızlık (ikili bağımsızlık yetmez!) ve B23 (2 vs 4 bağımsız motor: θ < 1/3) ile bağla.'),
+        v('k9-07', 1, 'Bedingte Wahrscheinlichkeit | Venn- & Baumdiagramm', 'MathePeter', 'DE', 'Stochastik #47', 'https://www.youtube.com/watch?v=sgd6lVrG7Wk', 'Blatt 9 B22 (4 Venn atomu → minimal |Ω|=4) ve A35 (Pólya Urne: P(R_n) = r/(r+b)) çözümlerinin temeli.'),
+        v('k9-08', 1, 'Satz der totalen Wahrscheinlichkeit (GTW)', 'MathePeter', 'DE', 'Stochastik #48', 'https://www.youtube.com/watch?v=gyYarap5pUw', 'Skript Satz 9.14 — Blatt 9 A36 (Radarkontrolle: P(Z)=0,12) ve B24 (Diabetes: P(D)=0,026) ile birebir.'),
+        v('k9-09', 1, 'Satz von Bayes | Herleitung + Beispiel', 'MathePeter', 'DE', 'Stochastik #49', 'https://www.youtube.com/watch?v=m24LhKjJoYk', 'Blatt 9 A36 P(R|Z)=0,25, B24 P(M|D)=10/13 ve ★ Ziegenproblem P(A₃|M₂)=1/(1+q) Bayes uygulamaları.'),
         // Seviye 2
         v('k9-10', 2, 'Variation ohne Wiederholung — Übersicht + Beispiele', 'MathePeter', 'DE', 'Stochastik #15', 'https://www.youtube.com/watch?v=Lp9Ah2SYCMg', 'Urnenmodell (i)/(ii).'),
         v('k9-11', 2, 'Kombination mit Wiederholung — Reihenfolge egal (Gummibärchen)', 'MathePeter', 'DE', 'Stochastik #22', 'https://www.youtube.com/watch?v=zAwgMk3yPZg', 'Urnenmodell (iv): C(n+k-1, k) tuzağı!'),
@@ -4285,11 +4673,11 @@ window.HM3_WATCHLIST_DATA = (function () {
       group: 'final',
       title: 'Final — RWTH HÖMA 3 Altklausur Kampı',
       subtitle: 'Tüm Bölümler Bittikten Sonra Gerçek RWTH Aachen Sınav Soruları & Genel Tekrar',
-      studyHubNote: 'Bu videoları çözerken kağıt-kalemle ve hesap makinesiz çalış; ardından Study Hub’daki 35 soruluk zamanlı Klausur simülatörünü çöz.',
+      studyHubNote: 'Bu videoları çözerken kağıt-kalemle ve hesap makinesiz çalış; ardından Study Hub’daki 35 soruluk Skript Klausur simülatörünü, 65 görevlik Übung & KGÜ (Blatt 1–9 + Teil 1) portalını (5 canlı SVG Lab + 36 soruluk quiz) ve 19 Soru Reçetesini tamamla.',
       studyLinks: [
-        { label: '35 Soruluk Simülatör (Skript)', href: 'HOMA3-Master.html' },
-        { label: 'Übung & KGÜ 36 Görev', href: 'HOMA3-Uebung-KGU-Master.html' },
-        { label: '16 Soru Reçetesi', href: '../strategies/index.html?course=homa3' }
+        { label: '35 Soruluk Simülatör (Skript)', href: 'HOMA3-Master.html#sec-hm3-quiz' },
+        { label: 'Übung & KGÜ 65 Görev (Blatt 1–9)', href: 'HOMA3-Uebung-KGU-Master.html' },
+        { label: '19 Soru Reçetesi', href: '../strategies/index.html?course=homa3' }
       ],
       playlists: [
         { label: 'UniCourse — RWTH HÖMA 3 (21)', url: PL.UNICOURSE_HM3, lang: 'DE' },
@@ -4389,7 +4777,16 @@ window.HM3_WATCHLIST_DATA = (function () {
   const savedDone = safeJsonParse(safeGet(STORAGE_DONE, '[]'), []);
   const watchedSet = new Set(Array.isArray(savedDone) ? savedDone : []);
 
-  let activeView = safeGet(STORAGE_ACTIVE, 'overview');
+  function resolveViewFromHash() {
+    const raw = decodeURIComponent((window.location.hash || '').replace(/^#/, '')).split('/')[0].trim();
+    if (!raw) return null;
+    if (raw === 'overview') return 'overview';
+    if (DATA.CHAPTERS.some((c) => c.id === raw)) return raw;
+    return null;
+  }
+
+  const hashInit = resolveViewFromHash();
+  let activeView = hashInit || safeGet(STORAGE_ACTIVE, 'overview');
   if (activeView !== 'overview' && !DATA.CHAPTERS.some((c) => c.id === activeView)) {
     activeView = 'overview';
   }
@@ -4568,7 +4965,7 @@ window.HM3_WATCHLIST_DATA = (function () {
           <div class="iz-next-info">
             <div class="iz-next-eyebrow" style="color:var(--accent-green)">Tebrikler · %100 Tamamlandı</div>
             <div class="iz-next-title">Tüm HÖMA 3 İzlenecekler listesini bitirdin!</div>
-            <div class="iz-next-meta">Artık Study Hub’daki 35 soruluk zamanlı simülatör ve Übung/KGÜ ile son tekrarını yapabilirsin.</div>
+            <div class="iz-next-meta">Artık Study Hub’daki 35 soruluk zamanlı Skript simülatörü, 65 görevlik Übung &amp; KGÜ (Blatt 1–9 + 5 SVG Lab + 36 soruluk quiz) ve 19 Soru Reçetesi ile son tekrarını yapabilirsin.</div>
           </div>
           <div class="iz-next-actions">
             <a class="iz-btn primary" href="../index.html">Skript &amp; Simülatör →</a>
@@ -4862,11 +5259,20 @@ window.HM3_WATCHLIST_DATA = (function () {
     }
   }
 
-  function navigateTo(viewId) {
+  function navigateTo(viewId, fromHash) {
     activeView = viewId;
     filterState.tier = 'all';
     filterState.lang = 'all';
     safeSet(STORAGE_ACTIVE, activeView);
+
+    if (!fromHash) {
+      try {
+        const nextHash = activeView === 'overview' ? '' : '#' + activeView;
+        if (window.location.hash !== nextHash) {
+          window.history.replaceState(null, '', nextHash || window.location.pathname + window.location.search);
+        }
+      } catch (e) {}
+    }
 
     const navSearch = document.getElementById('navSearch');
     if (navSearch && navSearch.value) {
@@ -5065,6 +5471,13 @@ window.HM3_WATCHLIST_DATA = (function () {
     });
   }
 
+  window.addEventListener('hashchange', () => {
+    const target = resolveViewFromHash();
+    if (target && target !== activeView) {
+      navigateTo(target, true);
+    }
+  });
+
   initChrome();
   renderAll(false);
 })();
@@ -5200,9 +5613,21 @@ window.__RWTH_HUB_ROOT = '../';
      2. COMPLETE PLANNER V3 SEEDER & SAFE FOCUS LOGGING (Fixes B1)
      -------------------------------------------------------------------------- */
   var JS_DAY_TO_TR = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+  var PLANNER_SCHEMA_REV = 6;
+
+  var PRAKTIKUM_INFO_EXAM_V5 = {
+    id: 'ex_praktikum_info',
+    ders: 'Praktikum Informatik',
+    kategori: 'Alttan Ders',
+    tur: 'Praktikum',
+    tarih: '2027-01-12',
+    not: '',
+    durum: 'Devam Ediyor'
+  };
 
   var DEFAULT_EXAMS_V3 = [
     { id: 'ex_1', ders: 'ET 1 — LSK 1', kategori: 'Alttan Ders', tur: 'LSK (Bonus Quiz)', tarih: '2026-11-25', not: 'Bugün! Bonus puan quiz', durum: 'Hazır' },
+    Object.assign({}, PRAKTIKUM_INFO_EXAM_V5),
     { id: 'ex_2', ders: 'ET 1 — LSK 2', kategori: 'Alttan Ders', tur: 'LSK (Bonus Quiz)', tarih: '2027-01-13', not: "ET 3 LSK'dan 1 gün önce — önceden hazır ol", durum: 'Devam Ediyor' },
     { id: 'ex_3', ders: 'ET 3 — LSK 1', kategori: 'Dönem Dersi', tur: 'LSK (Bonus Quiz)', tarih: '2027-01-14', not: 'ET 1 LSK 2 ile art arda günler', durum: 'Başlanmadı' },
     { id: 'ex_4', ders: 'ET 1 — LSK 3', kategori: 'Alttan Ders', tur: 'LSK (Bonus Quiz)', tarih: '2027-02-03', not: 'Final öncesi son bonus puan fırsatı', durum: 'Başlanmadı' },
@@ -5279,7 +5704,9 @@ window.__RWTH_HUB_ROOT = '../';
       var notStr = '';
       if (dayExams.length) {
         var hasKlausur = dayExams.some(function (x) { return String(x.tur || '').indexOf('Klausur') !== -1; });
-        gunTuru = hasKlausur ? 'Klausur Günü' : 'LSK Günü';
+        var hasLsk = dayExams.some(function (x) { return String(x.tur || '').indexOf('LSK') !== -1; });
+        if (hasKlausur) gunTuru = 'Klausur Günü';
+        else if (hasLsk) gunTuru = 'LSK Günü';
         var exNames = dayExams.map(function (x) { return x.ders; }).join(' + ');
         focus = exNames + ' + ' + focus;
         notStr = dayExams[0].not || '';
@@ -5297,11 +5724,55 @@ window.__RWTH_HUB_ROOT = '../';
     return logs;
   }
 
+  function hasPraktikumInfoExam(exams) {
+    return Array.isArray(exams) && exams.some(function (ex) {
+      if (!ex) return false;
+      if (ex.id === PRAKTIKUM_INFO_EXAM_V5.id) return true;
+      var norm = normTrAscii(ex.ders);
+      return norm.indexOf('praktik') !== -1 && norm.indexOf('info') !== -1;
+    });
+  }
+
+  function migratePlannerStateIfNeeded(parsed, persistIfChanged) {
+    if (!parsed || typeof parsed !== 'object') return false;
+    var prevRev = Number(parsed.meta && parsed.meta.schemaRevision) || 0;
+    if (prevRev >= PLANNER_SCHEMA_REV) return false;
+    if (Array.isArray(parsed.exams) && parsed.exams.length) {
+      var existingPrak = parsed.exams.find(function (ex) {
+        if (!ex) return false;
+        if (ex.id === PRAKTIKUM_INFO_EXAM_V5.id) return true;
+        var norm = normTrAscii(ex.ders);
+        return norm.indexOf('praktik') !== -1 && norm.indexOf('info') !== -1;
+      });
+      if (existingPrak) {
+        if (existingPrak.tarih === '2027-01-25') {
+          existingPrak.tarih = PRAKTIKUM_INFO_EXAM_V5.tarih;
+        }
+      } else if (prevRev < 5) {
+        parsed.exams.push(Object.assign({}, PRAKTIKUM_INFO_EXAM_V5));
+      }
+      parsed.exams.sort(function (a, b) {
+        return String((a && a.tarih) || '').localeCompare(String((b && b.tarih) || ''));
+      });
+    }
+    var minSavedMs = Date.parse('2026-12-01T12:00:01.000Z');
+    var curSavedMs = Date.parse((parsed.meta && parsed.meta.savedAt) || 0) || 0;
+    parsed.meta = Object.assign({}, parsed.meta, {
+      version: 3,
+      schemaRevision: PLANNER_SCHEMA_REV,
+      savedAt: curSavedMs >= minSavedMs ? parsed.meta.savedAt : new Date().toISOString()
+    });
+    if (persistIfChanged) {
+      safeSet(PLAN_KEY, JSON.stringify(parsed));
+    }
+    return true;
+  }
+
   function createCompleteDefaultPlannerState() {
     var exams = DEFAULT_EXAMS_V3.map(function (e) { return Object.assign({}, e); });
     var blocks = DEFAULT_WEEKLY_BLOCKS_V3.map(function (b) { return Object.assign({}, b); });
     return {
-      meta: { version: 3, schemaRevision: 4, savedAt: new Date().toISOString() },
+      meta: { version: 3, schemaRevision: PLANNER_SCHEMA_REV, savedAt: new Date().toISOString() },
       theme: safeGet(THEME_KEY, 'light') === 'dark' ? 'dark' : 'light',
       exams: exams,
       weeklyBlocks: blocks,
@@ -5336,6 +5807,7 @@ window.__RWTH_HUB_ROOT = '../';
           parsed.dailyLogs.sort(function (a, b) { return String(a.tarih || '').localeCompare(String(b.tarih || '')); });
         }
         if (!Array.isArray(parsed.timerSessions)) parsed.timerSessions = [];
+        migratePlannerStateIfNeeded(parsed, true);
         return parsed;
       }
     }
@@ -5371,7 +5843,7 @@ window.__RWTH_HUB_ROOT = '../';
       hours: hoursToAdd
     });
     if (planner.timerSessions.length > 30) planner.timerSessions.length = 30;
-    planner.meta = Object.assign({}, planner.meta, { version: 3, schemaRevision: 4, savedAt: new Date().toISOString() });
+    planner.meta = Object.assign({}, planner.meta, { version: 3, schemaRevision: PLANNER_SCHEMA_REV, savedAt: new Date().toISOString() });
     safeSet(PLAN_KEY, JSON.stringify(planner));
     return planner;
   }
@@ -5384,12 +5856,12 @@ window.__RWTH_HUB_ROOT = '../';
     var st = document.createElement('style');
     st.id = 'rwth-hub-tools-style';
     st.textContent =
-      '.rwth-ht-toast-wrap{position:fixed;right:20px;bottom:76px;z-index:9990;display:flex;flex-direction:column;gap:8px;max-width:340px;pointer-events:none;font-family:var(--font-sans,system-ui,-apple-system,sans-serif)}' +
+      '.rwth-ht-toast-wrap{position:fixed;right:20px;bottom:max(76px,calc(env(safe-area-inset-bottom) + 64px));z-index:9990;display:flex;flex-direction:column;gap:8px;max-width:340px;pointer-events:none;font-family:var(--font-sans,system-ui,-apple-system,sans-serif)}' +
       '.rwth-ht-toast{pointer-events:auto;background:var(--surface,#FFFFFF);color:var(--text,#0F172A);border:1px solid var(--border-strong,#CBD5E1);border-left:3.5px solid var(--rwth-blue,#00549F);border-radius:10px;padding:10px 14px;font-size:12.6px;font-weight:600;box-shadow:0 10px 28px rgba(15,23,42,.18);animation:rwthHtIn .18s ease}' +
       '.rwth-ht-toast.is-ok{border-left-color:#15803D}.rwth-ht-toast.is-warn{border-left-color:#D97706}.rwth-ht-toast.is-err{border-left-color:#DC2626}' +
       '@keyframes rwthHtIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}' +
       /* Floating Cross-Portal Focus Pill (bottom-left, never overlaps bottom-right PWA gear) */
-      '.rwth-focus-pill{position:fixed;left:18px;bottom:18px;z-index:94;display:inline-flex;align-items:center;gap:8px;padding:7px 10px 7px 12px;border-radius:999px;background:var(--surface,#FFFFFF);color:var(--text,#0F172A);border:1px solid var(--border-strong,#CBD5E1);box-shadow:0 8px 24px rgba(15,23,42,.16);font-family:var(--font-sans,system-ui,-apple-system,sans-serif);font-size:12px;font-weight:600}' +
+      '.rwth-focus-pill{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:94;display:inline-flex;align-items:center;gap:8px;padding:7px 10px 7px 12px;border-radius:999px;background:var(--surface,#FFFFFF);color:var(--text,#0F172A);border:1px solid var(--border-strong,#CBD5E1);box-shadow:0 8px 24px rgba(15,23,42,.16);font-family:var(--font-sans,system-ui,-apple-system,sans-serif);font-size:12px;font-weight:600}' +
       '.rwth-focus-pill[hidden]{display:none}' +
       '.rwth-focus-dot{width:8px;height:8px;border-radius:50%;background:var(--rwth-blue,#00549F);flex-shrink:0}' +
       '.rwth-focus-pill.is-running .rwth-focus-dot{animation:rwthFocusPulse 1.4s ease-in-out infinite}' +
@@ -5397,11 +5869,11 @@ window.__RWTH_HUB_ROOT = '../';
       '@keyframes rwthFocusPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.82)}}' +
       '.rwth-focus-time{font-variant-numeric:tabular-nums;font-weight:800;font-size:13px;letter-spacing:-.01em}' +
       '.rwth-focus-course{color:var(--text-muted,#64748B);font-size:11.5px}' +
-      '.rwth-focus-btn{border:1px solid var(--border,#DCE3EE);background:var(--surface-alt,#F1F5F9);color:var(--text,#0F172A);border-radius:999px;padding:3px 9px;font-size:11.2px;font-weight:700;cursor:pointer;line-height:1.35}' +
+      '.rwth-focus-btn{border:1px solid var(--border,#DCE3EE);background:var(--surface-alt,#F1F5F9);color:var(--text,#0F172A);border-radius:999px;padding:4px 10px;min-height:30px;font-size:11.4px;font-weight:700;cursor:pointer;line-height:1.35}' +
       '.rwth-focus-btn:hover{border-color:var(--rwth-blue,#00549F);color:var(--rwth-blue,#00549F)}' +
       '.rwth-focus-btn.is-primary{background:var(--rwth-blue,#00549F);border-color:var(--rwth-blue,#00549F);color:#FFFFFF}' +
       /* 1-Click SRS Error Log Button inside Course Cards */
-      '.rwth-srs-flag-btn{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:7px;border:1px solid var(--border-strong,#CBD5E1);background:var(--surface,#FFFFFF);color:var(--text-muted,#475569);font-family:var(--font-sans,system-ui,sans-serif);font-size:11.4px;font-weight:700;cursor:pointer;white-space:nowrap;transition:border-color .15s ease,color .15s ease,background-color .15s ease}' +
+      '.rwth-srs-flag-btn{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:5px 10px;border-radius:7px;border:1px solid var(--border-strong,#CBD5E1);background:var(--surface,#FFFFFF);color:var(--text-muted,#475569);font-family:var(--font-sans,system-ui,sans-serif);font-size:11.6px;font-weight:700;cursor:pointer;white-space:nowrap;transition:border-color .15s ease,color .15s ease,background-color .15s ease}' +
       '.rwth-srs-flag-btn:hover{border-color:#DC2626;color:#DC2626;background:rgba(220,38,38,.07)}' +
       '.rwth-srs-flag-btn.is-flagged{border-color:#DC2626;background:rgba(220,38,38,.12);color:#DC2626}' +
       'html.dark .rwth-srs-flag-btn.is-flagged{border-color:#F87171;background:rgba(248,113,113,.16);color:#FCA5A5}' +
@@ -5415,16 +5887,17 @@ window.__RWTH_HUB_ROOT = '../';
       '.rwth-cmdk-dialog{width:100%;max-width:620px;background:var(--surface,#FFFFFF);color:var(--text,#0F172A);border:1px solid var(--border-strong,#CBD5E1);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden;transform:translateY(-8px) scale(.98);transition:transform .16s ease}' +
       '.rwth-cmdk-backdrop.is-open .rwth-cmdk-dialog{transform:translateY(0) scale(1)}' +
       '.rwth-cmdk-head{display:flex;align-items:center;gap:10px;padding:12px 15px;border-bottom:1px solid var(--border,#DCE3EE)}' +
-      '.rwth-cmdk-input{flex:1;border:none;outline:none;background:transparent;color:var(--text,#0F172A);font-size:14.5px;font-weight:500;font-family:inherit}' +
-      '.rwth-cmdk-list{max-height:56vh;overflow-y:auto;padding:8px}' +
-      '.rwth-cmdk-item{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:none;border-radius:9px;background:transparent;color:var(--text,#0F172A);text-align:left;cursor:pointer;text-decoration:none;font-family:inherit;font-size:13px}' +
+      '.rwth-cmdk-input{flex:1;min-width:0;border:none;outline:none;background:transparent;color:var(--text,#0F172A);font-size:15px;font-weight:500;font-family:inherit}' +
+      '.rwth-cmdk-close{display:none;align-items:center;justify-content:center;width:32px;height:32px;border-radius:7px;border:1px solid var(--border,#DCE3EE);background:var(--surface-alt,#F1F5F9);color:var(--text-muted,#64748B);font-size:18px;line-height:1;cursor:pointer;flex-shrink:0}' +
+      '.rwth-cmdk-list{max-height:56vh;max-height:56dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px}' +
+      '.rwth-cmdk-item{width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:none;border-radius:9px;background:transparent;color:var(--text,#0F172A);text-align:left;cursor:pointer;text-decoration:none;font-family:inherit;font-size:13px}' +
       '.rwth-cmdk-item:hover,.rwth-cmdk-item.is-sel{background:var(--rwth-blue-light,rgba(0,84,159,.1));color:var(--rwth-blue,#00549F)}' +
       '.rwth-cmdk-item-main{display:flex;flex-direction:column;gap:2px;min-width:0}' +
       '.rwth-cmdk-item-title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
       '.rwth-cmdk-item-sub{font-size:11.5px;color:var(--text-muted,#64748B);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
       '.rwth-cmdk-tag{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;border:1px solid var(--border,#DCE3EE);color:var(--text-muted,#64748B);flex-shrink:0}' +
       '.rwth-cmdk-foot{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-top:1px solid var(--border,#DCE3EE);background:var(--surface-alt,#F8FAFC);font-size:11.2px;color:var(--text-muted,#64748B)}' +
-      '@media (max-width:640px){.rwth-cmdk-trigger span:not(.rwth-cmdk-icon-only),.rwth-cmdk-kbd{display:none}.rwth-focus-pill{left:10px;bottom:10px;max-width:calc(100vw - 80px);flex-wrap:wrap}}' +
+      '@media (max-width:640px){.rwth-cmdk-trigger span:not(.rwth-cmdk-icon-only),.rwth-cmdk-kbd{display:none}.rwth-cmdk-backdrop{padding:max(14px,env(safe-area-inset-top)) 12px 16px}.rwth-cmdk-input{font-size:16px}.rwth-cmdk-close{display:inline-flex}.rwth-cmdk-foot span:first-child{display:none}.rwth-ht-toast-wrap{left:12px;right:12px;max-width:none;bottom:max(72px,calc(env(safe-area-inset-bottom) + 64px))}.rwth-focus-pill{left:max(10px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100vw - 76px);flex-wrap:wrap;border-radius:14px}}' +
       '@media print{.rwth-ht-toast-wrap,.rwth-focus-pill,.rwth-srs-flag-btn,.rwth-cmdk-trigger,.rwth-cmdk-backdrop{display:none !important}}';
     document.head.appendChild(st);
   }
@@ -5825,7 +6298,7 @@ window.__RWTH_HUB_ROOT = '../';
       { title: 'RWTH Study Hub — Ana Komuta Merkezi', sub: 'Bugün, Hızlı Tekrar, Odak Sayacı & Sınav Radarı', tag: 'HUB', href: B + 'index.html' },
       { title: 'Planlayıcı v3 — Çalışma Programı & Takip', sub: 'Günlük plan, 7 günlük kartlar, sınav takvimi & 2s zamanlayıcı', tag: 'PLAN', href: B + 'planner/index.html' },
       { title: 'Akıllı Tekrar Merkezi (Smart SRS Hub)', sub: 'FSRS unutma eğrisi, dinamik ağırlıklar & Kırmızı Alarm kuyruğu', tag: 'SRS', href: B + 'srs/index.html' },
-      { title: 'Soru Tarzları & Çözüm Reçeteleri (46 Kalıp)', sub: 'ET3 (18), HÖMA 3 (16), GET1 (12) — sınav algoritmaları', tag: 'REÇETE', href: B + 'strategies/index.html' },
+      { title: 'Soru Tarzları & Çözüm Reçeteleri (49 Kalıp)', sub: 'ET3 (18), HÖMA 3 (19), GET1 (12) — sınav algoritmaları', tag: 'REÇETE', href: B + 'strategies/index.html' },
 
       // ET3
       { title: 'ET3 Vorlesung — V01–V12 (Signale & Systeme)', sub: 'Faltung, Laplace, RLC, Butterworth, Fourier, Hilbert, Bode, FFT', tag: 'ET3', href: B + 'et3/index.html' },
@@ -5853,9 +6326,13 @@ window.__RWTH_HUB_ROOT = '../';
       { title: 'HÖMA 3 · Kap. 8: Fourier Polinomları, Dirichlet & Parseval', sub: 'Sägezahn, sıçrama noktası yakınsaması & L²', tag: 'HÖMA3', href: B + 'homa3/index.html#sec-hm3-k8-konv' },
       { title: 'HÖMA 3 · Kap. 9: Stokastik (Bayes, Poisson, Tschebyschew)', sub: 'σ-Algebra, Urne, Beklenen değer, Varyans & 2D Normal', tag: 'HÖMA3', href: B + 'homa3/index.html#sec-hm3-k9-grund' },
       { title: 'HÖMA 3 · 35 Soruluk Zamanlı Klausur Simülatörü', sub: 'Hesap makinesiz HÖMA 3 sınav provası', tag: 'HÖMA3', href: B + 'homa3/index.html#sec-hm3-quiz' },
-      { title: 'HÖMA 3 Übung & KGÜ (Blatt 1–5 + Teil 1)', sub: '36 tam çözümlü görev, Teil A + Teil B + Fragenkatalog', tag: 'HM3 ÜB', href: B + 'homa3/uebung-kgu/index.html' },
+      { title: 'HÖMA 3 Übung & KGÜ (Blatt 1–9 + Teil 1)', sub: '65 tam çözümlü görev, Teil A + Teil B + 5 SVG Lab + 36 Soruluk Quiz', tag: 'HM3 ÜB', href: B + 'homa3/uebung-kgu/index.html' },
+      { title: 'HÖMA 3 · Blatt 6: Fubini Sınırları, Cavalieri, 2B Stokes & Schwerpunkt', sub: 'A21–A24 & B13–B15 (kutupsalsız 4 parçalı halka dahil)', tag: 'HM3 B06', href: B + 'homa3/uebung-kgu/index.html#sec-huk-b6' },
+      { title: 'HÖMA 3 · Blatt 7: 3B Normalbereich, 2 Delikli Green & Dirichlet-Kern', sub: 'A25–A28 & B16–B18 (|sin x| Fourier & D_N çekirdeği)', tag: 'HM3 B07', href: B + 'homa3/uebung-kgu/index.html#sec-huk-b7' },
+      { title: 'HÖMA 3 · Blatt 8: Faltung, 2L-Periyot, Parçalı C¹ Türev & Gibbs Aşımı', sub: 'A29–A32 & B19–B21 (Lab 4 Fourier & Gibbs dahil)', tag: 'HM3 B08', href: B + 'homa3/uebung-kgu/index.html#sec-huk-b8' },
+      { title: 'HÖMA 3 · Blatt 9: Borel–Cantelli, Pólya, 2 vs 4 Motor & ★ Ziegenproblem', sub: 'A33–A36, B22–B24 & ★ Monty Hall (Lab 5 Stochastik dahil)', tag: 'HM3 B09', href: B + 'homa3/uebung-kgu/index.html#sec-huk-b9' },
       { title: 'HÖMA 3 İzlenecekler — Sıralı Video Rehberi (Kap. 1–9)', sub: '3 Seviye (Giriş · Geliştirme · Üst Seviye) TR / DE / EN', tag: 'VİDEO', href: B + 'homa3/izlenecekler/index.html' },
-      { title: 'HÖMA 3 Soru Reçeteleri (16 Sınav Kalıbı)', sub: 'El ile çözüm algoritmaları ve önkoşul kontrol listesi', tag: 'REÇETE', href: B + 'strategies/index.html?course=homa3' },
+      { title: 'HÖMA 3 Soru Reçeteleri (19 Sınav Kalıbı)', sub: 'El ile çözüm algoritmaları ve önkoşul kontrol listesi', tag: 'REÇETE', href: B + 'strategies/index.html?course=homa3' },
 
       // GET1
       { title: 'GET1 / ET1 — LSK & Klausur Master Rehberi', sub: 'Kompleks sayılar, Lineer cebir, Gauß-Jordan, Kap. 02–05 devreler', tag: 'GET1', href: B + 'get1/index.html' },
@@ -5886,6 +6363,7 @@ window.__RWTH_HUB_ROOT = '../';
           '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>' +
           '<input type="search" class="rwth-cmdk-input" id="rwthCmdkInput" placeholder="Ders, konu, teorem, reçete veya eylem ara... (ör. integral, laplace, yedek)" autocomplete="off" />' +
           '<span class="rwth-cmdk-kbd">ESC</span>' +
+          '<button type="button" class="rwth-cmdk-close" id="rwthCmdkCloseBtn" aria-label="Aramayı kapat">×</button>' +
         '</div>' +
         '<div class="rwth-cmdk-list" id="rwthCmdkList" role="listbox"></div>' +
         '<div class="rwth-cmdk-foot">' +
@@ -6001,6 +6479,11 @@ window.__RWTH_HUB_ROOT = '../';
       if (ev.target === backdrop) closePalette();
     });
 
+    var closeBtn = document.getElementById('rwthCmdkCloseBtn');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closePalette);
+    }
+
     document.addEventListener('keydown', function (ev) {
       if ((ev.ctrlKey || ev.metaKey) && String(ev.key || '').toLowerCase() === 'k') {
         ev.preventDefault();
@@ -6043,11 +6526,13 @@ window.__RWTH_HUB_ROOT = '../';
     importFullBackup: promptImportFullBackup,
     addOrToggleSrsErrorLog: addOrToggleSrsErrorLog,
     planner: {
+      SCHEMA_REVISION: PLANNER_SCHEMA_REV,
       DEFAULT_EXAMS_V3: DEFAULT_EXAMS_V3,
       DEFAULT_WEEKLY_BLOCKS_V3: DEFAULT_WEEKLY_BLOCKS_V3,
       buildFullSemesterDailyLogs: buildFullSemesterDailyLogs,
       createCompleteDefaultPlannerState: createCompleteDefaultPlannerState,
       readOrCreatePlannerState: readOrCreatePlannerState,
+      migratePlannerStateIfNeeded: migratePlannerStateIfNeeded,
       logFocusMinutesToPlanner: logFocusMinutesToPlanner
     },
     focus: {
@@ -6380,14 +6865,14 @@ window.__RWTH_HUB_ROOT = '../';
         var jump = document.createElement('details');
         jump.className = 'hub-jump-menu';
         jump.innerHTML =
-          '<summary class="rwth-back-btn" aria-label="Menü" title="Portallar">' +
-            '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>' +
+          '<summary class="rwth-back-btn" aria-label="Tüm Portallar" title="Portallar">' +
+            '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>' +
           '</summary>' +
           '<div class="hub-jump-panel" role="menu">' +
             '<a class="hub-jump-item" href="' + ROOT_BASE + 'index.html" role="menuitem"><span>Ders Portalları</span><small>Ana Sayfa</small></a>' +
             '<a class="hub-jump-item" href="' + ROOT_BASE + 'srs/index.html" role="menuitem"><span>Akıllı Tekrar</span><small>SRS</small></a>' +
             '<a class="hub-jump-item" href="' + ROOT_BASE + 'planner/index.html" role="menuitem"><span>Planlayıcı v3</span><small>Takvim</small></a>' +
-            '<a class="hub-jump-item" href="' + ROOT_BASE + 'strategies/index.html" role="menuitem"><span>Soru Reçeteleri</span><small>46 Kalıp</small></a>' +
+            '<a class="hub-jump-item" href="' + ROOT_BASE + 'strategies/index.html" role="menuitem"><span>Soru Reçeteleri</span><small>49 Kalıp</small></a>' +
             '<div class="hub-jump-sep" role="separator"></div>' +
             '<a class="hub-jump-item" href="' + ROOT_BASE + 'et3/index.html" role="menuitem"><span>ET3</span><small>Signale</small></a>' +
             '<a class="hub-jump-item" href="' + ROOT_BASE + 'homa3/index.html" role="menuitem"><span>HÖMA 3</span><small>Math</small></a>' +
@@ -6397,46 +6882,296 @@ window.__RWTH_HUB_ROOT = '../';
       }
     }
 
-    // 3. Smart viewport alignment & outside-click close for Portallar dropdowns
+    // 3. Smart viewport alignment & outside-click close for Portallar & Mobile dropdowns
     function alignJumpPanel(menu) {
-      var panel = menu.querySelector('.hub-jump-panel, .planner-jump-panel');
+      var panel = menu.querySelector('.hub-jump-panel, .planner-jump-panel, .rwth-mobile-sheet, .rule-pills');
       if (!panel) return;
       panel.classList.remove('is-align-left');
       panel.style.left = '';
       panel.style.right = '';
       var rect = panel.getBoundingClientRect();
+      var vw = window.innerWidth;
       if (rect.left < 8) {
         panel.classList.add('is-align-left');
         panel.style.left = '0';
         panel.style.right = 'auto';
-      } else if (rect.right > window.innerWidth - 8) {
+        rect = panel.getBoundingClientRect();
+        if (rect.right > vw - 8) {
+          var shift = Math.round(rect.right - (vw - 8));
+          panel.style.left = Math.max(-rect.left + 8, -shift) + 'px';
+        }
+      } else if (rect.right > vw - 8) {
         panel.style.right = '0';
         panel.style.left = 'auto';
+        rect = panel.getBoundingClientRect();
+        if (rect.left < 8) {
+          var shiftR = Math.round(8 - rect.left);
+          panel.style.right = (-shiftR) + 'px';
+        }
       }
     }
 
-    document.querySelectorAll('.hub-jump-menu').forEach(function (menu) {
+    document.querySelectorAll('.hub-jump-menu, .rwth-mobile-menu, .header-rules-details').forEach(function (menu) {
       menu.addEventListener('toggle', function () {
         if (menu.open) alignJumpPanel(menu);
       });
     });
 
     window.addEventListener('resize', function () {
-      document.querySelectorAll('.hub-jump-menu[open]').forEach(alignJumpPanel);
+      document.querySelectorAll('.hub-jump-menu[open], .rwth-mobile-menu[open], .header-rules-details[open]').forEach(alignJumpPanel);
     }, { passive: true });
 
     document.addEventListener('click', function (ev) {
-      document.querySelectorAll('.hub-jump-menu[open], .header-rules-details[open]').forEach(function (menu) {
+      document.querySelectorAll('.hub-jump-menu[open], .rwth-mobile-menu[open], .header-rules-details[open]').forEach(function (menu) {
         if (!menu.contains(ev.target)) menu.removeAttribute('open');
       });
     });
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape') {
-        document.querySelectorAll('.hub-jump-menu[open], .header-rules-details[open]').forEach(function (menu) {
+        document.querySelectorAll('.hub-jump-menu[open], .rwth-mobile-menu[open], .header-rules-details[open]').forEach(function (menu) {
           menu.removeAttribute('open');
         });
       }
     });
+  }
+
+  function mountAwwwardsMotion() {
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. Subtle enter settle (skip when cosmic intro overlay is active on Hub)
+    if (!reduced) {
+      var intro = document.getElementById('cosmicIntro');
+      var introVisible = intro && !document.documentElement.classList.contains('intro-skipped');
+      if (!introVisible) {
+        document.documentElement.classList.add('rwth-page-entering');
+        setTimeout(function () {
+          document.documentElement.classList.remove('rwth-page-entering');
+        }, 280);
+      }
+
+      // Smooth cross-page settle on internal portal navigation
+      document.addEventListener('click', function (ev) {
+        if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+        var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+        if (!a) return;
+        if (a.closest && a.closest('#cosmicIntro')) return;
+        if (a.target && a.target !== '_self') return;
+        if (a.hasAttribute('download')) return;
+        var href = a.getAttribute('href') || '';
+        if (!href || href.charAt(0) === '#' || /^(https?:|mailto:|tel:|javascript:)/i.test(href)) return;
+        if (href.indexOf('intro=1') !== -1) return;
+        ev.preventDefault();
+        document.documentElement.classList.add('rwth-page-leaving');
+        setTimeout(function () {
+          window.location.href = a.href;
+        }, 125);
+      });
+
+      // Restore opacity on bfcache restore
+      window.addEventListener('pageshow', function () {
+        document.documentElement.classList.remove('rwth-page-leaving');
+      });
+    }
+
+    // 2. Calibrated sliding active-tab indicator across SRS, Planner & Strategies
+    function attachSlidingInk(containerSelector, itemSelector, activeSelector) {
+      var box = document.querySelector(containerSelector);
+      if (!box) return;
+      box.classList.add('rwth-sliding-tabs');
+      var ink = box.querySelector('.rwth-tab-ink');
+      if (!ink) {
+        ink = document.createElement('span');
+        ink.className = 'rwth-tab-ink';
+        ink.setAttribute('aria-hidden', 'true');
+        box.appendChild(ink);
+      }
+
+      function syncInk() {
+        var active = box.querySelector(activeSelector);
+        if (!active) {
+          box.classList.remove('has-ink');
+          ink.style.opacity = '0';
+          return;
+        }
+        var br = box.getBoundingClientRect();
+        var ar = active.getBoundingClientRect();
+        if (ar.width <= 0) {
+          box.classList.remove('has-ink');
+          ink.style.opacity = '0';
+          return;
+        }
+        var x = Math.round(ar.left - br.left + box.scrollLeft);
+        var w = Math.round(ar.width);
+        // Gracefully fall back to per-tab underline if wrapped onto multiple lines
+        var bottomDist = Math.abs(br.bottom - ar.bottom);
+        if (bottomDist > 12) {
+          box.classList.remove('has-ink');
+          ink.style.opacity = '0';
+          return;
+        }
+        box.classList.add('has-ink');
+        ink.style.opacity = '1';
+        ink.style.width = w + 'px';
+        ink.style.transform = 'translateX(' + x + 'px)';
+      }
+
+      syncInk();
+      setTimeout(syncInk, 120);
+      box.addEventListener('click', function () {
+        requestAnimationFrame(function () { setTimeout(syncInk, 20); });
+      });
+      if (typeof MutationObserver !== 'undefined') {
+        var mo = new MutationObserver(function () {
+          requestAnimationFrame(syncInk);
+        });
+        mo.observe(box, { subtree: true, attributes: true, attributeFilter: ['class'] });
+      }
+      window.addEventListener('resize', syncInk, { passive: true });
+    }
+
+    attachSlidingInk('#srsViewTabs', '.srs-tab', '.srs-tab.is-active');
+    attachSlidingInk('#main-tabs', '.tab-btn', '.tab-btn.active');
+
+    // 3. Calibrated 2px top reading-progress hairline on Course Portals
+    if (document.querySelector('.layout') && document.querySelector('.main')) {
+      var bar = document.getElementById('rwthReadProgress');
+      if (!bar) {
+        bar = document.createElement('div');
+        bar.id = 'rwthReadProgress';
+        bar.className = 'rwth-read-progress';
+        bar.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(bar);
+      }
+      var rafPending = false;
+      function updateProgress() {
+        rafPending = false;
+        var docEl = document.documentElement;
+        var scrollTop = window.scrollY || docEl.scrollTop || 0;
+        var maxScroll = Math.max(1, docEl.scrollHeight - window.innerHeight);
+        var ratio = Math.min(1, Math.max(0, scrollTop / maxScroll));
+        bar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+        bar.style.opacity = scrollTop > 24 ? '1' : '0';
+      }
+      window.addEventListener('scroll', function () {
+        if (!rafPending) {
+          rafPending = true;
+          requestAnimationFrame(updateProgress);
+        }
+      }, { passive: true });
+      updateProgress();
+    }
+    // 4. Machined-instrument pointer sheen on key cards (desktop fine pointer only)
+    var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (finePointer && !reduced) {
+      var sheenTargets = document.querySelectorAll('[data-sheen], .command-deck, .signal-bench, .srs-kpi-row, .grid-kpi, .strat-intro');
+      sheenTargets.forEach(function (el) {
+        el.classList.add('rwth-sheen-surface');
+        el.addEventListener('pointermove', function (ev) {
+          var r = el.getBoundingClientRect();
+          el.style.setProperty('--mx', Math.round(ev.clientX - r.left) + 'px');
+          el.style.setProperty('--my', Math.round(ev.clientY - r.top) + 'px');
+        }, { passive: true });
+      });
+    }
+
+    // 5. Editorial viewport scroll choreography (never hides anything already in view)
+    if (!reduced && typeof IntersectionObserver === 'function') {
+      var introNode = document.getElementById('cosmicIntro');
+      var introBlocking = introNode && !document.documentElement.classList.contains('intro-skipped');
+      if (!introBlocking) {
+        var revealNodes = Array.prototype.slice.call(
+          document.querySelectorAll('.course-band, .exam-radar-band, .srs-section, .recipes-section, .hub-footer')
+        );
+        var vh = window.innerHeight || 900;
+        var pending = [];
+        revealNodes.forEach(function (node) {
+          var rect = node.getBoundingClientRect();
+          if (rect.top > vh * 0.94) {
+            node.classList.add('rwth-reveal-pending');
+            pending.push(node);
+          }
+        });
+        if (pending.length) {
+          var revealIo = new IntersectionObserver(function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.remove('rwth-reveal-pending');
+              entry.target.classList.add('rwth-reveal-in');
+              obs.unobserve(entry.target);
+            });
+          }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+          pending.forEach(function (node) { revealIo.observe(node); });
+        }
+      }
+    }
+  }
+
+  function wrapBareTables() {
+    var tables = document.querySelectorAll('.main table');
+    tables.forEach(function (tbl) {
+      if (tbl.closest('.table-wrap, .m-mat')) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'table-wrap';
+      tbl.parentNode.insertBefore(wrap, tbl);
+      wrap.appendChild(tbl);
+    });
+    document.querySelectorAll('.main .gauss-matrix').forEach(function (gm) {
+      if (gm.closest('.table-wrap')) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'table-wrap';
+      gm.parentNode.insertBefore(wrap, gm);
+      wrap.appendChild(gm);
+    });
+  }
+
+  function mountMobileErgonomics() {
+    // 1. Mobile sidebar drawer dim backdrop + scroll lock + Escape close
+    var sidebar = document.getElementById('sidebar');
+    if (sidebar && !document.getElementById('rwthSidebarBackdrop')) {
+      var backdrop = document.createElement('div');
+      backdrop.id = 'rwthSidebarBackdrop';
+      backdrop.className = 'rwth-sidebar-backdrop';
+      backdrop.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(backdrop);
+
+      function syncBackdrop() {
+        var isOpen = sidebar.classList.contains('open') && window.innerWidth <= 960;
+        backdrop.classList.toggle('is-open', isOpen);
+        document.body.classList.toggle('rwth-drawer-open', isOpen);
+      }
+
+      backdrop.addEventListener('click', function () {
+        sidebar.classList.remove('open');
+        syncBackdrop();
+      });
+
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && sidebar.classList.contains('open')) {
+          sidebar.classList.remove('open');
+          syncBackdrop();
+        }
+      });
+
+      window.addEventListener('resize', syncBackdrop, { passive: true });
+      if (typeof MutationObserver === 'function') {
+        new MutationObserver(syncBackdrop).observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+      }
+      syncBackdrop();
+    }
+
+    // 2. Auto-dismiss fixed .de-popover tooltip on scroll so it never floats detached on mobile
+    var lastScrollY = window.scrollY || 0;
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY || 0;
+      if (Math.abs(y - lastScrollY) > 14) {
+        var pop = document.getElementById('dePopover');
+        if (pop && pop.style.display !== 'none') {
+          pop.style.display = 'none';
+          document.querySelectorAll('.de-term.active').forEach(function (el) { el.classList.remove('active'); });
+        }
+      }
+      lastScrollY = y;
+    }, { passive: true });
   }
 
   function boot() {
@@ -6444,8 +7179,14 @@ window.__RWTH_HUB_ROOT = '../';
     mountFloatingFocusPill();
     mountAutoHideTopbar();
     mountBackButtonAndMenus();
-    // Course portals mount sections in DOMContentLoaded; run slightly after to ensure .aufgabe-card exists
-    setTimeout(injectSrsErrorLogButtons, 60);
+    mountAwwwardsMotion();
+    mountMobileErgonomics();
+    wrapBareTables();
+    // Course portals mount sections in DOMContentLoaded; run slightly after to ensure .aufgabe-card & tables exist
+    setTimeout(function () {
+      injectSrsErrorLogButtons();
+      wrapBareTables();
+    }, 80);
   }
 
   if (document.readyState === 'loading') {

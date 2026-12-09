@@ -324,8 +324,16 @@
 .m-stacktop { font-size: 0.68em; line-height: 1.05; }
 .m-stackbot { line-height: 1.08; }
 
-/* Matrices, determinants, cases, aligned */
-.m-mat { display: inline-flex; align-items: center; vertical-align: middle; margin: 0 3px; padding: 3px 6px; }
+/* Matrices, determinants, binomials, cases, aligned (phrasing <span> layout so HTML5 never splits <p>) */
+.m-mat {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  padding: 2px 6px;
+  line-height: 1.25;
+  font-family: inherit;
+}
 .m-pmat { border-left: 1.8px solid currentColor; border-right: 1.8px solid currentColor; border-radius: 10px / 50%; }
 .m-bmat {
   border-left: 1.8px solid currentColor;
@@ -337,12 +345,38 @@
     linear-gradient(currentColor, currentColor) bottom right / 6px 1.8px no-repeat;
 }
 .m-vmat { border-left: 1.8px solid currentColor; border-right: 1.8px solid currentColor; }
+.m-Bmat { border-left: 2.2px solid currentColor; border-right: 2.2px solid currentColor; border-radius: 8px / 22%; }
+.m-Vmat { border-left: 4px double currentColor; border-right: 4px double currentColor; }
+.m-smat { font-size: 0.84em; padding: 1px 4px; }
 .m-cases { border-left: 2.4px solid currentColor; border-radius: 8px 0 0 8px / 22% 0 0 22%; padding-left: 8px; }
-.m-cases .m-mat-tbl td { text-align: left !important; padding: 3px 7px !important; }
-.m-aligned .m-mat-tbl td { text-align: left !important; padding: 3px 6px !important; }
-.m-mat-tbl { border-collapse: collapse; width: auto !important; margin: 0; }
-.m-mat-tbl td { border: none !important; background: transparent !important; padding: 3px 7px !important; text-align: center !important; vertical-align: middle !important; line-height: 1.35; }
-.m-mat-tbl td.m-bar { border-right: 1.6px solid currentColor !important; padding-right: 10px !important; }
+.m-mat-tbl {
+  display: inline-table;
+  border-collapse: collapse;
+  width: auto;
+  margin: 0;
+  vertical-align: middle;
+  font-family: inherit;
+  font-size: inherit;
+}
+.m-mat-row { display: table-row; }
+.m-mat-cell {
+  display: table-cell;
+  border: none;
+  background: transparent;
+  padding: 3px 7px;
+  text-align: center;
+  vertical-align: middle;
+  line-height: 1.35;
+}
+.m-mat-cell.m-bar { border-right: 1.6px solid currentColor; padding-right: 10px; }
+.m-cases > .m-mat-tbl > .m-mat-row > .m-mat-cell { text-align: left; padding: 3px 7px; }
+.m-aligned > .m-mat-tbl > .m-mat-row > .m-mat-cell { text-align: left; padding: 3px 6px; }
+.m-inline .m-mat { padding: 1px 5px; }
+.m-inline .m-mat-cell { padding: 1px 6px; line-height: 1.25; }
+.m-inline .m-cases > .m-mat-tbl > .m-mat-row > .m-mat-cell { padding: 1px 6px; }
+.m-mat.m-binom { border-radius: 7px / 50%; padding: 1px 4px; margin: 0 2px; }
+.m-mat.m-binom > .m-mat-tbl > .m-mat-row > .m-mat-cell { padding: 0 4px; line-height: 1.15; }
+.m-frac .m-mat.m-binom { font-size: 0.9em; padding: 0 3px; }
 
 .m-ub { display: inline-flex; flex-direction: column; align-items: center; vertical-align: top; margin: 0 2px; }
 .m-ubmain { border-bottom: 1.5px solid var(--rwth-blue, #00549f); padding: 0 3px 2px; }
@@ -760,7 +794,10 @@ code {
 .callout.warn { border-left-color: var(--accent-amber); background: var(--accent-amber-bg); }
 .callout.danger { border-left-color: var(--accent-red); background: var(--accent-red-bg); }
 .callout.success { border-left-color: var(--accent-green); background: var(--accent-green-bg); }
-.callout.casio { border-left-color: var(--accent-purple); background: var(--accent-purple-bg); }
+.callout.casio {
+  border-color: color-mix(in srgb, var(--accent-purple) 24%, var(--border, #DCE3EE));
+  background: color-mix(in srgb, var(--accent-purple) 4.5%, var(--surface));
+}
 .callout-title {
   font-weight: 800; font-size: 13.8px; margin-bottom: 5px;
   display: flex; align-items: center; gap: 6px;
@@ -792,10 +829,9 @@ code {
 .trap-box strong:first-child { color: var(--accent-red); }
 
 .casio-tip {
-  background: var(--accent-purple-bg);
-  border: 1px solid var(--border);
-  border: 1px solid color-mix(in srgb, var(--accent-purple) 34%, var(--border, #DCE3EE));
-  border-radius: 9px;
+  background: color-mix(in srgb, var(--accent-purple) 4.5%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--accent-purple) 24%, var(--border, #DCE3EE));
+  border-radius: 10px;
   padding: 14px 17px;
   margin: 14px 0;
 }
@@ -1456,7 +1492,7 @@ body.dark .casio-body {
   --sidebar-w: 288px;
   --header-h: 60px;
   --ease-ui: cubic-bezier(0.2, 0, 0, 1);
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
 }
 
@@ -1507,6 +1543,88 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: none;
+}
+
+button, a, summary, [role="button"], [role="tab"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card,
+.aufgabe-card,
+.quiz-q,
+.detector-card,
+.gen-box,
+.mini-quiz,
+.practice-card,
+.callout,
+.intuition-box,
+.trap-box,
+.rezept-box,
+.plaus-box,
+.why-note,
+.formula-box,
+.formula-card,
+.step-item,
+.lab-card {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.main p,
+.main li {
+  overflow-wrap: break-word;
+}
+
+.card-header,
+.aufgabe-head,
+.practice-head {
+  flex-wrap: wrap;
+}
+
+.card-title,
+.aufgabe-title,
+.practice-title {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.quiz-opt > span {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+
+.de-popover {
+  max-width: min(320px, calc(100vw - 24px));
+}
+
+.rwth-sidebar-backdrop {
+  position: fixed;
+  top: var(--header-h, 56px);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 88;
+  background: rgba(7, 10, 18, 0.44);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms var(--ease-ui);
+}
+.rwth-sidebar-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+body.rwth-drawer-open {
+  overflow: hidden;
 }
 
 [id] {
@@ -1627,14 +1745,7 @@ body.dark .topbar {
   white-space: nowrap;
   transition: color 140ms ease;
 }
-.rwth-course-nav a:hover {
-  color: var(--text);
-}
-.rwth-course-nav a[aria-current="page"] {
-  color: var(--text);
-  font-weight: 650;
-}
-.rwth-course-nav a[aria-current="page"]::after {
+.rwth-course-nav a::after {
   content: '';
   position: absolute;
   left: 11px;
@@ -1643,6 +1754,57 @@ body.dark .topbar {
   height: 2px;
   border-radius: 2px 2px 0 0;
   background: var(--rwth-blue);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease;
+}
+.rwth-course-nav a:hover {
+  color: var(--text);
+}
+.rwth-course-nav a:hover::after,
+.rwth-course-nav a:focus-visible::after {
+  transform: scaleX(1);
+  opacity: 0.45;
+}
+.rwth-course-nav a[aria-current="page"] {
+  color: var(--text);
+  font-weight: 650;
+}
+.rwth-course-nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Calibrated 2px top reading-progress hairline on course portals */
+.rwth-read-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--rwth-blue);
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  z-index: 125;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+/* Continuous cross-page settle transition (standalone portals) */
+html.rwth-page-entering body {
+  animation: rwthPortalEnter 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+html.rwth-page-leaving body {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 130ms ease, transform 130ms ease;
+  pointer-events: none;
+}
+@keyframes rwthPortalEnter {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 @media (max-width: 1180px) {
   .rwth-course-nav { display: none; }
@@ -2210,10 +2372,13 @@ body.dark .topbar {
   text-decoration: none;
   border: 1px solid transparent;
   white-space: nowrap;
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 120ms ease;
 }
 .portal-tab:hover {
   color: var(--text);
+}
+.portal-tab:active {
+  transform: scale(0.97);
 }
 .portal-tab.is-current {
   background: var(--surface);
@@ -2240,12 +2405,16 @@ body.dark .topbar {
   font-size: 12.2px;
   font-weight: 600;
   text-decoration: none;
-  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease, transform 160ms var(--ease-ui);
 }
 .sidebar-strategy-link:hover {
   border-color: var(--rwth-blue);
   color: var(--rwth-blue);
   background: var(--rwth-blue-light);
+  transform: translateY(-1px);
+}
+.sidebar-strategy-link:active {
+  transform: scale(0.98);
 }
 .sidebar-strategy-link-main {
   display: inline-flex;
@@ -2287,6 +2456,7 @@ body.dark .topbar {
   outline: none;
   border-color: var(--rwth-blue);
   background: var(--surface);
+  box-shadow: 0 0 0 3px var(--rwth-blue-light);
 }
 /* Standalone search inputs inside content (e.g. #abbrFilter) */
 .card .sidebar-search {
@@ -2337,17 +2507,19 @@ body.dark .topbar {
   font-weight: 500;
   line-height: 1.38;
   cursor: pointer;
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 140ms var(--ease-ui);
 }
 .nav-item:hover {
   background: var(--surface-alt);
   color: var(--text);
+  transform: translateX(2px);
 }
 .nav-item.active {
   background: var(--rwth-blue-light);
   color: var(--rwth-blue);
   font-weight: 600;
   box-shadow: inset 0 0 0 1px var(--rwth-blue-border, rgba(0, 84, 159, 0.22));
+  transform: none;
 }
 
 .nav-item-main {
@@ -2414,17 +2586,34 @@ body.dark .nav-item.done .nav-check {
   padding: 7px 10px;
 }
 
-/* ---------- REFINED ACADEMIC HERO, CARDS, CALLOUTS & BADGES ---------- */
+/* Native Cross-Document View Transitions (Standalone Portals) */
+@view-transition {
+  navigation: auto;
+}
+
+/* ---------- MONOGRAPH HERO, CARDS, CALLOUTS & PRECISION BUTTONS ---------- */
 .hero,
 .section-hero,
 .zbridge-hero {
-  background: linear-gradient(135deg, #0B2545 0%, #00549F 100%);
+  position: relative;
+  background-color: #0B162C;
+  background-image:
+    radial-gradient(rgba(147, 197, 253, 0.14) 1px, transparent 1px),
+    linear-gradient(135deg, #0A1628 0%, #0E254B 58%, #004A8C 100%);
+  background-size: 22px 22px, 100% 100%;
   color: #F8FAFC;
-  padding: 24px 28px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  margin-bottom: 20px;
-  box-shadow: var(--shadow-sm);
+  padding: 28px 32px;
+  border-radius: 14px;
+  border: 1px solid rgba(147, 197, 253, 0.16);
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-md);
+}
+.hero h1,
+.section-hero h1,
+.zbridge-hero h1 {
+  letter-spacing: -0.028em;
+  line-height: 1.18;
+  font-weight: 750;
 }
 html.dark .hero,
 html.dark .section-hero,
@@ -2432,12 +2621,16 @@ html.dark .zbridge-hero,
 body.dark .hero,
 body.dark .section-hero,
 body.dark .zbridge-hero {
-  background: linear-gradient(135deg, #0F172A 0%, #172554 100%);
-  border-color: #1E3A5F;
+  background-color: #091120;
+  background-image:
+    radial-gradient(rgba(147, 197, 253, 0.11) 1px, transparent 1px),
+    linear-gradient(135deg, #090F1E 0%, #101D38 62%, #132C58 100%);
+  border-color: rgba(79, 150, 255, 0.22);
 }
 
 .section-header.section-hero {
   background: var(--surface);
+  background-image: none;
   color: var(--text);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
@@ -2451,13 +2644,14 @@ body.dark .zbridge-hero {
 }
 
 .hero-tag {
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  padding: 3px 9px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 3.5px 9px;
   border-radius: 6px;
-  font-size: 11.5px;
+  font-size: 11.4px;
   font-weight: 600;
   letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
 }
 .hero .de-term,
 .section-hero .de-term {
@@ -2498,8 +2692,15 @@ body.dark .zbridge-hero {
 .gen-box {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: 12px;
   box-shadow: var(--shadow-sm);
+  transition: border-color 160ms ease, box-shadow 180ms ease;
+}
+
+.card-title {
+  color: var(--text);
+  letter-spacing: -0.02em;
+  font-weight: 750;
 }
 
 .aufgabe-head {
@@ -2512,6 +2713,7 @@ body.dark .zbridge-hero {
   border-radius: 8px;
 }
 
+/* Monograph Callouts: restrained tinted surface + 1px structural hairline */
 .callout,
 .intuition-box,
 .trap-box,
@@ -2526,25 +2728,93 @@ body.dark .zbridge-hero {
   box-shadow: none;
 }
 
+.callout {
+  background: color-mix(in srgb, var(--rwth-blue) 4.5%, var(--surface));
+  border-color: color-mix(in srgb, var(--rwth-blue) 22%, var(--border));
+}
+.callout.warn {
+  background: color-mix(in srgb, var(--accent-amber) 5%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent-amber) 26%, var(--border));
+}
+.callout.danger,
+.trap-box {
+  background: color-mix(in srgb, var(--accent-red) 4.5%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent-red) 26%, var(--border));
+}
+.callout.success,
+.plaus-box {
+  background: color-mix(in srgb, var(--accent-green) 4.5%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent-green) 24%, var(--border));
+}
 .intuition-box {
-  background: var(--accent-cyan-bg);
-  border-color: color-mix(in srgb, var(--accent-cyan) 28%, var(--border));
+  background: color-mix(in srgb, var(--accent-cyan) 4.5%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent-cyan) 24%, var(--border));
 }
 .rezept-box {
-  background: var(--rwth-blue-light);
-  border-color: color-mix(in srgb, var(--rwth-blue) 26%, var(--border));
+  background: color-mix(in srgb, var(--rwth-blue) 4.5%, var(--surface));
+  border-color: color-mix(in srgb, var(--rwth-blue) 24%, var(--border));
 }
 .practice-card {
   background: var(--surface);
-  border-color: color-mix(in srgb, var(--accent-purple) 26%, var(--border));
+  border-color: color-mix(in srgb, var(--accent-purple) 24%, var(--border));
 }
-.trap-box {
-  background: var(--accent-red-bg);
-  border-color: color-mix(in srgb, var(--accent-red) 30%, var(--border));
+.formula-box,
+.formula-card {
+  background: var(--surface-alt);
+  border-color: var(--border);
 }
-.plaus-box {
-  background: var(--accent-green-bg);
-  border-color: color-mix(in srgb, var(--accent-green) 28%, var(--border));
+
+/* Harmonized Precision Button Hierarchy inside Course Portals */
+.main .btn,
+.main .scenario-btn,
+.main .step-btn,
+.main .lab-preset-btn,
+.main .hint-btn {
+  border-radius: 8px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.main .btn.purple,
+.main .btn.cyan,
+.main .btn.secondary,
+.main .btn-mini {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border-strong) !important;
+  box-shadow: var(--shadow-sm);
+}
+.main .btn.purple:hover,
+.main .btn.cyan:hover,
+.main .btn.secondary:hover,
+.main .btn-mini:hover {
+  border-color: var(--rwth-blue) !important;
+  color: var(--rwth-blue) !important;
+  background: var(--rwth-blue-light) !important;
+  transform: translateY(-1px);
+}
+.main .btn.primary:hover,
+.main .btn:not(.purple):not(.cyan):not(.secondary):hover {
+  transform: translateY(-1px);
+}
+.main .btn:active,
+.main .scenario-btn:active,
+.main .step-btn:active,
+.main .done-toggle:active,
+.main .lab-preset-btn:active,
+.main .hint-btn:active {
+  transform: scale(0.97);
+}
+
+/* Crisp Editorial Tables inside Portals */
+.main table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.main tbody tr {
+  transition: background-color 140ms ease;
+}
+.main tbody tr:hover {
+  background: var(--surface-alt);
 }
 
 .blatt-divider {
@@ -2615,9 +2885,61 @@ body.dark .zbridge-hero {
 
 /* ---------- RESPONSIVE MOBILE DRAWER (<= 960px) ---------- */
 @media (max-width: 960px) {
+  .topbar {
+    height: 56px;
+    min-height: 56px;
+    padding: 0 12px;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .topbar-left {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    gap: 5px;
+  }
+  .topbar-right {
+    flex: 0 0 auto;
+    width: auto;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
   .sidebar-toggle-btn { display: none; }
-  .menu-btn { display: inline-flex; }
-  .sidebar-collapse-btn { display: inline-flex; }
+  .menu-btn {
+    display: inline-flex;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    min-height: 38px;
+    padding: 0;
+  }
+  .rwth-back-btn,
+  .topbar .theme-btn,
+  .topbar .notebook-btn,
+  .topbar .rwth-cmdk-trigger {
+    min-width: 36px;
+    min-height: 36px;
+    height: 36px;
+  }
+  .rwth-back-btn,
+  .topbar .theme-btn {
+    width: 36px;
+    padding: 0;
+  }
+  .sidebar-collapse-btn {
+    display: inline-flex;
+    width: 36px;
+    height: 36px;
+  }
+  .sidebar-hub-link {
+    min-height: 36px;
+    padding: 6px 8px;
+  }
+  .hub-jump-item {
+    min-height: 44px;
+    padding: 10px 12px;
+  }
 
   .layout {
     display: block;
@@ -2632,6 +2954,7 @@ body.dark .zbridge-hero {
     left: 0;
     bottom: 0;
     width: min(300px, 86vw);
+    padding-bottom: max(40px, calc(env(safe-area-inset-bottom) + 28px));
     transform: translateX(-100%);
     opacity: 0;
     pointer-events: none;
@@ -2645,13 +2968,13 @@ body.dark .zbridge-hero {
   }
   .main {
     margin-left: 0 !important;
-    padding: 18px 14px 88px;
+    padding: 16px 12px max(96px, calc(env(safe-area-inset-bottom) + 84px));
     max-width: 100%;
     min-width: 0;
     overflow-x: clip;
   }
   .nav-item {
-    min-height: 42px;
+    min-height: 44px;
   }
   .top-hub-link,
   .top-vorlesung-link {
@@ -2659,11 +2982,93 @@ body.dark .zbridge-hero {
   }
 }
 
+@media (max-width: 768px) {
+  .badge,
+  .slide-badge,
+  .page-ref,
+  .teil-badge {
+    white-space: normal;
+    max-width: 100%;
+    overflow-wrap: break-word;
+    line-height: 1.35;
+    text-align: left;
+  }
+  .hero,
+  .section-hero,
+  .zbridge-hero {
+    padding: 20px 16px;
+  }
+  .hero h1,
+  .section-hero h1,
+  .zbridge-hero h1 {
+    font-size: clamp(20px, 5.6vw, 25px);
+  }
+  .card,
+  .aufgabe-card,
+  .quiz-q,
+  .practice-card,
+  .lab-card {
+    padding: 15px 14px;
+  }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="file"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .topbar {
+    padding: 0 8px;
+    gap: 5px;
+  }
+  .topbar-left {
+    gap: 3px;
+  }
+  .topbar-right {
+    gap: 3px;
+  }
+  .topbar .brand {
+    gap: 6px;
+  }
+  .topbar .brand-logo {
+    width: 28px;
+    height: 28px;
+  }
+  .topbar .brand-badge,
+  .topbar .uebung-badge,
+  .topbar .uk-badge {
+    font-size: 10.5px;
+    padding: 3px 6px;
+    min-width: 0;
+    max-width: 100%;
+    flex-shrink: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .topbar .brand-badge ~ div,
+  .topbar .uebung-badge ~ div,
+  .topbar .uk-badge ~ div {
+    display: none;
+  }
+  .topbar .notebook-btn,
+  .topbar .rwth-cmdk-trigger {
+    width: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .layout,
   .sidebar,
+  .topbar,
   .section-view,
-  .ckey.highlight {
+  .ckey.highlight,
+  .rwth-course-nav a::after,
+  .rwth-read-progress,
+  html.rwth-page-entering body,
+  html.rwth-page-leaving body {
     transition: none !important;
     animation: none !important;
   }
@@ -2989,6 +3394,7 @@ html.notebook-mode pre {
   .rwth-srs-flag-btn,
   .rwth-cmdk-trigger,
   .rwth-cmdk-backdrop,
+  .rwth-read-progress,
   .sub-jump {
     display: none !important;
   }
@@ -3310,7 +3716,7 @@ window.SECTIONS['sec-et3-overview'] = String.raw`
     <div class="formula-card formula-box">
       <h4>3. Kutsal Temel &amp; Tekil Fonksiyonlar</h4>
       <div style="font-size:13.6px;line-height:1.7">
-        • <span class="de-term" data-tr="Birim Basamak Fonksiyonu">Sprungfunktion</span>: <span class="m-inline">ε(t) = <span class="m-mat m-cases"><table class="m-mat-tbl"><tr><td>0,</td><td>t&lt;0</td></tr><tr><td>1,</td><td>t≥ 0</td></tr></table></span></span><br>
+        • <span class="de-term" data-tr="Birim Basamak Fonksiyonu">Sprungfunktion</span>: <span class="m-inline">ε(t) = <span class="m-mat m-cases"><span class="m-mat-tbl"><span class="m-mat-row"><span class="m-mat-cell">0,</span><span class="m-mat-cell">t&lt;0</span></span><span class="m-mat-row"><span class="m-mat-cell">1,</span><span class="m-mat-cell">t≥ 0</span></span></span></span></span><br>
         • <span class="de-term" data-tr="Dikdörtgen / Üçgen">rect / Dreieck</span>: <span class="m-inline"><span class="m-op">rect</span>(t)</span>, <span class="m-inline">Λ(t) = 1−|t|</span><br>
         • <span class="de-term" data-tr="Kardinal Sinüs / Scha Tarak">si / Scha-Funktion</span>: <span class="m-inline"><span class="m-op">si</span>(x)=<span class="m-frac"><span class="m-num">sin x</span><span class="m-den">x</span></span></span>, <span class="m-inline">Ш(t)=<span class="m-bigop-inline"><span class="m-bigop-sym">∑</span><sub>n</sub></span> δ(t−n)</span>
       </div>
@@ -5097,7 +5503,7 @@ window.SECTIONS['sec-et3-v01-signals'] = String.raw`
     <!-- 2. Sprungfunktion (1.3) -->
     <div class="formula-card">
       <h4>② Birim Basamak — <span class="de-term" data-tr="t < 0 için 0, t ≥ 0 için 1 olan temel anahtarlama fonksiyonu.">Sprungfunktion</span> <span class="badge">(1.3)</span></h4>
-      <div class="m-disp"> ε(t) = <span class="m-mat m-cases"><table class="m-mat-tbl"><tr><td>0,</td><td>t &lt; 0</td></tr><tr><td>1,</td><td>t ≥ 0</td></tr></table></span> </div>
+      <div class="m-disp"> ε(t) = <span class="m-mat m-cases"><span class="m-mat-tbl"><span class="m-mat-row"><span class="m-mat-cell">0,</span><span class="m-mat-cell">t &lt; 0</span></span><span class="m-mat-row"><span class="m-mat-cell">1,</span><span class="m-mat-cell">t ≥ 0</span></span></span></span> </div>
       <p><strong>RWTH Kuralı:</strong> <span class="m-inline">u(t)</span> değil, mutlaka <strong><span class="m-inline">ε(t)</span></strong> yazılır! (<span class="m-inline">u(t)</span> gerilimdir).</p>
       <div class="diagram-box" style="padding:8px">
         <svg viewBox="0 0 280 120" width="280" height="120" aria-label="Birim basamak ε(t) grafiği">
@@ -5116,7 +5522,7 @@ window.SECTIONS['sec-et3-v01-signals'] = String.raw`
     <!-- 3. Rechteckimpuls (1.4) -->
     <div class="formula-card">
       <h4>③ Dikdörtgen Darbe — <span class="de-term" data-tr="Merkezi 0'da, genişliği 1 ve yüksekliği 1 olan darbe.">Rechteckimpuls</span> <span class="badge">(1.4)</span></h4>
-      <div class="m-disp"> <span class="m-op">rect</span>(t) = <span class="m-mat m-cases"><table class="m-mat-tbl"><tr><td>1,</td><td>|t| ≤ 1/2</td></tr><tr><td>0,</td><td>|t| &gt; 1/2</td></tr></table></span> </div>
+      <div class="m-disp"> <span class="m-op">rect</span>(t) = <span class="m-mat m-cases"><span class="m-mat-tbl"><span class="m-mat-row"><span class="m-mat-cell">1,</span><span class="m-mat-cell">|t| ≤ 1/2</span></span><span class="m-mat-row"><span class="m-mat-cell">0,</span><span class="m-mat-cell">|t| &gt; 1/2</span></span></span></span> </div>
       <p>Genişlik <span class="m-inline">1</span> (<span class="m-inline">[−0,5;<span class="m-thsp"></span> +0,5]</span>), yükseklik <span class="m-inline">1</span>, toplam alan <span class="m-inline">= 1</span>.</p>
       <div class="diagram-box" style="padding:8px">
         <svg viewBox="0 0 280 120" width="280" height="120" aria-label="Rechteckimpuls rect(t) grafiği">
@@ -5153,7 +5559,7 @@ window.SECTIONS['sec-et3-v01-signals'] = String.raw`
   <!-- 5. Dreieck-Impuls (1.5) Full width with left/right slopes -->
   <div class="formula-card">
     <h4>⑤ Üçgen Darbe — <span class="de-term" data-tr="Tabanı [-1, 1], tepesi 1 olan ve alanı 1 olan üçgen darbe Λ(t).">Dreieck-Impuls</span> <span class="m-inline">Λ(t)</span> <span class="badge">(1.5)</span></h4>
-    <div class="m-disp"> Λ(t) = <span class="m-mat m-cases"><table class="m-mat-tbl"><tr><td>1 − |t|,</td><td>|t| ≤ 1</td></tr><tr><td>0,</td><td>|t| &gt; 1</td></tr></table></span> &emsp; ⟺ &emsp; Λ(t) = <span class="m-mat m-cases"><table class="m-mat-tbl"><tr><td>1 + t,</td><td>−1 ≤ t ≤ 0 &emsp; (<span class="m-txt">sol eğim: </span>+1)</td></tr><tr><td>1 − t,</td><td>0 &lt; t ≤ 1 &emsp; (<span class="m-txt">sağ eğim: </span>−1)</td></tr><tr><td>0,</td><td>|t| &gt; 1</td></tr></table></span> </div>
+    <div class="m-disp"> Λ(t) = <span class="m-mat m-cases"><span class="m-mat-tbl"><span class="m-mat-row"><span class="m-mat-cell">1 − |t|,</span><span class="m-mat-cell">|t| ≤ 1</span></span><span class="m-mat-row"><span class="m-mat-cell">0,</span><span class="m-mat-cell">|t| &gt; 1</span></span></span></span> &emsp; ⟺ &emsp; Λ(t) = <span class="m-mat m-cases"><span class="m-mat-tbl"><span class="m-mat-row"><span class="m-mat-cell">1 + t,</span><span class="m-mat-cell">−1 ≤ t ≤ 0 &emsp; (<span class="m-txt">sol eğim: </span>+1)</span></span><span class="m-mat-row"><span class="m-mat-cell">1 − t,</span><span class="m-mat-cell">0 &lt; t ≤ 1 &emsp; (<span class="m-txt">sağ eğim: </span>−1)</span></span><span class="m-mat-row"><span class="m-mat-cell">0,</span><span class="m-mat-cell">|t| &gt; 1</span></span></span></span> </div>
     <p>Taban genişliği <span class="m-inline">2</span> (<span class="m-inline">[−1,<span class="m-thsp"></span> +1]</span>), tepe yüksekliği <span class="m-inline">1</span>, alan <span class="m-inline">=<span class="m-frac"><span class="m-num">1</span><span class="m-den">2</span></span><span class="m-cdot">·</span> 2 <span class="m-cdot">·</span> 1 = 1</span>. İntegrallerde mutlaka sol (<span class="m-inline">1+t</span>) ve sağ (<span class="m-inline">1−t</span>) parçayı ayrı yaz!</p>
     <div class="diagram-box" style="padding:10px">
       <svg viewBox="0 0 380 135" width="380" height="135" aria-label="Dreieck-Impuls Λ(t) grafiği">
@@ -5194,7 +5600,7 @@ window.SECTIONS['sec-et3-v01-signals'] = String.raw`
     </div>
     <div class="formula-card">
       <h4>Genel Dikdörtgen Darbe <span class="badge">(1.8)</span></h4>
-      <div class="m-disp"> s(t) = a<span class="m-op">rect</span><span class="m-delim">(</span><span class="m-frac"><span class="m-num">t − t<sub>0</sub></span><span class="m-den">T</span></span><span class="m-delim">)</span> = <span class="m-mat m-cases"><table class="m-mat-tbl"><tr><td>a,</td><td><span class="m-delim">|</span><span class="m-frac"><span class="m-num">t − t<sub>0</sub></span><span class="m-den">T</span></span><span class="m-delim">|</span> ≤ <span class="m-frac"><span class="m-num">1</span><span class="m-den">2</span></span></td></tr><tr><td>0,</td><td><span class="m-delim">|</span><span class="m-frac"><span class="m-num">t − t<sub>0</sub></span><span class="m-den">T</span></span><span class="m-delim">|</span> &gt; <span class="m-frac"><span class="m-num">1</span><span class="m-den">2</span></span></td></tr></table></span> </div>
+      <div class="m-disp"> s(t) = a<span class="m-op">rect</span><span class="m-delim">(</span><span class="m-frac"><span class="m-num">t − t<sub>0</sub></span><span class="m-den">T</span></span><span class="m-delim">)</span> = <span class="m-mat m-cases"><span class="m-mat-tbl"><span class="m-mat-row"><span class="m-mat-cell">a,</span><span class="m-mat-cell"><span class="m-delim">|</span><span class="m-frac"><span class="m-num">t − t<sub>0</sub></span><span class="m-den">T</span></span><span class="m-delim">|</span> ≤ <span class="m-frac"><span class="m-num">1</span><span class="m-den">2</span></span></span></span><span class="m-mat-row"><span class="m-mat-cell">0,</span><span class="m-mat-cell"><span class="m-delim">|</span><span class="m-frac"><span class="m-num">t − t<sub>0</sub></span><span class="m-den">T</span></span><span class="m-delim">|</span> &gt; <span class="m-frac"><span class="m-num">1</span><span class="m-den">2</span></span></span></span></span></span> </div>
       <p>Merkez <span class="m-inline">t = t<sub>0</sub></span>, toplam genişlik <span class="m-inline">T</span> (etkin aralık <span class="m-inline">[t<sub>0</sub> − T/2,&nbsp; t<sub>0</sub> + T/2]</span>), yükseklik <span class="m-inline">a</span>, alan <span class="m-inline">a<span class="m-cdot">·</span> T</span>.</p>
     </div>
   </div>
@@ -5286,7 +5692,7 @@ window.SECTIONS['sec-et3-v01-signals'] = String.raw`
   <div class="stepper">
     <div class="step-item" data-step-title="Adım 1: Orijinal s₂(τ) Parçalarını Sabitle">
       <p>İç değişkene <span class="m-inline">τ</span> diyelim. F.21(a)'dan <span class="m-inline">s<sub>2</sub>(τ)</span> şu iki parçadan oluşur:</p>
-      <div class="m-disp"> s<sub>2</sub>(τ) = <span class="m-mat m-cases"><table class="m-mat-tbl"><tr><td>1,</td><td>0 ≤ τ ≤ 1</td></tr><tr><td>2 − τ,</td><td>1 &lt; τ ≤ 2</td></tr><tr><td>0,</td><td><span class="m-txt">diğer tüm </span>τ</td></tr></table></span> </div>
+      <div class="m-disp"> s<sub>2</sub>(τ) = <span class="m-mat m-cases"><span class="m-mat-tbl"><span class="m-mat-row"><span class="m-mat-cell">1,</span><span class="m-mat-cell">0 ≤ τ ≤ 1</span></span><span class="m-mat-row"><span class="m-mat-cell">2 − τ,</span><span class="m-mat-cell">1 &lt; τ ≤ 2</span></span><span class="m-mat-row"><span class="m-mat-cell">0,</span><span class="m-mat-cell"><span class="m-txt">diğer tüm </span>τ</span></span></span></span> </div>
     </div>
     <div class="step-item" data-step-title="Adım 2: Şaşmaz Yerine Koyma — τ = 1 − t Yaz!">
       <p><span class="m-inline">s<sub>2</sub>(1−t)</span> için <span class="m-inline">τ</span> gördüğün her yere <span class="m-inline">1 − t</span> yazıp eşitsizlikleri <span class="m-inline">t</span> için çöz:</p>
@@ -5334,7 +5740,7 @@ window.SECTIONS['sec-et3-v01-signals'] = String.raw`
   <div class="grid-2">
     <div class="formula-card">
       <h4>Gerçel Aperiodik Üstel Fonksiyon</h4>
-      <div class="m-disp"> s(t) = e<sup>at</sup>ε(t) &emsp; <span class="m-mat m-cases"><table class="m-mat-tbl"><tr><td>= 0,</td><td>t &lt; 0</td></tr><tr><td>→ 0 &nbsp;&nbsp;(t → ∞),</td><td>a &lt; 0&nbsp;&nbsp;(<span class="m-txt">sönümleme</span>)</td></tr></table></span> </div>
+      <div class="m-disp"> s(t) = e<sup>at</sup>ε(t) &emsp; <span class="m-mat m-cases"><span class="m-mat-tbl"><span class="m-mat-row"><span class="m-mat-cell">= 0,</span><span class="m-mat-cell">t &lt; 0</span></span><span class="m-mat-row"><span class="m-mat-cell">→ 0 &nbsp;&nbsp;(t → ∞),</span><span class="m-mat-cell">a &lt; 0&nbsp;&nbsp;(<span class="m-txt">sönümleme</span>)</span></span></span></span> </div>
       <p><span class="m-inline">a &lt; 0</span> olduğunda zamanla sıfıra çöker (kararlı sistemlerin doğal davranışı); <span class="m-inline">a &gt; 0</span> olursa sonsuza patlar.</p>
     </div>
     <div class="formula-card">
@@ -5424,7 +5830,7 @@ window.SECTIONS['sec-et3-v01-rc-lti'] = String.raw`
     <div class="m-disp"> |H(F)| = <span class="m-sqrt"><span class="m-rad" aria-hidden="true"><svg class="m-rad-svg" viewBox="0 0 12 24" preserveAspectRatio="none"><path d="M0.5 14 L3.8 23 L10.5 0.7 L12 0.7" fill="none" stroke="currentColor" stroke-width="1.45" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="m-radbody"><span class="m-op">Re</span>{H(F)}<sup>2</sup> + <span class="m-op">Im</span>{H(F)}<sup>2</sup></span></span> = <span class="m-sqrt"><span class="m-rad" aria-hidden="true"><svg class="m-rad-svg" viewBox="0 0 12 24" preserveAspectRatio="none"><path d="M0.5 14 L3.8 23 L10.5 0.7 L12 0.7" fill="none" stroke="currentColor" stroke-width="1.45" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="m-radbody">H(F)<span class="m-cdot">·</span> H<sup>*</sup>(F)</span></span> </div>
     <p><strong>Faz (<span class="de-term" data-tr="Faz yanıtı: dört kadranlı doğru argüman açısı.">Phasenfunktion</span>):</strong></p>
     <div class="m-disp"> φ(F) = arctan<span class="m-delim">(</span><span class="m-frac"><span class="m-num"><span class="m-op">Im</span>{H(F)}</span><span class="m-den"><span class="m-op">Re</span>{H(F)}</span></span><span class="m-delim">)</span> ± k(F)<span class="m-cdot">·</span> π </div>
-    <div class="m-disp"> <span class="m-txt">mit </span> k(F) = 1 − ε<span class="m-delim">(</span><span class="m-op">Re</span>{H(F)}<span class="m-delim">)</span> = <span class="m-mat m-cases"><table class="m-mat-tbl"><tr><td>0,</td><td><span class="m-op">Re</span>{H(F)} ≥ 0 &nbsp;&nbsp;(<span class="m-txt">I. ve IV. Kadran</span>)</td></tr><tr><td>1,</td><td><span class="m-op">Re</span>{H(F)} &lt; 0 &nbsp;&nbsp;(<span class="m-txt">II. ve III. Kadran</span>)</td></tr></table></span> </div>
+    <div class="m-disp"> <span class="m-txt">mit </span> k(F) = 1 − ε<span class="m-delim">(</span><span class="m-op">Re</span>{H(F)}<span class="m-delim">)</span> = <span class="m-mat m-cases"><span class="m-mat-tbl"><span class="m-mat-row"><span class="m-mat-cell">0,</span><span class="m-mat-cell"><span class="m-op">Re</span>{H(F)} ≥ 0 &nbsp;&nbsp;(<span class="m-txt">I. ve IV. Kadran</span>)</span></span><span class="m-mat-row"><span class="m-mat-cell">1,</span><span class="m-mat-cell"><span class="m-op">Re</span>{H(F)} &lt; 0 &nbsp;&nbsp;(<span class="m-txt">II. ve III. Kadran</span>)</span></span></span></span> </div>
   </div>
 
   <div class="table-wrap">
@@ -6023,7 +6429,7 @@ window.SECTIONS['sec-et3-v02-faltung'] = String.raw`
 
   <div class="formula-card">
     <p><strong>Verilenler (1.35):</strong> <span class="m-inline">T = RC</span> olmak üzere RC impuls yanıtı ve <span class="m-inline">[0,<span class="m-thsp"></span> T<sub>0</sub>]</span> aralığındaki dikdörtgen darbe:</p>
-    <div class="m-disp"> h(t) = <span class="m-frac"><span class="m-num">1</span><span class="m-den">RC</span></span>e<sup>−t/(RC)</sup>ε(t), &emsp;&emsp; s(t) = a<span class="m-cdot">·</span> <span class="m-op">rect</span><span class="m-delim">(</span><span class="m-frac"><span class="m-num">t</span><span class="m-den">T<sub>0</sub></span></span> − <span class="m-frac"><span class="m-num">1</span><span class="m-den">2</span></span><span class="m-delim">)</span> = a<span class="m-cdot">·</span> <span class="m-op">rect</span><span class="m-delim">(</span><span class="m-frac"><span class="m-num">t − T<sub>0</sub>/2</span><span class="m-den">T<sub>0</sub></span></span><span class="m-delim">)</span> = <span class="m-mat m-cases"><table class="m-mat-tbl"><tr><td>a,</td><td>0 ≤ t ≤ T<sub>0</sub></td></tr><tr><td>0,</td><td><span class="m-txt">diğer yerler</span></td></tr></table></span> </div>
+    <div class="m-disp"> h(t) = <span class="m-frac"><span class="m-num">1</span><span class="m-den">RC</span></span>e<sup>−t/(RC)</sup>ε(t), &emsp;&emsp; s(t) = a<span class="m-cdot">·</span> <span class="m-op">rect</span><span class="m-delim">(</span><span class="m-frac"><span class="m-num">t</span><span class="m-den">T<sub>0</sub></span></span> − <span class="m-frac"><span class="m-num">1</span><span class="m-den">2</span></span><span class="m-delim">)</span> = a<span class="m-cdot">·</span> <span class="m-op">rect</span><span class="m-delim">(</span><span class="m-frac"><span class="m-num">t − T<sub>0</sub>/2</span><span class="m-den">T<sub>0</sub></span></span><span class="m-delim">)</span> = <span class="m-mat m-cases"><span class="m-mat-tbl"><span class="m-mat-row"><span class="m-mat-cell">a,</span><span class="m-mat-cell">0 ≤ t ≤ T<sub>0</sub></span></span><span class="m-mat-row"><span class="m-mat-cell">0,</span><span class="m-mat-cell"><span class="m-txt">diğer yerler</span></span></span></span></span> </div>
   </div>
 
   <div class="diagram-box">
@@ -7967,7 +8373,7 @@ window.SECTIONS['sec-et3-v05-laplace-stab'] = String.raw`
       <h4>Kararsız Örnek 2 — Genel <span class="m-inline">ξ ≤ 0</span> Sistemi (2.49, V05 F.38–39)</h4>
       <p>Aktif (pasif RLC ile gerçekleştirilemeyen!) 2 kutuplu bir sistemde <span class="m-inline">ξ ≤ 0</span> ise:</p>
       <div class="m-disp"> h(t) = A<span class="m-delim">[</span>e<sup>p<sub><span class="m-txt">P</span>,1</sub>t</sup> − e<sup>p<sub><span class="m-txt">P</span>,2</sub>t</sup><span class="m-delim">]</span>ε(t), &emsp; A = <span class="m-frac"><span class="m-num">ω<sub>0</sub></span><span class="m-den">2<span class="m-sqrt"><span class="m-rad" aria-hidden="true"><svg class="m-rad-svg" viewBox="0 0 12 24" preserveAspectRatio="none"><path d="M0.5 14 L3.8 23 L10.5 0.7 L12 0.7" fill="none" stroke="currentColor" stroke-width="1.45" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="m-radbody">ξ<sup>2</sup>−1</span></span></span></span>, &emsp; p<sub><span class="m-txt">P</span>,1/2</sub> = −ξω<sub>0</sub> ± ω<sub>0</sub><span class="m-sqrt"><span class="m-rad" aria-hidden="true"><svg class="m-rad-svg" viewBox="0 0 12 24" preserveAspectRatio="none"><path d="M0.5 14 L3.8 23 L10.5 0.7 L12 0.7" fill="none" stroke="currentColor" stroke-width="1.45" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="m-radbody">ξ<sup>2</sup>−1</span></span> </div>
-      <div class="m-disp"> H(p) = <span class="m-frac"><span class="m-num">ω<span class="m-subsup"><span class="m-sup">2</span><span class="m-sub">0</span></span></span><span class="m-den">(p − p<sub><span class="m-txt">P</span>,1</sub>)(p − p<sub><span class="m-txt">P</span>,2</sub>)</span></span>; &emsp; <span class="m-op">Re</span>{p} &gt; <span class="m-mat m-cases"><table class="m-mat-tbl"><tr><td>−ξω<sub>0</sub> + ω<sub>0</sub><span class="m-sqrt"><span class="m-rad" aria-hidden="true"><svg class="m-rad-svg" viewBox="0 0 12 24" preserveAspectRatio="none"><path d="M0.5 14 L3.8 23 L10.5 0.7 L12 0.7" fill="none" stroke="currentColor" stroke-width="1.45" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="m-radbody">ξ<sup>2</sup>−1</span></span>,</td><td>|ξ| ≥ 1</td></tr><tr><td><span class="m-op">Re</span>{−ξω<sub>0</sub> + jω<sub>0</sub><span class="m-sqrt"><span class="m-rad" aria-hidden="true"><svg class="m-rad-svg" viewBox="0 0 12 24" preserveAspectRatio="none"><path d="M0.5 14 L3.8 23 L10.5 0.7 L12 0.7" fill="none" stroke="currentColor" stroke-width="1.45" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="m-radbody">1−ξ<sup>2</sup></span></span>} = −ξω<sub>0</sub>,</td><td>|ξ| ≤ 1</td></tr></table></span> </div>
+      <div class="m-disp"> H(p) = <span class="m-frac"><span class="m-num">ω<span class="m-subsup"><span class="m-sup">2</span><span class="m-sub">0</span></span></span><span class="m-den">(p − p<sub><span class="m-txt">P</span>,1</sub>)(p − p<sub><span class="m-txt">P</span>,2</sub>)</span></span>; &emsp; <span class="m-op">Re</span>{p} &gt; <span class="m-mat m-cases"><span class="m-mat-tbl"><span class="m-mat-row"><span class="m-mat-cell">−ξω<sub>0</sub> + ω<sub>0</sub><span class="m-sqrt"><span class="m-rad" aria-hidden="true"><svg class="m-rad-svg" viewBox="0 0 12 24" preserveAspectRatio="none"><path d="M0.5 14 L3.8 23 L10.5 0.7 L12 0.7" fill="none" stroke="currentColor" stroke-width="1.45" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="m-radbody">ξ<sup>2</sup>−1</span></span>,</span><span class="m-mat-cell">|ξ| ≥ 1</span></span><span class="m-mat-row"><span class="m-mat-cell"><span class="m-op">Re</span>{−ξω<sub>0</sub> + jω<sub>0</sub><span class="m-sqrt"><span class="m-rad" aria-hidden="true"><svg class="m-rad-svg" viewBox="0 0 12 24" preserveAspectRatio="none"><path d="M0.5 14 L3.8 23 L10.5 0.7 L12 0.7" fill="none" stroke="currentColor" stroke-width="1.45" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="m-radbody">1−ξ<sup>2</sup></span></span>} = −ξω<sub>0</sub>,</span><span class="m-mat-cell">|ξ| ≤ 1</span></span></span></span> </div>
       <p><span class="m-inline">−1 &lt; ξ &lt; 0</span> iken <span class="m-inline">a = ξω<sub>0</sub> &lt; 0 ⟹ −a &gt; 0</span> olur; eşlenik kutup çifti <span class="m-inline">−a ± jβ</span> sağ yarı düzlemdedir (V05 F.39)!</p>
     </div>
   </div>
@@ -8753,7 +9159,7 @@ window.SECTIONS['sec-et3-v06v07-fourier-series'] = String.raw`
 
     <div class="step-item" data-step-title="Gösterim 2 (3.12)–(3.13): Genlik |S_p(k)| &amp; 4-Kadranlı Faz φ_p(k)">
       <p><span class="m-inline">S<sub>p</sub>(k) = |S<sub>p</sub>(k)|e<sup>jφ<sub>p</sub>(k)</sup></span> yazıp <span class="m-inline">|S<sub>p</sub>(k)| = <span class="m-sqrt"><span class="m-rad" aria-hidden="true"><svg class="m-rad-svg" viewBox="0 0 12 24" preserveAspectRatio="none"><path d="M0.5 14 L3.8 23 L10.5 0.7 L12 0.7" fill="none" stroke="currentColor" stroke-width="1.45" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="m-radbody"><span class="m-op">Re</span>{S<sub>p</sub>(k)}<sup>2</sup> + <span class="m-op">Im</span>{S<sub>p</sub>(k)}<sup>2</sup></span></span> = <span class="m-sqrt"><span class="m-rad" aria-hidden="true"><svg class="m-rad-svg" viewBox="0 0 12 24" preserveAspectRatio="none"><path d="M0.5 14 L3.8 23 L10.5 0.7 L12 0.7" fill="none" stroke="currentColor" stroke-width="1.45" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="m-radbody">S<sub>p</sub>(k)S<span class="m-subsup"><span class="m-sup">*</span><span class="m-sub">p</span></span>(k)</span></span></span> alırsak:</p>
-      <div class="m-disp"> φ<sub>p</sub>(k) = <span class="m-op">arctan2</span><span class="m-delim">(</span><span class="m-op">Re</span>{S<sub>p</sub>(k)},<span class="m-thsp"></span> <span class="m-op">Im</span>{S<sub>p</sub>(k)}<span class="m-delim">)</span> = arctan<span class="m-delim">(</span><span class="m-frac"><span class="m-num"><span class="m-op">Im</span>{S<sub>p</sub>(k)}</span><span class="m-den"><span class="m-op">Re</span>{S<sub>p</sub>(k)}</span></span><span class="m-delim">)</span> ± κ(k)<span class="m-cdot">·</span> π, &emsp; κ(k) = <span class="m-mat m-cases"><table class="m-mat-tbl"><tr><td>0,</td><td><span class="m-op">Re</span>{S<sub>p</sub>(k)} ≥ 0</td></tr><tr><td>1,</td><td><span class="m-op">Re</span>{S<sub>p</sub>(k)} &lt; 0</td></tr></table></span> </div>
+      <div class="m-disp"> φ<sub>p</sub>(k) = <span class="m-op">arctan2</span><span class="m-delim">(</span><span class="m-op">Re</span>{S<sub>p</sub>(k)},<span class="m-thsp"></span> <span class="m-op">Im</span>{S<sub>p</sub>(k)}<span class="m-delim">)</span> = arctan<span class="m-delim">(</span><span class="m-frac"><span class="m-num"><span class="m-op">Im</span>{S<sub>p</sub>(k)}</span><span class="m-den"><span class="m-op">Re</span>{S<sub>p</sub>(k)}</span></span><span class="m-delim">)</span> ± κ(k)<span class="m-cdot">·</span> π, &emsp; κ(k) = <span class="m-mat m-cases"><span class="m-mat-tbl"><span class="m-mat-row"><span class="m-mat-cell">0,</span><span class="m-mat-cell"><span class="m-op">Re</span>{S<sub>p</sub>(k)} ≥ 0</span></span><span class="m-mat-row"><span class="m-mat-cell">1,</span><span class="m-mat-cell"><span class="m-op">Re</span>{S<sub>p</sub>(k)} &lt; 0</span></span></span></span> </div>
       <div class="m-disp"> ⟹ s<sub>p</sub>(t) = S<sub>p</sub>(0) + 2<span class="m-bigop-stack"><span class="m-lim-top">∞</span><span class="m-bigop-sym">∑</span><span class="m-lim-bot">k=1</span></span> |S<sub>p</sub>(k)| <span class="m-cdot">·</span> cos<span class="m-delim">(</span>2π kFt + φ<sub>p</sub>(k)<span class="m-delim">)</span> </div>
     </div>
 
@@ -8894,7 +9300,7 @@ window.SECTIONS['sec-et3-v06v07-fourier-series'] = String.raw`
   <div class="stepper">
     <div class="step-item" data-step-title="İspat (3.29): Parseval Teoremi (Çift Toplam &amp; Ortogonalite)">
       <div class="m-disp"> L<sub>s</sub> = <span class="m-frac"><span class="m-num">1</span><span class="m-den">T</span></span><span class="m-int-wrap"><span class="m-int-sym">∫</span><span class="m-subsup"><span class="m-sup">T</span><span class="m-sub">0</span></span></span> |s<sub>p</sub>(t)|<sup>2</sup><span class="m-thsp"></span>dt = <span class="m-frac"><span class="m-num">1</span><span class="m-den">T</span></span><span class="m-int-wrap"><span class="m-int-sym">∫</span><span class="m-subsup"><span class="m-sup">T</span><span class="m-sub">0</span></span></span> s<sub>p</sub>(t)<span class="m-cdot">·</span> s<span class="m-subsup"><span class="m-sup">*</span><span class="m-sub">p</span></span>(t)<span class="m-thsp"></span>dt = <span class="m-frac"><span class="m-num">1</span><span class="m-den">T</span></span><span class="m-int-wrap"><span class="m-int-sym">∫</span><span class="m-subsup"><span class="m-sup">T</span><span class="m-sub">0</span></span></span> <span class="m-delim">(</span><span class="m-bigop-stack"><span class="m-lim-top">∞</span><span class="m-bigop-sym">∑</span><span class="m-lim-bot">k=−∞</span></span> S<sub>p</sub>(k)e<sup>j2π kFt</sup><span class="m-delim">)</span><span class="m-delim">(</span><span class="m-bigop-stack"><span class="m-lim-top">∞</span><span class="m-bigop-sym">∑</span><span class="m-lim-bot">l=−∞</span></span> S<span class="m-subsup"><span class="m-sup">*</span><span class="m-sub">p</span></span>(l)e<sup>−j2π lFt</sup><span class="m-delim">)</span>dt </div>
-      <div class="m-disp"> = <span class="m-frac"><span class="m-num">1</span><span class="m-den">T</span></span><span class="m-bigop-stack"><span class="m-lim-top">∞</span><span class="m-bigop-sym">∑</span><span class="m-lim-bot">k=−∞</span></span><span class="m-bigop-stack"><span class="m-lim-top">∞</span><span class="m-bigop-sym">∑</span><span class="m-lim-bot">l=−∞</span></span> S<sub>p</sub>(k)S<span class="m-subsup"><span class="m-sup">*</span><span class="m-sub">p</span></span>(l)<span class="m-ub"><span class="m-ubmain"><span class="m-int-wrap"><span class="m-int-sym">∫</span><span class="m-subsup"><span class="m-sup">T</span><span class="m-sub">0</span></span></span> e<sup>j2π(k−l)Ft</sup><span class="m-thsp"></span>dt</span><span class="m-ublbl"><span class="m-mat m-cases"><table class="m-mat-tbl"><tr><td>T,</td><td>k=l</td></tr><tr><td>0,</td><td>k≠ l</td></tr></table></span></span></span> = <strong><span class="m-bigop-inline"><span class="m-bigop-sym">∑</span><span class="m-subsup"><span class="m-sup">∞</span><span class="m-sub">k=−∞</span></span></span> |S<sub>p</sub>(k)|<sup>2</sup></strong> </div>
+      <div class="m-disp"> = <span class="m-frac"><span class="m-num">1</span><span class="m-den">T</span></span><span class="m-bigop-stack"><span class="m-lim-top">∞</span><span class="m-bigop-sym">∑</span><span class="m-lim-bot">k=−∞</span></span><span class="m-bigop-stack"><span class="m-lim-top">∞</span><span class="m-bigop-sym">∑</span><span class="m-lim-bot">l=−∞</span></span> S<sub>p</sub>(k)S<span class="m-subsup"><span class="m-sup">*</span><span class="m-sub">p</span></span>(l)<span class="m-ub"><span class="m-ubmain"><span class="m-int-wrap"><span class="m-int-sym">∫</span><span class="m-subsup"><span class="m-sup">T</span><span class="m-sub">0</span></span></span> e<sup>j2π(k−l)Ft</sup><span class="m-thsp"></span>dt</span><span class="m-ublbl"><span class="m-mat m-cases"><span class="m-mat-tbl"><span class="m-mat-row"><span class="m-mat-cell">T,</span><span class="m-mat-cell">k=l</span></span><span class="m-mat-row"><span class="m-mat-cell">0,</span><span class="m-mat-cell">k≠ l</span></span></span></span></span></span> = <strong><span class="m-bigop-inline"><span class="m-bigop-sym">∑</span><span class="m-subsup"><span class="m-sup">∞</span><span class="m-sub">k=−∞</span></span></span> |S<sub>p</sub>(k)|<sup>2</sup></strong> </div>
       <p><strong>Elektrik Gücü (<span class="m-inline">R</span> direncinde, <span class="m-inline">u(t)</span> Volt ise):</strong> <span class="m-inline">P<sub>R</sub> = <span class="m-frac"><span class="m-num">1</span><span class="m-den">R</span></span><span class="m-bigop-inline"><span class="m-bigop-sym">∑</span><span class="m-subsup"><span class="m-sup">∞</span><span class="m-sub">k=−∞</span></span></span> |U<sub>p</sub>(k)|<sup>2</sup>&nbsp;&nbsp;[<span class="m-txt">VA</span>]</span>.</p>
     </div>
 
@@ -9172,7 +9578,7 @@ window.SECTIONS['sec-et3-v07v08-fourier-trans'] = String.raw`
   <div class="stepper">
     <div class="step-item" data-step-title="1) Ähnlichkeit / Zeitdehnung (3.61)–(3.62): Zaman Sıkışırsa Spektrum Genişler!">
       <p><span class="m-inline">θ = bt ⟹ t = θ/b,&nbsp; dt = <span class="m-frac"><span class="m-num">1</span><span class="m-den">b</span></span>dθ</span> dönüşümünü uygulayalım (<span class="m-inline">b ≠ 0</span>):</p>
-      <div class="m-disp"> s(bt) <span class="m-fcorr">∘─●</span> <span class="m-int-wrap"><span class="m-int-sym">∫</span><span class="m-subsup"><span class="m-sup">∞</span><span class="m-sub">−∞</span></span></span> s(bt)e<sup>−j2π ft</sup><span class="m-thsp"></span>dt = <span class="m-mat m-cases"><table class="m-mat-tbl"><tr><td><span class="m-frac"><span class="m-num">1</span><span class="m-den">b</span></span><span class="m-int-wrap"><span class="m-int-sym">∫</span><span class="m-subsup"><span class="m-sup">∞</span><span class="m-sub">−∞</span></span></span> s(θ)e<sup>−j2π (f/b)θ</sup><span class="m-thsp"></span>dθ = <span class="m-frac"><span class="m-num">1</span><span class="m-den">b</span></span>S(f/b),</td><td>b &gt; 0</td></tr><tr><td><span class="m-frac"><span class="m-num">1</span><span class="m-den">b</span></span><span class="m-int-wrap"><span class="m-int-sym">∫</span><span class="m-subsup"><span class="m-sup">−∞</span><span class="m-sub">+∞</span></span></span> s(θ)e<sup>−j2π (f/b)θ</sup><span class="m-thsp"></span>dθ = −<span class="m-frac"><span class="m-num">1</span><span class="m-den">b</span></span>S(f/b),</td><td>b &lt; 0</td></tr></table></span> ⟹ <span class="m-boxed">s(bt) <span class="m-fcorr">∘─●</span> <span class="m-frac"><span class="m-num">1</span><span class="m-den">|b|</span></span>S<span class="m-delim">(</span><span class="m-frac"><span class="m-num">f</span><span class="m-den">b</span></span><span class="m-delim">)</span></span> </div>
+      <div class="m-disp"> s(bt) <span class="m-fcorr">∘─●</span> <span class="m-int-wrap"><span class="m-int-sym">∫</span><span class="m-subsup"><span class="m-sup">∞</span><span class="m-sub">−∞</span></span></span> s(bt)e<sup>−j2π ft</sup><span class="m-thsp"></span>dt = <span class="m-mat m-cases"><span class="m-mat-tbl"><span class="m-mat-row"><span class="m-mat-cell"><span class="m-frac"><span class="m-num">1</span><span class="m-den">b</span></span><span class="m-int-wrap"><span class="m-int-sym">∫</span><span class="m-subsup"><span class="m-sup">∞</span><span class="m-sub">−∞</span></span></span> s(θ)e<sup>−j2π (f/b)θ</sup><span class="m-thsp"></span>dθ = <span class="m-frac"><span class="m-num">1</span><span class="m-den">b</span></span>S(f/b),</span><span class="m-mat-cell">b &gt; 0</span></span><span class="m-mat-row"><span class="m-mat-cell"><span class="m-frac"><span class="m-num">1</span><span class="m-den">b</span></span><span class="m-int-wrap"><span class="m-int-sym">∫</span><span class="m-subsup"><span class="m-sup">−∞</span><span class="m-sub">+∞</span></span></span> s(θ)e<sup>−j2π (f/b)θ</sup><span class="m-thsp"></span>dθ = −<span class="m-frac"><span class="m-num">1</span><span class="m-den">b</span></span>S(f/b),</span><span class="m-mat-cell">b &lt; 0</span></span></span></span> ⟹ <span class="m-boxed">s(bt) <span class="m-fcorr">∘─●</span> <span class="m-frac"><span class="m-num">1</span><span class="m-den">|b|</span></span>S<span class="m-delim">(</span><span class="m-frac"><span class="m-num">f</span><span class="m-den">b</span></span><span class="m-delim">)</span></span> </div>
       <p>Eşdeğer biçim: <span class="m-inline">s(t/b) <span class="m-fcorr">∘─●</span> |b|S(bf)</span>, ve <span class="m-inline">b=−1</span>: <span class="m-inline">s(−t) <span class="m-fcorr">∘─●</span> S(−f)</span>.<br>
       <strong>RC Örneği:</strong> <span class="m-inline">h(t) = <span class="m-frac"><span class="m-num">1</span><span class="m-den">T</span></span>e<sup>−t/T</sup>ε(t) <span class="m-fcorr">∘─●</span> <span class="m-frac"><span class="m-num">1</span><span class="m-den">1+j2π fT</span></span></span>. Zaman sabitini <span class="m-inline">b</span> katına çıkarırsak <span class="m-inline">h<sub>1</sub>(t) = <span class="m-frac"><span class="m-num">1</span><span class="m-den">b</span></span>h(t/b) <span class="m-fcorr">∘─●</span> <span class="m-frac"><span class="m-num">1</span><span class="m-den">b</span></span>|b|<span class="m-frac"><span class="m-num">1</span><span class="m-den">1+j2π bfT</span></span> = <span class="m-frac"><span class="m-num">1</span><span class="m-den">1+j2π bfT</span></span></span> (<span class="m-inline">b&gt;0</span>).</p>
     </div>
@@ -9537,7 +9943,7 @@ window.SECTIONS['sec-et3-v09-hilbert-stft'] = String.raw`
     <div class="m-disp"> <span class="m-int-wrap"><span class="m-int-sym">∫</span><span class="m-subsup"><span class="m-sup">t</span><span class="m-sub">−∞</span></span></span> s(τ)<span class="m-thsp"></span>dτ &nbsp;<span class="m-stack"><span class="m-stacktop"><span class="m-cal">F</span></span><span class="m-stackbot">⟷</span></span>&nbsp; S(f)<span class="m-cdot">·</span><span class="m-delim">[</span><span class="m-frac"><span class="m-num">1</span><span class="m-den">2</span></span>δ(f) + <span class="m-frac"><span class="m-num">1</span><span class="m-den">j2π f</span></span><span class="m-delim">]</span> = <span class="m-frac"><span class="m-num">S(f)</span><span class="m-den">j2π f</span></span> + <span class="m-frac"><span class="m-num">1</span><span class="m-den">2</span></span>S(0)<span class="m-cdot">·</span>δ(f) &emsp;&emsp; (3.102) </div>
     <p><em>(Süzme özelliği <span class="m-inline">(1.26)</span>: <span class="m-inline">S(f)<span class="m-cdot">·</span>δ(f) = S(0)<span class="m-cdot">·</span>δ(f)</span> kullanıldı.)</em></p>
     <p><strong>2. Signum Fonksiyonu (V09 F.22):</strong></p>
-    <div class="m-disp"> ε(t) = <span class="m-mat m-cases"><table class="m-mat-tbl"><tr><td>0,</td><td>t &lt; 0</td></tr><tr><td>1/2,</td><td>t = 0</td></tr><tr><td>1,</td><td>t &gt; 0</td></tr></table></span>, &emsp;&emsp; <span class="m-op">sgn</span>(t) = 2ε(t) − 1 = <span class="m-mat m-cases"><table class="m-mat-tbl"><tr><td>−1,</td><td>t &lt; 0</td></tr><tr><td>0,</td><td>t = 0</td></tr><tr><td>1,</td><td>t &gt; 0</td></tr></table></span> &emsp;&emsp; (3.103) </div>
+    <div class="m-disp"> ε(t) = <span class="m-mat m-cases"><span class="m-mat-tbl"><span class="m-mat-row"><span class="m-mat-cell">0,</span><span class="m-mat-cell">t &lt; 0</span></span><span class="m-mat-row"><span class="m-mat-cell">1/2,</span><span class="m-mat-cell">t = 0</span></span><span class="m-mat-row"><span class="m-mat-cell">1,</span><span class="m-mat-cell">t &gt; 0</span></span></span></span>, &emsp;&emsp; <span class="m-op">sgn</span>(t) = 2ε(t) − 1 = <span class="m-mat m-cases"><span class="m-mat-tbl"><span class="m-mat-row"><span class="m-mat-cell">−1,</span><span class="m-mat-cell">t &lt; 0</span></span><span class="m-mat-row"><span class="m-mat-cell">0,</span><span class="m-mat-cell">t = 0</span></span><span class="m-mat-row"><span class="m-mat-cell">1,</span><span class="m-mat-cell">t &gt; 0</span></span></span></span> &emsp;&emsp; (3.103) </div>
     <div class="m-disp"> <span class="m-cal">F</span>{<span class="m-op">sgn</span>(t)} = 2<span class="m-delim">[</span><span class="m-frac"><span class="m-num">1</span><span class="m-den">2</span></span>δ(f) − j<span class="m-frac"><span class="m-num">1</span><span class="m-den">2π f</span></span><span class="m-delim">]</span> − δ(f) = −j<span class="m-frac"><span class="m-num">1</span><span class="m-den">π f</span></span> &emsp;&emsp; (3.104) </div>
   </div>
 
@@ -10237,12 +10643,12 @@ window.SECTIONS['sec-et3-v11-lsi-firiir'] = String.raw`
   <div class="grid-2">
     <div class="formula-card">
       <strong>(4.16) <span class="de-term" data-tr="Birim darbe dizisi">Einheitsimpuls</span> <span class="m-inline">δ(n)</span></strong>
-      <div class="m-disp"> δ(n) = <span class="m-mat m-cases"><table class="m-mat-tbl"><tr><td>1,</td><td>n = 0</td></tr><tr><td>0,</td><td>n ≠ 0</td></tr></table></span> </div>
+      <div class="m-disp"> δ(n) = <span class="m-mat m-cases"><span class="m-mat-tbl"><span class="m-mat-row"><span class="m-mat-cell">1,</span><span class="m-mat-cell">n = 0</span></span><span class="m-mat-row"><span class="m-mat-cell">0,</span><span class="m-mat-cell">n ≠ 0</span></span></span></span> </div>
       <p>Süzme özelliği (<span class="de-term" data-tr="Örnekleme / çekip alma özelliği">Ausblendeigenschaft</span>): <span class="m-inline"><span class="m-bigop-inline"><span class="m-bigop-sym">∑</span><span class="m-subsup"><span class="m-sup">∞</span><span class="m-sub">k=−∞</span></span></span> s(k)<span class="m-thsp"></span>δ(n − k) = s(n)</span>.</p>
     </div>
     <div class="formula-card">
       <strong>(4.17) <span class="de-term" data-tr="Birim basamak dizisi">Einheitssprung</span> <span class="m-inline">ε(n)</span></strong>
-      <div class="m-disp"> ε(n) = <span class="m-mat m-cases"><table class="m-mat-tbl"><tr><td>1,</td><td>n ≥ 0</td></tr><tr><td>0,</td><td>n &lt; 0</td></tr></table></span> </div>
+      <div class="m-disp"> ε(n) = <span class="m-mat m-cases"><span class="m-mat-tbl"><span class="m-mat-row"><span class="m-mat-cell">1,</span><span class="m-mat-cell">n ≥ 0</span></span><span class="m-mat-row"><span class="m-mat-cell">0,</span><span class="m-mat-cell">n &lt; 0</span></span></span></span> </div>
       <p>Bağlantı: <span class="m-inline">δ(n) = ε(n) − ε(n−1)</span> ve <span class="m-inline">ε(n) = <span class="m-bigop-inline"><span class="m-bigop-sym">∑</span><span class="m-subsup"><span class="m-sup">n</span><span class="m-sub">k=−∞</span></span></span> δ(k)</span>.</p>
     </div>
     <div class="formula-card">
@@ -10252,7 +10658,7 @@ window.SECTIONS['sec-et3-v11-lsi-firiir'] = String.raw`
     </div>
     <div class="formula-card">
       <strong>(4.19) <span class="de-term" data-tr="Üstel dizi">Exponentialfolge</span> <span class="m-inline">b<sup>n</sup>ε(n)</span></strong>
-      <div class="m-disp"> s(n) = b<sup>n</sup> ε(n) = <span class="m-mat m-cases"><table class="m-mat-tbl"><tr><td>b<sup>n</sup>,</td><td>n ≥ 0</td></tr><tr><td>0,</td><td>n &lt; 0</td></tr></table></span> </div>
+      <div class="m-disp"> s(n) = b<sup>n</sup> ε(n) = <span class="m-mat m-cases"><span class="m-mat-tbl"><span class="m-mat-row"><span class="m-mat-cell">b<sup>n</sup>,</span><span class="m-mat-cell">n ≥ 0</span></span><span class="m-mat-row"><span class="m-mat-cell">0,</span><span class="m-mat-cell">n &lt; 0</span></span></span></span> </div>
       <p><span class="m-inline">|b| &lt; 1</span> ise sönümlenir; <span class="m-inline">−1 &lt; b &lt; 0</span> ise işareti her adımda terslenerek (<span class="de-term" data-tr="Salınımlı">alternierend</span>) sönümlenir; <span class="m-inline">|b| &gt; 1</span> ise patlar.</p>
     </div>
   </div>
@@ -10944,7 +11350,7 @@ window.SECTIONS['sec-et3-v12-dtft-dft-fft'] = String.raw`
   <div class="stepper">
     <div class="step-item" data-step-title="Diklik (Orthogonalität) İspatı: IDFT(DFT(s_d)) = s_d">
       <p>(4.44)'ü (4.45) içine yazıp toplam sırasını değiştirirsek karşımıza karmaşık exponansiyellerin diklik toplamı çıkar:</p>
-      <div class="m-disp"> <span class="m-bigop-stack"><span class="m-lim-top">M−1</span><span class="m-bigop-sym">∑</span><span class="m-lim-bot">k=0</span></span> e<sup>j2π <span class="m-frac"><span class="m-num">k(m − n)</span><span class="m-den">M</span></span></sup> = <span class="m-mat m-cases"><table class="m-mat-tbl"><tr><td><span class="m-bigop-inline"><span class="m-bigop-sym">∑</span><span class="m-subsup"><span class="m-sup">M−1</span><span class="m-sub">k=0</span></span></span> 1 = M,</td><td>m ≡ n &nbsp;(<span class="m-op">mod</span><span class="m-thsp"></span> M)</td></tr><tr><td><span class="m-frac"><span class="m-num">1 − e<sup>j2π(m − n)</sup></span><span class="m-den">1 − e<sup>j2π(m − n)/M</sup></span></span> = <span class="m-frac"><span class="m-num">1 − 1</span><span class="m-den">≠ 0</span></span> = 0,</td><td>m ≠ n &nbsp;(<span class="m-op">mod</span><span class="m-thsp"></span> M)</td></tr></table></span> </div>
+      <div class="m-disp"> <span class="m-bigop-stack"><span class="m-lim-top">M−1</span><span class="m-bigop-sym">∑</span><span class="m-lim-bot">k=0</span></span> e<sup>j2π <span class="m-frac"><span class="m-num">k(m − n)</span><span class="m-den">M</span></span></sup> = <span class="m-mat m-cases"><span class="m-mat-tbl"><span class="m-mat-row"><span class="m-mat-cell"><span class="m-bigop-inline"><span class="m-bigop-sym">∑</span><span class="m-subsup"><span class="m-sup">M−1</span><span class="m-sub">k=0</span></span></span> 1 = M,</span><span class="m-mat-cell">m ≡ n &nbsp;(<span class="m-op">mod</span><span class="m-thsp"></span> M)</span></span><span class="m-mat-row"><span class="m-mat-cell"><span class="m-frac"><span class="m-num">1 − e<sup>j2π(m − n)</sup></span><span class="m-den">1 − e<sup>j2π(m − n)/M</sup></span></span> = <span class="m-frac"><span class="m-num">1 − 1</span><span class="m-den">≠ 0</span></span> = 0,</span><span class="m-mat-cell">m ≠ n &nbsp;(<span class="m-op">mod</span><span class="m-thsp"></span> M)</span></span></span></span> </div>
       <p>Sonuçta <span class="m-inline">M</span> ile öndeki <span class="m-inline"><span class="m-frac"><span class="m-num">1</span><span class="m-den">M</span></span></span> sadeleşir ve sadece <span class="m-inline">m = n</span> terimi <span class="m-inline">s<sub>d</sub>(n)</span> olarak sağ kalır!</p>
     </div>
     <div class="step-item" data-step-title="Periyodik Ayrık Dikdörtgen (2N₁ + 1 Nokta) Spektrumu — Adım 1">
@@ -10960,7 +11366,7 @@ window.SECTIONS['sec-et3-v12-dtft-dft-fft'] = String.raw`
     </div>
     <div class="step-item" data-step-title="Periyodik Dikdörtgen — Adım 3: Faz Tamamen Sadeleşir!">
       <p>Öndeki faz çarpanına bakın: <span class="m-inline">2N<sub>1</sub> − (2N<sub>1</sub> + 1) − (−1) = 0 ⟹ e<sup>j0</sup> = 1</span>! Yani bu simetrik dizinin spektrumu <strong>saf reeldir</strong>:</p>
-      <div class="m-disp"> S<sub>d</sub>(k) = <span class="m-mat m-cases"><table class="m-mat-tbl"><tr><td>2N<sub>1</sub> + 1,</td><td>k = r M</td></tr><tr><td><span class="m-frac"><span class="m-num">sin<span class="m-delim">(</span><span class="m-frac"><span class="m-num">2π k(N<sub>1</sub> + 1/2)</span><span class="m-den">M</span></span><span class="m-delim">)</span></span><span class="m-den">sin<span class="m-delim">(</span><span class="m-frac"><span class="m-num">π k</span><span class="m-den">M</span></span><span class="m-delim">)</span></span></span>,</td><td><span class="m-txt">diğer </span> k</td></tr></table></span> </div>
+      <div class="m-disp"> S<sub>d</sub>(k) = <span class="m-mat m-cases"><span class="m-mat-tbl"><span class="m-mat-row"><span class="m-mat-cell">2N<sub>1</sub> + 1,</span><span class="m-mat-cell">k = r M</span></span><span class="m-mat-row"><span class="m-mat-cell"><span class="m-frac"><span class="m-num">sin<span class="m-delim">(</span><span class="m-frac"><span class="m-num">2π k(N<sub>1</sub> + 1/2)</span><span class="m-den">M</span></span><span class="m-delim">)</span></span><span class="m-den">sin<span class="m-delim">(</span><span class="m-frac"><span class="m-num">π k</span><span class="m-den">M</span></span><span class="m-delim">)</span></span></span>,</span><span class="m-mat-cell"><span class="m-txt">diğer </span> k</span></span></span></span> </div>
     </div>
   </div>
 
@@ -16429,9 +16835,21 @@ window.__RWTH_HUB_ROOT = '../';
      2. COMPLETE PLANNER V3 SEEDER & SAFE FOCUS LOGGING (Fixes B1)
      -------------------------------------------------------------------------- */
   var JS_DAY_TO_TR = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+  var PLANNER_SCHEMA_REV = 6;
+
+  var PRAKTIKUM_INFO_EXAM_V5 = {
+    id: 'ex_praktikum_info',
+    ders: 'Praktikum Informatik',
+    kategori: 'Alttan Ders',
+    tur: 'Praktikum',
+    tarih: '2027-01-12',
+    not: '',
+    durum: 'Devam Ediyor'
+  };
 
   var DEFAULT_EXAMS_V3 = [
     { id: 'ex_1', ders: 'ET 1 — LSK 1', kategori: 'Alttan Ders', tur: 'LSK (Bonus Quiz)', tarih: '2026-11-25', not: 'Bugün! Bonus puan quiz', durum: 'Hazır' },
+    Object.assign({}, PRAKTIKUM_INFO_EXAM_V5),
     { id: 'ex_2', ders: 'ET 1 — LSK 2', kategori: 'Alttan Ders', tur: 'LSK (Bonus Quiz)', tarih: '2027-01-13', not: "ET 3 LSK'dan 1 gün önce — önceden hazır ol", durum: 'Devam Ediyor' },
     { id: 'ex_3', ders: 'ET 3 — LSK 1', kategori: 'Dönem Dersi', tur: 'LSK (Bonus Quiz)', tarih: '2027-01-14', not: 'ET 1 LSK 2 ile art arda günler', durum: 'Başlanmadı' },
     { id: 'ex_4', ders: 'ET 1 — LSK 3', kategori: 'Alttan Ders', tur: 'LSK (Bonus Quiz)', tarih: '2027-02-03', not: 'Final öncesi son bonus puan fırsatı', durum: 'Başlanmadı' },
@@ -16508,7 +16926,9 @@ window.__RWTH_HUB_ROOT = '../';
       var notStr = '';
       if (dayExams.length) {
         var hasKlausur = dayExams.some(function (x) { return String(x.tur || '').indexOf('Klausur') !== -1; });
-        gunTuru = hasKlausur ? 'Klausur Günü' : 'LSK Günü';
+        var hasLsk = dayExams.some(function (x) { return String(x.tur || '').indexOf('LSK') !== -1; });
+        if (hasKlausur) gunTuru = 'Klausur Günü';
+        else if (hasLsk) gunTuru = 'LSK Günü';
         var exNames = dayExams.map(function (x) { return x.ders; }).join(' + ');
         focus = exNames + ' + ' + focus;
         notStr = dayExams[0].not || '';
@@ -16526,11 +16946,55 @@ window.__RWTH_HUB_ROOT = '../';
     return logs;
   }
 
+  function hasPraktikumInfoExam(exams) {
+    return Array.isArray(exams) && exams.some(function (ex) {
+      if (!ex) return false;
+      if (ex.id === PRAKTIKUM_INFO_EXAM_V5.id) return true;
+      var norm = normTrAscii(ex.ders);
+      return norm.indexOf('praktik') !== -1 && norm.indexOf('info') !== -1;
+    });
+  }
+
+  function migratePlannerStateIfNeeded(parsed, persistIfChanged) {
+    if (!parsed || typeof parsed !== 'object') return false;
+    var prevRev = Number(parsed.meta && parsed.meta.schemaRevision) || 0;
+    if (prevRev >= PLANNER_SCHEMA_REV) return false;
+    if (Array.isArray(parsed.exams) && parsed.exams.length) {
+      var existingPrak = parsed.exams.find(function (ex) {
+        if (!ex) return false;
+        if (ex.id === PRAKTIKUM_INFO_EXAM_V5.id) return true;
+        var norm = normTrAscii(ex.ders);
+        return norm.indexOf('praktik') !== -1 && norm.indexOf('info') !== -1;
+      });
+      if (existingPrak) {
+        if (existingPrak.tarih === '2027-01-25') {
+          existingPrak.tarih = PRAKTIKUM_INFO_EXAM_V5.tarih;
+        }
+      } else if (prevRev < 5) {
+        parsed.exams.push(Object.assign({}, PRAKTIKUM_INFO_EXAM_V5));
+      }
+      parsed.exams.sort(function (a, b) {
+        return String((a && a.tarih) || '').localeCompare(String((b && b.tarih) || ''));
+      });
+    }
+    var minSavedMs = Date.parse('2026-12-01T12:00:01.000Z');
+    var curSavedMs = Date.parse((parsed.meta && parsed.meta.savedAt) || 0) || 0;
+    parsed.meta = Object.assign({}, parsed.meta, {
+      version: 3,
+      schemaRevision: PLANNER_SCHEMA_REV,
+      savedAt: curSavedMs >= minSavedMs ? parsed.meta.savedAt : new Date().toISOString()
+    });
+    if (persistIfChanged) {
+      safeSet(PLAN_KEY, JSON.stringify(parsed));
+    }
+    return true;
+  }
+
   function createCompleteDefaultPlannerState() {
     var exams = DEFAULT_EXAMS_V3.map(function (e) { return Object.assign({}, e); });
     var blocks = DEFAULT_WEEKLY_BLOCKS_V3.map(function (b) { return Object.assign({}, b); });
     return {
-      meta: { version: 3, schemaRevision: 4, savedAt: new Date().toISOString() },
+      meta: { version: 3, schemaRevision: PLANNER_SCHEMA_REV, savedAt: new Date().toISOString() },
       theme: safeGet(THEME_KEY, 'light') === 'dark' ? 'dark' : 'light',
       exams: exams,
       weeklyBlocks: blocks,
@@ -16565,6 +17029,7 @@ window.__RWTH_HUB_ROOT = '../';
           parsed.dailyLogs.sort(function (a, b) { return String(a.tarih || '').localeCompare(String(b.tarih || '')); });
         }
         if (!Array.isArray(parsed.timerSessions)) parsed.timerSessions = [];
+        migratePlannerStateIfNeeded(parsed, true);
         return parsed;
       }
     }
@@ -16600,7 +17065,7 @@ window.__RWTH_HUB_ROOT = '../';
       hours: hoursToAdd
     });
     if (planner.timerSessions.length > 30) planner.timerSessions.length = 30;
-    planner.meta = Object.assign({}, planner.meta, { version: 3, schemaRevision: 4, savedAt: new Date().toISOString() });
+    planner.meta = Object.assign({}, planner.meta, { version: 3, schemaRevision: PLANNER_SCHEMA_REV, savedAt: new Date().toISOString() });
     safeSet(PLAN_KEY, JSON.stringify(planner));
     return planner;
   }
@@ -16613,12 +17078,12 @@ window.__RWTH_HUB_ROOT = '../';
     var st = document.createElement('style');
     st.id = 'rwth-hub-tools-style';
     st.textContent =
-      '.rwth-ht-toast-wrap{position:fixed;right:20px;bottom:76px;z-index:9990;display:flex;flex-direction:column;gap:8px;max-width:340px;pointer-events:none;font-family:var(--font-sans,system-ui,-apple-system,sans-serif)}' +
+      '.rwth-ht-toast-wrap{position:fixed;right:20px;bottom:max(76px,calc(env(safe-area-inset-bottom) + 64px));z-index:9990;display:flex;flex-direction:column;gap:8px;max-width:340px;pointer-events:none;font-family:var(--font-sans,system-ui,-apple-system,sans-serif)}' +
       '.rwth-ht-toast{pointer-events:auto;background:var(--surface,#FFFFFF);color:var(--text,#0F172A);border:1px solid var(--border-strong,#CBD5E1);border-left:3.5px solid var(--rwth-blue,#00549F);border-radius:10px;padding:10px 14px;font-size:12.6px;font-weight:600;box-shadow:0 10px 28px rgba(15,23,42,.18);animation:rwthHtIn .18s ease}' +
       '.rwth-ht-toast.is-ok{border-left-color:#15803D}.rwth-ht-toast.is-warn{border-left-color:#D97706}.rwth-ht-toast.is-err{border-left-color:#DC2626}' +
       '@keyframes rwthHtIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}' +
       /* Floating Cross-Portal Focus Pill (bottom-left, never overlaps bottom-right PWA gear) */
-      '.rwth-focus-pill{position:fixed;left:18px;bottom:18px;z-index:94;display:inline-flex;align-items:center;gap:8px;padding:7px 10px 7px 12px;border-radius:999px;background:var(--surface,#FFFFFF);color:var(--text,#0F172A);border:1px solid var(--border-strong,#CBD5E1);box-shadow:0 8px 24px rgba(15,23,42,.16);font-family:var(--font-sans,system-ui,-apple-system,sans-serif);font-size:12px;font-weight:600}' +
+      '.rwth-focus-pill{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:94;display:inline-flex;align-items:center;gap:8px;padding:7px 10px 7px 12px;border-radius:999px;background:var(--surface,#FFFFFF);color:var(--text,#0F172A);border:1px solid var(--border-strong,#CBD5E1);box-shadow:0 8px 24px rgba(15,23,42,.16);font-family:var(--font-sans,system-ui,-apple-system,sans-serif);font-size:12px;font-weight:600}' +
       '.rwth-focus-pill[hidden]{display:none}' +
       '.rwth-focus-dot{width:8px;height:8px;border-radius:50%;background:var(--rwth-blue,#00549F);flex-shrink:0}' +
       '.rwth-focus-pill.is-running .rwth-focus-dot{animation:rwthFocusPulse 1.4s ease-in-out infinite}' +
@@ -16626,11 +17091,11 @@ window.__RWTH_HUB_ROOT = '../';
       '@keyframes rwthFocusPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.82)}}' +
       '.rwth-focus-time{font-variant-numeric:tabular-nums;font-weight:800;font-size:13px;letter-spacing:-.01em}' +
       '.rwth-focus-course{color:var(--text-muted,#64748B);font-size:11.5px}' +
-      '.rwth-focus-btn{border:1px solid var(--border,#DCE3EE);background:var(--surface-alt,#F1F5F9);color:var(--text,#0F172A);border-radius:999px;padding:3px 9px;font-size:11.2px;font-weight:700;cursor:pointer;line-height:1.35}' +
+      '.rwth-focus-btn{border:1px solid var(--border,#DCE3EE);background:var(--surface-alt,#F1F5F9);color:var(--text,#0F172A);border-radius:999px;padding:4px 10px;min-height:30px;font-size:11.4px;font-weight:700;cursor:pointer;line-height:1.35}' +
       '.rwth-focus-btn:hover{border-color:var(--rwth-blue,#00549F);color:var(--rwth-blue,#00549F)}' +
       '.rwth-focus-btn.is-primary{background:var(--rwth-blue,#00549F);border-color:var(--rwth-blue,#00549F);color:#FFFFFF}' +
       /* 1-Click SRS Error Log Button inside Course Cards */
-      '.rwth-srs-flag-btn{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:7px;border:1px solid var(--border-strong,#CBD5E1);background:var(--surface,#FFFFFF);color:var(--text-muted,#475569);font-family:var(--font-sans,system-ui,sans-serif);font-size:11.4px;font-weight:700;cursor:pointer;white-space:nowrap;transition:border-color .15s ease,color .15s ease,background-color .15s ease}' +
+      '.rwth-srs-flag-btn{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:5px 10px;border-radius:7px;border:1px solid var(--border-strong,#CBD5E1);background:var(--surface,#FFFFFF);color:var(--text-muted,#475569);font-family:var(--font-sans,system-ui,sans-serif);font-size:11.6px;font-weight:700;cursor:pointer;white-space:nowrap;transition:border-color .15s ease,color .15s ease,background-color .15s ease}' +
       '.rwth-srs-flag-btn:hover{border-color:#DC2626;color:#DC2626;background:rgba(220,38,38,.07)}' +
       '.rwth-srs-flag-btn.is-flagged{border-color:#DC2626;background:rgba(220,38,38,.12);color:#DC2626}' +
       'html.dark .rwth-srs-flag-btn.is-flagged{border-color:#F87171;background:rgba(248,113,113,.16);color:#FCA5A5}' +
@@ -16644,16 +17109,17 @@ window.__RWTH_HUB_ROOT = '../';
       '.rwth-cmdk-dialog{width:100%;max-width:620px;background:var(--surface,#FFFFFF);color:var(--text,#0F172A);border:1px solid var(--border-strong,#CBD5E1);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden;transform:translateY(-8px) scale(.98);transition:transform .16s ease}' +
       '.rwth-cmdk-backdrop.is-open .rwth-cmdk-dialog{transform:translateY(0) scale(1)}' +
       '.rwth-cmdk-head{display:flex;align-items:center;gap:10px;padding:12px 15px;border-bottom:1px solid var(--border,#DCE3EE)}' +
-      '.rwth-cmdk-input{flex:1;border:none;outline:none;background:transparent;color:var(--text,#0F172A);font-size:14.5px;font-weight:500;font-family:inherit}' +
-      '.rwth-cmdk-list{max-height:56vh;overflow-y:auto;padding:8px}' +
-      '.rwth-cmdk-item{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:none;border-radius:9px;background:transparent;color:var(--text,#0F172A);text-align:left;cursor:pointer;text-decoration:none;font-family:inherit;font-size:13px}' +
+      '.rwth-cmdk-input{flex:1;min-width:0;border:none;outline:none;background:transparent;color:var(--text,#0F172A);font-size:15px;font-weight:500;font-family:inherit}' +
+      '.rwth-cmdk-close{display:none;align-items:center;justify-content:center;width:32px;height:32px;border-radius:7px;border:1px solid var(--border,#DCE3EE);background:var(--surface-alt,#F1F5F9);color:var(--text-muted,#64748B);font-size:18px;line-height:1;cursor:pointer;flex-shrink:0}' +
+      '.rwth-cmdk-list{max-height:56vh;max-height:56dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px}' +
+      '.rwth-cmdk-item{width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:none;border-radius:9px;background:transparent;color:var(--text,#0F172A);text-align:left;cursor:pointer;text-decoration:none;font-family:inherit;font-size:13px}' +
       '.rwth-cmdk-item:hover,.rwth-cmdk-item.is-sel{background:var(--rwth-blue-light,rgba(0,84,159,.1));color:var(--rwth-blue,#00549F)}' +
       '.rwth-cmdk-item-main{display:flex;flex-direction:column;gap:2px;min-width:0}' +
       '.rwth-cmdk-item-title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
       '.rwth-cmdk-item-sub{font-size:11.5px;color:var(--text-muted,#64748B);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
       '.rwth-cmdk-tag{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;border:1px solid var(--border,#DCE3EE);color:var(--text-muted,#64748B);flex-shrink:0}' +
       '.rwth-cmdk-foot{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-top:1px solid var(--border,#DCE3EE);background:var(--surface-alt,#F8FAFC);font-size:11.2px;color:var(--text-muted,#64748B)}' +
-      '@media (max-width:640px){.rwth-cmdk-trigger span:not(.rwth-cmdk-icon-only),.rwth-cmdk-kbd{display:none}.rwth-focus-pill{left:10px;bottom:10px;max-width:calc(100vw - 80px);flex-wrap:wrap}}' +
+      '@media (max-width:640px){.rwth-cmdk-trigger span:not(.rwth-cmdk-icon-only),.rwth-cmdk-kbd{display:none}.rwth-cmdk-backdrop{padding:max(14px,env(safe-area-inset-top)) 12px 16px}.rwth-cmdk-input{font-size:16px}.rwth-cmdk-close{display:inline-flex}.rwth-cmdk-foot span:first-child{display:none}.rwth-ht-toast-wrap{left:12px;right:12px;max-width:none;bottom:max(72px,calc(env(safe-area-inset-bottom) + 64px))}.rwth-focus-pill{left:max(10px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100vw - 76px);flex-wrap:wrap;border-radius:14px}}' +
       '@media print{.rwth-ht-toast-wrap,.rwth-focus-pill,.rwth-srs-flag-btn,.rwth-cmdk-trigger,.rwth-cmdk-backdrop{display:none !important}}';
     document.head.appendChild(st);
   }
@@ -17054,7 +17520,7 @@ window.__RWTH_HUB_ROOT = '../';
       { title: 'RWTH Study Hub — Ana Komuta Merkezi', sub: 'Bugün, Hızlı Tekrar, Odak Sayacı & Sınav Radarı', tag: 'HUB', href: B + 'index.html' },
       { title: 'Planlayıcı v3 — Çalışma Programı & Takip', sub: 'Günlük plan, 7 günlük kartlar, sınav takvimi & 2s zamanlayıcı', tag: 'PLAN', href: B + 'planner/index.html' },
       { title: 'Akıllı Tekrar Merkezi (Smart SRS Hub)', sub: 'FSRS unutma eğrisi, dinamik ağırlıklar & Kırmızı Alarm kuyruğu', tag: 'SRS', href: B + 'srs/index.html' },
-      { title: 'Soru Tarzları & Çözüm Reçeteleri (46 Kalıp)', sub: 'ET3 (18), HÖMA 3 (16), GET1 (12) — sınav algoritmaları', tag: 'REÇETE', href: B + 'strategies/index.html' },
+      { title: 'Soru Tarzları & Çözüm Reçeteleri (49 Kalıp)', sub: 'ET3 (18), HÖMA 3 (19), GET1 (12) — sınav algoritmaları', tag: 'REÇETE', href: B + 'strategies/index.html' },
 
       // ET3
       { title: 'ET3 Vorlesung — V01–V12 (Signale & Systeme)', sub: 'Faltung, Laplace, RLC, Butterworth, Fourier, Hilbert, Bode, FFT', tag: 'ET3', href: B + 'et3/index.html' },
@@ -17082,9 +17548,13 @@ window.__RWTH_HUB_ROOT = '../';
       { title: 'HÖMA 3 · Kap. 8: Fourier Polinomları, Dirichlet & Parseval', sub: 'Sägezahn, sıçrama noktası yakınsaması & L²', tag: 'HÖMA3', href: B + 'homa3/index.html#sec-hm3-k8-konv' },
       { title: 'HÖMA 3 · Kap. 9: Stokastik (Bayes, Poisson, Tschebyschew)', sub: 'σ-Algebra, Urne, Beklenen değer, Varyans & 2D Normal', tag: 'HÖMA3', href: B + 'homa3/index.html#sec-hm3-k9-grund' },
       { title: 'HÖMA 3 · 35 Soruluk Zamanlı Klausur Simülatörü', sub: 'Hesap makinesiz HÖMA 3 sınav provası', tag: 'HÖMA3', href: B + 'homa3/index.html#sec-hm3-quiz' },
-      { title: 'HÖMA 3 Übung & KGÜ (Blatt 1–5 + Teil 1)', sub: '36 tam çözümlü görev, Teil A + Teil B + Fragenkatalog', tag: 'HM3 ÜB', href: B + 'homa3/uebung-kgu/index.html' },
+      { title: 'HÖMA 3 Übung & KGÜ (Blatt 1–9 + Teil 1)', sub: '65 tam çözümlü görev, Teil A + Teil B + 5 SVG Lab + 36 Soruluk Quiz', tag: 'HM3 ÜB', href: B + 'homa3/uebung-kgu/index.html' },
+      { title: 'HÖMA 3 · Blatt 6: Fubini Sınırları, Cavalieri, 2B Stokes & Schwerpunkt', sub: 'A21–A24 & B13–B15 (kutupsalsız 4 parçalı halka dahil)', tag: 'HM3 B06', href: B + 'homa3/uebung-kgu/index.html#sec-huk-b6' },
+      { title: 'HÖMA 3 · Blatt 7: 3B Normalbereich, 2 Delikli Green & Dirichlet-Kern', sub: 'A25–A28 & B16–B18 (|sin x| Fourier & D_N çekirdeği)', tag: 'HM3 B07', href: B + 'homa3/uebung-kgu/index.html#sec-huk-b7' },
+      { title: 'HÖMA 3 · Blatt 8: Faltung, 2L-Periyot, Parçalı C¹ Türev & Gibbs Aşımı', sub: 'A29–A32 & B19–B21 (Lab 4 Fourier & Gibbs dahil)', tag: 'HM3 B08', href: B + 'homa3/uebung-kgu/index.html#sec-huk-b8' },
+      { title: 'HÖMA 3 · Blatt 9: Borel–Cantelli, Pólya, 2 vs 4 Motor & ★ Ziegenproblem', sub: 'A33–A36, B22–B24 & ★ Monty Hall (Lab 5 Stochastik dahil)', tag: 'HM3 B09', href: B + 'homa3/uebung-kgu/index.html#sec-huk-b9' },
       { title: 'HÖMA 3 İzlenecekler — Sıralı Video Rehberi (Kap. 1–9)', sub: '3 Seviye (Giriş · Geliştirme · Üst Seviye) TR / DE / EN', tag: 'VİDEO', href: B + 'homa3/izlenecekler/index.html' },
-      { title: 'HÖMA 3 Soru Reçeteleri (16 Sınav Kalıbı)', sub: 'El ile çözüm algoritmaları ve önkoşul kontrol listesi', tag: 'REÇETE', href: B + 'strategies/index.html?course=homa3' },
+      { title: 'HÖMA 3 Soru Reçeteleri (19 Sınav Kalıbı)', sub: 'El ile çözüm algoritmaları ve önkoşul kontrol listesi', tag: 'REÇETE', href: B + 'strategies/index.html?course=homa3' },
 
       // GET1
       { title: 'GET1 / ET1 — LSK & Klausur Master Rehberi', sub: 'Kompleks sayılar, Lineer cebir, Gauß-Jordan, Kap. 02–05 devreler', tag: 'GET1', href: B + 'get1/index.html' },
@@ -17115,6 +17585,7 @@ window.__RWTH_HUB_ROOT = '../';
           '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>' +
           '<input type="search" class="rwth-cmdk-input" id="rwthCmdkInput" placeholder="Ders, konu, teorem, reçete veya eylem ara... (ör. integral, laplace, yedek)" autocomplete="off" />' +
           '<span class="rwth-cmdk-kbd">ESC</span>' +
+          '<button type="button" class="rwth-cmdk-close" id="rwthCmdkCloseBtn" aria-label="Aramayı kapat">×</button>' +
         '</div>' +
         '<div class="rwth-cmdk-list" id="rwthCmdkList" role="listbox"></div>' +
         '<div class="rwth-cmdk-foot">' +
@@ -17230,6 +17701,11 @@ window.__RWTH_HUB_ROOT = '../';
       if (ev.target === backdrop) closePalette();
     });
 
+    var closeBtn = document.getElementById('rwthCmdkCloseBtn');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closePalette);
+    }
+
     document.addEventListener('keydown', function (ev) {
       if ((ev.ctrlKey || ev.metaKey) && String(ev.key || '').toLowerCase() === 'k') {
         ev.preventDefault();
@@ -17272,11 +17748,13 @@ window.__RWTH_HUB_ROOT = '../';
     importFullBackup: promptImportFullBackup,
     addOrToggleSrsErrorLog: addOrToggleSrsErrorLog,
     planner: {
+      SCHEMA_REVISION: PLANNER_SCHEMA_REV,
       DEFAULT_EXAMS_V3: DEFAULT_EXAMS_V3,
       DEFAULT_WEEKLY_BLOCKS_V3: DEFAULT_WEEKLY_BLOCKS_V3,
       buildFullSemesterDailyLogs: buildFullSemesterDailyLogs,
       createCompleteDefaultPlannerState: createCompleteDefaultPlannerState,
       readOrCreatePlannerState: readOrCreatePlannerState,
+      migratePlannerStateIfNeeded: migratePlannerStateIfNeeded,
       logFocusMinutesToPlanner: logFocusMinutesToPlanner
     },
     focus: {
@@ -17609,14 +18087,14 @@ window.__RWTH_HUB_ROOT = '../';
         var jump = document.createElement('details');
         jump.className = 'hub-jump-menu';
         jump.innerHTML =
-          '<summary class="rwth-back-btn" aria-label="Menü" title="Portallar">' +
-            '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>' +
+          '<summary class="rwth-back-btn" aria-label="Tüm Portallar" title="Portallar">' +
+            '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>' +
           '</summary>' +
           '<div class="hub-jump-panel" role="menu">' +
             '<a class="hub-jump-item" href="' + ROOT_BASE + 'index.html" role="menuitem"><span>Ders Portalları</span><small>Ana Sayfa</small></a>' +
             '<a class="hub-jump-item" href="' + ROOT_BASE + 'srs/index.html" role="menuitem"><span>Akıllı Tekrar</span><small>SRS</small></a>' +
             '<a class="hub-jump-item" href="' + ROOT_BASE + 'planner/index.html" role="menuitem"><span>Planlayıcı v3</span><small>Takvim</small></a>' +
-            '<a class="hub-jump-item" href="' + ROOT_BASE + 'strategies/index.html" role="menuitem"><span>Soru Reçeteleri</span><small>46 Kalıp</small></a>' +
+            '<a class="hub-jump-item" href="' + ROOT_BASE + 'strategies/index.html" role="menuitem"><span>Soru Reçeteleri</span><small>49 Kalıp</small></a>' +
             '<div class="hub-jump-sep" role="separator"></div>' +
             '<a class="hub-jump-item" href="' + ROOT_BASE + 'et3/index.html" role="menuitem"><span>ET3</span><small>Signale</small></a>' +
             '<a class="hub-jump-item" href="' + ROOT_BASE + 'homa3/index.html" role="menuitem"><span>HÖMA 3</span><small>Math</small></a>' +
@@ -17626,46 +18104,296 @@ window.__RWTH_HUB_ROOT = '../';
       }
     }
 
-    // 3. Smart viewport alignment & outside-click close for Portallar dropdowns
+    // 3. Smart viewport alignment & outside-click close for Portallar & Mobile dropdowns
     function alignJumpPanel(menu) {
-      var panel = menu.querySelector('.hub-jump-panel, .planner-jump-panel');
+      var panel = menu.querySelector('.hub-jump-panel, .planner-jump-panel, .rwth-mobile-sheet, .rule-pills');
       if (!panel) return;
       panel.classList.remove('is-align-left');
       panel.style.left = '';
       panel.style.right = '';
       var rect = panel.getBoundingClientRect();
+      var vw = window.innerWidth;
       if (rect.left < 8) {
         panel.classList.add('is-align-left');
         panel.style.left = '0';
         panel.style.right = 'auto';
-      } else if (rect.right > window.innerWidth - 8) {
+        rect = panel.getBoundingClientRect();
+        if (rect.right > vw - 8) {
+          var shift = Math.round(rect.right - (vw - 8));
+          panel.style.left = Math.max(-rect.left + 8, -shift) + 'px';
+        }
+      } else if (rect.right > vw - 8) {
         panel.style.right = '0';
         panel.style.left = 'auto';
+        rect = panel.getBoundingClientRect();
+        if (rect.left < 8) {
+          var shiftR = Math.round(8 - rect.left);
+          panel.style.right = (-shiftR) + 'px';
+        }
       }
     }
 
-    document.querySelectorAll('.hub-jump-menu').forEach(function (menu) {
+    document.querySelectorAll('.hub-jump-menu, .rwth-mobile-menu, .header-rules-details').forEach(function (menu) {
       menu.addEventListener('toggle', function () {
         if (menu.open) alignJumpPanel(menu);
       });
     });
 
     window.addEventListener('resize', function () {
-      document.querySelectorAll('.hub-jump-menu[open]').forEach(alignJumpPanel);
+      document.querySelectorAll('.hub-jump-menu[open], .rwth-mobile-menu[open], .header-rules-details[open]').forEach(alignJumpPanel);
     }, { passive: true });
 
     document.addEventListener('click', function (ev) {
-      document.querySelectorAll('.hub-jump-menu[open], .header-rules-details[open]').forEach(function (menu) {
+      document.querySelectorAll('.hub-jump-menu[open], .rwth-mobile-menu[open], .header-rules-details[open]').forEach(function (menu) {
         if (!menu.contains(ev.target)) menu.removeAttribute('open');
       });
     });
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape') {
-        document.querySelectorAll('.hub-jump-menu[open], .header-rules-details[open]').forEach(function (menu) {
+        document.querySelectorAll('.hub-jump-menu[open], .rwth-mobile-menu[open], .header-rules-details[open]').forEach(function (menu) {
           menu.removeAttribute('open');
         });
       }
     });
+  }
+
+  function mountAwwwardsMotion() {
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. Subtle enter settle (skip when cosmic intro overlay is active on Hub)
+    if (!reduced) {
+      var intro = document.getElementById('cosmicIntro');
+      var introVisible = intro && !document.documentElement.classList.contains('intro-skipped');
+      if (!introVisible) {
+        document.documentElement.classList.add('rwth-page-entering');
+        setTimeout(function () {
+          document.documentElement.classList.remove('rwth-page-entering');
+        }, 280);
+      }
+
+      // Smooth cross-page settle on internal portal navigation
+      document.addEventListener('click', function (ev) {
+        if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+        var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+        if (!a) return;
+        if (a.closest && a.closest('#cosmicIntro')) return;
+        if (a.target && a.target !== '_self') return;
+        if (a.hasAttribute('download')) return;
+        var href = a.getAttribute('href') || '';
+        if (!href || href.charAt(0) === '#' || /^(https?:|mailto:|tel:|javascript:)/i.test(href)) return;
+        if (href.indexOf('intro=1') !== -1) return;
+        ev.preventDefault();
+        document.documentElement.classList.add('rwth-page-leaving');
+        setTimeout(function () {
+          window.location.href = a.href;
+        }, 125);
+      });
+
+      // Restore opacity on bfcache restore
+      window.addEventListener('pageshow', function () {
+        document.documentElement.classList.remove('rwth-page-leaving');
+      });
+    }
+
+    // 2. Calibrated sliding active-tab indicator across SRS, Planner & Strategies
+    function attachSlidingInk(containerSelector, itemSelector, activeSelector) {
+      var box = document.querySelector(containerSelector);
+      if (!box) return;
+      box.classList.add('rwth-sliding-tabs');
+      var ink = box.querySelector('.rwth-tab-ink');
+      if (!ink) {
+        ink = document.createElement('span');
+        ink.className = 'rwth-tab-ink';
+        ink.setAttribute('aria-hidden', 'true');
+        box.appendChild(ink);
+      }
+
+      function syncInk() {
+        var active = box.querySelector(activeSelector);
+        if (!active) {
+          box.classList.remove('has-ink');
+          ink.style.opacity = '0';
+          return;
+        }
+        var br = box.getBoundingClientRect();
+        var ar = active.getBoundingClientRect();
+        if (ar.width <= 0) {
+          box.classList.remove('has-ink');
+          ink.style.opacity = '0';
+          return;
+        }
+        var x = Math.round(ar.left - br.left + box.scrollLeft);
+        var w = Math.round(ar.width);
+        // Gracefully fall back to per-tab underline if wrapped onto multiple lines
+        var bottomDist = Math.abs(br.bottom - ar.bottom);
+        if (bottomDist > 12) {
+          box.classList.remove('has-ink');
+          ink.style.opacity = '0';
+          return;
+        }
+        box.classList.add('has-ink');
+        ink.style.opacity = '1';
+        ink.style.width = w + 'px';
+        ink.style.transform = 'translateX(' + x + 'px)';
+      }
+
+      syncInk();
+      setTimeout(syncInk, 120);
+      box.addEventListener('click', function () {
+        requestAnimationFrame(function () { setTimeout(syncInk, 20); });
+      });
+      if (typeof MutationObserver !== 'undefined') {
+        var mo = new MutationObserver(function () {
+          requestAnimationFrame(syncInk);
+        });
+        mo.observe(box, { subtree: true, attributes: true, attributeFilter: ['class'] });
+      }
+      window.addEventListener('resize', syncInk, { passive: true });
+    }
+
+    attachSlidingInk('#srsViewTabs', '.srs-tab', '.srs-tab.is-active');
+    attachSlidingInk('#main-tabs', '.tab-btn', '.tab-btn.active');
+
+    // 3. Calibrated 2px top reading-progress hairline on Course Portals
+    if (document.querySelector('.layout') && document.querySelector('.main')) {
+      var bar = document.getElementById('rwthReadProgress');
+      if (!bar) {
+        bar = document.createElement('div');
+        bar.id = 'rwthReadProgress';
+        bar.className = 'rwth-read-progress';
+        bar.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(bar);
+      }
+      var rafPending = false;
+      function updateProgress() {
+        rafPending = false;
+        var docEl = document.documentElement;
+        var scrollTop = window.scrollY || docEl.scrollTop || 0;
+        var maxScroll = Math.max(1, docEl.scrollHeight - window.innerHeight);
+        var ratio = Math.min(1, Math.max(0, scrollTop / maxScroll));
+        bar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+        bar.style.opacity = scrollTop > 24 ? '1' : '0';
+      }
+      window.addEventListener('scroll', function () {
+        if (!rafPending) {
+          rafPending = true;
+          requestAnimationFrame(updateProgress);
+        }
+      }, { passive: true });
+      updateProgress();
+    }
+    // 4. Machined-instrument pointer sheen on key cards (desktop fine pointer only)
+    var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (finePointer && !reduced) {
+      var sheenTargets = document.querySelectorAll('[data-sheen], .command-deck, .signal-bench, .srs-kpi-row, .grid-kpi, .strat-intro');
+      sheenTargets.forEach(function (el) {
+        el.classList.add('rwth-sheen-surface');
+        el.addEventListener('pointermove', function (ev) {
+          var r = el.getBoundingClientRect();
+          el.style.setProperty('--mx', Math.round(ev.clientX - r.left) + 'px');
+          el.style.setProperty('--my', Math.round(ev.clientY - r.top) + 'px');
+        }, { passive: true });
+      });
+    }
+
+    // 5. Editorial viewport scroll choreography (never hides anything already in view)
+    if (!reduced && typeof IntersectionObserver === 'function') {
+      var introNode = document.getElementById('cosmicIntro');
+      var introBlocking = introNode && !document.documentElement.classList.contains('intro-skipped');
+      if (!introBlocking) {
+        var revealNodes = Array.prototype.slice.call(
+          document.querySelectorAll('.course-band, .exam-radar-band, .srs-section, .recipes-section, .hub-footer')
+        );
+        var vh = window.innerHeight || 900;
+        var pending = [];
+        revealNodes.forEach(function (node) {
+          var rect = node.getBoundingClientRect();
+          if (rect.top > vh * 0.94) {
+            node.classList.add('rwth-reveal-pending');
+            pending.push(node);
+          }
+        });
+        if (pending.length) {
+          var revealIo = new IntersectionObserver(function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.remove('rwth-reveal-pending');
+              entry.target.classList.add('rwth-reveal-in');
+              obs.unobserve(entry.target);
+            });
+          }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+          pending.forEach(function (node) { revealIo.observe(node); });
+        }
+      }
+    }
+  }
+
+  function wrapBareTables() {
+    var tables = document.querySelectorAll('.main table');
+    tables.forEach(function (tbl) {
+      if (tbl.closest('.table-wrap, .m-mat')) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'table-wrap';
+      tbl.parentNode.insertBefore(wrap, tbl);
+      wrap.appendChild(tbl);
+    });
+    document.querySelectorAll('.main .gauss-matrix').forEach(function (gm) {
+      if (gm.closest('.table-wrap')) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'table-wrap';
+      gm.parentNode.insertBefore(wrap, gm);
+      wrap.appendChild(gm);
+    });
+  }
+
+  function mountMobileErgonomics() {
+    // 1. Mobile sidebar drawer dim backdrop + scroll lock + Escape close
+    var sidebar = document.getElementById('sidebar');
+    if (sidebar && !document.getElementById('rwthSidebarBackdrop')) {
+      var backdrop = document.createElement('div');
+      backdrop.id = 'rwthSidebarBackdrop';
+      backdrop.className = 'rwth-sidebar-backdrop';
+      backdrop.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(backdrop);
+
+      function syncBackdrop() {
+        var isOpen = sidebar.classList.contains('open') && window.innerWidth <= 960;
+        backdrop.classList.toggle('is-open', isOpen);
+        document.body.classList.toggle('rwth-drawer-open', isOpen);
+      }
+
+      backdrop.addEventListener('click', function () {
+        sidebar.classList.remove('open');
+        syncBackdrop();
+      });
+
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && sidebar.classList.contains('open')) {
+          sidebar.classList.remove('open');
+          syncBackdrop();
+        }
+      });
+
+      window.addEventListener('resize', syncBackdrop, { passive: true });
+      if (typeof MutationObserver === 'function') {
+        new MutationObserver(syncBackdrop).observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+      }
+      syncBackdrop();
+    }
+
+    // 2. Auto-dismiss fixed .de-popover tooltip on scroll so it never floats detached on mobile
+    var lastScrollY = window.scrollY || 0;
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY || 0;
+      if (Math.abs(y - lastScrollY) > 14) {
+        var pop = document.getElementById('dePopover');
+        if (pop && pop.style.display !== 'none') {
+          pop.style.display = 'none';
+          document.querySelectorAll('.de-term.active').forEach(function (el) { el.classList.remove('active'); });
+        }
+      }
+      lastScrollY = y;
+    }, { passive: true });
   }
 
   function boot() {
@@ -17673,8 +18401,14 @@ window.__RWTH_HUB_ROOT = '../';
     mountFloatingFocusPill();
     mountAutoHideTopbar();
     mountBackButtonAndMenus();
-    // Course portals mount sections in DOMContentLoaded; run slightly after to ensure .aufgabe-card exists
-    setTimeout(injectSrsErrorLogButtons, 60);
+    mountAwwwardsMotion();
+    mountMobileErgonomics();
+    wrapBareTables();
+    // Course portals mount sections in DOMContentLoaded; run slightly after to ensure .aufgabe-card & tables exist
+    setTimeout(function () {
+      injectSrsErrorLogButtons();
+      wrapBareTables();
+    }, 80);
   }
 
   if (document.readyState === 'loading') {

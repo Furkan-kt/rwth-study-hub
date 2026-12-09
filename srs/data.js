@@ -136,11 +136,11 @@
         { label: 'Skript', href: '../homa3/index.html', kind: 'SKRİPT' },
         { label: 'Übung & KGÜ', href: '../homa3/uebung-kgu/index.html', kind: 'PRATİK' },
         { label: 'İzlenecekler', href: '../homa3/izlenecekler/index.html', kind: 'VİDEO' },
-        { label: 'Reçeteler (16)', href: '../strategies/index.html?course=homa3', kind: 'REÇETE' }
+        { label: 'Reçeteler (19)', href: '../strategies/index.html?course=homa3', kind: 'REÇETE' }
       ],
       phasePlaybook: {
         FOUNDATION: 'Pzt (Skript) → Sal (Globalübung) → Çar (KGÜ) 3\'lü zincirini bozma. Anlamadığın teoremleri İzlenecekler 3-seviye video sırasıyla kapat.',
-        INTENSIVE: 'Soru Reçeteleri\'ndeki 16 kalıbı kapalı kitapla tanı. Kap. 1–4 (Vektör/İntegral) ile Kap. 7–9 (Diziler/Fourier/Stokastik) arasında karışık (interleaved) setler çöz.',
+        INTENSIVE: 'Soru Reçeteleri\'ndeki 19 kalıbı kapalı kitapla tanı. Kap. 1–4 (Vektör/İntegral) ile Kap. 7–9 (Diziler/Fourier/Stokastik) arasında karışık (interleaved) setler çöz.',
         CRUNCH: 'Son 5–8 yılın RWTH HöMa 3 Altklausurlarını hesap makinesiz, kronometreli çöz. Sınır kurma ve işaret hatalarını anında Error Log\'a at.',
         FINAL_SPRINT: 'Yeni ispat/konu ekleme. Sadece teorem önkoşul kontrol listesi (einfach zusammenhängend, C¹, M-Test) + Kırmızı Alarm soruları.'
       }
@@ -502,9 +502,9 @@
         stability: 8.5,
         repetitionCount: 1,
         isErrorLogItem: false,
-        notes: 'Bölgeyi mutlaka 2D çiz! Dönüşümde Jacobi determinantı |det J| (r veya r²sinθ) çarpanını asla unutma.',
-        portalHref: '../homa3/uebung-kgu/index.html',
-        portalLabel: 'Übung & KGÜ'
+        notes: 'Bölgeyi mutlaka 2D çiz! Blatt 6–7: Fubini sınırları (A21: ∬|f|=∞), Cavalieri koni (A22), Schwerpunkt (B14), 4 parçalı halka (B15) ve 3B Normalbereich (A25–26, B16).',
+        portalHref: '../homa3/uebung-kgu/index.html#sec-huk-b6',
+        portalLabel: 'Übung & KGÜ (Blatt 6–7)'
       },
       {
         id: 'top_homa3_4',
@@ -518,9 +518,9 @@
         stability: 4.4,
         repetitionCount: 0,
         isErrorLogItem: true,
-        notes: 'Kırmızı Alarm: Eğrinin yönelimini (pozitif = saat yönü tersi) ve dış normal vektörü ν yönünü çizimle doğrula; delikli bölgede iç sınır ters yönlü!',
-        portalHref: '../homa3/index.html',
-        portalLabel: 'HÖMA 3 Skript'
+        notes: 'Kırmızı Alarm: Eğrinin yönelimini (pozitif = saat yönü tersi) ve dış normal vektörü ν yönünü çizimle doğrula; delikli bölgede iç sınır CW (Blatt 6 A24 üçgen = 2, Blatt 7 B17 iki delik = 17π/2)!',
+        portalHref: '../homa3/uebung-kgu/index.html#sec-huk-b7/auf-b17',
+        portalLabel: 'Blatt 6–7 Stokes/Green'
       },
       {
         id: 'top_homa3_5',
@@ -550,9 +550,9 @@
         stability: 30.0,
         repetitionCount: 3,
         isErrorLogItem: false,
-        notes: 'Dirichlet sıçrama noktasında (f(x+)+f(x-))/2 ortalaması + Tschebyschew P(|X-μ|≥ε) ≤ σ²/ε² eşitsizliği.',
-        portalHref: '../homa3/index.html',
-        portalLabel: 'HÖMA 3 Skript'
+        notes: 'Blatt 7–9: Dirichlet çekirdeği (B18), Faltung & 2L-ölçekleme (A30–31), Gibbs ~%8,95 aşımı (B21), Borel–Cantelli (A33), 2 vs 4 motor (B23), Pólya (A35) & ★ Ziegenproblem 1/(1+q).',
+        portalHref: '../homa3/uebung-kgu/index.html#sec-huk-b8',
+        portalLabel: 'Blatt 8–9 Fourier & Stokastik'
       },
 
       // ===================== ET3 (6) =====================

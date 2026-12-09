@@ -1,6 +1,6 @@
 # RWTH Study Hub
 
-> **100% offline-capable engineering study platform** for RWTH Aachen courses (**ET3**, **HÖMA 3**, **GET1**), combining interactive bilingual (DE/TR) lecture & exercise portals, a dynamic **FSRS spaced-repetition & course-weighting engine**, a constraint-aware **weekly study planner**, and 46 exam solution recipes.
+> **100% offline-capable engineering study platform** for RWTH Aachen courses (**ET3**, **HÖMA 3**, **GET1**), combining interactive bilingual (DE/TR) lecture & exercise portals, a dynamic **FSRS spaced-repetition & course-weighting engine**, a constraint-aware **weekly study planner**, and 49 exam solution recipes.
 
 Zero runtime dependencies (no npm build chain required to run), offline-first PWA (`sw.js`), and single-command standalone HTML builds (`build_all.py`).
 
@@ -27,9 +27,9 @@ For full local setup, PWA installation, standalone Master HTML builds, and troub
 | **Study Hub** | `index.html` | Central dashboard: daily study command deck (Today / Quick Recall / Focus Timer), course portals, live exam countdown, and dynamic SRS load overview. |
 | **Smart SRS & Dynamic Weighting** | `srs/index.html` (`srs/engine.js`) | FSRS-inspired spaced repetition (`R(t) = e^(-t/S)`), Error Log priority queue, phase-aware dynamic course weighting (5% starvation floor), and constraint-checked weekly block allocation. |
 | **Study Planner v3** | `planner/index.html` | Daily & weekly 2-hour block scheduler with RWTH exam calendar sync, hard scheduling rules (`HÖMA 3` Mon–Wed, `ET3 ≠ MMET` same day, max 2 courses/day, 1 rest day), and focus timer. |
-| **Exam Solution Recipes** | `strategies/index.html` | 46 structured RWTH exam question patterns (ET3: 18, HÖMA 3: 16, GET1: 12) with 1–2–3 solution algorithms and trap checklists. |
+| **Exam Solution Recipes** | `strategies/index.html` | 49 structured RWTH exam question patterns (ET3: 18, HÖMA 3: 19, GET1: 12) with 1–2–3 solution algorithms and trap checklists. |
 | **ET3 Portals** | `et3/index.html`, `et3/uebung/`, `et3/kgu/` | Elektrotechnik 3 (Signale & Systeme): V01–V12 Vorlesung (22 modules, 11 labs), Übung (66 solutions), KGÜ (68 solutions). |
-| **HÖMA 3 Portals** | `homa3/index.html`, `homa3/uebung-kgu/`, `homa3/izlenecekler/` | Höhere Mathematik 3: Kap. 1–4 & 7–9 Skript (19 modules, 8 labs), combined Übung+KGÜ (36 tasks), and curated video roadmap. |
+| **HÖMA 3 Portals** | `homa3/index.html`, `homa3/uebung-kgu/`, `homa3/izlenecekler/` | Höhere Mathematik 3: Kap. 1–4 & 7–9 Skript (19 modules, 8 labs), combined Übung+KGÜ (Blatt 1–9 + Teil 1, 65 tasks, 5 SVG labs, 36-question quiz), and curated video roadmap. |
 | **GET1 Portal** | `get1/index.html` | Elektrotechnik 1 & Foundations (Complex Numbers, Linear Algebra, Kap. 02–05, 17 modules). |
 
 ---

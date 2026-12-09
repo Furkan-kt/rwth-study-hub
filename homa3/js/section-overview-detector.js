@@ -24,7 +24,7 @@ window.SECTIONS['sec-hm3-overview'] = String.raw`
     <li><strong>Kap. 8.1, 8.2, 8.5 (+ 8.3 Bessel/Parseval Köprüsü)</strong> = eski <strong>alte 7.1, 7.2, 7.5</strong> (Skript <strong>S. 61–75</strong> — <span class="de-term" data-tr="Fourier Serileri">Fourierreihen</span>).</li>
     <li><strong>Kap. 9.1–9.5</strong> = eski <strong>alte 8.1–8.5</strong> (Skript <strong>S. 80–100</strong> — <span class="de-term" data-tr="Stokastik / Olasılık Kuramı">Stochastik</span>).</li>
   </ul>
-  <p style="margin:0;font-size:13.5px"><strong>Sonraki Aşama Notu:</strong> <strong>Kap. 5–6</strong> (<span class="de-term" data-tr="Uzayda Yüzey İntegralleri ve 3B Stokes–Gauß Teoremleri">Räumliche Integralsätze</span>) ile birleşik <strong>Übung + KGÜ</strong> (<span class="de-term" data-tr="Büyük Alıştırma ve Küçük Grup Alıştırması">Großübung &amp; Kleingruppenübung</span>) çözüm portalı bir sonraki adımda bu platforma eklenecektir.</p>
+  <p style="margin:0;font-size:13.5px"><strong>Übung + KGÜ Portalı Aktif:</strong> Birleşik <a href="uebung-kgu/index.html" style="font-weight:700">Übung + KGÜ portalında</a> (<span class="de-term" data-tr="Büyük Alıştırma ve Küçük Grup Alıştırması">Großübung &amp; Kleingruppenübung</span>) <strong>Blatt 1–9 + Fragenkatalog Teil 1</strong> (<strong>65 tam çözümlü görev</strong>, <strong>5 canlı SVG Lab</strong> ve <strong>36 soruluk quiz</strong>) kullanıma hazırdır; <strong>Kap. 5–6</strong> (<span class="de-term" data-tr="Uzayda Yüzey İntegralleri ve 3B Stokes–Gauß Teoremleri">Räumliche Integralsätze</span>) ve Blatt 10+ içerikleri dersler ilerledikçe eklenecektir.</p>
 </div>
 
 <div class="card">
@@ -68,8 +68,8 @@ window.SECTIONS['sec-hm3-overview'] = String.raw`
   <div class="grid-3">
     <div class="card" style="margin:0;padding:14px">
       <div class="badge" style="margin-bottom:6px">Modül 2 • Refleks</div>
-      <h4 style="margin-top:0">26 Soru Tipi Dedektörü</h4>
-      <p style="font-size:12.8px">Kap. 1–4 ve 7–9 arasındaki 26 klasik sınav kalıbını ipucundan anında tanıma, 3 adımlık reçete ve el ile sağlama.</p>
+      <h4 style="margin-top:0">29 Soru Tipi Dedektörü</h4>
+      <p style="font-size:12.8px">Kap. 1–4, 7–9 ve Blatt 1–9 arasındaki 29 klasik sınav kalıbını ipucundan anında tanıma, 3 adımlık reçete ve el ile sağlama.</p>
       <button class="btn primary" type="button" onclick="goSec('sec-hm3-detector')">Dedektörü Aç →</button>
     </div>
 
@@ -332,31 +332,31 @@ window.SECTIONS['sec-hm3-overview'] = String.raw`
 `;
 
 /* ============================================================================
-   SECTION 2: SORU TİPİ DEDEKTÖRÜ (26 KLASİK HÖMA 3 KALIBI — KAP. 1–4, 7–9)
+   SECTION 2: SORU TİPİ DEDEKTÖRÜ (29 KLASİK HÖMA 3 KALIBI — KAP. 1–4, 7–9 + BLATT 1–9)
 ============================================================================ */
 window.SECTIONS['sec-hm3-detector'] = String.raw`
 <div class="section-hero hero">
   <div class="tag-row">
-    <span class="hero-tag">26 Klasik HÖMA 3 Sınav Kalıbı (Kap. 1–4, 7–9)</span>
+    <span class="hero-tag">29 Klasik HÖMA 3 Sınav Kalıbı (Kap. 1–4, 7–9 + Blatt 1–9)</span>
     <span class="hero-tag">Gör → Anında Tanı → Doğru Modüle Atla</span>
     <span class="hero-tag">Hesap Makinesiz El İle Sağlama İpuçları</span>
   </div>
   <h1>Soru Tipi Dedektörü: Klausur'da Soruyu Görür Görmez Ne Yapacaksın?</h1>
-  <p>HÖMA 3 sınavında sayılar ve fonksiyonlar değişir ama <strong>26 temel soru kalıbı</strong> her dönem aynı mantıkla gelir! Kap. 1'deki radyal alanlar ve \(\operatorname{div}/\operatorname{rot}\) kimliklerinden Kap. 2 Poincaré testine, Kap. 3 Leibniz–Majorante–Fubini'den Kap. 4 Stokes/Planimeter'e, Kap. 7–8 düzgün yakınsaklık/Fourier'den Kap. 9 Urnen–Bayes–Tschebyschew–2B Normal'e kadar soruda gördüğün ipucunu seç, 3 adımlık refleks reçetesini gör ve ilgili modüle atla.</p>
+  <p>HÖMA 3 sınavında sayılar ve fonksiyonlar değişir ama <strong>29 temel soru kalıbı</strong> her dönem aynı mantıkla gelir! Kap. 1'deki radyal alanlar ve \(\operatorname{div}/\operatorname{rot}\) kimliklerinden Kap. 2 Poincaré testine, Kap. 3 Leibniz–Majorante–Fubini–Schwerpunkt'tan Kap. 4 Stokes/Planimeter'e, Kap. 7–8 düzgün yakınsaklık/Fourier/Faltung/Gibbs'ten Kap. 9 Urnen–Bayes–Borel–Cantelli–Pólya–Ziegenproblem'e kadar soruda gördüğün ipucunu seç, 3 adımlık refleks reçetesini gör ve ilgili modüle atla.</p>
 </div>
 
 <div class="intuition-box">
   <strong>Neden Dedektör Hesap Makinesiz Sınavda Hayat Kurtarır?</strong>
-  90–120 dakikalık hesap makinesiz bir RWTH <span class="de-term" data-tr="Dönem Sonu Yazılı Sınavı">Hauptklausur</span>'da puan kaybının yarısı "Acaba burada doğrudan eğri integrali mi, yoksa 2B Stokes mu, yoksa potansiyel mi kuracaktım?" tereddüdüyle zamanın erimesinden kaynaklanır. Aşağıdaki <strong>26 soru kalıbının</strong> her birinde önce <em>soru işaretini (ipucunu)</em>, sonra <em>adım adım reçeteyi</em>, <em>sınav tuzağını</em>, <em>el ile sağlama testini</em> ve tek tıkla konuya atlama düğmesini bulacaksın.
+  90–120 dakikalık hesap makinesiz bir RWTH <span class="de-term" data-tr="Dönem Sonu Yazılı Sınavı">Hauptklausur</span>'da puan kaybının yarısı "Acaba burada doğrudan eğri integrali mi, yoksa 2B Stokes mu, yoksa potansiyel mi kuracaktım?" tereddüdüyle zamanın erimesinden kaynaklanır. Aşağıdaki <strong>29 soru kalıbının</strong> her birinde önce <em>soru işaretini (ipucunu)</em>, sonra <em>adım adım reçeteyi</em>, <em>sınav tuzağını</em>, <em>el ile sağlama testini</em> ve tek tıkla konuya atlama düğmesini bulacaksın.
 </div>
 
 <div class="card">
   <div class="card-header">
     <div>
-      <div class="card-title">İnteraktif HÖMA 3 Soru Tipi Dedektörü (26 Kalıp)</div>
-      <div style="font-size:13px;color:var(--text-muted)">Bölüm kategorisi seç veya soruda gördüğün kelimeyi/teoremi ara (ör. Poincaré, Leibniz, Fubini, Planimeter, M-Test, Dirichlet, Bayes, Tschebyschew)</div>
+      <div class="card-title">İnteraktif HÖMA 3 Soru Tipi Dedektörü (29 Kalıp)</div>
+      <div style="font-size:13px;color:var(--text-muted)">Bölüm kategorisi seç veya soruda gördüğün kelimeyi/teoremi ara (ör. Poincaré, Leibniz, Fubini, Schwerpunkt, Planimeter, M-Test, Faltung, Gibbs, Borel–Cantelli, Pólya, Ziegenproblem)</div>
     </div>
-    <span class="slide-badge">26 KLAUSUR KALIBI</span>
+    <span class="slide-badge">29 KLAUSUR KALIBI</span>
   </div>
   <div id="detector-mount"></div>
 </div>

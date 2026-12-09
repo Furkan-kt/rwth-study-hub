@@ -63,8 +63,9 @@ window.HM3_WATCHLIST_DATA = (function () {
       subtitle: 'Vektör Alanları, Gradient, Yönlü Türev, Divergenz, Rotation & Vektorpotential',
       studyHubNote: 'Videolar bittikten sonra RWTH Study Hub Kap. 1 ve Übungsblatt 1–2 üzerinden Levi-Civita (ε_ijk), Graßmann özdeşliği, radyal alanlar ve Coulomb potansiyelini tamamla.',
       studyLinks: [
-        { label: 'Skript Kap. 1', href: '../index.html' },
-        { label: 'Übung Blatt 1–2', href: '../uebung-kgu/index.html' }
+        { label: 'Skript Kap. 1', href: '../index.html#sec-hm3-k1-grad' },
+        { label: 'Übung Blatt 1–2', href: '../uebung-kgu/index.html#sec-huk-b1' },
+        { label: 'Kap. 1 Reçeteleri', href: '../../strategies/index.html?course=homa3&topic=hm3-k1' }
       ],
       playlists: [
         { label: 'Senin 51’lik Liste (BUders)', url: PL.BUDERS_51, lang: 'TR' },
@@ -102,8 +103,9 @@ window.HM3_WATCHLIST_DATA = (function () {
       subtitle: 'Eğri İntegrali (1. & 2. Tür), 1. Hauptsatz, Konservatif Alanlar & Potansiyel',
       studyHubNote: 'RWTH sınavında Poincaré Lemması, Sterngebiet (yıldız bölge), Homotopi ve delikli düzlem (R²\\{0\} vs R³\\{0\}) ayrımı çok kritiktir — Study Hub Kap. 2 ve Blatt 3–4 ile pekiştir.',
       studyLinks: [
-        { label: 'Skript Kap. 2', href: '../index.html' },
-        { label: 'Übung Blatt 3–4', href: '../uebung-kgu/index.html' }
+        { label: 'Skript Kap. 2', href: '../index.html#sec-hm3-k2-kurve' },
+        { label: 'Übung Blatt 3–4', href: '../uebung-kgu/index.html#sec-huk-b3' },
+        { label: 'Kap. 2 Reçeteleri', href: '../../strategies/index.html?course=homa3&topic=hm3-k2' }
       ],
       playlists: [
         { label: 'Senin 51’lik Liste (BUders)', url: PL.BUDERS_51, lang: 'TR' },
@@ -149,10 +151,13 @@ window.HM3_WATCHLIST_DATA = (function () {
       group: 'vektor',
       title: 'Kapitel 3 — Parameter- & Mehrfachintegrale',
       subtitle: 'Leibniz Kuralı, Majorantenkriterium, Çift & Üç Katlı İntegraller, Fubini & Normalbereich',
-      studyHubNote: 'Kap. 3.1–3.2 (Parameterintegrale & Majorantenkriterium) 51’lik listede hiç yoktur; aşağıdaki MathePeter + EN videolarla birlikte Study Hub Kap. 3 ve Blatt 2 / Blatt 5’i mutlaka çalış.',
+      studyHubNote: 'Kap. 3.1–3.2 (Parameterintegrale & Majorantenkriterium) 51’lik listede hiç yoktur; Blatt 2 & 5 (Gauß integrali, Leibniz) ile birlikte Blatt 6 (A21 Fubini sınırları, A22 Cavalieri, A23/B15 Normalbereich, B13 sıra değişimi, B14 Schwerpunkt) ve Blatt 7 (A25–A26, B16 3B hacim) çözümlerini mutlaka tamamla.',
       studyLinks: [
-        { label: 'Skript Kap. 3', href: '../index.html' },
-        { label: 'Übung Blatt 2 & 5', href: '../uebung-kgu/index.html' }
+        { label: 'Skript Kap. 3', href: '../index.html#sec-hm3-k3-mehrfach' },
+        { label: 'Blatt 5 (Param. & Gauß)', href: '../uebung-kgu/index.html#sec-huk-b5' },
+        { label: 'Blatt 6 (Fubini & 2B)', href: '../uebung-kgu/index.html#sec-huk-b6' },
+        { label: 'Blatt 7 (3B Normalbereich)', href: '../uebung-kgu/index.html#sec-huk-b7' },
+        { label: 'Kap. 3 Reçeteleri', href: '../../strategies/index.html?course=homa3&topic=hm3-k3' }
       ],
       playlists: [
         { label: 'Senin 51’lik Liste (BUders)', url: PL.BUDERS_51, lang: 'TR' },
@@ -173,20 +178,20 @@ window.HM3_WATCHLIST_DATA = (function () {
         v('k3-08', 2, 'Feynman\'s Technique of Integration', 'blackpenredpen', 'EN', 'Feynman #1', 'https://www.youtube.com/watch?v=YO38MCdj-GM', 'Parametreye göre türev alma pratiği.'),
         v('k3-09', 2, 'Integral of sin(x)/x from 0 to inf by Feynman\'s Technique', 'blackpenredpen', 'EN', 'Feynman #2', 'https://www.youtube.com/watch?v=s1zhYD4x6mY', 'Genelleştirilmiş parametre integrali örneği.'),
         v('k3-10', 2, 'Sınırları Verilmiş Çift Katlı İntegralleri Hesaplama', 'BUders', 'TR', '51’lik Liste #24', 'https://www.youtube.com/watch?v=G2TqwCO_Q2U'),
-        v('k3-11', 2, 'Çift Katlı İntegralde İntegral Alma Sırasını Değiştirme', 'BUders', 'TR', '51’lik Liste #25', 'https://www.youtube.com/watch?v=t1zi6vFd0p8', 'Fubini ile sıra değiştirme (Bsp. 3.10 — ∫₀^{2π}∫₀^{2π} x cos(xy) dx dy örneğinde Fubini ile önce y\'ye göre integre etme — mantığı).'),
-        v('k3-12', 2, 'Çift Katlı İntegral Yardımıyla Alan Hesaplama', 'BUders', 'TR', '51’lik Liste #39', 'https://www.youtube.com/watch?v=6RHaY_OaE5c'),
+        v('k3-11', 2, 'Çift Katlı İntegralde İntegral Alma Sırasını Değiştirme', 'BUders', 'TR', '51’lik Liste #25', 'https://www.youtube.com/watch?v=t1zi6vFd0p8', 'Fubini ile sıra değiştirme: Skript Bsp. 3.10 ile Blatt 6 B13(a)–(b) (ln(y)·y^x ve x·e^(xy)) ve A23 iki yönlü Normalbereich kurulumunun doğrudan temeli.'),
+        v('k3-12', 2, 'Çift Katlı İntegral Yardımıyla Alan Hesaplama', 'BUders', 'TR', '51’lik Liste #39', 'https://www.youtube.com/watch?v=6RHaY_OaE5c', 'Blatt 6 B14 (parabol dilimi Schwerpunkt) ve B15 (kutupsalsız 4 parçalı halka) için ön ısınma.'),
         v('k3-13', 2, 'Sınırları Verilmiş Üç Katlı İntegralleri Hesaplama', 'BUders', 'TR', '51’lik Liste #44', 'https://www.youtube.com/watch?v=8aGTGtpqrmE'),
-        v('k3-14', 2, 'Üç Katlı İntegralde Sınır Belirleme', 'BUders', 'TR', '51’lik Liste #46', 'https://www.youtube.com/watch?v=NKprMVm1sRI', '3B Normalbereich kurma.'),
+        v('k3-14', 2, 'Üç Katlı İntegralde Sınır Belirleme', 'BUders', 'TR', '51’lik Liste #46', 'https://www.youtube.com/watch?v=NKprMVm1sRI', '3B Normalbereich kurma — Blatt 7 A25 (kesik koni & oktaeder), A26 (eğik silindir) ve B16 (çeyrek küre) ile birebir.'),
         v('k3-15', 2, 'PRÜFUNG Gebietsintegral mit zwei Variablen: Doppelintegral cos(x+y)', 'MathePeter', 'DE', 'Mehrdim. Int. #7', 'https://www.youtube.com/watch?v=bfL0kO6zcck'),
         // Seviye 3
         v('k3-16', 3, 'The Leibniz rule for integrals: The Derivation', 'Flammable Maths', 'EN', 'Tekil Video · 17 dk', 'https://www.youtube.com/watch?v=wkh1Y7R1sOw', 'Skript Satz 3.3 — Leibniz kuralı: d/dy ∫_{α(y)}^{β(y)} f(x,y) dx = ∫ ∂_y f dx + f(β(y),y)β′(y) − f(α(y),y)α′(y) — tam türetimi.'),
         v('k3-17', 3, 'The Dirichlet Integral is destroyed by Feynman\'s Trick', 'Trefor Bazett', 'EN', 'Tekil Video · 8 dk', 'https://www.youtube.com/watch?v=ZZccxuOpb4k'),
         v('k3-18', 3, 'The integral that breaks Feynman\'s trick', 'Michael Penn', 'EN', 'Tekil Video · 11 dk', 'https://www.youtube.com/watch?v=fOfNSxl_AUQ', 'Majorantenkriterium olmadan neden türev alınamaz? (Skript Bsp. 3.4 — Dirichlet integrali karşı-örneği: ∫₀^∞ (sin(tx)/t) dt = (π/2)sgn(x) (x=0\'da süreksiz)).'),
-        v('k3-19', 3, 'Multidimensional Integration 3 | Fubini\'s Theorem', 'Bright Side of Maths', 'EN', 'Multidim. Int. #3', 'https://www.youtube.com/watch?v=enVTN9kIuE4'),
-        v('k3-20', 3, 'Multidimensional Integration 4 | Fubini\'s Theorem in Action', 'Bright Side of Maths', 'EN', 'Multidim. Int. #4', 'https://www.youtube.com/watch?v=mUrJgqmTFds'),
+        v('k3-19', 3, 'Multidimensional Integration 3 | Fubini\'s Theorem', 'Bright Side of Maths', 'EN', 'Multidim. Int. #3', 'https://www.youtube.com/watch?v=enVTN9kIuE4', 'Fubini koşullarının ne zaman bozulduğunu Blatt 6 A21 ((2−xy)xy·e^(−xy) karşı-örneği: 0 ≠ 1) ile karşılaştır.'),
+        v('k3-20', 3, 'Multidimensional Integration 4 | Fubini\'s Theorem in Action', 'Bright Side of Maths', 'EN', 'Multidim. Int. #4', 'https://www.youtube.com/watch?v=mUrJgqmTFds', 'Cavalieri kesit yöntemi (Blatt 6 A22 koni & Blatt 7 B16 çeyrek küre) ile eşleştir.'),
         v('k3-21', 3, 'Multidimensional Integration 12 | Differentiation Under The Integral Sign', 'Bright Side of Maths', 'EN', 'Multidim. Int. #12', 'https://www.youtube.com/watch?v=wVHf7eZfUl0', 'Majorantenkriterium teorik ispatı.'),
         v('k3-22', 3, 'Gaußsches Fehlerintegral: Integral e^(-t²/2) von -∞ bis +∞', 'MathePeter', 'DE', 'Mehrdim. Int. #6', 'https://www.youtube.com/watch?v=Ge5IWPttZ08', 'Übungsblatt 5 Gauß integrali ile birebir.'),
-        v('k3-23', 3, 'KLAUSUR Doppelintegral lösen: x·e^(x·y) über [0,a]×[0,b]', 'MathePeter', 'DE', 'Mehrdim. Int. #8', 'https://www.youtube.com/watch?v=FhEGl5JrgsM'),
+        v('k3-23', 3, 'KLAUSUR Doppelintegral lösen: x·e^(x·y) über [0,a]×[0,b]', 'MathePeter', 'DE', 'Mehrdim. Int. #8', 'https://www.youtube.com/watch?v=FhEGl5JrgsM', 'Blatt 6 B13(b) KGÜ görevi ile birebir aynı integral (a=b=1 → e−2)! Önce y’ye göre integre et.'),
         v('k3-24', 3, 'Volumenintegral Grenzen bestimmen + Polarkoordinaten', 'MathePeter', 'DE', 'Mehrdim. Int. #9', 'https://www.youtube.com/watch?v=lHmjB1rt5I0'),
         v('k3-25', 3, 'Zylinder durchstößt Kugel — Volumen berechnen', 'MathePeter', 'DE', 'Mehrdim. Int. #10', 'https://www.youtube.com/watch?v=5DkgebXzF-M', 'Skript Bsp. 3.22 — iki birim silindirin 1. oktanttaki kesişimi (0≤x≤1, 0≤y,z≤√(1−x²)) üzerinde 3B integral — tarzı 3B kesişim hacmi.')
       ]
@@ -198,9 +203,12 @@ window.HM3_WATCHLIST_DATA = (function () {
       group: 'vektor',
       title: 'Kapitel 4 — Düzlemde İntegral Teoremleri',
       subtitle: '2B Stokes / Green Teoremi, 2B Gauß Diverjans Teoremi & Planimeter Alan Formülü',
-      studyHubNote: 'Pozitif sınır yönelimi (sol el kuralı), halka bölgede iç sınırın CW dönüşü ve F⊥ = (-F₂, F₁) köprüsünü Study Hub Kap. 4’ten mutlaka kontrol et.',
+      studyHubNote: 'Pozitif sınır yönelimi (sol el kuralı), çok delikli bölgede iç sınırların CW dönüşü ve F⊥ = (−F₂, F₁) köprüsünü Study Hub Kap. 4 ile birlikte Blatt 6 A24 (üçgende 2B Stokes = 2) ve Blatt 7 B17 (iki delikli diskte alan = 17π/2) çözümlerinden pekiştir.',
       studyLinks: [
-        { label: 'Skript Kap. 4', href: '../index.html' }
+        { label: 'Skript Kap. 4', href: '../index.html#sec-hm3-k4-stokes' },
+        { label: 'Blatt 6 · A24 (2B Stokes)', href: '../uebung-kgu/index.html#sec-huk-b6/auf-a24' },
+        { label: 'Blatt 7 · B17 (2 Delikli Yönelim)', href: '../uebung-kgu/index.html#sec-huk-b7/auf-b17' },
+        { label: 'Kap. 4 Reçeteleri', href: '../../strategies/index.html?course=homa3&topic=hm3-k4' }
       ],
       playlists: [
         { label: 'Senin 51’lik Liste (BUders)', url: PL.BUDERS_51, lang: 'TR' },
@@ -209,10 +217,10 @@ window.HM3_WATCHLIST_DATA = (function () {
       ],
       videos: [
         // Seviye 1
-        v('k4-01', 1, 'Green Teoremi (Green\'s Theorem)', 'BUders', 'TR', '51’lik Liste #8', 'https://www.youtube.com/watch?v=lGgv2TJAv5A', 'RWTH Skript’te Satz 4.3 (2B Stokes).'),
+        v('k4-01', 1, 'Green Teoremi (Green\'s Theorem)', 'BUders', 'TR', '51’lik Liste #8', 'https://www.youtube.com/watch?v=lGgv2TJAv5A', 'RWTH Skript’te Satz 4.3 (2B Stokes) — Blatt 6 A24 üçgeninde doğrudan sınır + alan karşılaştırmasını çöz.'),
         v('k4-02', 1, 'Integralsatz von Green Einfach erklärt | Herleitung + Beispiel', 'MathePeter', 'DE', 'Integralsätze #6', 'https://www.youtube.com/watch?v=krzWPY9cy7o'),
         // Seviye 2
-        v('k4-03', 2, 'Green Teoremi ile Alan Hesaplama (Area with Green\'s Theorem)', 'BUders', 'TR', '51’lik Liste #9', 'https://www.youtube.com/watch?v=31Ka3z1qR00', 'Skript Bsp. 4.8 — Planimeter alan formülü: |D| = ½∮_{∂D}(x dy − y dx) = ∮ x dy = −∮ y dx — Planimeter alan formülü (1/2 çarpanına dikkat!).'),
+        v('k4-03', 2, 'Green Teoremi ile Alan Hesaplama (Area with Green\'s Theorem)', 'BUders', 'TR', '51’lik Liste #9', 'https://www.youtube.com/watch?v=31Ka3z1qR00', 'Skript Bsp. 4.8 Planimeter formülü ½∮(x dy − y dx) ve Blatt 7 B17 (iki delikli diskte dış CCW +9π, iç delikler CW −π/4−π/4 = 17π/2) ile birebir.'),
         v('k4-04', 2, 'Curl, Circulation, and Green\'s Theorem', 'Trefor Bazett', 'EN', 'Vector Calc #18', 'https://www.youtube.com/watch?v=JB99RbQAilI'),
         v('k4-05', 2, 'Divergence, Flux, and Green\'s Theorem (2D Gauß)', 'Trefor Bazett', 'EN', 'Vector Calc #19', 'https://www.youtube.com/watch?v=GsjJs71SBec', 'Skript Satz 4.7 (2B Gauß / Diverjans).'),
         // Seviye 3
@@ -328,7 +336,8 @@ window.HM3_WATCHLIST_DATA = (function () {
       subtitle: 'Noktasal vs. Düzgün Yakınsaklık, Limit–Türev/İntegral Değişimi, Weierstraß M-Test & L²',
       studyHubNote: 'Banach uzayı (C⁰, ‖·‖_sup), Cauchy-Hadamard yakınsaklık yarıçapı sınır noktaları (|z−z₀| = R) ve L² yarı-norm tuzağı için videoların hemen ardından Study Hub Kap. 7’ye geç.',
       studyLinks: [
-        { label: 'Skript Kap. 7', href: '../index.html' }
+        { label: 'Skript Kap. 7', href: '../index.html#sec-hm3-k7-konv' },
+        { label: 'Kap. 7 Reçeteleri', href: '../../strategies/index.html?course=homa3&topic=hm3-k7' }
       ],
       playlists: [
         { label: 'BUders — Noktasal & Düzgün Yakınsaklık (26)', url: PL.BUDERS_UNIFORM, lang: 'TR' },
@@ -378,9 +387,13 @@ window.HM3_WATCHLIST_DATA = (function () {
       group: 'analiz',
       title: 'Kapitel 8 — Fourierreihen',
       subtitle: 'Reel & Kompleks Fourier Serileri, Tek/Çift Simetri, Parseval, Dirichlet Çekirdeği & Yakınsaklık',
-      studyHubNote: 'RWTH Skript’te a₀/2 normalizasyonu, b_k = -2·Im(c_k) işareti, Dirichlet çekirdeği D_N(x) ve f(0) = f(2π) düzgün yakınsaklık koşulunu Study Hub Kap. 8’den mutlaka kontrol et.',
+      studyHubNote: 'RWTH Skript’te a₀/2 normalizasyonu, b_k = −2·Im(c_k) işareti, Dirichlet çekirdeği D_N(t) (Blatt 7 B18), tek/çift simetri & |sin x| (Blatt 7 A27–A28) ve Blatt 8’deki ileri teknikleri (A29 x·sin x, A30 Faltung χ∗χ, A31 2L-periyot e^t, A32/B19 yarım dalga & testere, B20 parçalı C¹ türev, B21 Gibbs ~%8,95 aşım) mutlaka birlikte çalış.',
       studyLinks: [
-        { label: 'Skript Kap. 8', href: '../index.html' }
+        { label: 'Skript Kap. 8', href: '../index.html#sec-hm3-k8-poly' },
+        { label: 'Blatt 7 (A27–28 & B18)', href: '../uebung-kgu/index.html#sec-huk-b7/auf-a27' },
+        { label: 'Blatt 8 (Faltung & Gibbs)', href: '../uebung-kgu/index.html#sec-huk-b8' },
+        { label: 'Lab 4: Fourier & Gibbs', href: '../uebung-kgu/index.html#sec-huk-labs-quiz/lab-huk-fourier-gibbs' },
+        { label: 'Kap. 8 Reçeteleri', href: '../../strategies/index.html?course=homa3&topic=hm3-k8' }
       ],
       playlists: [
         { label: 'Trefor Bazett — Fourier Series (5)', url: PL.TREFOR_FS, lang: 'EN' },
@@ -391,14 +404,14 @@ window.HM3_WATCHLIST_DATA = (function () {
         v('k8-01', 1, 'But what is a Fourier series? From heat flow to drawing with circles', '3Blue1Brown', 'EN', 'Sezgi · 24 dk', 'https://www.youtube.com/watch?v=r6sGWTCMz2k', 'Fourier fikrini bir daha unutmayacağın şekilde görselleştirir.'),
         v('k8-02', 1, 'Intro to FOURIER SERIES: The Big Idea', 'Trefor Bazett', 'EN', 'Fourier #1', 'https://www.youtube.com/watch?v=wmCIrpLBFds'),
         v('k8-03', 1, 'How to Compute a FOURIER SERIES // Formulas & Full Example', 'Trefor Bazett', 'EN', 'Fourier #2', 'https://www.youtube.com/watch?v=ijQaTAT3kOg'),
-        v('k8-04', 1, 'Computing the Fourier Series of EVEN or ODD Functions', 'Trefor Bazett', 'EN', 'Fourier #3', 'https://www.youtube.com/watch?v=Gs14OvCSxF4'),
-        v('k8-05', 1, 'The beautiful geometric view of FOURIER SERIES // Linear Algebra Perspective', 'Trefor Bazett', 'EN', 'Fourier #4', 'https://www.youtube.com/watch?v=1Ez1tn1mei8', 'L² ortonormal taban (ONS) sezgisi.'),
+        v('k8-04', 1, 'Computing the Fourier Series of EVEN or ODD Functions', 'Trefor Bazett', 'EN', 'Fourier #3', 'https://www.youtube.com/watch?v=Gs14OvCSxF4', 'Blatt 7 A27 (periyot kaydırma + tek/çift simetri) ve A28 (|sin x| çift → b_k=0) görevlerinin doğrudan temeli.'),
+        v('k8-05', 1, 'The beautiful geometric view of FOURIER SERIES // Linear Algebra Perspective', 'Trefor Bazett', 'EN', 'Fourier #4', 'https://www.youtube.com/watch?v=1Ez1tn1mei8', 'L² ortonormal taban (ONS) sezgisi — Blatt 7 B18 (T_N(T_N f) = T_N f dik izdüşüm) ve A28(b) ||T_N − T_M||₂² ile bağla.'),
         v('k8-06', 1, 'Parseval\'s Identity, Fourier Series, and Solving the Classic Pi Formula', 'Trefor Bazett', 'EN', 'Fourier #5', 'https://www.youtube.com/watch?v=WPeU34jndSw'),
         v('k8-07', 1, 'Fourier Serileri Kavramı Nedir?', 'BUders', 'TR', 'Fourier #1', 'https://www.youtube.com/watch?v=h5DUvcbdgzA'),
         v('k8-08', 1, 'Çift ve Tek Fonksiyon Nedir?', 'BUders', 'TR', 'Fourier #2', 'https://www.youtube.com/watch?v=N-D_XBdTs7w'),
         v('k8-09', 1, 'Çift ve Tek Fonksiyonlara Ait İntegral Kuralları', 'BUders', 'TR', 'Fourier #3', 'https://www.youtube.com/watch?v=UsdhiRe5A7c'),
         v('k8-10', 1, 'Fourier Serilerini Bulma Formülleri', 'BUders', 'TR', 'Fourier #4', 'https://www.youtube.com/watch?v=rFXlFkV5q80'),
-        v('k8-11', 1, 'Kompleks Fourier Serileri (Complex Fourier Series)', 'BUders', 'TR', 'Fourier #22', 'https://www.youtube.com/watch?v=Q0B00MUs8n8', 'RWTH’de c_k formu çok sık istenir.'),
+        v('k8-11', 1, 'Kompleks Fourier Serileri (Complex Fourier Series)', 'BUders', 'TR', 'Fourier #22', 'https://www.youtube.com/watch?v=Q0B00MUs8n8', 'RWTH’de c_k formu çok sık istenir — Blatt 8 A30 (Faltung), A31 (2L-periyot e^t), A32 (yarım dalga), B19 (yarım testere) ve B20 (öteleme/türev) c_k ile çözülür.'),
         // Seviye 2
         v('k8-12', 2, 'Fourier Serilerini Bulma Örnek Soru-1', 'BUders', 'TR', 'Fourier #5', 'https://www.youtube.com/watch?v=7GjJOpczf7I'),
         v('k8-13', 2, 'Fourier Serilerini Bulma Örnek Soru-2', 'BUders', 'TR', 'Fourier #6', 'https://www.youtube.com/watch?v=kwIQHPwKoSw'),
@@ -412,11 +425,11 @@ window.HM3_WATCHLIST_DATA = (function () {
         v('k8-21', 2, 'Kompleks Fourier Serileri Örnek Soru-1', 'BUders', 'TR', 'Fourier #23', 'https://www.youtube.com/watch?v=DTSax2RM47Y'),
         v('k8-22', 2, 'Kompleks Fourier Serileri Örnek Soru-2', 'BUders', 'TR', 'Fourier #24', 'https://www.youtube.com/watch?v=AfjEglNV43M'),
         // Seviye 3
-        v('k8-23', 3, 'Fourier Serilerinin Yakınsaklığı (Convergence of Fourier Series)', 'BUders', 'TR', 'Fourier #18', 'https://www.youtube.com/watch?v=RBdgdiQp45M', 'Sıçrama noktalarında (f(x⁺)+f(x⁻))/2 ortalaması.'),
+        v('k8-23', 3, 'Fourier Serilerinin Yakınsaklığı (Convergence of Fourier Series)', 'BUders', 'TR', 'Fourier #18', 'https://www.youtube.com/watch?v=RBdgdiQp45M', 'Sıçrama noktalarında (f(x⁺)+f(x⁻))/2 ortalaması — Blatt 8 A29(c) (T_N(0) = −1/N − 1/(N+1) → 0) ve B21 (Gibbs ~%8,95 aşım kanıtı) ile pekiştir.'),
         v('k8-24', 3, 'Fourier Serilerinin Yakınsaklığı Örnek Soru-1', 'BUders', 'TR', 'Fourier #19', 'https://www.youtube.com/watch?v=OQ9-XpFwd9g'),
         v('k8-25', 3, 'Fourier Serilerinin Yakınsaklığı Örnek Soru-2', 'BUders', 'TR', 'Fourier #20', 'https://www.youtube.com/watch?v=40lvFawtAmE'),
         v('k8-26', 3, 'Fourier Serilerinin Grafiğini Çizme', 'BUders', 'TR', 'Fourier #21', 'https://www.youtube.com/watch?v=YG002LBHSkw'),
-        v('k8-27', 3, 'Parseval Teoremi (Parseval\'s Theorem)', 'BUders', 'TR', 'Fourier #25', 'https://www.youtube.com/watch?v=Obpo9jwHmfA', 'Seri toplamı hesaplamalarının anahtarı.'),
+        v('k8-27', 3, 'Parseval Teoremi (Parseval\'s Theorem)', 'BUders', 'TR', 'Fourier #25', 'https://www.youtube.com/watch?v=Obpo9jwHmfA', 'Seri toplamı hesaplamalarının ve Blatt 7 A28(b) ||T_N f − T_M f||₂² = ½∑a_k² L² hata analizinin anahtarı.'),
         v('k8-28', 3, 'Parseval Teoremi Örnek Soru-1', 'BUders', 'TR', 'Fourier #26', 'https://www.youtube.com/watch?v=MgE1Eym_3bo'),
         v('k8-29', 3, 'Parseval Teoremi Örnek Soru-2', 'BUders', 'TR', 'Fourier #27', 'https://www.youtube.com/watch?v=kBCZHfILVp8'),
         v('k8-30', 3, 'Fourier-Analysis in 100 Minuten (Komplett-Überblick)', 'Prof. Weitz', 'DE', 'Tekil Ders · 100 dk', 'https://www.youtube.com/watch?v=zXd743X6I0w', 'Alman profesörden bütün teoriyi tek parça oturtma.'),
@@ -430,9 +443,12 @@ window.HM3_WATCHLIST_DATA = (function () {
       group: 'analiz',
       title: 'Kapitel 9 — Stochastik',
       subtitle: 'Kombinatorik (4 Urnenmodell), Bayes, Dağılımlar, Beklenen Değer, Varyans, Tschebyschew & 2B Normal',
-      studyHubNote: 'MathePeter’ın Stochastik listesi dağılımlarda (#55) biter; Kap. 9.4–9.5 (E(X), Var, Cov, Tschebyschew, 2B Normal) için Seviye 3’teki Harvard Stat 110 derslerini ve Study Hub Kap. 9’u kullan.',
+      studyHubNote: 'MathePeter’ın Stochastik listesi dağılımlarda (#55) biter; Kap. 9.1–9.2 temellerini hemen Blatt 9 (A33 Borel–Cantelli, A34 zincir kuralı, A35 Pólya Urne, A36 Radarkontrolle, B22 keskin sınırlar & minimal |Ω|=4, B23 2 vs 4 motor, B24 Diabetes, ★ Ziegenproblem) + Lab 5 ile pekiştir; Kap. 9.4–9.5 için Harvard Stat 110 + Study Hub Kap. 9’a geç.',
       studyLinks: [
-        { label: 'Skript Kap. 9', href: '../index.html' }
+        { label: 'Skript Kap. 9', href: '../index.html#sec-hm3-k9-grund' },
+        { label: 'Blatt 9 (8 Görev + ★ Monty Hall)', href: '../uebung-kgu/index.html#sec-huk-b9' },
+        { label: 'Lab 5: Motor, Monty Hall & Pólya', href: '../uebung-kgu/index.html#sec-huk-labs-quiz/lab-huk-stochastik' },
+        { label: 'Kap. 9 Reçeteleri', href: '../../strategies/index.html?course=homa3&topic=hm3-k9' }
       ],
       playlists: [
         { label: 'MathePeter — Stochastik (60)', url: PL.MP_STOCH, lang: 'DE' },
@@ -445,10 +461,10 @@ window.HM3_WATCHLIST_DATA = (function () {
         v('k9-03', 1, 'Übersicht Kombinatorik: Variation, Kombination, Permutation', 'MathePeter', 'DE', 'Stochastik #2', 'https://www.youtube.com/watch?v=ihUUxabyGJo'),
         v('k9-04', 1, 'KOMBINATORIK: n und k richtig bestimmen', 'MathePeter', 'DE', 'Stochastik #3', 'https://www.youtube.com/watch?v=ogGMMAR5f4I'),
         v('k9-05', 1, 'Laplace Wahrscheinlichkeit SUPER EINFACH!', 'MathePeter', 'DE', 'Stochastik #44', 'https://www.youtube.com/watch?v=464CtKy1XhQ'),
-        v('k9-06', 1, 'Stochastische Unabhängigkeit (mit / ohne Zurücklegen)', 'MathePeter', 'DE', 'Stochastik #46', 'https://www.youtube.com/watch?v=TmJXfgqVZ74'),
-        v('k9-07', 1, 'Bedingte Wahrscheinlichkeit | Venn- & Baumdiagramm', 'MathePeter', 'DE', 'Stochastik #47', 'https://www.youtube.com/watch?v=sgd6lVrG7Wk'),
-        v('k9-08', 1, 'Satz der totalen Wahrscheinlichkeit (GTW)', 'MathePeter', 'DE', 'Stochastik #48', 'https://www.youtube.com/watch?v=gyYarap5pUw', 'Skript Satz 9.14: Toplam Olasılık P(B)=∑P(B|Aᵢ)P(Aᵢ) & Bayes Formülü P(Aₖ|B)=P(B|Aₖ)P(Aₖ)/P(B).'),
-        v('k9-09', 1, 'Satz von Bayes | Herleitung + Beispiel', 'MathePeter', 'DE', 'Stochastik #49', 'https://www.youtube.com/watch?v=m24LhKjJoYk'),
+        v('k9-06', 1, 'Stochastische Unabhängigkeit (mit / ohne Zurücklegen)', 'MathePeter', 'DE', 'Stochastik #46', 'https://www.youtube.com/watch?v=TmJXfgqVZ74', 'Blatt 9 A34(b) ortak bağımsızlık (ikili bağımsızlık yetmez!) ve B23 (2 vs 4 bağımsız motor: θ < 1/3) ile bağla.'),
+        v('k9-07', 1, 'Bedingte Wahrscheinlichkeit | Venn- & Baumdiagramm', 'MathePeter', 'DE', 'Stochastik #47', 'https://www.youtube.com/watch?v=sgd6lVrG7Wk', 'Blatt 9 B22 (4 Venn atomu → minimal |Ω|=4) ve A35 (Pólya Urne: P(R_n) = r/(r+b)) çözümlerinin temeli.'),
+        v('k9-08', 1, 'Satz der totalen Wahrscheinlichkeit (GTW)', 'MathePeter', 'DE', 'Stochastik #48', 'https://www.youtube.com/watch?v=gyYarap5pUw', 'Skript Satz 9.14 — Blatt 9 A36 (Radarkontrolle: P(Z)=0,12) ve B24 (Diabetes: P(D)=0,026) ile birebir.'),
+        v('k9-09', 1, 'Satz von Bayes | Herleitung + Beispiel', 'MathePeter', 'DE', 'Stochastik #49', 'https://www.youtube.com/watch?v=m24LhKjJoYk', 'Blatt 9 A36 P(R|Z)=0,25, B24 P(M|D)=10/13 ve ★ Ziegenproblem P(A₃|M₂)=1/(1+q) Bayes uygulamaları.'),
         // Seviye 2
         v('k9-10', 2, 'Variation ohne Wiederholung — Übersicht + Beispiele', 'MathePeter', 'DE', 'Stochastik #15', 'https://www.youtube.com/watch?v=Lp9Ah2SYCMg', 'Urnenmodell (i)/(ii).'),
         v('k9-11', 2, 'Kombination mit Wiederholung — Reihenfolge egal (Gummibärchen)', 'MathePeter', 'DE', 'Stochastik #22', 'https://www.youtube.com/watch?v=zAwgMk3yPZg', 'Urnenmodell (iv): C(n+k-1, k) tuzağı!'),
@@ -479,11 +495,11 @@ window.HM3_WATCHLIST_DATA = (function () {
       group: 'final',
       title: 'Final — RWTH HÖMA 3 Altklausur Kampı',
       subtitle: 'Tüm Bölümler Bittikten Sonra Gerçek RWTH Aachen Sınav Soruları & Genel Tekrar',
-      studyHubNote: 'Bu videoları çözerken kağıt-kalemle ve hesap makinesiz çalış; ardından Study Hub’daki 35 soruluk zamanlı Klausur simülatörünü çöz.',
+      studyHubNote: 'Bu videoları çözerken kağıt-kalemle ve hesap makinesiz çalış; ardından Study Hub’daki 35 soruluk Skript Klausur simülatörünü, 65 görevlik Übung & KGÜ (Blatt 1–9 + Teil 1) portalını (5 canlı SVG Lab + 36 soruluk quiz) ve 19 Soru Reçetesini tamamla.',
       studyLinks: [
-        { label: '35 Soruluk Simülatör (Skript)', href: '../index.html' },
-        { label: 'Übung & KGÜ 36 Görev', href: '../uebung-kgu/index.html' },
-        { label: '16 Soru Reçetesi', href: '../../strategies/index.html?course=homa3' }
+        { label: '35 Soruluk Simülatör (Skript)', href: '../index.html#sec-hm3-quiz' },
+        { label: 'Übung & KGÜ 65 Görev (Blatt 1–9)', href: '../uebung-kgu/index.html' },
+        { label: '19 Soru Reçetesi', href: '../../strategies/index.html?course=homa3' }
       ],
       playlists: [
         { label: 'UniCourse — RWTH HÖMA 3 (21)', url: PL.UNICOURSE_HM3, lang: 'DE' },

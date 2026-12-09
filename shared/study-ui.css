@@ -41,7 +41,7 @@
   --sidebar-w: 288px;
   --header-h: 60px;
   --ease-ui: cubic-bezier(0.2, 0, 0, 1);
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
 }
 
@@ -92,6 +92,88 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: none;
+}
+
+button, a, summary, [role="button"], [role="tab"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card,
+.aufgabe-card,
+.quiz-q,
+.detector-card,
+.gen-box,
+.mini-quiz,
+.practice-card,
+.callout,
+.intuition-box,
+.trap-box,
+.rezept-box,
+.plaus-box,
+.why-note,
+.formula-box,
+.formula-card,
+.step-item,
+.lab-card {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.main p,
+.main li {
+  overflow-wrap: break-word;
+}
+
+.card-header,
+.aufgabe-head,
+.practice-head {
+  flex-wrap: wrap;
+}
+
+.card-title,
+.aufgabe-title,
+.practice-title {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.quiz-opt > span {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+
+.de-popover {
+  max-width: min(320px, calc(100vw - 24px));
+}
+
+.rwth-sidebar-backdrop {
+  position: fixed;
+  top: var(--header-h, 56px);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 88;
+  background: rgba(7, 10, 18, 0.44);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms var(--ease-ui);
+}
+.rwth-sidebar-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+body.rwth-drawer-open {
+  overflow: hidden;
 }
 
 [id] {
@@ -212,14 +294,7 @@ body.dark .topbar {
   white-space: nowrap;
   transition: color 140ms ease;
 }
-.rwth-course-nav a:hover {
-  color: var(--text);
-}
-.rwth-course-nav a[aria-current="page"] {
-  color: var(--text);
-  font-weight: 650;
-}
-.rwth-course-nav a[aria-current="page"]::after {
+.rwth-course-nav a::after {
   content: '';
   position: absolute;
   left: 11px;
@@ -228,6 +303,57 @@ body.dark .topbar {
   height: 2px;
   border-radius: 2px 2px 0 0;
   background: var(--rwth-blue);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease;
+}
+.rwth-course-nav a:hover {
+  color: var(--text);
+}
+.rwth-course-nav a:hover::after,
+.rwth-course-nav a:focus-visible::after {
+  transform: scaleX(1);
+  opacity: 0.45;
+}
+.rwth-course-nav a[aria-current="page"] {
+  color: var(--text);
+  font-weight: 650;
+}
+.rwth-course-nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Calibrated 2px top reading-progress hairline on course portals */
+.rwth-read-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--rwth-blue);
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  z-index: 125;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+/* Continuous cross-page settle transition (standalone portals) */
+html.rwth-page-entering body {
+  animation: rwthPortalEnter 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+html.rwth-page-leaving body {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 130ms ease, transform 130ms ease;
+  pointer-events: none;
+}
+@keyframes rwthPortalEnter {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 @media (max-width: 1180px) {
   .rwth-course-nav { display: none; }
@@ -795,10 +921,13 @@ body.dark .topbar {
   text-decoration: none;
   border: 1px solid transparent;
   white-space: nowrap;
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 120ms ease;
 }
 .portal-tab:hover {
   color: var(--text);
+}
+.portal-tab:active {
+  transform: scale(0.97);
 }
 .portal-tab.is-current {
   background: var(--surface);
@@ -825,12 +954,16 @@ body.dark .topbar {
   font-size: 12.2px;
   font-weight: 600;
   text-decoration: none;
-  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease, transform 160ms var(--ease-ui);
 }
 .sidebar-strategy-link:hover {
   border-color: var(--rwth-blue);
   color: var(--rwth-blue);
   background: var(--rwth-blue-light);
+  transform: translateY(-1px);
+}
+.sidebar-strategy-link:active {
+  transform: scale(0.98);
 }
 .sidebar-strategy-link-main {
   display: inline-flex;
@@ -872,6 +1005,7 @@ body.dark .topbar {
   outline: none;
   border-color: var(--rwth-blue);
   background: var(--surface);
+  box-shadow: 0 0 0 3px var(--rwth-blue-light);
 }
 /* Standalone search inputs inside content (e.g. #abbrFilter) */
 .card .sidebar-search {
@@ -922,17 +1056,19 @@ body.dark .topbar {
   font-weight: 500;
   line-height: 1.38;
   cursor: pointer;
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 140ms var(--ease-ui);
 }
 .nav-item:hover {
   background: var(--surface-alt);
   color: var(--text);
+  transform: translateX(2px);
 }
 .nav-item.active {
   background: var(--rwth-blue-light);
   color: var(--rwth-blue);
   font-weight: 600;
   box-shadow: inset 0 0 0 1px var(--rwth-blue-border, rgba(0, 84, 159, 0.22));
+  transform: none;
 }
 
 .nav-item-main {
@@ -999,17 +1135,34 @@ body.dark .nav-item.done .nav-check {
   padding: 7px 10px;
 }
 
-/* ---------- REFINED ACADEMIC HERO, CARDS, CALLOUTS & BADGES ---------- */
+/* Native Cross-Document View Transitions (Standalone Portals) */
+@view-transition {
+  navigation: auto;
+}
+
+/* ---------- MONOGRAPH HERO, CARDS, CALLOUTS & PRECISION BUTTONS ---------- */
 .hero,
 .section-hero,
 .zbridge-hero {
-  background: linear-gradient(135deg, #0B2545 0%, #00549F 100%);
+  position: relative;
+  background-color: #0B162C;
+  background-image:
+    radial-gradient(rgba(147, 197, 253, 0.14) 1px, transparent 1px),
+    linear-gradient(135deg, #0A1628 0%, #0E254B 58%, #004A8C 100%);
+  background-size: 22px 22px, 100% 100%;
   color: #F8FAFC;
-  padding: 24px 28px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  margin-bottom: 20px;
-  box-shadow: var(--shadow-sm);
+  padding: 28px 32px;
+  border-radius: 14px;
+  border: 1px solid rgba(147, 197, 253, 0.16);
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-md);
+}
+.hero h1,
+.section-hero h1,
+.zbridge-hero h1 {
+  letter-spacing: -0.028em;
+  line-height: 1.18;
+  font-weight: 750;
 }
 html.dark .hero,
 html.dark .section-hero,
@@ -1017,12 +1170,16 @@ html.dark .zbridge-hero,
 body.dark .hero,
 body.dark .section-hero,
 body.dark .zbridge-hero {
-  background: linear-gradient(135deg, #0F172A 0%, #172554 100%);
-  border-color: #1E3A5F;
+  background-color: #091120;
+  background-image:
+    radial-gradient(rgba(147, 197, 253, 0.11) 1px, transparent 1px),
+    linear-gradient(135deg, #090F1E 0%, #101D38 62%, #132C58 100%);
+  border-color: rgba(79, 150, 255, 0.22);
 }
 
 .section-header.section-hero {
   background: var(--surface);
+  background-image: none;
   color: var(--text);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
@@ -1036,13 +1193,14 @@ body.dark .zbridge-hero {
 }
 
 .hero-tag {
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  padding: 3px 9px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 3.5px 9px;
   border-radius: 6px;
-  font-size: 11.5px;
+  font-size: 11.4px;
   font-weight: 600;
   letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
 }
 .hero .de-term,
 .section-hero .de-term {
@@ -1083,8 +1241,15 @@ body.dark .zbridge-hero {
 .gen-box {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: 12px;
   box-shadow: var(--shadow-sm);
+  transition: border-color 160ms ease, box-shadow 180ms ease;
+}
+
+.card-title {
+  color: var(--text);
+  letter-spacing: -0.02em;
+  font-weight: 750;
 }
 
 .aufgabe-head {
@@ -1097,6 +1262,7 @@ body.dark .zbridge-hero {
   border-radius: 8px;
 }
 
+/* Monograph Callouts: restrained tinted surface + 1px structural hairline */
 .callout,
 .intuition-box,
 .trap-box,
@@ -1111,25 +1277,93 @@ body.dark .zbridge-hero {
   box-shadow: none;
 }
 
+.callout {
+  background: color-mix(in srgb, var(--rwth-blue) 4.5%, var(--surface));
+  border-color: color-mix(in srgb, var(--rwth-blue) 22%, var(--border));
+}
+.callout.warn {
+  background: color-mix(in srgb, var(--accent-amber) 5%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent-amber) 26%, var(--border));
+}
+.callout.danger,
+.trap-box {
+  background: color-mix(in srgb, var(--accent-red) 4.5%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent-red) 26%, var(--border));
+}
+.callout.success,
+.plaus-box {
+  background: color-mix(in srgb, var(--accent-green) 4.5%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent-green) 24%, var(--border));
+}
 .intuition-box {
-  background: var(--accent-cyan-bg);
-  border-color: color-mix(in srgb, var(--accent-cyan) 28%, var(--border));
+  background: color-mix(in srgb, var(--accent-cyan) 4.5%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent-cyan) 24%, var(--border));
 }
 .rezept-box {
-  background: var(--rwth-blue-light);
-  border-color: color-mix(in srgb, var(--rwth-blue) 26%, var(--border));
+  background: color-mix(in srgb, var(--rwth-blue) 4.5%, var(--surface));
+  border-color: color-mix(in srgb, var(--rwth-blue) 24%, var(--border));
 }
 .practice-card {
   background: var(--surface);
-  border-color: color-mix(in srgb, var(--accent-purple) 26%, var(--border));
+  border-color: color-mix(in srgb, var(--accent-purple) 24%, var(--border));
 }
-.trap-box {
-  background: var(--accent-red-bg);
-  border-color: color-mix(in srgb, var(--accent-red) 30%, var(--border));
+.formula-box,
+.formula-card {
+  background: var(--surface-alt);
+  border-color: var(--border);
 }
-.plaus-box {
-  background: var(--accent-green-bg);
-  border-color: color-mix(in srgb, var(--accent-green) 28%, var(--border));
+
+/* Harmonized Precision Button Hierarchy inside Course Portals */
+.main .btn,
+.main .scenario-btn,
+.main .step-btn,
+.main .lab-preset-btn,
+.main .hint-btn {
+  border-radius: 8px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.main .btn.purple,
+.main .btn.cyan,
+.main .btn.secondary,
+.main .btn-mini {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border-strong) !important;
+  box-shadow: var(--shadow-sm);
+}
+.main .btn.purple:hover,
+.main .btn.cyan:hover,
+.main .btn.secondary:hover,
+.main .btn-mini:hover {
+  border-color: var(--rwth-blue) !important;
+  color: var(--rwth-blue) !important;
+  background: var(--rwth-blue-light) !important;
+  transform: translateY(-1px);
+}
+.main .btn.primary:hover,
+.main .btn:not(.purple):not(.cyan):not(.secondary):hover {
+  transform: translateY(-1px);
+}
+.main .btn:active,
+.main .scenario-btn:active,
+.main .step-btn:active,
+.main .done-toggle:active,
+.main .lab-preset-btn:active,
+.main .hint-btn:active {
+  transform: scale(0.97);
+}
+
+/* Crisp Editorial Tables inside Portals */
+.main table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.main tbody tr {
+  transition: background-color 140ms ease;
+}
+.main tbody tr:hover {
+  background: var(--surface-alt);
 }
 
 .blatt-divider {
@@ -1200,9 +1434,61 @@ body.dark .zbridge-hero {
 
 /* ---------- RESPONSIVE MOBILE DRAWER (<= 960px) ---------- */
 @media (max-width: 960px) {
+  .topbar {
+    height: 56px;
+    min-height: 56px;
+    padding: 0 12px;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .topbar-left {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    gap: 5px;
+  }
+  .topbar-right {
+    flex: 0 0 auto;
+    width: auto;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
   .sidebar-toggle-btn { display: none; }
-  .menu-btn { display: inline-flex; }
-  .sidebar-collapse-btn { display: inline-flex; }
+  .menu-btn {
+    display: inline-flex;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    min-height: 38px;
+    padding: 0;
+  }
+  .rwth-back-btn,
+  .topbar .theme-btn,
+  .topbar .notebook-btn,
+  .topbar .rwth-cmdk-trigger {
+    min-width: 36px;
+    min-height: 36px;
+    height: 36px;
+  }
+  .rwth-back-btn,
+  .topbar .theme-btn {
+    width: 36px;
+    padding: 0;
+  }
+  .sidebar-collapse-btn {
+    display: inline-flex;
+    width: 36px;
+    height: 36px;
+  }
+  .sidebar-hub-link {
+    min-height: 36px;
+    padding: 6px 8px;
+  }
+  .hub-jump-item {
+    min-height: 44px;
+    padding: 10px 12px;
+  }
 
   .layout {
     display: block;
@@ -1217,6 +1503,7 @@ body.dark .zbridge-hero {
     left: 0;
     bottom: 0;
     width: min(300px, 86vw);
+    padding-bottom: max(40px, calc(env(safe-area-inset-bottom) + 28px));
     transform: translateX(-100%);
     opacity: 0;
     pointer-events: none;
@@ -1230,13 +1517,13 @@ body.dark .zbridge-hero {
   }
   .main {
     margin-left: 0 !important;
-    padding: 18px 14px 88px;
+    padding: 16px 12px max(96px, calc(env(safe-area-inset-bottom) + 84px));
     max-width: 100%;
     min-width: 0;
     overflow-x: clip;
   }
   .nav-item {
-    min-height: 42px;
+    min-height: 44px;
   }
   .top-hub-link,
   .top-vorlesung-link {
@@ -1244,11 +1531,93 @@ body.dark .zbridge-hero {
   }
 }
 
+@media (max-width: 768px) {
+  .badge,
+  .slide-badge,
+  .page-ref,
+  .teil-badge {
+    white-space: normal;
+    max-width: 100%;
+    overflow-wrap: break-word;
+    line-height: 1.35;
+    text-align: left;
+  }
+  .hero,
+  .section-hero,
+  .zbridge-hero {
+    padding: 20px 16px;
+  }
+  .hero h1,
+  .section-hero h1,
+  .zbridge-hero h1 {
+    font-size: clamp(20px, 5.6vw, 25px);
+  }
+  .card,
+  .aufgabe-card,
+  .quiz-q,
+  .practice-card,
+  .lab-card {
+    padding: 15px 14px;
+  }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="file"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .topbar {
+    padding: 0 8px;
+    gap: 5px;
+  }
+  .topbar-left {
+    gap: 3px;
+  }
+  .topbar-right {
+    gap: 3px;
+  }
+  .topbar .brand {
+    gap: 6px;
+  }
+  .topbar .brand-logo {
+    width: 28px;
+    height: 28px;
+  }
+  .topbar .brand-badge,
+  .topbar .uebung-badge,
+  .topbar .uk-badge {
+    font-size: 10.5px;
+    padding: 3px 6px;
+    min-width: 0;
+    max-width: 100%;
+    flex-shrink: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .topbar .brand-badge ~ div,
+  .topbar .uebung-badge ~ div,
+  .topbar .uk-badge ~ div {
+    display: none;
+  }
+  .topbar .notebook-btn,
+  .topbar .rwth-cmdk-trigger {
+    width: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .layout,
   .sidebar,
+  .topbar,
   .section-view,
-  .ckey.highlight {
+  .ckey.highlight,
+  .rwth-course-nav a::after,
+  .rwth-read-progress,
+  html.rwth-page-entering body,
+  html.rwth-page-leaving body {
     transition: none !important;
     animation: none !important;
   }
@@ -1574,6 +1943,7 @@ html.notebook-mode pre {
   .rwth-srs-flag-btn,
   .rwth-cmdk-trigger,
   .rwth-cmdk-backdrop,
+  .rwth-read-progress,
   .sub-jump {
     display: none !important;
   }

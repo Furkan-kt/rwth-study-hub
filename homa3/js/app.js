@@ -535,13 +535,13 @@
     });
   }
 
-  /* ---------- 7. DETECTOR: 26 HÖMA 3 QUESTION PATTERNS (#detector-mount) ---------- */
+  /* ---------- 7. DETECTOR: 29 HÖMA 3 QUESTION PATTERNS (#detector-mount) ---------- */
   function initDetector() {
     const mount = document.getElementById('detector-mount');
     if (!mount) return;
 
     const CATS = {
-      all: 'Tümü (26)',
+      all: 'Tümü (29)',
       k1: 'Kap 1: Vektoranalysis',
       k2: 'Kap 2: Kurvenintegrale',
       k3: 'Kap 3: Param & Mehrfach',
@@ -824,6 +824,36 @@
         trap: 'Cov(X,Y) = 0 (unkorreliert) tek başına BAĞIMSIZLIK VERMEZ (Bsp 9.42)! Ayrıca Tschebyschew λ ≤ σ iken σ²/λ² ≥ 1 önemsiz (trivial) sınır verir.',
         check: 'Var(X) ≥ 0 (negatif çıkarsa hesap yanlıştır!) ve bulduğun marjinal f_X için ∫ f_X(x) dx = 1 sağlamasını yap.',
         sec: 'sec-hm3-k9-momente',
+      },
+      {
+        cat: 'k3',
+        badge: 'Kap 3.3–3.5 • Blatt 6 A21, B14, B15 & Blatt 7',
+        title: '27. Fubini Sınırları (Karşı-Örnek), 2B Schwerpunkt & Kutupsalsız Halka',
+        cue: 'Sınırsız şeritte ∫_x ∫_y ≠ ∫_y ∫_x çelişkisi, düzlem ağırlık merkezi (x_S, y_S) veya kutupsal koordinatsız halka/parçalı Normalbereich isteniyor.',
+        recipe: 'Sınırsız bölgede Fubini çelişkisini (A21: 0 ≠ 1) ∬|f| = ∞ mutlak integrallenebilirlik ihlaliyle kanıtla. Schwerpunkt (B14): M = |D|, y-ekseni simetrisinden x_S = 0, y_S = (1/M)∬ y dA. Halka (B15): x = ±1, ±2 kırılımlarından 4 kartezyen Normalbereich’a böl ve simetriyle işi 4’e indir!',
+        trap: 'A21’de u = xy ikamesinde dy = du/x çarpanından kalan 1/x yüzünden ∫₀¹ (8e^(−2)/x) dx = ∞ çıkar. B14’te y_S formülünde 1/|D| bölmesini unutmak ve B15’te iç daireyi y = ±√(1−x²) yerine yanlış sınırdan kesmek klasik hatadır.',
+        check: 'Dışbükey bölgede (x_S, y_S) daima bölgenin içinde kalmalı (ör. 0 < y_S = 6/5 < 2). B15 için kutupsal kontrol: ∫₀^(2π) cos²φ dφ · ∫₁² r³ dr = π · 15/4 = 15π/4.',
+        sec: 'sec-hm3-k3-mehrfach',
+      },
+      {
+        cat: 'k8',
+        badge: 'Kap 8 • Blatt 7 B18 & Blatt 8 A30–A32, B19–B21',
+        title: '28. Periyodik Faltung (f∗g), 2L-Periyot Ölçekleme, Parçalı C¹ Türev & Gibbs',
+        cue: 'c_k(f∗g) = c_k(f)·c_k(g), [−L, L) aralığında 2L-periyotlu fonksiyon (ör. e^t), f = f_çift + f_tek ayrıştırması veya sıçramada Gibbs aşımı soruluyor.',
+        recipe: 'Faltung (A30): c_k(f∗g) = c_k(f)c_k(g) ile χ∗χ = |x|/(2π) üzerinden c_k(|x|) hemen çıkar. 2L-periyot (A31): g(x) = f((L/π)x) ölçekle, sonra x = (π/L)t koy. Sürekli 2π-periyodik + parçalı C¹ ise c_k(f′) = ik·c_k(f) (B20). Gibbs (B21): T_{2M−1}(π/(2M)) → (1/π)∫₀^π (sin t)/t dt > 1/2 (yaklaşık 0,5895).',
+        trap: 'c_k(f′) = ik·c_k(f) için f’nin uç noktalarda sürekli (f(−π)=f(π)) olması şarttır! Gibbs alt sınır kanıtında 1−t²/6 ifadesini [0, π] yerine kökü olan [0, √6] aralığında integre et (2√6/3 > π/2).',
+        check: 'Yarım dalga (A32) için f(x) = ½(sin x + |sin x|) yazıp A28 sonucuyla doğrula; yarım testere dişinde (B19) f = |x|/2 + x/2 ayrıştırmasıyla a_k ve b_k katsayılarını ayrı ayrı kontrol et.',
+        sec: 'sec-hm3-k8-konv',
+      },
+      {
+        cat: 'k9',
+        badge: 'Kap 9.1–9.2 • Blatt 9 A33–A36, B22–B24 & ★ Monty Hall',
+        title: '29. Union Bound / Borel–Cantelli, Minimal |Ω|, Sistem Güvenilirliği, Pólya & Ziegenproblem',
+        cue: 'ℙ(⋂A_i) ≥ 1 − ∑ε_i, 1. Borel–Cantelli, keskin ℙ(A∩B) aralığı & minimal |Ω|, 2 vs 4 motor, Pólya Urne veya parametreli Monty Hall (q∈[0,1]) soruluyor.',
+        recipe: 'Borel–Cantelli (A33): ∑ℙ(A_i) < ∞ ⇒ ℙ(lim sup A_i) = 0. Keskin aralık (B22): max(0, P(A)+P(B)−1) ≤ P(A∩B) ≤ min(P(A),P(B)); pozitif Venn atom sayısı = |Ω|_min. Motorlar (B23): p₄ − p₂ = ϑ²(ϑ−1)(3ϑ−1) ⇒ 0 < ϑ < 1/3 iken 4 motor üstün. Pólya (A35): 1. çekilişe koşullayıp ℙ(R_n) = r/(r+b). Ziegenproblem (★): ℙ(A₃|M₂) = 1/(1+q) ∈ [1/2, 1].',
+        trap: '4 motor her zaman daha güvenli DEĞİLDİR (ϑ > 1/3 için 2 motor üstün!). Pólya Urne’de ℙ(R_n) sabit kalır ama çekilişler BAĞIMLIDIR (ℙ(R₁|R₂) = (r+c)/(r+b+c)).',
+        check: 'B23 eşik testi: ϑ = 1/3 ⇒ p₄ = p₂ = 8/9. Ziegenproblem uç testi: q = 0 ⇒ 1, q = 1/2 ⇒ 2/3, q = 1 ⇒ 1/2 (değiştirmek asla kalmaktan kötü değil!).',
+        sec: 'sec-hm3-k9-grund',
       },
     ];
 

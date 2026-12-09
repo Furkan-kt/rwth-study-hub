@@ -178,7 +178,7 @@
       var nowIso = new Date().toISOString();
       planner.meta = Object.assign({}, planner.meta, {
         version: 3,
-        schemaRevision: 4,
+        schemaRevision: Math.max(6, Number(planner.meta && planner.meta.schemaRevision) || 6),
         savedAt: nowIso
       });
       safeSet(PLANNER_STORAGE_KEY, JSON.stringify(planner));
@@ -1333,10 +1333,11 @@
       planner = (window.RWTHHub && window.RWTHHub.planner)
         ? window.RWTHHub.planner.createCompleteDefaultPlannerState()
         : {
-          meta: { version: 3, schemaRevision: 4, savedAt: new Date().toISOString() },
+          meta: { version: 3, schemaRevision: 6, savedAt: new Date().toISOString() },
           theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
           exams: [
             { id: 'ex_1', ders: 'ET 1 — LSK 1', kategori: 'Alttan Ders', tur: 'LSK (Bonus Quiz)', tarih: '2026-11-25', not: 'Bonus puan quiz', durum: 'Hazır' },
+            { id: 'ex_praktikum_info', ders: 'Praktikum Informatik', kategori: 'Alttan Ders', tur: 'Praktikum', tarih: '2027-01-12', not: '', durum: 'Devam Ediyor' },
             { id: 'ex_2', ders: 'ET 1 — LSK 2', kategori: 'Alttan Ders', tur: 'LSK (Bonus Quiz)', tarih: '2027-01-13', not: "ET 3 LSK'dan 1 gün önce", durum: 'Devam Ediyor' },
             { id: 'ex_3', ders: 'ET 3 — LSK 1', kategori: 'Dönem Dersi', tur: 'LSK (Bonus Quiz)', tarih: '2027-01-14', not: 'ET 1 LSK 2 ile art arda günler', durum: 'Başlanmadı' },
             { id: 'ex_4', ders: 'ET 1 — LSK 3', kategori: 'Alttan Ders', tur: 'LSK (Bonus Quiz)', tarih: '2027-02-03', not: 'Final öncesi son bonus puan', durum: 'Başlanmadı' },
@@ -1418,7 +1419,7 @@
     var nowIso = new Date().toISOString();
     planner.meta = Object.assign({}, planner.meta, {
       version: 3,
-      schemaRevision: 4,
+      schemaRevision: Math.max(6, Number(planner.meta && planner.meta.schemaRevision) || 6),
       savedAt: nowIso
     });
 

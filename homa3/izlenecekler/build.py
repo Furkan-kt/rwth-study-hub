@@ -50,11 +50,12 @@ def main():
     hub_tools_js = open(shared_hub_tools_js_path, encoding='utf-8').read()
 
     # Rewrite studyLinks inside bundled data_js for standalone file living in homa3/
+    # Prefix-based replace preserves #section/anchor and &topic=... suffixes!
     data_js_standalone = (
         data_js
-        .replace("'../index.html'", "'HOMA3-Master.html'")
-        .replace("'../uebung-kgu/index.html'", "'HOMA3-Uebung-KGU-Master.html'")
-        .replace("'../../strategies/index.html?course=homa3'", "'../strategies/index.html?course=homa3'")
+        .replace("'../index.html", "'HOMA3-Master.html")
+        .replace("'../uebung-kgu/index.html", "'HOMA3-Uebung-KGU-Master.html")
+        .replace("'../../strategies/index.html", "'../strategies/index.html")
     )
 
     icon_data_uri = 'data:image/svg+xml;base64,' + base64.b64encode(

@@ -127,9 +127,21 @@
      2. COMPLETE PLANNER V3 SEEDER & SAFE FOCUS LOGGING (Fixes B1)
      -------------------------------------------------------------------------- */
   var JS_DAY_TO_TR = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+  var PLANNER_SCHEMA_REV = 6;
+
+  var PRAKTIKUM_INFO_EXAM_V5 = {
+    id: 'ex_praktikum_info',
+    ders: 'Praktikum Informatik',
+    kategori: 'Alttan Ders',
+    tur: 'Praktikum',
+    tarih: '2027-01-12',
+    not: '',
+    durum: 'Devam Ediyor'
+  };
 
   var DEFAULT_EXAMS_V3 = [
     { id: 'ex_1', ders: 'ET 1 — LSK 1', kategori: 'Alttan Ders', tur: 'LSK (Bonus Quiz)', tarih: '2026-11-25', not: 'Bugün! Bonus puan quiz', durum: 'Hazır' },
+    Object.assign({}, PRAKTIKUM_INFO_EXAM_V5),
     { id: 'ex_2', ders: 'ET 1 — LSK 2', kategori: 'Alttan Ders', tur: 'LSK (Bonus Quiz)', tarih: '2027-01-13', not: "ET 3 LSK'dan 1 gün önce — önceden hazır ol", durum: 'Devam Ediyor' },
     { id: 'ex_3', ders: 'ET 3 — LSK 1', kategori: 'Dönem Dersi', tur: 'LSK (Bonus Quiz)', tarih: '2027-01-14', not: 'ET 1 LSK 2 ile art arda günler', durum: 'Başlanmadı' },
     { id: 'ex_4', ders: 'ET 1 — LSK 3', kategori: 'Alttan Ders', tur: 'LSK (Bonus Quiz)', tarih: '2027-02-03', not: 'Final öncesi son bonus puan fırsatı', durum: 'Başlanmadı' },
@@ -206,7 +218,9 @@
       var notStr = '';
       if (dayExams.length) {
         var hasKlausur = dayExams.some(function (x) { return String(x.tur || '').indexOf('Klausur') !== -1; });
-        gunTuru = hasKlausur ? 'Klausur Günü' : 'LSK Günü';
+        var hasLsk = dayExams.some(function (x) { return String(x.tur || '').indexOf('LSK') !== -1; });
+        if (hasKlausur) gunTuru = 'Klausur Günü';
+        else if (hasLsk) gunTuru = 'LSK Günü';
         var exNames = dayExams.map(function (x) { return x.ders; }).join(' + ');
         focus = exNames + ' + ' + focus;
         notStr = dayExams[0].not || '';
@@ -224,11 +238,55 @@
     return logs;
   }
 
+  function hasPraktikumInfoExam(exams) {
+    return Array.isArray(exams) && exams.some(function (ex) {
+      if (!ex) return false;
+      if (ex.id === PRAKTIKUM_INFO_EXAM_V5.id) return true;
+      var norm = normTrAscii(ex.ders);
+      return norm.indexOf('praktik') !== -1 && norm.indexOf('info') !== -1;
+    });
+  }
+
+  function migratePlannerStateIfNeeded(parsed, persistIfChanged) {
+    if (!parsed || typeof parsed !== 'object') return false;
+    var prevRev = Number(parsed.meta && parsed.meta.schemaRevision) || 0;
+    if (prevRev >= PLANNER_SCHEMA_REV) return false;
+    if (Array.isArray(parsed.exams) && parsed.exams.length) {
+      var existingPrak = parsed.exams.find(function (ex) {
+        if (!ex) return false;
+        if (ex.id === PRAKTIKUM_INFO_EXAM_V5.id) return true;
+        var norm = normTrAscii(ex.ders);
+        return norm.indexOf('praktik') !== -1 && norm.indexOf('info') !== -1;
+      });
+      if (existingPrak) {
+        if (existingPrak.tarih === '2027-01-25') {
+          existingPrak.tarih = PRAKTIKUM_INFO_EXAM_V5.tarih;
+        }
+      } else if (prevRev < 5) {
+        parsed.exams.push(Object.assign({}, PRAKTIKUM_INFO_EXAM_V5));
+      }
+      parsed.exams.sort(function (a, b) {
+        return String((a && a.tarih) || '').localeCompare(String((b && b.tarih) || ''));
+      });
+    }
+    var minSavedMs = Date.parse('2026-12-01T12:00:01.000Z');
+    var curSavedMs = Date.parse((parsed.meta && parsed.meta.savedAt) || 0) || 0;
+    parsed.meta = Object.assign({}, parsed.meta, {
+      version: 3,
+      schemaRevision: PLANNER_SCHEMA_REV,
+      savedAt: curSavedMs >= minSavedMs ? parsed.meta.savedAt : new Date().toISOString()
+    });
+    if (persistIfChanged) {
+      safeSet(PLAN_KEY, JSON.stringify(parsed));
+    }
+    return true;
+  }
+
   function createCompleteDefaultPlannerState() {
     var exams = DEFAULT_EXAMS_V3.map(function (e) { return Object.assign({}, e); });
     var blocks = DEFAULT_WEEKLY_BLOCKS_V3.map(function (b) { return Object.assign({}, b); });
     return {
-      meta: { version: 3, schemaRevision: 4, savedAt: new Date().toISOString() },
+      meta: { version: 3, schemaRevision: PLANNER_SCHEMA_REV, savedAt: new Date().toISOString() },
       theme: safeGet(THEME_KEY, 'light') === 'dark' ? 'dark' : 'light',
       exams: exams,
       weeklyBlocks: blocks,
@@ -263,6 +321,7 @@
           parsed.dailyLogs.sort(function (a, b) { return String(a.tarih || '').localeCompare(String(b.tarih || '')); });
         }
         if (!Array.isArray(parsed.timerSessions)) parsed.timerSessions = [];
+        migratePlannerStateIfNeeded(parsed, true);
         return parsed;
       }
     }
@@ -298,7 +357,7 @@
       hours: hoursToAdd
     });
     if (planner.timerSessions.length > 30) planner.timerSessions.length = 30;
-    planner.meta = Object.assign({}, planner.meta, { version: 3, schemaRevision: 4, savedAt: new Date().toISOString() });
+    planner.meta = Object.assign({}, planner.meta, { version: 3, schemaRevision: PLANNER_SCHEMA_REV, savedAt: new Date().toISOString() });
     safeSet(PLAN_KEY, JSON.stringify(planner));
     return planner;
   }
@@ -311,12 +370,12 @@
     var st = document.createElement('style');
     st.id = 'rwth-hub-tools-style';
     st.textContent =
-      '.rwth-ht-toast-wrap{position:fixed;right:20px;bottom:76px;z-index:9990;display:flex;flex-direction:column;gap:8px;max-width:340px;pointer-events:none;font-family:var(--font-sans,system-ui,-apple-system,sans-serif)}' +
+      '.rwth-ht-toast-wrap{position:fixed;right:20px;bottom:max(76px,calc(env(safe-area-inset-bottom) + 64px));z-index:9990;display:flex;flex-direction:column;gap:8px;max-width:340px;pointer-events:none;font-family:var(--font-sans,system-ui,-apple-system,sans-serif)}' +
       '.rwth-ht-toast{pointer-events:auto;background:var(--surface,#FFFFFF);color:var(--text,#0F172A);border:1px solid var(--border-strong,#CBD5E1);border-left:3.5px solid var(--rwth-blue,#00549F);border-radius:10px;padding:10px 14px;font-size:12.6px;font-weight:600;box-shadow:0 10px 28px rgba(15,23,42,.18);animation:rwthHtIn .18s ease}' +
       '.rwth-ht-toast.is-ok{border-left-color:#15803D}.rwth-ht-toast.is-warn{border-left-color:#D97706}.rwth-ht-toast.is-err{border-left-color:#DC2626}' +
       '@keyframes rwthHtIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}' +
       /* Floating Cross-Portal Focus Pill (bottom-left, never overlaps bottom-right PWA gear) */
-      '.rwth-focus-pill{position:fixed;left:18px;bottom:18px;z-index:94;display:inline-flex;align-items:center;gap:8px;padding:7px 10px 7px 12px;border-radius:999px;background:var(--surface,#FFFFFF);color:var(--text,#0F172A);border:1px solid var(--border-strong,#CBD5E1);box-shadow:0 8px 24px rgba(15,23,42,.16);font-family:var(--font-sans,system-ui,-apple-system,sans-serif);font-size:12px;font-weight:600}' +
+      '.rwth-focus-pill{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:94;display:inline-flex;align-items:center;gap:8px;padding:7px 10px 7px 12px;border-radius:999px;background:var(--surface,#FFFFFF);color:var(--text,#0F172A);border:1px solid var(--border-strong,#CBD5E1);box-shadow:0 8px 24px rgba(15,23,42,.16);font-family:var(--font-sans,system-ui,-apple-system,sans-serif);font-size:12px;font-weight:600}' +
       '.rwth-focus-pill[hidden]{display:none}' +
       '.rwth-focus-dot{width:8px;height:8px;border-radius:50%;background:var(--rwth-blue,#00549F);flex-shrink:0}' +
       '.rwth-focus-pill.is-running .rwth-focus-dot{animation:rwthFocusPulse 1.4s ease-in-out infinite}' +
@@ -324,11 +383,11 @@
       '@keyframes rwthFocusPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.82)}}' +
       '.rwth-focus-time{font-variant-numeric:tabular-nums;font-weight:800;font-size:13px;letter-spacing:-.01em}' +
       '.rwth-focus-course{color:var(--text-muted,#64748B);font-size:11.5px}' +
-      '.rwth-focus-btn{border:1px solid var(--border,#DCE3EE);background:var(--surface-alt,#F1F5F9);color:var(--text,#0F172A);border-radius:999px;padding:3px 9px;font-size:11.2px;font-weight:700;cursor:pointer;line-height:1.35}' +
+      '.rwth-focus-btn{border:1px solid var(--border,#DCE3EE);background:var(--surface-alt,#F1F5F9);color:var(--text,#0F172A);border-radius:999px;padding:4px 10px;min-height:30px;font-size:11.4px;font-weight:700;cursor:pointer;line-height:1.35}' +
       '.rwth-focus-btn:hover{border-color:var(--rwth-blue,#00549F);color:var(--rwth-blue,#00549F)}' +
       '.rwth-focus-btn.is-primary{background:var(--rwth-blue,#00549F);border-color:var(--rwth-blue,#00549F);color:#FFFFFF}' +
       /* 1-Click SRS Error Log Button inside Course Cards */
-      '.rwth-srs-flag-btn{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:7px;border:1px solid var(--border-strong,#CBD5E1);background:var(--surface,#FFFFFF);color:var(--text-muted,#475569);font-family:var(--font-sans,system-ui,sans-serif);font-size:11.4px;font-weight:700;cursor:pointer;white-space:nowrap;transition:border-color .15s ease,color .15s ease,background-color .15s ease}' +
+      '.rwth-srs-flag-btn{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:5px 10px;border-radius:7px;border:1px solid var(--border-strong,#CBD5E1);background:var(--surface,#FFFFFF);color:var(--text-muted,#475569);font-family:var(--font-sans,system-ui,sans-serif);font-size:11.6px;font-weight:700;cursor:pointer;white-space:nowrap;transition:border-color .15s ease,color .15s ease,background-color .15s ease}' +
       '.rwth-srs-flag-btn:hover{border-color:#DC2626;color:#DC2626;background:rgba(220,38,38,.07)}' +
       '.rwth-srs-flag-btn.is-flagged{border-color:#DC2626;background:rgba(220,38,38,.12);color:#DC2626}' +
       'html.dark .rwth-srs-flag-btn.is-flagged{border-color:#F87171;background:rgba(248,113,113,.16);color:#FCA5A5}' +
@@ -342,16 +401,17 @@
       '.rwth-cmdk-dialog{width:100%;max-width:620px;background:var(--surface,#FFFFFF);color:var(--text,#0F172A);border:1px solid var(--border-strong,#CBD5E1);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden;transform:translateY(-8px) scale(.98);transition:transform .16s ease}' +
       '.rwth-cmdk-backdrop.is-open .rwth-cmdk-dialog{transform:translateY(0) scale(1)}' +
       '.rwth-cmdk-head{display:flex;align-items:center;gap:10px;padding:12px 15px;border-bottom:1px solid var(--border,#DCE3EE)}' +
-      '.rwth-cmdk-input{flex:1;border:none;outline:none;background:transparent;color:var(--text,#0F172A);font-size:14.5px;font-weight:500;font-family:inherit}' +
-      '.rwth-cmdk-list{max-height:56vh;overflow-y:auto;padding:8px}' +
-      '.rwth-cmdk-item{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:none;border-radius:9px;background:transparent;color:var(--text,#0F172A);text-align:left;cursor:pointer;text-decoration:none;font-family:inherit;font-size:13px}' +
+      '.rwth-cmdk-input{flex:1;min-width:0;border:none;outline:none;background:transparent;color:var(--text,#0F172A);font-size:15px;font-weight:500;font-family:inherit}' +
+      '.rwth-cmdk-close{display:none;align-items:center;justify-content:center;width:32px;height:32px;border-radius:7px;border:1px solid var(--border,#DCE3EE);background:var(--surface-alt,#F1F5F9);color:var(--text-muted,#64748B);font-size:18px;line-height:1;cursor:pointer;flex-shrink:0}' +
+      '.rwth-cmdk-list{max-height:56vh;max-height:56dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px}' +
+      '.rwth-cmdk-item{width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:none;border-radius:9px;background:transparent;color:var(--text,#0F172A);text-align:left;cursor:pointer;text-decoration:none;font-family:inherit;font-size:13px}' +
       '.rwth-cmdk-item:hover,.rwth-cmdk-item.is-sel{background:var(--rwth-blue-light,rgba(0,84,159,.1));color:var(--rwth-blue,#00549F)}' +
       '.rwth-cmdk-item-main{display:flex;flex-direction:column;gap:2px;min-width:0}' +
       '.rwth-cmdk-item-title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
       '.rwth-cmdk-item-sub{font-size:11.5px;color:var(--text-muted,#64748B);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
       '.rwth-cmdk-tag{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;border:1px solid var(--border,#DCE3EE);color:var(--text-muted,#64748B);flex-shrink:0}' +
       '.rwth-cmdk-foot{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-top:1px solid var(--border,#DCE3EE);background:var(--surface-alt,#F8FAFC);font-size:11.2px;color:var(--text-muted,#64748B)}' +
-      '@media (max-width:640px){.rwth-cmdk-trigger span:not(.rwth-cmdk-icon-only),.rwth-cmdk-kbd{display:none}.rwth-focus-pill{left:10px;bottom:10px;max-width:calc(100vw - 80px);flex-wrap:wrap}}' +
+      '@media (max-width:640px){.rwth-cmdk-trigger span:not(.rwth-cmdk-icon-only),.rwth-cmdk-kbd{display:none}.rwth-cmdk-backdrop{padding:max(14px,env(safe-area-inset-top)) 12px 16px}.rwth-cmdk-input{font-size:16px}.rwth-cmdk-close{display:inline-flex}.rwth-cmdk-foot span:first-child{display:none}.rwth-ht-toast-wrap{left:12px;right:12px;max-width:none;bottom:max(72px,calc(env(safe-area-inset-bottom) + 64px))}.rwth-focus-pill{left:max(10px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100vw - 76px);flex-wrap:wrap;border-radius:14px}}' +
       '@media print{.rwth-ht-toast-wrap,.rwth-focus-pill,.rwth-srs-flag-btn,.rwth-cmdk-trigger,.rwth-cmdk-backdrop{display:none !important}}';
     document.head.appendChild(st);
   }
@@ -752,7 +812,7 @@
       { title: 'RWTH Study Hub — Ana Komuta Merkezi', sub: 'Bugün, Hızlı Tekrar, Odak Sayacı & Sınav Radarı', tag: 'HUB', href: B + 'index.html' },
       { title: 'Planlayıcı v3 — Çalışma Programı & Takip', sub: 'Günlük plan, 7 günlük kartlar, sınav takvimi & 2s zamanlayıcı', tag: 'PLAN', href: B + 'planner/index.html' },
       { title: 'Akıllı Tekrar Merkezi (Smart SRS Hub)', sub: 'FSRS unutma eğrisi, dinamik ağırlıklar & Kırmızı Alarm kuyruğu', tag: 'SRS', href: B + 'srs/index.html' },
-      { title: 'Soru Tarzları & Çözüm Reçeteleri (46 Kalıp)', sub: 'ET3 (18), HÖMA 3 (16), GET1 (12) — sınav algoritmaları', tag: 'REÇETE', href: B + 'strategies/index.html' },
+      { title: 'Soru Tarzları & Çözüm Reçeteleri (49 Kalıp)', sub: 'ET3 (18), HÖMA 3 (19), GET1 (12) — sınav algoritmaları', tag: 'REÇETE', href: B + 'strategies/index.html' },
 
       // ET3
       { title: 'ET3 Vorlesung — V01–V12 (Signale & Systeme)', sub: 'Faltung, Laplace, RLC, Butterworth, Fourier, Hilbert, Bode, FFT', tag: 'ET3', href: B + 'et3/index.html' },
@@ -780,9 +840,13 @@
       { title: 'HÖMA 3 · Kap. 8: Fourier Polinomları, Dirichlet & Parseval', sub: 'Sägezahn, sıçrama noktası yakınsaması & L²', tag: 'HÖMA3', href: B + 'homa3/index.html#sec-hm3-k8-konv' },
       { title: 'HÖMA 3 · Kap. 9: Stokastik (Bayes, Poisson, Tschebyschew)', sub: 'σ-Algebra, Urne, Beklenen değer, Varyans & 2D Normal', tag: 'HÖMA3', href: B + 'homa3/index.html#sec-hm3-k9-grund' },
       { title: 'HÖMA 3 · 35 Soruluk Zamanlı Klausur Simülatörü', sub: 'Hesap makinesiz HÖMA 3 sınav provası', tag: 'HÖMA3', href: B + 'homa3/index.html#sec-hm3-quiz' },
-      { title: 'HÖMA 3 Übung & KGÜ (Blatt 1–5 + Teil 1)', sub: '36 tam çözümlü görev, Teil A + Teil B + Fragenkatalog', tag: 'HM3 ÜB', href: B + 'homa3/uebung-kgu/index.html' },
+      { title: 'HÖMA 3 Übung & KGÜ (Blatt 1–9 + Teil 1)', sub: '65 tam çözümlü görev, Teil A + Teil B + 5 SVG Lab + 36 Soruluk Quiz', tag: 'HM3 ÜB', href: B + 'homa3/uebung-kgu/index.html' },
+      { title: 'HÖMA 3 · Blatt 6: Fubini Sınırları, Cavalieri, 2B Stokes & Schwerpunkt', sub: 'A21–A24 & B13–B15 (kutupsalsız 4 parçalı halka dahil)', tag: 'HM3 B06', href: B + 'homa3/uebung-kgu/index.html#sec-huk-b6' },
+      { title: 'HÖMA 3 · Blatt 7: 3B Normalbereich, 2 Delikli Green & Dirichlet-Kern', sub: 'A25–A28 & B16–B18 (|sin x| Fourier & D_N çekirdeği)', tag: 'HM3 B07', href: B + 'homa3/uebung-kgu/index.html#sec-huk-b7' },
+      { title: 'HÖMA 3 · Blatt 8: Faltung, 2L-Periyot, Parçalı C¹ Türev & Gibbs Aşımı', sub: 'A29–A32 & B19–B21 (Lab 4 Fourier & Gibbs dahil)', tag: 'HM3 B08', href: B + 'homa3/uebung-kgu/index.html#sec-huk-b8' },
+      { title: 'HÖMA 3 · Blatt 9: Borel–Cantelli, Pólya, 2 vs 4 Motor & ★ Ziegenproblem', sub: 'A33–A36, B22–B24 & ★ Monty Hall (Lab 5 Stochastik dahil)', tag: 'HM3 B09', href: B + 'homa3/uebung-kgu/index.html#sec-huk-b9' },
       { title: 'HÖMA 3 İzlenecekler — Sıralı Video Rehberi (Kap. 1–9)', sub: '3 Seviye (Giriş · Geliştirme · Üst Seviye) TR / DE / EN', tag: 'VİDEO', href: B + 'homa3/izlenecekler/index.html' },
-      { title: 'HÖMA 3 Soru Reçeteleri (16 Sınav Kalıbı)', sub: 'El ile çözüm algoritmaları ve önkoşul kontrol listesi', tag: 'REÇETE', href: B + 'strategies/index.html?course=homa3' },
+      { title: 'HÖMA 3 Soru Reçeteleri (19 Sınav Kalıbı)', sub: 'El ile çözüm algoritmaları ve önkoşul kontrol listesi', tag: 'REÇETE', href: B + 'strategies/index.html?course=homa3' },
 
       // GET1
       { title: 'GET1 / ET1 — LSK & Klausur Master Rehberi', sub: 'Kompleks sayılar, Lineer cebir, Gauß-Jordan, Kap. 02–05 devreler', tag: 'GET1', href: B + 'get1/index.html' },
@@ -813,6 +877,7 @@
           '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>' +
           '<input type="search" class="rwth-cmdk-input" id="rwthCmdkInput" placeholder="Ders, konu, teorem, reçete veya eylem ara... (ör. integral, laplace, yedek)" autocomplete="off" />' +
           '<span class="rwth-cmdk-kbd">ESC</span>' +
+          '<button type="button" class="rwth-cmdk-close" id="rwthCmdkCloseBtn" aria-label="Aramayı kapat">×</button>' +
         '</div>' +
         '<div class="rwth-cmdk-list" id="rwthCmdkList" role="listbox"></div>' +
         '<div class="rwth-cmdk-foot">' +
@@ -928,6 +993,11 @@
       if (ev.target === backdrop) closePalette();
     });
 
+    var closeBtn = document.getElementById('rwthCmdkCloseBtn');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closePalette);
+    }
+
     document.addEventListener('keydown', function (ev) {
       if ((ev.ctrlKey || ev.metaKey) && String(ev.key || '').toLowerCase() === 'k') {
         ev.preventDefault();
@@ -970,11 +1040,13 @@
     importFullBackup: promptImportFullBackup,
     addOrToggleSrsErrorLog: addOrToggleSrsErrorLog,
     planner: {
+      SCHEMA_REVISION: PLANNER_SCHEMA_REV,
       DEFAULT_EXAMS_V3: DEFAULT_EXAMS_V3,
       DEFAULT_WEEKLY_BLOCKS_V3: DEFAULT_WEEKLY_BLOCKS_V3,
       buildFullSemesterDailyLogs: buildFullSemesterDailyLogs,
       createCompleteDefaultPlannerState: createCompleteDefaultPlannerState,
       readOrCreatePlannerState: readOrCreatePlannerState,
+      migratePlannerStateIfNeeded: migratePlannerStateIfNeeded,
       logFocusMinutesToPlanner: logFocusMinutesToPlanner
     },
     focus: {
@@ -1307,14 +1379,14 @@
         var jump = document.createElement('details');
         jump.className = 'hub-jump-menu';
         jump.innerHTML =
-          '<summary class="rwth-back-btn" aria-label="Menü" title="Portallar">' +
-            '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>' +
+          '<summary class="rwth-back-btn" aria-label="Tüm Portallar" title="Portallar">' +
+            '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>' +
           '</summary>' +
           '<div class="hub-jump-panel" role="menu">' +
             '<a class="hub-jump-item" href="' + ROOT_BASE + 'index.html" role="menuitem"><span>Ders Portalları</span><small>Ana Sayfa</small></a>' +
             '<a class="hub-jump-item" href="' + ROOT_BASE + 'srs/index.html" role="menuitem"><span>Akıllı Tekrar</span><small>SRS</small></a>' +
             '<a class="hub-jump-item" href="' + ROOT_BASE + 'planner/index.html" role="menuitem"><span>Planlayıcı v3</span><small>Takvim</small></a>' +
-            '<a class="hub-jump-item" href="' + ROOT_BASE + 'strategies/index.html" role="menuitem"><span>Soru Reçeteleri</span><small>46 Kalıp</small></a>' +
+            '<a class="hub-jump-item" href="' + ROOT_BASE + 'strategies/index.html" role="menuitem"><span>Soru Reçeteleri</span><small>49 Kalıp</small></a>' +
             '<div class="hub-jump-sep" role="separator"></div>' +
             '<a class="hub-jump-item" href="' + ROOT_BASE + 'et3/index.html" role="menuitem"><span>ET3</span><small>Signale</small></a>' +
             '<a class="hub-jump-item" href="' + ROOT_BASE + 'homa3/index.html" role="menuitem"><span>HÖMA 3</span><small>Math</small></a>' +
@@ -1324,46 +1396,296 @@
       }
     }
 
-    // 3. Smart viewport alignment & outside-click close for Portallar dropdowns
+    // 3. Smart viewport alignment & outside-click close for Portallar & Mobile dropdowns
     function alignJumpPanel(menu) {
-      var panel = menu.querySelector('.hub-jump-panel, .planner-jump-panel');
+      var panel = menu.querySelector('.hub-jump-panel, .planner-jump-panel, .rwth-mobile-sheet, .rule-pills');
       if (!panel) return;
       panel.classList.remove('is-align-left');
       panel.style.left = '';
       panel.style.right = '';
       var rect = panel.getBoundingClientRect();
+      var vw = window.innerWidth;
       if (rect.left < 8) {
         panel.classList.add('is-align-left');
         panel.style.left = '0';
         panel.style.right = 'auto';
-      } else if (rect.right > window.innerWidth - 8) {
+        rect = panel.getBoundingClientRect();
+        if (rect.right > vw - 8) {
+          var shift = Math.round(rect.right - (vw - 8));
+          panel.style.left = Math.max(-rect.left + 8, -shift) + 'px';
+        }
+      } else if (rect.right > vw - 8) {
         panel.style.right = '0';
         panel.style.left = 'auto';
+        rect = panel.getBoundingClientRect();
+        if (rect.left < 8) {
+          var shiftR = Math.round(8 - rect.left);
+          panel.style.right = (-shiftR) + 'px';
+        }
       }
     }
 
-    document.querySelectorAll('.hub-jump-menu').forEach(function (menu) {
+    document.querySelectorAll('.hub-jump-menu, .rwth-mobile-menu, .header-rules-details').forEach(function (menu) {
       menu.addEventListener('toggle', function () {
         if (menu.open) alignJumpPanel(menu);
       });
     });
 
     window.addEventListener('resize', function () {
-      document.querySelectorAll('.hub-jump-menu[open]').forEach(alignJumpPanel);
+      document.querySelectorAll('.hub-jump-menu[open], .rwth-mobile-menu[open], .header-rules-details[open]').forEach(alignJumpPanel);
     }, { passive: true });
 
     document.addEventListener('click', function (ev) {
-      document.querySelectorAll('.hub-jump-menu[open], .header-rules-details[open]').forEach(function (menu) {
+      document.querySelectorAll('.hub-jump-menu[open], .rwth-mobile-menu[open], .header-rules-details[open]').forEach(function (menu) {
         if (!menu.contains(ev.target)) menu.removeAttribute('open');
       });
     });
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape') {
-        document.querySelectorAll('.hub-jump-menu[open], .header-rules-details[open]').forEach(function (menu) {
+        document.querySelectorAll('.hub-jump-menu[open], .rwth-mobile-menu[open], .header-rules-details[open]').forEach(function (menu) {
           menu.removeAttribute('open');
         });
       }
     });
+  }
+
+  function mountAwwwardsMotion() {
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. Subtle enter settle (skip when cosmic intro overlay is active on Hub)
+    if (!reduced) {
+      var intro = document.getElementById('cosmicIntro');
+      var introVisible = intro && !document.documentElement.classList.contains('intro-skipped');
+      if (!introVisible) {
+        document.documentElement.classList.add('rwth-page-entering');
+        setTimeout(function () {
+          document.documentElement.classList.remove('rwth-page-entering');
+        }, 280);
+      }
+
+      // Smooth cross-page settle on internal portal navigation
+      document.addEventListener('click', function (ev) {
+        if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+        var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+        if (!a) return;
+        if (a.closest && a.closest('#cosmicIntro')) return;
+        if (a.target && a.target !== '_self') return;
+        if (a.hasAttribute('download')) return;
+        var href = a.getAttribute('href') || '';
+        if (!href || href.charAt(0) === '#' || /^(https?:|mailto:|tel:|javascript:)/i.test(href)) return;
+        if (href.indexOf('intro=1') !== -1) return;
+        ev.preventDefault();
+        document.documentElement.classList.add('rwth-page-leaving');
+        setTimeout(function () {
+          window.location.href = a.href;
+        }, 125);
+      });
+
+      // Restore opacity on bfcache restore
+      window.addEventListener('pageshow', function () {
+        document.documentElement.classList.remove('rwth-page-leaving');
+      });
+    }
+
+    // 2. Calibrated sliding active-tab indicator across SRS, Planner & Strategies
+    function attachSlidingInk(containerSelector, itemSelector, activeSelector) {
+      var box = document.querySelector(containerSelector);
+      if (!box) return;
+      box.classList.add('rwth-sliding-tabs');
+      var ink = box.querySelector('.rwth-tab-ink');
+      if (!ink) {
+        ink = document.createElement('span');
+        ink.className = 'rwth-tab-ink';
+        ink.setAttribute('aria-hidden', 'true');
+        box.appendChild(ink);
+      }
+
+      function syncInk() {
+        var active = box.querySelector(activeSelector);
+        if (!active) {
+          box.classList.remove('has-ink');
+          ink.style.opacity = '0';
+          return;
+        }
+        var br = box.getBoundingClientRect();
+        var ar = active.getBoundingClientRect();
+        if (ar.width <= 0) {
+          box.classList.remove('has-ink');
+          ink.style.opacity = '0';
+          return;
+        }
+        var x = Math.round(ar.left - br.left + box.scrollLeft);
+        var w = Math.round(ar.width);
+        // Gracefully fall back to per-tab underline if wrapped onto multiple lines
+        var bottomDist = Math.abs(br.bottom - ar.bottom);
+        if (bottomDist > 12) {
+          box.classList.remove('has-ink');
+          ink.style.opacity = '0';
+          return;
+        }
+        box.classList.add('has-ink');
+        ink.style.opacity = '1';
+        ink.style.width = w + 'px';
+        ink.style.transform = 'translateX(' + x + 'px)';
+      }
+
+      syncInk();
+      setTimeout(syncInk, 120);
+      box.addEventListener('click', function () {
+        requestAnimationFrame(function () { setTimeout(syncInk, 20); });
+      });
+      if (typeof MutationObserver !== 'undefined') {
+        var mo = new MutationObserver(function () {
+          requestAnimationFrame(syncInk);
+        });
+        mo.observe(box, { subtree: true, attributes: true, attributeFilter: ['class'] });
+      }
+      window.addEventListener('resize', syncInk, { passive: true });
+    }
+
+    attachSlidingInk('#srsViewTabs', '.srs-tab', '.srs-tab.is-active');
+    attachSlidingInk('#main-tabs', '.tab-btn', '.tab-btn.active');
+
+    // 3. Calibrated 2px top reading-progress hairline on Course Portals
+    if (document.querySelector('.layout') && document.querySelector('.main')) {
+      var bar = document.getElementById('rwthReadProgress');
+      if (!bar) {
+        bar = document.createElement('div');
+        bar.id = 'rwthReadProgress';
+        bar.className = 'rwth-read-progress';
+        bar.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(bar);
+      }
+      var rafPending = false;
+      function updateProgress() {
+        rafPending = false;
+        var docEl = document.documentElement;
+        var scrollTop = window.scrollY || docEl.scrollTop || 0;
+        var maxScroll = Math.max(1, docEl.scrollHeight - window.innerHeight);
+        var ratio = Math.min(1, Math.max(0, scrollTop / maxScroll));
+        bar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+        bar.style.opacity = scrollTop > 24 ? '1' : '0';
+      }
+      window.addEventListener('scroll', function () {
+        if (!rafPending) {
+          rafPending = true;
+          requestAnimationFrame(updateProgress);
+        }
+      }, { passive: true });
+      updateProgress();
+    }
+    // 4. Machined-instrument pointer sheen on key cards (desktop fine pointer only)
+    var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (finePointer && !reduced) {
+      var sheenTargets = document.querySelectorAll('[data-sheen], .command-deck, .signal-bench, .srs-kpi-row, .grid-kpi, .strat-intro');
+      sheenTargets.forEach(function (el) {
+        el.classList.add('rwth-sheen-surface');
+        el.addEventListener('pointermove', function (ev) {
+          var r = el.getBoundingClientRect();
+          el.style.setProperty('--mx', Math.round(ev.clientX - r.left) + 'px');
+          el.style.setProperty('--my', Math.round(ev.clientY - r.top) + 'px');
+        }, { passive: true });
+      });
+    }
+
+    // 5. Editorial viewport scroll choreography (never hides anything already in view)
+    if (!reduced && typeof IntersectionObserver === 'function') {
+      var introNode = document.getElementById('cosmicIntro');
+      var introBlocking = introNode && !document.documentElement.classList.contains('intro-skipped');
+      if (!introBlocking) {
+        var revealNodes = Array.prototype.slice.call(
+          document.querySelectorAll('.course-band, .exam-radar-band, .srs-section, .recipes-section, .hub-footer')
+        );
+        var vh = window.innerHeight || 900;
+        var pending = [];
+        revealNodes.forEach(function (node) {
+          var rect = node.getBoundingClientRect();
+          if (rect.top > vh * 0.94) {
+            node.classList.add('rwth-reveal-pending');
+            pending.push(node);
+          }
+        });
+        if (pending.length) {
+          var revealIo = new IntersectionObserver(function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.remove('rwth-reveal-pending');
+              entry.target.classList.add('rwth-reveal-in');
+              obs.unobserve(entry.target);
+            });
+          }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+          pending.forEach(function (node) { revealIo.observe(node); });
+        }
+      }
+    }
+  }
+
+  function wrapBareTables() {
+    var tables = document.querySelectorAll('.main table');
+    tables.forEach(function (tbl) {
+      if (tbl.closest('.table-wrap, .m-mat')) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'table-wrap';
+      tbl.parentNode.insertBefore(wrap, tbl);
+      wrap.appendChild(tbl);
+    });
+    document.querySelectorAll('.main .gauss-matrix').forEach(function (gm) {
+      if (gm.closest('.table-wrap')) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'table-wrap';
+      gm.parentNode.insertBefore(wrap, gm);
+      wrap.appendChild(gm);
+    });
+  }
+
+  function mountMobileErgonomics() {
+    // 1. Mobile sidebar drawer dim backdrop + scroll lock + Escape close
+    var sidebar = document.getElementById('sidebar');
+    if (sidebar && !document.getElementById('rwthSidebarBackdrop')) {
+      var backdrop = document.createElement('div');
+      backdrop.id = 'rwthSidebarBackdrop';
+      backdrop.className = 'rwth-sidebar-backdrop';
+      backdrop.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(backdrop);
+
+      function syncBackdrop() {
+        var isOpen = sidebar.classList.contains('open') && window.innerWidth <= 960;
+        backdrop.classList.toggle('is-open', isOpen);
+        document.body.classList.toggle('rwth-drawer-open', isOpen);
+      }
+
+      backdrop.addEventListener('click', function () {
+        sidebar.classList.remove('open');
+        syncBackdrop();
+      });
+
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && sidebar.classList.contains('open')) {
+          sidebar.classList.remove('open');
+          syncBackdrop();
+        }
+      });
+
+      window.addEventListener('resize', syncBackdrop, { passive: true });
+      if (typeof MutationObserver === 'function') {
+        new MutationObserver(syncBackdrop).observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+      }
+      syncBackdrop();
+    }
+
+    // 2. Auto-dismiss fixed .de-popover tooltip on scroll so it never floats detached on mobile
+    var lastScrollY = window.scrollY || 0;
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY || 0;
+      if (Math.abs(y - lastScrollY) > 14) {
+        var pop = document.getElementById('dePopover');
+        if (pop && pop.style.display !== 'none') {
+          pop.style.display = 'none';
+          document.querySelectorAll('.de-term.active').forEach(function (el) { el.classList.remove('active'); });
+        }
+      }
+      lastScrollY = y;
+    }, { passive: true });
   }
 
   function boot() {
@@ -1371,8 +1693,14 @@
     mountFloatingFocusPill();
     mountAutoHideTopbar();
     mountBackButtonAndMenus();
-    // Course portals mount sections in DOMContentLoaded; run slightly after to ensure .aufgabe-card exists
-    setTimeout(injectSrsErrorLogButtons, 60);
+    mountAwwwardsMotion();
+    mountMobileErgonomics();
+    wrapBareTables();
+    // Course portals mount sections in DOMContentLoaded; run slightly after to ensure .aufgabe-card & tables exist
+    setTimeout(function () {
+      injectSrsErrorLogButtons();
+      wrapBareTables();
+    }, 80);
   }
 
   if (document.readyState === 'loading') {

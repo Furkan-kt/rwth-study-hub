@@ -133,6 +133,26 @@
           document.body.removeChild(el);
         }
       });
+
+      testFn('inline pmatrix, cases, and binom stay inside <p> without HTML5 table ejection', function () {
+        var el = document.createElement('div');
+        var src = '<p>Alan \\(\\mathbf{B}(x,y,z) = \\begin{pmatrix} 0 \\\\ 0 \\\\ B_0 \\end{pmatrix}\\), \\(\\binom{n}{k}\\) ve \\(f(x)=\\begin{cases}0,&x<0\\\\x,&x\\ge 0\\end{cases}\\) veriliyor.</p>';
+        el.innerHTML = MathRender.convertHtml(src);
+        document.body.appendChild(el);
+        try {
+          var ps = el.querySelectorAll('p');
+          assert.equal(ps.length, 1, 'Inline matrices must not split enclosing <p>');
+          assert.equal(el.querySelectorAll('table').length, 0, 'Matrices must not emit <table> tags');
+          var mats = ps[0].querySelectorAll('.m-mat');
+          assert.equal(mats.length, 3, 'All 3 inline matrices must remain inside <p>');
+          for (var i = 0; i < mats.length; i++) {
+            assert.ok(mats[i].querySelector('.m-mat-tbl'), 'Each .m-mat must contain its .m-mat-tbl');
+            assert.ok(mats[i].querySelectorAll('.m-mat-cell').length >= 2, 'Each matrix must keep all cells inside .m-mat');
+          }
+        } finally {
+          document.body.removeChild(el);
+        }
+      });
     }
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

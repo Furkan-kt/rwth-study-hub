@@ -784,10 +784,9 @@ body.dark .plaus-tip {
   gap: 8px;
 }
 .mq-opt {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
+  display: block;
   width: 100%;
+  max-width: 100%;
   text-align: left;
   min-height: 44px;
   padding: 10px 14px;
@@ -799,7 +798,8 @@ body.dark .plaus-tip {
   font-family: inherit;
   font-size: 13.8px;
   font-weight: 600;
-  line-height: 1.45;
+  line-height: 1.5;
+  overflow-wrap: break-word;
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
 }
@@ -1246,13 +1246,13 @@ tr:nth-child(even) td, .compare-table tr:nth-child(even) td { background: var(--
   .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 960px) {
-  .topbar { padding: 8px 12px; gap: 8px; }
-  .topbar-left { flex: 1 1 100%; }
-  .topbar-right { width: 100%; justify-content: flex-start; gap: 6px; }
+  .topbar { padding: 0 12px; gap: 8px; flex-wrap: nowrap; }
+  .topbar-left { flex: 1 1 auto; min-width: 0; }
+  .topbar-right { width: auto; flex: 0 0 auto; justify-content: flex-end; gap: 4px; }
   .menu-btn { display: inline-flex; }
   .sidebar { transform: translateX(-100%); box-shadow: var(--shadow-md); }
   .sidebar.open { transform: translateX(0); }
-  .main { margin-left: 0; padding: 18px 14px 72px; }
+  .main { margin-left: 0; padding: 16px 12px 84px; }
   .grid-2, .grid-3, .grid-4, .detector-grid { grid-template-columns: 1fr; }
   .top-hub-link {
     min-height: 36px;
@@ -1268,17 +1268,11 @@ tr:nth-child(even) td, .compare-table tr:nth-child(even) td { background: var(--
   .progress-bar-wrap { width: 44px; }
 }
 @media (max-width: 640px) {
-  .topbar { padding: 6px 10px; gap: 5px; }
-  .menu-btn { min-width: 38px; min-height: 38px; padding: 6px 9px; font-size: 16px; }
-  .brand { gap: 7px; }
-  .brand-badge { font-size: 11px; padding: 5px 8px; }
+  .topbar { padding: 0 8px; gap: 5px; }
+  .brand { gap: 6px; }
+  .brand-badge { font-size: 11px; padding: 4px 7px; }
   .brand-title { font-size: 13px; }
   .brand-sub { display: none; }
-  .topbar-right { gap: 5px; }
-  .top-hub-link, .top-vorlesung-link, .progress-pill, .theme-btn {
-    min-height: 34px;
-    padding: 4px 8px;
-    font-size: 11.5px;
-  }
+  .topbar-right { gap: 3px; }
   .progress-bar-wrap { display: none; }
 }

@@ -89,26 +89,17 @@ body {
 .strat-intro {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px 24px;
+  border-radius: 12px;
+  padding: 22px 24px;
   margin-bottom: 18px;
   box-shadow: var(--shadow-sm);
 }
 
-.strat-eyebrow {
-  font-size: 11.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--rwth-blue);
-  margin-bottom: 6px;
-}
-
 .strat-intro h1 {
-  font-size: clamp(20px, 2.5vw, 25px);
+  font-size: clamp(22px, 2.7vw, 28px);
   font-weight: 700;
-  letter-spacing: -0.015em;
-  line-height: 1.28;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
   color: var(--text);
   margin-bottom: 6px;
 }
@@ -165,11 +156,14 @@ body {
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 130ms ease;
 }
 
 .course-tab:hover {
   color: var(--text);
+}
+.course-tab:active {
+  transform: scale(0.97);
 }
 
 .course-tab.is-active {
@@ -209,6 +203,7 @@ body {
   align-items: center;
   gap: 8px;
   min-width: 0;
+  max-width: 100%;
 }
 
 .topic-select-label {
@@ -216,10 +211,13 @@ body {
   font-weight: 600;
   color: var(--text-muted);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .topic-select {
   min-height: 36px;
+  min-width: 0;
+  width: 100%;
   max-width: 310px;
   padding: 6px 28px 6px 11px;
   border-radius: 7px;
@@ -230,6 +228,8 @@ body {
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: border-color 150ms ease, background-color 150ms ease;
 }
 
@@ -259,13 +259,17 @@ body {
   font-size: 12.3px;
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .topic-pill:hover {
   border-color: var(--border-strong);
   color: var(--text);
   background: var(--surface);
+  transform: translateY(-1px);
+}
+.topic-pill:active {
+  transform: scale(0.97);
 }
 
 .topic-pill.is-active {
@@ -326,17 +330,20 @@ body {
 .recipe-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: 10px;
   box-shadow: var(--shadow-sm);
-  transition: border-color 150ms ease;
+  transition: border-color 160ms ease, box-shadow 180ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .recipe-card:hover {
   border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
 }
 
 .recipe-card[open] {
   border-color: var(--rwth-blue);
+  transform: none;
 }
 
 .recipe-summary {
@@ -434,7 +441,7 @@ body {
   justify-content: center;
   flex-shrink: 0;
   margin-top: 2px;
-  transition: transform 170ms var(--ease-ui), border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms ease, color 150ms ease, background-color 150ms ease;
 }
 
 .recipe-card[open] .recipe-chevron {
@@ -452,10 +459,15 @@ body {
   flex-direction: column;
   gap: 12px;
   padding-top: 16px;
+  animation: recipeReveal 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes recipeReveal {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .recipe-block {
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid var(--border);
   padding: 13px 16px;
 }
@@ -464,17 +476,17 @@ body {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 11.8px;
+  font-size: 11.4px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.045em;
+  letter-spacing: 0.055em;
   margin-bottom: 8px;
 }
 
 /* Block 1: Soru Kalıbı */
 .block-cue {
-  background: var(--surface-alt);
-  border-left-color: var(--rwth-blue);
+  background: color-mix(in srgb, var(--rwth-blue) 4%, var(--surface));
+  border-color: color-mix(in srgb, var(--rwth-blue) 22%, var(--border));
 }
 
 .block-cue .recipe-block-label {
@@ -507,7 +519,7 @@ body {
 /* Block 2: İzlenecek Yol */
 .block-steps {
   background: var(--surface);
-  border-left-color: var(--accent-teal);
+  border-color: color-mix(in srgb, var(--accent-teal) 24%, var(--border));
 }
 
 .block-steps .recipe-block-label {
@@ -568,8 +580,8 @@ body {
 
 /* Block 3: Hızlı Kontrol / Tuzak Uyarısı */
 .block-check {
-  background: var(--accent-amber-bg);
-  border-left-color: var(--accent-amber);
+  background: color-mix(in srgb, var(--accent-amber) 4.5%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent-amber) 26%, var(--border));
 }
 
 .block-check .recipe-block-label {
@@ -613,7 +625,7 @@ body {
 /* Block 4: İlgili Modül Linki */
 .block-links {
   background: var(--surface-alt);
-  border-left-color: var(--border-strong);
+  border-color: var(--border);
   padding: 11px 15px;
 }
 
@@ -679,20 +691,61 @@ body {
     padding: 10px 14px;
   }
   .strat-container {
-    padding: 18px 14px 56px;
+    padding: 16px 12px max(92px, calc(env(safe-area-inset-bottom) + 80px));
   }
   .strat-intro {
-    padding: 16px 16px;
+    padding: 16px 15px;
+  }
+  .filter-panel {
+    padding: 12px 12px;
   }
   .filter-primary-row {
     align-items: stretch;
   }
+  .course-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .course-tab {
+    justify-content: center;
+    min-height: 38px;
+    padding: 6px 4px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .tab-count {
+    font-size: 10.5px;
+    padding: 1px 5px;
+  }
   .topic-select-wrap {
     width: 100%;
+    max-width: 100%;
+    overflow: hidden;
   }
   .topic-select {
-    flex: 1;
-    max-width: none;
+    flex: 1 1 0;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    min-height: 40px;
+    font-size: 16px;
+  }
+  .topic-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .topic-pills::-webkit-scrollbar {
+    display: none;
+  }
+  .topic-pill {
+    flex-shrink: 0;
+    min-height: 36px;
+    padding: 6px 11px;
   }
   .recipe-summary {
     padding: 13px 14px;
@@ -702,5 +755,8 @@ body {
   }
   .recipe-code {
     margin-left: 0;
+  }
+  .module-link {
+    min-height: 38px;
   }
 }

@@ -389,7 +389,10 @@ code {
 .callout.warn { border-left-color: var(--accent-amber); background: var(--accent-amber-bg); }
 .callout.danger { border-left-color: var(--accent-red); background: var(--accent-red-bg); }
 .callout.success { border-left-color: var(--accent-green); background: var(--accent-green-bg); }
-.callout.casio { border-left-color: var(--accent-purple); background: var(--accent-purple-bg); }
+.callout.casio {
+  border-color: color-mix(in srgb, var(--accent-purple) 24%, var(--border, #DCE3EE));
+  background: color-mix(in srgb, var(--accent-purple) 4.5%, var(--surface));
+}
 .callout-title {
   font-weight: 800; font-size: 13.8px; margin-bottom: 5px;
   display: flex; align-items: center; gap: 6px;
@@ -421,10 +424,9 @@ code {
 .trap-box strong:first-child { color: var(--accent-red); }
 
 .casio-tip {
-  background: var(--accent-purple-bg);
-  border: 1px solid var(--border);
-  border: 1px solid color-mix(in srgb, var(--accent-purple) 34%, var(--border, #DCE3EE));
-  border-radius: 9px;
+  background: color-mix(in srgb, var(--accent-purple) 4.5%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--accent-purple) 24%, var(--border, #DCE3EE));
+  border-radius: 10px;
   padding: 14px 17px;
   margin: 14px 0;
 }

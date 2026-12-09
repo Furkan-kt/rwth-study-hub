@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0F17" />
+  <meta name="description" content="Aradığınız RWTH Study Hub sayfası bulunamadı. Ana portallara buradan dönebilirsiniz." />
+  <title>404 — Sayfa Bulunamadı · RWTH Study Hub</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="stylesheet" href="shared/tokens.css" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('rwth_hub_theme_v1') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      overflow-x: clip;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      display: flex;
+      flex-direction: column;
+    }
+    .err-main {
+      flex: 1;
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+      padding: clamp(40px, 9vh, 110px) clamp(16px, 5vw, 24px) max(48px, calc(env(safe-area-inset-bottom) + 32px));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .err-code {
+      font-family: var(--font-mono);
+      font-size: clamp(3.5rem, 10vw, 6rem);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      color: var(--rwth-blue);
+      margin-bottom: 16px;
+    }
+    .err-title {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+    }
+    .err-desc {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 54ch;
+      margin: 0 0 28px;
+    }
+    .err-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: 10px;
+    }
+    .err-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 46px;
+      padding: 13px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms ease, color 160ms ease;
+    }
+    .err-link:hover {
+      transform: translateY(-2px);
+      border-color: var(--rwth-blue);
+      color: var(--rwth-blue);
+    }
+    .err-link.is-primary {
+      background: var(--rwth-blue);
+      border-color: var(--rwth-blue);
+      color: #FFFFFF;
+    }
+    .err-link.is-primary:hover {
+      background: var(--rwth-blue-dark);
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+  <main class="err-main" id="main-content">
+    <div class="err-code tabular-nums">404</div>
+    <h1 class="err-title">Bu rota Study Hub içinde bulunamadı.</h1>
+    <p class="err-desc">Bağlantı taşınmış veya yanlış yazılmış olabilir. Doğrudan ders portallarına, akıllı tekrar kuyruğuna veya sınav planlayıcısına geçebilirsin.</p>
+    <nav class="err-links" aria-label="Hızlı Geçiş">
+      <a class="err-link is-primary" href="./index.html"><span>Study Hub</span><span aria-hidden="true">↗</span></a>
+      <a class="err-link" href="./srs/index.html"><span>Akıllı Tekrar</span><span aria-hidden="true">↗</span></a>
+      <a class="err-link" href="./planner/index.html"><span>Planlayıcı v3</span><span aria-hidden="true">↗</span></a>
+      <a class="err-link" href="./strategies/index.html"><span>Soru Reçeteleri</span><span aria-hidden="true">↗</span></a>
+    </nav>
+  </main>
+</body>
+</html>

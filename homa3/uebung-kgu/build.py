@@ -220,9 +220,9 @@ def main():
         open(brand_icon_svg_path, 'rb').read()
     ).decode('ascii')
 
-    # Rewrite relative links for standalone file residing in homa3/
-    body_inner = body_inner.replace('href="../index.html"', 'href="HOMA3-Master.html"')
-    body_inner = body_inner.replace('href="../izlenecekler/index.html"', 'href="HOMA3-Izlenecekler-Master.html"')
+    # Rewrite relative links for standalone file residing in homa3/ (supports #hash anchors too!)
+    body_inner = body_inner.replace('href="../index.html', 'href="HOMA3-Master.html')
+    body_inner = body_inner.replace('href="../izlenecekler/index.html', 'href="HOMA3-Izlenecekler-Master.html')
     body_inner = body_inner.replace('href="../../strategies/index.html', 'href="../strategies/index.html')
     body_inner = body_inner.replace('href="../../index.html', 'href="../index.html')
     body_inner = body_inner.replace('src="../../assets/icon.svg"', f'src="{icon_data_uri}"')
@@ -233,7 +233,7 @@ def main():
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B0F17" />
-  <title>RWTH Aachen HÖMA 3 — Birleşik Übung &amp; KGÜ Portalı (Blatt 1–5 + Teil 1 Fragenkatalog)</title>
+  <title>RWTH Aachen HÖMA 3 — Birleşik Übung &amp; KGÜ Portalı (Blatt 1–9 + Teil 1 Fragenkatalog)</title>
   <link rel="icon" type="image/svg+xml" href="{icon_data_uri}" />
   <script id="rwth-theme-init">(function(){{try{{var d=document.documentElement;if(localStorage.getItem('rwth_hub_theme_v1')==='dark')d.classList.add('dark');if(localStorage.getItem('rwth_sidebar_collapsed_v1')==='1')d.classList.add('sidebar-collapsed');if(localStorage.getItem('rwth_hub_notebook_mode_v1')!=='academic')d.classList.add('notebook-mode');}}catch(e){{}}}})();</script>
   <style>

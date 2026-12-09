@@ -417,17 +417,22 @@ def tex_to_html(s, is_display=False):
                 cell_disp = env in ('aligned', 'align', 'align*')
                 rows_html = []
                 for r in split_matrix_rows(body):
-                    tds = []
+                    cells_html = []
                     for ci, c in enumerate(split_cells(r)):
-                        cls = ' class="m-bar"' if (bar_after is not None and ci == bar_after) else ''
-                        tds.append(f'<td{cls}>{tex_to_html(c, cell_disp)}</td>')
-                    rows_html.append('<tr>' + ''.join(tds) + '</tr>')
-                tbl = f'<table class="m-mat-tbl">{"".join(rows_html)}</table>'
+                        cls = 'm-mat-cell m-bar' if (bar_after is not None and ci == bar_after) else 'm-mat-cell'
+                        cells_html.append(f'<span class="{cls}">{tex_to_html(c, cell_disp)}</span>')
+                    rows_html.append('<span class="m-mat-row">' + ''.join(cells_html) + '</span>')
+                tbl = f'<span class="m-mat-tbl">{"".join(rows_html)}</span>'
                 env_map = {
                     'pmatrix': 'm-mat m-pmat',
                     'bmatrix': 'm-mat m-bmat',
                     'vmatrix': 'm-mat m-vmat',
+                    'Bmatrix': 'm-mat m-Bmat',
+                    'Vmatrix': 'm-mat m-Vmat',
+                    'smallmatrix': 'm-mat m-smat',
+                    'matrix': 'm-mat',
                     'cases': 'm-mat m-cases',
+                    'dcases': 'm-mat m-cases',
                     'aligned': 'm-mat m-aligned',
                     'align': 'm-mat m-aligned',
                     'align*': 'm-mat m-aligned',
@@ -454,7 +459,12 @@ def tex_to_html(s, is_display=False):
                 while i < n and s[i] == ' ':
                     i += 1
                 den, i = read_atom(s, i)
-                out.append(f'<span class="m-mat m-pmat"><table class="m-mat-tbl"><tr><td>{tex_to_html(num, False)}</td></tr><tr><td>{tex_to_html(den, False)}</td></tr></table></span>')
+                out.append(
+                    f'<span class="m-mat m-pmat m-binom"><span class="m-mat-tbl">'
+                    f'<span class="m-mat-row"><span class="m-mat-cell">{tex_to_html(num, False)}</span></span>'
+                    f'<span class="m-mat-row"><span class="m-mat-cell">{tex_to_html(den, False)}</span></span>'
+                    f'</span></span>'
+                )
                 continue
 
             if cmd == 'sqrt':

@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B0F17" />
+  <meta name="description" content="RWTH Aachen 5 ders için FSRS aralıklı tekrar kuyruğu, Kırmızı Alarm hata defteri ve dinamik sınav ağırlık motoru." />
   <title>Akıllı Tekrar &amp; Strateji Merkezi (Smart SRS Hub) — RWTH Study Hub</title>
   <link rel="icon" type="image/svg+xml" href="../assets/icon.svg" />
   <link rel="icon" type="image/x-icon" href="../assets/icon.ico" />
@@ -27,6 +28,7 @@
 <body>
   <!-- UNIFIED MODERN TOPBAR + SRS SUB-NAV -->
   <header class="rwth-nav srs-topbar">
+    <a class="skip-link" href="#srsMainMount">İçeriğe geç</a>
     <div class="rwth-nav-inner">
       <div class="rwth-nav-left">
         <button class="rwth-icon-btn" id="rwthBackBtn" type="button" aria-label="Önceki adıma dön" title="Önceki adıma dön">
@@ -62,7 +64,7 @@
             <a href="../index.html" role="menuitem"><span>Ders Portalları</span><small>Ana Sayfa</small></a>
             <a href="index.html" aria-current="page" role="menuitem"><span>Akıllı Tekrar</span><small>SRS</small></a>
             <a href="../planner/index.html" role="menuitem"><span>Planlayıcı v3</span><small>Takvim</small></a>
-            <a href="../strategies/index.html" role="menuitem"><span>Soru Reçeteleri</span><small>46 Kalıp</small></a>
+            <a href="../strategies/index.html" role="menuitem"><span>Soru Reçeteleri</span><small>49 Kalıp</small></a>
             <div class="rwth-mobile-sep" role="separator"></div>
             <a href="../et3/index.html" role="menuitem"><span>ET3</span><small>Signale</small></a>
             <a href="../homa3/index.html" role="menuitem"><span>HÖMA 3</span><small>Math</small></a>
@@ -71,23 +73,26 @@
         </details>
       </div>
     </div>
+  </header>
 
-    <!-- SUB-NAVIGATION BAR -->
-    <nav class="srs-subnav" aria-label="Akıllı Tekrar Bölümleri">
-      <div class="srs-subnav-inner" id="srsViewTabs" role="tablist">
-        <button type="button" role="tab" class="srs-tab is-active" data-view="cockpit" aria-selected="true">
-          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 15"></polyline></svg>
-          <span>Tekrar Kuyruğu &amp; Sınav Radarı</span>
-          <span class="srs-tab-pill" id="tabDueBadge">0</span>
-        </button>
-        <button type="button" role="tab" class="srs-tab" data-view="plannerSync" aria-selected="false">
-          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V10"></path><path d="M18 20V4"></path><path d="M6 20v-4"></path></svg>
-          <span>Dinamik Program &amp; Planlayıcı Senkronu</span>
-        </button>
-        <button type="button" role="tab" class="srs-tab" data-view="science" aria-selected="false">
-          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-          <span>Bilimsel Rehber &amp; 5 Ders Matrisi</span>
-        </button>
+  <!-- SUB-NAVIGATION BAR (Sticky on desktop, scrolls cleanly on mobile) -->
+  <nav class="srs-subnav" aria-label="Akıllı Tekrar Bölümleri">
+      <div class="srs-subnav-inner">
+        <div class="srs-subnav-tabs" id="srsViewTabs" role="tablist">
+          <button type="button" role="tab" class="srs-tab is-active" data-view="cockpit" aria-selected="true">
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 15"></polyline></svg>
+            <span>Tekrar Kuyruğu &amp; Sınav Radarı</span>
+            <span class="srs-tab-pill" id="tabDueBadge">0</span>
+          </button>
+          <button type="button" role="tab" class="srs-tab" data-view="plannerSync" aria-selected="false">
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V10"></path><path d="M18 20V4"></path><path d="M6 20v-4"></path></svg>
+            <span>Dinamik Program &amp; Planlayıcı Senkronu</span>
+          </button>
+          <button type="button" role="tab" class="srs-tab" data-view="science" aria-selected="false">
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+            <span>Bilimsel Rehber &amp; 5 Ders Matrisi</span>
+          </button>
+        </div>
 
         <div class="srs-subnav-tools">
           <button type="button" class="srs-mini-btn" id="btnSyncFromPlanner" title="Planlayıcı v3'teki güncel sınav tarihlerini çek">
@@ -109,16 +114,16 @@
         </div>
       </div>
     </nav>
-  </header>
 
   <!-- MAIN CONTAINER -->
-  <main class="srs-container" id="srsMainMount" aria-live="polite"></main>
+  <h1 class="sr-only">Akıllı Tekrar &amp; Strateji Merkezi (Smart SRS Hub)</h1>
+  <main class="srs-container" id="srsMainMount" aria-live="polite" tabindex="-1"></main>
 
   <!-- CUSTOM MODAL DIALOG -->
   <div class="srs-modal-backdrop" id="srsModal" aria-hidden="true">
     <div class="srs-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="srsModalTitle">
       <div class="srs-modal-head">
-        <h3 id="srsModalTitle">Onay</h3>
+        <h2 id="srsModalTitle" style="font-size:16px;font-weight:700;">Onay</h2>
         <button type="button" class="srs-modal-close" id="srsModalClose" aria-label="Kapat">×</button>
       </div>
       <div class="srs-modal-body" id="srsModalBody"></div>

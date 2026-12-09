@@ -102,8 +102,17 @@ body.dark .srs-badge {
 }
 
 .srs-subnav {
-  border-top: 1px solid var(--border);
+  position: sticky;
+  top: 56px;
+  z-index: 45;
+  border-bottom: 1px solid var(--border);
   background: var(--surface-alt);
+}
+@media (max-width: 1040px) {
+  .srs-subnav {
+    position: relative;
+    top: 0;
+  }
 }
 
 .srs-subnav-inner {
@@ -113,7 +122,15 @@ body.dark .srs-badge {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
+  gap: 0 12px;
+}
+
+.srs-subnav-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 2px 6px;
+  min-width: 0;
 }
 
 .srs-tab {
@@ -142,6 +159,9 @@ body.dark .srs-badge {
   border-bottom-color: var(--rwth-blue);
   background: var(--surface);
   font-weight: 700;
+}
+.rwth-sliding-tabs.has-ink .srs-tab.is-active {
+  border-bottom-color: transparent;
 }
 
 .srs-tab-pill {
@@ -242,22 +262,31 @@ body.dark .srs-badge {
   margin-top: 2px;
 }
 
-/* ---------- KPI STRIP ---------- */
+/* ---------- KPI STRIP (Unified Swiss Hairline Ledger) ---------- */
 .srs-kpi-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
 }
 
 .srs-kpi {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 13px 15px;
-  box-shadow: var(--shadow-sm);
+  border: none;
+  border-radius: 0;
+  padding: 15px 18px;
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   gap: 4px;
+  transition: background-color 160ms ease;
+}
+.srs-kpi:hover {
+  background: var(--surface-alt);
 }
 
 .sim-disclosure {
@@ -416,8 +445,7 @@ body.dark .srs-badge {
   align-items: center;
   padding: 10px 12px;
   border-radius: 9px;
-  border: 1px solid var(--border);
-  border-left: 3.5px solid var(--c-accent, var(--rwth-blue));
+  border: 1px solid color-mix(in srgb, var(--c-accent, var(--rwth-blue)) 24%, var(--border));
   background: var(--surface-alt);
   cursor: pointer;
   transition: border-color 150ms ease, background-color 150ms ease, transform 140ms ease;
@@ -712,8 +740,9 @@ body.dark .srs-badge {
   font-size: 12.2px;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, transform 120ms ease;
 }
+.seg-btn:active { transform: scale(0.97); }
 
 .seg-btn:hover {
   color: var(--text);
@@ -753,7 +782,9 @@ body.dark .srs-badge {
 .course-pill-btn:hover {
   border-color: var(--border-strong);
   color: var(--text);
+  transform: translateY(-1px);
 }
+.course-pill-btn:active { transform: scale(0.97); }
 
 .course-pill-btn.is-active {
   background: var(--rwth-blue-light);
@@ -793,12 +824,13 @@ body.dark .srs-badge {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+  transition: border-color 160ms ease, box-shadow 180ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .topic-card:hover {
   border-color: var(--border-strong);
   box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
 }
 
 .topic-card.is-error-log {
@@ -948,7 +980,8 @@ body.dark .srs-badge {
   transition: transform 120ms ease, background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
-.rate-btn:active { transform: scale(0.97); }
+.rate-btn:hover { transform: translateY(-1px); }
+.rate-btn:active { transform: scale(0.96); }
 .rate-btn small {
   font-family: var(--font-mono);
   font-weight: 600;
@@ -1045,8 +1078,10 @@ body.dark .srs-badge {
   font-size: 11.6px;
   font-weight: 700;
   cursor: pointer;
-  transition: all 140ms ease;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease;
 }
+.coach-tab:hover { border-color: var(--border-strong); color: var(--text); }
+.coach-tab:active { transform: scale(0.96); }
 
 .coach-tab.is-active {
   background: var(--c-accent, var(--rwth-blue));
@@ -1061,20 +1096,20 @@ body.dark .srs-badge {
 }
 
 .coach-block {
-  padding: 11px 13px;
-  border-radius: 8px;
+  padding: 12px 14px;
+  border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--surface-alt);
 }
 
 .coach-block.is-warn {
-  border-color: color-mix(in srgb, var(--accent-amber) 34%, var(--border));
-  background: var(--accent-amber-bg);
+  border-color: color-mix(in srgb, var(--accent-amber) 28%, var(--border));
+  background: color-mix(in srgb, var(--accent-amber) 4.5%, var(--surface));
 }
 
 .coach-block.is-phase {
-  border-color: color-mix(in srgb, var(--accent-teal) 32%, var(--border));
-  background: var(--accent-teal-bg);
+  border-color: color-mix(in srgb, var(--accent-teal) 26%, var(--border));
+  background: color-mix(in srgb, var(--accent-teal) 4.5%, var(--surface));
 }
 
 .coach-block-lbl {
@@ -1329,8 +1364,7 @@ body.dark .srs-btn.teal {
 .formula-card-srs {
   padding: 16px 18px;
   border-radius: 10px;
-  border: 1px solid var(--border);
-  border-left: 3.5px solid var(--rwth-blue);
+  border: 1px solid var(--border-strong);
   background: var(--surface-alt);
   margin-bottom: 14px;
   overflow-x: auto;
@@ -1460,7 +1494,7 @@ body.dark .srs-btn.teal {
 /* ---------- VIEW 3: SCIENCE PILLARS & 5-COURSE MATRIX ---------- */
 .pillars-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
   gap: 14px;
 }
 
@@ -1544,7 +1578,9 @@ body.dark .srs-btn.teal {
   width: 100%;
   max-width: 560px;
   max-height: 86vh;
+  max-height: 86dvh;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   background: var(--surface);
   border: 1px solid var(--border-strong);
   border-radius: 14px;
@@ -1673,20 +1709,115 @@ html, body {
 }
 
 @media (max-width: 720px) {
-  .srs-topbar-inner,
   .srs-subnav-inner {
-    padding-left: 14px;
-    padding-right: 14px;
+    padding-left: 12px;
+    padding-right: 12px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .srs-subnav-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    width: 100%;
+    gap: 2px;
+  }
+  .srs-subnav-tabs::-webkit-scrollbar {
+    display: none;
   }
   .srs-tab {
-    padding: 9px 10px;
-    font-size: 12.2px;
+    flex-shrink: 0;
+    min-height: 42px;
+    padding: 9px 11px;
+    font-size: 12.4px;
+  }
+  .srs-subnav-tools {
+    padding: 7px 0;
+    gap: 6px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .srs-subnav-tools::-webkit-scrollbar {
+    display: none;
+  }
+  .srs-mini-btn {
+    min-height: 36px;
+    padding: 6px 10px;
+    font-size: 12px;
+    flex-shrink: 0;
   }
   .srs-container {
-    padding: 14px 12px 92px;
+    padding: 14px 12px max(96px, calc(env(safe-area-inset-bottom) + 84px));
+  }
+  .srs-panel {
+    padding: 14px 14px;
   }
   .srs-kpi-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .srs-kpi {
+    padding: 12px 13px;
+  }
+  .seg-group {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+  .seg-btn {
+    justify-content: center;
+    min-height: 36px;
+    padding: 5px 6px;
+    font-size: 11.6px;
+    text-align: center;
+  }
+  .course-pill-btn {
+    min-height: 36px;
+    padding: 6px 11px;
+    font-size: 12px;
+  }
+  .rate-btn {
+    min-height: 38px;
+    padding: 6px 10px;
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .rating-group {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .icon-action-btn,
+  .coach-tab {
+    min-height: 36px;
+    padding: 6px 10px;
+  }
+  .srs-input,
+  .srs-select,
+  .srs-textarea,
+  .sim-hours-input,
+  .radar-date-input,
+  .radar-ci-input {
+    font-size: 16px;
+  }
+  .sim-hours-input {
+    width: 74px;
+  }
+  .radar-ci-input {
+    width: 66px;
+  }
+  .sim-range {
+    width: 100%;
+  }
+  .srs-toast-stack {
+    left: 12px;
+    right: 12px;
+    bottom: max(72px, calc(env(safe-area-inset-bottom) + 64px));
+    max-width: none;
   }
   .radar-weight-col {
     text-align: right;

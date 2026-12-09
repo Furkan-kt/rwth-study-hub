@@ -1,6 +1,6 @@
 /* ============================================================================
    RWTH STUDY HUB — GERÇEK MÜFREDAT SORU TARZLARI & ÇÖZÜM REÇETELERİ
-   ET3 (18) • HÖMA 3 (16) • GET1 (12) = 46 Gerçek RWTH Sınav Kalıbı
+   ET3 (18) • HÖMA 3 (19) • GET1 (12) = 49 Gerçek RWTH Sınav Kalıbı
    Tüm formüller shared/math-render.js offline motoruyla %100 uyumludur.
    ============================================================================ */
 (function (global) {
@@ -11,7 +11,7 @@
   global.STRATEGY_DATA = {
     courses: [
       { id: 'et3', tabLabel: 'ET3', badge: 'ET3', fullLabel: 'ET3 — Signale und Systeme (V01–V12 · Übung · KGÜ)' },
-      { id: 'homa3', tabLabel: 'HOMA3', badge: 'HÖMA 3', fullLabel: 'HÖMA 3 — Höhere Mathematik III (Kap. 1–4 & 7–9 · Blatt 1–5 + Teil 1)' },
+      { id: 'homa3', tabLabel: 'HOMA3', badge: 'HÖMA 3', fullLabel: 'HÖMA 3 — Höhere Mathematik III (Kap. 1–4 & 7–9 · Blatt 1–9 + Teil 1)' },
       { id: 'get1', tabLabel: 'GET1', badge: 'GET1', fullLabel: 'GET1 — Grundgebiete der Elektrotechnik 1 (M1, M2, Z1 · Kap. 02–05)' }
     ],
 
@@ -24,7 +24,7 @@
       { id: 'et3-discrete', course: 'et3', label: 'Örnekleme, LSI, DTFT, z-Tr. & DFT/FFT' },
       { id: 'et3-kgu-ext', course: 'et3', label: 'Bandpass, Korelasyon & Stochastik (KGÜ)' },
 
-      // HÖMA 3 (7 gerçek konu — Skript Kap. 1–4 & 7–9 + Blatt 1–5)
+      // HÖMA 3 (7 gerçek konu — Skript Kap. 1–4 & 7–9 + Blatt 1–9)
       { id: 'hm3-k1', course: 'homa3', label: 'Kap. 1 · Vektoranalysis' },
       { id: 'hm3-k2', course: 'homa3', label: 'Kap. 2 · Kurvenintegrale & Topoloji' },
       { id: 'hm3-k3', course: 'homa3', label: 'Kap. 3 · Parametre & Çok Katlı İntegral' },
@@ -456,7 +456,7 @@
       },
 
       /* ======================================================================
-         HÖMA 3 — HÖHERE MATHEMATIK III (16 GERÇEK SORU TARZI · HESAP MAKİNESİZ)
+         HÖMA 3 — HÖHERE MATHEMATIK III (19 GERÇEK SORU TARZI · HESAP MAKİNESİZ)
          ====================================================================== */
       {
         id: 'hm3-01',
@@ -655,7 +655,10 @@
         trap: r`Değişken sınırlı integralde dış sınıra asla değişken yazılmaz; sadece \(dx\) ile \(dy\)'yi yer değiştirip sınırları kopyalamak kesinlikle yanlıştır! Çember sınırında alt sınır \(-\sqrt{R^2-x^2}\), üst sınır \(+\sqrt{R^2-x^2}\) sırasını koru.`,
         check: r`İntegranda \(f \equiv 1\) koyup eski ve yeni sınırlarla \(|D|\) alanını hesapla — iki alan aynı çıkmıyorsa yeni sınırlar hatalıdır. Ayrıca \(f \ge 0 \implies \iint f \ge 0\).`,
         links: [
-          { kind: 'Skript', label: 'Kap. 3.3–3.5 · Fubini, Cavalieri & Lab 3', href: '../homa3/index.html#sec-hm3-k3-mehrfach' }
+          { kind: 'Skript', label: 'Kap. 3.3–3.5 · Fubini, Cavalieri & Lab 3', href: '../homa3/index.html#sec-hm3-k3-mehrfach' },
+          { kind: 'Übung + KGÜ', label: 'Blatt 6 · A22, A23, B13 & B15', href: '../homa3/uebung-kgu/index.html#sec-huk-b6/auf-a22' },
+          { kind: 'Übung + KGÜ', label: 'Blatt 7 · A25, A26 & B16 (3B)', href: '../homa3/uebung-kgu/index.html#sec-huk-b7/auf-a25' },
+          { kind: 'İzlenecekler', label: 'K03 Video Sırası (B13(b) dahil)', href: '../homa3/izlenecekler/index.html#k3' }
         ]
       },
       {
@@ -676,7 +679,10 @@
         trap: r`\(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\) sırasını ters çevirmek veya CW sınırı pozitif almak sonucu ters işaretli yapar! Planimeter'da \(\frac{1}{2}\) faktörünü unutma ve halka bölgede iç çemberi mutlaka <strong>CW (saat yönü)</strong> al.`,
         check: r`\(\mathbf{F}=(-y,x)\) için \(\operatorname{rot}\mathbf{F}=2>0 \implies\) CCW çemberde \(+2\pi R^2\); elips alanında \(a=b=R\) koyunca \(\pi R^2\) çıkmalı.`,
         links: [
-          { kind: 'Skript', label: 'Kap. 4 · Stokes/Green, Gauß 2D & Lab 4', href: '../homa3/index.html#sec-hm3-k4-stokes' }
+          { kind: 'Skript', label: 'Kap. 4 · Stokes/Green, Gauß 2D & Lab 4', href: '../homa3/index.html#sec-hm3-k4-stokes' },
+          { kind: 'Übung + KGÜ', label: 'Blatt 6 · A24 (Üçgende 2B Stokes = 2)', href: '../homa3/uebung-kgu/index.html#sec-huk-b6/auf-a24' },
+          { kind: 'Übung + KGÜ', label: 'Blatt 7 · B17 (2 Delikli Disk = 17π/2)', href: '../homa3/uebung-kgu/index.html#sec-huk-b7/auf-b17' },
+          { kind: 'İzlenecekler', label: 'K04 Video Sırası', href: '../homa3/izlenecekler/index.html#k4' }
         ]
       },
       {
@@ -739,7 +745,10 @@
         trap: r`Reel serinin sabit terimi \(a_0\) değil <strong>\(\frac{a_0}{2}\)</strong>'dir (\(c_0 = a_0/2\))! Kompleks↔reel dönüşümünde \(b_k = \mathbf{-}2\operatorname{Im}(c_k)\) eksi işaretini ve \(f' \mapsto \mathbf{+}ik\,c_k\) işaretini karıştırma.`,
         check: r`\(x=0\) veya \(x=\pi\) noktasında bulduğun serinin ilk 2–3 terimini toplayıp \(f(0)\) / \(f(\pi)\) değerine yakınlaştığını el ile kontrol et.`,
         links: [
-          { kind: 'Skript', label: 'Kap. 8.1–8.2 · Fourier-Polynome & Sägezahn', href: '../homa3/index.html#sec-hm3-k8-poly' }
+          { kind: 'Skript', label: 'Kap. 8.1–8.2 · Fourier-Polynome & Sägezahn', href: '../homa3/index.html#sec-hm3-k8-poly' },
+          { kind: 'Übung + KGÜ', label: 'Blatt 7 · A27–A28 (Simetri & |sin x|)', href: '../homa3/uebung-kgu/index.html#sec-huk-b7/auf-a27' },
+          { kind: 'Übung + KGÜ', label: 'Blatt 8 · A29, A32, B19 & B20', href: '../homa3/uebung-kgu/index.html#sec-huk-b8/auf-a29' },
+          { kind: 'İzlenecekler', label: 'K08 Video Sırası', href: '../homa3/izlenecekler/index.html#k8' }
         ]
       },
       {
@@ -760,7 +769,9 @@
         trap: r`Reel Parseval formülünde sol tarafta <strong>\(\frac{a_0^2}{2}\)</strong> (\(\frac{a_0^2}{4}\) değil!) ve sağ tarafta <strong>\(\frac{1}{\pi}\)</strong> (\(\frac{1}{2\pi}\) değil!) vardır! Ayrıca \(f(0)\neq f(2\pi)\) ise \(x=0\)'da düzgün yakınsaklık bozulur.`,
         check: r`Bulduğun seri toplamının sayısal büyüklüğünü ilk 3 terimle kıyasla (ör. \(\sum_{k=1}^\infty 1/k^2 > 1 + 0{,}25 + 0{,}11 = 1{,}36\) ve \(\pi^2/6 \approx 1{,}64\)) — 2 kat veya 4 kat katsayı hatasını hemen görürsün.`,
         links: [
-          { kind: 'Skript', label: 'Kap. 8.3 & 8.5 · Dirichlet, Parseval & Lab 6', href: '../homa3/index.html#sec-hm3-k8-konv' }
+          { kind: 'Skript', label: 'Kap. 8.3 & 8.5 · Dirichlet, Parseval & Lab 6', href: '../homa3/index.html#sec-hm3-k8-konv' },
+          { kind: 'Übung + KGÜ', label: 'Blatt 7 · A28(b) & B18 (Dirichlet-Kern)', href: '../homa3/uebung-kgu/index.html#sec-huk-b7/auf-b18' },
+          { kind: 'Übung + KGÜ', label: 'Blatt 8 · A29(c) & B21 (Gibbs) + Lab 4', href: '../homa3/uebung-kgu/index.html#sec-huk-b8/auf-b21' }
         ]
       },
       {
@@ -781,7 +792,9 @@
         trap: r`Geri koymalı sırasız seçimde (iv) \(n^k/k!\) yazmak yanlıştır — doğrusu \(\binom{n+k-1}{k}\)! Bayes'te \(\mathbb{P}(A\mid B)\) ile \(\mathbb{P}(B\mid A)\) karıştırılmamalı; 3 olayda ikili bağımsızlık toplu bağımsızlık vermez.`,
         check: r`Urnen formülünü \(n=2, k=2\) ile elle listeyerek test et (\(4, 2, 1, 3\)). Bayes'te tüm dalların sonradan olasılıkları toplamı \(\sum_k \mathbb{P}(B_k\mid A) = 1\) etmelidir.`,
         links: [
-          { kind: 'Skript', label: 'Kap. 9.1–9.2 · Urne, Bayes & Lab 7', href: '../homa3/index.html#sec-hm3-k9-grund' }
+          { kind: 'Skript', label: 'Kap. 9.1–9.2 · Urne, Bayes & Lab 7', href: '../homa3/index.html#sec-hm3-k9-grund' },
+          { kind: 'Übung + KGÜ', label: 'Blatt 9 · A34, A36 (Radar), B24 & ★ Monty Hall', href: '../homa3/uebung-kgu/index.html#sec-huk-b9/auf-a36' },
+          { kind: 'İzlenecekler', label: 'K09 Video Sırası', href: '../homa3/izlenecekler/index.html#k9' }
         ]
       },
       {
@@ -804,6 +817,78 @@
         links: [
           { kind: 'Skript', label: 'Kap. 9.3 · ZV & Dağılımlar', href: '../homa3/index.html#sec-hm3-k9-grund' },
           { kind: 'Skript', label: 'Kap. 9.4–9.5 · Momente, Tschebyschew & Lab 8', href: '../homa3/index.html#sec-hm3-k9-momente' }
+        ]
+      },
+      {
+        id: 'hm3-17',
+        code: 'HM3-17',
+        course: 'homa3',
+        topic: 'hm3-k3',
+        title: r`Fubini Sınırları (Karşı-Örnek), 2B Schwerpunkt & Kutupsalsız Normalbereich Parçalama`,
+        teaser: r`Sınırsız bölgede Fubini çelişkisi (\(\int_x\int_y \neq \int_y\int_x\)), düzlem ağırlık merkezi \((x_S, y_S)\) veya kutupsal yasakken halka/kesikli bölge bölünmesi sorulduğunda.`,
+        cue: r`Soruda sınırsız şeritte \((0\neq 1)\) iki iteratif integralin farklı çıkması (<code>Grenzen des Satzes von Fubini</code>), <code>Schwerpunkt</code> \((x_S, y_S)\), <code>Kreisring</code> üzerinde kutupsalsız kartezyen hesap veya tek bir Normalbereich olmayan 2B/3B cisim verilmişse.`,
+        keywords: [r`\(\iint |f| = \infty\)`, r`Schwerpunkt \((x_S, y_S)\)`, '4 Parçalı Halka', 'Simetri (Tek/Çift)', 'Cavalieri'],
+        steps: [
+          r`<strong>Fubini sınır kontrolü (A21):</strong> Bölge sınırsızsa Satz 3.9 doğrudan uygulanmaz; önce iteratif integralleri kapalı ilkel ile ayrı ayrı hesapla ve fark çıkarsa mutlaka \(\iint |f|\,dA = \infty\) (mutlak integrallenebilirlik ihlali!) olduğunu göster.`,
+          r`<strong>2B Schwerpunkt (B14):</strong> Önce alan/kütleyi \(M = \iint_D 1\,dA\) hesapla. Bölge \(y\)-eksenine simetrikse \(x\) tek fonksiyon olduğundan \(x_S = 0\) doğrudan yaz; ardından \(y_S = \frac{1}{M}\iint_D y\,dA\) hesabını yap.`,
+          r`<strong>Kutupsalsız parçalama (A23, B15):</strong> Bölge tek bir alt/üst eğriyle yazılamıyorsa kritik \(x\) (veya \(y\)) kırılım noktalarından ayrık Normalbereich'lara (\(G_1 \cup G_2\) veya halkada \(R_1 \cup R_2 \cup R_3 \cup R_4\)) böl; \(x\mapsto -x\), \(y\mapsto -y\) simetrisiyle işi \(4\)'e indir ve \(\int \sqrt{R^2-x^2}\,dx\) için \(x=R\sin t\) koy.`
+        ],
+        formula: r`\[x_S = \frac{1}{|D|}\iint_D x\,d(x,y), \qquad y_S = \frac{1}{|D|}\iint_D y\,d(x,y), \qquad \int_{-R}^{R} x^2\sqrt{R^2-x^2}\,dx = \frac{\pi R^4}{8}\]`,
+        trap: r`A21'de \(u=xy\) dönüşümünde \(dy = du/x\) çarpanından kalan \(1/x\) yüzünden \(\int_0^1 \frac{8e^{-2}}{x}dx = \infty\) çıkar — bölgeyi sınırlı sanma! B14'te \(y_S\) formülünde \(1/|D|\) bölmesini unutmak ya da B15'te \(R_2, R_3\) orta dilimlerinin üst/alt yaylarını karıştırmak sık hatadır.`,
+        check: r`Ağırlık merkezi \((x_S, y_S)\) dışbükey bölgenin daima <strong>içinde</strong> kalmalıdır (ör. \(x^2\le y\le 2\) için \(0 < y_S = \frac{6}{5} < 2\)). Halka B15 için kutupsal kontrol: \(\int_0^{2\pi}\cos^2\varphi\,d\varphi \cdot \int_1^2 r^3\,dr = \pi\cdot \frac{15}{4} = \frac{15\pi}{4}\).`,
+        links: [
+          { kind: 'Skript', label: 'Kap. 3.3–3.5 · Fubini, Cavalieri & Normalbereich', href: '../homa3/index.html#sec-hm3-k3-mehrfach' },
+          { kind: 'Übung + KGÜ', label: 'Blatt 6 · A21, A23, B14 & B15', href: '../homa3/uebung-kgu/index.html#sec-huk-b6/auf-a21' },
+          { kind: 'Übung + KGÜ', label: 'Blatt 7 · A25–A26 & B16 (3B)', href: '../homa3/uebung-kgu/index.html#sec-huk-b7/auf-a25' },
+          { kind: 'İzlenecekler', label: 'K03 Video Sırası', href: '../homa3/izlenecekler/index.html#k3' }
+        ]
+      },
+      {
+        id: 'hm3-18',
+        code: 'HM3-18',
+        course: 'homa3',
+        topic: 'hm3-k8',
+        title: r`Periyodik Faltung (\(f\ast g\)), \(2L\)-Periyot Ölçekleme, Parçalı \(C^1\) Türev & Gibbs Aşımı`,
+        teaser: r`\(c_k(f\ast g)=c_k(f)c_k(g)\) ile yeni katsayı üretme, \(2\pi\) dışındaki \(2L\) periyotlu fonksiyon açılımı veya sıçramada Gibbs olayı sorulduğunda.`,
+        cue: r`Soruda periyodik konvolüsyon \((f\ast g)(x) = \frac{1}{2\pi}\int_0^{2\pi} f(x-y)g(y)\,dy\), \([-L, L)\) üzerinde \(2L\)-periyotlu fonksiyon (ör. \(e^t\) on \([-1,1)\)), \(f=\frac{f_{\text{çift}}+f_{\text{tek}}}{2}\) ayrıştırması, parçalı \(C^1\) türev (\(c_k(f')=ik\,c_k(f)\)) veya <code>Gibbssches Phänomen</code> isteniyorsa.`,
+        keywords: [r`\(c_k(f\ast g) = c_k(f)c_k(g)\)`, r`\(2L\)-Periyot \(g(x)=f\!\left(\frac{L}{\pi}x\right)\)`, r`\(c_k(f')=ik\,c_k(f)\)`, 'Gibbs ~%8,95'],
+        steps: [
+          r`<strong>Periyodik Faltung (A30):</strong> İntegralde \(u=x-y\) kaydırıp periyot değişmezliğini (A27) uygula: \(c_k(f\ast g) = c_k(f)\,c_k(g)\). Basamak \(\chi\) ile \(\chi\ast\chi = \frac{|x|}{2\pi}\) kurup hiç kısmi integrasyon yapmadan \(c_k(|x|)\) bul!`,
+          r`<strong>\(2L\)-Periyot Ölçekleme (A31):</strong> \(g(x) = f\!\left(\frac{L}{\pi}x\right)\) tanımlayıp standart \(2\pi\) kurallarını uygula; geri dönüşte \(x = \frac{\pi}{L}t\) koy: \(c_k = \frac{1}{2L}\int_{-L}^{L} f(t)e^{-ik\frac{\pi}{L}t}\,dt\).`,
+          r`<strong>Parçalı \(C^1\) Türev & Gibbs (B20, B21):</strong> \(f\) <strong>her yerde sürekli</strong> (\(f(-\pi)=f(\pi)\)) ve parçalı \(C^1\) ise \(c_k(f') = ik\,c_k(f)\) geçer (\(x^2 \to x \to \text{Sägezahn}\)). Sıçramalı kare dalgada \(T_{2M-1}f\!\left(\frac{\pi}{2M}\right)\) Riemann toplamıyla \(\frac{1}{\pi}\int_0^\pi\frac{\sin t}{t}\,dt > \frac{1}{2}\) (\(\approx 0{,}5895\)) verir — aşım \(N\to\infty\) iken kaybolmaz!`
+        ],
+        formula: r`\[c_k(f\ast g) = c_k(f)\,c_k(g), \qquad c_k^{(2L)} = \frac{1}{2L}\int_{-L}^{L} f(t)\,e^{-i k \frac{\pi}{L} t}\,dt, \qquad \lim_{M\to\infty} T_{2M-1}f\!\left(\frac{\pi}{2M}\right) = \frac{1}{\pi}\int_0^\pi \frac{\sin t}{t}\,dt > \frac{1}{2}\]`,
+        trap: r`\(c_k(f') = ik\,c_k(f)\) kuralında \(f\)'nin <strong>sürekli \(2\pi\)-periyodik</strong> olması şarttır (sıçrama varsa sınır terimi düşmez!). B21'de \(\frac{\sin t}{t} \ge 1 - \frac{t^2}{6}\) alt sınırını tüm \([0,\pi]\)'de entegre etmek yetmez (\(\approx 1{,}419 < \frac{\pi}{2}\)); mutlaka kökte \(t=\sqrt{6}\) noktasından bölüp \([0,\sqrt{6}]\) üzerinde \(\frac{2\sqrt{6}}{3} > \frac{\pi}{2}\) göster!`,
+        check: r`A32 yarım dalgayı \(f(x)=\frac{1}{2}(\sin x + |\sin x|)\) yazıp A28 sonucuyla cross-check et! B19 yarım testere dişinde \(f = \frac{|x|}{2} + \frac{x}{2}\) ayrıştırması reel \(a_k\)'ların çift kısımdan, \(b_k\)'ların tek kısımdan geldiğini anında doğrular.`,
+        links: [
+          { kind: 'Skript', label: 'Kap. 8 · Fourier Polinomları & Yakınsaklık', href: '../homa3/index.html#sec-hm3-k8-konv' },
+          { kind: 'Übung + KGÜ', label: 'Blatt 8 · A30, A31, A32, B19, B20 & B21', href: '../homa3/uebung-kgu/index.html#sec-huk-b8/auf-a30' },
+          { kind: 'Lab 4', label: 'Canlı SVG Lab: Fourier & Gibbs Aşımı', href: '../homa3/uebung-kgu/index.html#sec-huk-labs-quiz/lab-huk-fourier-gibbs' },
+          { kind: 'İzlenecekler', label: 'K08 Video Sırası', href: '../homa3/izlenecekler/index.html#k8' }
+        ]
+      },
+      {
+        id: 'hm3-19',
+        code: 'HM3-19',
+        course: 'homa3',
+        topic: 'hm3-k9',
+        title: r`Olasılık Sınırları (Union Bound, Borel–Cantelli, Minimal \(|\Omega|\)), Sistem Güvenilirliği, Pólya & ★ Ziegenproblem`,
+        teaser: r`\(\mathbb{P}(\bigcap A_i)\) alt sınırı, 1. Borel–Cantelli, keskin \(\mathbb{P}(A\cap B)\) aralığı, 2 vs 4 motor, Pólya Urne veya parametreli Monty Hall sorulduğunda.`,
+        cue: r`Soruda <code>Vereinigungsabschätzung</code> / <code>Borel–Cantelli</code> (\(\limsup A_i\)), iki olayda keskin kesişim sınırları ve minimal <code>|\Omega|</code>, bağımsız bileşenli uçak/sistem güvenilirliği (<code>2 vs 4 Triebwerke</code>), <code>Pólyas Urne</code> veya sunucu parametreli <code>Ziegenproblem</code> (\(q\in[0,1]\)) geçiyorsa.`,
+        keywords: ['Borel–Cantelli', r`Minimal \(|\Omega|\)`, '2 vs 4 Triebwerke', 'Pólya Urne', r`Ziegenproblem \(\frac{1}{1+q}\)`],
+        steps: [
+          r`<strong>Eşitsizlikler & Minimal \(|\Omega|\) (A33, B22):</strong> Birleşim için \(\mathbb{P}(\bigcup A_i) \le \sum \mathbb{P}(A_i)\), tümleyenle kesişim alt sınırı \(\mathbb{P}(\bigcap A_i) \ge 1 - \sum \mathbb{P}(A_i^c)\). \(\sum \mathbb{P}(A_i) < \infty \implies \mathbb{P}(\limsup A_i) = 0\). Keskin aralık: \(\max(0, \mathbb{P}(A)+\mathbb{P}(B)-1) \le \mathbb{P}(A\cap B) \le \min(\mathbb{P}(A),\mathbb{P}(B))\); kaç Venn atomu \(>0\) ise minimal \(|\Omega|\) o kadardır!`,
+          r`<strong>Sistem Güvenilirliği (B23) & Pólya Urne (A35):</strong> Bağımsız \(n\) motorda arıza olasılığı \(\vartheta\) ile hayatta kalma polinomlarını kur (\(p_4 - p_2 = \vartheta^2(\vartheta-1)(3\vartheta-1) \implies 0 < \vartheta < \frac{1}{3}\) iken 4 motor üstün). Pólya'da \(\mathbb{P}(R_n) = \frac{r}{r+b}\) ispatını <strong>1. çekilişe koşullayarak</strong> (\(R_1\) ve \(R_1^c\)) tümevarımla yap!`,
+          r`<strong>Parametreli ★ Ziegenproblem (Monty Hall):</strong> Sunucunun iki keçi arasında Kapı 2'yi açma olasılığı \(q\in[0,1]\) olsun. Bayes ile \(\mathbb{P}(A_3\mid M_2) = \frac{1\cdot\frac{1}{3}}{q\cdot\frac{1}{3} + 1\cdot\frac{1}{3}} = \frac{1}{1+q} \in [\frac{1}{2}, 1]\); \(q=\frac{1}{2}\) iken \(\frac{2}{3}\) ve \(q\) bilinmese bile değiştirme <strong>asla</strong> kalmaktan kötü değildir (\(\ge \frac{1}{2}\))!`
+        ],
+        formula: r`\[\mathbb{P}\!\left(\bigcap_{i=1}^{n} A_i\right) \ge 1 - \sum_{i=1}^{n}\mathbb{P}(A_i^c), \qquad p_4(\vartheta)-p_2(\vartheta) = \vartheta^2(\vartheta-1)(3\vartheta-1), \qquad \mathbb{P}(A_3 \mid M_2) = \frac{1}{1+q}\]`,
+        trap: r`B23'te "4 motor her zaman 2 motordan güvenlidir" tuzağına düşme: \(\vartheta > \frac{1}{3}\) (çok güvenilmez motor) durumunda 2 motor daha güvenlidir! Pólya Urne'de \(\mathbb{P}(R_n) = \frac{r}{r+b}\) sabit kalır ama çekilişler <strong>bağımsız değildir</strong> (\(\mathbb{P}(R_1\mid R_2) = \frac{r+c}{r+b+c} > \frac{r}{r+b}\)).`,
+        check: r`B23'te uç ve eşik değerleri dene: \(\vartheta=0 \Rightarrow p_4=p_2=1\), \(\vartheta=1 \Rightarrow 0\), \(\vartheta=\frac{1}{3} \Rightarrow p_4=p_2=\frac{8}{9}\). Ziegenproblem'de \(q=0 \Rightarrow 1\), \(q=\frac{1}{2} \Rightarrow \frac{2}{3}\), \(q=1 \Rightarrow \frac{1}{2}\).`,
+        links: [
+          { kind: 'Skript', label: 'Kap. 9.1–9.2 · σ-Algebra, Bayes & Bağımsızlık', href: '../homa3/index.html#sec-hm3-k9-grund' },
+          { kind: 'Übung + KGÜ', label: 'Blatt 9 · A33–A35, B22–B23 & ★ Ziegenproblem', href: '../homa3/uebung-kgu/index.html#sec-huk-b9/auf-a33' },
+          { kind: 'Lab 5', label: 'Canlı SVG Lab: Motor, Monty Hall & Pólya', href: '../homa3/uebung-kgu/index.html#sec-huk-labs-quiz/lab-huk-stochastik' },
+          { kind: 'İzlenecekler', label: 'K09 Video Sırası', href: '../homa3/izlenecekler/index.html#k9' }
         ]
       },
 

@@ -79,7 +79,16 @@
   const savedDone = safeJsonParse(safeGet(STORAGE_DONE, '[]'), []);
   const watchedSet = new Set(Array.isArray(savedDone) ? savedDone : []);
 
-  let activeView = safeGet(STORAGE_ACTIVE, 'overview');
+  function resolveViewFromHash() {
+    const raw = decodeURIComponent((window.location.hash || '').replace(/^#/, '')).split('/')[0].trim();
+    if (!raw) return null;
+    if (raw === 'overview') return 'overview';
+    if (DATA.CHAPTERS.some((c) => c.id === raw)) return raw;
+    return null;
+  }
+
+  const hashInit = resolveViewFromHash();
+  let activeView = hashInit || safeGet(STORAGE_ACTIVE, 'overview');
   if (activeView !== 'overview' && !DATA.CHAPTERS.some((c) => c.id === activeView)) {
     activeView = 'overview';
   }
@@ -258,7 +267,7 @@
           <div class="iz-next-info">
             <div class="iz-next-eyebrow" style="color:var(--accent-green)">Tebrikler · %100 Tamamlandı</div>
             <div class="iz-next-title">Tüm HÖMA 3 İzlenecekler listesini bitirdin!</div>
-            <div class="iz-next-meta">Artık Study Hub’daki 35 soruluk zamanlı simülatör ve Übung/KGÜ ile son tekrarını yapabilirsin.</div>
+            <div class="iz-next-meta">Artık Study Hub’daki 35 soruluk zamanlı Skript simülatörü, 65 görevlik Übung &amp; KGÜ (Blatt 1–9 + 5 SVG Lab + 36 soruluk quiz) ve 19 Soru Reçetesi ile son tekrarını yapabilirsin.</div>
           </div>
           <div class="iz-next-actions">
             <a class="iz-btn primary" href="../index.html">Skript &amp; Simülatör →</a>
@@ -552,11 +561,20 @@
     }
   }
 
-  function navigateTo(viewId) {
+  function navigateTo(viewId, fromHash) {
     activeView = viewId;
     filterState.tier = 'all';
     filterState.lang = 'all';
     safeSet(STORAGE_ACTIVE, activeView);
+
+    if (!fromHash) {
+      try {
+        const nextHash = activeView === 'overview' ? '' : '#' + activeView;
+        if (window.location.hash !== nextHash) {
+          window.history.replaceState(null, '', nextHash || window.location.pathname + window.location.search);
+        }
+      } catch (e) {}
+    }
 
     const navSearch = document.getElementById('navSearch');
     if (navSearch && navSearch.value) {
@@ -754,6 +772,13 @@
       }
     });
   }
+
+  window.addEventListener('hashchange', () => {
+    const target = resolveViewFromHash();
+    if (target && target !== activeView) {
+      navigateTo(target, true);
+    }
+  });
 
   initChrome();
   renderAll(false);

@@ -398,19 +398,24 @@
           var rowsHtml = [];
           for (var rIdx = 0; rIdx < rows.length; rIdx++) {
             var cells = splitCells(rows[rIdx]);
-            var tds = [];
+            var cellsHtml = [];
             for (var cIdx = 0; cIdx < cells.length; cIdx++) {
-              var cls = (barAfter !== null && cIdx === barAfter) ? ' class="m-bar"' : '';
-              tds.push('<td' + cls + '>' + texToHtml(cells[cIdx], cellDisp) + '</td>');
+              var cls = (barAfter !== null && cIdx === barAfter) ? 'm-mat-cell m-bar' : 'm-mat-cell';
+              cellsHtml.push('<span class="' + cls + '">' + texToHtml(cells[cIdx], cellDisp) + '</span>');
             }
-            rowsHtml.push('<tr>' + tds.join('') + '</tr>');
+            rowsHtml.push('<span class="m-mat-row">' + cellsHtml.join('') + '</span>');
           }
-          var tbl = '<table class="m-mat-tbl">' + rowsHtml.join('') + '</table>';
+          var tbl = '<span class="m-mat-tbl">' + rowsHtml.join('') + '</span>';
           var envMap = {
             pmatrix: 'm-mat m-pmat',
             bmatrix: 'm-mat m-bmat',
             vmatrix: 'm-mat m-vmat',
+            Bmatrix: 'm-mat m-Bmat',
+            Vmatrix: 'm-mat m-Vmat',
+            smallmatrix: 'm-mat m-smat',
+            matrix: 'm-mat',
             cases: 'm-mat m-cases',
+            dcases: 'm-mat m-cases',
             aligned: 'm-mat m-aligned',
             align: 'm-mat m-aligned',
             'align*': 'm-mat m-aligned'
@@ -439,7 +444,7 @@
           while (i < n && s[i] === ' ') i++;
           var bDenRes = readAtom(s, i);
           var bDen = bDenRes[0]; i = bDenRes[1];
-          out.push('<span class="m-mat m-pmat"><table class="m-mat-tbl"><tr><td>' + texToHtml(bNum, false) + '</td></tr><tr><td>' + texToHtml(bDen, false) + '</td></tr></table></span>');
+          out.push('<span class="m-mat m-pmat m-binom"><span class="m-mat-tbl"><span class="m-mat-row"><span class="m-mat-cell">' + texToHtml(bNum, false) + '</span></span><span class="m-mat-row"><span class="m-mat-cell">' + texToHtml(bDen, false) + '</span></span></span></span>');
           continue;
         }
 

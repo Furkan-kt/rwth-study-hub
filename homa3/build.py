@@ -91,7 +91,11 @@ def main():
             )
             assert bt_ok, f'Unbalanced backticks in {name} (String.raw blocks={len(raw_blocks)}, backticks={raw.count("`")})'
 
-            converted = convert_all_math(raw)
+            converted = (
+                convert_all_math(raw)
+                .replace('href="uebung-kgu/index.html', 'href="HOMA3-Uebung-KGU-Master.html')
+                .replace('href="izlenecekler/index.html', 'href="HOMA3-Izlenecekler-Master.html')
+            )
             for c in re.findall(r'\\[A-Za-z]+', converted):
                 leftover_cmds.add((name, c))
             assert not UNKNOWN_CMDS, f'Unsupported LaTeX commands in {name}: {sorted(UNKNOWN_CMDS)}'

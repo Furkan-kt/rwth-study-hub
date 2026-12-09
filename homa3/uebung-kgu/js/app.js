@@ -78,7 +78,7 @@
   let hidePopoverFn = null;
 
   function getTotalSecs() {
-    return document.querySelectorAll('.nav-item[data-sec]').length || 8;
+    return document.querySelectorAll('.nav-item[data-sec]').length || 12;
   }
 
   function updateProgressUI() {
@@ -1311,6 +1311,428 @@
     renderB();
   }
 
+  /* ---------- 10B. LAB 4: BLATT 7–8 FOURIER POLYNOME & GIBBS (#lab-huk-fourier-gibbs) ---------- */
+  function initLabHukFourierGibbs() {
+    const mount = document.getElementById('lab-huk-fourier-gibbs');
+    if (!mount) return;
+
+    let fnId = 'b21';
+    let N = 9;
+
+    const FNS = {
+      b21: {
+        btn: 'B21: Kare Dalga (Gibbs!)',
+        name: 'Blatt 8 B21: Rechteckschwingung f = +½ (0,π), −½ (π,2π)',
+        yMin: -0.78, yMax: 0.78,
+        exact: (x) => {
+          const r = ((x % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+          if (Math.abs(r) < 1e-4 || Math.abs(r - Math.PI) < 1e-4) return 0;
+          return r < Math.PI ? 0.5 : -0.5;
+        },
+        approx: (x, n) => {
+          let s = 0;
+          for (let k = 1; k <= n; k += 2) s += Math.sin(k * x) / k;
+          return (2 / Math.PI) * s;
+        },
+        note: 'x = 0 ve x = π sıçramalarında Gibbs aşımı ASLA kaybolmaz! M = ⌈N/2⌉ için ilk tepe x = π/(2M) noktasında (1/π)∫₀^π (sin t)/t dt ≈ 0.5895 (+%8.95) değerine oturur.',
+      },
+      a28: {
+        btn: 'A28: |sin x|',
+        name: 'Blatt 7 A28: f(x) = |sin x| (Çift & π-periyodik)',
+        yMin: -0.15, yMax: 1.18,
+        exact: (x) => Math.abs(Math.sin(x)),
+        approx: (x, n) => {
+          let s = 2 / Math.PI;
+          for (let m = 1; 2 * m <= n; m++) {
+            s -= (4 / (Math.PI * (4 * m * m - 1))) * Math.cos(2 * m * x);
+          }
+          return s;
+        },
+        note: 'Her yerde sürekli 2π-periyodik ve parçalı C¹ (Satz 8.25): tek harmonikler 0, çift katsayılar O(1/k²) hızıyla çöktüğü için T_N f düzgün ve süper hızlı yakınsar!',
+      },
+      a29: {
+        btn: 'A29: x·sin x',
+        name: 'Blatt 8 A29: f(x) = x·sin x auf [0, 2π) (Sürekli!)',
+        yMin: -5.4, yMax: 3.0,
+        exact: (x) => {
+          const r = ((x % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+          return r * Math.sin(r);
+        },
+        approx: (x, n) => {
+          let s = -1;
+          if (n >= 1) s += -0.5 * Math.cos(x) + Math.PI * Math.sin(x);
+          for (let k = 2; k <= n; k++) s += (2 / (k * k - 1)) * Math.cos(k * x);
+          return s;
+        },
+        note: 'f(0⁺) = 0 = f(2π⁻) olduğundan 2π-periyodik olarak süreklidir! x = 0 noktasında T_N f(0) = −1/N − 1/(N+1) → 0 teleskopik yakınsar.',
+      },
+      a32: {
+        btn: 'A32: Yarım Dalga sin x',
+        name: 'Blatt 8 A32: Einweggleichrichtung f = sin x [0,π), 0 [π,2π)',
+        yMin: -0.22, yMax: 1.18,
+        exact: (x) => {
+          const r = ((x % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+          return r < Math.PI ? Math.sin(r) : 0;
+        },
+        approx: (x, n) => {
+          let s = 1 / Math.PI;
+          if (n >= 1) s += 0.5 * Math.sin(x);
+          for (let m = 1; 2 * m <= n; m++) {
+            s -= (2 / (Math.PI * (4 * m * m - 1))) * Math.cos(2 * m * x);
+          }
+          return s;
+        },
+        note: 'f(x) = ½(sin x + |sin x|): Sadece DC (1/π), temel sinüs (½ sin x) ve çift kosinüsler (2m) içerir; her yerde sürekli olduğundan Gibbs aşımı yoktur!',
+      },
+      b19: {
+        btn: 'B19: Yarım Testere',
+        name: 'Blatt 8 B19: f = x [0,π), 0 [π,2π) (Sıçrama x = π!)',
+        yMin: -0.55, yMax: 3.65,
+        exact: (x) => {
+          const r = ((x % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+          return r < Math.PI ? r : 0;
+        },
+        approx: (x, n) => {
+          let s = Math.PI / 4;
+          for (let k = 1; k <= n; k++) {
+            const ak = (k % 2 === 1) ? (-2 / (Math.PI * k * k)) : 0;
+            const bk = (k % 2 === 1 ? 1 : -1) / k;
+            s += ak * Math.cos(k * x) + bk * Math.sin(k * x);
+          }
+          return s;
+        },
+        note: 'x = π noktasında π → 0 sıçraması olduğundan T_N f(π) → π/2 ≈ 1.571 ortalamasına gider ve sıçrama yanında yine Gibbs aşımı görülür! Çift bileşen |x|/2 → a_k, tek bileşen x/2 → b_k.',
+      },
+    };
+
+    mount.innerHTML = `
+      <div class="lab-card">
+        <div class="card-header" style="margin-bottom:10px;padding-bottom:8px">
+          <div>
+            <div class="card-title" style="font-size:16px">Canlı Lab 4: Blatt 7–8 Fourier-Polynome T<sub>N</sub>f &amp; Gibbs-Phänomen</div>
+            <div style="font-size:12.5px;color:var(--text-muted)">Kesikli çizgi: gerçek f(x) • Mavi eğri: N. Fourier polinomu T<sub>N</sub>f(x) • N sürgüsüyle yakınsamayı &amp; Gibbs aşımını izle!</div>
+          </div>
+          <span class="slide-badge">LAB 4</span>
+        </div>
+        <div class="lab-controls">
+          ${Object.keys(FNS).map((k) => `<button type="button" class="lab-preset-btn ${k === fnId ? 'active' : ''}" data-fgfn="${k}">${FNS[k].btn}</button>`).join('')}
+        </div>
+        <div class="lab-controls">
+          <button type="button" class="btn" id="fgN1">N = 1</button>
+          <button type="button" class="btn" id="fgN5">N = 5</button>
+          <button type="button" class="btn" id="fgN15">N = 15</button>
+          <button type="button" class="btn" id="fgN35">N = 35</button>
+          <label class="lab-slider-row">
+            <span>Harmonik Derece N = <code id="fgNVal">${N}</code></span>
+            <input type="range" id="fgNSl" min="1" max="35" step="1" value="${N}" />
+          </label>
+        </div>
+        <div class="lab-svg-wrap" id="fgSvg"></div>
+        <div class="lab-readout" id="fgReadout"></div>
+      </div>
+    `;
+
+    const sl = document.getElementById('fgNSl');
+    const nLbl = document.getElementById('fgNVal');
+    const svgEl = document.getElementById('fgSvg');
+    const roEl = document.getElementById('fgReadout');
+
+    function render() {
+      const f = FNS[fnId];
+      nLbl.textContent = String(N);
+
+      const W = 620, H = 265;
+      const pL = 52, pR = 602, pT = 26, pB = 230;
+      const xMin = 0, xMax = 2 * Math.PI;
+      const mx = (x) => pL + ((x - xMin) / (xMax - xMin)) * (pR - pL);
+      const my = (y) => pB - ((y - f.yMin) / (f.yMax - f.yMin)) * (pB - pT);
+
+      const xs = [], ysEx = [], ysAp = [];
+      const SAMPLES = 320;
+      let maxErr = 0;
+      for (let i = 0; i <= SAMPLES; i++) {
+        const xv = xMin + (i / SAMPLES) * (xMax - xMin);
+        const ex = f.exact(xv);
+        const ap = f.approx(xv, N);
+        xs.push(xv);
+        ysEx.push(ex);
+        ysAp.push(ap);
+        // Ignore exact discontinuity point for interior max error estimate
+        if (Math.abs(xv) > 0.04 && Math.abs(xv - Math.PI) > 0.04 && Math.abs(xv - 2 * Math.PI) > 0.04) {
+          maxErr = Math.max(maxErr, Math.abs(ap - ex));
+        }
+      }
+
+      // Gibbs peak marker for B21
+      let gibbsMark = '';
+      let extraTelemetry = '';
+      if (fnId === 'b21') {
+        const M = Math.floor((N + 1) / 2);
+        const xPeak = Math.PI / (2 * M);
+        const yPeak = f.approx(xPeak, 2 * M - 1);
+        gibbsMark = `
+          <line x1="${pL}" y1="${my(0.58949).toFixed(1)}" x2="${pR}" y2="${my(0.58949).toFixed(1)}" stroke="var(--accent-red)" stroke-width="1.3" stroke-dasharray="3,3"/>
+          <circle cx="${mx(xPeak).toFixed(1)}" cy="${my(yPeak).toFixed(1)}" r="5" fill="var(--accent-red)" stroke="var(--surface)" stroke-width="1.5"/>
+          <text x="${Math.min(pR - 95, mx(xPeak) + 8).toFixed(1)}" y="${Math.max(pT + 14, my(yPeak) - 6).toFixed(1)}" font-size="10.8" font-weight="800" fill="var(--accent-red)">Tepe (${fmtNum(yPeak, 4)} &gt; 0.50)</text>
+        `;
+        extraTelemetry = ` &nbsp;|&nbsp; <strong style="color:var(--accent-red)">B21 Gibbs Tepesi T<sub>${2 * M - 1}</sub>(π/${2 * M}) = ${fmtNum(yPeak, 4)}</strong> (Limit: 0.5895)`;
+      } else if (fnId === 'a29') {
+        const t0 = f.approx(0, N);
+        const th0 = N >= 2 ? (-1 / N - 1 / (N + 1)) : -1.5;
+        extraTelemetry = ` &nbsp;|&nbsp; <strong>A29(c) T<sub>${N}</sub>f(0) = ${fmtNum(t0, 4)}</strong> (Teori −1/N − 1/(N+1) = ${fmtNum(th0, 4)} → 0)`;
+      }
+
+      const y0 = clamp(my(0), pT, pB);
+      svgEl.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
+          <rect x="${pL}" y="${pT}" width="${pR - pL}" height="${pB - pT}" fill="var(--surface-alt)" stroke="var(--border)" />
+          <line x1="${pL}" y1="${y0.toFixed(1)}" x2="${pR}" y2="${y0.toFixed(1)}" stroke="var(--text)" stroke-width="1.2"/>
+          <line x1="${mx(Math.PI).toFixed(1)}" y1="${pT}" x2="${mx(Math.PI).toFixed(1)}" y2="${pB}" stroke="var(--border)" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <polyline points="${makePolylinePoints(xs, ysEx, mx, my)}" fill="none" stroke="var(--text-muted)" stroke-width="1.8" stroke-dasharray="5,4"/>
+          <polyline points="${makePolylinePoints(xs, ysAp, mx, my)}" fill="none" stroke="var(--rwth-blue)" stroke-width="2.6"/>
+          ${gibbsMark}
+          <text x="${pL + 8}" y="${pT + 15}" font-size="11" font-weight="800" fill="var(--rwth-blue)">${escHtml(f.name)} (N = ${N})</text>
+          <text x="${pL}" y="${pB + 16}" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">0</text>
+          <text x="${mx(Math.PI / 2).toFixed(1)}" y="${pB + 16}" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">π/2</text>
+          <text x="${mx(Math.PI).toFixed(1)}" y="${pB + 16}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">π</text>
+          <text x="${mx(1.5 * Math.PI).toFixed(1)}" y="${pB + 16}" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">3π/2</text>
+          <text x="${pR}" y="${pB + 16}" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">2π</text>
+          <text x="${pL - 6}" y="${pT + 8}" text-anchor="end" font-size="10" fill="var(--text-muted)">${fmtNum(f.yMax, 1)}</text>
+          <text x="${pL - 6}" y="${pB + 3}" text-anchor="end" font-size="10" fill="var(--text-muted)">${fmtNum(f.yMin, 1)}</text>
+        </svg>
+      `;
+
+      roEl.innerHTML = `
+        <div><strong>İç Bölge Maks. Hata:</strong> ${fmtNum(maxErr, 4)}${extraTelemetry}</div>
+        <div style="margin-top:4px;font-family:var(--font-sans);color:var(--text-muted)">${f.note}</div>
+      `;
+    }
+
+    mount.querySelectorAll('.lab-preset-btn[data-fgfn]').forEach((b) => {
+      b.addEventListener('click', () => {
+        fnId = b.dataset.fgfn;
+        mount.querySelectorAll('.lab-preset-btn[data-fgfn]').forEach((x) => x.classList.toggle('active', x === b));
+        render();
+      });
+    });
+    sl.addEventListener('input', () => { N = parseInt(sl.value, 10); render(); });
+    document.getElementById('fgN1').addEventListener('click', () => { N = 1; sl.value = '1'; render(); });
+    document.getElementById('fgN5').addEventListener('click', () => { N = 5; sl.value = '5'; render(); });
+    document.getElementById('fgN15').addEventListener('click', () => { N = 15; sl.value = '15'; render(); });
+    document.getElementById('fgN35').addEventListener('click', () => { N = 35; sl.value = '35'; render(); });
+    render();
+  }
+
+  /* ---------- 10C. LAB 5: BLATT 9 STOCHASTIK (B23 ENGINES, ★ MONTY HALL q, A35 PÓLYA) ---------- */
+  function initLabHukStochastik() {
+    const mount = document.getElementById('lab-huk-stochastik');
+    if (!mount) return;
+
+    let tab = 'engines';
+    let theta = 0.25;
+    let qParam = 0.50;
+    let pR = 3, pB = 5, pC = 4;
+
+    mount.innerHTML = `
+      <div class="lab-card">
+        <div class="card-header" style="margin-bottom:10px;padding-bottom:8px">
+          <div>
+            <div class="card-title" style="font-size:16px">Canlı Lab 5: Blatt 9 Stokastik (2 vs 4 Motor B23 · ★ Ziegenproblem · Pólya A35)</div>
+            <div style="font-size:12.5px;color:var(--text-muted)">Sekme A: 2 ve 4 motorlu uçak güvenilirlik kırılımı ϑ = 1/3 • Sekme B: Ziegenproblem 1/(1+q) &amp; Pólya ters Bayes</div>
+          </div>
+          <span class="slide-badge">LAB 5</span>
+        </div>
+        <div class="lab-controls">
+          <button type="button" class="lab-preset-btn active" data-sttab="engines">Sekme A: 2 vs 4 Motor (B23)</button>
+          <button type="button" class="lab-preset-btn" data-sttab="monty">Sekme B: ★ Ziegenproblem &amp; Pólya (A35)</button>
+        </div>
+        <div id="stCtrl" class="lab-controls"></div>
+        <div class="lab-svg-wrap" id="stSvg"></div>
+        <div class="lab-readout" id="stRead"></div>
+      </div>
+    `;
+
+    const ctrlEl = document.getElementById('stCtrl');
+    const svgEl = document.getElementById('stSvg');
+    const roEl = document.getElementById('stRead');
+
+    function buildControls() {
+      if (tab === 'engines') {
+        ctrlEl.innerHTML = `
+          <button type="button" class="btn" id="stT10">ϑ = 0.10 (4 Motor ✓)</button>
+          <button type="button" class="btn" id="stT33">ϑ = 1/3 (Eşit: 8/9!)</button>
+          <button type="button" class="btn" id="stT50">ϑ = 0.50 (2 Motor ✓)</button>
+          <label class="lab-slider-row">
+            <span>Arıza Olasılığı ϑ = <code id="stTVal">${fmtNum(theta, 2)}</code></span>
+            <input type="range" id="stTSl" min="0.01" max="0.99" step="0.01" value="${theta}" />
+          </label>
+        `;
+        const sl = document.getElementById('stTSl');
+        sl.addEventListener('input', () => { theta = parseFloat(sl.value); render(); });
+        document.getElementById('stT10').addEventListener('click', () => { theta = 0.10; sl.value = '0.10'; render(); });
+        document.getElementById('stT33').addEventListener('click', () => { theta = 1 / 3; sl.value = '0.33'; render(); });
+        document.getElementById('stT50').addEventListener('click', () => { theta = 0.50; sl.value = '0.50'; render(); });
+      } else {
+        ctrlEl.innerHTML = `
+          <label class="lab-slider-row">
+            <span>★ Sunucu q = <code id="stQVal">${fmtNum(qParam, 2)}</code></span>
+            <input type="range" id="stQSl" min="0" max="1" step="0.02" value="${qParam}" />
+          </label>
+          <label class="lab-slider-row">
+            <span>Pólya r = <code id="stRVal">${pR}</code></span>
+            <input type="range" id="stRSl" min="1" max="10" step="1" value="${pR}" />
+          </label>
+          <label class="lab-slider-row">
+            <span>b = <code id="stBVal">${pB}</code></span>
+            <input type="range" id="stBSl" min="1" max="10" step="1" value="${pB}" />
+          </label>
+          <label class="lab-slider-row">
+            <span>c = <code id="stCVal">${pC}</code></span>
+            <input type="range" id="stCSl" min="0" max="10" step="1" value="${pC}" />
+          </label>
+        `;
+        document.getElementById('stQSl').addEventListener('input', (e) => { qParam = parseFloat(e.target.value); render(); });
+        document.getElementById('stRSl').addEventListener('input', (e) => { pR = parseInt(e.target.value, 10); render(); });
+        document.getElementById('stBSl').addEventListener('input', (e) => { pB = parseInt(e.target.value, 10); render(); });
+        document.getElementById('stCSl').addEventListener('input', (e) => { pC = parseInt(e.target.value, 10); render(); });
+      }
+    }
+
+    function render() {
+      const W = 620, H = 250;
+      if (tab === 'engines') {
+        const tLbl = document.getElementById('stTVal');
+        if (tLbl) tLbl.textContent = fmtNum(theta, 2);
+
+        const p2 = 1 - theta * theta;
+        const p4 = 1 - 4 * Math.pow(theta, 3) + 3 * Math.pow(theta, 4);
+        const diff = p4 - p2;
+
+        const pL = 56, pR_x = 384, pT = 26, pB_y = 212;
+        const mx = (t) => pL + t * (pR_x - pL);
+        const my = (p) => pB_y - p * (pB_y - pT);
+
+        const ts = [], y2s = [], y4s = [];
+        for (let i = 0; i <= 100; i++) {
+          const tv = i / 100;
+          ts.push(tv);
+          y2s.push(1 - tv * tv);
+          y4s.push(1 - 4 * Math.pow(tv, 3) + 3 * Math.pow(tv, 4));
+        }
+
+        const winner = Math.abs(theta - 1 / 3) < 0.008
+          ? 'EŞİT GÜVENİLİRLİK (8/9 ≈ %88.9)!'
+          : (diff > 0 ? '4 MOTORLU UÇAK DAHA GÜVENİLİR ✓' : '2 MOTORLU UÇAK DAHA GÜVENİLİR ✓');
+        const winCol = Math.abs(theta - 1 / 3) < 0.008 ? 'var(--accent-red)' : (diff > 0 ? 'var(--accent-purple)' : 'var(--rwth-blue)');
+
+        svgEl.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
+            <rect x="${pL}" y="${pT}" width="${pR_x - pL}" height="${pB_y - pT}" fill="var(--surface-alt)" stroke="var(--border)"/>
+            <line x1="${mx(1 / 3).toFixed(1)}" y1="${pT}" x2="${mx(1 / 3).toFixed(1)}" y2="${pB_y}" stroke="var(--accent-red)" stroke-width="1.3" stroke-dasharray="4,3"/>
+            <polyline points="${makePolylinePoints(ts, y2s, mx, my)}" fill="none" stroke="var(--rwth-blue)" stroke-width="2.6"/>
+            <polyline points="${makePolylinePoints(ts, y4s, mx, my)}" fill="none" stroke="var(--accent-purple)" stroke-width="2.6"/>
+            <line x1="${mx(theta).toFixed(1)}" y1="${pB_y}" x2="${mx(theta).toFixed(1)}" y2="${my(Math.max(p2, p4)).toFixed(1)}" stroke="var(--accent-amber)" stroke-width="1.6" stroke-dasharray="3,2"/>
+            <circle cx="${mx(theta).toFixed(1)}" cy="${my(p2).toFixed(1)}" r="5" fill="var(--rwth-blue)" stroke="var(--surface)" stroke-width="1.5"/>
+            <circle cx="${mx(theta).toFixed(1)}" cy="${my(p4).toFixed(1)}" r="5" fill="var(--accent-purple)" stroke="var(--surface)" stroke-width="1.5"/>
+            <circle cx="${mx(1 / 3).toFixed(1)}" cy="${my(8 / 9).toFixed(1)}" r="4.5" fill="var(--accent-red)"/>
+            <text x="${mx(1 / 3).toFixed(1)}" y="${pB_y + 16}" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--accent-red)">ϑ=1/3</text>
+            <text x="${pL}" y="${pB_y + 16}" text-anchor="middle" font-size="10" fill="var(--text-muted)">0</text>
+            <text x="${pR_x}" y="${pB_y + 16}" text-anchor="middle" font-size="10" fill="var(--text-muted)">1</text>
+            <text x="${pL - 6}" y="${pT + 6}" text-anchor="end" font-size="10" fill="var(--text-muted)">1.0</text>
+            <text x="${pL - 6}" y="${pB_y + 4}" text-anchor="end" font-size="10" fill="var(--text-muted)">0.0</text>
+
+            <!-- Right Telemetry -->
+            <rect x="404" y="26" width="204" height="186" rx="10" fill="var(--surface-alt)" stroke="var(--border)"/>
+            <text x="506" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--text)">Anlık Güvenilirlik (ϑ=${fmtNum(theta, 2)})</text>
+            <text x="416" y="76" font-size="11.5" font-weight="800" fill="var(--rwth-blue)">2 Motor p₂(ϑ): ${(p2 * 100).toFixed(2)}%</text>
+            <text x="416" y="100" font-size="11.5" font-weight="800" fill="var(--accent-purple)">4 Motor p₄(ϑ): ${(p4 * 100).toFixed(2)}%</text>
+            <text x="416" y="124" font-size="11" fill="var(--text)">Fark p₄ − p₂: ${(diff >= 0 ? '+' : '') + fmtNum(diff, 4)}</text>
+            <rect x="414" y="144" width="184" height="48" rx="8" fill="var(--surface)" stroke="${winCol}" stroke-width="1.8"/>
+            <text x="506" y="172" text-anchor="middle" font-size="10.4" font-weight="800" fill="${winCol}">${winner}</text>
+          </svg>
+        `;
+
+        roEl.innerHTML = `
+          <div><strong>p₄(ϑ) − p₂(ϑ) = ϑ²(ϑ − 1)(3ϑ − 1) = ${(diff >= 0 ? '+' : '') + fmtNum(diff, 5)}</strong> &nbsp;|&nbsp; <strong style="color:${winCol}">${winner}</strong></div>
+        `;
+      } else {
+        const qLbl = document.getElementById('stQVal');
+        const rLbl = document.getElementById('stRVal');
+        const bLbl = document.getElementById('stBVal');
+        const cLbl = document.getElementById('stCVal');
+        if (qLbl) qLbl.textContent = fmtNum(qParam, 2);
+        if (rLbl) rLbl.textContent = String(pR);
+        if (bLbl) bLbl.textContent = String(pB);
+        if (cLbl) cLbl.textContent = String(pC);
+
+        const pSwitch = 1 / (1 + qParam);
+        const pRn = pR / (pR + pB);
+        const pR1GivenR2 = (pR + pC) / (pR + pB + pC);
+        const pB1GivenR2 = pB / (pR + pB + pC);
+
+        // Left: Ziegenproblem curve 1/(1+q); Right: Pólya Bar comparison
+        const lL = 48, lR = 290, lT = 36, lB = 205;
+        const mx = (qv) => lL + qv * (lR - lL);
+        const my = (pv) => lB - pv * (lB - lT);
+        const qs = [], ps = [];
+        for (let i = 0; i <= 50; i++) {
+          const qv = i / 50;
+          qs.push(qv);
+          ps.push(1 / (1 + qv));
+        }
+
+        const barW = 190;
+        svgEl.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
+            <!-- Left: Ziegenproblem -->
+            <rect x="12" y="14" width="292" height="222" rx="10" fill="var(--surface-alt)" stroke="var(--border)"/>
+            <text x="158" y="30" text-anchor="middle" font-size="11.2" font-weight="800" fill="var(--accent-green)">★ Ziegenproblem: P(A₃|M₂) = 1/(1+q)</text>
+            <line x1="${lL}" y1="${lB}" x2="${lR}" y2="${lB}" stroke="var(--text)" stroke-width="1.2"/>
+            <line x1="${lL}" y1="${lT}" x2="${lL}" y2="${lB}" stroke="var(--text)" stroke-width="1.2"/>
+            <line x1="${lL}" y1="${my(0.5).toFixed(1)}" x2="${lR}" y2="${my(0.5).toFixed(1)}" stroke="var(--accent-red)" stroke-width="1.2" stroke-dasharray="4,3"/>
+            <polyline points="${makePolylinePoints(qs, ps, mx, my)}" fill="none" stroke="var(--accent-green)" stroke-width="2.8"/>
+            <circle cx="${mx(qParam).toFixed(1)}" cy="${my(pSwitch).toFixed(1)}" r="5.5" fill="var(--rwth-blue)" stroke="var(--surface)" stroke-width="2"/>
+            <text x="${lL - 6}" y="${my(1) + 4}" text-anchor="end" font-size="10" fill="var(--text-muted)">1.0</text>
+            <text x="${lL - 6}" y="${my(0.5) + 4}" text-anchor="end" font-size="10" font-weight="800" fill="var(--accent-red)">0.5</text>
+            <text x="${mx(qParam).toFixed(1)}" y="${lB + 16}" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--rwth-blue)">q=${fmtNum(qParam, 2)}</text>
+
+            <!-- Right: Pólya Urne -->
+            <rect x="318" y="14" width="290" height="222" rx="10" fill="var(--surface-alt)" stroke="var(--border)"/>
+            <text x="463" y="32" text-anchor="middle" font-size="11.2" font-weight="800" fill="var(--rwth-blue)">A35 Pólya Urne (r=${pR}, b=${pB}, c=${pC})</text>
+            <text x="336" y="64" font-size="11" font-weight="700" fill="var(--text)">P(Rₙ) = r/(r+b) = ${(pRn * 100).toFixed(1)}% (her n için sabit!)</text>
+            <rect x="336" y="72" width="${barW}" height="18" rx="6" fill="var(--surface)" stroke="var(--border)"/>
+            <rect x="336" y="72" width="${(barW * pRn).toFixed(1)}" height="18" rx="6" fill="var(--rwth-blue)"/>
+
+            <text x="336" y="118" font-size="11" font-weight="700" fill="var(--accent-green)">P(R₁ | R₂) = (r+c)/(r+b+c) = ${(pR1GivenR2 * 100).toFixed(1)}%</text>
+            <rect x="336" y="126" width="${barW}" height="18" rx="6" fill="var(--surface)" stroke="var(--border)"/>
+            <rect x="336" y="126" width="${(barW * pR1GivenR2).toFixed(1)}" height="18" rx="6" fill="var(--accent-green)"/>
+
+            <text x="336" y="172" font-size="11" font-weight="700" fill="var(--accent-purple)">P(R₁ᶜ | R₂) = b/(r+b+c) = ${(pB1GivenR2 * 100).toFixed(1)}%</text>
+            <rect x="336" y="180" width="${barW}" height="18" rx="6" fill="var(--surface)" stroke="var(--border)"/>
+            <rect x="336" y="180" width="${(barW * pB1GivenR2).toFixed(1)}" height="18" rx="6" fill="var(--accent-purple)"/>
+          </svg>
+        `;
+
+        roEl.innerHTML = `
+          <div><strong>★ Ziegenproblem (q = ${fmtNum(qParam, 2)}):</strong> Değiştirme kazanma olasılığı <strong>P(A₃|M₂) = ${fmtNum(pSwitch, 4)} (${(pSwitch * 100).toFixed(1)}%) ≥ 50%</strong>!</div>
+          <div style="margin-top:4px"><strong>A35 Pólya (r=${pR}, b=${pB}, c=${pC}):</strong> P(Rₙ) = ${pR}/${pR + pB} = ${(pRn * 100).toFixed(1)}% &nbsp;|&nbsp; P(R₁|R₂) = ${pR + pC}/${pR + pB + pC} = ${(pR1GivenR2 * 100).toFixed(1)}% (${pC === 0 ? 'c=0 ⇒ bağımsız!' : 'c>0 ⇒ pozitif korelasyon!'})</div>
+        `;
+      }
+    }
+
+    mount.querySelectorAll('.lab-preset-btn[data-sttab]').forEach((b) => {
+      b.addEventListener('click', () => {
+        tab = b.dataset.sttab;
+        mount.querySelectorAll('.lab-preset-btn[data-sttab]').forEach((x) => x.classList.toggle('active', x === b));
+        buildControls();
+        render();
+      });
+    });
+
+    buildControls();
+    render();
+  }
+
   /* ---------- 11. 20-QUESTION BLATT 1–5 & TEIL 1 TIMED QUIZ (#huk-quiz-mount) ---------- */
   function initHukQuiz() {
     const mount = document.getElementById('huk-quiz-mount');
@@ -1583,12 +2005,224 @@
         ans: 2,
         exp: 'Teil 1 Frage 4(2): BÜYÜK TUZAK! F₂ tüm ℝ²∖{0}\'da konservatif değildir, AMA {y > 0} üst yarı düzleminde φ₂(x,y) = π/2 − arctan(x/y) potansiyeline sahiptir! Uçlar γ(1)=(0,3), γ(2)=(0,10) ⇒ 0!',
       },
+
+      // Blatt 6–7 (8)
+      {
+        grp: 'b67',
+        tag: 'Blatt 6 · A21 (Teil A)',
+        q: '21. f(x,y) = (2 − xy)xy·e^(−xy) fonksiyonu için [0,1]×[0,∞) üzerinde ∫₀¹(∫₀^∞ f dy)dx = 0 ≠ 1 = ∫₀^∞(∫₀¹ f dx)dy çıkar. Bu neden Fubini Teoremi (Satz 3.9) ile ÇELİŞMEZ?',
+        opts: [
+          'Çünkü f sürekli değildir',
+          'Çünkü bölge [0,1]×[0,∞) sınırsızdır (kompakt değil!) ve ayrıca mutlak integral ∫₀¹∫₀^∞ |f| dy dx = 8e⁻²∫₀¹ (1/x) dx = +∞ ıraksar!',
+          'Çünkü x ve y yer değiştiremez',
+          'Çünkü f(0,0) = 0\'dır',
+        ],
+        ans: 1,
+        exp: 'Blatt 6 A21: Satz 3.9 kompakt dikdörtgen [a,b]×[c,d] gerektirir; sınırsız bölgede genelleştirilmiş Fubini için de ∬|f| < ∞ şarttır, oysa burada ∬|f| = ∞!',
+      },
+      {
+        grp: 'b67',
+        tag: 'Blatt 6 · A22 & A23 (Teil A)',
+        q: '22. Taban alanı Area(A) ve yüksekliği h olan genel koni K(A,h) için z₀ ∈ [0,h] yüksekliğindeki kesit alanı nedir ve A23\'teki G = {0≤y≤1, y≤x≤1+y²} x-dış kaç Normalbereich\'e bölünür?',
+        opts: [
+          'Area(S(z₀)) = (1 − z₀/h)·Area(A) ve G tek parçadır',
+          'Area(S(z₀)) = (1 − z₀/h)²·Area(A) (2B alan λ² ile ölçeklenir!) ve G, x = 1 noktasında 2 parçaya (G₁ ∪ G₂) bölünür!',
+          'Area(S(z₀)) = (1 − z₀/h)³·Area(A) ve G 3 parçaya bölünür',
+          'Area(S(z₀)) = Area(A) sabittir ve G 2 parçaya bölünür',
+        ],
+        ans: 1,
+        exp: 'Blatt 6 A22–A23: 2B ölçeklemede alan λ² = (1−z₀/h)² ile çarpılır ⇒ Cavalieri ile vol = ⅓ Area(A)h! A23\'te x=1\'de hem alt hem üst sınır kuralı değiştiği için G = G₁ ∪ G₂ olur.',
+      },
+      {
+        grp: 'b67',
+        tag: 'Blatt 6 · A24 & B13 (Teil A & B)',
+        q: '23. B13(b)\'deki ∫₀¹∫₀¹ x·e^(xy) dx dy integralini en hızlı çözmek için Fubini ile hangi sıraya geçilir ve sonuç kaç çıkar?',
+        opts: [
+          'Önce dx bırakılır; sonuç e − 1',
+          'Önce dy alınır: ∫₀¹ x·e^(xy) dy = [e^(xy)]₀¹ = e^x − 1, sonra ∫₀¹(e^x − 1)dx = e − 2!',
+          'Önce dy alınır; sonuç e + 2',
+          'Fubini uygulanamaz; sonuç 1',
+        ],
+        ans: 1,
+        exp: 'Blatt 6 B13(b): Kompakt [0,1]² üzerinde sürekli ⇒ önce dy alınca x çarpanı e^(xy)\'nin iç türevini tamamlar: ∫₀¹(e^x − 1)dx = e − 2!',
+      },
+      {
+        grp: 'b67',
+        tag: 'Blatt 6 · B14 & B15 (Teil B · KGÜ)',
+        q: '24. B14\'te P = {x² ≤ y ≤ 2} parabol diliminin ağırlık merkezi (x_S, y_S) ile B15\'te R = {1 ≤ x²+y² ≤ 4} halkasında ∫_R x² d(x,y) sırasıyla nedir?',
+        opts: [
+          '(0, 1) ve 3π',
+          '(0, 6/5) ve 15π/4',
+          '(0, 4/5) ve 15π/2',
+          '(1, 6/5) ve 4π',
+        ],
+        ans: 1,
+        exp: 'Blatt 6 B14: Simetriden x_S = 0, y_S = (16√2/5)/(8√2/3) = 6/5. B15: 4 kartezyen parçadan J(2)−J(1) = (π/4)(2⁴−1⁴) = 15π/4!',
+      },
+      {
+        grp: 'b67',
+        tag: 'Blatt 7 · A25 & A26 (Teil A)',
+        q: '25. A25(b) oktahedronu M = {|x|+|y|+|z| ≤ 1} ile A26 eğik silindiri V = {−1−x ≤ z ≤ 1+x, x²+y² ≤ 1} hacimleri sırasıyla kaçtır?',
+        opts: [
+          'vol(M) = 4/3 ve vol(V) = 2π',
+          'vol(M) = 2/3 ve vol(V) = π',
+          'vol(M) = 8/3 ve vol(V) = 4π',
+          'vol(M) = 4/3 ve vol(V) = 0',
+        ],
+        ans: 0,
+        exp: 'Blatt 7 A25(b): Kesit alanı A(z) = 2(1−|z|)² ⇒ vol(M) = 4∫₀¹(1−z)²dz = 4/3. A26: ∬_{B₁}(2+2x)dA = 2π + 0 = 2π!',
+      },
+      {
+        grp: 'b67',
+        tag: 'Blatt 7 · B16 & B17 (Teil B · KGÜ)',
+        q: '26. B17\'de D = B₃(0) ∖ (L₁ ∪ L₂) (r₁ = r₂ = ½ olan 2 ayrık delik) bölgesinde F = ½(−y, x)ᵀ için pozitif yönlü ∂D sınır integrali ∮_{∂D} F·dx kaçtır?',
+        opts: [
+          '9π + π/4 + π/4 = 19π/2 (delikler CCW)',
+          '9π − π/4 − π/4 = 17π/2 (dış sınır CCW, her iki iç delik CW!)',
+          '9π − π/2 − π/2 = 8π',
+          '0 (çünkü kapalı eğri)',
+        ],
+        ans: 1,
+        exp: 'Blatt 7 B17: Sol el kuralına göre dış sınır CCW (+9π), iç delikler CW (−π/4 ve −π/4)! Green ile sağlama: rot F = 1 ⇒ ∬_D 1 = Area(D) = 9π − π/2 = 17π/2!',
+      },
+      {
+        grp: 'b67',
+        tag: 'Blatt 7 · A27 & A28 (Teil A)',
+        q: '27. f(x) = |sin x| fonksiyonunun Fourier serisinde neden TÜM b_k = 0 ve TÜM tek a_{2m+1} = 0 çıkar?',
+        opts: [
+          'Çünkü f tek fonksiyondur',
+          'Çünkü |sin x| hem ÇİFT (⇒ b_k = 0) hem de π-periyodiktir (f(x+π) = f(x) ⇒ tek harmonikler 0)!',
+          'Çünkü |sin x| süreksizdir',
+          'Yalnızca b_k = 0 olur, a₁ ≠ 0 çıkar',
+        ],
+        ans: 1,
+        exp: 'Blatt 7 A28: |sin(−x)| = |sin x| (çift ⇒ b_k = 0) ve |sin(x+π)| = |sin x| (π-periyodik ⇒ a_k çarpanı 1+(−1)^k tek k\'larda 0)! Sadece a₀ = 4/π ve a_{2m} = −4/(π(4m²−1)) kalır.',
+      },
+      {
+        grp: 'b67',
+        tag: 'Blatt 7 · B18 (Teil B · KGÜ)',
+        q: '28. Dirichlet çekirdeği D_N(t) = ∑_{k=−N}^N e^(ikt) için kapalı formül ve t = 0 noktasındaki değeri nedir?',
+        opts: [
+          'sin(Nt)/sin(t) ve D_N(0) = N',
+          'sin((N+½)t)/sin(t/2) (t ∉ 2πℤ) ve D_N(0) = 2N + 1!',
+          'cos((N+½)t)/cos(t/2) ve D_N(0) = 2N',
+          'sin(Nt)/sin(t/2) ve D_N(0) = 2N − 1',
+        ],
+        ans: 1,
+        exp: 'Blatt 7 B18(c): sin(t/2)·D_N(t) teleskopik toplamla sin((N+½)t) verir; t = 2πm noktalarında ∑_{k=−N}^N 1 = 2N + 1 çıkar!',
+      },
+
+      // Blatt 8–9 (8)
+      {
+        grp: 'b89',
+        tag: 'Blatt 8 · A29 & A30 (Teil A)',
+        q: '29. Periyodik faltung (f∗g)(x) = (1/2π)∫₀^{2π} f(x−y)g(y) dy için c_k(f∗g) neye eşittir ve χ∗χ fonksiyonu [−π,π] üzerinde hangi fonksiyona eşittir?',
+        opts: [
+          'c_k(f) + c_k(g) ve χ∗χ = x²',
+          'c_k(f)·c_k(g) ve (χ∗χ)(x) = |x|/(2π) ⇒ c_k(|x|) = 2π·(c_k(χ))²!',
+          '2π·c_k(f)·c_k(g) ve χ∗χ = |x|',
+          'c_k(f)·c_k(g) ve χ∗χ = sin x',
+        ],
+        ans: 1,
+        exp: 'Blatt 8 A30: Fubini + kaydırma ile c_k(f∗g) = c_k(f)·c_k(g)! Kare dalga χ\'nin kendiyle faltungu |x|/(2π) üçgen dalgasını verir ⇒ c_0(|x|)=π/2 ve tek k için c_k(|x|)=−2/(πk²).',
+      },
+      {
+        grp: 'b89',
+        tag: 'Blatt 8 · A31 & A32 (Teil A)',
+        q: '30. A31(b)\'de 2-periyodik e^t (t∈[−1,1)) için c_k(g) katsayısı ile A32 yarım dalga doğrultucu f = ½(sin x + |sin x|) için b₁ katsayısı nedir?',
+        opts: [
+          'c_k(g) = (−1)^k sinh(1)/(1 − iπk) ve b₁ = 1/2!',
+          'c_k(g) = cosh(1)/(1 + iπk) ve b₁ = 1',
+          'c_k(g) = (−1)^k sinh(1)/(1 + π²k²) ve b₁ = 0',
+          'c_k(g) = sinh(1)/(1 − ik) ve b₁ = −1/2',
+        ],
+        ans: 0,
+        exp: 'Blatt 8 A31(b): ½∫_{−1}^1 e^((1−iπk)t)dt = (−1)^k sinh(1)/(1−iπk). A32: ½(sin x + |sin x|) olduğundan tek sinüs terimi ½ sin x ⇒ b₁ = ½!',
+      },
+      {
+        grp: 'b89',
+        tag: 'Blatt 8 · B19 & B20 (Teil B · KGÜ)',
+        q: '31. B20\'de 2π-periyodik f için c_k(f′) = ik·c_k(f) kuralının parçalı C¹ fonksiyonlarda da geçerli olabilmesi için hangi ek şart ZORUNLUDUR?',
+        opts: [
+          'f çift fonksiyon olmalıdır',
+          'f tüm ℝ\'de SÜREKLİ (özellikle sınırda f(0) = f(2π), sıçrama YOK!) olmalıdır ki kısmi integrasyondaki ara ve uç sınır terimleri teleskopik iptal olsun!',
+          'f\'nin 2. türevi var olmalıdır',
+          'Ek şart gerekmez, her parçalı C¹ fonksiyonda geçerlidir',
+        ],
+        ans: 1,
+        exp: 'Blatt 8 B20(c): x² (on [−π,π]) sürekli olduğu için (x²)′ = 2x kuralı çalışır; oysa sıçramalı Sägezahn s(x) = (π−x)/2\'de f(0⁺)≠f(2π⁻) olduğundan kural bozulur!',
+      },
+      {
+        grp: 'b89',
+        tag: 'Blatt 8 · B21 (Teil B · KGÜ)',
+        q: '32. B21(b)\'de ∫₀^π (sin t)/t dt > π/2 kanıtında sin t ≥ t − t³/6 eşitsizliği neden doğrudan [0, π]\'nin tamamında değil [0, √6] + [√6, π] diye bölünerek uygulanır?',
+        opts: [
+          'Çünkü t = √6\'da sin t = 0 olur',
+          'Çünkü t > √6 için 1 − t²/6 NEGATİFLEŞİR (∫₀^π(1−t²/6)dt ≈ 1.419 < π/2)! Oysa [0,√6]\'da 2√6/3 ≈ 1.633 > π/2 ve [√6,π]\'de (sin t)/t > 0!',
+          'Çünkü integral [√6, π]\'de ıraksar',
+          'Çünkü √6 = π/2\'dir',
+        ],
+        ans: 1,
+        exp: 'Blatt 8 B21(b): Alt sınır polinomu t = √6\'da sıfırdan geçip negatife düşer; integrali √6\'da bölünce 2√6/3 = √(8/3) > π/2 (8/3 > π²/4) anında kesin kanıt verir!',
+      },
+      {
+        grp: 'b89',
+        tag: 'Blatt 9 · A33 & A34 (Teil A)',
+        q: '33. ∑_{i=1}^∞ ℙ(A_i) < ∞ ise 1. Borel–Cantelli Lemması ℙ(⋂_{k=1}^∞ ⋃_{i=k}^∞ A_i) = 0 ne anlama gelir ve A_i\'lerin bağımsız olması gerekir mi?',
+        opts: [
+          'Hiçbir A_i gerçekleşmez; bağımsızlık şarttır',
+          'Sonsuz sayıda A_i olayının birden gerçekleşme olasılığı 0\'dır (neredeyse kesinlikle sadece sonlu sayıda A_i olur); BAĞIMSIZLIK GEREKMEZ!',
+          'Tüm A_i\'ler gerçekleşir; bağımsızlık şarttır',
+          'Yalnızca A₁ gerçekleşir; bağımsızlık gerekmez',
+        ],
+        ans: 1,
+        exp: 'Blatt 9 A33(c): ⋂_k ⋃_{i≥k} A_i = {ω : ω sonsuz çok A_i\'dedir}. Kanıtta sadece üstten süreklilik ve σ-alttoplamsallık kullanılır — bağımsızlık GEREKMEZ!',
+      },
+      {
+        grp: 'b89',
+        tag: 'Blatt 9 · A35 & A36 (Teil A)',
+        q: '34. A35 Pólya kavanozunda (r kırmızı, b mavi, +c aynı renk ekleme) 100. çekiliş olasılığı ℙ(R₁₀₀) ve ters koşullu olasılık ℙ(R₁ | R₂) nedir?',
+        opts: [
+          'ℙ(R₁₀₀) = (r+99c)/(r+b+99c) ve ℙ(R₁|R₂) = r/(r+b)',
+          'ℙ(R₁₀₀) = r/(r+b) (n ve c\'den bağımsız!) ve ℙ(R₁|R₂) = (r+c)/(r+b+c)!',
+          'ℙ(R₁₀₀) = 1/2 ve ℙ(R₁|R₂) = c/(r+b+c)',
+          'ℙ(R₁₀₀) = r/(r+b+c) ve ℙ(R₁|R₂) = r/(r+b)',
+        ],
+        ans: 1,
+        exp: 'Blatt 9 A35: İlk adıma koşullamalı tümevarımla her n≥1 için ℙ(R_n) = r/(r+b)! Bayes ile ℙ(R₁|R₂) = ℙ(R₂|R₁)·ℙ(R₁)/ℙ(R₂) = ℙ(R₂|R₁) = (r+c)/(r+b+c)!',
+      },
+      {
+        grp: 'b89',
+        tag: 'Blatt 9 · B22 & B23 (Teil B · KGÜ)',
+        q: '35. B22\'de ℙ(A)=0.4, ℙ(B)=0.7, ℙ(A∩B)=0.3 için minimal |Ω| kaçtır ve B23\'te 4 motorlu uçak ϑ\'nın hangi aralığında 2 motorludan daha güvenilirdir?',
+        opts: [
+          '|Ω|_min = 3 ve ϑ ∈ (0, 1/2)',
+          '|Ω|_min = 4 (4 Venn atomu da > 0!) ve ϑ ∈ (0, 1/3) (p₄ − p₂ = ϑ²(ϑ−1)(3ϑ−1) > 0)!',
+          '|Ω|_min = 4 ve ϑ ∈ (1/3, 1)',
+          '|Ω|_min = 2 ve ϑ ∈ (0, 1/3)',
+        ],
+        ans: 1,
+        exp: 'Blatt 9 B22–B23: 4 ayrık Venn bölgesinin olasılıkları (0.3, 0.1, 0.4, 0.2) hepsi > 0 ⇒ |Ω| ≥ 4! Motor farkı p₄ − p₂ = ϑ²(ϑ−1)(3ϑ−1), 0 < ϑ < 1/3 iken pozitiftir.',
+      },
+      {
+        grp: 'b89',
+        tag: 'Blatt 9 · B24 & ★ Ziegenproblem (Teil B)',
+        q: '36. ★ Ziegenproblem\'de aday Kapı 1\'i seçip sunucu Kapı 2\'yi açtığında (araba 1\'deyse sunucu q∈[0,1] olasılıkla 2\'yi açar), ℙ(A₃ | M₂) kaçtır ve q bilinmeden ne garantidir?',
+        opts: [
+          'ℙ(A₃ | M₂) = q/(1+q) ∈ [0, 1/2]',
+          'ℙ(A₃ | M₂) = 1/(1+q) ∈ [1/2, 1] — yani q ne olursa olsun DEĞİŞTİRMEK asla kalmaktan daha kötü değildir (q = ½ ⇒ 2/3)!',
+          'ℙ(A₃ | M₂) = 1/2 sabittir (q\'dan bağımsız)',
+          'ℙ(A₃ | M₂) = 2/3 sabittir (her q için)',
+        ],
+        ans: 1,
+        exp: 'Blatt 9 ★: ℙ(M₂) = (q + 0 + 1)/3 = (1+q)/3 ⇒ ℙ(A₃|M₂) = (1/3)/((1+q)/3) = 1/(1+q). q∈[0,1] için 1/(1+q) ∈ [1/2, 1]!',
+      },
     ];
 
     let answers = {};
     let grpFilter = 'all';
     let showWrongOnly = false;
-    let secLeft = 25 * 60;
+    let secLeft = 35 * 60;
     let timerId = null;
 
     function fmtClock(sec) {
@@ -1598,19 +2232,21 @@
     }
 
     const FILTERS = [
-      { id: 'all', lbl: 'Tümü (20)' },
+      { id: 'all', lbl: 'Tümü (36)' },
       { id: 'b12', lbl: 'Blatt 1–2 (7)' },
       { id: 'b34', lbl: 'Blatt 3–4 (7)' },
       { id: 'b5', lbl: 'Blatt 5 (3)' },
       { id: 't1', lbl: 'Teil 1 (3)' },
+      { id: 'b67', lbl: 'Blatt 6–7 (8)' },
+      { id: 'b89', lbl: 'Blatt 8–9 (8)' },
     ];
 
     mount.innerHTML = `
       <div class="controls-row" style="justify-content:space-between;background:var(--surface-alt);padding:12px 15px;border-radius:10px;border:1px solid var(--border)">
         <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-          <span style="font-family:var(--font-mono);font-size:18px;font-weight:800;color:var(--rwth-blue)" id="hqTimer">25:00</span>
+          <span style="font-family:var(--font-mono);font-size:18px;font-weight:800;color:var(--rwth-blue)" id="hqTimer">35:00</span>
           <button type="button" class="btn primary" id="hqTimerBtn">▶ Süreyi Başlat</button>
-          <span style="font-weight:800;font-size:15px" id="hqScore">Puan: 0 / 20 (Cevaplanan: 0)</span>
+          <span style="font-weight:800;font-size:15px" id="hqScore">Puan: 0 / 36 (Cevaplanan: 0)</span>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button type="button" class="btn" id="hqWrongBtn">Sadece Yanlışları Göster</button>
@@ -1668,7 +2304,7 @@
       wrongBtn.classList.remove('primary');
       wrongBtn.textContent = 'Sadece Yanlışları Göster';
       if (timerId) { clearInterval(timerId); timerId = null; }
-      secLeft = 25 * 60;
+      secLeft = 35 * 60;
       timerBtn.textContent = '▶ Süreyi Başlat';
       updateTimerUI();
       renderQuiz();
@@ -1771,6 +2407,8 @@
     safeInit('initLabHukCurves', initLabHukCurves);
     safeInit('initLabHukTopology', initLabHukTopology);
     safeInit('initLabHukParamGauss', initLabHukParamGauss);
+    safeInit('initLabHukFourierGibbs', initLabHukFourierGibbs);
+    safeInit('initLabHukStochastik', initLabHukStochastik);
     safeInit('initHukQuiz', initHukQuiz);
     safeInit('applyHashRoute', applyHashRoute);
     window.addEventListener('hashchange', applyHashRoute);
